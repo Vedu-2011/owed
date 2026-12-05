@@ -51,11 +51,13 @@ describe("EO BMF row mapping", () => {
   it("removes explicitly marked contact suffixes and accepts missing mailing fields", () => {
     expect(mapOrg({
       ...row,
+      NAME: "Lantern Creek Learning Fund C/OSYNTHETIC CONTACT",
       STREET: "99 Test Oak Way,ATTN: SYNTHETIC CONTACT",
       SORT_NAME: "C/O SYNTHETIC CONTACT",
       CITY: null,
       ZIP: "UNKNOWN",
     }, counties)).toMatchObject({
+      name: "Lantern Creek Learning Fund",
       street: "99 Test Oak Way",
       altName: null,
       city: "",
@@ -63,6 +65,11 @@ describe("EO BMF row mapping", () => {
       zip_raw: "UNKNOWN",
       county: null,
     });
+  });
+
+  it("retains organization names with ordinary care-of phrasing", () => {
+    expect(mapOrg({ ...row, NAME: "Lantern Creek Group for Care of Wildlife" }, counties).name)
+      .toBe("Lantern Creek Group for Care of Wildlife");
   });
 
   it.each([{ STATE: "NV" }, { EIN: "12345678" }, { NAME: "  " }])(

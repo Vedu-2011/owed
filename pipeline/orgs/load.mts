@@ -1,6 +1,7 @@
 import { execFileSync, spawn } from "node:child_process";
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { once } from "node:events";
+import { createReadStream } from "node:fs";
 import { mkdir, readFile, rename } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { createInterface } from "node:readline";
@@ -22,6 +23,7 @@ const irsHeader = [
   "NTEE_CD", "SORT_NAME",
 ];
 const keptFields = ["EIN", "NAME", "STREET", "CITY", "STATE", "ZIP", "SORT_NAME", ...rawCodes] as const;
+const novemberSnapshotHash = "52150fcd43fa8755e102ce9e8619a7875ff0ee1c961c328291e46212db048677";
 
 export type IrsRow = Partial<Record<(typeof keptFields)[number], string | null>>;
 type ParquetOrg = Org & Record<(typeof rawCodes)[number], string | null> & {
@@ -33,9 +35,13 @@ export function zip5(value: string): string {
   return /^(\d{5})(?:-?\d{4})?$/.exec(value.trim())?.[1] ?? "";
 }
 
-function beforeContact(value: string | null | undefined): string {
-  const contact = /(?:^|[\s,;])(?:C\s*\/\s*O|CARE OF|ATTN\.?|ATTENTION)(?=\s|:|$)/i;
-  return (value ?? "").split(contact, 1)[0].trim().replace(/[,;]$/, "").trimEnd();
+const nameContact = /(?:^|[\s,;])(?:C\s*\/\s*O|ATTN\.?(?=\s|:|$))/i;
+const mailingContact = /(?:^|[\s,;])(?:C\s*\/\s*O|(?:CARE[ -]+OF|ATTN\.?|ATTENTION)(?=\s|:|$))/i;
+
+function beforeContact(value: string | null | undefined, marker = mailingContact): string {
+  const text = value?.trim() ?? "";
+  const start = text.search(marker);
+  return start === -1 ? text : text.slice(0, start).trimEnd().replace(/[,;]$/, "").trimEnd();
 }
 
 export function classifyOrg(name: string, altName: string | null, ntee: string | null): OrgKind {
@@ -95,7 +101,7 @@ export function parseHudCounties(text: string): ReadonlyMap<string, string> {
 
 export function mapOrg(row: IrsRow, counties: ReadonlyMap<string, string>): ParquetOrg {
   const ein = row.EIN?.trim() ?? "";
-  const name = row.NAME?.trim() ?? "";
+  const name = beforeContact(row.NAME, nameContact);
   if (row.STATE !== "CA" || !/^\d{9}$/.test(ein) || !name) {
     throw new Error("Expected a California IRS row with a nine-digit EIN and a primary name.");
   }
@@ -120,7 +126,7 @@ export function mapOrg(row: IrsRow, counties: ReadonlyMap<string, string>): Parq
   };
 }
 
-const duckdbArgs = ["-no-agent", "-batch", "-bail", "-init", "/dev/null"];
+const duckdbArgs = ["-no-agent", "-batch", "-bail", "-no-init"];
 const sqlString = (value: string) => "'" + value.replaceAll("'", "''") + "'";
 const sqlIdentifier = (name: string) => '"' + name + '"';
 
@@ -137,8 +143,20 @@ function query<T>(bin: string, sql: string, stage: string): T {
   }
 }
 
-async function load(dataDir: string, bin: string, output: string) {
+async function verifySnapshot(csv: string, expectedHash: string) {
+  if (!/^[0-9a-f]{64}$/i.test(expectedHash)) {
+    throw new Error("IRS_EXPECTED_SHA256 must contain a 64-character hexadecimal SHA-256.");
+  }
+  const hash = createHash("sha256");
+  for await (const chunk of createReadStream(csv)) hash.update(chunk);
+  if (hash.digest("hex") !== expectedHash.toLowerCase()) {
+    throw new Error("IRS CSV checksum differs from the verified snapshot. The prior Parquet was preserved.");
+  }
+}
+
+async function load(dataDir: string, bin: string, output: string, expectedHash: string) {
   const csv = join(dataDir, "raw", "eo_ca.csv");
+  await verifySnapshot(csv, expectedHash);
   const counties = parseHudCounties(await readFile(join(dataDir, "raw", "hud-fha-zip.txt"), "latin1"));
   const source = `read_csv(${sqlString(csv)}, header = true, delim = ',', quote = '"', escape = '"',
     all_varchar = true, strict_mode = true)`;
@@ -158,12 +176,11 @@ async function load(dataDir: string, bin: string, output: string) {
   const pending = join(dirname(output), `.irs-ca-orgs-${randomUUID()}.tmp`);
   const fields = ["ein", "name", "altName", "street", "city", "zip", "county", "kind", "STATE", "zip_raw", ...rawCodes];
   const schema = fields.map((name) => `${sqlString(name)}: 'VARCHAR'`).join(", ");
-  // On macOS DuckDB opens /dev/stdin and /dev/stdout as files. Bridge Node's
-  // child sockets with shell pipes, passing each command argument separately.
-  const reader = spawn("/bin/bash", ["-o", "pipefail", "-c", '"$@" | cat', "duckdb-stdout", bin, ...duckdbArgs, "-c", `
-    COPY (SELECT ${keptFields.map(sqlIdentifier).join(", ")} FROM ${source})
-    TO '/dev/stdout' (FORMAT JSON, ARRAY false)
+  const reader = spawn(bin, [...duckdbArgs, "-jsonlines", "-c", `
+    SELECT ${keptFields.map(sqlIdentifier).join(", ")} FROM ${source}
   `], { stdio: ["ignore", "pipe", "ignore"] });
+  // On macOS DuckDB opens /dev/stdin as a file. Bridge Node's child socket
+  // with a pipe, passing each command argument separately.
   const writer = spawn("/bin/bash", ["-o", "pipefail", "-c", 'cat | "$@"', "duckdb-stdin", bin, ...duckdbArgs, "-c", `
     COPY (SELECT * FROM read_ndjson('/dev/stdin', columns = {${schema}}))
     TO ${sqlString(pending)} (FORMAT PARQUET)
@@ -211,6 +228,7 @@ async function load(dataDir: string, bin: string, output: string) {
     const [coverage] = query<{ county_matched: number }[]>(bin, `
       SELECT count(county) AS county_matched FROM ${parquet}
     `, "Parquet county coverage");
+    await verifySnapshot(csv, expectedHash);
     await rename(pending, output);
     console.log(JSON.stringify({
       rows: written,
@@ -235,9 +253,11 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     console.error("Set DATA_DIR to the shared Owed data folder outside the repo.");
     process.exitCode = 1;
   } else {
+    process.umask(0o077);
     const base = resolve(dataDir);
     const output = join(base, "parquet", "irs_ca_orgs.parquet");
-    await load(base, process.env.DUCKDB_BIN || "duckdb", output).catch((error: unknown) => {
+    const hash = process.env.IRS_EXPECTED_SHA256 ?? novemberSnapshotHash;
+    await load(base, process.env.DUCKDB_BIN || "duckdb", output, hash).catch((error: unknown) => {
       const message = error instanceof Error ? error.message : "Unknown pipeline failure.";
       console.error(message);
       process.exitCode = 1;
