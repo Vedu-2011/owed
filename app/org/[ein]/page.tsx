@@ -61,7 +61,7 @@ export default async function OrgPage({ params }: PageProps<"/org/[ein]">) {
         <div className="rounded-2xl bg-emerald-50 p-5" data-testid="org-totals">
           {sure > 0 ? (
             <>
-              <p className="text-lg">California is holding</p>
+              <p className="text-lg">{DATA_SOURCE === "sample" ? "Practice amount held" : "California is holding"}</p>
               <p className="text-4xl font-bold text-emerald-800">{formatDollars(sure, { cents: true })}</p>
               <p className="text-lg">for this group, in our strongest matches.</p>
             </>
