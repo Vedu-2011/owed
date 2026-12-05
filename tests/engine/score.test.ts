@@ -43,3 +43,17 @@ test("never counts missing names as an exact match", () => {
     nameScore: 0, exactName: false,
   });
 });
+
+test("a missing suite preserves the ZIP anchor without adding a street match", () => {
+  const result = score({ ...owner, ownerStreet: "14 Starling Way Suite 2" }, org);
+  expect(result).toMatchObject({ sameZip: true, sameStreet: false, streetConflict: false });
+  expect(score({ ...owner, ownerStreet: "14 Starling Way Suite 2" }, {
+    ...org, street: "14 Starling Way #3",
+  })).toMatchObject({ sameStreet: false, streetConflict: true });
+});
+
+test("PO boxes provide no street anchor points even when the mailing lines match", () => {
+  expect(score({ ...owner, ownerStreet: "PO Box 14", ownerZip: null, ownerCity: null }, {
+    ...org, street: "PO Box 14",
+  })).toMatchObject({ sameStreet: false, anchor: false, addressScore: 0 });
+});

@@ -1,7 +1,7 @@
 import { normalizeOrganization, normalizeOwner } from "./inputs";
 import type { NormalizedOrganization, NormalizedOwner, OrganizationInput, OwnerInput } from "./inputs";
 
-import { conflictingLegalEndings } from "./normalize";
+import { conflictingLegalEndings, exactNameMatch } from "./normalize";
 
 type Name = NormalizedOwner["name"];
 
@@ -34,7 +34,7 @@ function compareNames(owner: Name, org: Name) {
   const left = owner.comparisonKey;
   const right = org.comparisonKey;
   const legalEndingConflict = conflictingLegalEndings(owner, org);
-  const exactName = Boolean(left && left === right && !legalEndingConflict);
+  const exactName = exactNameMatch(owner, org);
   let similarity = 0;
   if (exactName) similarity = 100;
   else if (left && right) {
@@ -69,7 +69,9 @@ export function scoreNormalized(owner: NormalizedOwner, org: NormalizedOrganizat
 
   const sameZip = sameKey(owner.zip.key, org.zip.key);
   const sameCity = sameKey(owner.city.key, org.city.key);
-  const sameStreet = sameKey(owner.street.key, org.street.key);
+  const sameStreet = sameKey(owner.street.anchorKey, org.street.anchorKey);
+  const streetConflict = conflictingKey(owner.street.base, org.street.base)
+    || (sameKey(owner.street.base, org.street.base) && conflictingKey(owner.street.unit, org.street.unit));
   const anchor = sameZip || sameStreet;
   const addressScore = (anchor ? 70 : 0) + (sameCity ? 30 : 0);
   const why = [
@@ -93,7 +95,7 @@ export function scoreNormalized(owner: NormalizedOwner, org: NormalizedOrganizat
     anchor,
     cityConflict: conflictingKey(owner.city.key, org.city.key),
     zipConflict: conflictingKey(owner.zip.key, org.zip.key),
-    streetConflict: conflictingKey(owner.street.key, org.street.key),
+    streetConflict,
     why,
   };
 }

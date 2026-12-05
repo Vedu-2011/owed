@@ -3,7 +3,7 @@ import { createCandidateIndex } from "./block";
 import type { CandidateIndex } from "./block";
 import { normalizeOwner } from "./inputs";
 import type { NormalizedOrganization, NormalizedOwner, OrganizationInput, OwnerInput } from "./inputs";
-import { conflictingLegalEndings } from "./normalize";
+import { conflictingLegalEndings, dbaMarker, exactNameMatch, splitDba } from "./normalize";
 import { scoreNormalized } from "./score";
 import type { PairScore } from "./score";
 
@@ -47,12 +47,19 @@ export interface Decision {
   why: string[];
 }
 
-function chapterKey(rawName: string | null): string {
-  const name = (rawName ?? "").normalize("NFKC").toLowerCase();
-  const markers = /\b(chapter|local)\b(?:[\s.#:-]*(?:no\.?|number)\b)?(?:[\s.#:-]*(\p{Nd}[\p{L}\p{N}]*(?:[‐‑–—-][\p{L}\p{N}]+)*|[a-z](?![\p{L}\p{N}]))(?![\p{L}\p{N}]))?/gu;
-  return [...name.matchAll(markers)]
+const numberedIdentifier = String.raw`\p{Nd}[\p{L}\p{N}]*(?:[‐‑–—-][\p{L}\p{N}]+)*`;
+const bareIdentifier = new RegExp(`^${numberedIdentifier}$`, "u");
+const unitMarker = new RegExp(
+  String.raw`\b(chapter|local|lodge)(?=\b|\p{Nd})(?:[\s.#:-]*(?:no\.?|number)\b)?(?:[\s.#:-]*(${numberedIdentifier}|[a-z])(?![\p{L}\p{N}]))?`,
+  "gu",
+);
+
+function chapterKey(rawName: string | null, allowBareIdentifier = false): string {
+  const name = (rawName ?? "").normalize("NFKC").toLowerCase().trim().replace(/[‐‑–—]/g, "-");
+  if (allowBareIdentifier && bareIdentifier.test(name)) return `local ${name}`;
+  return [...name.matchAll(unitMarker)]
     .filter(([, marker, identifier]) => marker === "chapter" || /^\p{Nd}/u.test(identifier ?? ""))
-    .map(([, marker, identifier]) => `${marker} ${identifier?.replace(/[‐‑–—]/g, "-") ?? ""}`)
+    .map(([, marker, identifier]) => `${marker} ${identifier ?? ""}`)
     .join("|");
 }
 
@@ -67,19 +74,18 @@ function evaluate(owner: NormalizedOwner, org: NormalizedOrganization): Candidat
   const rightName = compared.comparisonKey;
   const ownerChapter = chapterKey(owner.name.original);
   const primaryChapter = chapterKey(org.name.original);
-  const alternateName = org.altName.comparisonKey;
-  const alternateChapter = /^\p{Nd}+(?: ?[a-z])?$/u.test(alternateName)
-    ? `local ${alternateName.replace(" ", "")}`
-    : chapterKey(org.altName.original);
+  const alternateChapter = chapterKey(org.altName.original, true);
   const ownerGroup = schoolGroupType(leftName);
   const comparedGroup = schoolGroupType(rightName);
   const primaryGroup = schoolGroupType(org.name.comparisonKey);
-  const dba = /\b(?:dba|d b a|doing business as)\b/;
-  const verifiedTradeName = Boolean(owner.dba
-    && owner.dba.primary.comparisonKey === org.name.comparisonKey
-    && owner.dba.trade.comparisonKey && owner.dba.trade.comparisonKey === alternateName
-    && !conflictingLegalEndings(owner.dba.primary, org.name)
-    && !conflictingLegalEndings(owner.dba.trade, org.altName));
+  const irsDba = splitDba(org.name);
+  const verifiedTradeName = Boolean(
+    (owner.dba && exactNameMatch(owner.dba.primary, irsDba?.primary ?? org.name)
+      && exactNameMatch(owner.dba.trade, org.altName)
+      && (!irsDba || exactNameMatch(owner.dba.trade, irsDba.trade)))
+    || (!owner.dba && irsDba && exactNameMatch(owner.name, org.altName)
+      && exactNameMatch(irsDba.trade, org.altName)),
+  );
   const reasonCodes: ReasonCode[] = [];
 
   if (!leftName || !rightName) reasonCodes.push("missing_name");
@@ -98,7 +104,7 @@ function evaluate(owner: NormalizedOwner, org: NormalizedOrganization): Candidat
   const legalEndingConflict = result.legalEndingConflict || [org.name, org.altName].some((name) =>
     name.comparisonKey === leftName && conflictingLegalEndings(owner.name, name));
   if (legalEndingConflict && !verifiedTradeName) reasonCodes.push("legal_ending_conflict");
-  if (!result.exactName && !verifiedTradeName && (dba.test(leftName) || dba.test(rightName))) {
+  if (!verifiedTradeName && [leftName, org.name.comparisonKey, rightName].some((name) => dbaMarker.test(name))) {
     reasonCodes.push("unverified_dba");
   }
   if (org.original.statusWarning) reasonCodes.push("status_warning");

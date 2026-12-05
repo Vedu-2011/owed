@@ -71,8 +71,15 @@ export function conflictingLegalEndings(left: Name, right: Name): boolean {
     && left.legalEndings.join(" ") !== right.legalEndings.join(" ");
 }
 
+export function exactNameMatch(left: Name, right: Name): boolean {
+  return Boolean(left.comparisonKey && left.comparisonKey === right.comparisonKey)
+    && !conflictingLegalEndings(left, right);
+}
+
+export const dbaMarker = /\b(?:dba|d b a|doing business as)\b/;
+
 export function splitDba(name: Name) {
-  const [primary, trade, ...rest] = name.key.split(/\b(?:dba|d b a|doing business as)\b/);
+  const [primary, trade, ...rest] = name.key.split(dbaMarker);
   if (!primary?.trim() || !trade?.trim() || rest.length) return null;
   return { primary: normalizeName(primary), trade: normalizeName(trade) };
 }
@@ -81,6 +88,20 @@ export function normalizeZip<T extends string | null>(original: T) {
   const value = original?.trim() ?? "";
   const zip = /^(\d{5})(?: *(?:- *)?\d{4})?$/.exec(value)?.[1];
   return { original, key: zip && zip !== "00000" && zip !== "99999" ? zip : null };
+}
+
+function normalizeStreet(original: string | null) {
+  const key = textKey(original ?? "") || null;
+  const anchorKey = key && !/^(?:po|p o|post office) box\b/.test(key) ? key : null;
+  const unit = anchorKey?.match(/^(.*?) (?:suite|ste|unit|apt|apartment) ([a-z0-9]+)$/);
+  const hashUnit = original?.match(/^(.*?)\s+#\s*([a-z0-9]+)\s*$/i);
+  return {
+    original,
+    key,
+    anchorKey,
+    base: unit?.[1] ?? (hashUnit && anchorKey ? textKey(hashUnit[1]) : anchorKey),
+    unit: unit?.[2] ?? hashUnit?.[2].toLowerCase() ?? null,
+  };
 }
 
 export function normalize<T extends {
@@ -93,6 +114,6 @@ export function normalize<T extends {
     name: normalizeName(record.name),
     city: { original: record.city, key: textKey(record.city ?? "") || null },
     zip: normalizeZip(record.zip),
-    street: { original: record.street ?? null, key: textKey(record.street ?? "") || null },
+    street: normalizeStreet(record.street ?? null),
   };
 }

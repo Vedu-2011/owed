@@ -136,3 +136,39 @@ test("the trade name needs exact evidence in both IRS fields", () => {
   expect(result.best?.nameScore).toBeLessThan(100);
   expect(explain(result)).toContain("The recorded trade name matches IRS SORT_NAME");
 });
+
+test("checks a complete bare local number against the number in NAME", () => {
+  const name = `${owner.ownerName} Local 123-CD`;
+  const result = decide({ ...owner, ownerName: name }, [{ ...org, name, altName: "123-AB" }]);
+  expect(result.tier).toBe("cant_tell");
+  expect(result.reasonCodes).toContain("chapter_conflict");
+  expect(decide({ ...owner, ownerName: name }, [{ ...org, name, altName: "123-CD" }]).tier)
+    .toBe("confirmed");
+});
+
+test("an exact compound DBA name still needs the recorded trade name in SORT_NAME", () => {
+  const name = `${owner.ownerName} DBA Moon-Pebble Pantry`;
+  const namedOwner = { ...owner, ownerName: name };
+  const result = decide(namedOwner, [{ ...org, name }]);
+  expect(result).toMatchObject({ tier: "cant_tell", best: { exactName: true } });
+  expect(result.reasonCodes).toContain("unverified_dba");
+  expect(decide(namedOwner, [{ ...org, name, altName: "Moon-Pebble Pantry" }]).tier)
+    .toBe("confirmed");
+});
+
+test("a PO box by itself is not a street anchor", () => {
+  const result = decide({ ...owner, ownerCity: null, ownerZip: null, ownerStreet: "P.O. Box 14" }, [
+    { ...org, street: "PO Box 14" },
+  ]);
+  expect(result).toMatchObject({ tier: "cant_tell", reasonCodes: ["no_candidates"] });
+});
+
+test("conflicting lodge numbers prevent a likely match", () => {
+  const name = "Glimmer Wren Acorn Lantern Kite Guild Jubilee Meadow Rose Bell Orchard";
+  const result = decide({ ...owner, ownerName: `${name} Lodge 12` }, [
+    { ...org, name: `${name} Lodge 13` },
+  ]);
+  expect(result.tier).toBe("cant_tell");
+  expect(result.best?.nameScore).toBeGreaterThanOrEqual(80);
+  expect(result.reasonCodes).toContain("chapter_conflict");
+});

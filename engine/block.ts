@@ -24,15 +24,15 @@ export function createCandidateIndex(organizations: readonly OrganizationInput[]
     if (tokens.size === 0) generic.add(position);
 
     if (org.zip.key) add(byZip, org.zip.key, position);
-    if (org.street.key) {
+    if (org.street.anchorKey) {
       for (const name of [org.name, org.altName]) {
         if (name.informativeTokens.length) {
-          add(byStreetName, addressKey(org.street.key, name.comparisonKey), position);
+          add(byStreetName, addressKey(org.street.anchorKey, name.comparisonKey), position);
         }
       }
     }
     if (!org.city.key) return;
-    if (org.street.key) add(byCityStreet, addressKey(org.city.key, org.street.key), position);
+    if (org.street.anchorKey) add(byCityStreet, addressKey(org.city.key, org.street.anchorKey), position);
     for (const token of tokens) add(byCityToken, addressKey(org.city.key, token), position);
   });
 
@@ -51,17 +51,17 @@ export function createCandidateIndex(organizations: readonly OrganizationInput[]
             positions.add(position);
           }
         }
-        if (owner.street.key) {
-          for (const position of byCityStreet.get(addressKey(city, owner.street.key)) ?? []) {
+        if (owner.street.anchorKey) {
+          for (const position of byCityStreet.get(addressKey(city, owner.street.anchorKey)) ?? []) {
             if (ownerGeneric || generic.has(position)) positions.add(position);
           }
         }
       }
       // An informative exact name and matching street can anchor an otherwise incomplete address.
-      if (owner.street.key && !ownerGeneric) {
+      if (owner.street.anchorKey && !ownerGeneric) {
         for (const name of [owner.name, owner.dba?.primary]) {
           if (!name?.informativeTokens.length) continue;
-          for (const position of byStreetName.get(addressKey(owner.street.key, name.comparisonKey)) ?? []) {
+          for (const position of byStreetName.get(addressKey(owner.street.anchorKey, name.comparisonKey)) ?? []) {
             if (!city || !normalized[position].city.key) positions.add(position);
           }
         }
