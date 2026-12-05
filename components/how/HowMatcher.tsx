@@ -1,0 +1,218 @@
+"use client";
+
+import { useDeferredValue, useId, useState } from "react";
+
+import { HOW_EXAMPLES } from "./examples";
+import { type HowRecord, type HowTier, TIER_WORDS, type TidySide, walkThrough } from "./walkthrough";
+
+const TIER_STYLE: Record<HowTier, string> = {
+  confirmed: "bg-emerald-700 text-white",
+  likely: "bg-sky-700 text-white",
+  cant_tell: "bg-amber-300 text-amber-950",
+};
+
+const percent = (value: number) => `${Math.round(value * 100)}%`;
+
+interface RecordBoxProps {
+  title: string;
+  hint: string;
+  value: HowRecord;
+  onChange: (next: HowRecord) => void;
+}
+
+function RecordBox({ title, hint, value, onChange }: RecordBoxProps) {
+  const id = useId();
+  const field = (key: keyof HowRecord, label: string, extra: string) => (
+    <div className={extra}>
+      <label htmlFor={`${id}-${key}`} className="block text-sm font-semibold text-slate-700">
+        {label}
+      </label>
+      <input
+        id={`${id}-${key}`}
+        value={value[key]}
+        onChange={(event) => onChange({ ...value, [key]: event.target.value })}
+        autoComplete="off"
+        spellCheck={false}
+        inputMode={key === "zip" ? "numeric" : "text"}
+        className="mt-1 w-full rounded-xl bg-slate-100 px-3 py-3 text-lg text-slate-900 focus-visible:outline-4 focus-visible:outline-sky-700"
+      />
+    </div>
+  );
+  return (
+    <fieldset className="rounded-2xl bg-white p-4 shadow-sm sm:p-5">
+      <legend className="sr-only">{title}</legend>
+      <p aria-hidden="true" className="text-base font-bold text-slate-900">{title}</p>
+      <p className="mb-3 text-sm text-slate-600">{hint}</p>
+      <div className="grid grid-cols-3 gap-3">
+        {field("name", "Group name", "col-span-3")}
+        {field("city", "Town", "col-span-2")}
+        {field("zip", "ZIP code", "col-span-1")}
+      </div>
+    </fieldset>
+  );
+}
+
+function Step({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
+  return (
+    <li className="rounded-2xl bg-white p-4 shadow-sm sm:p-5">
+      <h3 className="flex items-center gap-3 text-lg font-bold text-slate-900">
+        <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-full bg-sky-100 text-sky-900">
+          {n}
+        </span>
+        <span>
+          <span className="sr-only">Step {n}: </span>
+          {title}
+        </span>
+      </h3>
+      <div className="mt-3 space-y-2 text-base text-slate-800">{children}</div>
+    </li>
+  );
+}
+
+function Chip({ word, tone }: { word: string; tone: "shared" | "only" }) {
+  const style = tone === "shared" ? "bg-emerald-100 text-emerald-950" : "bg-slate-100 text-slate-700";
+  return <span className={`inline-block rounded-full px-3 py-1 font-mono text-sm ${style}`}>{word}</span>;
+}
+
+function TidyRow({ side, label }: { side: TidySide; label: string }) {
+  return (
+    <p>
+      <span className="font-semibold">{label}:</span> “{side.original || "(empty)"}” →{" "}
+      <span className="rounded bg-slate-100 px-2 py-0.5 font-mono">{side.tidied || "(empty)"}</span>
+    </p>
+  );
+}
+
+function ShortForms({ side, label }: { side: TidySide; label: string }) {
+  if (!side.expansions.length && !side.setAside) return <p>{label}: nothing to change.</p>;
+  return (
+    <p>
+      <span className="font-semibold">{label}:</span>{" "}
+      {side.expansions.map(({ short, long }) => (
+        <span key={short} className="mr-2">
+          <span className="font-mono">{short}</span> → <span className="font-mono">{long}</span>
+        </span>
+      ))}
+      {side.setAside && (
+        <span>
+          (set aside <span className="font-mono">{side.setAside}</span>, because endings like “Inc.” don&apos;t tell groups apart)
+        </span>
+      )}
+    </p>
+  );
+}
+
+export function HowMatcher() {
+  const [left, setLeft] = useState<HowRecord>(HOW_EXAMPLES[0].left);
+  const [right, setRight] = useState<HowRecord>(HOW_EXAMPLES[0].right);
+  const shown = walkThrough(useDeferredValue(left), useDeferredValue(right));
+  const tier = TIER_WORDS[shown.tier];
+
+  const placeLine = (same: boolean, conflict: boolean, what: string) =>
+    same ? `Same ${what} ✓` : conflict ? `Different ${what} ✗` : `${what[0].toUpperCase()}${what.slice(1)} missing on one side`;
+
+  return (
+    <div className="space-y-6">
+      <section aria-labelledby="try-heading" className="space-y-3">
+        <h2 id="try-heading" className="text-xl font-bold text-slate-900">Try it: type two names</h2>
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Load an example">
+          {HOW_EXAMPLES.map((example) => (
+            <button
+              key={example.label}
+              type="button"
+              onClick={() => {
+                setLeft(example.left);
+                setRight(example.right);
+              }}
+              className="rounded-full bg-white px-4 py-2 font-semibold text-sky-900 shadow-sm hover:bg-sky-50 focus-visible:outline-4 focus-visible:outline-sky-700"
+            >
+              Example: {example.label}
+            </button>
+          ))}
+        </div>
+        <div className="grid gap-3 md:grid-cols-2">
+          <RecordBox title="Name A" hint="How the State's list wrote it" value={left} onChange={setLeft} />
+          <RecordBox title="Name B" hint="How the IRS charity list wrote it" value={right} onChange={setRight} />
+        </div>
+        <p className="text-sm text-slate-600">All examples are made up. Nothing you type is saved or sent anywhere.</p>
+      </section>
+
+      <section aria-labelledby="steps-heading">
+        <h2 id="steps-heading" className="mb-3 text-xl font-bold text-slate-900">What the computer does</h2>
+        <ol className="space-y-3">
+          <Step n={1} title="Tidy up">
+            <p>Make everything lowercase, take out dots and commas, turn “&amp;” into “and”, and drop a “The” at the start.</p>
+            <TidyRow side={shown.left} label="A" />
+            <TidyRow side={shown.right} label="B" />
+          </Step>
+
+          <Step n={2} title="Spell out short forms">
+            <p>Only a short, checked list: PTA, PTSA, PTO, Assn, Fndn, Ctr, Elem.</p>
+            <ShortForms side={shown.left} label="A" />
+            <ShortForms side={shown.right} label="B" />
+          </Step>
+
+          <Step n={3} title="Count the same words">
+            <div className="flex flex-wrap gap-2" aria-label="Words in both names">
+              {shown.words.shared.length ? shown.words.shared.map((word) => <Chip key={`s-${word}`} word={word} tone="shared" />) : <span>No words in common.</span>}
+            </div>
+            {(shown.words.onlyLeft.length > 0 || shown.words.onlyRight.length > 0) && (
+              <p className="text-slate-700">
+                Only in A: {shown.words.onlyLeft.join(", ") || "none"} · Only in B: {shown.words.onlyRight.join(", ") || "none"}
+              </p>
+            )}
+            <p>
+              <strong>{shown.words.shared.length} of {shown.words.union}</strong> different words match ={" "}
+              <strong>{percent(shown.words.similarity)}</strong>.
+            </p>
+          </Step>
+
+          <Step n={4} title="Count letter changes">
+            <p>
+              How many letters must you add, remove or swap to turn A into B?{" "}
+              <strong>{shown.letters.changes}</strong> {shown.letters.changes === 1 ? "change" : "changes"} out of{" "}
+              {shown.letters.longest} letters and spaces, so they are <strong>{percent(shown.letters.similarity)}</strong> alike.
+            </p>
+          </Step>
+
+          <Step n={5} title="Make one score">
+            {shown.exactName ? (
+              <p>After tidying, the names are exactly the same, so the score is <strong>100</strong>.</p>
+            ) : (
+              <p>
+                60% of the words score + 40% of the letters score = 0.6 × {percent(shown.words.similarity)} + 0.4 ×{" "}
+                {percent(shown.letters.similarity)} = <strong>{shown.nameScore}</strong> out of 100.
+              </p>
+            )}
+            <div className="relative h-4 rounded-full bg-slate-200" aria-hidden="true">
+              <div className="h-full rounded-full bg-sky-600" style={{ width: `${shown.nameScore}%` }} />
+              <div className="absolute inset-y-[-4px] left-[80%] w-1 rounded bg-slate-900" />
+            </div>
+            <p className="text-sm text-slate-700">The black line is 80: a name needs at least 80 to be “Likely”.</p>
+          </Step>
+
+          <Step n={6} title="Check the town and ZIP code">
+            <p>{placeLine(shown.place.sameCity, shown.place.cityConflict, "town")}</p>
+            <p>{placeLine(shown.place.sameZip, shown.place.zipConflict, "ZIP code")}</p>
+          </Step>
+
+          <Step n={7} title="Decide">
+            <p className={`inline-block rounded-xl px-4 py-2 text-xl font-bold ${TIER_STYLE[shown.tier]}`} data-testid="tier">
+              {tier.title}
+            </p>
+            <p>{tier.meaning}</p>
+            <ul className="list-disc space-y-1 pl-6">
+              {shown.reasons.map((reason) => (
+                <li key={reason}>{reason}</li>
+              ))}
+            </ul>
+          </Step>
+        </ol>
+      </section>
+
+      <p role="status" aria-live="polite" className="sr-only">
+        Decision: {tier.title}.
+      </p>
+    </div>
+  );
+}
