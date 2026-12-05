@@ -13,3 +13,34 @@
 | Header | All 28 fields match the [January 2026 IRS information sheet](https://www.irs.gov/pub/foia/ig/tege/eo-info.pdf) in name and order |
 
 The statewide CSV is an IRS snapshot of exempt organizations with California filing addresses. It lives outside the repository at `$DATA_DIR/raw/eo_ca.csv`.
+
+## Kind rules
+
+The `kind` column is an Owed category. The IRS supplies the NTEE codes, whose core and family meanings come from the [January 2026 EO BMF information sheet, pp. 14–25](https://www.irs.gov/pub/foia/ig/tege/eo-info.pdf#page=14). The loader compares a trimmed uppercase core after dropping an optional fourth character. Missing, malformed, and `Z` codes permit the broadest name fallback. The same rule checks the primary and alternate names independently, ignoring case and punctuation.
+
+| Priority | Kind | Rule |
+|---|---|---|
+| 1 | `pta` | `B94`, the IRS parent/teacher group code. |
+| 2 | `food` | `K30`, `K31`, `K34`, `K35`, `K36`, `K40` cover food programs, food banks and pantries, meal programs, soup kitchens, and nutrition. Agriculture has its own codes. |
+| 3 | `health` | Families `E`, `F`, `G`, `H` cover health care, mental health, medical disciplines, and medical research. |
+| 4 | `youth` | Family `O` covers youth development. General recreation and sports alone do not qualify. |
+| 5 | `faith` | Family `X` covers religion. |
+| 6 | `pta` | With missing, malformed, `Z`, `B`, or `N` codes, look for PTA, PTSA, or parent teacher (optionally student) followed by association, organization, group, or a listed short form. PTO needs a school word on the same name line. Spaced letter forms also count. |
+| 7 | `school_support` | With those same codes, look for school, schools, elementary, or K–12 plus booster, foundation, support, friends of, or a listed short form on the same line. `B11`, `B12`, `B19`, and `B82` also qualify with a school word alone because those codes already describe education support, fundraising, or scholarships. |
+| 8 | `food`, `health`, `youth`, `faith` | With missing, malformed, or `Z` codes, look in order for food bank, food pantry, soup kitchen, free clinic, community health clinic, medical clinic, youth development, youth mentoring, youth center, church, synagogue, mosque, or congregation. |
+| 9 | `other` | Everything else stays in the extract with this label. |
+
+The code classifies the registry only. The current tax status, property matches, and whether an organization belongs in a public result require their own checks.
+
+| Kind | Records |
+|---|---:|
+| `pta` | 4,914 |
+| `school_support` | 1,386 |
+| `food` | 1,201 |
+| `health` | 10,181 |
+| `youth` | 5,781 |
+| `faith` | 34,350 |
+| `other` | 146,942 |
+| Total | 204,755 |
+
+A fixed-seed hash of each EIN selects 20 rows across the whole file. The loader checks the stored kind against the code rule and prints only the kind and NTEE code for those rows. All 20 passed on this snapshot.

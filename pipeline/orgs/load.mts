@@ -7,7 +7,7 @@ import { createInterface } from "node:readline";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import { fileURLToPath } from "node:url";
-import type { Org } from "../../lib/schema";
+import type { Org, OrgKind } from "../../lib/schema";
 
 export const rawCodes = [
   "GROUP", "SUBSECTION", "AFFILIATION", "CLASSIFICATION", "RULING",
@@ -38,6 +38,37 @@ function beforeContact(value: string | null | undefined): string {
   return (value ?? "").split(contact, 1)[0].trim();
 }
 
+export function classifyOrg(name: string, altName: string | null, ntee: string | null): OrgKind {
+  const code = ntee?.trim().toUpperCase() ?? "";
+  const core = /^[A-Z][0-9][A-Z0-9][A-Z0-9]?$/.test(code) ? code.slice(0, 3) : "";
+  if (core === "B94") return "pta";
+  if (["K30", "K31", "K34", "K35", "K36", "K40"].includes(core)) return "food";
+  if (/^[EFGH]/.test(core)) return "health";
+  if (core.startsWith("O")) return "youth";
+  if (core.startsWith("X")) return "faith";
+
+  const names = [name, altName ?? ""].map((line) =>
+    line.toUpperCase().replace(/[^A-Z0-9]+/g, " ").trim());
+  const has = (words: RegExp) => names.some((line) => words.test(line));
+  const unknown = !core || core.startsWith("Z");
+  if (unknown || /^[BN]/.test(core)) {
+    const school = /\b(SCHOOLS?|ELEMENTARY|K 12)\b/;
+    const pta = /\b(PTA|PTSA|P T A|P T S A|PARENT TEACHER(?: STUDENT)? (?:ASSOCIATION|ASSN|ORGANIZATION|ORG|GROUP))\b/;
+    if (has(pta) || names.some((line) => school.test(line) && /\b(PTO|P T O)\b/.test(line))) return "pta";
+
+    const support = /\b(BOOSTERS?|FOUNDATION|FOUND|FDN|FNDN|SUPPORT|FRIENDS OF)\b/;
+    if (names.some((line) => school.test(line) && support.test(line))) return "school_support";
+    if (["B11", "B12", "B19", "B82"].includes(core) && has(school)) return "school_support";
+  }
+  if (unknown) {
+    if (has(/\b(FOOD BANKS?|FOOD PANTR(?:Y|IES)|SOUP KITCHENS?)\b/)) return "food";
+    if (has(/\b(FREE CLINIC|COMMUNITY HEALTH CLINIC|MEDICAL CLINIC)\b/)) return "health";
+    if (has(/\b(YOUTH DEVELOPMENT|YOUTH MENTORING|YOUTH CENTERS?)\b/)) return "youth";
+    if (has(/\b(CHURCH|SYNAGOGUE|MOSQUE|CONGREGATION)\b/)) return "faith";
+  }
+  return "other";
+}
+
 export function mapOrg(row: IrsRow): ParquetOrg {
   const ein = row.EIN?.trim() ?? "";
   const name = row.NAME?.trim() ?? "";
@@ -47,16 +78,17 @@ export function mapOrg(row: IrsRow): ParquetOrg {
 
   const codes = Object.fromEntries(rawCodes.map((code) => [code, row[code] ?? null])) as
     Record<(typeof rawCodes)[number], string | null>;
+  const altName = beforeContact(row.SORT_NAME) || null;
 
   return {
     ein,
     name,
-    altName: beforeContact(row.SORT_NAME) || null,
+    altName,
     street: beforeContact(row.STREET),
     city: row.CITY?.trim() ?? "",
     zip: zip5(row.ZIP ?? ""),
     county: null,
-    kind: "other",
+    kind: classifyOrg(name, altName, codes.NTEE_CD),
     STATE: row.STATE,
     zip_raw: row.ZIP ?? null,
     ...codes,
@@ -135,12 +167,27 @@ async function load(dataDir: string, bin: string, output: string) {
     if (readCode !== 0 || writeCode !== 0 || mapped !== input.rows) {
       throw new Error(`DuckDB copied ${mapped} of ${input.rows} IRS records (reader ${readCode}, writer ${writeCode}). The prior Parquet was preserved.`);
     }
-    const [written] = query<{ rows: number }[]>(bin, `SELECT count(*) AS rows FROM read_parquet(${sqlString(pending)})`, "Parquet verification");
-    if (written.rows !== mapped) {
+    const parquet = `read_parquet(${sqlString(pending)})`;
+    const counts = query<{ kind: OrgKind; rows: number }[]>(bin, `
+      SELECT kind, count(*) AS rows FROM ${parquet} GROUP BY kind ORDER BY kind
+    `, "Parquet count verification");
+    const written = counts.reduce((total, entry) => total + entry.rows, 0);
+    if (written !== mapped) {
       throw new Error("Parquet row count differs from the IRS file.");
     }
+    const sample = query<Pick<ParquetOrg, "kind" | "name" | "altName" | "NTEE_CD">[]>(bin, `
+      SELECT kind, name, altName, NTEE_CD FROM ${parquet}
+      ORDER BY hash(ein, 20261205), ein LIMIT 20
+    `, "Parquet kind spot-check");
+    if (sample.some(({ kind, name, altName, NTEE_CD }) => kind !== classifyOrg(name, altName, NTEE_CD))) {
+      throw new Error("A sampled Parquet kind differs from the code rule.");
+    }
     await rename(pending, output);
-    console.log(JSON.stringify({ rows: written.rows, otherStates: input.other_states }));
+    console.log(JSON.stringify({ rows: written, otherStates: input.other_states, counts }));
+    for (const { kind, NTEE_CD } of sample) {
+      const code = NTEE_CD && /^[A-Z0-9]{2,4}$/i.test(NTEE_CD.trim()) ? NTEE_CD.trim() : null;
+      console.log(JSON.stringify({ kind, NTEE_CD: code }));
+    }
   } finally {
     if (reader.exitCode === null) reader.kill();
     if (writer.exitCode === null) writer.kill();
