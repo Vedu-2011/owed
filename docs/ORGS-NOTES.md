@@ -50,3 +50,20 @@ A fixed-seed hash of each EIN selects 20 rows across the whole file. The loader 
 The [public HUD FHA ZIP file and layout](https://apps.hud.gov/pub/chums/file_layouts.html#zip) list ZIP, state, county code, and county name. The [download](https://apps.hud.gov/pub/chums/ZIP.txt) returned a July 3, 2021 HTTP Last-Modified date and contained 64,763 records. The loader uses the five-digit ZIP only when every record for that ZIP in the national file agrees on one California county. Missing ZIPs, cross-state rows, and multiple counties leave `county` null. This is a county lookup for a filing ZIP from a dated public source. HUD warns that ZIPs can cross jurisdictions. [HUD-USPS documentation](https://www.huduser.gov/portal/datasets/usps_crosswalk.html)
 
 The November IRS snapshot has 188,411 records with a county and 16,344 with a null county. Keep both groups in statewide totals.
+
+## Rebuild and check
+
+Use Node with native TypeScript stripping and the local DuckDB CLI 2.0.1. Download the two source files above into the shared `DATA_DIR` using the names shown here.
+
+```sh
+export DATA_DIR="$HOME/Hackathons/_data/owed"
+mkdir -p "$DATA_DIR/raw"
+curl --fail --location --output "$DATA_DIR/raw/eo_ca.csv" https://www.irs.gov/pub/irs-soi/eo_ca.csv
+curl --fail --location --output "$DATA_DIR/raw/hud-fha-zip.txt" https://apps.hud.gov/pub/chums/ZIP.txt
+node pipeline/orgs/load.mts
+npm test -- tests/pipeline/orgs
+```
+
+Set `DUCKDB_BIN` to the CLI's full path when `duckdb` is outside `PATH`. The loader checks the header, row count, distinct EIN count, and state values. DuckDB projects an allowlist before the TypeScript mapping receives each record. `ICO` and the financial amount fields are excluded from that projection. The original download still contains the original IRS fields and stays in the local raw folder.
+
+The output at `$DATA_DIR/parquet/irs_ca_orgs.parquet` contains the eight `Org` fields plus `STATE`, `zip_raw`, and the original IRS codes as text columns. Blank alternate names map to null. An explicit care-of or attention marker and its suffix are dropped from the street and alternate name. The normalized ZIP contains five digits while `zip_raw` retains the value as filed. The loader replaces the output after the full copy and checks complete. Raw and Parquet files stay outside git.

@@ -34,8 +34,8 @@ export function zip5(value: string): string {
 }
 
 function beforeContact(value: string | null | undefined): string {
-  const contact = /(?:^|\s)(?:C\s*\/\s*O|CARE OF|ATTN\.?|ATTENTION)(?=\s|:|$)/i;
-  return (value ?? "").split(contact, 1)[0].trim();
+  const contact = /(?:^|[\s,;])(?:C\s*\/\s*O|CARE OF|ATTN\.?|ATTENTION)(?=\s|:|$)/i;
+  return (value ?? "").split(contact, 1)[0].trim().replace(/[,;]$/, "").trimEnd();
 }
 
 export function classifyOrg(name: string, altName: string | null, ntee: string | null): OrgKind {
@@ -236,7 +236,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     process.exitCode = 1;
   } else {
     const base = resolve(dataDir);
-    const output = process.argv[2] ?? join(base, "parquet", "irs_ca_orgs.parquet");
+    const output = join(base, "parquet", "irs_ca_orgs.parquet");
     await load(base, process.env.DUCKDB_BIN || "duckdb", output).catch((error: unknown) => {
       const message = error instanceof Error ? error.message : "Unknown pipeline failure.";
       console.error(message);
