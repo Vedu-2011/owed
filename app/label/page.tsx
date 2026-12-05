@@ -25,8 +25,10 @@ function phoneUrls(host: string | null): string[] {
 }
 
 export default async function LabelPage() {
-  await connection();
+  // Guard BEFORE connection(): in a production build this throws while prerendering, so /label is a real 404
+  // (status 404, not a streamed 200 page that shows "not found").
   if (!isLabelToolEnabled()) notFound();
+  await connection();
   const host = (await headers()).get("host");
   return <LabelTool phoneUrls={phoneUrls(host)} />;
 }
