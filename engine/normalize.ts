@@ -65,7 +65,7 @@ export function normalizeName<T extends string | null>(original: T) {
 
 export function normalizeZip<T extends string | null>(original: T) {
   const value = original?.trim() ?? "";
-  const zip = /^(\d{5})(?:[ -]*\d{4})?$/.exec(value)?.[1];
+  const zip = /^(\d{5})(?:(?: *- *)? *\d{4})?$/.exec(value)?.[1];
   return { original, key: zip && zip !== "00000" && zip !== "99999" ? zip : null };
 }
 
