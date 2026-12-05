@@ -4,7 +4,7 @@ import { judge } from "../../engine/judge";
 import { createCandidateIndex } from "../../engine/block";
 
 const owner: OwnerInput = {
-  id: "P-FIC", ownerName: "Glimmer Wren Acorn Lantern Guild", ownerCity: "Loamweald",
+  id: "P-FIC", ownerName: "Glimmer Wren Acorn Lantern Kite Guild", ownerCity: "Loamweald",
   ownerZip: "00001", ownerStreet: "14 Starling Way",
 };
 const org: OrganizationInput = {
