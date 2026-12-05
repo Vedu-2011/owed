@@ -1,0 +1,49 @@
+{
+  "org": {
+    "ein": "FIC-028",
+    "name": "Velvet Whistle Foundation",
+    "altName": null,
+    "street": "28 Whistle Way",
+    "city": "Juniper Hollow",
+    "zip": "00028",
+    "county": "Fable County",
+    "kind": "other"
+  },
+  "properties": [
+    {
+      "id": "SAMPLE-0013",
+      "ownerName": "The Velvet Whistle",
+      "ownerStreet": null,
+      "ownerCity": "Juniper Hollow",
+      "ownerZip": "00028",
+      "amount": 3000,
+      "type": "Vendor payment",
+      "holder": "Made-Up Savings Bank",
+      "reportedOn": "2022-02-14",
+      "claimState": "none"
+    }
+  ],
+  "matches": [
+    {
+      "ein": "FIC-028",
+      "propertyId": "SAMPLE-0013",
+      "tier": "cant_tell",
+      "nameScore": 72.4,
+      "addressScore": 100,
+      "why": [
+        "Same ZIP code (00028)",
+        "The state's record has no \"Foundation\" — that word can mean a different group",
+        "Check it yourself on the State Controller's site"
+      ],
+      "aiUsed": false,
+      "checks": {
+        "anchor": false,
+        "notAPerson": true,
+        "orgListed": true
+      }
+    }
+  ],
+  "totalConfirmed": 0,
+  "totalLikely": 0,
+  "fileDate": "2026-12-03"
+}

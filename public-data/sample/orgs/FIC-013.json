@@ -1,0 +1,49 @@
+{
+  "org": {
+    "ein": "FIC-013",
+    "name": "Lanternberry Community Gardens",
+    "altName": null,
+    "street": "13 Berry Path",
+    "city": "Moss Lantern",
+    "zip": "00013",
+    "county": "Pretend County",
+    "kind": "food"
+  },
+  "properties": [
+    {
+      "id": "SAMPLE-0011",
+      "ownerName": "Lanternberry Community Garden",
+      "ownerStreet": null,
+      "ownerCity": "Moss Lantern",
+      "ownerZip": null,
+      "amount": 455.75,
+      "type": "Refund",
+      "holder": "Pretend Power Company",
+      "reportedOn": "2025-03-03",
+      "claimState": "none"
+    }
+  ],
+  "matches": [
+    {
+      "ein": "FIC-013",
+      "propertyId": "SAMPLE-0011",
+      "tier": "likely",
+      "nameScore": 92.3,
+      "addressScore": 30,
+      "why": [
+        "Names are almost the same (\"Garden\" vs \"Gardens\")",
+        "Same city",
+        "No ZIP code to compare, so we can't be sure"
+      ],
+      "aiUsed": false,
+      "checks": {
+        "anchor": false,
+        "notAPerson": true,
+        "orgListed": true
+      }
+    }
+  ],
+  "totalConfirmed": 0,
+  "totalLikely": 455.75,
+  "fileDate": "2026-12-03"
+}
