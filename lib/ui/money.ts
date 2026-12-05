@@ -3,12 +3,17 @@ import type { OrgResult, Tier } from "@/lib/schema";
 
 const toCents = (dollars: number) => Math.round(dollars * 100);
 
-/** Sum of cash amounts for matches in one tier (shares and deposit boxes have no amount and add 0). */
+/**
+ * Money the State still holds, for matches in one tier. Shares and deposit boxes have no amount and add 0.
+ * Property already paid out is not counted (its card still shows the amount).
+ */
 export function tierTotal(result: OrgResult, tier: Tier): number {
   const byId = new Map(result.properties.map((p) => [p.id, p]));
   const cents = result.matches
     .filter((m) => m.tier === tier)
-    .reduce((sum, m) => sum + toCents(byId.get(m.propertyId)?.amount ?? 0), 0);
+    .map((m) => byId.get(m.propertyId))
+    .filter((p) => p !== undefined && p.claimState !== "paid")
+    .reduce((sum, p) => sum + toCents(p?.amount ?? 0), 0);
   return cents / 100;
 }
 

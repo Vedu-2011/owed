@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { SampleNote } from "@/components/sample-note";
-import { readAllOrgs, readIndex } from "@/lib/ui/data";
+import { DATA_SOURCE, readAllOrgs, readIndex } from "@/lib/ui/data";
 import { formatDate, formatDollars, headline } from "@/lib/ui/money";
 import { searchOrgs } from "@/lib/ui/search";
 
@@ -12,15 +12,22 @@ export default function Home({ searchParams }: PageProps<"/">) {
   return (
     <div className="space-y-10">
       <section className="space-y-4">
+        <SampleNote />
         <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl" data-testid="headline">
           <span className="text-emerald-800">{formatDollars(dollars)}</span> found for {orgCount.toLocaleString("en-US")}{" "}
           charities and PTAs
         </h1>
-        <p className="text-lg text-stone-700">
-          California is holding this money for them. We only count matches we are sure about. From the State
-          Controller&apos;s file dated <span className="font-semibold">{formatDate(index.fileDate)}</span>.
-        </p>
-        <SampleNote />
+        {DATA_SOURCE === "sample" ? (
+          <p className="text-lg text-stone-700">
+            Practice numbers from made-up groups, so we can test the site. Practice file dated{" "}
+            <span className="font-semibold">{formatDate(index.fileDate)}</span>.
+          </p>
+        ) : (
+          <p className="text-lg text-stone-700">
+            California is holding this money for them. We only count our strongest matches. From the State
+            Controller&apos;s file dated <span className="font-semibold">{formatDate(index.fileDate)}</span>.
+          </p>
+        )}
       </section>
 
       <section aria-labelledby="search-title" className="space-y-4 rounded-2xl bg-white p-5 shadow-sm sm:p-6">

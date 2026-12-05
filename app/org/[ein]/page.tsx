@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SampleNote } from "@/components/sample-note";
 import type { Match, Property, Tier } from "@/lib/schema";
-import { readIndex, readOrg } from "@/lib/ui/data";
+import { DATA_SOURCE, readIndex, readOrg } from "@/lib/ui/data";
+import { CLAIMIT_URL } from "@/lib/ui/links";
 import { formatDate, formatDollars, tierTotal } from "@/lib/ui/money";
 
 export async function generateStaticParams() {
@@ -19,8 +20,9 @@ export async function generateMetadata({ params }: PageProps<"/org/[ein]">): Pro
 const TIER_ORDER: Tier[] = ["confirmed", "likely", "cant_tell"];
 const TIER_TEXT: Record<Tier, { label: string; title: string; note: string; badge: string }> = {
   confirmed: {
-    label: "Sure match", title: "We are sure this is yours",
-    note: "The name and the address agree.", badge: "bg-emerald-100 text-emerald-900",
+    label: "Strong match", title: "The records match this group",
+    note: "The name and the address agree. The State Controller still checks every claim and decides.",
+    badge: "bg-emerald-100 text-emerald-900",
   },
   likely: {
     label: "Likely match", title: "Probably yours",
@@ -51,6 +53,7 @@ export default async function OrgPage({ params }: PageProps<"/org/[ein]">) {
       <Link href="/" className="inline-block rounded text-emerald-800 underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-emerald-700">
         ← Search again
       </Link>
+      <SampleNote />
       <section className="space-y-3">
         <h1 className="text-3xl font-bold leading-tight sm:text-4xl">{org.name}</h1>
         {org.altName && <p className="text-lg text-stone-700">Also listed as {org.altName}</p>}
@@ -60,15 +63,16 @@ export default async function OrgPage({ params }: PageProps<"/org/[ein]">) {
             <>
               <p className="text-lg">California is holding</p>
               <p className="text-4xl font-bold text-emerald-800">{formatDollars(sure, { cents: true })}</p>
-              <p className="text-lg">for this group that we are sure about.</p>
+              <p className="text-lg">for this group, in our strongest matches.</p>
             </>
           ) : (
-            <p className="text-lg">We have no sure matches for this group. Look at the possible ones below.</p>
+            <p className="text-lg">We have no strong matches for this group. Look at the possible ones below.</p>
           )}
           {likely > 0 && <p className="mt-2 text-base text-stone-700">{sure > 0 ? "Plus" : "There is"} {formatDollars(likely, { cents: true })} that is likely theirs.</p>}
         </div>
-        <p className="text-base text-stone-700">From the State Controller&apos;s file dated {formatDate(fileDate)}.</p>
-        <SampleNote />
+        <p className="text-base text-stone-700">
+          {DATA_SOURCE === "sample" ? "Practice file dated" : "From the State Controller's file dated"} {formatDate(fileDate)}.
+        </p>
       </section>
 
       {TIER_ORDER.map((tier) => {
@@ -92,10 +96,13 @@ export default async function OrgPage({ params }: PageProps<"/org/[ein]">) {
 
       <section className="space-y-3 rounded-2xl bg-white p-5 shadow-sm">
         <h2 className="text-2xl font-bold">How to get this money</h2>
-        <p className="text-lg">Claiming is free. You do it on the State Controller&apos;s own website. We show you each step.</p>
-        <Link href="/claim" className="inline-flex min-h-12 items-center rounded-xl bg-emerald-800 px-6 text-lg font-semibold text-white hover:bg-emerald-900 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">
-          See the 3 steps to claim
-        </Link>
+        <p className="text-lg">
+          Claiming is free. You do it on ClaimIt, the State Controller&apos;s own website. Search for your group&apos;s name
+          there, pick the property IDs shown above, and file the claim.
+        </p>
+        <a href={CLAIMIT_URL} className="inline-flex min-h-12 items-center rounded-xl bg-emerald-800 px-6 text-lg font-semibold text-white hover:bg-emerald-900 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">
+          Claim it free on ClaimIt
+        </a>
       </section>
     </div>
   );
@@ -118,7 +125,8 @@ function PropertyCard({ match, property }: { match: Match; property: Property })
         <dt className="font-semibold text-stone-700">Reported by</dt><dd>{property.holder}</dd>
         <dt className="font-semibold text-stone-700">Reported on</dt><dd>{property.reportedOn ? formatDate(property.reportedOn) : "Not given"}</dd>
         <dt className="font-semibold text-stone-700">Name on the state&apos;s record</dt><dd>{property.ownerName}</dd>
-        <dt className="font-semibold text-stone-700">State&apos;s property ID</dt><dd className="font-mono">{property.id}</dd>
+        <dt className="font-semibold text-stone-700">{DATA_SOURCE === "sample" ? "Property ID (made up)" : "State's property ID"}</dt>
+        <dd className="font-mono">{property.id}</dd>
       </dl>
       {claim && <p className="rounded-lg bg-amber-100 px-3 py-2 text-amber-950">{claim}</p>}
       <div className="rounded-xl bg-stone-100 p-4">

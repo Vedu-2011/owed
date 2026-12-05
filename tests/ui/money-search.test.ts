@@ -44,3 +44,17 @@ describe("data + search", () => {
     expect(searchOrgs(orgs, "zzzz")).toEqual([]);
   });
 });
+
+describe("review fixes", () => {
+  it("paid-out property is not counted as still held", () => {
+    const r = readOrg("FIC-001")!;
+    const paid = { ...r, properties: r.properties.map((p, i) => (i === 0 ? { ...p, claimState: "paid" as const } : p)) };
+    expect(tierTotal(paid, "confirmed")).toBe(Math.round((r.totalConfirmed - (r.properties[0].amount ?? 0)) * 100) / 100);
+    expect(headline([paid]).dollars).toBe(tierTotal(paid, "confirmed"));
+  });
+  it("search understands PTA, PTSA and & short forms both ways", () => {
+    const orgs = readIndex().orgs;
+    expect(searchOrgs(orgs, "Tumbleglass Elementary School PTA").map((o) => o.ein)).toEqual(["FIC-004"]);
+    expect(searchOrgs(orgs, "amber acorn parent teacher student association").map((o) => o.ein)).toEqual(["FIC-009"]);
+  });
+});

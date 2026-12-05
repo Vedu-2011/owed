@@ -48,6 +48,8 @@ describe("contracts: bad objects are rejected", () => {
     ["Match missing checks", MatchSchema, without(match, "checks")],
     ["Match with why as text", MatchSchema, { ...match, why: "same ZIP" }],
     ["OrgResult with bad fileDate", OrgResultSchema, { ...result, fileDate: "Dec 4" }],
+    ["OrgResult with an impossible fileDate", OrgResultSchema, { ...result, fileDate: "2026-02-30" }],
+    ["Property with an impossible reportedOn", PropertySchema, { ...property, reportedOn: "2025-13-01" }],
     ["OrgResult with a bad nested property", OrgResultSchema, { ...result, properties: [{ ...property, id: "" }] }],
   ])("%s", (_name, schema, bad) => {
     expect(schema.safeParse(bad).success).toBe(false);

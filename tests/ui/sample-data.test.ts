@@ -66,8 +66,15 @@ describe("sample data (made up)", () => {
     }
   });
 
-  it("index.json lists every org file", () => {
+  it("index.json lists every org file, with the same name, city, county and kind", () => {
     const index = JSON.parse(fs.readFileSync(path.join(DIR, "index.json"), "utf8"));
     expect(index.orgs.map((o: { ein: string }) => o.ein).sort()).toEqual(results.map((r) => r.org.ein).sort());
+    const byEin = new Map(results.map((r) => [r.org.ein, r.org]));
+    for (const o of index.orgs) {
+      const org = byEin.get(o.ein)!;
+      expect(o).toEqual({ ein: org.ein, name: org.name, city: org.city, county: org.county, kind: org.kind });
+      expect(allowedNames).toContain(o.name);
+      expect(allowedPlaces).toContain(o.city);
+    }
   });
 });

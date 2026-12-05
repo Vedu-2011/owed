@@ -3,14 +3,14 @@
 import fs from "node:fs";
 import path from "node:path";
 import { z } from "zod";
-import { OrgResultSchema, ORG_KINDS, type OrgResult } from "@/lib/schema";
+import { isoDate, OrgResultSchema, ORG_KINDS, type OrgResult } from "@/lib/schema";
 
 export const DATA_SOURCE = process.env.OWED_DATA === "live" ? "live" : "sample";
 const DIR = path.join(process.cwd(), "public-data", DATA_SOURCE);
 
 const IndexSchema = z.object({
   source: z.string(),
-  fileDate: z.string(),
+  fileDate: isoDate,
   orgs: z.array(z.object({
     ein: z.string().min(1), name: z.string().min(1), city: z.string(),
     county: z.string().nullable(), kind: z.enum(ORG_KINDS),

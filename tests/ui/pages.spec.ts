@@ -36,6 +36,12 @@ test("home headline is built by code and search finds a group", async ({ page })
   await page.getByRole("button", { name: "Search" }).click();
   await page.getByRole("link", { name: /Moon Moth PTA/ }).click();
   await expect(page).toHaveURL(/\/org\/FIC-001$/);
-  await expect(page.getByText("State's property ID").first()).toBeVisible();
-  await expect(page.getByRole("link", { name: "See the 3 steps to claim" })).toHaveAttribute("href", "/claim");
+  await expect(page.getByText(/property ID/).first()).toBeVisible();
+  // /claim is built by another lane; until it lands the button goes straight to the State's free ClaimIt site.
+  await expect(page.getByRole("link", { name: "Claim it free on ClaimIt" })).toHaveAttribute("href", "https://claimit.ca.gov/");
+});
+
+test("PTA short form finds the spelled-out group", async ({ page }) => {
+  await page.goto("/?q=Tumbleglass+Elementary+School+PTA");
+  await expect(page.getByRole("link", { name: /Tumbleglass Elementary School Parent Teacher Association/ })).toBeVisible();
 });
