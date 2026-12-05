@@ -1,0 +1,49 @@
+{
+  "org": {
+    "ein": "FIC-029",
+    "name": "Moon-Pebble Pantry",
+    "altName": null,
+    "street": "29 Pebble Road",
+    "city": "Saffron Glen",
+    "zip": "00029",
+    "county": "Pretend County",
+    "kind": "food"
+  },
+  "properties": [
+    {
+      "id": "SAMPLE-0014",
+      "ownerName": "Hearthglow Helpers DBA Moon-Pebble Pantry",
+      "ownerStreet": null,
+      "ownerCity": "Saffron Glen",
+      "ownerZip": "00029",
+      "amount": 210,
+      "type": "Refund",
+      "holder": "Imaginary Payroll Services",
+      "reportedOn": "2024-10-31",
+      "claimState": "none"
+    }
+  ],
+  "matches": [
+    {
+      "ein": "FIC-029",
+      "propertyId": "SAMPLE-0014",
+      "tier": "cant_tell",
+      "nameScore": 58,
+      "addressScore": 100,
+      "why": [
+        "Same ZIP code (00029)",
+        "The state's record names a second group (\"DBA\"), so it may belong to them",
+        "Check it yourself on the State Controller's site"
+      ],
+      "aiUsed": false,
+      "checks": {
+        "anchor": false,
+        "notAPerson": true,
+        "orgListed": true
+      }
+    }
+  ],
+  "totalConfirmed": 0,
+  "totalLikely": 0,
+  "fileDate": "2026-12-03"
+}

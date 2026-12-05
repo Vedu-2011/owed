@@ -1,0 +1,79 @@
+{
+  "org": {
+    "ein": "FIC-001",
+    "name": "Moon Moth PTA",
+    "altName": null,
+    "street": "14 Lantern Way",
+    "city": "Juniper Hollow",
+    "zip": "00001",
+    "county": "Fable County",
+    "kind": "pta"
+  },
+  "properties": [
+    {
+      "id": "SAMPLE-0001",
+      "ownerName": "The Moon Moth Parent Teacher Association",
+      "ownerStreet": null,
+      "ownerCity": "Juniper Hollow",
+      "ownerZip": "00001",
+      "amount": 1840.22,
+      "type": "Uncashed check",
+      "holder": "Made-Up Savings Bank",
+      "reportedOn": "2024-06-30",
+      "claimState": "none"
+    },
+    {
+      "id": "SAMPLE-0002",
+      "ownerName": "Moon Moth PTA",
+      "ownerStreet": null,
+      "ownerCity": "Juniper Hollow",
+      "ownerZip": "00001",
+      "amount": 312,
+      "type": "Refund",
+      "holder": "Pretend Power Company",
+      "reportedOn": "2023-03-15",
+      "claimState": "none"
+    }
+  ],
+  "matches": [
+    {
+      "ein": "FIC-001",
+      "propertyId": "SAMPLE-0001",
+      "tier": "confirmed",
+      "nameScore": 100,
+      "addressScore": 100,
+      "why": [
+        "Same name once \"The\" and \"PTA\" are tidied",
+        "Same ZIP code (00001)",
+        "Same city"
+      ],
+      "aiUsed": false,
+      "checks": {
+        "anchor": true,
+        "notAPerson": true,
+        "orgListed": true
+      }
+    },
+    {
+      "ein": "FIC-001",
+      "propertyId": "SAMPLE-0002",
+      "tier": "confirmed",
+      "nameScore": 100,
+      "addressScore": 100,
+      "why": [
+        "Exactly the same name",
+        "Same ZIP code (00001)",
+        "Same city"
+      ],
+      "aiUsed": false,
+      "checks": {
+        "anchor": true,
+        "notAPerson": true,
+        "orgListed": true
+      }
+    }
+  ],
+  "totalConfirmed": 2152.22,
+  "totalLikely": 0,
+  "fileDate": "2026-12-03"
+}
