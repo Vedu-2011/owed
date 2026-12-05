@@ -1,0 +1,134 @@
+import { execFileSync, spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { afterEach, describe, expect, it } from "vitest";
+import { PropertySchema } from "../../../lib/schema";
+import { assertControllerHeader, controllerColumns, loadController } from "../../../pipeline/load/controller";
+
+type Fixture = Partial<Record<(typeof controllerColumns)[number], string>>;
+
+const duckdb = process.env.DUCKDB_BIN ?? "duckdb";
+const haveDuckDB = spawnSync(duckdb, ["--version"], { stdio: "ignore" }).status === 0;
+const header = controllerColumns.map((column) => `"${column}"`).join(",");
+const tempDirectories: string[] = [];
+
+function testPaths() {
+  const root = mkdtempSync(join(tmpdir(), "owed-controller-"));
+  tempDirectories.push(root);
+  return { csv: join(root, "fixture's.csv"), parquet: join(root, "controller_orgs.parquet") };
+}
+
+function writeCsv(path: string, rows: Fixture[]) {
+  const records = rows.map((row) =>
+    controllerColumns.map((column) => `"${(row[column] ?? "").replaceAll('"', '""')}"`).join(",")
+  );
+  writeFileSync(path, [header, ...records, ""].join("\n"));
+}
+
+afterEach(() => {
+  for (const directory of tempDirectories.splice(0)) {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
+
+it("requires all source columns in the exact order", () => {
+  const { csv } = testPaths();
+  writeFileSync(csv, `\uFEFF${header}\r\n`);
+  expect(() => assertControllerHeader(csv)).not.toThrow();
+  writeFileSync(csv, `${header.replace('"PROPERTY_ID","PROPERTY_TYPE"', '"PROPERTY_TYPE","PROPERTY_ID"')}\n`);
+  expect(() => assertControllerHeader(csv)).toThrow("Unexpected Controller CSV header");
+});
+
+describe.runIf(haveDuckDB || process.env.REQUIRE_CONTROLLER_DUCKDB === "1")("DuckDB Controller load", () => {
+  it("drops people, cuts care-of names, handles odd fields, and counts shared money once", () => {
+    const { csv, parquet } = testPaths();
+    const secondCsv = join(dirname(csv), "part2.csv");
+    writeCsv(csv, [
+      { PROPERTY_ID: "0001", OWNER_NAME: "Tivri Mallowmere", CASH_REPORTED: "500.10" },
+      {
+        PROPERTY_ID: "0002", OWNER_NAME: "Moon Moth PTA, c/o Tivri Mallowmere",
+        OWNER_STREET_1: "C/O Tivri Mallowmere", OWNER_STREET_2: "42 Copper Finch Lane",
+        OWNER_STREET_3: "ATTN Lead Volunteer", OWNER_CITY: "Juniper\nHollow", OWNER_ZIP: "00234-0001",
+        PROPERTY_TYPE: "Uncashed check", HOLDER_NAME: "Velvet Kite Inc., Attn Lead Volunteer",
+        CASH_REPORTED: "680.15", CURRENT_CASH_BALANCE: "620.00",
+        NUMBER_OF_PENDING_CLAIMS: "1", NUMBER_OF_PAID_CLAIMS: "2",
+      },
+      { PROPERTY_ID: "0003", OWNER_NAME: "c/o Tivri Mallowmere, Moon Moth PTA", CASH_REPORTED: "500" },
+      { PROPERTY_ID: "0004", OWNER_NAME: "Tivri Church", CASH_REPORTED: "505" },
+    ]);
+    writeCsv(secondCsv, [
+      {
+        PROPERTY_ID: "0002", OWNER_NAME: "Farnen Mallowmere", CASH_REPORTED: "680.15",
+        CURRENT_CASH_BALANCE: "620.00", NUMBER_OF_PENDING_CLAIMS: "1", NUMBER_OF_PAID_CLAIMS: "2",
+      },
+      {
+        PROPERTY_ID: "0005", OWNER_NAME: 'Glass "Finch" Fndn', OWNER_STREET_1: "Odd street value",
+        OWNER_ZIP: "??", CASH_REPORTED: "unreadable", NUMBER_OF_PENDING_CLAIMS: "-1",
+      },
+      {
+        PROPERTY_ID: "0006", OWNER_NAME: "Copper Comet Inc.", PROPERTY_TYPE: "SC16: MUTUAL FUND SHARES",
+        SHARES_REPORTED: "6", CASH_REPORTED: "0", NUMBER_OF_PENDING_CLAIMS: "0", NUMBER_OF_PAID_CLAIMS: "2",
+      },
+      {
+        PROPERTY_ID: "0007", OWNER_NAME: "Quiet Comet Foundation", OWNER_CITY: "Larkspur Vale",
+        OWNER_ZIP: "00235", OWNER_COUNTRY_CODE: "US", CASH_REPORTED: "600.00",
+        NUMBER_OF_PENDING_CLAIMS: "0", NUMBER_OF_PAID_CLAIMS: "0",
+      },
+      { PROPERTY_ID: "0008", OWNER_NAME: " ", CASH_REPORTED: "" },
+    ]);
+
+    expect(loadController([csv, secondCsv], parquet)).toMatchObject({
+      rows: 9,
+      organizationRows: 4,
+      excludedRows: 5,
+      uniqueProperties: 8,
+      propertiesWithOrganization: 4,
+      propertiesWithoutOrganization: 4,
+      mixedProperties: 1,
+      unreadableCashRows: 2,
+      reportedCashByRow: "3465.40",
+      organizationReportedCashByRow: "1280.15",
+      excludedReportedCashByRow: "2185.25",
+      reportedCashByProperty: "2785.25",
+      organizationReportedCashByProperty: "1280.15",
+      excludedReportedCashByProperty: "1505.10",
+      currentCashByProperty: "620.00",
+    });
+
+    const sql = `SELECT * REPLACE (amount::DOUBLE AS amount)
+      FROM read_parquet('${parquet.replaceAll("'", "''")}') ORDER BY id`;
+    const raw = JSON.parse(execFileSync(duckdb, ["-no-agent", "-json", "-c", sql], { encoding: "utf8" }));
+    const rows = PropertySchema.array().parse(raw);
+    expect(rows).toEqual([
+      {
+        id: "0002", ownerName: "Moon Moth PTA", ownerStreet: "42 Copper Finch Lane",
+        ownerCity: "Juniper Hollow", ownerZip: "00234-0001", amount: 680.15, type: "Uncashed check",
+        holder: "Velvet Kite Inc.", reportedOn: null, claimState: "pending",
+      },
+      {
+        id: "0005", ownerName: 'Glass "Finch" Fndn', ownerStreet: null, ownerCity: null, ownerZip: null,
+        amount: null, type: "", holder: "", reportedOn: null, claimState: "unknown",
+      },
+      {
+        id: "0006", ownerName: "Copper Comet Inc.", ownerStreet: null, ownerCity: null,
+        ownerZip: null, amount: null, type: "SC16: MUTUAL FUND SHARES", holder: "", reportedOn: null, claimState: "paid",
+      },
+      {
+        id: "0007", ownerName: "Quiet Comet Foundation", ownerStreet: null, ownerCity: "Larkspur Vale",
+        ownerZip: "00235", amount: 600, type: "", holder: "", reportedOn: null, claimState: "none",
+      },
+    ]);
+    expect(statSync(parquet).mode & 0o777).toBe(0o600);
+  });
+
+  it("keeps the prior Parquet if a replacement fails to parse", () => {
+    const { csv, parquet } = testPaths();
+    writeCsv(csv, [{ PROPERTY_ID: "0020", OWNER_NAME: "Moon Moth PTA" }]);
+    loadController([csv], parquet);
+    const original = readFileSync(parquet);
+    writeFileSync(csv, `${header}\n"unterminated field\n`);
+    expect(() => loadController([csv], parquet)).toThrow("Raw diagnostics are suppressed");
+    expect(readFileSync(parquet)).toEqual(original);
+  });
+});
