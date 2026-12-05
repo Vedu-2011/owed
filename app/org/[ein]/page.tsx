@@ -56,10 +56,16 @@ export default async function OrgPage({ params }: PageProps<"/org/[ein]">) {
         {org.altName && <p className="text-lg text-stone-700">Also listed as {org.altName}</p>}
         <p className="text-lg text-stone-700">{org.city}{org.county ? `, ${org.county}` : ""}</p>
         <div className="rounded-2xl bg-emerald-50 p-5" data-testid="org-totals">
-          <p className="text-lg">California is holding</p>
-          <p className="text-4xl font-bold text-emerald-800">{formatDollars(sure, { cents: true })}</p>
-          <p className="text-lg">for this group that we are sure about.</p>
-          {likely > 0 && <p className="mt-2 text-base text-stone-700">Plus {formatDollars(likely, { cents: true })} that is likely theirs.</p>}
+          {sure > 0 ? (
+            <>
+              <p className="text-lg">California is holding</p>
+              <p className="text-4xl font-bold text-emerald-800">{formatDollars(sure, { cents: true })}</p>
+              <p className="text-lg">for this group that we are sure about.</p>
+            </>
+          ) : (
+            <p className="text-lg">We have no sure matches for this group. Look at the possible ones below.</p>
+          )}
+          {likely > 0 && <p className="mt-2 text-base text-stone-700">{sure > 0 ? "Plus" : "There is"} {formatDollars(likely, { cents: true })} that is likely theirs.</p>}
         </div>
         <p className="text-base text-stone-700">From the State Controller&apos;s file dated {formatDate(fileDate)}.</p>
         <SampleNote />
@@ -116,7 +122,7 @@ function PropertyCard({ match, property }: { match: Match; property: Property })
       </dl>
       {claim && <p className="rounded-lg bg-amber-100 px-3 py-2 text-amber-950">{claim}</p>}
       <div className="rounded-xl bg-stone-100 p-4">
-        <h3 className="text-base font-bold">Why we think this is you</h3>
+        <h3 className="text-base font-bold">{match.tier === "cant_tell" ? "What we found" : "Why we think this is you"}</h3>
         <ul className="mt-1 list-disc space-y-1 pl-5 text-base">
           {match.why.map((w) => <li key={w}>{w}</li>)}
         </ul>
