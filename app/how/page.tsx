@@ -9,8 +9,7 @@ export const metadata: Metadata = {
 
 export default function HowPage() {
   return (
-    <div className="min-h-dvh bg-slate-100">
-      <main className="mx-auto flex max-w-4xl flex-col gap-6 px-4 py-6 sm:px-6 sm:py-10">
+    <div className="flex flex-col gap-6">
         <header className="space-y-2">
           <h1 className="text-3xl font-bold text-slate-900 sm:text-4xl">How does a computer know two names are the same group?</h1>
           <p className="text-lg text-slate-700">
@@ -20,14 +19,12 @@ export default function HowPage() {
           </p>
         </header>
         <HowMatcher />
-        <footer className="space-y-2 text-sm text-slate-700">
+        <div className="space-y-2 text-[15px] text-[#55605A]">
           <p>
             The computer is careful on purpose. It only says “Confirmed” when the tidied names match exactly AND the ZIP code
             matches. Only Confirmed money counts in Owed&apos;s total.
           </p>
-          <p className="font-semibold">Owed is not the State. Claiming is free on the State Controller&apos;s site. Never pay anyone to claim.</p>
-        </footer>
-      </main>
+        </div>
     </div>
   );
 }

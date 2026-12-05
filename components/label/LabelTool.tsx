@@ -186,8 +186,7 @@ export function LabelTool({ labelKey, phoneUrls = [] }: LabelToolProps) {
   }, [answer, undo]);
 
   return (
-    <div className="min-h-dvh bg-slate-100">
-    <main className="mx-auto flex min-h-dvh max-w-5xl flex-col gap-4 px-3 py-4 sm:px-6 sm:py-8">
+    <div className="flex flex-col gap-4">
       <header className="flex flex-wrap items-baseline justify-between gap-2">
         <h1 className="text-xl font-bold text-slate-900 sm:text-3xl">Are these the same group?</h1>
         {data && (
@@ -206,7 +205,7 @@ export function LabelTool({ labelKey, phoneUrls = [] }: LabelToolProps) {
           aria-valuenow={answered}
           className="h-3 overflow-hidden rounded-full bg-slate-200"
         >
-          <div className="h-full rounded-full bg-sky-600 transition-[width]" style={{ width: `${(answered / Math.max(pairs.length, 1)) * 100}%` }} />
+          <div className="h-full rounded-full bg-[#0E5A3A] transition-[width]" style={{ width: `${(answered / Math.max(pairs.length, 1)) * 100}%` }} />
         </div>
       )}
 
@@ -251,7 +250,7 @@ export function LabelTool({ labelKey, phoneUrls = [] }: LabelToolProps) {
                 aria-disabled={busy}
                 onClick={() => answer(choice.answer)}
                 aria-keyshortcuts={choice.key}
-                className={`min-h-16 rounded-2xl px-4 py-4 text-xl font-bold shadow-sm transition-colors focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-sky-700 aria-disabled:opacity-60 ${choice.tone}`}
+                className={`min-h-16 rounded-2xl px-4 py-4 text-xl font-bold shadow-sm transition-colors focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-[#B45309] aria-disabled:opacity-60 ${choice.tone}`}
               >
                 {choice.text} <span className="ml-1 text-lg font-semibold">({choice.key})</span>
               </button>
@@ -274,7 +273,7 @@ export function LabelTool({ labelKey, phoneUrls = [] }: LabelToolProps) {
             onClick={undo}
             aria-disabled={busy || !last}
             aria-keyshortcuts="U Backspace"
-            className="rounded-xl bg-white px-5 py-3 text-lg font-semibold text-slate-800 shadow-sm hover:bg-slate-50 focus-visible:outline-4 focus-visible:outline-sky-700 aria-disabled:opacity-50"
+            className="rounded-xl bg-white px-5 py-3 text-lg font-semibold text-slate-800 shadow-sm hover:bg-[#F1EEE6] focus-visible:outline-4 focus-visible:outline-[#B45309] aria-disabled:opacity-50"
           >
             Undo (U)
           </button>
@@ -286,17 +285,15 @@ export function LabelTool({ labelKey, phoneUrls = [] }: LabelToolProps) {
         {status}
       </p>
 
-      <footer className="mt-auto space-y-2 text-sm text-slate-600">
+      <div className="space-y-2 text-[15px] text-[#55605A]">
         <p>Keys: 1 = same · 2 = different · 3 = can&apos;t tell · U = undo. Each answer is saved right away; close any time and you&apos;ll pick up where you stopped.</p>
         {phoneUrls.length > 0 && (
-          <p>
+          <p data-testid="phone-links">
             On your phone (same Wi-Fi): <span className="font-mono">{phoneUrls.join("  or  ")}</span>
           </p>
         )}
         <p>This page only works on this computer. It never goes online.</p>
-        <p className="font-semibold">Owed is not the State. Claiming is free on the State Controller&apos;s site. Never pay anyone to claim.</p>
-      </footer>
-    </main>
+      </div>
     </div>
   );
 }
