@@ -56,6 +56,7 @@ export function normalizeName<T extends string | null>(original: T) {
   return {
     original,
     key: [...comparisonTokens, ...tokens.slice(endingStart)].join(" "),
+    legalEndings: tokens.slice(endingStart),
     comparisonKey: comparisonTokens.join(" "),
     tokens: comparisonTokens,
     informativeTokens: [...new Set(comparisonTokens.filter((token) => !genericTokens.has(token)))],
@@ -63,9 +64,22 @@ export function normalizeName<T extends string | null>(original: T) {
   };
 }
 
+type Name = ReturnType<typeof normalizeName>;
+
+export function conflictingLegalEndings(left: Name, right: Name): boolean {
+  return left.legalEndings.length > 0 && right.legalEndings.length > 0
+    && left.legalEndings.join(" ") !== right.legalEndings.join(" ");
+}
+
+export function splitDba(name: Name) {
+  const [primary, trade, ...rest] = name.key.split(/\b(?:dba|d b a|doing business as)\b/);
+  if (!primary?.trim() || !trade?.trim() || rest.length) return null;
+  return { primary: normalizeName(primary), trade: normalizeName(trade) };
+}
+
 export function normalizeZip<T extends string | null>(original: T) {
   const value = original?.trim() ?? "";
-  const zip = /^(\d{5})(?:(?: *- *)? *\d{4})?$/.exec(value)?.[1];
+  const zip = /^(\d{5})(?: *(?:- *)?\d{4})?$/.exec(value)?.[1];
   return { original, key: zip && zip !== "00000" && zip !== "99999" ? zip : null };
 }
 

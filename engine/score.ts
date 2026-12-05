@@ -1,6 +1,8 @@
 import { normalizeOrganization, normalizeOwner } from "./inputs";
 import type { NormalizedOrganization, NormalizedOwner, OrganizationInput, OwnerInput } from "./inputs";
 
+import { conflictingLegalEndings } from "./normalize";
+
 type Name = NormalizedOwner["name"];
 
 function tokenSimilarity(left: readonly string[], right: readonly string[]): number {
@@ -31,7 +33,8 @@ function characterSimilarity(left: string, right: string): number {
 function compareNames(owner: Name, org: Name) {
   const left = owner.comparisonKey;
   const right = org.comparisonKey;
-  const exactName = Boolean(left && left === right);
+  const legalEndingConflict = conflictingLegalEndings(owner, org);
+  const exactName = Boolean(left && left === right && !legalEndingConflict);
   let similarity = 0;
   if (exactName) similarity = 100;
   else if (left && right) {
@@ -41,6 +44,7 @@ function compareNames(owner: Name, org: Name) {
   const informative = new Set(owner.informativeTokens);
   return {
     exactName,
+    legalEndingConflict,
     nameScore: Math.round(similarity * 10) / 10,
     sharedInformativeTokens: org.informativeTokens.filter((token) => informative.has(token)),
   };

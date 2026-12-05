@@ -3,6 +3,7 @@ import { createCandidateIndex } from "./block";
 import type { CandidateIndex } from "./block";
 import { normalizeOwner } from "./inputs";
 import type { NormalizedOrganization, NormalizedOwner, OrganizationInput, OwnerInput } from "./inputs";
+import { conflictingLegalEndings } from "./normalize";
 import { scoreNormalized } from "./score";
 import type { PairScore } from "./score";
 
@@ -20,6 +21,8 @@ const reasonText = {
   zip_conflict: "The ZIP codes differ",
   street_conflict: "The streets differ",
   chapter_conflict: "The chapter or local number differs or is missing",
+  legal_ending_conflict: "The names have different legal endings",
+  verified_trade_name_and_anchor: "The trade name and a strong address detail agree",
   name_conflict: "The names identify different parent-teacher group types",
   unverified_dba: "The trade name needs a verified match",
   status_warning: "The organization has a status warning that needs review",
@@ -30,6 +33,7 @@ export type ReasonCode = keyof typeof reasonText;
 
 export type Candidate = PairScore & {
   ein: Match["ein"];
+  verifiedTradeName: boolean;
   reasonCodes: ReasonCode[];
 };
 
@@ -44,8 +48,9 @@ export interface Decision {
 }
 
 function chapterKey(name: string): string {
-  return [...name.matchAll(/(?:^| )(chapter|local)(?: (?:no|number))?(?: ([0-9]+[a-z]?))?(?= |$)/g)]
-    .map(([, marker, number]) => `${marker} ${number ?? ""}`)
+  return [...name.matchAll(/(?:^| )(chapter|local)(?: (?:no|number))?(?: (\p{Nd}+(?: ?[a-z](?= |$))?|[a-z](?= |$)))?(?= |$)/gu)]
+    .filter(([, marker, identifier]) => marker === "chapter" || /^\p{Nd}/u.test(identifier ?? ""))
+    .map(([, marker, identifier]) => `${marker} ${identifier?.replace(" ", "") ?? ""}`)
     .join("|");
 }
 
@@ -59,34 +64,49 @@ function evaluate(owner: NormalizedOwner, org: NormalizedOrganization): Candidat
   const leftName = owner.name.comparisonKey;
   const rightName = compared.comparisonKey;
   const ownerChapter = chapterKey(leftName);
-  const comparedChapter = chapterKey(rightName);
   const primaryChapter = chapterKey(org.name.comparisonKey);
+  const alternateName = org.altName.comparisonKey;
+  const alternateChapter = /^\p{Nd}+(?: ?[a-z])?$/u.test(alternateName)
+    ? `local ${alternateName.replace(" ", "")}`
+    : chapterKey(alternateName);
   const ownerGroup = schoolGroupType(leftName);
   const comparedGroup = schoolGroupType(rightName);
   const primaryGroup = schoolGroupType(org.name.comparisonKey);
   const dba = /\b(?:dba|d b a|doing business as)\b/;
+  const verifiedTradeName = Boolean(owner.dba
+    && owner.dba.primary.comparisonKey === org.name.comparisonKey
+    && owner.dba.trade.comparisonKey && owner.dba.trade.comparisonKey === alternateName
+    && !conflictingLegalEndings(owner.dba.primary, org.name)
+    && !conflictingLegalEndings(owner.dba.trade, org.altName));
   const reasonCodes: ReasonCode[] = [];
 
   if (!leftName || !rightName) reasonCodes.push("missing_name");
   if (result.cityConflict) reasonCodes.push("city_conflict");
   if (result.zipConflict) reasonCodes.push("zip_conflict");
   if (result.streetConflict) reasonCodes.push("street_conflict");
-  if (ownerChapter !== comparedChapter || (primaryChapter && primaryChapter !== ownerChapter)
-    || (result.nameField === "SORT_NAME" && /^\p{N}+$/u.test(rightName))) {
+  if ((primaryChapter && primaryChapter !== ownerChapter)
+    || (alternateChapter && alternateChapter !== ownerChapter)
+    || (ownerChapter && !primaryChapter && !alternateChapter)) {
     reasonCodes.push("chapter_conflict");
   }
   if (ownerGroup && ((comparedGroup && ownerGroup !== comparedGroup)
     || (primaryGroup && ownerGroup !== primaryGroup))) {
     reasonCodes.push("name_conflict");
   }
-  if (!result.exactName && (dba.test(leftName) || dba.test(rightName))) reasonCodes.push("unverified_dba");
+  if (result.legalEndingConflict && !verifiedTradeName) reasonCodes.push("legal_ending_conflict");
+  if (!result.exactName && !verifiedTradeName && (dba.test(leftName) || dba.test(rightName))) {
+    reasonCodes.push("unverified_dba");
+  }
   if (org.original.statusWarning) reasonCodes.push("status_warning");
   if ((!owner.name.informativeTokens.length || !compared.informativeTokens.length)
     && !(result.sameCity && result.anchor)) {
     reasonCodes.push("generic_name");
   }
 
-  return { ...result, ein: org.original.ein, reasonCodes };
+  const why = verifiedTradeName
+    ? [...result.why, "The recorded trade name matches IRS SORT_NAME"]
+    : result.why;
+  return { ...result, ein: org.original.ein, verifiedTradeName, reasonCodes, why };
 }
 
 function decision(
@@ -125,17 +145,20 @@ export function decide(
     return decision(property.id, "cant_tell", null, candidates, null, reasons);
   }
 
-  // A duplicate exact name in the same city remains unresolved when its address differs.
+  // An exact-name peer can remain plausible despite a changed address or status warning.
   const competing = candidates.find((candidate) => candidate !== best && (
     !candidate.reasonCodes.length
-    || (best.exactName && best.sameCity && candidate.exactName && candidate.sameCity
-      && candidate.reasonCodes.every((code) => code === "zip_conflict" || code === "street_conflict"))
+    || ((candidate.exactName || candidate.verifiedTradeName) && (candidate.sameCity || candidate.anchor)
+      && candidate.reasonCodes.every((code) => (
+        code === "zip_conflict" || code === "street_conflict" || code === "status_warning"
+      )))
   ));
   const margin = competing ? Math.round((best.nameScore - competing.nameScore) * 10) / 10 : null;
   const reasons = [...best.reasonCodes];
   if (margin !== null && margin < 10) reasons.push("ambiguous");
-  if (!reasons.length && best.exactName && best.anchor) {
-    return decision(property.id, "confirmed", best, candidates, margin, ["exact_name_and_anchor"]);
+  if (!reasons.length && best.anchor && (best.exactName || best.verifiedTradeName)) {
+    const confirmation = best.exactName ? "exact_name_and_anchor" : "verified_trade_name_and_anchor";
+    return decision(property.id, "confirmed", best, candidates, margin, [confirmation]);
   }
   if (!reasons.length && best.nameScore >= 80 && best.sameCity && best.sharedInformativeTokens.length > 0) {
     return decision(property.id, "likely", best, candidates, margin, ["strong_name_and_city"]);

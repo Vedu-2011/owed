@@ -1,5 +1,5 @@
 import type { Org, Property } from "../lib/schema";
-import { normalize, normalizeName } from "./normalize";
+import { normalize, normalizeName, splitDba } from "./normalize";
 
 export type OwnerInput = Pick<Property, "id" | "ownerName" | "ownerCity" | "ownerZip" | "ownerStreet">;
 
@@ -8,15 +8,13 @@ export type OrganizationInput = Pick<Org, "ein" | "name" | "altName" | "city" | 
 };
 
 export function normalizeOwner<T extends OwnerInput>(original: T) {
-  return {
-    original,
-    ...normalize({
-      name: original.ownerName,
-      city: original.ownerCity,
-      zip: original.ownerZip,
-      street: original.ownerStreet,
-    }),
-  };
+  const normalized = normalize({
+    name: original.ownerName,
+    city: original.ownerCity,
+    zip: original.ownerZip,
+    street: original.ownerStreet,
+  });
+  return { original, ...normalized, dba: splitDba(normalized.name) };
 }
 
 export function normalizeOrganization<T extends OrganizationInput>(original: T) {

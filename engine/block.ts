@@ -15,6 +15,7 @@ export function createCandidateIndex(organizations: readonly OrganizationInput[]
   const normalized = organizations.map(normalizeOrganization);
   const byZip = new Map<string, number[]>();
   const byCityToken = new Map<string, number[]>();
+  const byStreetName = new Map<string, number[]>();
   const byCityStreet = new Map<string, number[]>();
   const generic = new Set<number>();
 
@@ -23,6 +24,13 @@ export function createCandidateIndex(organizations: readonly OrganizationInput[]
     if (tokens.size === 0) generic.add(position);
 
     if (org.zip.key) add(byZip, org.zip.key, position);
+    if (org.street.key) {
+      for (const name of [org.name, org.altName]) {
+        if (name.informativeTokens.length) {
+          add(byStreetName, addressKey(org.street.key, name.comparisonKey), position);
+        }
+      }
+    }
     if (!org.city.key) return;
     if (org.street.key) add(byCityStreet, addressKey(org.city.key, org.street.key), position);
     for (const token of tokens) add(byCityToken, addressKey(org.city.key, token), position);
@@ -46,6 +54,15 @@ export function createCandidateIndex(organizations: readonly OrganizationInput[]
         if (owner.street.key) {
           for (const position of byCityStreet.get(addressKey(city, owner.street.key)) ?? []) {
             if (ownerGeneric || generic.has(position)) positions.add(position);
+          }
+        }
+      }
+      // An informative exact name and matching street can anchor an otherwise incomplete address.
+      if (owner.street.key && !ownerGeneric) {
+        for (const name of [owner.name, owner.dba?.primary]) {
+          if (!name?.informativeTokens.length) continue;
+          for (const position of byStreetName.get(addressKey(owner.street.key, name.comparisonKey)) ?? []) {
+            if (!city || !normalized[position].city.key) positions.add(position);
           }
         }
       }

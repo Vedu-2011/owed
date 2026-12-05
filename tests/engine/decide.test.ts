@@ -79,3 +79,60 @@ test("keeps contradictory streets visible even when name, ZIP and city agree", (
 test("judge throws while AI is disabled", () => {
   expect(judge).toThrow("AI not enabled");
 });
+
+test.each(["Local 42", "42"])("reads the subordinate identifier %s even when NAME wins", (altName) => {
+  const result = decide(owner, [{ ...org, altName }]);
+  expect(result).toMatchObject({ tier: "cant_tell", best: { nameField: "NAME", nameScore: 100 } });
+  expect(result.reasonCodes).toContain("chapter_conflict");
+});
+
+test("keeps a hyphenated chapter suffix in conflict checks", () => {
+  const name = "Glimmer Wren Acorn Lantern Kite Guild Jubilee Meadow Rose Bell Orchard";
+  const result = decide({ ...owner, ownerName: `${name} Chapter 123-A` }, [
+    { ...org, name: `${name} Chapter 123-B` },
+  ]);
+  expect(result.tier).toBe("cant_tell");
+  expect(result.best?.nameScore).toBeGreaterThanOrEqual(80);
+  expect(result.reasonCodes).toContain("chapter_conflict");
+});
+
+test("an ordinary use of Local leaves the trade name eligible", () => {
+  const result = decide(owner, [{ ...org, name: "Local Sootberry Society", altName: owner.ownerName }]);
+  expect(result.tier).toBe("confirmed");
+});
+
+test("a status warning leaves otherwise identical identities unresolved", () => {
+  const result = decide(owner, [org, { ...org, ein: "FIC-WARNING", statusWarning: true }]);
+  expect(result).toMatchObject({ tier: "cant_tell", margin: 0, reasonCodes: ["ambiguous"] });
+});
+
+test("explicitly different legal endings are a conflict even with a 100 similarity score", () => {
+  const result = decide({ ...owner, ownerName: `${owner.ownerName} Corp.` }, [
+    { ...org, name: `${org.name} Ltd.` },
+  ]);
+  expect(result).toMatchObject({
+    tier: "cant_tell",
+    best: { nameScore: 100, exactName: false },
+    reasonCodes: ["legal_ending_conflict"],
+  });
+});
+
+test("an exact informative name and street can match with missing city and ZIP", () => {
+  const result = decide({ ...owner, ownerCity: null, ownerZip: null }, [org]);
+  expect(result).toMatchObject({ tier: "confirmed", best: { addressScore: 70 } });
+});
+
+test("the trade name needs exact evidence in both IRS fields", () => {
+  const namedOwner = { ...owner, ownerName: `${owner.ownerName} DBA Moon-Pebble Pantry` };
+  const unverified = decide(namedOwner, [org]);
+  expect(unverified.tier).toBe("cant_tell");
+  expect(unverified.reasonCodes).toContain("unverified_dba");
+
+  const result = decide(namedOwner, [{ ...org, altName: "Moon-Pebble Pantry" }]);
+  expect(result).toMatchObject({
+    tier: "confirmed",
+    reasonCodes: ["verified_trade_name_and_anchor"],
+  });
+  expect(result.best?.nameScore).toBeLessThan(100);
+  expect(explain(result)).toContain("The recorded trade name matches IRS SORT_NAME");
+});
