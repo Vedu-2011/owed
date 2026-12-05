@@ -20,7 +20,7 @@ function MainLink() {
   return (
     <a
       href={CLAIMIT_HOME.href}
-      className={`flex min-h-12 w-full items-center justify-center rounded-xl bg-[#0E5A3A] px-6 py-3 text-center text-lg font-semibold text-white hover:bg-[#0B4A30] sm:w-auto ${FOCUS}`}
+      className={`flex min-h-12 w-full items-center justify-center rounded-xl bg-[#0E5A3A] px-6 py-3 text-center text-lg font-semibold text-white hover:bg-[#0B4A30] sm:w-auto sm:self-start ${FOCUS}`}
     >
       {CLAIMIT_HOME.label}
     </a>
@@ -116,7 +116,7 @@ function Sources() {
           <li key={s.href}>
             <a
               href={s.href}
-              className={`rounded underline decoration-2 underline-offset-4 text-[#0E5A3A] hover:text-[#0B4A30] ${FOCUS}`}
+              className={`inline-flex min-h-11 items-center rounded underline decoration-2 underline-offset-4 text-[#0E5A3A] hover:text-[#0B4A30] ${FOCUS}`}
             >
               {s.label}
             </a>
@@ -129,7 +129,7 @@ function Sources() {
 
 export function ClaimGuide() {
   return (
-    <div className="min-h-full flex-1 bg-[#FBF8F2] text-[#1C2420]">
+    <div className="min-h-full flex-1 bg-[#FBF8F2] font-sans text-[#1C2420]">
       <main className="mx-auto flex w-full max-w-3xl flex-col gap-10 px-4 py-10 text-[17px] leading-relaxed sm:px-8 sm:py-14 xl:max-w-4xl xl:text-[19px]">
         <header className="flex flex-col gap-4">
           <h1 className="text-[30px] font-semibold leading-tight sm:text-4xl xl:text-5xl">
