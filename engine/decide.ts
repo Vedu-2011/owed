@@ -47,10 +47,12 @@ export interface Decision {
   why: string[];
 }
 
-function chapterKey(name: string): string {
-  return [...name.matchAll(/(?:^| )(chapter|local)(?: (?:no|number))?(?: (\p{Nd}+(?: ?[a-z](?= |$))?|[a-z](?= |$)))?(?= |$)/gu)]
+function chapterKey(rawName: string | null): string {
+  const name = (rawName ?? "").normalize("NFKC").toLowerCase();
+  const markers = /\b(chapter|local)\b(?:[\s.#:-]*(?:no\.?|number)\b)?(?:[\s.#:-]*(\p{Nd}[\p{L}\p{N}]*(?:[‐‑–—-][\p{L}\p{N}]+)*|[a-z](?![\p{L}\p{N}]))(?![\p{L}\p{N}]))?/gu;
+  return [...name.matchAll(markers)]
     .filter(([, marker, identifier]) => marker === "chapter" || /^\p{Nd}/u.test(identifier ?? ""))
-    .map(([, marker, identifier]) => `${marker} ${identifier?.replace(" ", "") ?? ""}`)
+    .map(([, marker, identifier]) => `${marker} ${identifier?.replace(/[‐‑–—]/g, "-") ?? ""}`)
     .join("|");
 }
 
@@ -63,12 +65,12 @@ function evaluate(owner: NormalizedOwner, org: NormalizedOrganization): Candidat
   const compared = result.nameField === "NAME" ? org.name : org.altName;
   const leftName = owner.name.comparisonKey;
   const rightName = compared.comparisonKey;
-  const ownerChapter = chapterKey(leftName);
-  const primaryChapter = chapterKey(org.name.comparisonKey);
+  const ownerChapter = chapterKey(owner.name.original);
+  const primaryChapter = chapterKey(org.name.original);
   const alternateName = org.altName.comparisonKey;
   const alternateChapter = /^\p{Nd}+(?: ?[a-z])?$/u.test(alternateName)
     ? `local ${alternateName.replace(" ", "")}`
-    : chapterKey(alternateName);
+    : chapterKey(org.altName.original);
   const ownerGroup = schoolGroupType(leftName);
   const comparedGroup = schoolGroupType(rightName);
   const primaryGroup = schoolGroupType(org.name.comparisonKey);
@@ -93,7 +95,9 @@ function evaluate(owner: NormalizedOwner, org: NormalizedOrganization): Candidat
     || (primaryGroup && ownerGroup !== primaryGroup))) {
     reasonCodes.push("name_conflict");
   }
-  if (result.legalEndingConflict && !verifiedTradeName) reasonCodes.push("legal_ending_conflict");
+  const legalEndingConflict = result.legalEndingConflict || [org.name, org.altName].some((name) =>
+    name.comparisonKey === leftName && conflictingLegalEndings(owner.name, name));
+  if (legalEndingConflict && !verifiedTradeName) reasonCodes.push("legal_ending_conflict");
   if (!result.exactName && !verifiedTradeName && (dba.test(leftName) || dba.test(rightName))) {
     reasonCodes.push("unverified_dba");
   }

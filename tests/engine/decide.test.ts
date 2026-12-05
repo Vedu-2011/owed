@@ -88,8 +88,8 @@ test.each(["Local 42", "42"])("reads the subordinate identifier %s even when NAM
 
 test("keeps a hyphenated chapter suffix in conflict checks", () => {
   const name = "Glimmer Wren Acorn Lantern Kite Guild Jubilee Meadow Rose Bell Orchard";
-  const result = decide({ ...owner, ownerName: `${name} Chapter 123-A` }, [
-    { ...org, name: `${name} Chapter 123-B` },
+  const result = decide({ ...owner, ownerName: `${name} Chapter 123-AB` }, [
+    { ...org, name: `${name} Chapter 123-BC` },
   ]);
   expect(result.tier).toBe("cant_tell");
   expect(result.best?.nameScore).toBeGreaterThanOrEqual(80);
@@ -108,11 +108,11 @@ test("a status warning leaves otherwise identical identities unresolved", () => 
 
 test("explicitly different legal endings are a conflict even with a 100 similarity score", () => {
   const result = decide({ ...owner, ownerName: `${owner.ownerName} Corp.` }, [
-    { ...org, name: `${org.name} Ltd.` },
+    { ...org, name: `${org.name} Ltd.`, altName: org.name },
   ]);
   expect(result).toMatchObject({
     tier: "cant_tell",
-    best: { nameScore: 100, exactName: false },
+    best: { nameScore: 100, nameField: "SORT_NAME" },
     reasonCodes: ["legal_ending_conflict"],
   });
 });
