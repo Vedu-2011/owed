@@ -9,7 +9,7 @@ const owner = (fields: Partial<OwnerInput> = {}): OwnerInput => ({
 
 const org = (ein: string, fields: Partial<OrganizationInput> = {}): OrganizationInput => ({
   ein, name: "Copper Wren", altName: null, city: "Birchmere",
-  zip: "00002", street: null, ...fields,
+  zip: "00002", street: "", ...fields,
 });
 
 test("retains every ZIP or city-plus-token competitor, including SORT_NAME", () => {
@@ -18,7 +18,7 @@ test("retains every ZIP or city-plus-token competitor, including SORT_NAME", () 
     org("FIC-2", { altName: "The Tinsel Fellowship" }),
     org("FIC-3", { name: "Tinsel Goose", zip: "00001" }),
     org("FIC-4", { name: "Tinsel Goose", city: "Loamweald" }),
-    org("FIC-5", { name: "Tumbleweft School", zip: null }),
+    org("FIC-5", { name: "Tumbleweft School", zip: "" }),
   ]);
   expect(block(owner(), index).map((candidate) => candidate.original.ein))
     .toEqual(["FIC-1", "FIC-2", "FIC-3"]);

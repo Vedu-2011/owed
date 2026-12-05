@@ -1,22 +1,11 @@
+import type { Org, Property } from "../lib/schema";
 import { normalize, normalizeName } from "./normalize";
 
-export interface OwnerInput {
-  id: string;
-  ownerName: string;
-  ownerCity: string | null;
-  ownerZip: string | null;
-  ownerStreet: string | null;
-}
+export type OwnerInput = Pick<Property, "id" | "ownerName" | "ownerCity" | "ownerZip" | "ownerStreet">;
 
-export interface OrganizationInput {
-  ein: string;
-  name: string;
-  altName: string | null;
-  city: string | null;
-  zip: string | null;
-  street: string | null;
+export type OrganizationInput = Pick<Org, "ein" | "name" | "altName" | "city" | "zip" | "street"> & {
   statusWarning?: boolean;
-}
+};
 
 export function normalizeOwner<T extends OwnerInput>(original: T) {
   return {

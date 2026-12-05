@@ -32,10 +32,10 @@ test("independently compares both IRS names and explains the one that won", () =
 
 test("scores address fields only when both are usable and counts ZIP and street once", () => {
   expect(score(owner, org).addressScore).toBe(100);
-  expect(score(owner, { ...org, zip: null, city: null }).addressScore).toBe(70);
-  expect(score(owner, { ...org, street: null, city: null }).addressScore).toBe(70);
-  expect(score(owner, { ...org, zip: null, street: null }).addressScore).toBe(30);
-  expect(score(owner, { ...org, zip: null, street: null, city: null }).addressScore).toBe(0);
+  expect(score(owner, { ...org, zip: "", city: "" }).addressScore).toBe(70);
+  expect(score(owner, { ...org, street: "", city: "" }).addressScore).toBe(70);
+  expect(score(owner, { ...org, zip: "", street: "" }).addressScore).toBe(30);
+  expect(score(owner, { ...org, zip: "", street: "", city: "" }).addressScore).toBe(0);
 });
 
 test("never counts missing names as an exact match", () => {
