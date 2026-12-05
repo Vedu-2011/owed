@@ -47,7 +47,7 @@ No purple, no gradients, no dark mode on day 1.
 ## The three tiers (color is never the only signal: always the word, plus a shape)
 | Tier | Chip | Words under it |
 |---|---|---|
-| Confirmed | `--green-tint` bg, ✓ icon, "Confirmed" | "Same name and same address. Counted in our total." |
+| Confirmed | `--green-tint` bg, ✓ icon, "Confirmed" | The match's own reasons from code (e.g. "Same name · same ZIP"), then "Counted in our total." Never claim a street match the record doesn't have. |
 | Likely | `--amber-tint` bg, ≈ icon, "Likely" | "Very close name, same city. Check it before you claim." |
 | Can't tell | `--gray-tint` bg, ? icon, "Can't tell" | "Could be yours. Look it up yourself on the State's site." |
 Chips are pills (radius 999 px), 15 px semibold text, icon `aria-hidden`, the word is the label.

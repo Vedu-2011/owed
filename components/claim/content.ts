@@ -30,12 +30,13 @@ export const STEPS: readonly ClaimStep[] = [
     body: [
       "Go to ClaimIt, the State's site, and type your group's name.",
       "Add your city or ZIP code to make the list shorter.",
-      "Click CLAIM next to each item that belongs to your group.",
+      "Click CLAIM next to each item that belongs to your group. Then click CONTINUE TO FILE CLAIM.",
     ],
   },
   {
     title: "File the claim",
     body: [
+      "Check that only your group's items are picked, then click FILE CLAIM.",
       "Pick the claim type “Business.”",
       "Type in your group's name and the address where it gets mail today. The check is mailed there.",
       "Sign online and send it. Write down your claim number.",
@@ -55,7 +56,7 @@ export const NEEDS: readonly string[] = [
   "A person who is allowed to sign for your group, like an officer.",
   "That person's photo ID, like a driver's license.",
   "Papers that show this person can sign for the group, like a board resolution or the group's latest Statement of Information from the Secretary of State.",
-  "Your group's tax ID number (EIN) and the IRS letter that gave it to you. Tax returns and W-9 forms don't count for this.",
+  "Proof of your group's tax ID number (EIN), like the IRS letter that gave it to you. Tax returns and W-9 forms don't count for this.",
   "Proof of your group's address today, like a utility bill or a bank statement.",
   "Proof that your group used the address the State has on file. If you moved, that is your old address.",
 ];
@@ -65,7 +66,7 @@ export const NEEDS_NOTE =
 
 export const GOOD_TO_KNOW: readonly string[] = [
   "There is no deadline. You can claim at any time.",
-  "The State can take up to 180 days to decide. The money comes as a check in the mail.",
+  "Once the State has all your papers, it can take up to 180 days to decide. The money comes as a check in the mail.",
   "Having the same name is not enough. Different groups can share a name, so the State asks for proof.",
   "Some companies offer to claim it for you and keep part of the money. You don't need them.",
 ];

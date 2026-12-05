@@ -5,8 +5,8 @@ Our own words throughout. If a page could not be read, it says so.
 
 ## The short version (what /claim says)
 1. **Find it.** Search the organization's name on the State's site, ClaimIt. Add the city or ZIP to narrow it. Click
-   CLAIM next to each item that is yours. [CI-SEARCH]
-2. **File the claim online.** Pick the claim type "Business" and type in the organization's details and its current
+   CLAIM next to each item that is yours, then CONTINUE TO FILE CLAIM. [CI-SEARCH]
+2. **File the claim online.** Check the list of picked items and click FILE CLAIM. Pick the claim type "Business" and type in the organization's details and its current
    mailing address (the check is mailed there). Sign online and submit. You get a claim number. [CI-SUBMIT]
 3. **Send the papers.** The State emails you; the attached claim form lists exactly which papers your claim needs.
    Upload them on ClaimIt or mail them. Then check the status online with your claim number. [CI-DOCS] [CI-TRACK]
@@ -34,8 +34,9 @@ State's older business guide (marked "REV 1/11/2018"), which is no longer at its
 - Proof the signer is an officer, for example a corporate resolution or the latest Statement of Information filed with
   the Secretary of State. If an officer gave an employee signing power: a letter of authorization, bylaws, a resolution
   or board minutes, plus proof the person who gave it is an officer. [BIZ-PDF item 3]
-- Proof of the organization's EIN, such as the IRS letter that assigned it. Tax returns, W-9s and the SS-4
-  application are not accepted for this. [BIZ-PDF item 9 and its footnote]
+- Proof of the organization's EIN, such as the IRS letter that assigned it, the IRS online assignment confirmation,
+  or a received 1098 or 1099 tax statement. Tax returns, W-9s and the SS-4 application are not accepted for this.
+  [BIZ-PDF item 9 and its footnote]
 - Proof the organization gets mail at its current address (for example a business license, a utility bill or a bank
   statement). [BIZ-PDF item 10]
 - Proof the organization used the address the State has on file for the money. [BIZ-PDF item 11]
@@ -58,7 +59,8 @@ State's older business guide (marked "REV 1/11/2018"), which is no longer at its
 
 ## How long it takes
 - The law gives the State up to 180 days after a claim is filed to decide. [LAW §1540(b)]
-- ClaimIt says business claims are usually done within 180 days, and simple cash claims by owners can take 30 to
+- ClaimIt counts the 180 days from when the State receives a *complete* claim package (online claim plus all
+  papers), not from when you get a claim number. It says business claims are usually done within 180 days, and simple cash claims by owners can take 30 to
   60 days. [CI-FAQ]
 - You can check the claim's status online at any time with the claim number. [CI-TRACK]
 - The money comes as a paper check mailed to the address on the claim; there is no direct deposit. [CI-FAQ]

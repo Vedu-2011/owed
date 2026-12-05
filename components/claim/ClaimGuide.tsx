@@ -40,7 +40,7 @@ function SafetyPanel() {
 
 function Steps() {
   return (
-    <ol className="flex flex-col gap-4" aria-label="Three steps">
+    <ol role="list" className="flex flex-col gap-4" aria-label="Three steps">
       {STEPS.map((step, i) => (
         <li key={step.title} className={`${CARD} flex gap-4`}>
           <span
@@ -54,7 +54,7 @@ function Steps() {
               <span className="sr-only">Step {i + 1}: </span>
               {step.title}
             </h3>
-            <ul className="mt-2 flex flex-col gap-1.5">
+            <ul role="list" className="mt-2 flex flex-col gap-1.5">
               {step.body.map((line) => (
                 <li key={line}>{line}</li>
               ))}
@@ -90,7 +90,7 @@ function GoodToKnow() {
       <h2 id="good-to-know" className="text-2xl font-semibold sm:text-3xl">
         Good to know
       </h2>
-      <ul className="flex flex-col gap-3">
+      <ul role="list" className="flex flex-col gap-3">
         {GOOD_TO_KNOW.map((item) => (
           <li key={item} className="rounded-xl bg-[#ECEAE4] p-4 text-[#1C2420]">
             {item}
@@ -111,7 +111,7 @@ function Sources() {
         We read these State pages on {CHECKED_ON}. If the State&apos;s site says something different, follow the
         State.
       </p>
-      <ul className="flex flex-col gap-2">
+      <ul role="list" className="flex flex-col gap-2">
         {SOURCES.map((s) => (
           <li key={s.href}>
             <a
