@@ -1,7 +1,7 @@
 import { execFileSync, spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { once } from "node:events";
-import { mkdir, rename } from "node:fs/promises";
+import { mkdir, readFile, rename } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { createInterface } from "node:readline";
 import { Readable } from "node:stream";
@@ -69,7 +69,31 @@ export function classifyOrg(name: string, altName: string | null, ntee: string |
   return "other";
 }
 
-export function mapOrg(row: IrsRow): ParquetOrg {
+export function parseHudCounties(text: string): ReadonlyMap<string, string> {
+  const rowsByZip = new Map<string, Set<string>>();
+  for (const record of text.trimEnd().split(/\r?\n/)) {
+    const line = record.trimEnd();
+    const zip = line.slice(4, 9);
+    const state = line.slice(30, 32);
+    const code = line.slice(32, 35);
+    const name = line.slice(35, 50).trim();
+    if (line.length !== 51 || !/^\d{9}$/.test(line.slice(4, 13)) ||
+        !/^[A-Z]{2}$/.test(state) || !/^\d{3}$/.test(code) || !name) {
+      throw new Error("Unexpected fixed-width HUD ZIP file record.");
+    }
+    const counties = rowsByZip.get(zip) ?? new Set<string>();
+    counties.add(`${state}${code}${name}`);
+    rowsByZip.set(zip, counties);
+  }
+  const result = new Map<string, string>();
+  for (const [zip, counties] of rowsByZip) {
+    const [county] = counties;
+    if (counties.size === 1 && county.startsWith("CA")) result.set(zip, county.slice(5));
+  }
+  return result;
+}
+
+export function mapOrg(row: IrsRow, counties: ReadonlyMap<string, string>): ParquetOrg {
   const ein = row.EIN?.trim() ?? "";
   const name = row.NAME?.trim() ?? "";
   if (row.STATE !== "CA" || !/^\d{9}$/.test(ein) || !name) {
@@ -79,6 +103,7 @@ export function mapOrg(row: IrsRow): ParquetOrg {
   const codes = Object.fromEntries(rawCodes.map((code) => [code, row[code] ?? null])) as
     Record<(typeof rawCodes)[number], string | null>;
   const altName = beforeContact(row.SORT_NAME) || null;
+  const zip = zip5(row.ZIP ?? "");
 
   return {
     ein,
@@ -86,8 +111,8 @@ export function mapOrg(row: IrsRow): ParquetOrg {
     altName,
     street: beforeContact(row.STREET),
     city: row.CITY?.trim() ?? "",
-    zip: zip5(row.ZIP ?? ""),
-    county: null,
+    zip,
+    county: counties.get(zip) ?? null,
     kind: classifyOrg(name, altName, codes.NTEE_CD),
     STATE: row.STATE,
     zip_raw: row.ZIP ?? null,
@@ -114,6 +139,7 @@ function query<T>(bin: string, sql: string, stage: string): T {
 
 async function load(dataDir: string, bin: string, output: string) {
   const csv = join(dataDir, "raw", "eo_ca.csv");
+  const counties = parseHudCounties(await readFile(join(dataDir, "raw", "hud-fha-zip.txt"), "latin1"));
   const source = `read_csv(${sqlString(csv)}, header = true, delim = ',', quote = '"', escape = '"',
     all_varchar = true, strict_mode = true)`;
   const columns = query<{ column_name: string }[]>(bin, `DESCRIBE SELECT * FROM ${source}`, "header validation");
@@ -154,7 +180,7 @@ async function load(dataDir: string, bin: string, output: string) {
         throw new Error("DuckDB returned an invalid projected IRS record.");
       }
       mapped += 1;
-      yield JSON.stringify(mapOrg(row)) + "\n";
+      yield JSON.stringify(mapOrg(row, counties)) + "\n";
     }
   }
 
@@ -182,8 +208,17 @@ async function load(dataDir: string, bin: string, output: string) {
     if (sample.some(({ kind, name, altName, NTEE_CD }) => kind !== classifyOrg(name, altName, NTEE_CD))) {
       throw new Error("A sampled Parquet kind differs from the code rule.");
     }
+    const [coverage] = query<{ county_matched: number }[]>(bin, `
+      SELECT count(county) AS county_matched FROM ${parquet}
+    `, "Parquet county coverage");
     await rename(pending, output);
-    console.log(JSON.stringify({ rows: written, otherStates: input.other_states, counts }));
+    console.log(JSON.stringify({
+      rows: written,
+      otherStates: input.other_states,
+      countyMatched: coverage.county_matched,
+      countyUnknown: written - coverage.county_matched,
+      counts,
+    }));
     for (const { kind, NTEE_CD } of sample) {
       const code = NTEE_CD && /^[A-Z0-9]{2,4}$/i.test(NTEE_CD.trim()) ? NTEE_CD.trim() : null;
       console.log(JSON.stringify({ kind, NTEE_CD: code }));
