@@ -7,6 +7,9 @@ import { networkInterfaces } from "node:os";
 import { LabelTool } from "@/components/label/LabelTool";
 import { isLabelToolEnabled } from "@/components/label/guard";
 
+// Local tool that reads files on every visit: a blocking (non-prerendered) route is what we want.
+export const instant = false;
+
 export const metadata: Metadata = {
   title: "Label pairs (local only) · Owed",
   robots: { index: false, follow: false },

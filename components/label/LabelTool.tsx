@@ -14,8 +14,8 @@ import {
 const API = "/label/api";
 
 const CHOICES: ReadonlyArray<{ answer: Answer; key: string; text: string; tone: string }> = [
-  { answer: "same", key: "1", text: "Same group", tone: "bg-emerald-600 hover:bg-emerald-700 text-white" },
-  { answer: "different", key: "2", text: "Different", tone: "bg-rose-600 hover:bg-rose-700 text-white" },
+  { answer: "same", key: "1", text: "Same group", tone: "bg-emerald-700 hover:bg-emerald-800 text-white" },
+  { answer: "different", key: "2", text: "Different", tone: "bg-rose-700 hover:bg-rose-800 text-white" },
   { answer: "cant_tell", key: "3", text: "Can't tell", tone: "bg-amber-400 hover:bg-amber-500 text-amber-950" },
 ];
 
@@ -152,7 +152,8 @@ export function LabelTool({ phoneUrls = [] }: { phoneUrls?: string[] }) {
   }, [answer, undo]);
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-5xl flex-col gap-4 bg-slate-100 px-3 py-4 sm:px-6 sm:py-8">
+    <div className="min-h-dvh bg-slate-100">
+    <main className="mx-auto flex min-h-dvh max-w-5xl flex-col gap-4 px-3 py-4 sm:px-6 sm:py-8">
       <header className="flex flex-wrap items-baseline justify-between gap-2">
         <h1 className="text-xl font-bold text-slate-900 sm:text-3xl">Are these the same group?</h1>
         {data && (
@@ -220,7 +221,7 @@ export function LabelTool({ phoneUrls = [] }: { phoneUrls?: string[] }) {
                 aria-keyshortcuts={choice.key}
                 className={`min-h-16 rounded-2xl px-4 py-4 text-xl font-bold shadow-sm transition-colors focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-sky-700 disabled:opacity-60 ${choice.tone}`}
               >
-                {choice.text} <span className="ml-1 text-base font-semibold opacity-80">({choice.key})</span>
+                {choice.text} <span className="ml-1 text-lg font-semibold">({choice.key})</span>
               </button>
             ))}
           </div>
@@ -264,5 +265,6 @@ export function LabelTool({ phoneUrls = [] }: { phoneUrls?: string[] }) {
         <p className="font-semibold">Owed is not the State. Claiming is free on the State Controller&apos;s site. Never pay anyone to claim.</p>
       </footer>
     </main>
+    </div>
   );
 }
