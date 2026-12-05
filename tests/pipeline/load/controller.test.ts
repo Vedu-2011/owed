@@ -68,7 +68,7 @@ describe.runIf(haveDuckDB || process.env.REQUIRE_CONTROLLER_DUCKDB === "1")("Duc
       },
       {
         PROPERTY_ID: "0006", OWNER_NAME: "Copper Comet Inc.", PROPERTY_TYPE: "SC16: MUTUAL FUND SHARES",
-        SHARES_REPORTED: "6", CASH_REPORTED: "0", NUMBER_OF_PENDING_CLAIMS: "0", NUMBER_OF_PAID_CLAIMS: "2",
+        SHARES_REPORTED: "6", CASH_REPORTED: "0", NUMBER_OF_PENDING_CLAIMS: "2", NUMBER_OF_PAID_CLAIMS: "0",
       },
       {
         PROPERTY_ID: "0007", OWNER_NAME: "Quiet Comet Foundation", OWNER_CITY: "Larkspur Vale",
@@ -104,7 +104,7 @@ describe.runIf(haveDuckDB || process.env.REQUIRE_CONTROLLER_DUCKDB === "1")("Duc
       {
         id: "0002", ownerName: "Moon Moth PTA", ownerStreet: "42 Copper Finch Lane",
         ownerCity: "Juniper Hollow", ownerZip: "00234-0001", amount: 680.15, type: "Uncashed check",
-        holder: "Velvet Kite Inc.", reportedOn: null, claimState: "pending",
+        holder: "Velvet Kite Inc.", reportedOn: null, claimState: "paid",
       },
       {
         id: "0005", ownerName: 'Glass "Finch" Fndn', ownerStreet: null, ownerCity: null, ownerZip: null,
@@ -112,7 +112,7 @@ describe.runIf(haveDuckDB || process.env.REQUIRE_CONTROLLER_DUCKDB === "1")("Duc
       },
       {
         id: "0006", ownerName: "Copper Comet Inc.", ownerStreet: null, ownerCity: null,
-        ownerZip: null, amount: null, type: "SC16: MUTUAL FUND SHARES", holder: "", reportedOn: null, claimState: "paid",
+        ownerZip: null, amount: null, type: "SC16: MUTUAL FUND SHARES", holder: "", reportedOn: null, claimState: "pending",
       },
       {
         id: "0007", ownerName: "Quiet Comet Foundation", ownerStreet: null, ownerCity: "Larkspur Vale",

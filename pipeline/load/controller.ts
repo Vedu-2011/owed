@@ -135,8 +135,8 @@ export function loadController(csvPaths: readonly string[], parquetPath: string)
         ) THEN NULL ELSE cash END
       END AS amount,
       CASE WHEN kept THEN
-        CASE WHEN claim_count(NUMBER_OF_PENDING_CLAIMS) > 0 THEN 'pending'
-          WHEN claim_count(NUMBER_OF_PENDING_CLAIMS) = 0 AND claim_count(NUMBER_OF_PAID_CLAIMS) > 0 THEN 'paid'
+        CASE WHEN claim_count(NUMBER_OF_PAID_CLAIMS) > 0 THEN 'paid'
+          WHEN claim_count(NUMBER_OF_PENDING_CLAIMS) > 0 THEN 'pending'
           WHEN claim_count(NUMBER_OF_PENDING_CLAIMS) = 0 AND claim_count(NUMBER_OF_PAID_CLAIMS) = 0 THEN 'none'
           ELSE 'unknown' END
       END AS "claimState"

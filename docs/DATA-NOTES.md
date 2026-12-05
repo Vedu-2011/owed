@@ -32,7 +32,7 @@ All four CSVs have this exact header, also saved privately at `$DATA_DIR/codex-b
 | `amount` | `CASH_REPORTED` in dollars as exact decimal cents. Blank, invalid, or zero cash on a recognized shares, securities, or safe-deposit record becomes `null`. Positive cash stays even on a record with shares. |
 | `type`, `holder` | `PROPERTY_TYPE`, `HOLDER_NAME`. Empty or screened values become empty strings per the contract. Holder care-of and attention text is removed. |
 | `reportedOn` | `null`. The file has no report date per property. |
-| `claimState` | `NUMBER_OF_PENDING_CLAIMS` and `NUMBER_OF_PAID_CLAIMS`. Positive pending count takes precedence. With zero pending, positive paid becomes `paid` and zero paid becomes `none`. Insufficient values become `unknown`. |
+| `claimState` | `NUMBER_OF_PAID_CLAIMS` and `NUMBER_OF_PENDING_CLAIMS`. Positive paid count takes precedence, followed by positive pending. Two zeros become `none`. Insufficient values become `unknown`. |
 
 The export has no claim event date. Pending and paid counts describe a snapshot. A missing property in the next snapshot could reflect a claim, a correction, or a change in reporting band. See [the Thursday plan](../pipeline/watch/README.md).
 
@@ -54,11 +54,11 @@ The row sums include repeated cash on shared properties. Use the distinct proper
 | At least one organization-looking owner row | 283,143 | $860,250,364.98 |
 | No organization-looking owner rows | 3,081,647 | $6,835,884,545.25 |
 
-485,081 IDs appeared on multiple rows. Cash reported, current cash balance and both claim counts agreed across all rows sharing an ID. Of the organization-looking IDs, 18,896 also had excluded owner rows. These IDs are counted once in the group with an organization-looking row. The exact sum of the separate `CURRENT_CASH_BALANCE` field was $9,549,857,915.35 across all distinct IDs. The loader uses the reported-cash field for the Property contract and for the cash breakdown above.
+485,081 IDs appeared on multiple rows. Cash reported, current cash balance and both claim counts agreed across all rows sharing an ID. Of the organization-looking IDs, 18,896 also had excluded owner rows. These IDs are counted once in the group with an organization-looking row. 1,003 IDs had more than one candidate organization name. Keep those candidate rows through IRS matching and count each property ID once when adding up money. The exact sum of the separate `CURRENT_CASH_BALANCE` field was $9,549,857,915.35 across all distinct IDs. The loader uses the reported-cash field for the Property contract and for the cash breakdown above.
 
 The first pass looks for whole words or phrases such as `FOUNDATION`, `FNDN`, `ASSOCIATION`, `ASSN`, `ASSOC`, `PTA`, `PTSA`, `PTO`, `BOOSTER(S)`, `MINISTRY`, `SOCIETY`, `NONPROFIT`, `COOPERATIVE`, `COUNCIL`, `COMMITTEE`, `GUILD`, `SYNAGOGUE`, `MOSQUE`, `UNIVERSITY`, `COLLEGE`, `HOSPITAL`, `FOOD BANK`, and recognizable `CHURCH` and `SCHOOL` phrases. It also accepts suffixes such as `INC`, `CORP`, `LLC`, `LLP`, `LTD`, `COMPANY` and `CO`. An ambiguous leading care-of entry is dropped. The candidate pool includes businesses and can miss charities without recognizable words. IRS matching and the matching gates come before publication or any charity total.
 
-The resulting local Parquet is 7,584,150 bytes. A readback counted 284,440 rows and 283,143 distinct IDs. Among the rows, 35,538 had missing street values, 19,889 had missing city values, and 10,563 had missing ZIP values. The output had no blank owner names or explicit care-of or attention markers in the checked text fields.
+A readback of the local Parquet counted 284,440 rows and 283,143 distinct IDs. Among the rows, 35,538 had missing street values, 19,889 had missing city values, and 10,563 had missing ZIP values. The output had no blank owner names or explicit care-of or attention markers in the checked text fields.
 
 ## Run locally
 
