@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { SampleNote } from "@/components/sample-note";
 import type { Match, Property, Tier } from "@/lib/schema";
 import { DATA_SOURCE, readIndex, readOrg } from "@/lib/ui/data";
-import { CLAIMIT_URL } from "@/lib/ui/links";
 import { formatDate, formatDollars, tierTotal } from "@/lib/ui/money";
 
 export async function generateStaticParams() {
@@ -97,12 +96,12 @@ export default async function OrgPage({ params }: PageProps<"/org/[ein]">) {
       <section className="space-y-3 rounded-2xl bg-white p-5 shadow-sm">
         <h2 className="text-2xl font-bold">How to get this money</h2>
         <p className="text-lg">
-          Claiming is free. You do it on ClaimIt, the State Controller&apos;s own website. Search for your group&apos;s name
-          there, pick the property IDs shown above, and file the claim.
+          Claiming is free. You do it on ClaimIt, the State Controller&apos;s own website. Keep the property IDs shown
+          above handy. We show you each step.
         </p>
-        <a href={CLAIMIT_URL} className="inline-flex min-h-12 items-center rounded-xl bg-emerald-800 px-6 text-lg font-semibold text-white hover:bg-emerald-900 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">
-          Claim it free on ClaimIt
-        </a>
+        <Link href="/claim" className="inline-flex min-h-12 items-center rounded-xl bg-emerald-800 px-6 text-lg font-semibold text-white hover:bg-emerald-900 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">
+          See the 3 steps to claim
+        </Link>
       </section>
     </div>
   );
