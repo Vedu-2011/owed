@@ -1,0 +1,164 @@
+import { execFileSync, spawn } from "node:child_process";
+import { randomUUID } from "node:crypto";
+import { once } from "node:events";
+import { mkdir, rename } from "node:fs/promises";
+import { dirname, join, resolve } from "node:path";
+import { createInterface } from "node:readline";
+import { Readable } from "node:stream";
+import { pipeline } from "node:stream/promises";
+import { fileURLToPath } from "node:url";
+import type { Org } from "../../lib/schema";
+
+export const rawCodes = [
+  "GROUP", "SUBSECTION", "AFFILIATION", "CLASSIFICATION", "RULING",
+  "DEDUCTIBILITY", "FOUNDATION", "ACTIVITY", "ORGANIZATION", "STATUS",
+  "TAX_PERIOD", "ASSET_CD", "INCOME_CD", "FILING_REQ_CD", "PF_FILING_REQ_CD",
+  "ACCT_PD", "NTEE_CD",
+] as const;
+
+const irsHeader = [
+  "EIN", "NAME", "ICO", "STREET", "CITY", "STATE", "ZIP",
+  ...rawCodes.slice(0, -1), "ASSET_AMT", "INCOME_AMT", "REVENUE_AMT",
+  "NTEE_CD", "SORT_NAME",
+];
+const keptFields = ["EIN", "NAME", "STREET", "CITY", "STATE", "ZIP", "SORT_NAME", ...rawCodes] as const;
+
+export type IrsRow = Partial<Record<(typeof keptFields)[number], string | null>>;
+type ParquetOrg = Org & Record<(typeof rawCodes)[number], string | null> & {
+  STATE: string;
+  zip_raw: string | null;
+};
+
+export function zip5(value: string): string {
+  return /^(\d{5})(?:-?\d{4})?$/.exec(value.trim())?.[1] ?? "";
+}
+
+function beforeContact(value: string | null | undefined): string {
+  const contact = /(?:^|\s)(?:C\s*\/\s*O|CARE OF|ATTN\.?|ATTENTION)(?=\s|:|$)/i;
+  return (value ?? "").split(contact, 1)[0].trim();
+}
+
+export function mapOrg(row: IrsRow): ParquetOrg {
+  const ein = row.EIN?.trim() ?? "";
+  const name = row.NAME?.trim() ?? "";
+  if (row.STATE !== "CA" || !/^\d{9}$/.test(ein) || !name) {
+    throw new Error("Expected a California IRS row with a nine-digit EIN and a primary name.");
+  }
+
+  const codes = Object.fromEntries(rawCodes.map((code) => [code, row[code] ?? null])) as
+    Record<(typeof rawCodes)[number], string | null>;
+
+  return {
+    ein,
+    name,
+    altName: beforeContact(row.SORT_NAME) || null,
+    street: beforeContact(row.STREET),
+    city: row.CITY?.trim() ?? "",
+    zip: zip5(row.ZIP ?? ""),
+    county: null,
+    kind: "other",
+    STATE: row.STATE,
+    zip_raw: row.ZIP ?? null,
+    ...codes,
+  };
+}
+
+const duckdbArgs = ["-no-agent", "-batch", "-bail", "-init", "/dev/null"];
+const sqlString = (value: string) => "'" + value.replaceAll("'", "''") + "'";
+const sqlIdentifier = (name: string) => '"' + name + '"';
+
+function query<T>(bin: string, sql: string, stage: string): T {
+  try {
+    const stdout = execFileSync(bin, [...duckdbArgs, "-json", "-c", sql], {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    });
+    return JSON.parse(stdout) as T;
+  } catch {
+    // DuckDB diagnostics can repeat an entire CSV record.
+    throw new Error(`DuckDB failed during ${stage}. Check the input file and DuckDB CLI installation.`);
+  }
+}
+
+async function load(dataDir: string, bin: string, output: string) {
+  const csv = join(dataDir, "raw", "eo_ca.csv");
+  const source = `read_csv(${sqlString(csv)}, header = true, delim = ',', quote = '"', escape = '"',
+    all_varchar = true, strict_mode = true)`;
+  const columns = query<{ column_name: string }[]>(bin, `DESCRIBE SELECT * FROM ${source}`, "header validation");
+  if (columns.map(({ column_name }) => column_name).join(",") !== irsHeader.join(",")) {
+    throw new Error("IRS CSV header differs from the expected 28 fields.");
+  }
+  const [input] = query<{ rows: number; unique_eins: number; other_states: number }[]>(bin, `
+    SELECT count(*) AS rows, count(DISTINCT trim(EIN)) AS unique_eins,
+      count(*) FILTER (WHERE STATE IS DISTINCT FROM 'CA') AS other_states
+    FROM ${source}`, "row validation");
+  if (!input.rows || input.rows !== input.unique_eins || input.other_states !== 0) {
+    throw new Error("IRS CSV is empty, has missing or duplicate EINs, or contains rows outside California.");
+  }
+
+  await mkdir(dirname(output), { recursive: true });
+  const pending = join(dirname(output), `.irs-ca-orgs-${randomUUID()}.tmp`);
+  const fields = ["ein", "name", "altName", "street", "city", "zip", "county", "kind", "STATE", "zip_raw", ...rawCodes];
+  const schema = fields.map((name) => `${sqlString(name)}: 'VARCHAR'`).join(", ");
+  // On macOS DuckDB opens /dev/stdin and /dev/stdout as files. Bridge Node's
+  // child sockets with shell pipes, passing each command argument separately.
+  const reader = spawn("/bin/bash", ["-o", "pipefail", "-c", '"$@" | cat', "duckdb-stdout", bin, ...duckdbArgs, "-c", `
+    COPY (SELECT ${keptFields.map(sqlIdentifier).join(", ")} FROM ${source})
+    TO '/dev/stdout' (FORMAT JSON, ARRAY false)
+  `], { stdio: ["ignore", "pipe", "ignore"] });
+  const writer = spawn("/bin/bash", ["-o", "pipefail", "-c", 'cat | "$@"', "duckdb-stdin", bin, ...duckdbArgs, "-c", `
+    COPY (SELECT * FROM read_ndjson('/dev/stdin', columns = {${schema}}))
+    TO ${sqlString(pending)} (FORMAT PARQUET)
+  `], { stdio: ["pipe", "ignore", "ignore"] });
+
+  let mapped = 0;
+  async function* mappedRows() {
+    const lines = createInterface({ input: reader.stdout, crlfDelay: Infinity });
+    for await (const line of lines) {
+      let row: IrsRow;
+      try {
+        row = JSON.parse(line) as IrsRow;
+      } catch {
+        throw new Error("DuckDB returned an invalid projected IRS record.");
+      }
+      mapped += 1;
+      yield JSON.stringify(mapOrg(row)) + "\n";
+    }
+  }
+
+  try {
+    const [[readCode], [writeCode]] = await Promise.all([
+      once(reader, "close"),
+      once(writer, "close"),
+      pipeline(Readable.from(mappedRows()), writer.stdin),
+    ]);
+    if (readCode !== 0 || writeCode !== 0 || mapped !== input.rows) {
+      throw new Error(`DuckDB copied ${mapped} of ${input.rows} IRS records (reader ${readCode}, writer ${writeCode}). The prior Parquet was preserved.`);
+    }
+    const [written] = query<{ rows: number }[]>(bin, `SELECT count(*) AS rows FROM read_parquet(${sqlString(pending)})`, "Parquet verification");
+    if (written.rows !== mapped) {
+      throw new Error("Parquet row count differs from the IRS file.");
+    }
+    await rename(pending, output);
+    console.log(JSON.stringify({ rows: written.rows, otherStates: input.other_states }));
+  } finally {
+    if (reader.exitCode === null) reader.kill();
+    if (writer.exitCode === null) writer.kill();
+  }
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const dataDir = process.env.DATA_DIR;
+  if (!dataDir) {
+    console.error("Set DATA_DIR to the shared Owed data folder outside the repo.");
+    process.exitCode = 1;
+  } else {
+    const base = resolve(dataDir);
+    const output = process.argv[2] ?? join(base, "parquet", "irs_ca_orgs.parquet");
+    await load(base, process.env.DUCKDB_BIN || "duckdb", output).catch((error: unknown) => {
+      const message = error instanceof Error ? error.message : "Unknown pipeline failure.";
+      console.error(message);
+      process.exitCode = 1;
+    });
+  }
+}
