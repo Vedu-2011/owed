@@ -76,7 +76,8 @@ export function normalizeName(original: string | null) {
 
 function normalizeZip(original: string | null) {
   const zip = /^(\d{5})(?:(?: *- *)? *\d{4})?$/.exec(original?.trim() ?? "")?.[1];
-  return { original, key: zip ?? null };
+  // 00000 / 99999 are placeholders, not places: treat them as missing.
+  return { original, key: zip && zip !== "00000" && zip !== "99999" ? zip : null };
 }
 
 export function normalize(record: { name: string | null; city: string | null; zip: string | null; street?: string | null }) {
@@ -148,6 +149,10 @@ function chapterKey(name: string): string {
     .join("|");
 }
 
+function schoolGroupType(name: string): string | undefined {
+  return /\bparent teacher (?:student association|association|organization)\b/.exec(name)?.[0];
+}
+
 export type Decision = { tier: Tier; reasonCodes: string[]; why: string[] };
 
 export function decide(owner: OwnerInput, organizations: readonly OrganizationInput[]): Decision {
@@ -161,6 +166,9 @@ export function decide(owner: OwnerInput, organizations: readonly OrganizationIn
   if (result.zipConflict) codes.push("zip_conflict");
   if (result.streetConflict) codes.push("street_conflict");
   if (chapterKey(left.comparisonKey) !== chapterKey(right.comparisonKey)) codes.push("chapter_conflict");
+  const leftGroup = schoolGroupType(left.comparisonKey);
+  const rightGroup = schoolGroupType(right.comparisonKey);
+  if (leftGroup && rightGroup && leftGroup !== rightGroup) codes.push("name_conflict");
   if (org.statusWarning) codes.push("status_warning");
   if ((!left.informativeTokens.length || !right.informativeTokens.length) && !(result.sameCity && result.anchor)) {
     codes.push("generic_name");

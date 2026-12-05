@@ -3,7 +3,7 @@
 import { useDeferredValue, useId, useState } from "react";
 
 import { HOW_EXAMPLES } from "./examples";
-import { type HowRecord, type HowTier, TIER_WORDS, type TidySide, walkThrough } from "./walkthrough";
+import { type HowRecord, type HowTier, MAX_NAME_LENGTH, TIER_WORDS, type TidySide, walkThrough } from "./walkthrough";
 
 const TIER_STYLE: Record<HowTier, string> = {
   confirmed: "bg-emerald-700 text-white",
@@ -12,6 +12,8 @@ const TIER_STYLE: Record<HowTier, string> = {
 };
 
 const percent = (value: number) => `${Math.round(value * 100)}%`;
+const oneDecimal = (value: number) => (Math.round(value * 10) / 10).toFixed(1);
+const MAX_LENGTH: Record<keyof HowRecord, number> = { name: MAX_NAME_LENGTH, city: 80, zip: 12 };
 
 interface RecordBoxProps {
   title: string;
@@ -32,6 +34,7 @@ function RecordBox({ title, hint, value, onChange }: RecordBoxProps) {
         value={value[key]}
         onChange={(event) => onChange({ ...value, [key]: event.target.value })}
         autoComplete="off"
+        maxLength={MAX_LENGTH[key]}
         spellCheck={false}
         inputMode={key === "zip" ? "numeric" : "text"}
         className="mt-1 w-full rounded-xl bg-slate-100 px-3 py-3 text-lg text-slate-900 focus-visible:outline-4 focus-visible:outline-sky-700"
@@ -179,10 +182,20 @@ export function HowMatcher() {
             {shown.exactName ? (
               <p>After tidying, the names are exactly the same, so the score is <strong>100</strong>.</p>
             ) : (
-              <p>
-                60% of the words score + 40% of the letters score = 0.6 × {percent(shown.words.similarity)} + 0.4 ×{" "}
-                {percent(shown.letters.similarity)} = <strong>{shown.nameScore}</strong> out of 100.
-              </p>
+              <>
+                <p>Words count for 60 points and letters for 40 points:</p>
+                <ul className="list-disc space-y-1 pl-6">
+                  <li>
+                    words: {oneDecimal(shown.words.similarity * 100)}% of 60 = {oneDecimal(60 * shown.words.similarity)}
+                  </li>
+                  <li>
+                    letters: {oneDecimal(shown.letters.similarity * 100)}% of 40 = {oneDecimal(40 * shown.letters.similarity)}
+                  </li>
+                </ul>
+                <p>
+                  Add them up: <strong>{shown.nameScore}</strong> out of 100 (rounded to one decimal).
+                </p>
+              </>
             )}
             <div className="relative h-4 rounded-full bg-slate-200" aria-hidden="true">
               <div className="h-full rounded-full bg-sky-600" style={{ width: `${shown.nameScore}%` }} />

@@ -35,6 +35,8 @@ export type LabelEntry = {
 
 export type LabelsFile = {
   version: 1;
+  /** Fingerprint of the pairs file these answers belong to (null only for a brand-new, empty file). */
+  pairSet: string | null;
   labels: LabelEntry[];
 };
 
@@ -45,8 +47,16 @@ export class LabelDataError extends Error {
   }
 }
 
-export function emptyLabels(): LabelsFile {
-  return { version: 1, labels: [] };
+/** The screen is out of date (another device saved, or the pairs file changed): reload, change nothing. */
+export class StaleScreenError extends LabelDataError {
+  constructor(message: string) {
+    super(message);
+    this.name = "StaleScreenError";
+  }
+}
+
+export function emptyLabels(pairSet: string | null = null): LabelsFile {
+  return { version: 1, pairSet, labels: [] };
 }
 
 function isObject(value: unknown): value is Record<string, unknown> {
@@ -128,7 +138,18 @@ export function parseLabelsFile(raw: unknown): LabelsFile {
       at: requiredText(entry.at, `labels[${index}].at`),
     };
   });
-  return { version: 1, labels };
+  return { version: 1, pairSet: optionalText(raw.pairSet, "pairSet"), labels };
+}
+
+/** Answers saved for a different pairs file must never carry over to a new one. */
+export function checkPairSet(labels: LabelsFile, pairSet: string): LabelsFile {
+  if (labels.labels.length === 0) return { ...labels, pairSet };
+  if (labels.pairSet !== pairSet) {
+    throw new LabelDataError(
+      "labels.json belongs to a different pairs file. Move labels.json out of DATA_DIR/bench/ to start fresh, or put the old pairs file back.",
+    );
+  }
+  return labels;
 }
 
 /** Index of the first pair (in file order) with no answer yet, or -1 when every pair has one. */
@@ -137,7 +158,8 @@ export function nextPairIndex(pairs: readonly Pair[], labels: LabelsFile): numbe
   return pairs.findIndex((pair) => !done.has(pair.id));
 }
 
-/** Returns a NEW labels file with one more answer. Rejects unknown ids, bad answers and repeats. */
+/** Returns a NEW labels file with one more answer for the pair on screen (the first unanswered one).
+ *  Rejects unknown ids, bad answers, repeats and answers from a screen that is out of date. */
 export function addLabel(
   labels: LabelsFile,
   pairs: readonly Pair[],
@@ -150,20 +172,30 @@ export function addLabel(
   }
   if (!isAnswer(answer)) throw new LabelDataError("Answer must be same, different or cant_tell");
   if (labels.labels.some((entry) => entry.id === id)) {
-    throw new LabelDataError("That pair already has an answer. Use Undo to change it.");
+    throw new StaleScreenError("That pair already has an answer. The screen will refresh.");
   }
+  const next = pairs[nextPairIndex(pairs, labels)];
+  if (next?.id !== id) throw new StaleScreenError("The screen was out of date. It will refresh.");
   return {
-    version: 1,
+    ...labels,
     labels: [...labels.labels, { id, answer, at: now.toISOString() }],
   };
 }
 
-/** Returns a NEW labels file without the last answer (the same file when it is empty). */
-export function undoLast(labels: LabelsFile): { labels: LabelsFile; removed: LabelEntry | null } {
-  if (labels.labels.length === 0) return { labels, removed: null };
+/** Returns a NEW labels file without the last answer (the same file when it is empty).
+ *  `expectedId` = the last answer the screen shows; if the file's last answer differs, nothing is removed. */
+export function undoLast(
+  labels: LabelsFile,
+  expectedId?: unknown,
+): { labels: LabelsFile; removed: LabelEntry | null } {
+  const last = labels.labels.at(-1);
+  if (expectedId !== undefined && last?.id !== expectedId) {
+    throw new StaleScreenError("The screen was out of date, so nothing was undone. It will refresh.");
+  }
+  if (!last) return { labels, removed: null };
   return {
-    labels: { version: 1, labels: labels.labels.slice(0, -1) },
-    removed: labels.labels[labels.labels.length - 1],
+    labels: { ...labels, labels: labels.labels.slice(0, -1) },
+    removed: last,
   };
 }
 

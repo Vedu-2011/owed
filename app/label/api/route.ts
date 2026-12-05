@@ -1,19 +1,19 @@
-// LOCAL ONLY label API. Every method answers 404 in production.
-// GET = pairs + saved answers · POST {id, answer} = save one answer · DELETE = undo the last answer.
+// LOCAL ONLY label API. Every method answers 404 in production, and 404 without the label key.
+// GET = pairs + saved answers · POST {id, answer, pairSet} = save one answer · DELETE {expectId} = undo the last one.
 import { connection } from "next/server";
 
-import { benchDir, readLabels, readPairs, serialized, writeLabels } from "@/components/label/files";
+import { benchDir, keysMatch, readOrCreateKey, readState, serialized, writeLabels } from "@/components/label/files";
 import { isLabelToolEnabled } from "@/components/label/guard";
-import { LabelDataError, addLabel, undoLast } from "@/components/label/store";
+import { LABEL_KEY_HEADER } from "@/components/label/key";
+import { LabelDataError, StaleScreenError, addLabel, undoLast } from "@/components/label/store";
 
 function notFoundResponse(): Response {
   return Response.json({ error: "Not found" }, { status: 404 });
 }
 
 function errorResponse(error: unknown): Response {
-  if (error instanceof LabelDataError) {
-    return Response.json({ error: error.message }, { status: 400 });
-  }
+  if (error instanceof StaleScreenError) return Response.json({ error: error.message, stale: true }, { status: 409 });
+  if (error instanceof LabelDataError) return Response.json({ error: error.message }, { status: 400 });
   // Never echo file contents or names; just say what to do.
   return Response.json(
     { error: "Something went wrong reading or saving the labels. Your earlier answers are safe." },
@@ -21,33 +21,44 @@ function errorResponse(error: unknown): Response {
   );
 }
 
-export async function GET(): Promise<Response> {
+/** Returns the bench folder when the tool is on and the request has the right key, else null (→ 404). */
+async function allowed(request: Request): Promise<string | null> {
   await connection();
-  if (!isLabelToolEnabled()) return notFoundResponse();
+  if (!isLabelToolEnabled()) return null;
+  const dir = benchDir();
+  return keysMatch(request.headers.get(LABEL_KEY_HEADER), await readOrCreateKey(dir)) ? dir : null;
+}
+
+async function readBody(request: Request): Promise<Record<string, unknown>> {
   try {
-    const dir = benchDir();
-    const [pairsFile, labels] = await Promise.all([readPairs(dir), readLabels(dir)]);
-    return Response.json({ madeUp: pairsFile.madeUp, pairs: pairsFile.pairs, labels: labels.labels });
+    const body: unknown = await request.json();
+    if (typeof body === "object" && body !== null) return body as Record<string, unknown>;
+  } catch {
+    // fall through to the friendly message
+  }
+  throw new LabelDataError('Send JSON like {"id": "S001", "answer": "same"}');
+}
+
+export async function GET(request: Request): Promise<Response> {
+  try {
+    const dir = await allowed(request);
+    if (!dir) return notFoundResponse();
+    const { pairs, labels } = await readState(dir);
+    return Response.json({ madeUp: pairs.madeUp, pairSet: pairs.pairSet, pairs: pairs.pairs, labels: labels.labels });
   } catch (error) {
     return errorResponse(error);
   }
 }
 
 export async function POST(request: Request): Promise<Response> {
-  await connection();
-  if (!isLabelToolEnabled()) return notFoundResponse();
-  let body: unknown;
   try {
-    body = await request.json();
-  } catch {
-    return Response.json({ error: 'Send JSON like {"id": "S001", "answer": "same"}' }, { status: 400 });
-  }
-  const { id, answer } = (body ?? {}) as { id?: unknown; answer?: unknown };
-  try {
-    const dir = benchDir();
+    const dir = await allowed(request);
+    if (!dir) return notFoundResponse();
+    const { id, answer, pairSet } = await readBody(request);
     const saved = await serialized(async () => {
-      const [pairsFile, labels] = await Promise.all([readPairs(dir), readLabels(dir)]);
-      const next = addLabel(labels, pairsFile.pairs, id, answer, new Date());
+      const state = await readState(dir);
+      if (pairSet !== state.pairs.pairSet) throw new StaleScreenError("The pairs file changed. The screen will refresh.");
+      const next = addLabel(state.labels, state.pairs.pairs, id, answer, new Date());
       await writeLabels(dir, next);
       return next;
     });
@@ -57,13 +68,14 @@ export async function POST(request: Request): Promise<Response> {
   }
 }
 
-export async function DELETE(): Promise<Response> {
-  await connection();
-  if (!isLabelToolEnabled()) return notFoundResponse();
+export async function DELETE(request: Request): Promise<Response> {
   try {
-    const dir = benchDir();
+    const dir = await allowed(request);
+    if (!dir) return notFoundResponse();
+    const { expectId } = await readBody(request);
+    if (typeof expectId !== "string") throw new LabelDataError("Say which answer to undo (expectId).");
     const result = await serialized(async () => {
-      const { labels, removed } = undoLast(await readLabels(dir));
+      const { labels, removed } = undoLast((await readState(dir)).labels, expectId);
       if (removed) await writeLabels(dir, labels);
       return { labels: labels.labels, removed };
     });

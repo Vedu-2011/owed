@@ -124,3 +124,43 @@ describe("one switch", () => {
     expect(importers.filter((file) => file !== "engine-adapter.ts")).toEqual([]);
   });
 });
+
+describe("review fixes", () => {
+  const box = (name: string, city = "Fernbell", zip = "00006"): HowRecord => ({ name, city, zip });
+
+  it("placeholder ZIP 00000 is not a matching ZIP, so it can't be Confirmed", () => {
+    const shown = walkThrough(box("Blue Acorn Association", "Fernbell", "00000"), box("Blue Acorn Association", "Fernbell", "00000"));
+    expect(shown.place.sameZip).toBe(false);
+    expect(shown.tier).not.toBe("confirmed");
+  });
+
+  it("a PTA and a PTSA are different kinds of groups", () => {
+    const shown = walkThrough(box("Moon Moth PTA"), box("Moon Moth PTSA"));
+    expect(shown.tier).toBe("cant_tell");
+    expect(shown.reasons.join(" ")).toMatch(/different kinds of groups/);
+  });
+
+  it("the tidy step folds accents the same way the matcher does", () => {
+    const shown = walkThrough(box("Café Lantern Society"), box("Cafe Lantern Society"));
+    expect(shown.left.tidied).toBe(shown.right.tidied);
+    expect(shown.exactName).toBe(true);
+  });
+
+  it("the two shown parts add up to the score (within rounding)", () => {
+    for (const { left, right } of HOW_EXAMPLES) {
+      const shown = walkThrough(left, right);
+      if (shown.exactName) continue;
+      const words = Math.round(60 * shown.words.similarity * 10) / 10;
+      const letters = Math.round(40 * shown.letters.similarity * 10) / 10;
+      expect(Math.abs(words + letters - shown.nameScore)).toBeLessThanOrEqual(0.1);
+    }
+  });
+
+  it("very long pasted names are cut to a safe length", () => {
+    const long = "a".repeat(50_000);
+    const started = Date.now();
+    const shown = walkThrough(box(long), box(`${long}b`));
+    expect(Date.now() - started).toBeLessThan(500);
+    expect(shown.left.original.length).toBe(120);
+  });
+});

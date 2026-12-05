@@ -64,10 +64,15 @@ const REASON_WORDS: Record<string, string> = {
   ambiguous: "Another group is just as close, so the computer won't pick one.",
 };
 
+/** Longest name /how compares (letter counting gets slow on very long text). */
+export const MAX_NAME_LENGTH = 120;
+
 function displayTidy(value: string): string {
   return value
     .normalize("NFKC")
     .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
     .replace(/&/g, " and ")
     .replace(/['’](?=\p{L})/gu, "")
     .replace(/[^\p{L}\p{N}]+/gu, " ")
@@ -102,7 +107,13 @@ function letterChanges(left: string, right: string): number {
   return previous[b.length];
 }
 
-export function walkThrough(left: HowRecord, right: HowRecord): Walkthrough {
+function bounded(record: HowRecord): HowRecord {
+  return { name: record.name.slice(0, MAX_NAME_LENGTH), city: record.city.slice(0, 80), zip: record.zip.slice(0, 12) };
+}
+
+export function walkThrough(rawLeft: HowRecord, rawRight: HowRecord): Walkthrough {
+  const left = bounded(rawLeft);
+  const right = bounded(rawRight);
   const owner: OwnerInput = {
     id: "how-example",
     ownerName: left.name,

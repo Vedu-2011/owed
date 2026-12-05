@@ -1,42 +1,58 @@
-import { mkdtemp, readFile, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+let requestHost = "localhost:3003";
 vi.mock("next/server", () => ({ connection: async () => undefined }));
-vi.mock("next/headers", () => ({ headers: async () => new Headers({ host: "localhost:3003" }) }));
+vi.mock("next/headers", () => ({ headers: async () => new Headers({ host: requestHost }) }));
 
 import { DELETE, GET, POST } from "@/app/label/api/route";
 import LabelPage from "@/app/label/page";
+import { readOrCreateKey } from "@/components/label/files";
+import { LABEL_KEY_HEADER } from "@/components/label/key";
 
 import { madeUpPairsFile } from "./fixtures";
 
 let dataDir: string;
+let bench: string;
+let key: string;
 
-function post(body: unknown) {
-  return POST(
-    new Request("http://localhost:3003/label/api", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify(body),
-    }),
-  );
+function call(method: "GET" | "POST" | "DELETE", body?: unknown, withKey: string | null = key) {
+  const request = new Request("http://localhost:3003/label/api", {
+    method,
+    headers: { "content-type": "application/json", ...(withKey ? { [LABEL_KEY_HEADER]: withKey } : {}) },
+    body: body === undefined ? undefined : typeof body === "string" ? body : JSON.stringify(body),
+  });
+  return method === "GET" ? GET(request) : method === "POST" ? POST(request) : DELETE(request);
+}
+
+async function pairSet(): Promise<string> {
+  return (await (await call("GET")).json()).pairSet;
+}
+
+async function answer(id: string, value: string) {
+  return call("POST", { id, answer: value, pairSet: await pairSet() });
 }
 
 async function savedLabels() {
-  return JSON.parse(await readFile(path.join(dataDir, "bench", "labels.json"), "utf8"));
+  return JSON.parse(await readFile(path.join(bench, "labels.json"), "utf8"));
 }
+
+const ids = (labels: { id: string }[]) => labels.map((entry) => entry.id);
 
 beforeEach(async () => {
   dataDir = await mkdtemp(path.join(tmpdir(), "owed-label-"));
-  const bench = path.join(dataDir, "bench");
-  await import("node:fs/promises").then((fs) => fs.mkdir(bench, { recursive: true }));
+  bench = path.join(dataDir, "bench");
+  await mkdir(bench, { recursive: true });
   await writeFile(path.join(bench, "to-label.json"), JSON.stringify(madeUpPairsFile()));
   vi.stubEnv("NODE_ENV", "development");
   vi.stubEnv("VERCEL", "");
   vi.stubEnv("VERCEL_ENV", "");
   vi.stubEnv("DATA_DIR", dataDir);
+  requestHost = "localhost:3003";
+  key = await readOrCreateKey(bench);
 });
 
 afterEach(() => {
@@ -44,58 +60,123 @@ afterEach(() => {
 });
 
 describe("label API (local)", () => {
-  it("GET returns the pairs and no answers on a fresh start", async () => {
-    const response = await GET();
+  it("GET returns the pairs, a pair-set id and no answers on a fresh start", async () => {
+    const response = await call("GET");
     expect(response.status).toBe(200);
     const body = await response.json();
     expect(body.pairs).toHaveLength(3);
     expect(body.labels).toEqual([]);
     expect(body.madeUp).toBe(true);
+    expect(body.pairSet).toMatch(/^[0-9a-f]{16}$/);
   });
 
-  it("POST saves to labels.json right away", async () => {
-    const response = await post({ id: "T001", answer: "same" });
-    expect(response.status).toBe(200);
+  it("POST saves to labels.json right away, with the pair-set id", async () => {
+    expect((await answer("T001", "same")).status).toBe(200);
     const file = await savedLabels();
-    expect(file.version).toBe(1);
     expect(file.labels).toHaveLength(1);
     expect(file.labels[0]).toMatchObject({ id: "T001", answer: "same" });
+    expect(file.pairSet).toBe(await pairSet());
   });
 
   it("resumes: a new GET (like reopening the page) sees the saved answers", async () => {
-    await post({ id: "T001", answer: "same" });
-    await post({ id: "T002", answer: "cant_tell" });
-    const body = await (await GET()).json();
-    expect(body.labels.map((entry: { id: string }) => entry.id)).toEqual(["T001", "T002"]);
+    await answer("T001", "same");
+    await answer("T002", "cant_tell");
+    expect(ids((await (await call("GET")).json()).labels)).toEqual(["T001", "T002"]);
   });
 
   it("DELETE undoes only the last answer and saves that", async () => {
-    await post({ id: "T001", answer: "same" });
-    await post({ id: "T002", answer: "different" });
-    const response = await DELETE();
+    await answer("T001", "same");
+    await answer("T002", "different");
+    const response = await call("DELETE", { expectId: "T002" });
     expect(response.status).toBe(200);
     expect((await response.json()).removed.id).toBe("T002");
-    expect((await savedLabels()).labels.map((entry: { id: string }) => entry.id)).toEqual(["T001"]);
+    expect(ids((await savedLabels()).labels)).toEqual(["T001"]);
   });
 
   it("rejects a bad answer, an unknown pair and a broken body with 400 and saves nothing", async () => {
-    expect((await post({ id: "T001", answer: "maybe" })).status).toBe(400);
-    expect((await post({ id: "NOPE", answer: "same" })).status).toBe(400);
-    const broken = await POST(new Request("http://localhost/label/api", { method: "POST", body: "{" }));
-    expect(broken.status).toBe(400);
+    const set = await pairSet();
+    expect((await call("POST", { id: "T001", answer: "maybe", pairSet: set })).status).toBe(400);
+    expect((await call("POST", { id: "NOPE", answer: "same", pairSet: set })).status).toBe(400);
+    expect((await call("POST", "{")).status).toBe(400);
     await expect(savedLabels()).rejects.toThrow();
   });
 
-  it("two quick clicks are both saved, in order", async () => {
-    await Promise.all([post({ id: "T001", answer: "same" }), post({ id: "T002", answer: "different" })]);
-    expect((await savedLabels()).labels.map((entry: { id: string }) => entry.id).sort()).toEqual(["T001", "T002"]);
-  });
-
-  it("explains a missing pairs file in plain words", async () => {
-    vi.stubEnv("DATA_DIR", path.join(dataDir, "nothing-here"));
-    const response = await GET();
+  it("explains a broken or missing pairs file in plain words", async () => {
+    await writeFile(path.join(bench, "to-label.json"), "");
+    expect((await (await call("GET")).json()).error).toMatch(/not valid JSON/);
+    await import("node:fs/promises").then((fs) => fs.rename(path.join(bench, "to-label.json"), path.join(bench, "old.json")));
+    const response = await call("GET");
     expect(response.status).toBe(400);
     expect((await response.json()).error).toMatch(/No pairs yet/);
+  });
+});
+
+describe("only the right person, only the screen they see", () => {
+  it("every method is 404 without the key or with a wrong key", async () => {
+    for (const withKey of [null, "0".repeat(32)]) {
+      expect((await call("GET", undefined, withKey)).status).toBe(404);
+      expect((await call("POST", { id: "T001", answer: "same" }, withKey)).status).toBe(404);
+      expect((await call("DELETE", { expectId: "T001" }, withKey)).status).toBe(404);
+    }
+    await expect(savedLabels()).rejects.toThrow();
+  });
+
+  it("a stale screen cannot answer a pair that is not next, and cannot answer twice (409)", async () => {
+    await answer("T001", "same");
+    expect((await answer("T001", "different")).status).toBe(409);
+    expect((await answer("T003", "same")).status).toBe(409);
+    expect((await savedLabels()).labels).toHaveLength(1);
+  });
+
+  it("undo from a stale screen removes nothing (409)", async () => {
+    await answer("T001", "same");
+    await answer("T002", "different");
+    const response = await call("DELETE", { expectId: "T001" });
+    expect(response.status).toBe(409);
+    expect(ids((await savedLabels()).labels)).toEqual(["T001", "T002"]);
+  });
+
+  it("answers never carry over to a new pairs file", async () => {
+    const oldSet = await pairSet();
+    await answer("T001", "same");
+    const changed = madeUpPairsFile();
+    changed.pairs[0].org.name = "Pebble Lark Parent Teacher Association";
+    await writeFile(path.join(bench, "to-label.json"), JSON.stringify(changed));
+    const response = await call("GET");
+    expect(response.status).toBe(400);
+    expect((await response.json()).error).toMatch(/different pairs file/);
+    expect((await call("POST", { id: "T002", answer: "same", pairSet: oldSet })).status).toBe(400);
+    expect(ids((await savedLabels()).labels)).toEqual(["T001"]);
+  });
+
+  it("two quick clicks on the same screen save one answer, not two", async () => {
+    const set = await pairSet();
+    const results = await Promise.all([
+      call("POST", { id: "T001", answer: "same", pairSet: set }),
+      call("POST", { id: "T001", answer: "same", pairSet: set }),
+    ]);
+    expect(results.map((response) => response.status).sort()).toEqual([200, 409]);
+    expect((await savedLabels()).labels).toHaveLength(1);
+  });
+});
+
+describe("the page", () => {
+  const props = (key?: string) => ({ searchParams: Promise.resolve(key ? { key } : {}) });
+
+  it("opens on this Mac without a key", async () => {
+    await expect(LabelPage(props())).resolves.toBeTruthy();
+  });
+
+  it("from another device: 404 without the key, opens with it", async () => {
+    requestHost = "10.0.0.5:3003";
+    await expect(LabelPage(props())).rejects.toThrow(/NEXT_HTTP_ERROR_FALLBACK;404/);
+    await expect(LabelPage(props("0".repeat(32)))).rejects.toThrow(/NEXT_HTTP_ERROR_FALLBACK;404/);
+    await expect(LabelPage(props(key))).resolves.toBeTruthy();
+  });
+
+  it("a spoofed localhost-looking host with a port still needs to be localhost", async () => {
+    requestHost = "localhost.evil:3003";
+    await expect(LabelPage(props())).rejects.toThrow(/NEXT_HTTP_ERROR_FALLBACK;404/);
   });
 });
 
@@ -104,17 +185,13 @@ describe("label tool is off in production", () => {
     ["NODE_ENV", "production"],
     ["VERCEL", "1"],
   ] as const) {
-    it(`returns 404 for GET, POST, DELETE and the page when ${name}=${value}`, async () => {
+    it(`returns 404 for GET, POST, DELETE and the page when ${name}=${value}, even with the key`, async () => {
       vi.stubEnv(name, value);
-      expect((await GET()).status).toBe(404);
-      expect((await post({ id: "T001", answer: "same" })).status).toBe(404);
-      expect((await DELETE()).status).toBe(404);
-      await expect(LabelPage()).rejects.toThrow(/NEXT_HTTP_ERROR_FALLBACK;404/);
+      expect((await call("GET")).status).toBe(404);
+      expect((await call("POST", { id: "T001", answer: "same" })).status).toBe(404);
+      expect((await call("DELETE", { expectId: "T001" })).status).toBe(404);
+      await expect(LabelPage({ searchParams: Promise.resolve({ key }) })).rejects.toThrow(/NEXT_HTTP_ERROR_FALLBACK;404/);
       await expect(savedLabels()).rejects.toThrow();
     });
   }
-
-  it("renders the page locally", async () => {
-    await expect(LabelPage()).resolves.toBeTruthy();
-  });
 });

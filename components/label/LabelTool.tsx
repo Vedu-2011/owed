@@ -10,6 +10,7 @@ import {
   countAnswered,
   nextPairIndex,
 } from "./store";
+import { LABEL_KEY_HEADER } from "./key";
 
 const API = "/label/api";
 
@@ -25,18 +26,21 @@ const ANSWER_WORDS: Record<Answer, string> = {
   cant_tell: "Can't tell",
 };
 
-type Loaded = { madeUp: boolean; pairs: Pair[]; labels: LabelEntry[] };
+type Loaded = { madeUp: boolean; pairSet: string; pairs: Pair[]; labels: LabelEntry[] };
 
-async function callApi(method: "GET" | "POST" | "DELETE", body?: unknown) {
+class StaleScreen extends Error {}
+
+async function callApi(labelKey: string, method: "GET" | "POST" | "DELETE", body?: unknown) {
   const response = await fetch(API, {
     method,
-    headers: body ? { "content-type": "application/json" } : undefined,
+    headers: { [LABEL_KEY_HEADER]: labelKey, ...(body ? { "content-type": "application/json" } : {}) },
     body: body ? JSON.stringify(body) : undefined,
     cache: "no-store",
   });
   const data = (await response.json().catch(() => ({}))) as Record<string, unknown>;
   if (!response.ok) {
-    throw new Error(typeof data.error === "string" ? data.error : "Could not reach the label tool.");
+    const message = typeof data.error === "string" ? data.error : "Could not reach the label tool.";
+    throw response.status === 409 ? new StaleScreen(message) : new Error(message);
   }
   return data;
 }
@@ -61,7 +65,12 @@ function RecordCard({ heading, children }: { heading: string; children: React.Re
   );
 }
 
-export function LabelTool({ phoneUrls = [] }: { phoneUrls?: string[] }) {
+interface LabelToolProps {
+  labelKey: string;
+  phoneUrls?: string[];
+}
+
+export function LabelTool({ labelKey, phoneUrls = [] }: LabelToolProps) {
   const [data, setData] = useState<Loaded | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -71,15 +80,15 @@ export function LabelTool({ phoneUrls = [] }: { phoneUrls?: string[] }) {
   const load = useCallback(async () => {
     setError(null);
     try {
-      setData((await callApi("GET")) as unknown as Loaded);
+      setData((await callApi(labelKey, "GET")) as unknown as Loaded);
     } catch (problem) {
       setError((problem as Error).message);
     }
-  }, []);
+  }, [labelKey]);
 
   useEffect(() => {
     let alive = true;
-    callApi("GET")
+    callApi(labelKey, "GET")
       .then((loaded) => {
         if (alive) setData(loaded as unknown as Loaded);
       })
@@ -89,9 +98,9 @@ export function LabelTool({ phoneUrls = [] }: { phoneUrls?: string[] }) {
     return () => {
       alive = false;
     };
-  }, []);
+  }, [labelKey]);
 
-  const labels: LabelsFile = { version: 1, labels: data?.labels ?? [] };
+  const labels: LabelsFile = { version: 1, pairSet: data?.pairSet ?? null, labels: data?.labels ?? [] };
   const pairs = data?.pairs ?? [];
   const index = data ? nextPairIndex(pairs, labels) : -1;
   const pair = index >= 0 ? pairs[index] : null;
@@ -110,34 +119,43 @@ export function LabelTool({ phoneUrls = [] }: { phoneUrls?: string[] }) {
       setStatus(done(nextLabels));
     } catch (problem) {
       setError((problem as Error).message);
+      // Another screen saved first (or the pairs file changed): show the real state, change nothing.
+      if (problem instanceof StaleScreen) {
+        try {
+          setData((await callApi(labelKey, "GET")) as unknown as Loaded);
+        } catch (reload) {
+          setError((reload as Error).message);
+        }
+      }
     } finally {
       busyRef.current = false;
       setBusy(false);
     }
-  }, []);
+  }, [labelKey]);
 
   const answer = useCallback(
     (choice: Answer) => {
       if (!pair) return;
       void run(
-        () => callApi("POST", { id: pair.id, answer: choice }),
+        () => callApi(labelKey, "POST", { id: pair.id, answer: choice, pairSet: data?.pairSet }),
         (saved) => `Saved "${ANSWER_WORDS[choice]}". ${saved.length} done.`,
       );
     },
-    [pair, run],
+    [pair, run, labelKey, data?.pairSet],
   );
 
   const undo = useCallback(() => {
     if (!last) return;
     void run(
-      () => callApi("DELETE"),
+      () => callApi(labelKey, "DELETE", { expectId: last.id }),
       () => `Undid "${ANSWER_WORDS[last.answer]}". That pair is back on screen.`,
     );
-  }, [last, run]);
+  }, [last, run, labelKey]);
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
-      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      // Holding a key down must not answer (or undo) more than one pair.
+      if (event.repeat || event.metaKey || event.ctrlKey || event.altKey) return;
       const choice = CHOICES.find((item) => item.key === event.key);
       if (choice) {
         event.preventDefault();
