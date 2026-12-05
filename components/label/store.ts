@@ -183,13 +183,13 @@ export function addLabel(
 }
 
 /** Returns a NEW labels file without the last answer (the same file when it is empty).
- *  `expectedId` = the last answer the screen shows; if the file's last answer differs, nothing is removed. */
+ *  `expected` = the last answer the screen shows (id + time); if the file's last answer differs, nothing is removed. */
 export function undoLast(
   labels: LabelsFile,
-  expectedId?: unknown,
+  expected?: { id: string; at: string },
 ): { labels: LabelsFile; removed: LabelEntry | null } {
   const last = labels.labels.at(-1);
-  if (expectedId !== undefined && last?.id !== expectedId) {
+  if (expected && (last?.id !== expected.id || last?.at !== expected.at)) {
     throw new StaleScreenError("The screen was out of date, so nothing was undone. It will refresh.");
   }
   if (!last) return { labels, removed: null };

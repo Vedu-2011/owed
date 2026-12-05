@@ -1,5 +1,6 @@
 // LOCAL ONLY label API. Every method answers 404 in production, and 404 without the label key.
-// GET = pairs + saved answers · POST {id, answer, pairSet} = save one answer · DELETE {expectId} = undo the last one.
+// GET = pairs + saved answers · POST {id, answer, pairSet} = save one answer
+// DELETE {expectId, expectAt} = undo the last answer, only if it is exactly the one the screen shows.
 import { connection } from "next/server";
 
 import { benchDir, keysMatch, readOrCreateKey, readState, serialized, writeLabels } from "@/components/label/files";
@@ -25,8 +26,15 @@ function errorResponse(error: unknown): Response {
 async function allowed(request: Request): Promise<string | null> {
   await connection();
   if (!isLabelToolEnabled()) return null;
-  const dir = benchDir();
-  return keysMatch(request.headers.get(LABEL_KEY_HEADER), await readOrCreateKey(dir)) ? dir : null;
+  const given = request.headers.get(LABEL_KEY_HEADER);
+  if (!given) return null;
+  try {
+    const dir = benchDir();
+    return keysMatch(given, await readOrCreateKey(dir)) ? dir : null;
+  } catch {
+    // Missing DATA_DIR or unreadable key: say nothing about the setup to an unknown caller.
+    return null;
+  }
 }
 
 async function readBody(request: Request): Promise<Record<string, unknown>> {
@@ -72,10 +80,12 @@ export async function DELETE(request: Request): Promise<Response> {
   try {
     const dir = await allowed(request);
     if (!dir) return notFoundResponse();
-    const { expectId } = await readBody(request);
-    if (typeof expectId !== "string") throw new LabelDataError("Say which answer to undo (expectId).");
+    const { expectId, expectAt } = await readBody(request);
+    if (typeof expectId !== "string" || typeof expectAt !== "string") {
+      throw new LabelDataError("Say which answer to undo (expectId and expectAt).");
+    }
     const result = await serialized(async () => {
-      const { labels, removed } = undoLast((await readState(dir)).labels, expectId);
+      const { labels, removed } = undoLast((await readState(dir)).labels, { id: expectId, at: expectAt });
       if (removed) await writeLabels(dir, labels);
       return { labels: labels.labels, removed };
     });

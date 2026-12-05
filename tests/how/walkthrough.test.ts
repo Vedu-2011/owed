@@ -164,3 +164,16 @@ describe("review fixes", () => {
     expect(shown.left.original.length).toBe(120);
   });
 });
+
+describe("second review fixes", () => {
+  it("a name that is only 'The' tidies to empty in the tidy step too", () => {
+    const shown = walkThrough({ name: "The", city: "", zip: "" }, { name: "Blue Acorn", city: "", zip: "" });
+    expect(shown.left.tidied).toBe("");
+  });
+
+  it("knows a typed ZIP that is not 5 digits from a blank one", () => {
+    const shown = walkThrough({ name: "A", city: "", zip: "123" }, { name: "A", city: "", zip: "" });
+    expect(shown.place.zips).toEqual(["not_five_digits", "blank"]);
+    expect(shown.place.cities).toEqual([false, false]);
+  });
+});

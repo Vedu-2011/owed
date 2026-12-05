@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import {
   type Answer,
@@ -25,6 +25,18 @@ const ANSWER_WORDS: Record<Answer, string> = {
   different: "Different",
   cant_tell: "Can't tell",
 };
+
+/** What a screen reader hears when a new pair appears (the cards change without moving focus). */
+function describePair(pair: Pair | undefined): string {
+  if (!pair) return "All pairs are done.";
+  const side = (name: string, city: string | null, zip: string | null) =>
+    `${name}, ${city ?? "no city"}, ${zip ?? "no ZIP"}`;
+  return `Next pair. State's list: ${side(pair.owner.name, pair.owner.city, pair.owner.zip)}. IRS list: ${side(
+    pair.org.name,
+    pair.org.city,
+    pair.org.zip,
+  )}${pair.org.sortName ? `, also listed as ${pair.org.sortName}` : ""}.`;
+}
 
 type Loaded = { madeUp: boolean; pairSet: string; pairs: Pair[]; labels: LabelEntry[] };
 
@@ -101,7 +113,7 @@ export function LabelTool({ labelKey, phoneUrls = [] }: LabelToolProps) {
   }, [labelKey]);
 
   const labels: LabelsFile = { version: 1, pairSet: data?.pairSet ?? null, labels: data?.labels ?? [] };
-  const pairs = data?.pairs ?? [];
+  const pairs = useMemo(() => data?.pairs ?? [], [data?.pairs]);
   const index = data ? nextPairIndex(pairs, labels) : -1;
   const pair = index >= 0 ? pairs[index] : null;
   const answered = countAnswered(pairs, labels);
@@ -112,6 +124,7 @@ export function LabelTool({ labelKey, phoneUrls = [] }: LabelToolProps) {
     busyRef.current = true;
     setBusy(true);
     setError(null);
+    setStatus("");
     try {
       const result = await task();
       const nextLabels = result.labels as LabelEntry[];
@@ -138,19 +151,22 @@ export function LabelTool({ labelKey, phoneUrls = [] }: LabelToolProps) {
       if (!pair) return;
       void run(
         () => callApi(labelKey, "POST", { id: pair.id, answer: choice, pairSet: data?.pairSet }),
-        (saved) => `Saved "${ANSWER_WORDS[choice]}". ${saved.length} done.`,
+        (saved) =>
+          `Saved "${ANSWER_WORDS[choice]}". ${saved.length} of ${pairs.length} done. ${describePair(
+            pairs[nextPairIndex(pairs, { version: 1, pairSet: null, labels: saved })],
+          )}`,
       );
     },
-    [pair, run, labelKey, data?.pairSet],
+    [pair, pairs, run, labelKey, data?.pairSet],
   );
 
   const undo = useCallback(() => {
     if (!last) return;
     void run(
-      () => callApi(labelKey, "DELETE", { expectId: last.id }),
-      () => `Undid "${ANSWER_WORDS[last.answer]}". That pair is back on screen.`,
+      () => callApi(labelKey, "DELETE", { expectId: last.id, expectAt: last.at }),
+      () => `Undid "${ANSWER_WORDS[last.answer]}". ${describePair(pairs.find((item) => item.id === last.id))}`,
     );
-  }, [last, run, labelKey]);
+  }, [last, pairs, run, labelKey]);
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
@@ -203,11 +219,9 @@ export function LabelTool({ labelKey, phoneUrls = [] }: LabelToolProps) {
       {error && (
         <div role="alert" className="rounded-xl bg-rose-100 px-4 py-3 text-rose-950">
           <p>{error}</p>
-          {!data && (
-            <button type="button" onClick={() => void load()} className="mt-2 rounded-lg bg-rose-700 px-4 py-2 font-semibold text-white">
-              Try again
-            </button>
-          )}
+          <button type="button" onClick={() => void load()} className="mt-2 rounded-lg bg-rose-700 px-4 py-2 font-semibold text-white">
+            Try again
+          </button>
         </div>
       )}
 
@@ -234,10 +248,10 @@ export function LabelTool({ labelKey, phoneUrls = [] }: LabelToolProps) {
               <button
                 key={choice.answer}
                 type="button"
-                disabled={busy}
+                aria-disabled={busy}
                 onClick={() => answer(choice.answer)}
                 aria-keyshortcuts={choice.key}
-                className={`min-h-16 rounded-2xl px-4 py-4 text-xl font-bold shadow-sm transition-colors focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-sky-700 disabled:opacity-60 ${choice.tone}`}
+                className={`min-h-16 rounded-2xl px-4 py-4 text-xl font-bold shadow-sm transition-colors focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-sky-700 aria-disabled:opacity-60 ${choice.tone}`}
               >
                 {choice.text} <span className="ml-1 text-lg font-semibold">({choice.key})</span>
               </button>
@@ -258,9 +272,9 @@ export function LabelTool({ labelKey, phoneUrls = [] }: LabelToolProps) {
           <button
             type="button"
             onClick={undo}
-            disabled={busy || !last}
+            aria-disabled={busy || !last}
             aria-keyshortcuts="U Backspace"
-            className="rounded-xl bg-white px-5 py-3 text-lg font-semibold text-slate-800 shadow-sm hover:bg-slate-50 focus-visible:outline-4 focus-visible:outline-sky-700 disabled:opacity-50"
+            className="rounded-xl bg-white px-5 py-3 text-lg font-semibold text-slate-800 shadow-sm hover:bg-slate-50 focus-visible:outline-4 focus-visible:outline-sky-700 aria-disabled:opacity-50"
           >
             Undo (U)
           </button>

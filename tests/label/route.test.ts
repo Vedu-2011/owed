@@ -87,7 +87,8 @@ describe("label API (local)", () => {
   it("DELETE undoes only the last answer and saves that", async () => {
     await answer("T001", "same");
     await answer("T002", "different");
-    const response = await call("DELETE", { expectId: "T002" });
+    const last = (await savedLabels()).labels[1];
+    const response = await call("DELETE", { expectId: "T002", expectAt: last.at });
     expect(response.status).toBe(200);
     expect((await response.json()).removed.id).toBe("T002");
     expect(ids((await savedLabels()).labels)).toEqual(["T001"]);
@@ -116,7 +117,7 @@ describe("only the right person, only the screen they see", () => {
     for (const withKey of [null, "0".repeat(32)]) {
       expect((await call("GET", undefined, withKey)).status).toBe(404);
       expect((await call("POST", { id: "T001", answer: "same" }, withKey)).status).toBe(404);
-      expect((await call("DELETE", { expectId: "T001" }, withKey)).status).toBe(404);
+      expect((await call("DELETE", { expectId: "T001", expectAt: "x" }, withKey)).status).toBe(404);
     }
     await expect(savedLabels()).rejects.toThrow();
   });
@@ -130,10 +131,26 @@ describe("only the right person, only the screen they see", () => {
 
   it("undo from a stale screen removes nothing (409)", async () => {
     await answer("T001", "same");
+    const first = (await savedLabels()).labels[0];
     await answer("T002", "different");
-    const response = await call("DELETE", { expectId: "T001" });
-    expect(response.status).toBe(409);
+    expect((await call("DELETE", { expectId: "T001", expectAt: first.at })).status).toBe(409);
     expect(ids((await savedLabels()).labels)).toEqual(["T001", "T002"]);
+  });
+
+  it("undo checks the exact answer, not just the pair (another device redid it)", async () => {
+    await answer("T001", "same");
+    const seenOnScreen = (await savedLabels()).labels[0];
+    await call("DELETE", { expectId: "T001", expectAt: seenOnScreen.at });
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    await answer("T001", "different");
+    expect((await call("DELETE", { expectId: "T001", expectAt: seenOnScreen.at })).status).toBe(409);
+    expect((await savedLabels()).labels[0].answer).toBe("different");
+  });
+
+  it("without DATA_DIR an unknown caller just gets 404, not a setup message", async () => {
+    vi.stubEnv("DATA_DIR", "");
+    const response = await call("GET");
+    expect(response.status).toBe(404);
   });
 
   it("answers never carry over to a new pairs file", async () => {
@@ -163,8 +180,18 @@ describe("only the right person, only the screen they see", () => {
 describe("the page", () => {
   const props = (key?: string) => ({ searchParams: Promise.resolve(key ? { key } : {}) });
 
-  it("opens on this Mac without a key", async () => {
-    await expect(LabelPage(props())).resolves.toBeTruthy();
+  it("on this Mac without a key: asks for the private link and never hands the key to the page", async () => {
+    const info = vi.spyOn(console, "info").mockImplementation(() => undefined);
+    const page = await LabelPage(props());
+    expect(JSON.stringify(page)).not.toContain(key);
+    expect(JSON.stringify(page)).toContain("private label link");
+    expect(info.mock.calls[0][0]).toContain(`/label?key=${key}`);
+    info.mockRestore();
+  });
+
+  it("with the key: the tool opens", async () => {
+    const page = await LabelPage(props(key));
+    expect(JSON.stringify(page)).not.toContain("private label link");
   });
 
   it("from another device: 404 without the key, opens with it", async () => {
@@ -174,7 +201,13 @@ describe("the page", () => {
     await expect(LabelPage(props(key))).resolves.toBeTruthy();
   });
 
-  it("a spoofed localhost-looking host with a port still needs to be localhost", async () => {
+  it("a faked Host: localhost from another device still never gets the key", async () => {
+    vi.spyOn(console, "info").mockImplementation(() => undefined);
+    requestHost = "localhost:3003";
+    expect(JSON.stringify(await LabelPage(props()))).not.toContain(key);
+  });
+
+  it("a localhost-looking host name is not localhost", async () => {
     requestHost = "localhost.evil:3003";
     await expect(LabelPage(props())).rejects.toThrow(/NEXT_HTTP_ERROR_FALLBACK;404/);
   });
@@ -189,7 +222,7 @@ describe("label tool is off in production", () => {
       vi.stubEnv(name, value);
       expect((await call("GET")).status).toBe(404);
       expect((await call("POST", { id: "T001", answer: "same" })).status).toBe(404);
-      expect((await call("DELETE", { expectId: "T001" })).status).toBe(404);
+      expect((await call("DELETE", { expectId: "T001", expectAt: "x" })).status).toBe(404);
       await expect(LabelPage({ searchParams: Promise.resolve({ key }) })).rejects.toThrow(/NEXT_HTTP_ERROR_FALLBACK;404/);
       await expect(savedLabels()).rejects.toThrow();
     });

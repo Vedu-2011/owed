@@ -111,8 +111,26 @@ export function HowMatcher() {
   const shown = walkThrough(useDeferredValue(left), useDeferredValue(right));
   const tier = TIER_WORDS[shown.tier];
 
-  const placeLine = (same: boolean, conflict: boolean, what: string) =>
-    same ? `Same ${what} ✓` : conflict ? `Different ${what} ✗` : `${what[0].toUpperCase()}${what.slice(1)} missing on one side`;
+  const { place } = shown;
+  const missingFor = (present: [boolean, boolean]) =>
+    !present[0] && !present[1] ? null : !present[0] ? "A" : !present[1] ? "B" : null;
+  const townLine = place.sameCity
+    ? "Same town ✓"
+    : place.cityConflict
+      ? "Different towns ✗"
+      : missingFor(place.cities)
+        ? `The town is missing for ${missingFor(place.cities)}.`
+        : "No towns to compare.";
+  const badZip = place.zips.findIndex((zip) => zip === "not_five_digits");
+  const zipLine = place.sameZip
+    ? "Same ZIP code ✓"
+    : place.zipConflict
+      ? "Different ZIP codes ✗"
+      : badZip >= 0
+        ? `The ZIP code for ${badZip === 0 ? "A" : "B"} isn't a 5-digit ZIP, so it can't be used.`
+        : missingFor([place.zips[0] === "ok", place.zips[1] === "ok"])
+          ? `The ZIP code is missing for ${missingFor([place.zips[0] === "ok", place.zips[1] === "ok"])}.`
+          : "No ZIP codes to compare.";
 
   return (
     <div className="space-y-6">
@@ -156,9 +174,17 @@ export function HowMatcher() {
           </Step>
 
           <Step n={3} title="Count the same words">
-            <div className="flex flex-wrap gap-2" aria-label="Words in both names">
-              {shown.words.shared.length ? shown.words.shared.map((word) => <Chip key={`s-${word}`} word={word} tone="shared" />) : <span>No words in common.</span>}
-            </div>
+            {shown.words.shared.length ? (
+              <ul className="flex flex-wrap gap-2" aria-label="Words in both names">
+                {shown.words.shared.map((word) => (
+                  <li key={`s-${word}`}>
+                    <Chip word={word} tone="shared" />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p>No words in common.</p>
+            )}
             {(shown.words.onlyLeft.length > 0 || shown.words.onlyRight.length > 0) && (
               <p className="text-slate-700">
                 Only in A: {shown.words.onlyLeft.join(", ") || "none"} · Only in B: {shown.words.onlyRight.join(", ") || "none"}
@@ -193,7 +219,8 @@ export function HowMatcher() {
                   </li>
                 </ul>
                 <p>
-                  Add them up: <strong>{shown.nameScore}</strong> out of 100 (rounded to one decimal).
+                  Add them up: <strong>{shown.nameScore}</strong> out of 100. (All numbers are rounded, so the parts
+                  can be 0.1 off.)
                 </p>
               </>
             )}
@@ -205,8 +232,8 @@ export function HowMatcher() {
           </Step>
 
           <Step n={6} title="Check the town and ZIP code">
-            <p>{placeLine(shown.place.sameCity, shown.place.cityConflict, "town")}</p>
-            <p>{placeLine(shown.place.sameZip, shown.place.zipConflict, "ZIP code")}</p>
+            <p>{townLine}</p>
+            <p>{zipLine}</p>
           </Step>
 
           <Step n={7} title="Decide">
@@ -219,12 +246,16 @@ export function HowMatcher() {
                 <li key={reason}>{reason}</li>
               ))}
             </ul>
+            <p className="text-sm text-slate-700">
+              Here the computer compares just these two names. With the real lists it also checks that no other group
+              is just as close before it picks one.
+            </p>
           </Step>
         </ol>
       </section>
 
       <p role="status" aria-live="polite" className="sr-only">
-        Decision: {tier.title}.
+        Decision: {tier.title}. {shown.reasons.join(" ")}
       </p>
     </div>
   );

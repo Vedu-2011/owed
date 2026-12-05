@@ -89,8 +89,14 @@ export async function readOrCreateKey(dir: string): Promise<string> {
   }
   await mkdir(dir, { recursive: true });
   const key = randomBytes(16).toString("hex");
-  await writeFile(file, `${key}\n`, { encoding: "utf8", mode: 0o600 });
-  return key;
+  try {
+    // "wx" = create only if missing, so two first visits at once can't make two different keys.
+    await writeFile(file, `${key}\n`, { encoding: "utf8", mode: 0o600, flag: "wx" });
+    return key;
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException)?.code !== "EEXIST") throw error;
+    return (await readFile(file, "utf8")).trim();
+  }
 }
 
 export function keysMatch(given: string | null | undefined, expected: string): boolean {

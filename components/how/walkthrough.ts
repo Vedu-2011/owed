@@ -15,6 +15,8 @@ export type TidySide = {
   words: string[];
 };
 
+export type ZipState = "ok" | "blank" | "not_five_digits";
+
 export type Walkthrough = {
   left: TidySide;
   right: TidySide;
@@ -22,7 +24,14 @@ export type Walkthrough = {
   letters: { changes: number; longest: number; similarity: number };
   exactName: boolean;
   nameScore: number;
-  place: { sameCity: boolean; sameZip: boolean; cityConflict: boolean; zipConflict: boolean };
+  place: {
+    sameCity: boolean;
+    sameZip: boolean;
+    cityConflict: boolean;
+    zipConflict: boolean;
+    zips: [ZipState, ZipState];
+    cities: [boolean, boolean];
+  };
   tier: HowTier;
   reasons: string[];
 };
@@ -77,7 +86,7 @@ function displayTidy(value: string): string {
     .replace(/['’](?=\p{L})/gu, "")
     .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim()
-    .replace(/^the /, "");
+    .replace(/^the( |$)/, "");
 }
 
 function tidySide(original: string, city: string, zip: string): TidySide {
@@ -91,6 +100,11 @@ function tidySide(original: string, city: string, zip: string): TidySide {
     compared: name.comparisonKey,
     words: [...new Set(name.tokens)],
   };
+}
+
+function zipState(zip: string): ZipState {
+  if (!zip.trim()) return "blank";
+  return normalize({ name: null, city: null, zip }).zip.key ? "ok" : "not_five_digits";
 }
 
 function letterChanges(left: string, right: string): number {
@@ -158,6 +172,8 @@ export function walkThrough(rawLeft: HowRecord, rawRight: HowRecord): Walkthroug
       sameZip: result.sameZip,
       cityConflict: result.cityConflict,
       zipConflict: result.zipConflict,
+      zips: [zipState(left.zip), zipState(right.zip)],
+      cities: [left.city.trim() !== "", right.city.trim() !== ""],
     },
     tier: decision.tier,
     reasons: [...new Set(decision.reasonCodes)].map((code) => REASON_WORDS[code] ?? code),

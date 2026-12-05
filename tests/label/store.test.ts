@@ -74,6 +74,7 @@ describe("undo", () => {
   it("does nothing when there is nothing to undo", () => {
     const empty = emptyLabels();
     expect(undoLast(empty)).toEqual({ labels: empty, removed: null });
+    expect(() => undoLast(empty, { id: "T001", at: "x" })).toThrow(/out of date/);
   });
 });
 
