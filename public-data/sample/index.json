@@ -1,0 +1,90 @@
+{
+  "source": "sample",
+  "fileDate": "2026-12-03",
+  "orgs": [
+    {
+      "ein": "FIC-001",
+      "name": "Moon Moth PTA",
+      "city": "Juniper Hollow",
+      "county": "Fable County",
+      "kind": "pta"
+    },
+    {
+      "ein": "FIC-002",
+      "name": "Copper Comet Foundation Incorporated",
+      "city": "Larkspur Vale",
+      "county": "Fable County",
+      "kind": "other"
+    },
+    {
+      "ein": "FIC-003",
+      "name": "Hearth and Hush Association",
+      "city": "Moss Lantern",
+      "county": "Pretend County",
+      "kind": "health"
+    },
+    {
+      "ein": "FIC-004",
+      "name": "Tumbleglass Elementary School Parent Teacher Association",
+      "city": "Bramble Ferry",
+      "county": "Pretend County",
+      "kind": "pta"
+    },
+    {
+      "ein": "FIC-005",
+      "name": "Winding Kite Youth Center",
+      "city": "Silver Thicket",
+      "county": "Fable County",
+      "kind": "youth"
+    },
+    {
+      "ein": "FIC-009",
+      "name": "Amber Acorn PTSA",
+      "city": "Saffron Glen",
+      "county": "Pretend County",
+      "kind": "pta"
+    },
+    {
+      "ein": "FIC-041",
+      "name": "Acorn Lantern Society",
+      "city": "Moss Lantern",
+      "county": "Pretend County",
+      "kind": "faith"
+    },
+    {
+      "ein": "FIC-012",
+      "name": "Thimble Fox Childrens Workshp",
+      "city": "Acorn Reach",
+      "county": "Fable County",
+      "kind": "youth"
+    },
+    {
+      "ein": "FIC-013",
+      "name": "Lanternberry Community Gardens",
+      "city": "Moss Lantern",
+      "county": "Pretend County",
+      "kind": "food"
+    },
+    {
+      "ein": "FIC-014",
+      "name": "Starling Spoons Food Circle",
+      "city": "Juniper Hollow",
+      "county": "Fable County",
+      "kind": "food"
+    },
+    {
+      "ein": "FIC-028",
+      "name": "Velvet Whistle Foundation",
+      "city": "Juniper Hollow",
+      "county": "Fable County",
+      "kind": "other"
+    },
+    {
+      "ein": "FIC-029",
+      "name": "Moon-Pebble Pantry",
+      "city": "Saffron Glen",
+      "county": "Pretend County",
+      "kind": "food"
+    }
+  ]
+}
