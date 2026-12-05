@@ -15,6 +15,11 @@ const match = {
   why: ["same ZIP", "PTA short form"], aiUsed: false,
   checks: { anchor: true, notAPerson: true, orgListed: true },
 };
+function without(o: Record<string, unknown>, key: string) {
+  const copy = { ...o };
+  delete copy[key];
+  return copy;
+}
 const result = { org, properties: [property], matches: [match], totalConfirmed: 1250.5, totalLikely: 0, fileDate: "2026-12-04" };
 
 describe("contracts: good objects parse", () => {
@@ -33,14 +38,14 @@ describe("contracts: bad objects are rejected", () => {
   it.each([
     ["Org with empty ein", OrgSchema, { ...org, ein: "" }],
     ["Org with unknown kind", OrgSchema, { ...org, kind: "school_district" }],
-    ["Org missing altName", OrgSchema, (({ altName: _a, ...rest }) => rest)(org)],
+    ["Org missing altName", OrgSchema, without(org, "altName")],
     ["Property with negative amount", PropertySchema, { ...property, amount: -5 }],
     ["Property with amount as text", PropertySchema, { ...property, amount: "1250" }],
     ["Property with bad claimState", PropertySchema, { ...property, claimState: "claimed" }],
     ["Property with a non-date reportedOn", PropertySchema, { ...property, reportedOn: "last year" }],
     ["Match with unknown tier", MatchSchema, { ...match, tier: "maybe" }],
     ["Match with score over 100", MatchSchema, { ...match, nameScore: 101 }],
-    ["Match missing checks", MatchSchema, (({ checks: _c, ...rest }) => rest)(match)],
+    ["Match missing checks", MatchSchema, without(match, "checks")],
     ["Match with why as text", MatchSchema, { ...match, why: "same ZIP" }],
     ["OrgResult with bad fileDate", OrgResultSchema, { ...result, fileDate: "Dec 4" }],
     ["OrgResult with a bad nested property", OrgResultSchema, { ...result, properties: [{ ...property, id: "" }] }],
