@@ -18,9 +18,6 @@ export const CLAIMIT_HOME: SourceLink = {
   href: "https://claimit.ca.gov/",
 };
 
-export const SAFETY_LINE =
-  "Owed is not the State. Claiming is free on the State Controller's site. Never pay anyone to claim.";
-
 export const INTRO =
   "If the State of California is holding money for your charity, PTA or club, you can get it back on the State's own website. It's free, and it takes three steps.";
 

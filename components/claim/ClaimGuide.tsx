@@ -5,7 +5,6 @@ import {
   INTRO,
   NEEDS,
   NEEDS_NOTE,
-  SAFETY_LINE,
   SOURCES,
   STEPS,
 } from "./content";
@@ -24,17 +23,6 @@ function MainLink() {
     >
       {CLAIMIT_HOME.label}
     </a>
-  );
-}
-
-function SafetyPanel() {
-  return (
-    <p
-      data-testid="safety-line"
-      className="rounded-2xl bg-[#FBE4E1] p-5 text-lg font-semibold text-[#7A1F1F]"
-    >
-      {SAFETY_LINE}
-    </p>
   );
 }
 
@@ -149,10 +137,7 @@ export function ClaimGuide() {
         <Needs />
         <GoodToKnow />
 
-        <div className="flex flex-col gap-4">
-          <MainLink />
-          <SafetyPanel />
-        </div>
+        <MainLink />
 
         <Sources />
       </main>

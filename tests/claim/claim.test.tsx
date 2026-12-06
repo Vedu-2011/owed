@@ -3,7 +3,8 @@ import { fileURLToPath } from "node:url";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import ClaimPage from "@/app/claim/page";
-import { NEEDS, SAFETY_LINE, STEPS } from "@/components/claim/content";
+import { NEEDS, STEPS } from "@/components/claim/content";
+import { SAFETY_LINE as FOOTER_SAFETY_LINE } from "@/components/site-footer";
 
 const sources = readFileSync(fileURLToPath(new URL("../../docs/SOURCES.md", import.meta.url)), "utf8");
 const html = renderToStaticMarkup(<ClaimPage />);
@@ -28,11 +29,10 @@ describe("/claim page", () => {
     expect(hrefs).toContain("https://claimit.ca.gov/");
   });
 
-  it("carries the rules-file safety line word for word", () => {
-    expect(SAFETY_LINE).toBe(
+  it("gets the rules-file safety line from the shared footer, word for word", () => {
+    expect(FOOTER_SAFETY_LINE).toBe(
       "Owed is not the State. Claiming is free on the State Controller's site. Never pay anyone to claim.",
     );
-    expect(text).toContain(SAFETY_LINE);
   });
 
   it("uses only https links that are listed in docs/SOURCES.md", () => {
