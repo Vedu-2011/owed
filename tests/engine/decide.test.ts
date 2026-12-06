@@ -28,9 +28,9 @@ test("can call a high fuzzy score likely with same city and no ZIP", () => {
   expect(result.best?.nameScore).toBeGreaterThanOrEqual(80);
 });
 
-test("exact names with a ZIP remain eligible when city is missing and street is unavailable", () => {
+test("an exact name and ZIP need a present matching city to confirm", () => {
   const result = decide({ ...owner, ownerCity: null, ownerStreet: null }, [org]);
-  expect(result.tier).toBe("confirmed");
+  expect(result).toMatchObject({ tier: "cant_tell", reasonCodes: ["missing_city"] });
 });
 
 test("retains an unresolved exact-name peer even when its ZIP differs", () => {
@@ -117,9 +117,19 @@ test("explicitly different legal endings are a conflict even with a 100 similari
   });
 });
 
-test("an exact informative name and street can match with missing city and ZIP", () => {
+test("an exact informative name and street still need a matching city to confirm", () => {
   const result = decide({ ...owner, ownerCity: null, ownerZip: null }, [org]);
-  expect(result).toMatchObject({ tier: "confirmed", best: { addressScore: 70 } });
+  expect(result).toMatchObject({ tier: "cant_tell", best: { addressScore: 70 } });
+  expect(result.reasonCodes).toContain("missing_city");
+});
+
+test("Local in a name is ordinary wording unless a number follows it", () => {
+  const localOwner = { ...owner, ownerName: "Local Silver Acorn Food Bank" };
+  const result = decide(localOwner, [{ ...org, name: "Silver Acorn Food Bank" }]);
+  expect(result.best?.reasonCodes).not.toContain("chapter_conflict");
+  expect(decide({ ...localOwner, ownerName: "Silver Acorn Food Bank Local 2" }, [
+    { ...org, name: "Silver Acorn Food Bank" },
+  ]).reasonCodes).toContain("chapter_conflict");
 });
 
 test("the trade name needs exact evidence in both IRS fields", () => {

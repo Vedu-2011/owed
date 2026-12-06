@@ -166,7 +166,7 @@ export function decide(
   const margin = competing ? Math.round((best.nameScore - competing.nameScore) * 10) / 10 : null;
   const reasons = [...best.reasonCodes];
   if (margin !== null && margin < 10) reasons.push("ambiguous");
-  if (!reasons.length && best.anchor && (best.exactName || best.verifiedTradeName)) {
+  if (!reasons.length && best.sameCity && best.anchor && (best.exactName || best.verifiedTradeName)) {
     const confirmation = best.exactName ? "exact_name_and_anchor" : "verified_trade_name_and_anchor";
     return decision(property.id, "confirmed", best, candidates, margin, [confirmation]);
   }

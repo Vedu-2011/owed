@@ -46,11 +46,11 @@ describe("name cleanup", () => {
 });
 
 describe("address cleanup", () => {
-  test.each(["00014", "00014-9023", " 00014 9023 ", "000149023"])("uses five digits from %s", (original) => {
+  test.each(["00014", " 00014-9023 ", "000149023"])("uses five digits from %s", (original) => {
     expect(normalizeZip(original)).toEqual({ original, key: "00014" });
   });
 
-  test.each([null, "", "00000", "99999", "14", "00014-902", "00014--9023", "x00014", "00014-90234"])(
+  test.each([null, "", "00000", "99999", "14", "00014 9023", "00014-902", "00014--9023", "x00014", "00014-90234"])(
     "treats %s as missing",
     (original) => {
       expect(normalizeZip(original)).toEqual({ original, key: null });

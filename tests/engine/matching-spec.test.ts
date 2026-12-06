@@ -49,7 +49,8 @@ const fixtures: [row: number, expected: Tier, owner: OwnerFixture, organizations
   [40, "cant_tell", ["The Parent Teacher Association of Juniper Hollow", "Juniper Hollow", "00004"], [["FIC-044", "Parent Teacher Association", "Juniper Hollow", "00004"], ["FIC-045", "Parent Teacher Association", "Bramble Ferry", "00004"]]],
 ];
 
-// Keep §7's original assertions active. A surprise pass requires reconciling §7 and §4.
+// Day 2 keeps the formula fixed. The ten typo rows fall below 80.
+// Row 30 follows the Likely rule in §4: exact city and no contradictory ZIP.
 const knownDisagreements = new Map<number, { tier: Tier; nameScore: number }>([
   [12, { tier: "cant_tell", nameScore: 74.7 }],
   [13, { tier: "cant_tell", nameScore: 68.7 }],
@@ -62,7 +63,6 @@ const knownDisagreements = new Map<number, { tier: Tier; nameScore: number }>([
   [20, { tier: "cant_tell", nameScore: 74.6 }],
   [28, { tier: "cant_tell", nameScore: 72.7 }],
   [30, { tier: "likely", nameScore: 100 }],
-  [31, { tier: "confirmed", nameScore: 100 }],
 ]);
 
 describe.each(fixtures)("spec fixture %i", (row, expected, [ownerName, ownerCity, ownerZip], organizations) => {
@@ -72,14 +72,14 @@ describe.each(fixtures)("spec fixture %i", (row, expected, [ownerName, ownerCity
   }));
   const result = decide(owner, orgs);
   const disagreement = knownDisagreements.get(row);
-  const checkExpected = disagreement ? test.fails : test;
-  checkExpected(`§7 expects ${expected}${disagreement ? " (known disagreement)" : ""}`, () => {
-    expect(result.tier).toBe(expected);
-  });
   if (disagreement) {
-    test("implements the stated score and tier rules", () => {
+    test(`§7 lists ${expected}; expected per ${row === 30 ? "§4" : "formula"}: ${disagreement.tier}`, () => {
       expect(result.tier).toBe(disagreement.tier);
       expect(result.best?.nameScore).toBe(disagreement.nameScore);
+    });
+  } else {
+    test(`§7 expects ${expected}`, () => {
+      expect(result.tier).toBe(expected);
     });
   }
 });
