@@ -1,0 +1,11 @@
+import type { Metadata } from "next";
+import { loadBench } from "@/components/method/bench";
+import { METHOD_EN } from "@/components/method/content";
+import { loadCredits } from "@/components/method/credits";
+import { MethodPage } from "@/components/method/MethodPage";
+
+export const metadata: Metadata = { title: METHOD_EN.title, description: METHOD_EN.description };
+
+export default function Method() {
+  return <MethodPage bench={loadBench()} credits={loadCredits()} />;
+}

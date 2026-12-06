@@ -1,0 +1,166 @@
+// Words for /method. Numbers come from facts.ts (checked against the notes files by tests/method) and bench.ts.
+import {
+  CONTROLLER_FACTS as C,
+  CONTROLLER_URL,
+  CONTROLLER_ZIP_URL,
+  IRS_FACTS as I,
+  IRS_LIST_URL,
+  IRS_URL,
+  PLAN_FACTS as P,
+} from "./facts";
+
+export interface Link {
+  label: string;
+  href: string;
+}
+export interface FileCard {
+  title: string;
+  who: string;
+  rows: readonly { label: string; value: string }[];
+  links: readonly Link[];
+}
+export interface Tier {
+  name: string;
+  line: string;
+  counts: string;
+}
+
+export interface MethodStrings {
+  title: string;
+  description: string;
+  h1: string;
+  intro: string;
+  filesHeading: string;
+  filesIntro: string;
+  files: readonly FileCard[];
+  howHeading: string;
+  howSteps: readonly string[];
+  howLink: Link;
+  tiersHeading: string;
+  tiers: readonly Tier[];
+  notHeading: string;
+  notItems: readonly string[];
+  benchHeading: string;
+  benchIntro: string;
+  benchPending: string;
+  benchResult: (r: { right: number; shown: number; accuracy: string; pairs: number; date: string; set: string }) => string;
+  benchMissesHeading: string;
+  benchNoMisses: string;
+  benchMiss: (m: { id: string; ourTier: string; label: string }) => string;
+  tierNames: Record<"confirmed" | "likely" | "cant_tell", string>;
+  labelNames: Record<"same" | "different" | "cant_tell", string>;
+  limitsHeading: string;
+  limits: readonly string[];
+  creditsHeading: string;
+  creditsIntro: string;
+  creditsBuilt: string;
+  creditsNote: string;
+  creditUse: string;
+  creditLicense: string;
+  groupTitles: Record<string, string>;
+  claimLink: Link;
+}
+
+export const METHOD_EN: MethodStrings = {
+  title: "How Owed works and what it leaves out",
+  description: "The two public files Owed reads, how it matches names, what it does not count, the honest test, and every credit.",
+  h1: "How Owed works, and what it leaves out",
+  intro:
+    "Owed compares two public lists: money the State of California is holding, and groups the IRS knows about. Everything below says where a number came from and when.",
+  filesHeading: "The two files",
+  filesIntro: "Both files are public. Owed adds the numbers up with code, never by hand.",
+  files: [
+    {
+      title: "State Controller: unclaimed property, $500 and up",
+      who: "California State Controller's Office",
+      rows: [
+        { label: "File date", value: C.snapshot.value },
+        { label: "Downloaded", value: C.downloaded.value },
+        { label: "ZIP file size", value: `${C.bytes.value} bytes` },
+        { label: "Owner rows", value: C.ownerRows.value },
+        { label: "Different properties", value: C.properties.value },
+        { label: "Rows that look like a group (not a person)", value: C.orgRows.value },
+        { label: "Properties with a group-looking owner", value: C.orgProperties.value },
+      ],
+      links: [
+        { label: "State Controller download page", href: CONTROLLER_URL },
+        { label: "The $500-and-up file", href: CONTROLLER_ZIP_URL },
+      ],
+    },
+    {
+      title: "IRS list of California tax-exempt groups",
+      who: "Internal Revenue Service",
+      rows: [
+        { label: "IRS posted it", value: I.posted.value },
+        { label: "Downloaded", value: I.downloaded.value },
+        { label: "File size", value: `${I.bytes.value} bytes` },
+        { label: "Groups (rows)", value: I.rows.value },
+      ],
+      links: [
+        { label: "The California file", href: IRS_URL },
+        { label: "IRS page about the list", href: IRS_LIST_URL },
+      ],
+    },
+  ],
+  howHeading: "How matching works",
+  howSteps: [
+    "Tidy both names: small letters, no punctuation, short forms spelled out (PTA becomes parent teacher association).",
+    "Compare the tidy names, word by word and letter by letter, and give a score from 0 to 100.",
+    "Check the place: the ZIP code and the city must agree. A different ZIP or city is a warning sign.",
+    "Make sure there is one clear best match, not two groups that look the same.",
+  ],
+  howLink: { label: "Try it yourself on the How page", href: "/how" },
+  tiersHeading: "The three tiers",
+  tiers: [
+    {
+      name: "Confirmed",
+      line: "The tidy names match exactly, the ZIP code matches, the city matches, and there is one clear best match.",
+      counts: "Counted in Owed's total.",
+    },
+    {
+      name: "Likely",
+      line: `The names are very close (a score of ${P.nameScore.value} or more out of 100), the city matches, and the best match beats the next one by at least ${P.lead.value} points.`,
+      counts: "Shown as uncertain. Never counted.",
+    },
+    {
+      name: "Can't tell",
+      line: "Anything else: missing city or ZIP, a name many groups share, two close candidates, or places that disagree. The computer will not guess.",
+      counts: "Never counted.",
+    },
+  ],
+  notHeading: "What is not included",
+  notItems: [
+    "People. Owed only looks at groups. A name that looks like a person is left out, and a test checks this.",
+    "School districts and other government agencies. The State handles those itself.",
+    "Other states. This is California only.",
+    "Smaller amounts. Only the State's “$500 and up” file is used.",
+    "The State file's second money number, “current cash balance.” I could not find an official State meaning for it, so it is not shown or added. Owed shows the amount the State says was reported.",
+    "Properties that already have a paid claim.",
+  ],
+  benchHeading: "The honest test",
+  benchIntro: `Before tuning anything, ${P.benchPairs.value} name pairs were picked at random. A person labels each pair: same group, different group, or can't tell. The goal: when Owed says Confirmed, it is right at least ${P.benchTarget.value} times in 100 on pairs it has never been tuned on. Every miss is listed.`,
+  benchPending: "Being tested — results coming.",
+  benchResult: (r) =>
+    `On the ${r.set} set (${r.pairs} pairs, scored ${r.date}), Owed said Confirmed ${r.shown} times and was right ${r.right} times: ${r.accuracy}.`,
+  benchMissesHeading: "Every miss",
+  benchNoMisses: "No misses.",
+  benchMiss: (m) => `Pair ${m.id}: Owed said ${m.ourTier}; the label says ${m.label}.`,
+  tierNames: { confirmed: "Confirmed", likely: "Likely", cant_tell: "Can't tell" },
+  labelNames: { same: "same group", different: "different group", cant_tell: "can't tell" },
+  limitsHeading: "Limits",
+  limits: [
+    "Confirmed means the two records strongly point to the same group. It does not mean the group owns the money. Only the State decides a claim.",
+    "The files are snapshots from the dates above. Money can be claimed or move after that.",
+    "The IRS list can include groups that have closed. A listing is not proof a group still runs.",
+    "Different groups can share a name. When the computer cannot tell, it says so.",
+    "The test is small, and a person labeled the pairs.",
+  ],
+  creditsHeading: "Credits",
+  creditsIntro: "Every library, tool, service, dataset and AI tool used. The list is read from the project's credits file.",
+  creditsBuilt: "What I built myself",
+  creditsNote: "The Spanish pages were translated by AI and checked by code tests only, not by a person who speaks Spanish.",
+  creditUse: "Used for",
+  creditLicense: "License",
+  groupTitles: { Libraries: "Libraries", "Services and tools": "Services and tools", Data: "Data", "AI tools": "AI tools" },
+  claimLink: { label: "How to claim your group's money", href: "/claim" },
+};

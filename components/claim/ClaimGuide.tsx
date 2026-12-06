@@ -1,13 +1,4 @@
-import {
-  CHECKED_ON,
-  CLAIMIT_HOME,
-  GOOD_TO_KNOW,
-  INTRO,
-  NEEDS,
-  NEEDS_NOTE,
-  SOURCES,
-  STEPS,
-} from "./content";
+import { CLAIM_EN, type ClaimStrings } from "./content";
 
 // Colors follow docs/design/PLAN.md. They are written here as hex values until the lead adds the shared tokens.
 const CARD =
@@ -15,21 +6,21 @@ const CARD =
 const FOCUS =
   "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#B45309]";
 
-function MainLink() {
+function MainLink({ t }: { t: ClaimStrings }) {
   return (
     <a
-      href={CLAIMIT_HOME.href}
+      href={t.claimitHome.href}
       className={`flex min-h-12 w-full items-center justify-center rounded-xl bg-[#0E5A3A] px-6 py-3 text-center text-lg font-semibold text-white hover:bg-[#0B4A30] sm:w-auto sm:self-start ${FOCUS}`}
     >
-      {CLAIMIT_HOME.label}
+      {t.claimitHome.label}
     </a>
   );
 }
 
-function Steps() {
+function Steps({ t }: { t: ClaimStrings }) {
   return (
-    <ol role="list" className="flex flex-col gap-4" aria-label="Three steps">
-      {STEPS.map((step, i) => (
+    <ol role="list" className="flex flex-col gap-4" aria-label={t.stepsLabel}>
+      {t.steps.map((step, i) => (
         <li key={step.title} className={`${CARD} flex gap-4`}>
           <span
             aria-hidden
@@ -39,7 +30,7 @@ function Steps() {
           </span>
           <div>
             <h3 className="text-xl font-semibold">
-              <span className="sr-only">Step {i + 1}: </span>
+              <span className="sr-only">{t.stepWord} {i + 1}: </span>
               {step.title}
             </h3>
             <ul role="list" className="mt-2 flex flex-col gap-1.5">
@@ -54,32 +45,32 @@ function Steps() {
   );
 }
 
-function Needs() {
+function Needs({ t }: { t: ClaimStrings }) {
   return (
     <section aria-labelledby="needs" className="flex flex-col gap-4">
       <h2 id="needs" className="text-2xl font-semibold sm:text-3xl">
-        What you&apos;ll need
+        {t.needsHeading}
       </h2>
       <div className={CARD}>
         <ul className="flex list-disc flex-col gap-2 pl-5 marker:text-[#0E5A3A]">
-          {NEEDS.map((item) => (
+          {t.needs.map((item) => (
             <li key={item}>{item}</li>
           ))}
         </ul>
-        <p className="mt-4 rounded-xl bg-[#FBEFD3] p-4 text-[#6B4200]">{NEEDS_NOTE}</p>
+        <p className="mt-4 rounded-xl bg-[#FBEFD3] p-4 text-[#6B4200]">{t.needsNote}</p>
       </div>
     </section>
   );
 }
 
-function GoodToKnow() {
+function GoodToKnow({ t }: { t: ClaimStrings }) {
   return (
     <section aria-labelledby="good-to-know" className="flex flex-col gap-4">
       <h2 id="good-to-know" className="text-2xl font-semibold sm:text-3xl">
-        Good to know
+        {t.goodHeading}
       </h2>
       <ul role="list" className="flex flex-col gap-3">
-        {GOOD_TO_KNOW.map((item) => (
+        {t.good.map((item) => (
           <li key={item} className="rounded-xl bg-[#ECEAE4] p-4 text-[#1C2420]">
             {item}
           </li>
@@ -89,18 +80,17 @@ function GoodToKnow() {
   );
 }
 
-function Sources() {
+function Sources({ t }: { t: ClaimStrings }) {
   return (
     <section aria-labelledby="sources" className="flex flex-col gap-3">
       <h2 id="sources" className="text-xl font-semibold">
-        Where this comes from
+        {t.sourcesHeading}
       </h2>
       <p className="text-[#55605A]">
-        We read these State pages on {CHECKED_ON}. If the State&apos;s site says something different, follow the
-        State.
+        {t.sourcesIntro}
       </p>
       <ul role="list" className="flex flex-col gap-2">
-        {SOURCES.map((s) => (
+        {t.sources.map((s) => (
           <li key={s.href}>
             <a
               href={s.href}
@@ -115,32 +105,32 @@ function Sources() {
   );
 }
 
-export function ClaimGuide() {
+export function ClaimGuide({ t = CLAIM_EN, lang = "en" }: { t?: ClaimStrings; lang?: string }) {
   return (
-    <div className="min-h-full flex-1 bg-[#FBF8F2] font-sans text-[#1C2420]">
-      <main className="mx-auto flex w-full max-w-3xl flex-col gap-10 px-4 py-10 text-[17px] leading-relaxed sm:px-8 sm:py-14 xl:max-w-4xl xl:text-[19px]">
+    <div lang={lang} className="min-h-full flex-1 bg-[#FBF8F2] font-sans text-[#1C2420]">
+      <div className="mx-auto flex w-full max-w-3xl flex-col gap-10 px-4 py-10 text-[17px] leading-relaxed sm:px-8 sm:py-14 xl:max-w-4xl xl:text-[19px]">
         <header className="flex flex-col gap-4">
           <h1 className="text-[30px] font-semibold leading-tight sm:text-4xl xl:text-5xl">
-            How to get your group&apos;s money back
+            {t.h1}
           </h1>
-          <p className="max-w-prose text-lg xl:text-xl">{INTRO}</p>
-          <MainLink />
+          <p className="max-w-prose text-lg xl:text-xl">{t.intro}</p>
+          <MainLink t={t} />
         </header>
 
         <section aria-labelledby="steps" className="flex flex-col gap-4">
           <h2 id="steps" className="text-2xl font-semibold sm:text-3xl">
-            Three steps
+            {t.stepsHeading}
           </h2>
-          <Steps />
+          <Steps t={t} />
         </section>
 
-        <Needs />
-        <GoodToKnow />
+        <Needs t={t} />
+        <GoodToKnow t={t} />
 
-        <MainLink />
+        <MainLink t={t} />
 
-        <Sources />
-      </main>
+        <Sources t={t} />
+      </div>
     </div>
   );
 }
