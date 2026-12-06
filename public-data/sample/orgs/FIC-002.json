@@ -1,0 +1,49 @@
+{
+  "org": {
+    "ein": "FIC-002",
+    "name": "Copper Comet Foundation Incorporated",
+    "altName": null,
+    "street": "3 Comet Court",
+    "city": "Larkspur Vale",
+    "zip": "00002",
+    "county": "Fable County",
+    "kind": "other"
+  },
+  "properties": [
+    {
+      "id": "SAMPLE-0003",
+      "ownerName": "Copper Comet Foundation, Inc.",
+      "ownerStreet": null,
+      "ownerCity": "Larkspur Vale",
+      "ownerZip": "00002",
+      "amount": 5200,
+      "type": "Vendor payment",
+      "holder": "Sample Insurance Co",
+      "reportedOn": "2022-11-01",
+      "claimState": "none"
+    }
+  ],
+  "matches": [
+    {
+      "ein": "FIC-002",
+      "propertyId": "SAMPLE-0003",
+      "tier": "confirmed",
+      "nameScore": 100,
+      "addressScore": 100,
+      "why": [
+        "Same name once \"Inc.\" is tidied",
+        "Same ZIP code (00002)",
+        "Same city"
+      ],
+      "aiUsed": false,
+      "checks": {
+        "anchor": true,
+        "notAPerson": true,
+        "orgListed": true
+      }
+    }
+  ],
+  "totalConfirmed": 5200,
+  "totalLikely": 0,
+  "fileDate": "2026-12-03"
+}
