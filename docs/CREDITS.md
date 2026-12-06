@@ -1,0 +1,47 @@
+# Credits — Owed (BUILD 4 ALL)
+The event asks us to credit every third-party library, tool, API, dataset and AI tool, and to say what I built myself.
+Add a line here the same day something new is added. Lead owns this file; other lanes ask on BOARD.
+
+## What I built myself
+Everything in this repo that is not a package below: the matching rules, the data contracts, the pages, the tests, and
+the made-up sample data. The AI coding tools listed under "AI tools" wrote code from my plans.
+
+## Libraries (from package.json, added Dec 5, 2026)
+| Library | What it does in Owed | License |
+|---|---|---|
+| Next.js 16.5 | The website framework (pages, routing, building) | MIT |
+| React 19.3 / React DOM | Draws the pages | MIT |
+| Tailwind CSS 4.3 (+ @tailwindcss/turbopack) | Styling | MIT |
+| shadcn/ui (shadcn CLI) | Starter UI setup and components | MIT |
+| Base UI (@base-ui/react) | Accessible building blocks under shadcn/ui | MIT |
+| class-variance-authority | Style variants for components | Apache-2.0 |
+| cn | Merges Tailwind class names | MIT |
+| lucide-react | Icons | ISC |
+| tw-animate-css | Small CSS animations | MIT |
+| Zod 4 | Checks every data file against the data contracts | MIT |
+| TypeScript 5 | Types | Apache-2.0 |
+| ESLint 10 + eslint-config-next | Finds code mistakes | MIT |
+| Vitest 5 | Unit tests | MIT |
+| Playwright (@playwright/test) | Browser tests and screenshots | Apache-2.0 |
+| axe-core (@axe-core/playwright) | Accessibility checks | MPL-2.0 |
+| Geist font (via next/font) | The site's font | SIL OFL 1.1 |
+
+## Services and tools
+| Tool | Use |
+|---|---|
+| Vercel | Hosts the site |
+| Upstash Redis (through Vercel Marketplace) | Will store "not us" clicks and daily limits (connected Dec 5, not used yet) |
+| GitHub | Code hosting (private repo during the event) |
+| create-next-app | Made the first app files |
+
+## Data
+- Sample data in `public-data/sample/` is made up (names in the style of docs/MATCHING-SPEC.md section 7). It is not real.
+- Real data sources (State Controller unclaimed property file, IRS Exempt Organizations Business Master File) are listed
+  in docs/SOURCES.md and get added here when the pipeline lanes start using them.
+
+## AI tools
+| Tool | Use |
+|---|---|
+| Claude Code (Anthropic, Claude Opus) | Wrote code from my plans (lead lane and others) |
+| Codex (OpenAI) | Wrote code from my plans (engine and data lanes) |
+| Claude (claude.ai) | Planning chat: picked and checked the idea, wrote the plans and prompts |

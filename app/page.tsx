@@ -1,69 +1,88 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Suspense } from "react";
+import { SampleNote } from "@/components/sample-note";
+import { DATA_SOURCE, readAllOrgs, readIndex } from "@/lib/ui/data";
+import { formatDate, formatDollars, headline } from "@/lib/ui/money";
+import { searchOrgs } from "@/lib/ui/search";
 
-export default function Home() {
+export default function Home({ searchParams }: PageProps<"/">) {
+  const index = readIndex();
+  const { dollars, orgCount } = headline(readAllOrgs());
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="space-y-10">
+      <section className="space-y-4">
+        <SampleNote />
+        <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl" data-testid="headline">
+          <span className="text-emerald-800">{formatDollars(dollars)}</span> found for {orgCount.toLocaleString("en-US")}{" "}
+          charities and PTAs
+        </h1>
+        {DATA_SOURCE === "sample" ? (
+          <p className="text-lg text-stone-700">
+            Practice numbers from made-up groups, so we can test the site. Practice file dated{" "}
+            <span className="font-semibold">{formatDate(index.fileDate)}</span>.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+        ) : (
+          <p className="text-lg text-stone-700">
+            California is holding this money for them. We only count our strongest matches. From the State
+            Controller&apos;s file dated <span className="font-semibold">{formatDate(index.fileDate)}</span>.
+          </p>
+        )}
+      </section>
+
+      <section aria-labelledby="search-title" className="space-y-4 rounded-2xl bg-white p-5 shadow-sm sm:p-6">
+        <h2 id="search-title" className="text-2xl font-bold">Is your group owed money?</h2>
+        <form action="/" method="get" role="search" className="flex flex-col gap-3 sm:flex-row">
+          <label htmlFor="q" className="sr-only">Charity, PTA, booster club or town</label>
+          <Suspense fallback={<SearchInput defaultValue="" />}>
+            {searchParams.then((sp) => <SearchInput defaultValue={firstString(sp.q)} />)}
+          </Suspense>
+          <button type="submit" className="min-h-12 rounded-xl bg-emerald-800 px-6 text-lg font-semibold text-white hover:bg-emerald-900 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">
+            Search
+          </button>
+        </form>
+        <Suspense fallback={null}>
+          {searchParams.then((sp) => <Results query={firstString(sp.q)} />)}
+        </Suspense>
+      </section>
+    </div>
+  );
+}
+
+function firstString(v: string | string[] | undefined): string {
+  return (Array.isArray(v) ? v[0] : v ?? "").slice(0, 100);
+}
+
+function SearchInput({ defaultValue }: { defaultValue: string }) {
+  return (
+    <input
+      id="q" name="q" type="search" defaultValue={defaultValue} autoComplete="off"
+      placeholder="Type a charity, PTA or town"
+      className="min-h-12 flex-1 rounded-xl bg-stone-100 px-4 text-lg placeholder:text-stone-500 focus-visible:outline-3 focus-visible:outline-emerald-700"
+    />
+  );
+}
+
+function Results({ query }: { query: string }) {
+  if (!query.trim()) return null;
+  const found = searchOrgs(readIndex().orgs, query);
+  return (
+    <div aria-live="polite" className="space-y-3">
+      <p className="text-base text-stone-700">
+        {found.length === 0
+          ? `Nothing found for "${query}". Try one word from the name, or the town.`
+          : `${found.length} ${found.length === 1 ? "group" : "groups"} found for "${query}".`}
+      </p>
+      <ul className="space-y-2">
+        {found.map((o) => (
+          <li key={o.ein}>
+            <Link href={`/org/${o.ein}`} className="block rounded-xl bg-stone-100 px-4 py-3 hover:bg-emerald-50 focus-visible:outline-3 focus-visible:outline-emerald-700">
+              <span className="block text-lg font-semibold">{o.name}</span>
+              <span className="block text-stone-700">{o.city}{o.county ? `, ${o.county}` : ""}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
