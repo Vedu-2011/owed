@@ -71,6 +71,7 @@ export function scoreNormalized(owner: NormalizedOwner, org: NormalizedOrganizat
   const sameCity = sameKey(owner.city.key, org.city.key);
   const sameStreet = sameKey(owner.street.anchorKey, org.street.anchorKey);
   const streetConflict = conflictingKey(owner.street.base, org.street.base)
+    || conflictingKey(owner.street.box, org.street.box)
     || (sameKey(owner.street.base, org.street.base) && conflictingKey(owner.street.unit, org.street.unit));
   const anchor = sameZip || sameStreet;
   const addressScore = (anchor ? 70 : 0) + (sameCity ? 30 : 0);

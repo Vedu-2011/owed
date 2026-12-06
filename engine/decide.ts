@@ -50,13 +50,15 @@ export interface Decision {
 const numberedIdentifier = String.raw`\p{Nd}[\p{L}\p{N}]*(?:[‐‑–—-][\p{L}\p{N}]+)*`;
 const bareIdentifier = new RegExp(`^${numberedIdentifier}$`, "u");
 const unitMarker = new RegExp(
-  String.raw`\b(chapter|local|lodge)(?=\b|\p{Nd})(?:[\s.#:-]*(?:no\.?|number)\b)?(?:[\s.#:-]*(${numberedIdentifier}|[a-z])(?![\p{L}\p{N}]))?`,
+  String.raw`\b(chapter|local|lodge)(?=\b|\p{Nd})(?:[\s.#:-]*(?:no\.?|number)\b)?(?:[\s.#:-]*(${numberedIdentifier}|\p{L}+(?:-[\p{L}\p{N}]+)*)(?![\p{L}\p{N}]))?`,
   "gu",
 );
 
-function chapterKey(rawName: string | null, allowBareIdentifier = false): string {
+function chapterKey(rawName: string | null, primaryChapter?: string): string {
   const name = (rawName ?? "").normalize("NFKC").toLowerCase().trim().replace(/[‐‑–—]/g, "-");
-  if (allowBareIdentifier && bareIdentifier.test(name)) return `local ${name}`;
+  if (primaryChapter !== undefined && bareIdentifier.test(name)) {
+    return primaryChapter.split("|").find((entry) => entry.split(" ")[1] === name) ?? `local ${name}`;
+  }
   return [...name.matchAll(unitMarker)]
     .filter(([, marker, identifier]) => marker === "chapter" || /^\p{Nd}/u.test(identifier ?? ""))
     .map(([, marker, identifier]) => `${marker} ${identifier ?? ""}`)
@@ -74,7 +76,7 @@ function evaluate(owner: NormalizedOwner, org: NormalizedOrganization): Candidat
   const rightName = compared.comparisonKey;
   const ownerChapter = chapterKey(owner.name.original);
   const primaryChapter = chapterKey(org.name.original);
-  const alternateChapter = chapterKey(org.altName.original, true);
+  const alternateChapter = chapterKey(org.altName.original, primaryChapter);
   const ownerGroup = schoolGroupType(leftName);
   const comparedGroup = schoolGroupType(rightName);
   const primaryGroup = schoolGroupType(org.name.comparisonKey);
@@ -163,7 +165,12 @@ export function decide(
         code === "zip_conflict" || code === "street_conflict" || code === "status_warning"
       )))
   ));
-  const margin = competing ? Math.round((best.nameScore - competing.nameScore) * 10) / 10 : null;
+  const sharedVerifiedTradeName = best.verifiedTradeName && candidates.some((candidate) =>
+    candidate !== best && candidate.verifiedTradeName && candidate.sameCity && candidate.anchor
+      && candidate.reasonCodes.length === 0,
+  );
+  const margin = sharedVerifiedTradeName ? 0
+    : competing ? Math.round((best.nameScore - competing.nameScore) * 10) / 10 : null;
   const reasons = [...best.reasonCodes];
   if (margin !== null && margin < 10) reasons.push("ambiguous");
   if (!reasons.length && best.sameCity && best.anchor && (best.exactName || best.verifiedTradeName)) {

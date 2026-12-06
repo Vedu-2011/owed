@@ -182,3 +182,43 @@ test("conflicting lodge numbers prevent a likely match", () => {
   expect(result.best?.nameScore).toBeGreaterThanOrEqual(80);
   expect(result.reasonCodes).toContain("chapter_conflict");
 });
+
+test("equivalent verified trade names at two EINs leave the property unresolved", () => {
+  const trade = "Moon-Pebble Pantry";
+  const name = `${owner.ownerName} DBA ${trade}`;
+  const result = decide({ ...owner, ownerName: name }, [
+    { ...org, name, altName: trade },
+    { ...org, ein: "FIC-PEER", altName: trade },
+  ]);
+  expect(result).toMatchObject({ tier: "cant_tell", margin: 0, reasonCodes: ["ambiguous"] });
+  expect(result.candidates.every((candidate) => candidate.verifiedTradeName)).toBe(true);
+});
+
+test("different PO box numbers conflict even with equal ZIPs", () => {
+  const result = decide({ ...owner, ownerStreet: "P.O. Box 12" }, [
+    { ...org, street: "PO Box 15" },
+  ]);
+  expect(result.tier).toBe("cant_tell");
+  expect(result.reasonCodes).toContain("street_conflict");
+});
+
+test("Roman chapter identifiers may distinguish otherwise similar names", () => {
+  const result = decide({ ...owner, ownerName: `${owner.ownerName} Chapter IV` }, [
+    { ...org, name: `${org.name} Chapter VI` },
+  ]);
+  expect(result.tier).toBe("cant_tell");
+  expect(result.reasonCodes).toContain("chapter_conflict");
+});
+
+test("the primary chapter gives a matching bare SORT_NAME number its context", () => {
+  const name = `${owner.ownerName} Chapter 42`;
+  expect(decide({ ...owner, ownerName: name }, [{ ...org, name, altName: "42" }]).tier)
+    .toBe("confirmed");
+});
+
+test("attached and spaced suite markers agree", () => {
+  const result = decide({ ...owner, ownerStreet: "14 Starling Way#3" }, [
+    { ...org, street: "14 Starling Way #3" },
+  ]);
+  expect(result).toMatchObject({ tier: "confirmed", best: { sameStreet: true, streetConflict: false } });
+});

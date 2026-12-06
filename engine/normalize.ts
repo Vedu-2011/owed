@@ -92,13 +92,15 @@ export function normalizeZip<T extends string | null>(original: T) {
 
 function normalizeStreet(original: string | null) {
   const key = textKey(original ?? "") || null;
-  const anchorKey = key && !/^(?:po|p o|post office) box\b/.test(key) ? key : null;
+  const box = /^(?:po|p o|post office) box\s*(.*)$/.exec(key ?? "")?.[1];
+  const anchorKey = box === undefined ? key : null;
   const unit = anchorKey?.match(/^(.*?) (?:suite|ste|unit|apt|apartment) ([a-z0-9]+)$/);
-  const hashUnit = original?.match(/^(.*?)\s+#\s*([a-z0-9]+)\s*$/i);
+  const hashUnit = anchorKey ? original?.match(/^(.*?)\s*#\s*([a-z0-9]+)\s*$/i) : null;
   return {
     original,
     key,
     anchorKey,
+    box: box || null,
     base: unit?.[1] ?? (hashUnit && anchorKey ? textKey(hashUnit[1]) : anchorKey),
     unit: unit?.[2] ?? hashUnit?.[2].toLowerCase() ?? null,
   };
