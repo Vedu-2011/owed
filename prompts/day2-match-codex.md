@@ -1,7 +1,7 @@
 # Owed day 2 — Owed 4 — finish engine, first real statewide match, the 300 pairs (lane codex) — Codex — $0
 Planner, Sat Dec 5, 2026, 5:35 PM PT. Read "~/Hackathons/BUILD 4 ALL/prompts/_owed-rules.md" and "prompts/day2-decisions.md" first.
 Folder: ~/Hackathons/_worktrees/build-4-all--codex.
-1. FINISH DAY 1: read your PROGRESS file + `git log`, finish the review (max 3 rounds total), apply day2-decisions.md #2 and #3
+1. FINISH DAY 1: read your PROGRESS file + `git log`, finish the review (max 2 rounds total), apply day2-decisions.md #2 and #3
    with tests, run the gate, merge into next, push. BOARD: "engine on next <sha>, fixtures X/40 (Y documented per formula)".
 2. REAL MATCH (scripts/match/, output only in DATA_DIR/match/): DuckDB blocks DATA_DIR/parquet/controller_orgs.parquet against
    irs_ca_orgs.parquet (spec §3), the engine scores and decides every candidate row. Resumable, logs counts only (never names).

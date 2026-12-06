@@ -12,5 +12,5 @@
 5. PUBLISHING (folder change): Owed 6 (codex-c) now owns scripts/publish/** and public-data/live/** (all of it). Owed 4 (codex)
    owns engine/ bench/ scripts/match/** tests/engine/ and the match output in DATA_DIR. Owed 3 owns app/place/ components/place/
    tests/place/. Owed 2 owns app/method/ components/method/ tests/method/. Owed 5 owns pipeline/audit/ too.
-6. Codex review: every lane whose round 2 was skipped (usage limit) runs it now, max 3 rounds total per job.
+6. Codex review: every lane whose round 2 was skipped (usage limit) runs it now, max 2 rounds total per job.
 7. People are never published. A random 200 published rows get an automatic people check (Owed 5) before `next` shows live data.

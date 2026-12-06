@@ -1,7 +1,7 @@
 # Owed day 2 — Owed 1 — LEAD (lane claude) — Claude Code — $0
 Planner, Sat Dec 5, 2026, 5:35 PM PT. Read "~/Hackathons/BUILD 4 ALL/prompts/_owed-rules.md" and "prompts/day2-decisions.md" first.
 Folder: "~/Hackathons/BUILD 4 ALL". One long job, do the steps in order, each with its check.
-1. CODEX REVIEW round 2 on your day-1 fixes (`codex review --base afafd73^` or the right base); fix real findings. Max 3 rounds.
+1. CODEX REVIEW round 2 on your day-1 fixes (`codex review --base afafd73^` or the right base); fix real findings. Max 2 rounds.
 2. SHARED-FILE ASKS: next.config.ts `allowedDevOrigins` for home Wi-Fi (Owed 3's BOARD ASK, dev only); fix globals.css
    `--font-sans` pointing to itself. CHECK: /label loads from the Mac's Wi-Fi address (Owed 3's test), build passes.
 3. DESIGN: apply docs/design/PLAN.md (Public Sans + Source Serif 4 via next/font, tokens in globals.css, tier chips word+icon,

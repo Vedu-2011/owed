@@ -17,19 +17,19 @@ export async function generateMetadata({ params }: PageProps<"/org/[ein]">): Pro
 }
 
 const TIER_ORDER: Tier[] = ["confirmed", "likely", "cant_tell"];
-const TIER_TEXT: Record<Tier, { label: string; title: string; note: string; badge: string }> = {
+const TIER_TEXT: Record<Tier, { label: string; title: string; note: string; badge: string; icon: string }> = {
   confirmed: {
     label: "Strong match", title: "The records match this group",
     note: "The name and the address agree. The State Controller still checks every claim and decides.",
-    badge: "bg-emerald-100 text-emerald-900",
+    badge: "bg-green-tint text-green-ink", icon: "✓",
   },
   likely: {
     label: "Likely match", title: "Probably yours",
-    note: "Very close, but not proven. Check the details before you claim.", badge: "bg-sky-100 text-sky-950",
+    note: "Very close, but not proven. Check the details before you claim.", badge: "bg-amber-tint text-amber-ink", icon: "≈",
   },
   cant_tell: {
     label: "Possible — check it yourself", title: "Maybe yours — we can't tell",
-    note: "We can't tell if this is your group. Look it up yourself on the State Controller's site.", badge: "bg-stone-200 text-stone-900",
+    note: "We can't tell if this is your group. Look it up yourself on the State Controller's site.", badge: "bg-gray-tint text-gray-ink", icon: "?",
   },
 };
 
@@ -49,27 +49,27 @@ export default async function OrgPage({ params }: PageProps<"/org/[ein]">) {
 
   return (
     <div className="space-y-8">
-      <Link href="/" className="inline-block rounded text-emerald-800 underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-emerald-700">
+      <Link href="/" className="inline-block rounded text-money underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-focus">
         ← Search again
       </Link>
       <SampleNote />
       <section className="space-y-3">
-        <h1 className="text-3xl font-bold leading-tight sm:text-4xl">{org.name}</h1>
-        {org.altName && <p className="text-lg text-stone-700">Also listed as {org.altName}</p>}
-        <p className="text-lg text-stone-700">{org.city}{org.county ? `, ${org.county}` : ""}</p>
-        <div className="rounded-2xl bg-emerald-50 p-5" data-testid="org-totals">
+        <h1 className="text-3xl leading-tight sm:text-5xl">{org.name}</h1>
+        {org.altName && <p className="text-lg text-quiet">Also listed as {org.altName}</p>}
+        <p className="text-lg text-quiet">{org.city}{org.county ? `, ${org.county}` : ""}</p>
+        <div className="rounded-2xl bg-green-tint p-5" data-testid="org-totals">
           {sure > 0 ? (
             <>
               <p className="text-lg">{DATA_SOURCE === "sample" ? "Practice amount held" : "California is holding"}</p>
-              <p className="text-4xl font-bold text-emerald-800">{formatDollars(sure, { cents: true })}</p>
+              <p className="text-4xl font-semibold tabular-nums text-money font-heading sm:text-5xl">{formatDollars(sure, { cents: true })}</p>
               <p className="text-lg">for this group, in our strongest matches.</p>
             </>
           ) : (
-            <p className="text-lg">We have no strong matches for this group. Look at the possible ones below.</p>
+            <p className="text-lg">No strong match is still held for this group. Look at the other matches below.</p>
           )}
-          {likely > 0 && <p className="mt-2 text-base text-stone-700">{sure > 0 ? "Plus" : "There is"} {formatDollars(likely, { cents: true })} that is likely theirs.</p>}
+          {likely > 0 && <p className="mt-2 text-base text-quiet">{sure > 0 ? "Plus" : "There is"} {formatDollars(likely, { cents: true })} that is likely theirs.</p>}
         </div>
-        <p className="text-base text-stone-700">
+        <p className="text-base text-quiet">
           {DATA_SOURCE === "sample" ? "Practice file dated" : "From the State Controller's file dated"} {formatDate(fileDate)}.
         </p>
       </section>
@@ -81,7 +81,7 @@ export default async function OrgPage({ params }: PageProps<"/org/[ein]">) {
           <section key={tier} aria-labelledby={`tier-${tier}`} className="space-y-4">
             <div>
               <h2 id={`tier-${tier}`} className="text-2xl font-bold">{TIER_TEXT[tier].title}</h2>
-              <p className="text-base text-stone-700">{TIER_TEXT[tier].note}</p>
+              <p className="text-base text-quiet">{TIER_TEXT[tier].note}</p>
             </div>
             <ul className="space-y-4">
               {list.map((m) => {
@@ -93,13 +93,13 @@ export default async function OrgPage({ params }: PageProps<"/org/[ein]">) {
         );
       })}
 
-      <section className="space-y-3 rounded-2xl bg-white p-5 shadow-sm">
+      <section className="space-y-3 rounded-2xl bg-white p-5 shadow-[0_1px_2px_rgb(28_36_32/.06),0_4px_16px_rgb(28_36_32/.06)]">
         <h2 className="text-2xl font-bold">How to get this money</h2>
         <p className="text-lg">
           Claiming is free. You do it on ClaimIt, the State Controller&apos;s own website. Keep the property IDs shown
           above handy. We show you each step.
         </p>
-        <Link href="/claim" className="inline-flex min-h-12 items-center rounded-xl bg-emerald-800 px-6 text-lg font-semibold text-white hover:bg-emerald-900 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">
+        <Link href="/claim" className="inline-flex min-h-12 items-center rounded-xl bg-money px-6 text-lg font-semibold text-white hover:bg-money-dark focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus">
           See the 3 steps to claim
         </Link>
       </section>
@@ -111,24 +111,24 @@ function PropertyCard({ match, property }: { match: Match; property: Property })
   const t = TIER_TEXT[match.tier];
   const claim = CLAIM_TEXT[property.claimState];
   return (
-    <li className="space-y-3 rounded-2xl bg-white p-5 shadow-sm" data-testid="property-card">
+    <li className="space-y-3 rounded-2xl bg-white p-5 shadow-[0_1px_2px_rgb(28_36_32/.06),0_4px_16px_rgb(28_36_32/.06)]" data-testid="property-card">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <p className="text-2xl font-bold">
+        <p className="text-2xl font-semibold tabular-nums">
           {property.amount === null ? "No dollar amount" : formatDollars(property.amount, { cents: true })}
         </p>
-        <span className={`rounded-lg px-3 py-1 text-sm font-semibold ${t.badge}`}>{t.label}</span>
+        <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[15px] font-semibold ${t.badge}`}><span aria-hidden>{t.icon}</span>{t.label}</span>
       </div>
-      {property.amount === null && <p className="text-base text-stone-700">This is {property.type.toLowerCase()}, not cash.</p>}
+      {property.amount === null && <p className="text-base text-quiet">This is {property.type.toLowerCase()}, not cash.</p>}
       <dl className="grid grid-cols-1 gap-x-6 gap-y-2 text-base sm:grid-cols-[auto_1fr]">
-        <dt className="font-semibold text-stone-700">Kind</dt><dd>{property.type}</dd>
-        <dt className="font-semibold text-stone-700">Reported by</dt><dd>{property.holder}</dd>
-        <dt className="font-semibold text-stone-700">Reported on</dt><dd>{property.reportedOn ? formatDate(property.reportedOn) : "Not given"}</dd>
-        <dt className="font-semibold text-stone-700">Name on the state&apos;s record</dt><dd>{property.ownerName}</dd>
-        <dt className="font-semibold text-stone-700">{DATA_SOURCE === "sample" ? "Property ID (made up)" : "State's property ID"}</dt>
+        <dt className="font-semibold text-quiet">Kind</dt><dd>{property.type}</dd>
+        <dt className="font-semibold text-quiet">Reported by</dt><dd>{property.holder}</dd>
+        <dt className="font-semibold text-quiet">Reported on</dt><dd>{property.reportedOn ? formatDate(property.reportedOn) : "Not given"}</dd>
+        <dt className="font-semibold text-quiet">Name on the state&apos;s record</dt><dd>{property.ownerName}</dd>
+        <dt className="font-semibold text-quiet">{DATA_SOURCE === "sample" ? "Property ID (made up)" : "State's property ID"}</dt>
         <dd className="font-mono">{property.id}</dd>
       </dl>
-      {claim && <p className="rounded-lg bg-amber-100 px-3 py-2 text-amber-950">{claim}</p>}
-      <div className="rounded-xl bg-stone-100 p-4">
+      {claim && <p className="rounded-lg bg-amber-tint px-3 py-2 text-amber-ink">{claim}</p>}
+      <div className="rounded-xl bg-field p-4">
         <h3 className="text-base font-bold">{match.tier === "cant_tell" ? "What we found" : "Why we think this is you"}</h3>
         <ul className="mt-1 list-disc space-y-1 pl-5 text-base">
           {match.why.map((w) => <li key={w}>{w}</li>)}

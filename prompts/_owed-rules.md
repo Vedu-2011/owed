@@ -15,7 +15,7 @@
 - Dev servers: only the lead keeps one (3000). Any other lane: claim "DEV SERVER <lane>" on BOARD, run it briefly on your own port,
   stop it, release. Never more than 2 dev servers across both apps. Otherwise check with `npm run build` + tests.
 - Gate before merging into `next`: typecheck → vitest → next build → (UI lanes: Playwright smoke + axe 0 serious/critical) →
-  `codex review --base next` (or /codex:review) MAX 3 rounds → MAIN LOCK on BOARD → merge into next → push → release lock.
+  `codex review --base next` (or /codex:review) 1 round (a 2nd only if round 1 found a real bug you fixed — usage is tight) → MAIN LOCK on BOARD → merge into next → push → release lock.
   Never merge to main (only the lead's first-day commits go to main). Run the full gate once, at the end.
 - Data rules: organizations only. A private person's name or row NEVER goes into the repo, tests, public-data, logs, BOARD,
   handoffs or chat. Real organization names only come from the two public files, at runtime — never typed into code, tests or
@@ -26,3 +26,5 @@
   data, spending money, sending anything to anyone, or another lane's files. Never `rm`: move unwanted files to _coord/_to_delete/.
 - Handoff when done: ~/Hackathons/_coord/handoffs/2026-12-05-HHMM--build-4-all--<lane>--<job>.md (format in ~/Hackathons/CLAUDE.md),
   honest PASS / FAIL / NOT RUN for every check. Then move your BOARD row to Done and say "Handoff saved — tell the planner: h".
+
+- USAGE IS TIGHT: read only the parts of files you need (offset/limit, grep), don't re-run the full test suite after every small edit (run the tests for what you changed; full gate once at the end), keep command output short (| tail -40), no exploring outside your folders.

@@ -1,7 +1,7 @@
 # Owed day 2 — Owed 2 — /method + Spanish claim (lane claude-b) — Claude Code — $0
 Planner, Sat Dec 5, 2026, 5:35 PM PT. Read "~/Hackathons/BUILD 4 ALL/prompts/_owed-rules.md" and "prompts/day2-decisions.md" first.
 Folder: ~/Hackathons/_worktrees/build-4-all--claude-b (merge next into your branch first).
-1. CODEX REVIEW round 2 on your /claim work; fix real findings (max 3 rounds total). Drop /claim's own safety box if the
+1. CODEX REVIEW round 2 on your /claim work; fix real findings (max 2 rounds total). Drop /claim's own safety box if the
    shared footer already shows the line (keep your test green by checking the footer's line).
 2. /method page (app/method, components/method): plain words for a judge — the two files (name, link, date, size, rows — read
    them from docs/DATA-NOTES.md on next and the IRS notes, never retyped from memory), how matching works (link to /how),

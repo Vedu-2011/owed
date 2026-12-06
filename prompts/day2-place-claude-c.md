@@ -1,7 +1,7 @@
 # Owed day 2 — Owed 3 — engine switch + town/county pages (lane claude-c) — Claude Code — $0
 Planner, Sat Dec 5, 2026, 5:35 PM PT. Read "~/Hackathons/BUILD 4 ALL/prompts/_owed-rules.md" and "prompts/day2-decisions.md" first.
 Folder: ~/Hackathons/_worktrees/build-4-all--claude-c (merge next into your branch first).
-1. CODEX REVIEW round 2 on /label + /how (`codex review --base 0d7363f`); fix real findings (max 3 rounds total).
+1. CODEX REVIEW round 2 on /label + /how (`codex review --base 0d7363f`); fix real findings (max 2 rounds total).
 2. ENGINE SWITCH: when BOARD says "engine on next", merge next and flip components/how/engine-adapter.ts to `@/engine`, move
    spec-standin.ts to _coord/_to_delete/ (never rm), rerun tests/how. If the engine is not on next yet, do step 3 first and
    come back. CHECK: tests/how pass on the real engine; the 5 fixtures match day2-decisions.md.
