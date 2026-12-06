@@ -145,6 +145,7 @@ export function score(owner: OwnerInput, org: OrganizationInput) {
 
 function chapterKey(name: string): string {
   return [...name.matchAll(/(?:^| )(chapter|local)(?: (?:no|number))?(?: ([0-9]+[a-z]?))?(?= |$)/g)]
+    .filter(([, marker, number]) => marker === "chapter" || number !== undefined) // "Local Food Bank" is just a name
     .map(([, marker, number]) => `${marker} ${number ?? ""}`)
     .join("|");
 }
@@ -173,7 +174,7 @@ export function decide(owner: OwnerInput, organizations: readonly OrganizationIn
   if ((!left.informativeTokens.length || !right.informativeTokens.length) && !(result.sameCity && result.anchor)) {
     codes.push("generic_name");
   }
-  if (!codes.length && result.exactName && result.anchor) return { tier: "confirmed", reasonCodes: ["exact_name_and_anchor"], why: [] };
+  if (!codes.length && result.exactName && result.anchor && result.sameCity) return { tier: "confirmed", reasonCodes: ["exact_name_and_anchor"], why: [] };
   if (!codes.length && result.nameScore >= 80 && result.sameCity && result.sharedInformativeTokens.length) {
     return { tier: "likely", reasonCodes: ["strong_name_and_city"], why: [] };
   }
