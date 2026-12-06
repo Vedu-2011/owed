@@ -47,10 +47,10 @@ describe.runIf(haveDuckDB || process.env.REQUIRE_CONTROLLER_DUCKDB === "1")("Duc
     writeCsv(csv, [
       { PROPERTY_ID: "0001", OWNER_NAME: "Tivri Mallowmere", CASH_REPORTED: "500.10" },
       {
-        PROPERTY_ID: "0002", OWNER_NAME: "Moon Moth PTA, c/o Tivri Mallowmere",
+        PROPERTY_ID: "0002", OWNER_NAME: "Moon Moth PTA, c/o Tivri\nMallowmere",
         OWNER_STREET_1: "C/O Tivri Mallowmere", OWNER_STREET_2: "42 Copper Finch Lane",
         OWNER_STREET_3: "ATTN Lead Volunteer", OWNER_CITY: "Juniper\nHollow", OWNER_ZIP: "00234-0001",
-        PROPERTY_TYPE: "Uncashed check", HOLDER_NAME: "Velvet Kite Inc., Attn Lead Volunteer",
+        PROPERTY_TYPE: "Uncashed check", HOLDER_NAME: "Velvet Kite Inc., Attn Lead\nVolunteer",
         CASH_REPORTED: "680.15", CURRENT_CASH_BALANCE: "620.00",
         NUMBER_OF_PENDING_CLAIMS: "1", NUMBER_OF_PAID_CLAIMS: "2",
       },
@@ -120,6 +120,21 @@ describe.runIf(haveDuckDB || process.env.REQUIRE_CONTROLLER_DUCKDB === "1")("Duc
       },
     ]);
     expect(statSync(parquet).mode & 0o777).toBe(0o600);
+  });
+
+  it("keeps each valid money field when only the other field conflicts", () => {
+    const { csv, parquet } = testPaths();
+    writeCsv(csv, [
+      { PROPERTY_ID: "0001", CASH_REPORTED: "600", CURRENT_CASH_BALANCE: "550" },
+      { PROPERTY_ID: "0001", CASH_REPORTED: "600", CURRENT_CASH_BALANCE: "500" },
+      { PROPERTY_ID: "0002", CASH_REPORTED: "701", CURRENT_CASH_BALANCE: "610" },
+      { PROPERTY_ID: "0002", CASH_REPORTED: "700", CURRENT_CASH_BALANCE: "610" },
+    ]);
+    expect(loadController([csv], parquet)).toMatchObject({
+      inconsistentCashProperties: 2,
+      reportedCashByProperty: "600.00",
+      currentCashByProperty: "610.00",
+    });
   });
 
   it("keeps the prior Parquet if a replacement fails to parse", () => {

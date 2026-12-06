@@ -78,7 +78,7 @@ export function loadController(csvPaths: readonly string[], parquetPath: string)
     );
     CREATE MACRO without_contact(value) AS (
       safe_text(regexp_replace(
-        regexp_replace(value, ${sqlString(contact + ".*")}, ''),
+        regexp_replace(value, ${sqlString(contact + String.raw`[\s\S]*`)}, ''),
         '[,;[:space:]]+$', ''
       ))
     );
@@ -153,7 +153,8 @@ export function loadController(csvPaths: readonly string[], parquetPath: string)
       FROM owners
     ), properties AS (
       SELECT bool_or(kept) AS has_org, bool_and(kept) AS all_org,
-        count(DISTINCT cash) > 1 OR count(DISTINCT balance) > 1 AS inconsistent,
+        min(cash) <> max(cash) AS inconsistent_cash,
+        min(balance) <> max(balance) AS inconsistent_balance,
         min(cash) AS cash, min(balance) AS balance
       FROM owners WHERE id IS NOT NULL GROUP BY id
     ), totals AS (
@@ -161,11 +162,11 @@ export function loadController(csvPaths: readonly string[], parquetPath: string)
         count(*) FILTER (WHERE has_org) AS "propertiesWithOrganization",
         count(*) FILTER (WHERE NOT has_org) AS "propertiesWithoutOrganization",
         count(*) FILTER (WHERE has_org AND NOT all_org) AS "mixedProperties",
-        count(*) FILTER (WHERE inconsistent) AS "inconsistentCashProperties",
-        coalesce(sum(cash) FILTER (WHERE NOT inconsistent), 0)::VARCHAR AS "reportedCashByProperty",
-        coalesce(sum(cash) FILTER (WHERE has_org AND NOT inconsistent), 0)::VARCHAR AS "organizationReportedCashByProperty",
-        coalesce(sum(cash) FILTER (WHERE NOT has_org AND NOT inconsistent), 0)::VARCHAR AS "excludedReportedCashByProperty",
-        coalesce(sum(balance) FILTER (WHERE NOT inconsistent), 0)::VARCHAR AS "currentCashByProperty"
+        count(*) FILTER (WHERE inconsistent_cash OR inconsistent_balance) AS "inconsistentCashProperties",
+        coalesce(sum(cash) FILTER (WHERE NOT inconsistent_cash), 0)::VARCHAR AS "reportedCashByProperty",
+        coalesce(sum(cash) FILTER (WHERE has_org AND NOT inconsistent_cash), 0)::VARCHAR AS "organizationReportedCashByProperty",
+        coalesce(sum(cash) FILTER (WHERE NOT has_org AND NOT inconsistent_cash), 0)::VARCHAR AS "excludedReportedCashByProperty",
+        coalesce(sum(balance) FILTER (WHERE NOT inconsistent_balance), 0)::VARCHAR AS "currentCashByProperty"
       FROM properties
     )
     SELECT * FROM rows CROSS JOIN totals;
