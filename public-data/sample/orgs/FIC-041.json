@@ -1,0 +1,49 @@
+{
+  "org": {
+    "ein": "FIC-041",
+    "name": "Acorn Lantern Society",
+    "altName": null,
+    "street": "41 Lantern Way",
+    "city": "Moss Lantern",
+    "zip": "00001",
+    "county": "Pretend County",
+    "kind": "faith"
+  },
+  "properties": [
+    {
+      "id": "SAMPLE-0009",
+      "ownerName": "The Acorn Lantern Society",
+      "ownerStreet": null,
+      "ownerCity": "Moss Lantern",
+      "ownerZip": "00001",
+      "amount": 640,
+      "type": "Uncashed check",
+      "holder": "Made-Up Savings Bank",
+      "reportedOn": "2023-08-19",
+      "claimState": "none"
+    }
+  ],
+  "matches": [
+    {
+      "ein": "FIC-041",
+      "propertyId": "SAMPLE-0009",
+      "tier": "confirmed",
+      "nameScore": 100,
+      "addressScore": 100,
+      "why": [
+        "Same name once \"The\" is tidied",
+        "Same ZIP code (00001)",
+        "Same city"
+      ],
+      "aiUsed": false,
+      "checks": {
+        "anchor": true,
+        "notAPerson": true,
+        "orgListed": true
+      }
+    }
+  ],
+  "totalConfirmed": 640,
+  "totalLikely": 0,
+  "fileDate": "2026-12-03"
+}

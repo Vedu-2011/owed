@@ -1,0 +1,49 @@
+{
+  "org": {
+    "ein": "FIC-014",
+    "name": "Starling Spoons Food Circle",
+    "altName": null,
+    "street": "14 Spoon Street",
+    "city": "Juniper Hollow",
+    "zip": "00014",
+    "county": "Fable County",
+    "kind": "food"
+  },
+  "properties": [
+    {
+      "id": "SAMPLE-0012",
+      "ownerName": "Starling Spoon Food Circle",
+      "ownerStreet": null,
+      "ownerCity": "Juniper Hollow",
+      "ownerZip": null,
+      "amount": 680,
+      "type": "Uncashed check",
+      "holder": "Sample Insurance Co",
+      "reportedOn": "2023-12-12",
+      "claimState": "none"
+    }
+  ],
+  "matches": [
+    {
+      "ein": "FIC-014",
+      "propertyId": "SAMPLE-0012",
+      "tier": "likely",
+      "nameScore": 93.1,
+      "addressScore": 30,
+      "why": [
+        "Names are almost the same (\"Spoon\" vs \"Spoons\")",
+        "Same city",
+        "No ZIP code to compare, so we can't be sure"
+      ],
+      "aiUsed": false,
+      "checks": {
+        "anchor": false,
+        "notAPerson": true,
+        "orgListed": true
+      }
+    }
+  ],
+  "totalConfirmed": 0,
+  "totalLikely": 680,
+  "fileDate": "2026-12-03"
+}

@@ -1,0 +1,49 @@
+{
+  "org": {
+    "ein": "FIC-012",
+    "name": "Thimble Fox Childrens Workshp",
+    "altName": null,
+    "street": "12 Fox Row",
+    "city": "Acorn Reach",
+    "zip": "00012",
+    "county": "Fable County",
+    "kind": "youth"
+  },
+  "properties": [
+    {
+      "id": "SAMPLE-0010",
+      "ownerName": "Thimble Fox Childrens Workshop",
+      "ownerStreet": null,
+      "ownerCity": "Acorn Reach",
+      "ownerZip": null,
+      "amount": 1120,
+      "type": "Vendor payment",
+      "holder": "Imaginary Payroll Services",
+      "reportedOn": "2024-04-10",
+      "claimState": "none"
+    }
+  ],
+  "matches": [
+    {
+      "ein": "FIC-012",
+      "propertyId": "SAMPLE-0010",
+      "tier": "likely",
+      "nameScore": 96.6,
+      "addressScore": 30,
+      "why": [
+        "Names are almost the same (one has a typo)",
+        "Same city",
+        "No ZIP code to compare, so we can't be sure"
+      ],
+      "aiUsed": false,
+      "checks": {
+        "anchor": false,
+        "notAPerson": true,
+        "orgListed": true
+      }
+    }
+  ],
+  "totalConfirmed": 0,
+  "totalLikely": 1120,
+  "fileDate": "2026-12-03"
+}

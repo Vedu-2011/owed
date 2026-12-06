@@ -1,0 +1,20 @@
+{
+  "_note": "Every name in public-data/sample is made up (style of docs/MATCHING-SPEC.md section 7). tests/ui/sample-data.test.ts fails on any name not on this list.",
+  "orgs": [
+    "Moon Moth PTA", "The Moon Moth Parent Teacher Association",
+    "Copper Comet Foundation Incorporated", "Copper Comet Foundation, Inc.",
+    "Hearth and Hush Association", "Hearth & Hush Association",
+    "Tumbleglass Elementary School Parent Teacher Association", "Tumbleglass Elementary School PTA",
+    "Winding Kite Youth Center",
+    "Amber Acorn PTSA", "Amber Acorn Parent Teacher Student Association",
+    "Acorn Lantern Society", "The Acorn Lantern Society",
+    "Thimble Fox Childrens Workshp", "Thimble Fox Childrens Workshop",
+    "Lanternberry Community Gardens", "Lanternberry Community Garden",
+    "Starling Spoons Food Circle", "Starling Spoon Food Circle",
+    "Velvet Whistle Foundation", "The Velvet Whistle",
+    "Moon-Pebble Pantry", "Hearthglow Helpers DBA Moon-Pebble Pantry"
+  ],
+  "holders": ["Made-Up Savings Bank", "Pretend Power Company", "Sample Insurance Co", "Imaginary Payroll Services"],
+  "cities": ["Juniper Hollow", "Larkspur Vale", "Moss Lantern", "Bramble Ferry", "Silver Thicket", "Saffron Glen", "Acorn Reach"],
+  "counties": ["Fable County", "Pretend County"]
+}

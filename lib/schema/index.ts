@@ -5,8 +5,16 @@ import { z } from "zod";
 const nonEmpty = z.string().trim().min(1);
 /** Scores from docs/MATCHING-SPEC.md are on a 0–100 scale. */
 const score = z.number().min(0).max(100);
-/** ISO date (YYYY-MM-DD) or full ISO timestamp. */
-const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}(T[\d:.]+(Z|[+-]\d{2}:?\d{2})?)?$/, "expected an ISO date");
+/** True when "YYYY-MM-DD" (optionally followed by a time) is a real calendar day. */
+function isRealDay(s: string): boolean {
+  const m = /^(\d{4})-(\d{2})-(\d{2})(T[\d:.]+(Z|[+-]\d{2}:?\d{2})?)?$/.exec(s);
+  if (!m) return false;
+  const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  const date = new Date(Date.UTC(y, mo - 1, d));
+  return date.getUTCFullYear() === y && date.getUTCMonth() === mo - 1 && date.getUTCDate() === d;
+}
+/** ISO date (YYYY-MM-DD) or full ISO timestamp, and a real calendar day. */
+export const isoDate = z.string().refine(isRealDay, "expected a real ISO date");
 
 export const ORG_KINDS = ["pta", "school_support", "food", "health", "youth", "faith", "other"] as const;
 export const TIERS = ["confirmed", "likely", "cant_tell"] as const;
