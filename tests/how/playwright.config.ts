@@ -5,7 +5,7 @@ import { defineConfig } from "@playwright/test";
 
 export default defineConfig({
   testDir: "..",
-  testMatch: ["how/**/*.spec.ts", "label/**/*.spec.ts"],
+  testMatch: ["how/**/*.spec.ts", "label/**/*.spec.ts", "place/**/*.spec.ts"],
   workers: 1,
   use: { baseURL: process.env.BASE_URL ?? "http://localhost:3003", channel: "chrome" },
   reporter: "list",
