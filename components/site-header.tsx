@@ -36,7 +36,7 @@ export function SiteHeader() {
   const nav = es ? NAV_ES : NAV_EN;
   const isHere = (href: string) => href === pathname;
   return (
-    <header className="sticky top-0 z-30 bg-paper/95 shadow-[0_1px_0_rgb(28_36_32/.04),0_6px_18px_-12px_rgb(28_36_32/.25)] backdrop-blur supports-[backdrop-filter]:bg-paper/85">
+    <header className="print:hidden sticky top-0 z-30 bg-paper/95 shadow-[0_1px_0_rgb(28_36_32/.04),0_6px_18px_-12px_rgb(28_36_32/.25)] backdrop-blur supports-[backdrop-filter]:bg-paper/85">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 px-4 md:px-8 lg:flex-nowrap">
         <Link
           href={es ? "/es" : "/"}

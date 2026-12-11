@@ -30,6 +30,9 @@ export interface ClaimStrings {
   sourcesHeading: string;
   sourcesIntro: string;
   sources: readonly SourceLink[];
+  /** The print button, and what printing gives you. */
+  printLabel: string;
+  printHint: string;
 }
 
 export const CHECKED_ON = "December 5, 2026";
@@ -124,4 +127,6 @@ export const CLAIM_EN: ClaimStrings = {
   sourcesHeading: "Where this comes from",
   sourcesIntro: `We read these State pages on ${CHECKED_ON}. If the State's site says something different, follow the State.`,
   sources: SOURCES,
+  printLabel: "Print this checklist",
+  printHint: "One page with the steps and a box to tick for each thing you need. Bring it to your board meeting.",
 };

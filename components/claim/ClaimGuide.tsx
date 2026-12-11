@@ -1,8 +1,11 @@
 import { CLAIM_EN, type ClaimStrings } from "./content";
+import { PrintButton } from "./PrintButton";
 
 // Colors follow docs/design/PLAN.md. They are written here as hex values until the lead adds the shared tokens.
 const CARD =
-  "rounded-2xl bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgb(28_36_32/0.06),0_4px_16px_rgb(28_36_32/0.06)]";
+  "rounded-2xl bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgb(28_36_32/0.06),0_4px_16px_rgb(28_36_32/0.06)] print:p-2 print:shadow-none";
+/** An empty box to tick, only on paper. */
+const TICK = <span aria-hidden className="hidden pr-2 print:inline">☐</span>;
 const FOCUS =
   "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#B45309]";
 
@@ -13,6 +16,7 @@ function MainLink({ t }: { t: ClaimStrings }) {
       className={`flex min-h-12 w-full items-center justify-center rounded-xl bg-[#0E5A3A] px-6 py-3 text-center text-lg font-semibold text-white hover:bg-[#0B4A30] sm:w-auto sm:self-start ${FOCUS}`}
     >
       {t.claimitHome.label}
+      <span className="hidden print:inline">&nbsp;({t.claimitHome.href.replace(/^https:\/\/|\/$/g, "")})</span>
     </a>
   );
 }
@@ -30,6 +34,7 @@ function Steps({ t }: { t: ClaimStrings }) {
           </span>
           <div>
             <h3 className="text-xl font-semibold">
+              {TICK}
               <span className="sr-only">{t.stepWord} {i + 1}: </span>
               {step.title}
             </h3>
@@ -52,9 +57,9 @@ function Needs({ t }: { t: ClaimStrings }) {
         {t.needsHeading}
       </h2>
       <div className={CARD}>
-        <ul className="flex list-disc flex-col gap-2 pl-5 marker:text-[#0E5A3A]">
+        <ul className="flex list-disc flex-col gap-2 pl-5 marker:text-[#0E5A3A] print:list-none print:pl-0">
           {t.needs.map((item) => (
-            <li key={item}>{item}</li>
+            <li key={item}>{TICK}{item}</li>
           ))}
         </ul>
         <p className="mt-4 rounded-xl bg-[#FBEFD3] p-4 text-[#6B4200]">{t.needsNote}</p>
@@ -115,6 +120,7 @@ export function ClaimGuide({ t = CLAIM_EN, lang = "en" }: { t?: ClaimStrings; la
           </h1>
           <p className="max-w-prose text-lg xl:text-xl">{t.intro}</p>
           <MainLink t={t} />
+          <PrintButton label={t.printLabel} hint={t.printHint} />
         </header>
 
         <section aria-labelledby="steps" className="flex flex-col gap-4">
