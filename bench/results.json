@@ -75,5 +75,17 @@
       }
     ],
     "cantTellNote": "The 3 Confirmed pairs the reviewers could not call were each a local teacher or parent group matched to its state parent group at the same address. I did not change any rule after seeing this."
+  },
+  "streetFold": {
+    "date": "December 11, 2026",
+    "newConfirmed": 184,
+    "checked": 120,
+    "same": 120,
+    "different": 0,
+    "cantTell": 0,
+    "reviewers": 2,
+    "freshConfirmedShown": 150,
+    "freshConfirmedRight": 147,
+    "freshConfirmedDifferent": 0
   }
 }

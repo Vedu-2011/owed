@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { confirmedAccuracy, type BenchResults, type FreshResults } from "./bench";
+import { confirmedAccuracy, type BenchResults, type FreshResults, type StreetFoldResults } from "./bench";
 import { METHOD_EN, type MethodStrings } from "./content";
 import type { Credits } from "./credits";
 import type { PipelineStats } from "@/lib/ui/pipeline";
@@ -147,12 +147,21 @@ function Fresh({ t, fresh }: { t: MethodStrings; fresh: FreshResults }) {
   );
 }
 
-function Bench({ t, bench, fresh }: { t: MethodStrings; bench: BenchResults | null; fresh: FreshResults | null }) {
+function Bench({ t, bench, fresh, streetFold }: { t: MethodStrings; bench: BenchResults | null; fresh: FreshResults | null; streetFold: StreetFoldResults | null }) {
   const accuracy = bench ? confirmedAccuracy(bench) : null;
   return (
     <Section id="bench" title={t.benchHeading}>
       <p>{t.benchIntro}</p>
       {fresh ? <Fresh t={t} fresh={fresh} /> : null}
+      {streetFold ? (
+        <p className={CARD} data-testid="street-fold">
+          {t.streetFoldLine({
+            date: streetFold.date, newConfirmed: streetFold.newConfirmed, checked: streetFold.checked, same: streetFold.same,
+            different: streetFold.different, cantTell: streetFold.cantTell, reviewers: streetFold.reviewers,
+            freshShown: streetFold.freshConfirmedShown, freshRight: streetFold.freshConfirmedRight, freshDifferent: streetFold.freshConfirmedDifferent,
+          })}
+        </p>
+      ) : null}
       {bench === null || accuracy === null ? (
         fresh ? null : <p className="rounded-xl bg-[#FBEFD3] p-4 font-semibold text-[#6B4200]">{t.benchPending}</p>
       ) : (
@@ -217,6 +226,7 @@ export function MethodPage({
   lang = "en",
   bench,
   fresh = null,
+  streetFold = null,
   credits,
   pipeline = null,
 }: {
@@ -224,6 +234,7 @@ export function MethodPage({
   lang?: string;
   bench: BenchResults | null;
   fresh?: FreshResults | null;
+  streetFold?: StreetFoldResults | null;
   credits: Credits;
   pipeline?: PipelineStats | null;
 }) {
@@ -239,7 +250,7 @@ export function MethodPage({
       <Pipeline lang={lang === "es" ? "es" : "en"} stats={pipeline} />
       <Tiers t={t} />
       <List id="not" title={t.notHeading} items={t.notItems} />
-      <Bench t={t} bench={bench} fresh={fresh} />
+      <Bench t={t} bench={bench} fresh={fresh} streetFold={streetFold} />
       <List id="limits" title={t.limitsHeading} items={t.limits} />
       <CreditsList t={t} credits={credits} />
       <Link href={t.claimLink.href} className={LINK}>{t.claimLink.label}</Link>

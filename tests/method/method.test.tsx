@@ -1,4 +1,5 @@
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -7,7 +8,7 @@ import { CLAIM_EN } from "@/components/claim/content";
 import { CHECKED_ON_ES } from "@/components/claim/dates";
 import { CHECKED_ON } from "@/components/claim/content";
 import { CLAIM_ES } from "@/components/claim/es";
-import { confirmedAccuracy, loadBench, loadFresh } from "@/components/method/bench";
+import { confirmedAccuracy, loadBench, loadFresh, loadStreetFold } from "@/components/method/bench";
 import { METHOD_EN } from "@/components/method/content";
 import { loadCredits } from "@/components/method/credits";
 import { METHOD_ES } from "@/components/method/es";
@@ -97,12 +98,37 @@ describe("/method facts", () => {
     expect(es).toContain("no una persona");
   });
 
+  it("the real results file holds the street fold check, and both pages show it in plain words", () => {
+    const real = path.join(root, "bench/results.json");
+    const sf = loadStreetFold(real);
+    expect(sf).toMatchObject({ newConfirmed: 184, checked: 120, same: 120, different: 0, cantTell: 0, reviewers: 2 });
+    const en = pageText(renderToStaticMarkup(<MethodPage bench={loadBench(real)} fresh={loadFresh(real)} streetFold={sf} credits={credits} />));
+    expect(en).toContain("Street fold (December 11, 2026)");
+    expect(en).toContain("That moved 184 more properties up to Confirmed");
+    expect(en).toContain("120 same group, 0 different, 0 could not be called");
+    const es = pageText(renderToStaticMarkup(<MethodPage t={METHOD_ES} lang="es" bench={loadBench(real)} fresh={loadFresh(real)} streetFold={sf} credits={credits} />));
+    expect(es).toContain("Pliegue de calles");
+    expect(es).toContain("120 el mismo grupo, 0 distinto");
+    const none = pageText(renderToStaticMarkup(<MethodPage bench={loadBench(real)} fresh={loadFresh(real)} credits={credits} />));
+    expect(none).not.toContain("Street fold");
+  });
+
+  it("ignores a street fold block whose counts do not add up", () => {
+    const dir = mkdtempSync(path.join(tmpdir(), "sf-"));
+    const file = path.join(dir, "r.json");
+    const real = JSON.parse(readFileSync(path.join(root, "bench/results.json"), "utf8"));
+    writeFileSync(file, JSON.stringify({ ...real, streetFold: { ...real.streetFold, same: 119 } }));
+    expect(loadStreetFold(file)).toBeNull();
+    writeFileSync(file, JSON.stringify({ ...real, streetFold: undefined }));
+    expect(loadStreetFold(file)).toBeNull();
+  });
+
   it("every number on the real two-test page appears in a cited source or the results file", () => {
     const real = path.join(root, "bench/results.json");
     const source = `${cited}\n${readFileSync(real, "utf8")}\n${confirmedAccuracy(loadBench(real)!)}`;
     for (const [lang, html] of [
-      ["en", renderToStaticMarkup(<MethodPage bench={loadBench(real)} fresh={loadFresh(real)} credits={credits} />)],
-      ["es", renderToStaticMarkup(<MethodPage t={METHOD_ES} lang="es" bench={loadBench(real)} fresh={loadFresh(real)} credits={credits} />)],
+      ["en", renderToStaticMarkup(<MethodPage bench={loadBench(real)} fresh={loadFresh(real)} streetFold={loadStreetFold(real)} credits={credits} />)],
+      ["es", renderToStaticMarkup(<MethodPage t={METHOD_ES} lang="es" bench={loadBench(real)} fresh={loadFresh(real)} streetFold={loadStreetFold(real)} credits={credits} />)],
     ] as const) {
       for (const n of numbersIn(pageText(html))) expect(source, `${n} on the ${lang} page`).toContain(n);
     }
