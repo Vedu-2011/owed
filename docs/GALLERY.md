@@ -30,7 +30,7 @@ Numbers below come from public-data/live (file dated Dec 2, 2026; IRS Nov 10, 20
 
 | # | File | Caption |
 |---|---|---|
-| 1 | 01-home-desktop.png | $3,029,682 found for 363 charities and PTAs, from the State Controller's file dated December 2, 2026. |
+| 1 | 01-home-desktop.png | $3,029,682 found for 363 charities and PTAs. The biggest group holds $1,544,006 (51%); $175,595 more may belong to 35 groups and is not counted. |
 | 2 | 02-home-phone.png | The same home page on a phone, with the search box and button. |
 | 3 | 03-group-phone.png | One group's page: $8,146.80 in strong matches, the State's property ID and why we think it is them. |
 | 4 | 04-group-list-desktop.png | The last property, the "Why we think this is you" box, and the free "See the 3 steps to claim" button. |
@@ -49,4 +49,4 @@ Numbers below come from public-data/live (file dated Dec 2, 2026; IRS Nov 10, 20
 - Shots 5, 8 and 9 are tall (long pages). Shot 9 shows the limits list; "Not scored yet" is further down the page and is not in the picture.
 - Shot 10: the search box placeholder is cut off on a phone ("Escriba una organización, PTA …"). It is the page, not the screenshot.
 - The "Confirmed" word shows as "Strong match" on group pages and "Confirmed" on /how and /method.
-- The "honest headline on next" BOARD line never appeared, so these were taken from next at 0ef63f5 and may need a retake if the headline changes.
+- Retaken after the honest headline landed on next (275b8e0 / ad24de2), so shots 1, 2 and 10 show the new lines.
