@@ -91,7 +91,7 @@ export const HOME_EN: HomeStrings = {
   kindNouns: { health: "health groups", faith: "faith groups", youth: "youth groups", schools: "PTAs", food: "food banks", other: "other nonprofits" },
   heroKinds: (nouns, other) => {
     const words = nouns.map((w, i) => (i === 0 ? w[0].toUpperCase() + w.slice(1) : w));
-    if (other > 0) return `${words.join(", ")} and ${other} ${other === 1 ? "kind" : "kinds"} of groups.`;
+    if (other > 0) return `${words.join(", ")} and ${other} ${other === 1 ? "other kind" : "other kinds"} of groups.`;
     return words.length > 1 ? `${words.slice(0, -1).join(", ")} and ${words[words.length - 1]}.` : `${words.join(", ")}.`;
   },
   halfBelow: (d) => `Half of these groups are owed less than ${d}.`,
