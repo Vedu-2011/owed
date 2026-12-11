@@ -12,6 +12,11 @@ const tidy = (s: string) =>
   s.normalize("NFKC").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim()
     .split(" ").map((w) => SHORT_FORMS[w] ?? w).join(" ");
 
+// Typed alone, "PTA", "PTO" or "PTSA" means "a school's parent group", so it finds all of them (a parent at a school
+// with a PTO still types "PTA"). Next to other words, the short form keeps its exact meaning ("Marblehead PTA").
+const PARENT_GROUP_ALONE = new Set(["pta", "pto", "ptsa"].map((w) => SHORT_FORMS[w]));
+const PARENT_GROUP_ANY = "parent teacher";
+
 const FIELDS = ["name", "altName", "city", "county"] as const;
 
 // One index per list of orgs, built the first time someone searches (on the server, or in the browser on the home page).
@@ -52,8 +57,9 @@ export function parseEin(query: string): string | null {
 export function searchOrgs<T extends SearchDoc>(orgs: readonly T[], query: string, limit = 25): T[] {
   const ein = parseEin(query);
   if (ein) return orgs.filter((o) => o.ein.replace(/\D/g, "") === ein).slice(0, 1);
-  const q = tidy(query);
-  if (!q) return [];
+  const tidied = tidy(query);
+  if (!tidied) return [];
+  const q = PARENT_GROUP_ALONE.has(tidied) ? PARENT_GROUP_ANY : tidied;
   const byEin = new Map(orgs.map((o) => [o.ein, o]));
   return indexFor(orgs)
     .search(q, { combineWith: "AND", prefix: true, fuzzy: forgiveTypos, boost: { name: 3, altName: 2 } })
