@@ -109,3 +109,15 @@ Rule decided by the planner BEFORE any score was seen: adopt at most ONE relaxat
 | Ignore a ZIP conflict | 0 | 0 | 100% (n=1) | No: nothing moves into Confirmed |
 
 Result: NO rule change. The matching rules, the match output and the published data are unchanged. The dev sample is small (the pairs are spread over name-score bands, so these are not statewide rates).
+
+### Frozen test, scored once (Dec 10 2026, 200 pairs, final rules = no change)
+
+Labels by two blind Claude reviewers, not by a person. The 200 frozen pairs were scored one time; the file cannot be scored again.
+
+| Tier | Pairs | Said same | Said different | Can't tell | Precision (same ÷ same + different) |
+|---|---|---|---|---|---|
+| Confirmed | 13 | 11 | 2 | 0 | 84.6% (95% range 57.8%–95.7%, n=13) |
+| Likely | 8 | 5 | 1 | 2 | 83.3% (95% range 43.6%–97.0%, n=6 with an answer) |
+| Can't tell | 179 | 31 | 128 | 20 | not scored; 31 of the 47 "same" pairs (66%) sit here |
+
+Plain reading: in this sample, Confirmed was right 11 times out of 13. That is below the 95% bar the planner set for adopting a relaxation, so loosening any rule would have made it worse. The range is wide because only 13 Confirmed pairs landed in the sample, and the pairs were drawn evenly across name-score bands, so this is NOT a statewide rate. Do not quote it as one. Confirmed money in this sample (each property once, paid claims = $0): $20,459.23. The same engine also misses real matches: about two in three "same" pairs were left as "Can't tell". Nothing was tuned on the frozen pairs.
