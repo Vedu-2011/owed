@@ -268,7 +268,7 @@ export const HOME_ES: HomeStrings = {
   findCardTitle: "Un hallazgo al azar",
   findButtonFirst: "Mostrar un hallazgo al azar",
   findButtonNext: "Mostrar otro hallazgo",
-  findWhat: (type, holder) => `Cómo lo llama el Estado: ${type}. Lo envió al Estado ${holder.replace(/\.+$/, "")}.`,
+  findWhat: (type, holder) => `Cómo lo llama el Estado: ${type}. Lo reportó al Estado ${holder.replace(/\.+$/, "")}.`,
   findWhy: "Por qué coincide",
   mapTitle: "Dónde está el dinero",
   mapSub: "Efectivo confirmado por condado. Señale o toque un condado para ver su total.",

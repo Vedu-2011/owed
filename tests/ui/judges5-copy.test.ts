@@ -25,7 +25,7 @@ describe("judges5 copy", () => {
       "What the State calls it: Accounts payable. Sent to the State by OAKLEY SALES CORP.",
     );
     expect(homeStrings.en.findWhat("Checks", "A BANK")).toBe("What the State calls it: Checks. Sent to the State by A BANK.");
-    expect(homeStrings.es.findWhat("Cheques", "A BANK.")).toBe("Cómo lo llama el Estado: Cheques. Lo envió al Estado A BANK.");
+    expect(homeStrings.es.findWhat("Cheques", "A BANK.")).toBe("Cómo lo llama el Estado: Cheques. Lo reportó al Estado A BANK.");
   });
 
   it("home copy no longer leads with PTAs (only a few groups are PTAs)", () => {
