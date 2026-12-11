@@ -15,7 +15,7 @@ const few = orgs.find((o) => o.matches.length > 0 && o.matches.length <= 6) ?? n
 test("home: nonprofits headline, half line, small-groups section with buckets and cards", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByTestId("half-line")).toHaveText(/^Half of these groups are owed less than \$[\d,]+\.$/);
-  await expect(page.getByTestId("hero-kinds")).toContainText("and more.");
+  await expect(page.getByTestId("hero-kinds")).toContainText(/other kinds? of groups\./);
   const small = page.getByTestId("small-groups");
   await expect(small.getByRole("heading", { level: 2 })).toHaveText("Most groups are owed a small amount");
   await expect(small.getByTestId("amount-buckets").locator("li")).toHaveCount(5);

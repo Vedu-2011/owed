@@ -14,7 +14,7 @@ import { homeLines } from "@/lib/ui/home-lines";
 import { HOME_STRINGS, type HomeStrings } from "@/lib/ui/home-strings";
 import { formatDate, formatDollars, homeFacts } from "@/lib/ui/money";
 import {
-  amountBuckets, claimStarted, halfBelow, hasRecordDates, mostRecords, namedKinds, newestRecords, smallGroupPicks,
+  amountBuckets, claimStarted, halfBelow, hasRecordDates, mostRecords, namedKinds, newestRecords, otherKindCount, smallGroupPicks,
 } from "@/lib/ui/small-groups";
 import { readStats } from "@/lib/ui/stats";
 import { UI_STRINGS, type Lang } from "@/lib/ui/strings";
@@ -44,7 +44,9 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
   };
   const half = halfBelow(results);
   const started = claimStarted(results);
-  const kindWords = namedKinds(results).map((k) => h.kindNouns[k]);
+  const namedKindList = namedKinds(results);
+  const kindWords = namedKindList.map((k) => h.kindNouns[k]);
+  const otherKinds = otherKindCount(results, namedKindList);
   const { counties, noCounty } = countyTotals(results);
   const countyHrefs = new Set(readPlaces().places.filter((p) => p.kind === "county").map((p) => p.slug));
   const searchProps = {
@@ -68,7 +70,7 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
             </h1>
             {kindWords.length > 0 || half !== null ? (
               <p className="max-w-xl text-xl text-paper" data-testid="hero-kinds">
-                {kindWords.length > 0 ? h.heroKinds(kindWords) : null} {half !== null ? <span data-testid="half-line">{h.halfBelow(formatDollars(half))}</span> : null}
+                {kindWords.length > 0 ? h.heroKinds(kindWords, otherKinds) : null} {half !== null ? <span data-testid="half-line">{h.halfBelow(formatDollars(half))}</span> : null}
               </p>
             ) : null}
             <p className="text-lg text-paper/85">

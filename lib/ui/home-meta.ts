@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import type { OrgResult } from "@/lib/schema";
 import { HOME_STRINGS } from "@/lib/ui/home-strings";
 import { formatDollars, headline } from "@/lib/ui/money";
-import { halfBelow, namedKinds } from "@/lib/ui/small-groups";
+import { halfBelow, namedKinds, otherKindCount } from "@/lib/ui/small-groups";
 import type { Lang } from "@/lib/ui/strings";
 
 const WORDS: Record<Lang, {
@@ -33,11 +33,13 @@ export function homeMetaText(results: readonly OrgResult[], lang: Lang): { title
   const top = headline([...results]);
   if (top.orgCount === 0) return { title: w.fallbackTitle, description: w.fallback };
   const n = top.orgCount.toLocaleString("en-US");
-  const kinds = namedKinds(results).map((k) => h.kindNouns[k]);
+  const namedList = namedKinds(results);
+  const kinds = namedList.map((k) => h.kindNouns[k]);
+  const otherKinds = otherKindCount(results, namedList);
   const half = halfBelow(results);
   const parts = [
     w.lead(formatDollars(top.dollars), n),
-    kinds.length > 0 ? h.heroKinds(kinds) : null,
+    kinds.length > 0 ? h.heroKinds(kinds, otherKinds) : null,
     half !== null ? h.halfBelow(formatDollars(half)) : null,
     w.tail,
   ];
