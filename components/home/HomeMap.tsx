@@ -30,7 +30,12 @@ export function HomeMap({ counties, top, legend, lang }: HomeMapProps) {
   const topSlug = top[0]?.slug ?? null;
   const [picked, setPicked] = useState<string | null>(null);
   const activeSlug = picked ?? topSlug;
-  const shown = activeSlug ? bySlug.get(activeSlug) ?? null : null;
+  // A county in the list may have no shape on the map (made-up sample counties); the box still shows its numbers.
+  const fromList = (slug: string): MapCounty | null => {
+    const t = top.find((c) => c.slug === slug);
+    return t ? { slug: t.slug, name: t.name, dollars: t.dollars, orgCount: t.orgCount, fill: legend[0] ?? "", href: null } : null;
+  };
+  const shown = activeSlug ? bySlug.get(activeSlug) ?? fromList(activeSlug) : null;
   const listRef = useRef<HTMLOListElement>(null);
 
   function onTap(slug: string, pointerType: string) {
@@ -121,7 +126,7 @@ export function HomeMap({ counties, top, legend, lang }: HomeMapProps) {
                     {inner}
                   </Link>
                 ) : (
-                  <div className={cls} tabIndex={0} data-county-item onFocus={show} onMouseEnter={show}>{inner}</div>
+                  <div className={`${cls} focus-visible:outline-3 focus-visible:outline-focus`} tabIndex={0} data-county-item onFocus={show} onMouseEnter={show}>{inner}</div>
                 )}
               </li>
             );

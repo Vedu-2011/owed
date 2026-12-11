@@ -37,7 +37,7 @@ test("home: sort switch changes the top list and says which one is on", async ({
 test("home: map box starts on the top county and follows keyboard focus in the list", async ({ page }) => {
   await page.goto("/");
   const box = page.getByTestId("map-box");
-  const items = page.getByTestId("top-counties").getByRole("link");
+  const items = page.getByTestId("top-counties").locator("[data-county-item]");
   const first = (await items.nth(0).locator("span.block.font-semibold").textContent()) ?? "";
   await expect(box).toContainText(first);
   if ((await items.count()) < 2) return;
