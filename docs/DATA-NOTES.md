@@ -88,3 +88,24 @@ Use Node 22.18 or later and the DuckDB CLI. This run used DuckDB 2.0.1. Install 
 2. Run `DATA_DIR=~/Hackathons/_data/owed node pipeline/load/controller.ts` from the repo. It prints only aggregate counts and writes `$DATA_DIR/parquet/controller_orgs.parquet` on success.
 3. Read `amount` as decimal for money arithmetic. For the JSON Property contract, cast it in DuckDB with `amount::DOUBLE AS amount`. DuckDB CLI JSON represents a DECIMAL as a string.
 4. Run `REQUIRE_CONTROLLER_DUCKDB=1 npm test -- tests/pipeline/load/controller.test.ts` to exercise the load and Parquet readback with made-up rows.
+
+## Match check on 300 pairs, Dec 10 2026
+
+Who labeled: two separate, fresh, blind Claude reviewers (not a person). Each saw only the names, city and ZIP of 300 pairs. No score, tier, split or engine code. They agreed on 285 of 300 pairs (95.0%). The 15 they disagreed on count as "Can't tell". Final answers: 69 same, 194 different, 37 can't tell. These labels are not a person's judgment, and they are not a State record.
+
+Dev set (100 pairs), engine as it was before this check:
+
+| Tier | Pairs | Said same | Said different | Can't tell | Precision |
+|---|---|---|---|---|---|
+| Confirmed | 1 | 1 | 0 | 0 | 100% (95% range 21%–100%, n=1) |
+| Likely | 5 | 3 | 0 | 2 | 100% (95% range 44%–100%, n=3) |
+| Can't tell | 94 | 18 | 63 | 13 | not scored (82% of the "same" pairs, 18 of 22, sit here) |
+
+Rule decided by the planner BEFORE any score was seen: adopt at most ONE relaxation (ignore a street conflict, or ignore a ZIP conflict, whichever adds more dev dollars) only if, on dev, at least 10 pairs move into Confirmed, none of them were labeled "different", and Confirmed precision stays at 95% or more. Otherwise change nothing.
+
+| Relaxation | Pairs into Confirmed | Said different | Confirmed precision after | Passes? |
+|---|---|---|---|---|
+| Ignore a street conflict | 7 | 2 | 75% | No: fewer than 10 move, 2 were "different", precision under 95% |
+| Ignore a ZIP conflict | 0 | 0 | 100% (n=1) | No: nothing moves into Confirmed |
+
+Result: NO rule change. The matching rules, the match output and the published data are unchanged. The dev sample is small (the pairs are spread over name-score bands, so these are not statewide rates).
