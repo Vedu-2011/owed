@@ -64,6 +64,20 @@ describe("/method facts", () => {
     expect(text).not.toContain("The full result is not on this page yet");
   });
 
+  it("the real bench/results.json is valid, says 11 of 13, and the page tells who labeled and that it was scored before the fix", () => {
+    const real = loadBench(path.join(root, "bench/results.json"));
+    expect(real).not.toBeNull();
+    expect(real).toMatchObject({ confirmedShown: 13, confirmedRight: 11, context: { scoredBeforeFix: true } });
+    const en = pageText(renderToStaticMarkup(<MethodPage bench={real} credits={credits} />));
+    expect(en).toContain("was right 11 times: 84.6%");
+    expect(en).toContain("Two blind Claude reviewers (not a person)");
+    expect(en).toContain("57.8% to 95.7%");
+    expect(en).toContain("taken before a fix");
+    const es = pageText(renderToStaticMarkup(<MethodPage t={METHOD_ES} lang="es" bench={real} credits={credits} />));
+    expect(es).toContain("no una persona");
+    expect(es).toContain("antes de corregir");
+  });
+
   it("ignores a missing or broken results file", () => {
     expect(loadBench(path.join(root, "tests/method/fixtures/nope.json"))).toBeNull();
     expect(loadBench(path.join(root, "package.json"))).toBeNull();

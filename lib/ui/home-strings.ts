@@ -1,0 +1,192 @@
+// Words for the redesigned home page sections, English and Spanish (same keys, same meaning).
+// Spanish was written by AI and is checked by code tests only. Numbers are passed in; none are typed here.
+import type { KindGroup } from "@/lib/ui/home-data";
+import type { Lang } from "@/lib/ui/strings";
+
+export interface HomeStrings {
+  heroLead: (orgs: string) => string;
+  heroSub: { live: (date: string) => string; practice: (date: string) => string };
+  findTitle: string;
+  findHint: string;
+  resultsCount: (n: number) => string;
+  noResults: (q: string) => string;
+  noResultsHelp: string;
+  stateSearch: string;
+  openGroup: string;
+  confirmedShort: string;
+  noConfirmedYet: string;
+  scaleTitle: string;
+  scale: { properties: string; nonprofits: string; pairs: string; people: string };
+  scaleNote: (sco: string, irs: string) => string;
+  peopleNote: string;
+  whyTitle: string;
+  quoteWho: string;
+  quoteSource: string;
+  whyBody: string;
+  topTitle: string;
+  topSub: string;
+  seeProof: string;
+  seeProofFor: (name: string) => string;
+  withoutBiggest: (dollars: string, groups: string, median: string) => string;
+  findCardTitle: string;
+  findButtonFirst: string;
+  findButtonNext: string;
+  findWhat: (type: string, holder: string) => string;
+  findWhy: string;
+  mapTitle: string;
+  mapSub: string;
+  mapPick: string;
+  mapGroups: (n: number) => string;
+  mapOpen: (county: string) => string;
+  mapNone: string;
+  topCounties: string;
+  noCounty: (groups: string, dollars: string) => string;
+  allPlaces: string;
+  kindTitle: string;
+  kindSub: string;
+  kinds: Record<KindGroup, string>;
+  kindGroups: (n: number) => string;
+  howTitle: string;
+  steps: { title: string; body: string }[];
+  howLink: string;
+  methodLink: string;
+  claimTitle: string;
+  claimBody: string;
+  claimButton: string;
+  howHref: string; methodHref: string; placesHref: string; claimHref: string;
+}
+
+const groupsEn = (n: number) => `${n.toLocaleString("en-US")} ${n === 1 ? "group" : "groups"}`;
+const groupsEs = (n: number) => `${n.toLocaleString("en-US")} ${n === 1 ? "grupo" : "grupos"}`;
+
+export const HOME_EN: HomeStrings = {
+  heroLead: (n) => `that California is holding for ${n} charities, PTAs and other nonprofits`,
+  heroSub: {
+    live: (d) => `Confirmed matches only. From the State Controller's file of ${d}.`,
+    practice: (d) => `Practice data, made up for testing. File of ${d}.`,
+  },
+  findTitle: "Find your group",
+  findHint: "Type a group name or a town. Pick a result to see the proof.",
+  resultsCount: (n) => `${groupsEn(n)} found`,
+  noResults: (q) => `No group named “${q}” is on our list.`,
+  noResultsHelp: "That doesn't mean your group is owed nothing. We only list matches we are sure about. Search the State's own list too.",
+  stateSearch: "Search the State's list",
+  openGroup: "Open",
+  confirmedShort: "confirmed",
+  noConfirmedYet: "Likely match only",
+  scaleTitle: "What Owed read to find it",
+  scale: {
+    properties: "properties in the State's list",
+    nonprofits: "California nonprofits on the IRS list",
+    pairs: "name pairs compared by code",
+    people: "private people shown on this site",
+  },
+  scaleNote: (sco, irs) => `Counted by code from the State Controller's file of ${sco} and the IRS file of ${irs}.`,
+  peopleNote: "Owed only shows groups. Records in a person's name are never published.",
+  whyTitle: "Why this matters",
+  quoteWho: "California State Controller Malia Cohen, March 2026",
+  quoteSource: "quoted by Patch",
+  whyBody: "Most of that money belongs to people. Owed looks for the part that belongs to groups that serve kids and neighbors: PTAs, food banks, clinics and churches that may not know it is there.",
+  topTitle: "The biggest finds",
+  topSub: "Confirmed cash the State is holding, by group. Bars are to scale.",
+  seeProof: "See the proof",
+  seeProofFor: (name) => `See the proof for ${name}`,
+  withoutBiggest: (d, g, m) => `Without that one group, the total is ${d} for ${g}. The typical group is owed about ${m}.`,
+  findCardTitle: "A random find",
+  findButtonFirst: "Show me a random find",
+  findButtonNext: "Show me another find",
+  findWhat: (type, holder) => `${type}, reported by ${holder}`,
+  findWhy: "Why it matches",
+  mapTitle: "Where the money is",
+  mapSub: "Confirmed cash by county. Point at or tap a county to see its total.",
+  mapPick: "Pick a county on the map.",
+  mapGroups: (n) => groupsEn(n),
+  mapOpen: (c) => `Open ${c}`,
+  mapNone: "No confirmed money found here yet.",
+  topCounties: "Top counties",
+  noCounty: (g, d) => `${g} (${d}) have no county in the IRS file, so they are not on the map. They are still in the total.`,
+  allPlaces: "See every county and town",
+  kindTitle: "What kind of groups",
+  kindSub: "Confirmed cash by the kind of group, from the IRS type code.",
+  kinds: { schools: "Schools and PTAs", food: "Food help", health: "Health", youth: "Youth", faith: "Faith groups", other: "Other charities" },
+  kindGroups: groupsEn,
+  howTitle: "How Owed finds it",
+  steps: [
+    { title: "Read the State's list", body: "Code reads every record in the State Controller's unclaimed property file and keeps the ones in a group's name." },
+    { title: "Match it to the IRS list", body: "Each name is cleaned up and compared with California's tax-exempt groups. Then the town and ZIP have to agree." },
+    { title: "Show the proof, claim for free", body: "Every match shows why it fits. Your group claims on the State's own site. It costs nothing." },
+  ],
+  howLink: "See how it decides",
+  methodLink: "Read the method",
+  claimTitle: "Is one of these your group?",
+  claimBody: "You claim on the State's own site, and it is free. We show you the 3 steps and what papers to have ready.",
+  claimButton: "See the 3 steps to claim",
+  howHref: "/how", methodHref: "/method", placesHref: "/places", claimHref: "/claim",
+};
+
+export const HOME_ES: HomeStrings = {
+  heroLead: (n) => `que California guarda para ${n} organizaciones benéficas, PTA y otras sin fines de lucro`,
+  heroSub: {
+    live: (d) => `Solo coincidencias confirmadas. Del archivo del Contralor del Estado del ${d}.`,
+    practice: (d) => `Datos de práctica, inventados para pruebas. Archivo del ${d}.`,
+  },
+  findTitle: "Busque su grupo",
+  findHint: "Escriba el nombre de un grupo o una ciudad. Elija un resultado para ver la prueba.",
+  resultsCount: (n) => `${groupsEs(n)} encontrados`,
+  noResults: (q) => `Ningún grupo llamado “${q}” está en nuestra lista.`,
+  noResultsHelp: "Eso no significa que a su grupo no le deban nada. Solo mostramos coincidencias confirmadas. Busque también en la lista del Estado.",
+  stateSearch: "Buscar en la lista del Estado",
+  openGroup: "Abrir",
+  confirmedShort: "confirmado",
+  noConfirmedYet: "Solo coincidencia probable",
+  scaleTitle: "Lo que Owed leyó para encontrarlo",
+  scale: {
+    properties: "propiedades en la lista del Estado",
+    nonprofits: "organizaciones sin fines de lucro de California en la lista del IRS",
+    pairs: "pares de nombres comparados por código",
+    people: "personas privadas en este sitio",
+  },
+  scaleNote: (sco, irs) => `Contado por código con el archivo del Contralor del Estado del ${sco} y el archivo del IRS del ${irs}.`,
+  peopleNote: "Owed solo muestra grupos. Los registros a nombre de una persona nunca se publican.",
+  whyTitle: "Por qué importa",
+  quoteWho: "Malia Cohen, Contralora del Estado de California, marzo de 2026",
+  quoteSource: "citada por Patch",
+  whyBody: "La mayor parte de ese dinero es de personas. Owed busca la parte que es de grupos que sirven a niños y vecinos: PTA, bancos de comida, clínicas e iglesias que quizá no saben que está ahí.",
+  topTitle: "Los hallazgos más grandes",
+  topSub: "Efectivo confirmado que guarda el Estado, por grupo. Las barras están a escala.",
+  seeProof: "Ver la prueba",
+  seeProofFor: (name) => `Ver la prueba de ${name}`,
+  withoutBiggest: (d, g, m) => `Sin ese grupo, el total es ${d} para ${g}. A un grupo típico le deben unos ${m}.`,
+  findCardTitle: "Un hallazgo al azar",
+  findButtonFirst: "Mostrar un hallazgo al azar",
+  findButtonNext: "Mostrar otro hallazgo",
+  findWhat: (type, holder) => `${type}, reportado por ${holder}`,
+  findWhy: "Por qué coincide",
+  mapTitle: "Dónde está el dinero",
+  mapSub: "Efectivo confirmado por condado. Señale o toque un condado para ver su total.",
+  mapPick: "Elija un condado en el mapa.",
+  mapGroups: (n) => groupsEs(n),
+  mapOpen: (c) => `Abrir ${c}`,
+  mapNone: "Aún no hay dinero confirmado aquí.",
+  topCounties: "Condados principales",
+  noCounty: (g, d) => `${g} (${d}) no tienen condado en el archivo del IRS, así que no están en el mapa. Sí están en el total.`,
+  allPlaces: "Ver todos los condados y ciudades",
+  kindTitle: "Qué tipo de grupos",
+  kindSub: "Efectivo confirmado según el tipo de grupo, del código del IRS.",
+  kinds: { schools: "Escuelas y PTA", food: "Ayuda con comida", health: "Salud", youth: "Jóvenes", faith: "Grupos de fe", other: "Otras organizaciones" },
+  kindGroups: groupsEs,
+  howTitle: "Cómo lo encuentra Owed",
+  steps: [
+    { title: "Leer la lista del Estado", body: "El código lee cada registro del archivo de propiedad no reclamada del Contralor y guarda los que están a nombre de un grupo." },
+    { title: "Compararla con la lista del IRS", body: "Cada nombre se limpia y se compara con los grupos exentos de impuestos de California. Luego la ciudad y el código postal tienen que coincidir." },
+    { title: "Mostrar la prueba y reclamar gratis", body: "Cada coincidencia muestra por qué encaja. Su grupo reclama en el sitio del Estado. No cuesta nada." },
+  ],
+  howLink: "Vea cómo decide",
+  methodLink: "Lea el método",
+  claimTitle: "¿Es uno de estos su grupo?",
+  claimBody: "Usted reclama en el sitio del Estado, y es gratis. Le mostramos los 3 pasos y qué papeles tener listos.",
+  claimButton: "Vea los 3 pasos para reclamar",
+  howHref: "/how", methodHref: "/es/method", placesHref: "/places", claimHref: "/es/claim",
+};
+
+export const HOME_STRINGS: Record<Lang, HomeStrings> = { en: HOME_EN, es: HOME_ES };

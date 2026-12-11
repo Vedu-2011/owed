@@ -88,6 +88,9 @@ function Bench({ t, bench }: { t: MethodStrings; bench: BenchResults | null }) {
           <p className="font-semibold">
             {t.benchResult({ right: bench.confirmedRight, shown: bench.confirmedShown, accuracy, pairs: bench.pairs, date: bench.date, set: bench.set })}
           </p>
+          {bench.context ? (
+            <p>{t.benchContext({ agreement: `${bench.context.agreementPercent}%`, low: `${bench.context.rangeLow}%`, high: `${bench.context.rangeHigh}%`, beforeFix: bench.context.scoredBeforeFix })}</p>
+          ) : null}
           <h3 className="mt-4 text-xl font-semibold">{t.benchMissesHeading}</h3>
           {bench.misses.length === 0 ? (
             <p>{t.benchNoMisses}</p>

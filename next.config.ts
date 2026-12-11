@@ -8,6 +8,13 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: process.env.DEV_ORIGIN ? process.env.DEV_ORIGIN.split(",").map((h) => h.trim()).filter(Boolean) : [],
   // The site reads its JSON from public-data at request time too (search, unknown org IDs).
   outputFileTracingIncludes: { "/**": ["./public-data/sample/**/*.json", "./public-data/live/**/*.json"] },
+  // Search lives on the home page (/?q=). Old or guessed /search links keep their query and land there.
+  async redirects() {
+    return [
+      { source: "/search", destination: "/", permanent: false },
+      { source: "/es/search", destination: "/es", permanent: false },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {

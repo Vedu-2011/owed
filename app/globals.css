@@ -148,5 +148,17 @@
   :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
   html {
     @apply font-sans;
+    scroll-padding-top: 7rem; /* the sticky header never covers a #link target */
   }
+  body { overflow-x: clip; } /* lets home bands run edge to edge without a side scroll */
+}
+/* Full-width band inside the centered <main> (home page). */
+/* Inner edges line up with the header and footer (max-w-6xl + px-4 / md:px-8). */
+@layer components {
+  .bleed { margin-inline: calc(50% - 50vw); padding-inline: max(1rem, calc(50vw - 34rem)); }
+  @media (min-width: 768px) { .bleed { padding-inline: max(2rem, calc(50vw - 34rem)); } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }

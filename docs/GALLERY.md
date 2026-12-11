@@ -48,5 +48,5 @@ Numbers below come from public-data/live (file dated Dec 2, 2026; IRS Nov 10, 20
 - Shot 4: shows the end of the list, not the amounts of every property (amounts are in shot 3); the page is long.
 - Shots 5, 8 and 9 are tall (long pages). Shot 9 shows the limits list; "Not scored yet" is further down the page and is not in the picture.
 - Shot 10: the search box placeholder is cut off on a phone ("Escriba una organización, PTA …"). It is the page, not the screenshot.
-- The "Confirmed" word shows as "Strong match" on group pages and "Confirmed" on /how and /method.
+- Tier words are one set now: "Confirmed match" and "Likely match" on every page (was "Strong match" on group pages before Dec 10).
 - Retaken after the honest headline landed on next (275b8e0 / ad24de2), so shots 1, 2 and 10 show the new lines.

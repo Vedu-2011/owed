@@ -9,7 +9,7 @@ for (const width of [375, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/places");
     await expect(page.getByTestId("county-map")).toBeVisible();
-    await expect(page.getByRole("table", { name: "Strong matches by county" })).toBeVisible();
+    await expect(page.getByRole("table", { name: "Confirmed matches by county" })).toBeVisible();
     await expect(page.getByText("Never pay anyone to claim").first()).toBeVisible();
     const axe = await new AxeBuilder({ page }).analyze();
     expect(axe.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id)).toEqual([]);
@@ -28,7 +28,7 @@ for (const width of [375, 1440]) {
 
 test("table rows are reachable by keyboard and open a place", async ({ page }) => {
   await page.goto("/places");
-  const first = page.getByRole("table", { name: "Strong matches by county" }).getByRole("link").first();
+  const first = page.getByRole("table", { name: "Confirmed matches by county" }).getByRole("link").first();
   await first.focus();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/place\/los-angeles-county$/);

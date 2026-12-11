@@ -1,4 +1,11 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+// These tests name made-up sample groups (FIC-001…), so they always read the sample folder, even when OWED_DATA=live.
+// Runs before the imports below, because the data reader fixes its folder when it is first loaded.
+vi.hoisted(() => {
+  delete process.env.OWED_DATA;
+  process.env.OWED_DATA_DIR = `${process.cwd()}/public-data/sample`;
+});
 import { readAllOrgs, readIndex, readOrg } from "@/lib/ui/data";
 import { formatDate, formatDollars, headline, tierTotal } from "@/lib/ui/money";
 import { searchOrgs } from "@/lib/ui/search";

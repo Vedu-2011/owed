@@ -252,3 +252,9 @@ test("the real university record still beats the chapter that borrows its name",
   const result = decide(campus, [chapter, university]);
   expect(result).toMatchObject({ tier: "confirmed", best: { ein: "FIC-UNI" } });
 });
+
+test("a chapter whose IRS NAME only shares the word university with the owner is still held back", () => {
+  const result = decide(campus, [{ ...chapter, name: "Beta Sigma University Honor Society" }]);
+  expect(result.tier).toBe("cant_tell");
+  expect(result.reasonCodes).toContain("host_campus_name");
+});

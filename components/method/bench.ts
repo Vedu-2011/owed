@@ -20,6 +20,15 @@ export const BenchResults = z.object({
   confirmedShown: z.number().int().nonnegative(),
   confirmedRight: z.number().int().nonnegative(),
   misses: z.array(Miss),
+  /** Optional context shown under the score. Counts and percents only. */
+  context: z
+    .object({
+      agreementPercent: z.string().min(1),
+      rangeLow: z.string().min(1),
+      rangeHigh: z.string().min(1),
+      scoredBeforeFix: z.boolean(),
+    })
+    .optional(),
 });
 export type BenchResults = z.infer<typeof BenchResults>;
 

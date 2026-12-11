@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Public_Sans, Source_Serif_4 } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { HTML_LANG_SCRIPT, HtmlLang } from "@/components/html-lang";
 import { SkipLink } from "@/components/skip-link";
+import { DATA_SOURCE, readIndex } from "@/lib/ui/data";
 import "./globals.css";
 
 const sans = Public_Sans({ variable: "--font-public-sans", subsets: ["latin"] });
@@ -16,13 +18,19 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#FBF8F2" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const index = readIndex();
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable} h-full antialiased`}>
+    <html lang="en" suppressHydrationWarning className={`${sans.variable} ${serif.variable} h-full antialiased`}>
+      <head>
+        {/* Sets lang="es" on /es pages before paint (see components/html-lang.tsx). */}
+        <script dangerouslySetInnerHTML={{ __html: HTML_LANG_SCRIPT }} />
+      </head>
       <body className="flex min-h-full flex-col bg-paper font-sans text-ink">
+        <HtmlLang />
         <SkipLink />
         <SiteHeader />
         <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-4 pb-16 pt-6 md:px-8">{children}</main>
-        <SiteFooter />
+        <SiteFooter fileDate={index.fileDate} irsDate={index.irsDate ?? null} sample={DATA_SOURCE === "sample"} />
       </body>
     </html>
   );

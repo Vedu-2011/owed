@@ -80,7 +80,8 @@ function isHostCampusName(
   nameField: string,
 ): boolean {
   if (nameField !== "SORT_NAME" || !owner.name.tokens.some((token) => campusWords.has(token))) return false;
-  const distinct = new Set(owner.name.informativeTokens);
+  // "university" and "college" are the campus label itself, so sharing them is not sharing a distinct word.
+  const distinct = new Set(owner.name.informativeTokens.filter((token) => !campusWords.has(token)));
   return !org.name.informativeTokens.some((token) => distinct.has(token));
 }
 

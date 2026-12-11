@@ -18,7 +18,7 @@ export default function PlacesPage() {
         <SampleNote />
         <h1 className="text-3xl font-bold leading-tight sm:text-5xl">Where is the money?</h1>
         <p className="max-w-prose text-lg">
-          Strong matches add up to <strong className="tabular-nums text-[#0E5A3A]">{formatDollars(total)}</strong> across
+          Confirmed matches add up to <strong className="tabular-nums text-[#0E5A3A]">{formatDollars(total)}</strong> across
           California counties, from the State Controller&apos;s file dated {formatDate(fileDate)}. Darker counties hold more.
         </p>
         {leftOut.groups > 0 ? (
@@ -36,11 +36,11 @@ export default function PlacesPage() {
       </section>
       <section aria-labelledby="counties-title" className="space-y-4">
         <h2 id="counties-title" className="text-2xl font-bold">Counties, biggest first</h2>
-        <PlaceTable places={counties} caption="Strong matches by county" nameHeading="County" />
+        <PlaceTable places={counties} caption="Confirmed matches by county" nameHeading="County" />
       </section>
       <section aria-labelledby="towns-title" className="space-y-4">
         <h2 id="towns-title" className="text-2xl font-bold">Towns, biggest first</h2>
-        <PlaceTable places={towns} caption="Strong matches by town" nameHeading="Town" />
+        <PlaceTable places={towns} caption="Confirmed matches by town" nameHeading="Town" />
       </section>
     </div>
   );

@@ -44,6 +44,7 @@ export interface MethodStrings {
   benchIntro: string;
   benchPending: string;
   benchResult: (r: { right: number; shown: number; accuracy: string; pairs: number; date: string; set: string }) => string;
+  benchContext: (c: { agreement: string; low: string; high: string; beforeFix: boolean }) => string;
   benchMissesHeading: string;
   benchNoMisses: string;
   benchMiss: (m: { id: string; ourTier: string; label: string }) => string;
@@ -117,7 +118,7 @@ export const METHOD_EN: MethodStrings = {
     {
       name: "Confirmed",
       line: "The tidy names match exactly, the ZIP code matches, the city matches, and there is one clear best match.",
-      counts: "Counted in the headline: strong matches we checked by name and town.",
+      counts: "Counted in the headline: confirmed matches we checked by name and town.",
     },
     {
       name: "Likely",
@@ -140,10 +141,12 @@ export const METHOD_EN: MethodStrings = {
     "Properties that already have a paid claim. Owed does not count them in any total.",
   ],
   benchHeading: "The honest test",
-  benchIntro: `Before tuning anything, ${P.benchPairs.value} name pairs were picked at random. A person labels each pair: same group, different group, or can't tell. The goal: when Owed says Confirmed, it is right at least ${P.benchTarget.value} times in 100 on pairs it has never been tuned on. Every miss is listed.`,
+  benchIntro: `Before tuning anything, ${P.benchPairs.value} name pairs were picked at random. Two blind Claude reviewers (not a person) label each pair: same group, different group, or can't tell. The goal: when Owed says Confirmed, it is right at least ${P.benchTarget.value} times in 100 on pairs it has never been tuned on. Every miss is listed.`,
   benchPending: "The full result is not on this page yet. Two blind Claude reviewers (not a person) labeled 300 pairs. On the 200 I scored once, 11 of 13 Confirmed matches were right. That is a small sample, so it is not a rate for the whole State.",
   benchResult: (r) =>
     `On the ${r.set} set (${r.pairs} pairs, scored ${r.date}), Owed said Confirmed ${r.shown} times and was right ${r.right} times: ${r.accuracy}.`,
+  benchContext: (c) =>
+    `Across all 300 pairs the two reviewers agreed on ${c.agreement}; when they disagreed, the pair counts as can't tell. Because only a few pairs were Confirmed, the 95% range for the Confirmed rate is ${c.low} to ${c.high}. These pairs were picked evenly across name-score bands, so this is not a statewide rate. It is below the goal above, and the misses are listed below.${c.beforeFix ? " This score was taken before a fix to how a school's name on a student club's record is matched. The test was not run again." : ""}`,
   benchMissesHeading: "Every miss",
   benchNoMisses: "No misses.",
   benchMiss: (m) => `Pair ${m.id}: Owed said ${m.ourTier}; the label says ${m.label}.`,
