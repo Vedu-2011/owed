@@ -59,8 +59,23 @@ export const FreshResults = z.object({
 });
 export type FreshResults = z.infer<typeof FreshResults>;
 
+/** The street fold check (job KK): written by scripts/street-fold/write-results.ts from the scorer files, never typed. */
+export const StreetFoldResults = z.object({
+  date: z.string().min(1),
+  newConfirmed: z.number().int().positive(),
+  checked: z.number().int().positive(),
+  same: z.number().int().nonnegative(),
+  different: z.number().int().nonnegative(),
+  cantTell: z.number().int().nonnegative(),
+  reviewers: z.number().int().positive(),
+  freshConfirmedShown: z.number().int().positive(),
+  freshConfirmedRight: z.number().int().nonnegative(),
+  freshConfirmedDifferent: z.number().int().nonnegative(),
+});
+export type StreetFoldResults = z.infer<typeof StreetFoldResults>;
+
 // "previous" and "fresh" are read separately, so a broken new block never hides the first test (or the other way round).
-const BenchFile = z.object({ version: z.literal(2), previous: z.unknown(), fresh: z.unknown().optional() });
+const BenchFile = z.object({ version: z.literal(2), previous: z.unknown(), fresh: z.unknown().optional(), streetFold: z.unknown().optional() });
 
 const countsAddUp = (c: z.infer<typeof Counts>) => c.right + c.different + c.cantTell === c.shown;
 
@@ -91,6 +106,17 @@ export function loadFresh(file: string = BENCH_PATH): FreshResults | null {
   const { confirmed, likely, pairs } = parsed.data;
   if (!countsAddUp(confirmed) || !countsAddUp(likely) || confirmed.shown + likely.shown !== pairs) return null;
   return parsed.data;
+}
+
+/** The street fold line's numbers. Null when the file has none, it does not fit the shape, or its counts do not add up. */
+export function loadStreetFold(file: string = BENCH_PATH): StreetFoldResults | null {
+  const wrapper = BenchFile.safeParse(readJson(file));
+  if (!wrapper.success) return null;
+  const parsed = StreetFoldResults.safeParse(wrapper.data.streetFold);
+  if (!parsed.success) return null;
+  const f = parsed.data;
+  if (f.same + f.different + f.cantTell !== f.checked || f.checked > f.newConfirmed) return null;
+  return f;
 }
 
 /** Share of Confirmed matches that were right, with one decimal. Null when none were shown. */

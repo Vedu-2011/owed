@@ -1,3 +1,5 @@
+import { foldStreet } from "./street";
+
 const legalEndings = new Map([
   ["incorporated", "inc"], ["inc", "inc"],
   ["corporation", "corp"], ["corp", "corp"],
@@ -96,12 +98,14 @@ function normalizeStreet(original: string | null) {
   const anchorKey = box === undefined ? key : null;
   const unit = anchorKey?.match(/^(.*?) (?:suite|ste|unit|apt|apartment) ([a-z0-9]+)$/);
   const hashUnit = anchorKey ? original?.match(/^(.*?)\s*#\s*([a-z0-9]+)\s*$/i) : null;
+  const base = unit?.[1] ?? (hashUnit && anchorKey ? textKey(hashUnit[1]) : anchorKey);
   return {
     original,
     key,
     anchorKey,
     box: box || null,
-    base: unit?.[1] ?? (hashUnit && anchorKey ? textKey(hashUnit[1]) : anchorKey),
+    base,
+    folded: foldStreet(base),
     unit: unit?.[2] ?? hashUnit?.[2].toLowerCase() ?? null,
   };
 }

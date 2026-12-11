@@ -112,6 +112,7 @@ export const METHOD_ES: MethodStrings = {
   freshAgreement: (f) => `Los dos revisores coincidieron en ${f.agreement} de los ${f.pairs} pares; cuando no coincidieron, el par cuenta como no se puede saber.`,
   freshLimit: "Los revisores leyeron solo nombres, ciudad y código postal, y ambos son IA, así que pueden compartir los mismos puntos ciegos. Sería mejor que lo revisara una persona. Es una muestra al azar de propiedades Confirmadas, pero sigue siendo una muestra, no una revisión de cada coincidencia.",
   freshMissesHeading: "Errores de la prueba nueva",
+  streetFoldLine: (f) => `Pliegue de calles (${esDateText(f.date)}): ahora el comparador trata AVENUE y AVE, los ceros antes del número de casa, un número de suite o unidad, y un nombre de calle cortado como la misma dirección. Eso subió ${f.newConfirmed} propiedades más a Confirmadas. ${f.reviewers === 1 ? "Un revisor ciego de Claude" : `${f.reviewers} revisores ciegos de Claude`} (no una persona), cada uno por separado, revisó ${f.checked} de ellas escogidas al azar: ${f.same} el mismo grupo, ${f.different} distinto, ${f.cantTell} no se pudieron decidir. Al calificar otra vez la prueba nueva de arriba con la regla nueva, las Confirmadas siguieron en ${f.freshRight} de ${f.freshShown} el mismo grupo, ${f.freshDifferent} distinto.`,
   previousHeading: "Prueba anterior, antes de la corrección",
   benchMissesHeading: "Cada error",
   benchNoMisses: "Sin errores.",

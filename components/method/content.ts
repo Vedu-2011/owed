@@ -52,6 +52,7 @@ export interface MethodStrings {
   freshAgreement: (f: { pairs: number; agreement: string }) => string;
   freshLimit: string;
   freshMissesHeading: string;
+  streetFoldLine: (f: { date: string; newConfirmed: number; checked: number; same: number; different: number; cantTell: number; reviewers: number; freshShown: number; freshRight: number; freshDifferent: number }) => string;
   previousHeading: string;
   benchMissesHeading: string;
   benchNoMisses: string;
@@ -162,6 +163,7 @@ export const METHOD_EN: MethodStrings = {
   freshAgreement: (f) => `The two reviewers agreed on ${f.agreement} of the ${f.pairs} pairs; when they disagreed, the pair counts as can't tell.`,
   freshLimit: "The reviewers read names, city and ZIP only, and both are AI, so they may share blind spots. A person's check would be better. This is a random sample of Confirmed properties, but it is still a sample, not a check of every match.",
   freshMissesHeading: "Misses in the new test",
+  streetFoldLine: (f) => `Street fold (${f.date}): the matcher now treats AVENUE and AVE, zeros before a house number, a suite or unit number, and a street name that was cut off as the same address. That moved ${f.newConfirmed} more properties up to Confirmed. ${f.reviewers === 1 ? "A blind Claude reviewer" : `${f.reviewers} blind Claude reviewers`} (not a person), each alone, checked ${f.checked} of them drawn at random: ${f.same} same group, ${f.different} different, ${f.cantTell} could not be called. Scoring the new test above again with the new rule, Confirmed stayed at ${f.freshRight} of ${f.freshShown} the same group, ${f.freshDifferent} different.`,
   previousHeading: "Earlier test, before the fix",
   benchMissesHeading: "Every miss",
   benchNoMisses: "No misses.",
