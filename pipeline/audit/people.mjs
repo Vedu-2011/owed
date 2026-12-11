@@ -37,10 +37,15 @@ export function problemWithName(name) {
   return null;
 }
 
+// The State's 10-digit property ids look like phone numbers but are not: never read these fields as text.
+const ID_FIELDS = new Set(["id", "propertyId"]);
+
 function stringsIn(value, out = []) {
   if (typeof value === "string") out.push(value);
   else if (Array.isArray(value)) for (const v of value) stringsIn(v, out);
-  else if (value && typeof value === "object") for (const v of Object.values(value)) stringsIn(v, out);
+  else if (value && typeof value === "object") {
+    for (const [key, v] of Object.entries(value)) if (!ID_FIELDS.has(key)) stringsIn(v, out);
+  }
   return out;
 }
 
