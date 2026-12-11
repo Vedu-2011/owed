@@ -31,7 +31,7 @@ test("home: sort switch changes the top list and says which one is on", async ({
   await expect(sw.getByRole("button", { name: "Biggest" })).toHaveAttribute("aria-pressed", "true");
   await sw.getByRole("button", { name: "Most records" }).click();
   await expect(sw.getByRole("button", { name: "Most records" })).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByTestId("top-groups").getByRole("link").first()).toContainText(/\d+ records?/);
+  await expect(page.getByTestId("top-groups").getByRole("link").first()).toContainText(/\d+ Confirmed records?/);
 });
 
 test("home: map box starts on the top county and follows keyboard focus in the list", async ({ page }) => {

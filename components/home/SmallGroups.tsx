@@ -24,7 +24,7 @@ export function SmallGroups({ buckets, picks, h, orgBase }: SmallGroupsProps) {
 
   return (
     <section aria-labelledby="small-title" className="bleed space-y-8 bg-white py-14" data-testid="small-groups">
-      <SectionTitle id="small-title" title={h.smallTitle} sub={h.smallSub(sum.below, sum.of, formatDollars(sum.edge))} />
+      <SectionTitle id="small-title" title={sum.below * 2 > sum.of ? h.smallTitle : h.smallTitleEven} sub={h.smallSub(sum.below, sum.of, formatDollars(sum.edge))} />
       <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-start">
         <figure className="space-y-4">
           <figcaption className="text-lg font-semibold">{h.bucketsCaption}</figcaption>
@@ -47,7 +47,7 @@ export function SmallGroups({ buckets, picks, h, orgBase }: SmallGroupsProps) {
             ))}
           </ul>
           {sum.top.orgCount > 0 && sum.top.low > 0 ? (
-            <p className="text-base text-quiet" data-testid="big-share">{h.bigShare(h.kindGroups(sum.top.orgCount), formatDollars(sum.top.low), String(sum.top.percent))}</p>
+            <p className="text-base text-quiet" data-testid="big-share">{h.bigShare(sum.top.orgCount, formatDollars(sum.top.low), String(sum.top.percent))}</p>
           ) : null}
         </figure>
         {picks.length > 0 ? (

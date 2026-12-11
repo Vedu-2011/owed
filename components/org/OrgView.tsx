@@ -166,11 +166,11 @@ export function OrgView({ ein, lang }: { ein: string; lang: Lang }) {
       <div className="bleed bg-paper py-12"><RelatedGroups rows={sameTown(result)} town={org.city} lang={lang} orgBase={t.orgBase} /></div>
 
       {/* Phones: the way to claim stays in reach while reading the records. It stops at the end of the group page. */}
-      <div className="sticky bottom-0 z-30 -mx-4 bg-paper/95 px-4 py-3 shadow-[0_-4px_16px_rgb(28_36_32/.10)] md:hidden" data-testid="sticky-claim">
+      {sure > 0 ? <div className="sticky bottom-0 z-30 -mx-4 bg-paper/95 px-4 py-3 shadow-[0_-4px_16px_rgb(28_36_32/.10)] md:hidden" data-testid="sticky-claim">
         <Link href={t.claimHref} className="flex min-h-14 w-full items-center justify-center rounded-xl bg-money px-5 text-lg font-semibold text-white hover:bg-money-dark focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus">
           {o.stickyClaim}
         </Link>
-      </div>
+      </div> : null}
     </div>
   );
 }

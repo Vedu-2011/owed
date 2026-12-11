@@ -14,8 +14,10 @@ export interface HomeStrings {
   sorts: { biggest: string; records: string; newest: string };
   recordsCount: (n: number) => string;
   smallTitle: string;
+  /** Used instead of smallTitle when fewer than half the groups are under the small-amount line. */
+  smallTitleEven: string;
   smallSub: (below: number, of: number, edge: string) => string;
-  bigShare: (groups: string, edge: string, percent: string) => string;
+  bigShare: (n: number, edge: string, percent: string) => string;
   bucketLabel: (low: string | null, high: string | null) => string;
   bucketDollars: (dollars: string) => string;
   bucketsCaption: string;
@@ -83,10 +85,14 @@ export const HOME_EN: HomeStrings = {
   claimStartedLine: (d) => `${d} of this already has a claim started.`,
   sortLabel: "Sort by",
   sorts: { biggest: "Biggest", records: "Most records", newest: "Newest file date" },
-  recordsCount: (n) => `${n.toLocaleString("en-US")} ${n === 1 ? "record" : "records"}`,
+  recordsCount: (n) => `${n.toLocaleString("en-US")} Confirmed ${n === 1 ? "record" : "records"}`,
   smallTitle: "Most groups are owed a small amount",
+  smallTitleEven: "How much each group is owed",
   smallSub: (below, of, edge) => `${below.toLocaleString("en-US")} of ${of.toLocaleString("en-US")} groups are owed less than ${edge}.`,
-  bigShare: (g, edge, p) => `The ${g} owed ${edge} or more hold ${p}% of the dollars.`,
+  bigShare: (n, edge, p) =>
+    n === 1
+      ? `The 1 group owed ${edge} or more holds ${p}% of the dollars.`
+      : `The ${n.toLocaleString("en-US")} groups owed ${edge} or more hold ${p}% of the dollars.`,
   bucketLabel: (low, high) => (low === null ? `Under ${high}` : high === null ? `${low} or more` : `${low} to ${high}`),
   bucketDollars: (d) => `${d} in all`,
   bucketsCaption: "Groups by how much the State is holding for them",
@@ -163,10 +169,14 @@ export const HOME_ES: HomeStrings = {
   claimStartedLine: (d) => `${d} de esto ya tiene un reclamo iniciado.`,
   sortLabel: "Ordenar por",
   sorts: { biggest: "Más grandes", records: "Más registros", newest: "Archivo más nuevo" },
-  recordsCount: (n) => `${n.toLocaleString("en-US")} ${n === 1 ? "registro" : "registros"}`,
+  recordsCount: (n) => `${n.toLocaleString("en-US")} ${n === 1 ? "registro confirmado" : "registros confirmados"}`,
   smallTitle: "A la mayoría de los grupos les deben poco",
+  smallTitleEven: "Cuánto le deben a cada grupo",
   smallSub: (below, of, edge) => `A ${below.toLocaleString("en-US")} de ${of.toLocaleString("en-US")} grupos les deben menos de ${edge}.`,
-  bigShare: (g, edge, p) => `Los ${g} con ${edge} o más tienen el ${p}% del dinero.`,
+  bigShare: (n, edge, p) =>
+    n === 1
+      ? `El único grupo con ${edge} o más tiene el ${p}% del dinero.`
+      : `Los ${n.toLocaleString("en-US")} grupos con ${edge} o más tienen el ${p}% del dinero.`,
   bucketLabel: (low, high) => (low === null ? `Menos de ${high}` : high === null ? `${low} o más` : `De ${low} a ${high}`),
   bucketDollars: (d) => `${d} en total`,
   bucketsCaption: "Grupos según cuánto les guarda el Estado",

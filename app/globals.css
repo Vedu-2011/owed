@@ -150,6 +150,9 @@
     @apply font-sans;
     scroll-padding-top: 7rem; /* the sticky header never covers a #link target */
   }
+  @media (max-width: 767px) {
+    html { scroll-padding-bottom: 6rem; } /* the phone claim bar on group pages never covers a focused link */
+  }
   body { overflow-x: clip; } /* lets home bands run edge to edge without a side scroll */
 }
 /* Full-width band inside the centered <main> (home page). */
