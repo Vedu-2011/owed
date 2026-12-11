@@ -137,6 +137,84 @@ describe.runIf(haveDuckDB || process.env.REQUIRE_CONTROLLER_DUCKDB === "1")("Duc
     });
   });
 
+  function exportedRows(parquet: string) {
+    const sql = `SELECT id, "ownerName", "ownerStreet", "ownerCity", amount::DOUBLE AS amount
+      FROM read_parquet('${parquet.replaceAll("'", "''")}') ORDER BY id, "ownerName"`;
+    return JSON.parse(execFileSync(duckdb, ["-no-agent", "-json", "-c", sql], { encoding: "utf8" })) as Array<{
+      id: string; ownerName: string; ownerStreet: string | null; ownerCity: string | null; amount: number | null;
+    }>;
+  }
+
+  it("withholds disputed cash amounts from every exported row of that property", () => {
+    const { csv, parquet } = testPaths();
+    writeCsv(csv, [
+      { PROPERTY_ID: "0101", OWNER_NAME: "Moon Moth PTA", CASH_REPORTED: "700.00" },
+      { PROPERTY_ID: "0101", OWNER_NAME: "Moon Moth PTA", CASH_REPORTED: "701.00" },
+      { PROPERTY_ID: "0102", OWNER_NAME: "Quiet Comet Foundation", CASH_REPORTED: "300.00" },
+      { PROPERTY_ID: "0102", OWNER_NAME: "Quiet Comet Foundation", CASH_REPORTED: "300.00" },
+      { PROPERTY_ID: "0103", OWNER_NAME: "Glass Finch Fndn", CASH_REPORTED: "400.00" },
+      { PROPERTY_ID: "0103", OWNER_NAME: "Glass Finch Fndn", CASH_REPORTED: "unreadable" },
+    ]);
+    loadController([csv], parquet);
+    const byId = (id: string) => exportedRows(parquet).filter((row) => row.id === id).map((row) => row.amount);
+    expect(byId("0101")).toEqual([null, null]);
+    expect(byId("0102")).toEqual([300, 300]);
+    expect(byId("0103")).toEqual([null, null]);
+  });
+
+  it("screens out owners that name a trustee or other representative", () => {
+    const { csv, parquet } = testPaths();
+    const names = [
+      "Tivri Mallowmere, Trustee of Moon Moth Foundation", "Moon Moth Foundation Trustees",
+      "Moon Moth Foundation FBO Tivri Mallowmere", "Tivri Mallowmere TTEE Moon Moth Fndn",
+      "Tivri Mallowmere Exec Moon Moth PTA", "Estate of Tivri Mallowmere Foundation",
+      "Moon Moth PTA Attorney in Fact", "Moon Moth Society Custodian", "Moon Moth Guild Guardian",
+      "Moon Moth Boosters Authorized Representative", "Moon Moth PTA Conservator", "Moon Moth Council Administrator",
+    ];
+    writeCsv(csv, [
+      ...names.map((OWNER_NAME, index) => ({ PROPERTY_ID: String(200 + index), OWNER_NAME, CASH_REPORTED: "10" })),
+      { PROPERTY_ID: "0300", OWNER_NAME: "Moon Moth PTA", CASH_REPORTED: "10" },
+    ]);
+    const summary = loadController([csv], parquet);
+    expect(exportedRows(parquet).map((row) => row.ownerName)).toEqual(["Moon Moth PTA"]);
+    expect(summary.organizationRows).toBe(1);
+  });
+
+  it("keeps only the street itself in delivery lines", () => {
+    const { csv, parquet } = testPaths();
+    const org = { OWNER_NAME: "Moon Moth PTA", CASH_REPORTED: "10" };
+    writeCsv(csv, [
+      { ...org, PROPERTY_ID: "0401", OWNER_STREET_1: "42 Copper Finch Lane\nTivri Mallowmere" },
+      { ...org, PROPERTY_ID: "0402", OWNER_STREET_1: "42 Copper Finch Lane % Tivri Mallowmere" },
+      { ...org, PROPERTY_ID: "0403", OWNER_STREET_1: "42 Copper Finch Lane, care of Tivri Mallowmere" },
+      { ...org, PROPERTY_ID: "0404", OWNER_STREET_1: "42 Copper Finch Lane FAO Tivri Mallowmere" },
+      { ...org, PROPERTY_ID: "0405", OWNER_STREET_1: "42 Copper Finch Lane Att: Tivri Mallowmere" },
+      { ...org, PROPERTY_ID: "0406", OWNER_STREET_1: "42 Copper Finch Lane\r\n  Tivri Mallowmere", OWNER_STREET_2: "7 Other Road" },
+    ]);
+    loadController([csv], parquet);
+    expect(exportedRows(parquet).map((row) => row.ownerStreet)).toEqual([
+      "42 Copper Finch Lane", "42 Copper Finch Lane", "42 Copper Finch Lane",
+      "42 Copper Finch Lane", "42 Copper Finch Lane", "42 Copper Finch Lane",
+    ]);
+  });
+
+  it("checks phone numbers after whitespace is tidied", () => {
+    const { csv, parquet } = testPaths();
+    writeCsv(csv, [
+      { PROPERTY_ID: "0501", OWNER_NAME: "Moon Moth PTA 650\t555\n1234", CASH_REPORTED: "10" },
+      {
+        PROPERTY_ID: "0502", OWNER_NAME: "Moon Moth PTA", CASH_REPORTED: "10",
+        OWNER_STREET_1: "42 Copper Finch Lane Suite 650  555  1234", OWNER_STREET_2: "7 Other Road",
+        OWNER_CITY: "Juniper 650 \t 555 \n 1234",
+      },
+    ]);
+    const summary = loadController([csv], parquet);
+    expect(summary.organizationRows).toBe(1);
+    expect(exportedRows(parquet)).toEqual([
+      { id: "0502", ownerName: "Moon Moth PTA", ownerStreet: "7 Other Road", ownerCity: null, amount: 10 },
+    ]);
+  });
+
   it("keeps the prior Parquet if a replacement fails to parse", () => {
     const { csv, parquet } = testPaths();
     writeCsv(csv, [{ PROPERTY_ID: "0020", OWNER_NAME: "Moon Moth PTA" }]);

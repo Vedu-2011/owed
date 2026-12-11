@@ -15,7 +15,11 @@ export const controllerColumns = [
 ] as const;
 
 const expectedHeader = controllerColumns.map((column) => `"${column}"`).join(",");
-const contact = String.raw`(?i)(^|[^\p{L}\p{N}])(c\s*/\s*o|in care of|attn\.?|attention)([^\p{L}\p{N}]|$)`;
+const contact = String.raw`(?i)(^|[^\p{L}\p{N}])(c\s*/\s*o|(?:in )?care\s+of|att(?:n|ention)?\.?|fao)([^\p{L}\p{N}]|$)`;
+// A "%" before a name is the old way to write "care of"; only delivery lines are cut at it (a name may hold "100%").
+const percentContact = String.raw`(^|\s)%[\s\S]*`;
+// Owners that name a trustee or other representative may be a private person acting for the group: leave them out.
+const representativeWords = String.raw`\b(?:TRUSTEES?|TTEES?|TRS?|EXECUTORS?|EXECUTRIX|EXEC|ADMINISTRATORS?|ADMINISTRATRIX|ADMR|CONSERVATORS?|GUARDIANS?|CUSTODIANS?|CUST|FBO|F/B/O|FOR THE BENEFIT OF|ATTORNEYS?[- ]IN[- ]FACT|AGENTS?|REPRESENTATIVES?|ESTATE OF|DECEASED|UTMA|UGMA|RECEIVER|ASSIGNEE|NOMINEE|POA)\b`;
 const phone = String.raw`(^|[^0-9])(?:\+?1[ .-]?)?(?:\([0-9]{3}\)|[0-9]{3})[ .-]?[0-9]{3}[ .-]?[0-9]{4}([^0-9]|$)`;
 const orgWords = String.raw`\b(?:FOUNDATION|FNDN|ASSOCIATION|ASSN|ASSOC|PTA|PTSA|PTO|BOOSTERS?|MINISTR(?:Y|IES)|SOCIETY|NONPROFIT|NON-PROFIT|COOPERATIVE|CO-OP|COUNCIL|COMMITTEE|GUILD|SYNAGOGUE|MOSQUE|UNIVERSITY|COLLEGE|HOSPITAL|FOOD BANK|YOUTH CENT(?:ER|RE)|CHURCH (?:OF|AT|IN)|(?:BAPTIST|METHODIST|COMMUNITY|CATHOLIC|LUTHERAN|PRESBYTERIAN|EPISCOPAL) CHURCH|(?:ELEMENTARY|MIDDLE|HIGH|CHARTER) SCHOOL)\b`;
 const legalEnding = String.raw`[\s,.](?:INC|INCORPORATED|CORP|CORPORATION|LLC|L\.L\.C|LLP|LTD|LIMITED|COMPANY|CO)[.,\s]*$`;
@@ -32,6 +36,7 @@ interface ControllerSummary {
   missingIds: number;
   unreadableCashRows: number;
   inconsistentCashProperties: number;
+  disputedCashProperties: number;
   reportedCashByRow: string;
   organizationReportedCashByRow: string;
   excludedReportedCashByRow: string;
@@ -71,9 +76,10 @@ export function loadController(csvPaths: readonly string[], parquetPath: string)
   const sql = String.raw`
     SET temp_directory = '';
     SET memory_limit = '2GB';
+    CREATE MACRO tidy(value) AS (nullif(trim(regexp_replace(value, '[[:space:][:cntrl:]]+', ' ', 'g')), ''));
     CREATE MACRO safe_text(value) AS (
-      CASE WHEN NOT contains(value, '@') AND NOT regexp_matches(value, ${sqlString(phone)})
-        THEN nullif(trim(regexp_replace(value, '[[:space:][:cntrl:]]+', ' ', 'g')), '')
+      CASE WHEN NOT contains(tidy(value), '@') AND NOT regexp_matches(tidy(value), ${sqlString(phone)})
+        THEN tidy(value)
       END
     );
     CREATE MACRO without_contact(value) AS (
@@ -82,9 +88,13 @@ export function loadController(csvPaths: readonly string[], parquetPath: string)
         '[,;[:space:]]+$', ''
       ))
     );
+    CREATE MACRO one_line(value) AS (
+      regexp_replace(regexp_replace(regexp_replace(value, '^[[:space:]]+', ''), '[\r\n][\s\S]*', ''),
+        ${sqlString(percentContact)}, '')
+    );
     CREATE MACRO delivery_line(value) AS (
-      CASE WHEN regexp_matches(without_contact(value), ${sqlString(street)})
-        THEN without_contact(value)
+      CASE WHEN regexp_matches(without_contact(one_line(value)), ${sqlString(street)})
+        THEN without_contact(one_line(value))
       END
     );
     CREATE MACRO cash_value(value) AS (
@@ -113,7 +123,8 @@ export function loadController(csvPaths: readonly string[], parquetPath: string)
         id IS NOT NULL
         AND coalesce(
           regexp_matches(upper(cleaned_name), ${sqlString(orgWords + "|" + legalEnding)})
-          AND NOT regexp_matches(upper(cleaned_name), '[;|]|\b(ET AL|AND/OR)\b'),
+          AND NOT regexp_matches(upper(cleaned_name), '[;|]|\b(ET AL|AND/OR)\b')
+          AND NOT regexp_matches(upper(cleaned_name), ${sqlString(representativeWords)}),
           false
         ) AS kept
       FROM cleaned
@@ -142,6 +153,11 @@ export function loadController(csvPaths: readonly string[], parquetPath: string)
       END AS "claimState"
     FROM screened;
 
+    -- A property whose owner rows disagree on cash (or only some rows have readable cash) has no trusted amount.
+    CREATE TEMP TABLE disputed AS
+      SELECT id FROM owners WHERE id IS NOT NULL GROUP BY id
+      HAVING min(cash) <> max(cash) OR (count(cash) > 0 AND count(cash) < count(*));
+
     WITH rows AS (
       SELECT count(*) AS rows, count(*) FILTER (WHERE kept) AS "organizationRows",
         count(*) FILTER (WHERE NOT kept) AS "excludedRows",
@@ -153,7 +169,7 @@ export function loadController(csvPaths: readonly string[], parquetPath: string)
       FROM owners
     ), properties AS (
       SELECT bool_or(kept) AS has_org, bool_and(kept) AS all_org,
-        min(cash) <> max(cash) AS inconsistent_cash,
+        coalesce(min(cash) <> max(cash), false) OR (count(cash) > 0 AND count(cash) < count(*)) AS inconsistent_cash,
         min(balance) <> max(balance) AS inconsistent_balance,
         min(cash) AS cash, min(balance) AS balance
       FROM owners WHERE id IS NOT NULL GROUP BY id
@@ -163,6 +179,7 @@ export function loadController(csvPaths: readonly string[], parquetPath: string)
         count(*) FILTER (WHERE NOT has_org) AS "propertiesWithoutOrganization",
         count(*) FILTER (WHERE has_org AND NOT all_org) AS "mixedProperties",
         count(*) FILTER (WHERE inconsistent_cash OR inconsistent_balance) AS "inconsistentCashProperties",
+        count(*) FILTER (WHERE inconsistent_cash) AS "disputedCashProperties",
         coalesce(sum(cash) FILTER (WHERE NOT inconsistent_cash), 0)::VARCHAR AS "reportedCashByProperty",
         coalesce(sum(cash) FILTER (WHERE has_org AND NOT inconsistent_cash), 0)::VARCHAR AS "organizationReportedCashByProperty",
         coalesce(sum(cash) FILTER (WHERE NOT has_org AND NOT inconsistent_cash), 0)::VARCHAR AS "excludedReportedCashByProperty",
@@ -172,9 +189,10 @@ export function loadController(csvPaths: readonly string[], parquetPath: string)
     SELECT * FROM rows CROSS JOIN totals;
 
     COPY (
-      SELECT id, "ownerName", "ownerStreet", "ownerCity", "ownerZip", amount, type, holder,
+      SELECT o.id, "ownerName", "ownerStreet", "ownerCity", "ownerZip",
+        CASE WHEN d.id IS NULL THEN amount END AS amount, type, holder,
         NULL::VARCHAR AS "reportedOn", "claimState"
-      FROM owners WHERE kept
+      FROM owners o LEFT JOIN disputed d ON o.id = d.id WHERE kept
     ) TO ${sqlString(resolve(partial))} (FORMAT PARQUET, COMPRESSION ZSTD);
   `;
 
