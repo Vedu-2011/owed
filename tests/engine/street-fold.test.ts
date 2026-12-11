@@ -30,6 +30,8 @@ describe("street fold: same street spelled differently is not a conflict", () =>
     ["building word dropped", "14 Starling Ave Bldg C", "14 Starling Avenue"],
     ["cut-off ending, same house number", "1234 Wintergreen Boulevar", "1234 Wintergreen Boulevard"],
     ["cut-off at a word, 8+ characters", "1234 Main", "1234 Main Street"],
+    ["same unit on both sides", "14 Starling Ave Ste 2", "14 Starling Avenue Suite 2"],
+    ["unit room id on one side", "100 Main St Rm 101", "100 Main St"],
   ])("%s", (_label, left, right) => {
     expect(conflicts(left, right)).toBe(false);
     expect(conflicts(right, left)).toBe(false);
@@ -46,6 +48,17 @@ describe("street fold: different streets stay a conflict", () => {
     ["cut-off shorter than 8 characters", "12 Oak", "12 Oak Park Avenue"],
     ["two different suites at the same street", "14 Starling Ave Suite 2", "14 Starling Avenue Suite 3"],
     ["different P.O. boxes", "PO Box 12", "PO Box 13"],
+    ["different rooms", "100 Main St Rm 101", "100 Main St Rm 102"],
+    ["different buildings", "100 Main St Bldg C", "100 Main St Bldg D"],
+    ["different floors", "100 Main St Floor 2", "100 Main St Floor 3"],
+    ["different lots", "100 Main St Lot 4", "100 Main St Lot 5"],
+    ["two-part unit ids that differ", "123 Main St Ste 4 B", "123 Main St Ste 4 C"],
+    ["street name cut mid-word is not a cut-off (elm / elmwood)", "1234 Elm", "1234 Elmwood Dr"],
+    ["main / maine", "1234 Main", "1234 Maine Ave"],
+    ["park / parkway", "100 Park", "100 Parkway"],
+    ["oak hill / oak hills", "1234 Oak Hill", "1234 Oak Hills Rd"],
+    ["bare street vs the same street with a direction", "123 Main St", "123 Main St N"],
+    ["a street word that looks like a unit word is kept", "200 Lake Floor Rd", "200 Lake Ave"],
   ])("%s", (_label, left, right) => {
     expect(conflicts(left, right)).toBe(true);
     expect(conflicts(right, left)).toBe(true);
@@ -58,6 +71,13 @@ describe("foldStreet", () => {
   });
   test("drops zeros only from the leading house number", () => {
     expect(foldStreet("007 highway 01")?.text).toBe("7 hwy 01");
+  });
+  test("keeps the dropped unit part so two different units can be told apart", () => {
+    expect(foldStreet("100 main st rm 101")).toMatchObject({ text: "100 main st", unit: "rm 101" });
+    expect(foldStreet("100 main st")?.unit).toBe("");
+  });
+  test("a word after a unit word that is not an id stays in the street", () => {
+    expect(foldStreet("200 lake floor rd")?.unit).toBe("");
   });
   test("returns null with no street", () => {
     expect(foldStreet(null)).toBeNull();
