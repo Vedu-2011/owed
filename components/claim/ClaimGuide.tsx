@@ -15,8 +15,10 @@ function MainLink({ t }: { t: ClaimStrings }) {
       href={t.claimitHome.href}
       className={`flex min-h-12 w-full items-center justify-center rounded-xl bg-[#0E5A3A] px-6 py-3 text-center text-lg font-semibold text-white hover:bg-[#0B4A30] sm:w-auto sm:self-start ${FOCUS}`}
     >
-      {t.claimitHome.label}
-      <span className="hidden print:inline">&nbsp;({t.claimitHome.href.replace(/^https:\/\/|\/$/g, "")})</span>
+      <span>
+        {t.claimitHome.label}
+        <span className="hidden print:inline"> ({t.claimitHome.href.replace(/^https:\/\/|\/$/g, "")})</span>
+      </span>
     </a>
   );
 }
