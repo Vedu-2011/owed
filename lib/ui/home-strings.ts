@@ -5,6 +5,22 @@ import type { Lang } from "@/lib/ui/strings";
 
 export interface HomeStrings {
   heroLead: (orgs: string) => string;
+  /** Plural nouns for the kinds named under the headline ("health groups", "PTAs"). */
+  kindNouns: Record<KindGroup, string>;
+  heroKinds: (nouns: string[]) => string;
+  halfBelow: (dollars: string) => string;
+  claimStartedLine: (dollars: string) => string;
+  sortLabel: string;
+  sorts: { biggest: string; records: string; newest: string };
+  recordsCount: (n: number) => string;
+  smallTitle: string;
+  smallSub: (below: number, of: number, edge: string) => string;
+  bigShare: (groups: string, edge: string, percent: string) => string;
+  bucketLabel: (low: string | null, high: string | null) => string;
+  bucketDollars: (dollars: string) => string;
+  bucketsCaption: string;
+  smallCardsTitle: string;
+  mapTop: string;
   heroSub: { live: (date: string) => string; practice: (date: string) => string };
   findTitle: string;
   findHint: string;
@@ -27,7 +43,7 @@ export interface HomeStrings {
   topSub: string;
   seeProof: string;
   seeProofFor: (name: string) => string;
-  withoutBiggest: (dollars: string, groups: string, median: string) => string;
+  withoutBiggest: (dollars: string, groups: string) => string;
   findCardTitle: string;
   findButtonFirst: string;
   findButtonNext: string;
@@ -60,7 +76,22 @@ const groupsEn = (n: number) => `${n.toLocaleString("en-US")} ${n === 1 ? "group
 const groupsEs = (n: number) => `${n.toLocaleString("en-US")} ${n === 1 ? "grupo" : "grupos"}`;
 
 export const HOME_EN: HomeStrings = {
-  heroLead: (n) => `that California is holding for ${n} charities, PTAs and other nonprofits`,
+  heroLead: (n) => `that the State is holding for ${n} California nonprofits`,
+  kindNouns: { health: "health groups", faith: "faith groups", youth: "youth groups", schools: "PTAs", food: "food banks", other: "other nonprofits" },
+  heroKinds: (nouns) => `${nouns.map((w, i) => (i === 0 ? w[0].toUpperCase() + w.slice(1) : w)).join(", ")} and more.`,
+  halfBelow: (d) => `Half of these groups are owed less than ${d}.`,
+  claimStartedLine: (d) => `${d} of this already has a claim started.`,
+  sortLabel: "Sort by",
+  sorts: { biggest: "Biggest", records: "Most records", newest: "Newest file date" },
+  recordsCount: (n) => `${n.toLocaleString("en-US")} ${n === 1 ? "record" : "records"}`,
+  smallTitle: "Most groups are owed a small amount",
+  smallSub: (below, of, edge) => `${below.toLocaleString("en-US")} of ${of.toLocaleString("en-US")} groups are owed less than ${edge}.`,
+  bigShare: (g, edge, p) => `The ${g} owed ${edge} or more hold ${p}% of the dollars.`,
+  bucketLabel: (low, high) => (low === null ? `Under ${high}` : high === null ? `${low} or more` : `${low} to ${high}`),
+  bucketDollars: (d) => `${d} in all`,
+  bucketsCaption: "Groups by how much the State is holding for them",
+  smallCardsTitle: "A few of the small ones",
+  mapTop: "The county with the most",
   heroSub: {
     live: (d) => `Confirmed matches only. From the State Controller's file of ${d}.`,
     practice: (d) => `Practice data, made up for testing. File of ${d}.`,
@@ -91,7 +122,7 @@ export const HOME_EN: HomeStrings = {
   topSub: "Confirmed cash the State is holding, by group. Bars are to scale.",
   seeProof: "See the proof",
   seeProofFor: (name) => `See the proof for ${name}`,
-  withoutBiggest: (d, g, m) => `Without that one group, the total is ${d} for ${g}. The typical group is owed about ${m}.`,
+  withoutBiggest: (d, g) => `Without that one group, the total is ${d} for ${g}.`,
   findCardTitle: "A random find",
   findButtonFirst: "Show me a random find",
   findButtonNext: "Show me another find",
@@ -125,7 +156,22 @@ export const HOME_EN: HomeStrings = {
 };
 
 export const HOME_ES: HomeStrings = {
-  heroLead: (n) => `que California guarda para ${n} organizaciones benéficas, PTA y otras sin fines de lucro`,
+  heroLead: (n) => `que el Estado guarda para ${n} organizaciones sin fines de lucro de California`,
+  kindNouns: { health: "grupos de salud", faith: "grupos de fe", youth: "grupos juveniles", schools: "PTA", food: "bancos de comida", other: "otras organizaciones" },
+  heroKinds: (nouns) => `${nouns.map((w, i) => (i === 0 ? w[0].toUpperCase() + w.slice(1) : w)).join(", ")} y más.`,
+  halfBelow: (d) => `A la mitad de estos grupos les deben menos de ${d}.`,
+  claimStartedLine: (d) => `${d} de esto ya tiene un reclamo iniciado.`,
+  sortLabel: "Ordenar por",
+  sorts: { biggest: "Más grandes", records: "Más registros", newest: "Archivo más nuevo" },
+  recordsCount: (n) => `${n.toLocaleString("en-US")} ${n === 1 ? "registro" : "registros"}`,
+  smallTitle: "A la mayoría de los grupos les deben poco",
+  smallSub: (below, of, edge) => `A ${below.toLocaleString("en-US")} de ${of.toLocaleString("en-US")} grupos les deben menos de ${edge}.`,
+  bigShare: (g, edge, p) => `Los ${g} con ${edge} o más tienen el ${p}% del dinero.`,
+  bucketLabel: (low, high) => (low === null ? `Menos de ${high}` : high === null ? `${low} o más` : `De ${low} a ${high}`),
+  bucketDollars: (d) => `${d} en total`,
+  bucketsCaption: "Grupos según cuánto les guarda el Estado",
+  smallCardsTitle: "Algunos de los pequeños",
+  mapTop: "El condado con más dinero",
   heroSub: {
     live: (d) => `Solo coincidencias confirmadas. Del archivo del Contralor del Estado del ${d}.`,
     practice: (d) => `Datos de práctica, inventados para pruebas. Archivo del ${d}.`,
@@ -156,7 +202,7 @@ export const HOME_ES: HomeStrings = {
   topSub: "Efectivo confirmado que guarda el Estado, por grupo. Las barras están a escala.",
   seeProof: "Ver la prueba",
   seeProofFor: (name) => `Ver la prueba de ${name}`,
-  withoutBiggest: (d, g, m) => `Sin ese grupo, el total es ${d} para ${g}. A un grupo típico le deben unos ${m}.`,
+  withoutBiggest: (d, g) => `Sin ese grupo, el total es ${d} para ${g}.`,
   findCardTitle: "Un hallazgo al azar",
   findButtonFirst: "Mostrar un hallazgo al azar",
   findButtonNext: "Mostrar otro hallazgo",

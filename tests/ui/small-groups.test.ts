@@ -5,7 +5,7 @@ import type { ClaimState, OrgKind, OrgResult, Tier } from "@/lib/schema";
 import { readAllOrgs } from "@/lib/ui/data";
 import { headline } from "@/lib/ui/money";
 import {
-  amountBuckets, claimStarted, groupsBelow, halfBelow, hasRecordDates, mostRecords, namedKinds, newestRecords, smallGroupPicks,
+  amountBuckets, bucketSummary, claimStarted, groupsBelow, halfBelow, hasRecordDates, mostRecords, namedKinds, newestRecords, smallGroupPicks,
 } from "@/lib/ui/small-groups";
 
 type P = { amount: number | null; tier?: Tier; claim?: ClaimState; date?: string };
@@ -69,6 +69,9 @@ describe("amountBuckets", () => {
     const sum = b.reduce((s, x) => s + Math.round(x.dollars * 100), 0) / 100;
     expect(sum).toBe(headline(rs).dollars);
     expect(b.reduce((s, x) => s + x.orgCount, 0)).toBe(headline(rs).orgCount);
+    // 2 groups under $500 + 2 under $2,000 → 3 of 5 below $2,000; the $50k+ group holds 60,000 / 64,999.98 ≈ 92%.
+    expect(bucketSummary(b)).toEqual({ below: 3, of: 5, edge: 2000, top: { orgCount: 1, low: 50000, percent: 92 } });
+    expect(bucketSummary(amountBuckets([]))).toBeNull();
   });
 });
 

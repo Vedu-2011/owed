@@ -4,9 +4,9 @@ import { CountUp } from "@/components/home/CountUp";
 import { HeroSearch } from "@/components/home/HeroSearch";
 import { HomeMap, type MapCounty } from "@/components/home/HomeMap";
 import { RandomFind } from "@/components/home/RandomFind";
-import {
-  ClaimBand, HowSteps, KindBars, ScaleStrip, SectionTitle, TopCounties, TopGroups, WhyItMatters,
-} from "@/components/home/sections";
+import { ClaimBand, HowSteps, KindBars, ScaleStrip, SectionTitle, WhyItMatters } from "@/components/home/sections";
+import { SmallGroups } from "@/components/home/SmallGroups";
+import { TopFinds, type TopLists } from "@/components/home/TopFinds";
 import { MAP_COUNTIES, SHADE_FILLS, readPlaces, shadeStep } from "@/components/place/data";
 import { SampleNote } from "@/components/sample-note";
 import { DATA_SOURCE, readAllOrgs, readIndex } from "@/lib/ui/data";
@@ -14,12 +14,17 @@ import { countyTotals, findPool, groupRows, kindTotals, shareFacts, topGroups } 
 import { homeLines } from "@/lib/ui/home-lines";
 import { HOME_STRINGS, type HomeStrings } from "@/lib/ui/home-strings";
 import { formatDate, formatDollars, homeFacts } from "@/lib/ui/money";
+import {
+  amountBuckets, claimStarted, halfBelow, hasRecordDates, mostRecords, namedKinds, newestRecords, smallGroupPicks,
+} from "@/lib/ui/small-groups";
 import { readStats } from "@/lib/ui/stats";
 import { UI_STRINGS, type Lang } from "@/lib/ui/strings";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
 const TOP_COUNTIES = 8;
+const TOP_GROUPS = 10;
+const SMALL_PICKS = 6;
 const LINK = "font-semibold text-money underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus";
 
 export function HomeView({ searchParams, lang }: { searchParams: SearchParams; lang: Lang }) {
@@ -33,7 +38,14 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
   const stats = readStats();
   const fileDate = formatDate(index.fileDate, lang);
   const rows = groupRows(results);
-  const top = topGroups(results, 10);
+  const topLists: TopLists = {
+    biggest: topGroups(results, TOP_GROUPS),
+    records: mostRecords(results, TOP_GROUPS),
+    newest: hasRecordDates(results) ? newestRecords(results, TOP_GROUPS) : undefined,
+  };
+  const half = halfBelow(results);
+  const started = claimStarted(results);
+  const kindWords = namedKinds(results).map((k) => h.kindNouns[k]);
   const { counties, noCounty } = countyTotals(results);
   const countyHrefs = new Set(readPlaces().places.filter((p) => p.kind === "county").map((p) => p.slug));
   const searchProps = {
@@ -54,10 +66,16 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
                 {h.heroLead(facts.headline.orgCount.toLocaleString("en-US"))}
               </span>
             </h1>
+            {kindWords.length > 0 || half !== null ? (
+              <p className="max-w-xl text-xl text-paper" data-testid="hero-kinds">
+                {kindWords.length > 0 ? h.heroKinds(kindWords) : null} {half !== null ? <span data-testid="half-line">{h.halfBelow(formatDollars(half))}</span> : null}
+              </p>
+            ) : null}
             <p className="text-lg text-paper/85">
               {DATA_SOURCE === "sample" ? h.heroSub.practice(fileDate) : h.heroSub.live(fileDate)} {t.headlineWords}
             </p>
             <div className="space-y-1 text-base text-paper/85" data-testid="headline-lines">
+              {started.dollars > 0 && <p data-testid="claim-started-line">{h.claimStartedLine(formatDollars(started.dollars))}</p>}
               {lines.likely && <p data-testid="likely-line">{lines.likely}</p>}
               {lines.cantTell && <p data-testid="cant-tell-line">{lines.cantTell}</p>}
             </div>
@@ -80,7 +98,7 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
         <SectionTitle id="top-title" title={h.topTitle} sub={h.topSub} />
         <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-start">
           <div className="space-y-5">
-            <TopGroups rows={top} h={h} orgBase={t.orgBase} />
+            <TopFinds lists={topLists} lang={lang} orgBase={t.orgBase} />
             <ShareLines lines={lines} share={share} h={h} />
           </div>
           <div className="lg:sticky lg:top-32">
@@ -89,18 +107,16 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
         </div>
       </section>
 
+      <SmallGroups buckets={amountBuckets(results)} picks={smallGroupPicks(results, SMALL_PICKS)} h={h} orgBase={t.orgBase} />
+
       <section aria-labelledby="map-title" className="bleed space-y-8 bg-paper py-14">
         <SectionTitle id="map-title" title={h.mapTitle} sub={h.mapSub} />
-        <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-start">
-          <HomeMap counties={mapCounties(counties, countyHrefs)} legend={SHADE_FILLS} lang={lang} />
-          <div className="space-y-4">
-            <h3 className="font-heading text-2xl">{h.topCounties}</h3>
-            <TopCounties counties={counties.slice(0, TOP_COUNTIES)} hrefs={countyHrefs} h={h} />
-            {noCounty.orgCount > 0 ? (
-              <p className="text-base text-quiet" data-testid="no-county">{h.noCounty(h.kindGroups(noCounty.orgCount), formatDollars(noCounty.dollars))}</p>
-            ) : null}
-            <a href={h.placesHref} className={`inline-flex min-h-12 items-center text-lg ${LINK}`}>{h.allPlaces}</a>
-          </div>
+        <HomeMap counties={mapCounties(counties, countyHrefs)} top={counties.slice(0, TOP_COUNTIES)} legend={SHADE_FILLS} lang={lang} />
+        <div className="space-y-2">
+          {noCounty.orgCount > 0 ? (
+            <p className="max-w-3xl text-base text-quiet" data-testid="no-county">{h.noCounty(h.kindGroups(noCounty.orgCount), formatDollars(noCounty.dollars))}</p>
+          ) : null}
+          <a href={h.placesHref} className={`inline-flex min-h-12 items-center text-lg ${LINK}`}>{h.allPlaces}</a>
         </div>
       </section>
 
@@ -123,7 +139,7 @@ function ShareLines({ lines, share, h }: { lines: ReturnType<typeof homeLines>; 
       <p data-testid="biggest-line">{lines.biggest}</p>
       {share && share.withoutBiggest.orgCount > 0 ? (
         <p data-testid="without-biggest-line">
-          {h.withoutBiggest(formatDollars(share.withoutBiggest.dollars), h.kindGroups(share.withoutBiggest.orgCount), formatDollars(share.median))}
+          {h.withoutBiggest(formatDollars(share.withoutBiggest.dollars), h.kindGroups(share.withoutBiggest.orgCount))}
         </p>
       ) : null}
     </div>

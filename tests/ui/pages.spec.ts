@@ -50,7 +50,7 @@ for (const pg of PAGES) {
 
 test("home headline is built by code and search finds a group", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByTestId("headline")).toHaveText(/^\$[\d,]+ that California is holding for \d+ charities, PTAs and other nonprofits$/);
+  await expect(page.getByTestId("headline")).toHaveText(/^\$[\d,]+ that the State is holding for [\d,]+ California nonprofits$/);
   await page.locator("form[data-ready]").waitFor();
   await page.getByRole("searchbox").fill(EX.confirmed.name);
   // Results show while typing; a tap on one opens the group page.

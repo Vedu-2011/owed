@@ -2,14 +2,13 @@
 import Link from "next/link";
 import { BadgeCheck, FileSpreadsheet, GitCompareArrows } from "lucide-react";
 import { KindIcon } from "@/components/home/KindIcon";
-import { kindGroupOf, type CountyTotal, type GroupRow, type KindTotal } from "@/lib/ui/home-data";
+import type { KindTotal } from "@/lib/ui/home-data";
 import type { HomeStrings } from "@/lib/ui/home-strings";
 import { formatDollars } from "@/lib/ui/money";
 import { STATE_TOTAL_QUOTE } from "@/lib/ui/sourced";
 import type { SiteStats } from "@/lib/ui/stats";
 
 const LINK = "font-semibold text-money underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus";
-const SOFT = "shadow-[0_1px_2px_rgb(28_36_32/.06),0_4px_16px_rgb(28_36_32/.06)]";
 
 export function SectionTitle({ id, title, sub }: { id: string; title: string; sub?: string }) {
   return (
@@ -60,65 +59,6 @@ export function WhyItMatters({ h }: { h: HomeStrings }) {
         <p className="max-w-2xl text-lg">{h.whyBody}</p>
       </div>
     </section>
-  );
-}
-
-/** Top 10 by Confirmed $. Bars are to scale against the biggest one. */
-export function TopGroups({ rows, h, orgBase }: { rows: readonly GroupRow[]; h: HomeStrings; orgBase: string }) {
-  const max = rows[0]?.dollars ?? 0;
-  return (
-    <ol className="space-y-2" data-testid="top-groups">
-      {rows.map((g, i) => (
-        <li key={g.ein}>
-          <Link
-            href={`${orgBase}/${g.ein}`}
-            className={`group grid grid-cols-[2rem_1fr] gap-x-3 gap-y-2 rounded-xl bg-white p-4 hover:bg-green-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus sm:grid-cols-[2.5rem_1fr_auto] sm:items-center ${SOFT}`}
-          >
-            <span className="font-heading text-2xl tabular-nums text-quiet">{i + 1}</span>
-            <span className="min-w-0 space-y-1">
-              <span className="block text-lg font-semibold leading-snug" lang="en">{g.name}</span>
-              <span className="flex flex-wrap items-center gap-x-2 text-base text-quiet">
-                <KindIcon group={kindGroupOf(g.kind)} />
-                <span>{h.kinds[kindGroupOf(g.kind)]}, <span lang="en">{g.city}</span></span>
-              </span>
-              <span className="block h-2 overflow-hidden rounded-full bg-field" aria-hidden="true">
-                <span className="block h-full rounded-full bg-money" style={{ width: `${max > 0 ? Math.max(1, (g.dollars / max) * 100) : 0}%` }} />
-              </span>
-            </span>
-            <span className="col-start-2 flex items-baseline justify-between gap-4 sm:col-start-3 sm:flex-col sm:items-end">
-              <span className="font-heading text-2xl tabular-nums text-money sm:text-3xl">{formatDollars(g.dollars)}</span>
-              <span className="text-base font-semibold text-money underline underline-offset-4 group-hover:no-underline">{h.seeProof}</span>
-            </span>
-          </Link>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-export function TopCounties({ counties, hrefs, h }: { counties: readonly CountyTotal[]; hrefs: ReadonlySet<string>; h: HomeStrings }) {
-  return (
-    <ol className="space-y-1" data-testid="top-counties">
-      {counties.map((c) => {
-        const inner = (
-          <>
-            <span className="min-w-0">
-              <span className="block font-semibold">{c.name}</span>
-              <span className="block text-base text-quiet">{h.mapGroups(c.orgCount)}</span>
-            </span>
-            <span className="font-heading text-xl tabular-nums text-money">{formatDollars(c.dollars)}</span>
-          </>
-        );
-        const cls = "flex min-h-12 items-center justify-between gap-4 rounded-xl px-3 py-2 text-lg";
-        return (
-          <li key={c.slug}>
-            {hrefs.has(c.slug) ? (
-              <Link href={`/place/${c.slug}`} className={`${cls} hover:bg-white focus-visible:outline-3 focus-visible:outline-focus`}>{inner}</Link>
-            ) : <div className={cls}>{inner}</div>}
-          </li>
-        );
-      })}
-    </ol>
   );
 }
 

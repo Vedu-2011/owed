@@ -36,6 +36,28 @@ export function amountBuckets(results: readonly OrgResult[]): AmountBucket[] {
   return buckets.map(({ cents, ...b }) => ({ ...b, dollars: cents / 100 }));
 }
 
+export interface BucketSummary {
+  /** Groups owed less than `edge` dollars, out of `of` groups. */
+  below: number; of: number; edge: number;
+  /** The top bucket: its group count, low edge, and its whole-number share of all the dollars. */
+  top: { orgCount: number; low: number; percent: number };
+}
+
+/** The two sentences around the bucket chart. `edgeIndex` picks the edge for "N of M groups are owed less than $X". */
+export function bucketSummary(buckets: readonly AmountBucket[], edgeIndex = 2): BucketSummary | null {
+  const of = buckets.reduce((s, b) => s + b.orgCount, 0);
+  const edgeBucket = buckets[edgeIndex];
+  const last = buckets[buckets.length - 1];
+  if (of === 0 || !edgeBucket || !last) return null;
+  const allCents = buckets.reduce((s, b) => s + toCents(b.dollars), 0);
+  return {
+    below: buckets.slice(0, edgeIndex).reduce((s, b) => s + b.orgCount, 0),
+    of,
+    edge: edgeBucket.low,
+    top: { orgCount: last.orgCount, low: last.low, percent: allCents > 0 ? Math.round((toCents(last.dollars) / allCents) * 100) : 0 },
+  };
+}
+
 /** How many groups are owed less than `dollars` (Confirmed cash), and how many have any Confirmed cash at all. */
 export function groupsBelow(results: readonly OrgResult[], dollars: number): { below: number; of: number } {
   const cents = confirmedCents(results);

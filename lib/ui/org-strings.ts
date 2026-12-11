@@ -21,6 +21,10 @@ export interface OrgStrings {
   relatedTitle: (town: string) => string;
   relatedNone: string;
   stateCode: string;
+  claimStarted: (dollars: string) => string;
+  showAll: (n: number) => string;
+  showFewer: string;
+  stickyClaim: string;
 }
 
 const ITEMS = (n: number, one: string, many: string) => `${n.toLocaleString("en-US")} ${n === 1 ? one : many}`;
@@ -51,6 +55,10 @@ export const ORG_EN: OrgStrings = {
   relatedTitle: (town) => `Other groups in ${town}`,
   relatedNone: "No other group in this town has a match.",
   stateCode: "State's code",
+  claimStarted: (d) => `${d} of this already has a claim started.`,
+  showAll: (n) => `Show all ${ITEMS(n, "record", "records")}`,
+  showFewer: "Show fewer records",
+  stickyClaim: "How to claim this — free",
 };
 
 export const ORG_ES: OrgStrings = {
@@ -79,6 +87,10 @@ export const ORG_ES: OrgStrings = {
   relatedTitle: (town) => `Otros grupos en ${town}`,
   relatedNone: "Ningún otro grupo de esta ciudad tiene una coincidencia.",
   stateCode: "Código del Estado",
+  claimStarted: (d) => `${d} de esto ya tiene un reclamo iniciado.`,
+  showAll: (n) => `Mostrar los ${ITEMS(n, "registro", "registros")}`,
+  showFewer: "Mostrar menos registros",
+  stickyClaim: "Cómo reclamarlo — gratis",
 };
 
 export const ORG_STRINGS: Record<Lang, OrgStrings> = { en: ORG_EN, es: ORG_ES };

@@ -11,8 +11,8 @@ const sans = Public_Sans({ variable: "--font-public-sans", subsets: ["latin"] })
 const serif = Source_Serif_4({ variable: "--font-source-serif", subsets: ["latin"], weight: ["600"] });
 
 export const metadata: Metadata = {
-  title: { default: "Owed — money California is holding for charities and PTAs", template: "%s · Owed" },
-  description: "Find money the State of California is holding for your charity, PTA or booster club, and claim it for free.",
+  title: { default: "Owed — money the State is holding for California nonprofits", template: "%s · Owed" },
+  description: "Find money the State of California is holding for your nonprofit, from health and faith groups to PTAs, and claim it for free.",
 };
 
 export const viewport: Viewport = { themeColor: "#FBF8F2" };
