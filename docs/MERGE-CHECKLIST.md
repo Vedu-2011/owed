@@ -1,12 +1,12 @@
 # MERGE CHECKLIST — run ONLY when Vedhanth says "merge" (lead, Owed 1)
 
-Ready state (Dec 11, 2026): `next` = 8f29f39 (checked: typecheck, vitest 477, live build, Playwright+axe 69 live, method tests 9).
+Ready state (Dec 11, 2026): `next` app code = 8f29f39 (later commits on next are docs only; checked: typecheck, vitest 477, live build, Playwright+axe 69 live, method tests 9).
 Preview: https://owed-1mb1vd74d-vedhanth.vercel.app. Production project: `owed` (https://owed-ashen.vercel.app), repo Vedu-2011/owed.
 Nothing below has been run. Never run it without the word "merge".
 
 1. **Lock.** Read ~/Hackathons/_coord/CONTROL.md (must say RUN). In BOARD.md set `MAIN LOCK: owed1 — merge next into main — <time>`.
 2. **Re-check next.** `git fetch && git checkout next && git pull`. Run `npm run typecheck`, `OWED_DATA=live npx vitest run`,
-   `OWED_DATA=live npx next build`. All must pass. If `next` changed since 8f29f39, run the Playwright suite too
+   `OWED_DATA=live npx next build`. All must pass. If `next` changed in app code since 8f29f39, run the Playwright suite too
    (`OWED_DATA=live npx playwright test` against `next start -p 3000`).
 3. **Merge.** `git checkout main && git pull && git merge --no-ff next -m "Merge next into main: Owed live data"`.
    Do not push yet.
