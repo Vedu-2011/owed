@@ -6,7 +6,8 @@ import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 
 const dir = path.join(process.cwd(), "public-data", "live", "orgs");
-const eins = (existsSync(dir) ? readdirSync(dir) : []).filter((f) => f.endsWith(".json")).slice(0, 2).map((f) => f.replace(".json", ""));
+// The real group pages only exist when the site serves live data.
+const eins = (process.env.OWED_DATA === "live" && existsSync(dir) ? readdirSync(dir) : []).filter((f) => f.endsWith(".json")).slice(0, 2).map((f) => f.replace(".json", ""));
 const pages = ["/", "/places", "/method", "/how", "/claim", "/es", ...eins.flatMap((e) => [`/org/${e}`, `/es/org/${e}`])];
 
 for (const p of pages) {

@@ -14,6 +14,10 @@ export interface UiStrings {
   practiceTitle: string;
   practiceBody: string;
   headlineRest: (count: string) => string;
+  headlineWords: string;
+  biggestLine: (dollars: string, percent: string) => string;
+  likelyLine: (dollars: string, groups: string) => string;
+  cantTellLine: (dollars: string, groups: string) => string;
   practiceFileBefore: string;
   liveBefore: string;
   searchTitle: string;
@@ -50,6 +54,10 @@ export const UI_EN: UiStrings = {
   practiceTitle: "Practice data.",
   practiceBody: "Every group on this page is made up so we can test the site. Real results come soon.",
   headlineRest: (c) => ` found for ${c} charities and PTAs`,
+  headlineWords: "These are strong matches we checked by name and town.",
+  biggestLine: (d, p) => `The biggest single group holds ${d} of this (${p}%).`,
+  likelyLine: (d, g) => `${d} more may belong to ${g}; we didn't count it.`,
+  cantTellLine: (d, g) => `${d} more is a maybe for ${g}; we can't tell, so we didn't count it.`,
   practiceFileBefore: "Practice numbers from made-up groups, so we can test the site. Practice file dated",
   liveBefore: "California is holding this money for them. We only count our strongest matches. From the State Controller's file dated",
   searchTitle: "Is your group owed money?",
@@ -93,6 +101,10 @@ export const UI_ES: UiStrings = {
   practiceTitle: "Datos de práctica.",
   practiceBody: "Todos los grupos de esta página son inventados para probar el sitio. Los resultados reales llegan pronto.",
   headlineRest: (c) => ` encontrados para ${c} organizaciones benéficas y PTA`,
+  headlineWords: "Son coincidencias seguras que revisamos por nombre y ciudad.",
+  biggestLine: (d, p) => `El grupo más grande tiene ${d} de esto (${p}%).`,
+  likelyLine: (d, g) => `Otros ${d} podrían ser de ${g}; no los contamos.`,
+  cantTellLine: (d, g) => `Otros ${d} son un quizás para ${g}; no podemos saberlo, así que no los contamos.`,
   practiceFileBefore: "Números de práctica de grupos inventados, para probar el sitio. Archivo de práctica con fecha del",
   liveBefore: "California guarda este dinero para ellos. Solo contamos nuestras coincidencias más seguras. Del archivo del Contralor del Estado con fecha del",
   searchTitle: "¿A su grupo le deben dinero?",
