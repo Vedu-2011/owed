@@ -105,7 +105,7 @@ export async function loadBench(split: Split, dataDir = dataDirOf()): Promise<Lo
   const ids = [...new Set([...owners.values()].map((owner) => owner.id))];
   const cents = new Map<string, number>();
   try {
-    for await (const row of duckRows<{ id: string; amount: string | null; paid: boolean | null }>(`
+    if (ids.length > 0) for await (const row of duckRows<{ id: string; amount: string | null; paid: boolean | null }>(`
       SELECT id, max(amount)::DECIMAL(24,2)::VARCHAR AS amount, bool_or(claimState = 'paid') AS paid
       FROM read_parquet(${sqlText(join(dataDir, "parquet", "controller_orgs.parquet"))})
       WHERE id IN (${ids.map((id) => sqlText(id)).join(",")}) GROUP BY id;`)) {

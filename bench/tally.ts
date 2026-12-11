@@ -186,9 +186,9 @@ export function formatInterval(interval: { low: number; high: number } | null): 
 }
 
 export function formatCents(cents: number): string {
-  const whole = Math.trunc(cents / 100);
-  const rest = String(Math.abs(cents % 100)).padStart(2, "0");
-  return `$${whole.toLocaleString("en-US")}.${rest}`;
+  const sign = cents < 0 ? "-" : "";
+  const abs = Math.abs(cents);
+  return `${sign}$${Math.trunc(abs / 100).toLocaleString("en-US")}.${String(abs % 100).padStart(2, "0")}`;
 }
 
 /** Reads "123.45" (a DuckDB decimal printed as text) into cents without floating point. */

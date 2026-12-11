@@ -27,7 +27,7 @@ const specs: Spec[] = [
   { id: "p6", split: "frozen", ownerRow: 6, ein: "100000006", owner: {}, org: { street: "99 Other Road" }, answer: "different", amount: "8.00", claim: "unclaimed" },
 ];
 
-async function makeDataDir(frozenAnswered = 2): Promise<string> {
+async function makeDataDir(frozenAnswered = 2, leaveOutFrozenData = false): Promise<string> {
   const dir = await mkdtemp(join(tmpdir(), "owed-bench-"));
   await mkdir(join(dir, "bench"));
   await mkdir(join(dir, "bench-private"));
@@ -51,14 +51,15 @@ async function makeDataDir(frozenAnswered = 2): Promise<string> {
     version: 1, run: RUN,
     pairs: specs.map((s) => ({ id: s.id, split: s.split, band: s.ownerRow % 2, nameScore: 100, ownerRow: s.ownerRow, ein: s.ein })),
   }));
-  const ownerRows = specs.map((s) => `(${s.ownerRow}, ${sqlText(JSON.stringify({ id: s.id, ...ownerBase, ...s.owner }))}::JSON)`);
-  const orgRows = specs.map((s) => `(${sqlText(JSON.stringify({ ein: s.ein, ...orgBase, ...s.org }))}::JSON)`);
+  const present = specs.filter((s) => !(leaveOutFrozenData && s.split === "frozen"));
+  const ownerRows = present.map((s) => `(${s.ownerRow}, ${sqlText(JSON.stringify({ id: s.id, ...ownerBase, ...s.owner }))}::JSON)`);
+  const orgRows = present.map((s) => `(${sqlText(JSON.stringify({ ein: s.ein, ...orgBase, ...s.org }))}::JSON)`);
   await runDuck(`
     CREATE TABLE owners(row_id BIGINT, input JSON); INSERT INTO owners VALUES ${ownerRows.join(",")};
     CREATE TABLE organizations(input JSON); INSERT INTO organizations VALUES ${orgRows.join(",")};
   `, join(dir, "match", RUN, "blocks.duckdb"));
   await runDuck(`
-    COPY (SELECT * FROM (VALUES ${specs.map((s) => `(${sqlText(s.id)}, ${s.amount}::DECIMAL(24,2), ${sqlText(s.claim)})`).join(",")}) t(id, amount, claimState))
+    COPY (SELECT * FROM (VALUES ${present.map((s) => `(${sqlText(s.id)}, ${s.amount}::DECIMAL(24,2), ${sqlText(s.claim)})`).join(",")}) t(id, amount, claimState))
     TO ${sqlText(join(dir, "parquet", "controller_orgs.parquet"))} (FORMAT PARQUET);
   `);
   return dir;
@@ -84,28 +85,43 @@ describe("bench scripts on a made-up data folder", () => {
     expect(text).toMatch(/Would move to Confirmed: 1 \(people said same 1, different 0/);
     expect(text).toMatch(/Would move to Confirmed: 1 \(people said same 0, different 1/);
     expect(text).toContain("$100.00 -> $150.50");
+    // p3 would turn Confirmed under the ZIP rule, but its property has a paid claim, so it adds $0 (not $20.00).
+    expect(text).toContain("$100.00 -> $100.00");
+    expect(text).not.toContain("$20.00");
     expect(text).toContain("Warning: fewer than 10 pairs move");
   });
 
   it("refuses the frozen set until every frozen pair has an answer, without using up the run", async () => {
     const partial = await makeDataDir(1);
-    await expect(runScore(true, partial)).rejects.toThrow(/Only 1 of 2 FROZEN pairs have an answer/);
+    await expect(runScore(true, partial, 2)).rejects.toThrow(/Only 1 of 2 FROZEN pairs have an answer/);
     expect(existsSync(join(partial, FROZEN_MARKER))).toBe(false);
     const none = await makeDataDir(0);
-    expect((await runScore(true, none)).join(" ")).toMatch(/Waiting for labels: 0 of 2 FROZEN/);
+    expect((await runScore(true, none, 2)).join(" ")).toMatch(/Waiting for labels: 0 of 2 FROZEN/);
     expect(existsSync(join(none, FROZEN_MARKER))).toBe(false);
   });
 
   it("scores the frozen set once, then refuses", async () => {
     const full = await makeDataDir();
-    const first = (await runScore(true, full)).join("\n");
+    const first = (await runScore(true, full, 2)).join("\n");
     expect(first).toContain("FROZEN set · 2 of 2 pairs answered");
     expect(first).toMatch(/Confirmed\s+1 pairs · said same 1/);
     const saved = JSON.parse(await readFile(join(full, FROZEN_MARKER), "utf8"));
     expect(saved.result.answered).toBe(2);
-    await expect(runScore(true, full)).rejects.toThrow(/already scored/);
+    await expect(runScore(true, full, 2)).rejects.toThrow(/already scored/);
     // The dev run is not blocked by the marker.
     expect((await runScore(false, full)).join("\n")).toContain("DEV set");
+  });
+
+  it("never looks up frozen pairs or their money when scoring dev", async () => {
+    const devOnly = await makeDataDir(2, true);
+    expect((await runScore(false, devOnly)).join("\n")).toContain("DEV set · 3 of 4 pairs answered");
+    expect((await runWhatIf(devOnly)).join("\n")).toContain("PROPOSAL");
+  });
+
+  it("will not spend the frozen run on a split that is not the full 200 frozen pairs", async () => {
+    const short = await makeDataDir();
+    await expect(runScore(true, short)).rejects.toThrow(/2 frozen pairs, not 200/);
+    expect(existsSync(join(short, FROZEN_MARKER))).toBe(false);
   });
 
   it("stops when the split file is for different pairs", async () => {

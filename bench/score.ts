@@ -4,6 +4,7 @@
 import { existsSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { DEV_PAIRS, TOTAL_PAIRS } from "../scripts/pairs/export-pairs";
 import { BenchError, dataDirOf, loadBench } from "./load";
 import { renderTally, tally } from "./tally";
 import type { Tally } from "./tally";
@@ -16,13 +17,21 @@ export function frozenRecord(pairSet: string, result: Tally, now = new Date()) {
 }
 
 /** Returns the lines to print. Throws BenchError for anything the caller should fix (nothing is scored then). */
-export async function runScore(frozen: boolean, dataDir = dataDirOf()): Promise<string[]> {
+export async function runScore(
+  frozen: boolean,
+  dataDir = dataDirOf(),
+  expectedFrozen = TOTAL_PAIRS - DEV_PAIRS,
+): Promise<string[]> {
   const marker = join(dataDir, FROZEN_MARKER);
   if (frozen && existsSync(marker)) {
     throw new BenchError(`The frozen set was already scored. Its saved result is in DATA_DIR/${FROZEN_MARKER}. Not scoring it again.`);
   }
   const loaded = await loadBench(frozen ? "frozen" : "dev", dataDir);
   const name = frozen ? "FROZEN" : "DEV";
+  // The one allowed run is only for the real 200 frozen pairs, not a short or re-made file.
+  if (frozen && loaded.total !== expectedFrozen) {
+    throw new BenchError(`The split file has ${loaded.total} frozen pairs, not ${expectedFrozen}. Nothing was scored.`);
+  }
   if (loaded.answered === 0) return [`Waiting for labels: 0 of ${loaded.total} ${name} pairs have an answer yet.`];
   if (frozen && loaded.answered < loaded.total) {
     // A partial look would use up the one allowed run, so nothing is scored and no marker is written.
