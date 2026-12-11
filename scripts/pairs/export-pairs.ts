@@ -8,10 +8,10 @@ import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { isAbsolute, join } from "node:path";
 import { parsePairsFile } from "../../components/label/store";
 import type { PairsFile } from "../../components/label/store";
-import { duckRows } from "./duck";
-import { scoreBands, seededRandom } from "./reservoir";
-import type { SamplePair } from "./reservoir";
-import { shardCount } from "./prepare";
+import { duckRows } from "../match/duck";
+import { scoreBands, seededRandom } from "../match/reservoir";
+import type { SamplePair } from "../match/reservoir";
+import { shardCount } from "../match/prepare";
 import type { OrganizationInput, OwnerInput } from "../../engine/inputs";
 
 export const TOTAL_PAIRS = 300;

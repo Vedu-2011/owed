@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { assertBlind, assignSplit, mergeBands, pickPairs, shuffle, toLabelPair } from "../../scripts/match/export-pairs";
+import { assertBlind, assignSplit, mergeBands, pickPairs, shuffle, toLabelPair } from "../../scripts/pairs/export-pairs";
 import { scoreBands } from "../../scripts/match/reservoir";
 import type { SamplePair } from "../../scripts/match/reservoir";
 
