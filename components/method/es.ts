@@ -11,6 +11,16 @@ import {
 } from "./facts";
 import type { MethodStrings } from "./content";
 
+const ES_MONTHS: Record<string, string> = { January: "enero", February: "febrero", March: "marzo", April: "abril", May: "mayo", June: "junio", July: "julio", August: "agosto", September: "septiembre", October: "octubre", November: "noviembre", December: "diciembre" };
+/** The bench files carry English dates ("December 10, 2026"); show them as "10 de diciembre de 2026". */
+export function esDateText(text: string): string {
+  return text.replace(/\b([A-Z][a-z]+) (\d{1,2}), (\d{4})\b/g, (whole, m: string, d: string, y: string) => (ES_MONTHS[m] ? `${Number(d)} de ${ES_MONTHS[m]} de ${y}` : whole));
+}
+/** Set names from the bench files, in Spanish prose. */
+export function esSetName(set: string): string {
+  return set === "frozen" ? "congelado" : set;
+}
+
 export const METHOD_ES: MethodStrings = {
   title: "Cómo funciona Owed y qué deja fuera",
   description:
@@ -92,11 +102,11 @@ export const METHOD_ES: MethodStrings = {
   benchIntro: `Antes de ajustar nada, se escogieron ${P.benchPairs.value} pares de nombres al azar. Dos revisores ciegos de Claude (no una persona) marcan cada par: mismo grupo, grupo distinto o no se puede saber. La meta: cuando Owed dice Confirmado, acierta al menos ${P.benchTarget.value} de cada 100 veces en pares que nunca se usaron para ajustar. Se lista cada error.`,
   benchPending: "El resultado completo aún no está en esta página. Dos revisores ciegos de Claude (no una persona) etiquetaron 300 pares. En los 200 que califiqué una sola vez, 11 de 13 coincidencias Confirmadas eran correctas. Es una muestra pequeña, así que no es una tasa para todo el Estado.",
   benchResult: (r) =>
-    `En el conjunto ${r.set} (${r.pairs} pares, calificado el ${r.date}), Owed dijo Confirmado ${r.shown} veces y acertó ${r.right} veces: ${r.accuracy}.`,
+    `En el conjunto ${esSetName(r.set)} (${r.pairs} pares, calificado el ${esDateText(r.date)}), Owed dijo Confirmado ${r.shown} veces y acertó ${r.right} veces: ${r.accuracy}.`,
   benchContext: (c) =>
     `En los 300 pares, los dos revisores coincidieron en ${c.agreement}; cuando no coincidieron, el par cuenta como no se puede saber. Como solo unos pocos pares fueron Confirmados, el rango de 95% para la tasa de Confirmados es de ${c.low} a ${c.high}. Los pares se eligieron de forma pareja entre rangos de puntaje de nombre, así que esta no es una tasa de todo el estado. Está por debajo de la meta de arriba, y los errores se listan abajo.${c.beforeFix ? ` Esta calificación se hizo antes de corregir cómo se compara el nombre de una escuela en el registro de un club estudiantil. ${c.freshAbove ? "Estos mismos pares no se calificaron otra vez; la prueba nueva de arriba usa pares nuevos." : "La prueba no se repitió."}` : ""}`,
   freshHeading: "Prueba nueva, después de la corrección",
-  freshIntro: (f) => `Después de la corrección hice una segunda prueba con el resultado final. Se escogieron al azar ${f.confirmedShown} de las ${f.confirmedTotal} propiedades Confirmadas de ese momento, con una semilla fija (escrita antes de cualquier etiqueta), ninguna de la primera prueba. Solo quedaban ${f.likelyShown} propiedades Probables por escoger, porque las demás ya estaban en la primera prueba, así que ese grupo es pequeño y no es una muestra al azar de todas las Probables. Dos revisores ciegos nuevos de Claude (no una persona) etiquetaron cada par. Se calificó una sola vez el ${f.date} y no cambié ninguna regla después.`,
+  freshIntro: (f) => `Después de la corrección hice una segunda prueba con el resultado final. Se escogieron al azar ${f.confirmedShown} de las ${f.confirmedTotal} propiedades Confirmadas de ese momento, con una semilla fija (escrita antes de cualquier etiqueta), ninguna de la primera prueba. Solo quedaban ${f.likelyShown} propiedades Probables por escoger, porque las demás ya estaban en la primera prueba, así que ese grupo es pequeño y no es una muestra al azar de todas las Probables. Dos revisores ciegos nuevos de Claude (no una persona) etiquetaron cada par. Se calificó una sola vez el ${esDateText(f.date)} y no cambié ninguna regla después.`,
   freshConfirmed: (c) => `Confirmadas: ${c.right} de ${c.shown} pares eran el mismo grupo (${c.strict}%). ${c.different} eran un grupo distinto, y los revisores no pudieron decidir ${c.cantTell}. Contando solo los pares que pudieron decidir, ${c.percent}% acertó (rango de 95%: ${c.low}% a ${c.high}%).`,
   freshLikely: (c) => `Probables: ${c.shown} pares. ${c.right} eran el mismo grupo, ${c.different} un grupo distinto, y ${c.cantTell} no se pudieron decidir. Contando solo los pares que pudieron decidir, ${c.percent}% acertó (rango de 95%: ${c.low}% a ${c.high}%). Probable solo significa que es probable.`,
   freshAgreement: (f) => `Los dos revisores coincidieron en ${f.agreement} de los ${f.pairs} pares; cuando no coincidieron, el par cuenta como no se puede saber.`,
