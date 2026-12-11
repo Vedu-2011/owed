@@ -57,3 +57,34 @@ run and already uses the live numbers ($3,234,207.61, 374 groups), so the "scrip
 | 9 | /es quote: Spanish translation under the English original, marked "Traducción:" | /es |
 | 10 | /claim: "Print this checklist" button (EN + ES); on paper the header/footer hide, steps and "what you'll need" get tick boxes, the ClaimIt link prints its address | print-media screenshot |
 | 11, 12 | Not this job's folders (accuracy re-score, SCRIPT) — left for the planner | — |
+
+## After (round 2, same 3 personas, fresh Sonnet judges, live build with all the fixes above)
+
+| Criterion | Distributed systems | Social network | Forward-deployed AI |
+|---|---|---|---|
+| Impact /30 | 24 → 22 | 23 → 22 | 24 → 24 |
+| Creativity /20 | 15 → 14 | 14 → 13 | 15 → 14 |
+| CS /15 | 12 → 13 | 11 → 11 | 12 → 12 |
+| Working result /15 | 10 → 11 | 10 → 11 | 11 → 12 |
+| Accessibility /10 | 8 → 8 | 8 → 8 | 8 → 8 |
+| Presentation /10 | 6 → 7 | 6 → 7 | 7 → 7 |
+| **Total /100** | **75 → 75** | **72 → 72** | **77 → 77** |
+
+Honest read: totals did not move. Every round-1 site finding was gone in round 2 (they praised the numbers-connect line, the
+fingerprint, the collapsed reasons, the print checklist), but each judge found new things, and the biggest ones are not in the site code:
+
+| Finding (round 2) | Judges | Checked? | Where it goes |
+|---|---|---|---|
+| SCRIPT says "almost seven hundred billion checks" (3.36M × 204,755); /method says 58 billion (283,484 × 204,755) | dist, FDE | REAL mismatch | PLANNER: docs/SCRIPT.md — say "58 billion" or label both |
+| SCRIPT says "about five minutes"; /method says 6 minutes (359 s, from the run log) | dist, FDE | REAL | PLANNER: SCRIPT → "about six minutes" |
+| Accuracy 11 of 13 measured before the honor-society fix, "not run again" | all 3 | REAL (same as round-1 #11) | PLANNER: re-score frozen 300 pairs ($0) |
+| Data is mostly hospitals/universities; hero names "PTAs" (5 of 374 groups) | dist, social, FDE | REAL: the hero kinds list is built by code from the data, PTAs included because 5 exist | PLANNER: wording/emphasis decision (not changed) |
+| "$654,912 … claim started" — what does it mean, is the rest still claimable? | dist, FDE | REAL | FIXED: "… says the State's file. $2,579,296 has no claim yet." (EN + ES) |
+| Phone nav cut off ("Meth…"), sideways scroll with no cue | dist, FDE | REAL (nav 520px wide in a 375px bar) | FIXED: links wrap to 2 rows on phones; header sticky only from 768px up |
+| Hero says "Confirmed matches only." and "These are confirmed matches…" | social | REAL | FIXED: said once |
+| Enter in the search box does nothing | FDE | NOT REAL: the list filters as you type; Enter leaves the results in place (5 results for "booster") | — |
+| Likely rows mixed into search results; weak close-name suggestions | social | Likely rows already carry "Likely match only" + how-to-check (job Y) | not changed |
+| /es quote still English above the translation; Spanish only AI-checked | dist, FDE | by design (original quote + labeled translation); native check needs a person | NEEDS-VEDHANTH (native speaker) |
+| SCRIPT too dense; show a miss/typo moment; say "Likely shown but never counted" | social | — | PLANNER: SCRIPT |
+
+The three round-2 fixes above were made after round 2 and were not judged again (the job says re-run once).
