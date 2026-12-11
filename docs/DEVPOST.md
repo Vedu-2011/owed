@@ -18,8 +18,7 @@ items <!-- src: docs/SOURCES.md | 84 million -->. That is the State's own number
 But some of it belongs to groups: food banks, clinics, churches, booster clubs, and a few PTAs. A treasurer changes, the old
 bank account closes, a refund check goes nowhere, and the money ends up at the State. Nobody tells the group.
 
-News reporters checked a few kinds of charity by hand and found money waiting for them. New York says it is sending
-letters to more than 4,000 nonprofits <!-- src: docs/SOURCES.md | 4,000 -->. I wanted to know: can one person with a
+New York says it is sending letters to more than 4,000 nonprofits <!-- src: docs/SOURCES.md | 4,000 -->. I wanted to know: can one person with a
 laptop do that check for every nonprofit in California, show the proof, and keep it honest?
 
 A few hundred dollars can pay for a season of a club or a month of a pantry, so I built Owed.
@@ -35,7 +34,7 @@ I started out calling it a tool for PTAs. The data said otherwise: of the 374 gr
 - **Three steps to claim.** Claiming is free on the State Controller's own site, ClaimIt. No deadline <!-- src: docs/SOURCES.md | no time limit -->. The page walks through
   the steps in plain words. It says what papers to get ready, and it says the State can take up to 180 days to decide <!-- src: docs/SOURCES.md | 180 days -->.
   Paid "finders" can charge at most 10% <!-- src: docs/SOURCES.md | 10% -->. You do not need one.
-- **Map.** A page for every county and every town, with the dollars found there. 58 <!-- src: run: count of kind "county" in public-data/live/places/index.json --> counties and 198 <!-- src: run: count of kind "town" in public-data/live/places/index.json --> towns.
+- **Map.** A page for every county and town. 58 <!-- src: run: count of kind "county" in public-data/live/places/index.json --> counties and 198 <!-- src: run: count of kind "town" in public-data/live/places/index.json --> towns.
 - **How it decides.** A page where you type any two names and watch the computer clean them up, compare them and decide.
   I made it so a ten-year-old could follow it.
 - **Method.** A page that lists the data, the dates, the limits and my tools.
@@ -53,15 +52,13 @@ It is shown on the group's page with the word "likely" and is never added into t
 
 ## Most of these groups are small
 
-This is the part I want you to notice. The big number is not "a lot for every group".
-
 - Half of the groups are owed less than $1,311 <!-- src: run: 187th of 374 sorted Confirmed amounts = 1310.66, so half are under $1,311; public-data/live/index.json | 1310.66 -->.
 - 237 <!-- src: run: count of groups under $2,000 in public-data/live/index.json --> of the 374 groups are owed less than $2,000.
 - But six groups are owed $50,000 or more, and together they hold 60 <!-- src: run: share of dollars held by the groups at $50,000 or more (bucket top in lib/ui/small-groups.ts) -->% of the dollars.
 - The biggest single group is one hospital with $1,544,006.13 <!-- src: public-data/live/index.json | 1544006.13 -->, about 48 <!-- src: run: 1544006.13 / 3234207.61 = 47.7% -->% of the total, mostly commissions. Without it the total is $1,690,201.48 <!-- src: run: 3234207.61 - 1544006.13 --> for 373 groups.
 - $654,912.05 <!-- src: run: sum of Confirmed cash on properties whose claimState is "pending" in public-data/live/orgs --> of the total (about 20%) is on properties where a claim has already been started, across 43 <!-- src: run: count of groups with a pending claim in public-data/live/orgs --> groups. It is still counted, because the State still holds it.
 
-So the honest headline is two sentences: California is holding $3.2 million for 374 nonprofits, and for most of them it is a few hundred to a couple of thousand dollars. The map page adds up to about $295,000 less than the home page, because 40 <!-- src: run: count of groups with cash and no county in public-data/live/index.json --> groups have no county on file. They are on the home page and in search, but not on a county.
+The map page adds up to about $295,000 less than the home page, because 40 <!-- src: run: count of groups with cash and no county in public-data/live/index.json --> groups have no county on file. They are on the home page and in search, but not on a county.
 
 ## How I built it
 
@@ -89,10 +86,9 @@ Money is added up by code only, and when the code cannot tell, it says so. I wro
 
 **Same answer twice.** I ran the whole match from scratch two times. The two output files were identical, row for row
 (251,091 <!-- src: ~/Hackathons/_coord/handoffs/2026-12-10-1830--build-4-all--codex--claude--day3-match.md --> rows). Each run took about five minutes
-(313 <!-- src: ~/Hackathons/_coord/handoffs/2026-12-10-1830--build-4-all--codex--claude--day3-match.md | 313 s --> seconds) on my laptop. After I fixed the bug in the Challenges section I ran the whole match again and the totals
-came out the same on a repeat. A separate check re-scored every Confirmed (608 <!-- src: docs/DATA-NOTES.md --> ) and Likely
+(313 <!-- src: ~/Hackathons/_coord/handoffs/2026-12-10-1830--build-4-all--codex--claude--day3-match.md | 313 s --> seconds) on my laptop. A separate check re-scored every Confirmed (608 <!-- src: docs/DATA-NOTES.md --> ) and Likely
 (45 <!-- src: docs/DATA-NOTES.md --> ) row and found 0 mistakes in the rules being applied.
-The money adds up to the cent: what is published plus what was held back for privacy equals what the match found. (The 608 and 45 are before the 18 groups were held back.)
+(The 608 and 45 are before the 18 groups were held back.)
 
 **Tests.** 437 <!-- src: run: npx vitest run (Dec 10, 2026) --> automated tests pass, including tests that read the real data files and check that
 the totals add up and that no private person's name or any email or phone number is in them.
@@ -105,8 +101,6 @@ the totals add up and that no private person's name or any email or phone number
   as "can't tell", and I did not touch any other rule. The fix moved 3 <!-- src: docs/DATA-NOTES.md | 3 Confirmed became --> properties out of Confirmed. It also let 42 <!-- src: docs/DATA-NOTES.md | 42 properties --> properties of real universities in,
   because the chapters had been blocking them. The headline went from $3,029,681.92 <!-- src: docs/DATA-NOTES.md | 3,029,681.92 --> to $3,234,207.61 <!-- src: public-data/live/index.json | 3234207.61 -->. I could not score the frozen 200 again (that is the
   point of a frozen test), so the 84.6% below was measured before the fix. I say so on the Method page.
-- **The State file has no clear list of columns.** My data notes list how I mapped each field. A field the file does not have stays empty.
-- **Names are messy.** "Assn", "Association", a "care of" person, a typo. Loose rules matched the wrong groups, so I made them strict.
 - **Being strict makes the number small.** Before the fix, of 1,218 <!-- src: ~/Hackathons/_coord/handoffs/2026-12-10-1830--build-4-all--codex--claude--day3-match.md --> properties whose name matched exactly,
   only 569 <!-- src: ~/Hackathons/_coord/handoffs/2026-12-10-1830--build-4-all--codex--claude--day3-match.md --> passed. The rest were held back because the street disagreed, the ZIP disagreed,
   there was no address to check, or two groups could be the owner. I chose to publish the smaller true number.
@@ -115,28 +109,37 @@ the totals add up and that no private person's name or any email or phone number
 ## Accomplishments that I'm proud of
 
 - It runs on a whole state, not a demo of five groups, and it gives the same answer every time.
-- Every number on the site comes from code that adds up the State's cash, with the file's date next to it.
 - Every match shows its proof in plain words, and the safety line is on every page:
   "Owed is not the State. Claiming is free on the State Controller's site. Never pay anyone to claim."
-- It is free, has no login, and works on a phone and in Spanish.
-- It tells you the awkward facts itself: the biggest group, the groups held back, and the test that found my bug.
 - Each group page has a "this is not us" button, so a real group can tell me I got it wrong.
 
 ## What I learned
 
-- Matching names is a real computer science problem. Comparing every pair is far too slow, so you first make a short
-  list of likely partners, then score only those. That idea is the heart of the "How it decides" page.
 - A smaller number you can defend beats a bigger one you cannot.
-- "Same name" does not mean "same group". The State's own help page notes that companies can have the same name <!-- src: docs/SOURCES.md | companies can have the same name -->.
+- "Same name" does not mean "same group". The State's own help page says companies can have the same name <!-- src: docs/SOURCES.md | companies can have the same name -->.
 - The best test is the one you do not tune on. I drew 300 pairs, evenly across name-score bands, before changing anything. The labels came from two separate, blind Claude reviewers, **not a person**. They agreed on 285 <!-- src: docs/DATA-NOTES.md | 285 of 300 --> of 300 pairs, and the 15 they disagreed on count as "can't tell". I scored 100 of the pairs to check my rules, and changed nothing. Then I scored the other 200 exactly once. Of the 13 Confirmed pairs in that sample, 11 were the same group and 2 were different (84.6% <!-- src: docs/DATA-NOTES.md | 84.6% -->, range 57.8%–95.7% <!-- src: docs/DATA-NOTES.md | 57.8%–95.7% -->). That is a small sample drawn evenly across score bands, so it is NOT a statewide rate and I do not quote it as one. Also, about two in three real matches were left as "can't tell", so Owed finds fewer groups than exist.
 
 ## What's next
 
 - Have a person check a bigger sample than 300 pairs, so the accuracy number has a tighter range.
 - Check the 18 held-back groups by hand.
-- Add the State's under-$500 files and the weekly refresh, to see which matched properties get claimed.
 - A native-speaker check of the Spanish pages. They were written with AI help and checked only by code tests.
-- Tell nonprofits. I will not contact anyone until the test is scored again by a person and the numbers hold up.
+- Tell nonprofits, but only after a person re-scores the test.
+
+## Connection to computer science
+
+The project is a computing problem: link 204,755 <!-- src: docs/ORGS-NOTES.md --> nonprofits to 3,364,790 <!-- src: docs/DATA-NOTES.md --> unclaimed properties when the only link is a messy name. Checking every pair is almost seven hundred billion comparisons. So I used blocking: make a short list of likely partners for each name and compare only those. That was 60,528,273 <!-- src: public-data/live/stats.json | 60528273 --> pairs, about five minutes on a laptop. Cleaning names, scoring how alike they are, and choosing when to trust a score are computational thinking. The code gives the same answer every time, and the "can't tell" tier means a group is never told something false. The How it decides page lets anyone watch the steps.
+
+## Accessibility and inclusion
+
+- **Cost.** Free. No login, no account, no ad. Claiming is free on the State's site too.
+- **Language.** The home, group, claim and method pages come in Spanish. A native speaker has not checked them yet.
+- **Ability.** Built for a keyboard and a screen reader. An automatic axe check found 0 serious or critical problems on the pages I tested. It is not a test with a real screen-reader user.
+- **Device and internet.** Phone first. A page is about 200 <!-- src: run: gzip size of HTML + JS + CSS from a local production build, Dec 10, 2026 (claim 201 KB, how 209 KB, method 205 KB, group page 207 KB; home 294 KB) --> KB over the network (fonts and images not counted), so it loads on a slow connection.
+
+## Which prizes it fits
+
+Grand Prize (a real problem, real dollars, a working result on a whole state) and Best Education & Social Impact (small nonprofits find money that is theirs, and the site teaches how name matching works). Not Best AI/ML: the matching is plain code on purpose.
 
 ## Built with
 
