@@ -51,8 +51,8 @@ describe("/method facts", () => {
     }
   });
 
-  it("says 'Not scored yet' until bench results exist, and never shows a score then", () => {
-    expect(pageText(pages.en)).toContain("Not scored yet.");
+  it("says the pending note until bench results exist, and never shows a score then", () => {
+    expect(pageText(pages.en)).toContain("The full result is not on this page yet.");
     expect(pageText(pages.en)).not.toContain("Owed said Confirmed");
     expect(pageText(pages.es)).toContain(METHOD_ES.benchPending);
   });
@@ -61,7 +61,7 @@ describe("/method facts", () => {
     const text = pageText(pages.enBench);
     expect(text).toContain("right 60 times: 98.4%");
     expect(text).toContain("Pair F-017: Owed said Confirmed; the label says different group.");
-    expect(text).not.toContain("Not scored yet");
+    expect(text).not.toContain("The full result is not on this page yet");
   });
 
   it("ignores a missing or broken results file", () => {
@@ -146,9 +146,9 @@ describe("Spanish parity", () => {
     expect(pageText(pages.en)).toContain("Street addresses are not compared");
   });
 
-  it("shows 'Not scored yet' (no number) when the bench has 0 Confirmed shown", () => {
+  it("shows the pending note (no score) when the bench has 0 Confirmed shown", () => {
     const zero = renderToStaticMarkup(<MethodPage bench={{ ...bench!, confirmedShown: 0, confirmedRight: 0 }} credits={credits} />);
-    expect(pageText(zero)).toContain("Not scored yet");
+    expect(pageText(zero)).toContain("The full result is not on this page yet");
     expect(pageText(zero)).not.toMatch(/\d+(\.\d)?%/);
   });
 });

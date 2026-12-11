@@ -141,7 +141,7 @@ export const METHOD_EN: MethodStrings = {
   ],
   benchHeading: "The honest test",
   benchIntro: `Before tuning anything, ${P.benchPairs.value} name pairs were picked at random. A person labels each pair: same group, different group, or can't tell. The goal: when Owed says Confirmed, it is right at least ${P.benchTarget.value} times in 100 on pairs it has never been tuned on. Every miss is listed.`,
-  benchPending: "Not scored yet. The pairs have not been labeled, so there is no number to show.",
+  benchPending: "The full result is not on this page yet. Two blind Claude reviewers (not a person) labeled 300 pairs. On the 200 I scored once, 11 of 13 Confirmed matches were right. That is a small sample, so it is not a rate for the whole State.",
   benchResult: (r) =>
     `On the ${r.set} set (${r.pairs} pairs, scored ${r.date}), Owed said Confirmed ${r.shown} times and was right ${r.right} times: ${r.accuracy}.`,
   benchMissesHeading: "Every miss",
