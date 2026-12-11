@@ -5,6 +5,7 @@ import { KindIcon } from "@/components/home/KindIcon";
 import { NotUsButton } from "@/components/org/NotUs";
 import { NotUsCount } from "@/components/org/NotUsCount";
 import { ProofPanel, RelatedGroups } from "@/components/org/Proof";
+import { matchedOnlyOnAltName } from "@/lib/ui/proof";
 import { ShareButton } from "@/components/org/ShareButton";
 import { SampleNote } from "@/components/sample-note";
 import type { Match, OrgResult, Property, Tier } from "@/lib/schema";
@@ -77,6 +78,9 @@ export function OrgView({ ein, lang }: { ein: string; lang: Lang }) {
             </p>
             <h1 id="org-title" className="font-heading text-4xl leading-tight sm:text-5xl xl:text-6xl" lang="en">{org.name}</h1>
             {org.altName && <p className="text-lg text-quiet">{t.alsoListed} <span lang="en">{org.altName}</span></p>}
+            {org.altName && matchedOnlyOnAltName(matches) && (
+              <p className="max-w-2xl rounded-xl bg-amber-tint px-4 py-3 text-base text-amber-ink" data-testid="alt-name-note">{o.altNameUsed}</p>
+            )}
             <p className="text-lg text-quiet" lang="en">{org.city}{org.county ? `, ${org.county}` : ""}</p>
           </div>
           <div className="space-y-4">

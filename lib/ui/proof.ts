@@ -48,3 +48,10 @@ export function proofRows(org: Org, p: Property, why: readonly string[] = []): P
     streetRow(org, p, why, s.street.base ?? s.street.box, i.street.base ?? i.street.box),
   ];
 }
+
+/** True when every match came only through the group's second IRS name (SORT_NAME), never its main name.
+ * Then the State's records use the second name, so the page should say so. Driven by the matcher's why-lines. */
+export function matchedOnlyOnAltName(matches: readonly { why: readonly string[] }[]): boolean {
+  if (matches.length === 0) return false;
+  return matches.every((m) => m.why.some((w) => w.includes("IRS SORT_NAME")) && !m.why.some((w) => /IRS NAME\b/.test(w)));
+}

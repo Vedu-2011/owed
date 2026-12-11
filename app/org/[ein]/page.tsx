@@ -10,7 +10,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/org/[ein]">): Promise<Metadata> {
   const { ein } = await params;
   const r = readOrg(ein);
-  return { title: r ? r.org.name : "Not found" };
+  return { title: r ? `${r.org.name}: money the State is holding` : "Not found" };
 }
 
 export default async function OrgPage({ params }: PageProps<"/org/[ein]">) {

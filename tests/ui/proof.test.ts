@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Org, Property } from "@/lib/schema";
-import { proofRows } from "@/lib/ui/proof";
+import { matchedOnlyOnAltName, proofRows } from "@/lib/ui/proof";
 
 // Made-up group and record.
 const org: Org = {
@@ -32,5 +32,23 @@ describe("proofRows", () => {
     expect(seen).toMatchObject({ field: "street", state: null, stateHidden: true, verdict: "same", irs: "12 Acorn Way" });
     expect(proofRows(org, hidden, ["Same ZIP"])[3]).toMatchObject({ stateHidden: true, verdict: "not_counted" });
     expect(proofRows({ ...org, street: "" }, hidden)[3]).toMatchObject({ stateHidden: true, verdict: "missing" });
+  });
+});
+
+describe("matchedOnlyOnAltName", () => {
+  it("is true when every match came through the second IRS name", () => {
+    expect(matchedOnlyOnAltName([
+      { why: ["Exact name match with IRS SORT_NAME", "Same ZIP"] },
+      { why: ["Name score with IRS SORT_NAME is 96.0"] },
+    ])).toBe(true);
+  });
+  it("is false when any match used the main IRS name", () => {
+    expect(matchedOnlyOnAltName([
+      { why: ["Exact name match with IRS SORT_NAME"] },
+      { why: ["Exact name match with IRS NAME"] },
+    ])).toBe(false);
+  });
+  it("is false with no matches", () => {
+    expect(matchedOnlyOnAltName([])).toBe(false);
   });
 });

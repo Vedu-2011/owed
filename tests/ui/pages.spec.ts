@@ -36,6 +36,8 @@ for (const pg of PAGES) {
       await page.goto(pg.path);
       await expect(page.getByRole("contentinfo").getByTestId("safety-line")).toHaveText(SAFETY);
       await expect(page.locator("html")).toHaveAttribute("lang", pg.es ? "es" : "en");
+      expect(await page.title()).not.toMatch(/· Owed · Owed/);
+      if (pg.name === "es-org") await expect(page).toHaveTitle(/dinero que guarda el Estado · Owed$/);
       if (pg.es) await expect(page.getByTestId("safety-line-es")).toContainText("Nunca le pague");
       if (pg.es) await expect(page.getByRole("contentinfo").getByTestId("safety-line-es-footer")).toContainText("Nunca le pague");
       const axe = await new AxeBuilder({ page }).analyze();
@@ -171,4 +173,11 @@ test("switching language in the header changes <html lang> both ways", async ({ 
   await expect(page.locator("html")).toHaveAttribute("lang", "es");
   await page.getByRole("banner").getByRole("link", { name: "English" }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
+});
+
+test("old /search?q= links land on the home search with the same words", async ({ page }) => {
+  await page.goto("/search?q=pta");
+  await expect(page).toHaveURL(/\/\?q=pta$/);
+  await page.goto("/es/search?q=pta");
+  await expect(page).toHaveURL(/\/es\?q=pta$/);
 });
