@@ -45,8 +45,14 @@ export const PLAN_FACTS = {
   lead: { value: "10", check: "at least a 10-point name-score lead", file: NOTES.spec },
 } satisfies Record<string, Fact>;
 
+// The university vs honor-society chapter bug (DATA-NOTES "Error check"). Shown in the pipeline section's facts.
+export const BUG_FACTS = {
+  wrongConfirmed: { value: "3", check: "3 Confirmed became Can't tell", file: NOTES.controller },
+} satisfies Record<string, Fact>;
+
 export const ALL_FACTS: readonly Fact[] = [
   ...Object.values(CONTROLLER_FACTS),
   ...Object.values(IRS_FACTS),
   ...Object.values(PLAN_FACTS),
+  ...Object.values(BUG_FACTS),
 ];

@@ -2,6 +2,9 @@ import Link from "next/link";
 import { confirmedAccuracy, type BenchResults } from "./bench";
 import { METHOD_EN, type MethodStrings } from "./content";
 import type { Credits } from "./credits";
+import type { PipelineStats } from "@/lib/ui/pipeline";
+import { PipelineDiagram } from "./PipelineDiagram";
+import { pipelineStrings } from "./pipeline-strings";
 
 // Colors and spacing follow docs/design/PLAN.md (hex values until the lead adds shared tokens).
 const CARD = "rounded-2xl bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgb(28_36_32/0.06),0_4px_16px_rgb(28_36_32/0.06)]";
@@ -54,6 +57,39 @@ function Matching({ t }: { t: MethodStrings }) {
         {t.howSteps.map((s) => <li key={s}>{s}</li>)}
       </ol>
       <Link href={t.howLink.href} className={LINK}>{t.howLink.label}</Link>
+    </Section>
+  );
+}
+
+function Pipeline({ lang, stats }: { lang: "en" | "es"; stats: PipelineStats | null }) {
+  const p = pipelineStrings(lang, stats);
+  return (
+    <Section id="pipeline" title={p.heading}>
+      <p className="max-w-prose">{p.intro}</p>
+      <figure className="flex flex-col gap-3">
+        <div className="mx-auto w-full max-w-[480px] lg:hidden" data-testid="pipeline-tall">
+          <PipelineDiagram t={p} layout="tall" />
+        </div>
+        <div className="hidden overflow-hidden rounded-2xl lg:block" data-testid="pipeline-wide">
+          <PipelineDiagram t={p} layout="wide" />
+        </div>
+        <figcaption className="sr-only">
+          <ol>{p.steps.map((step) => <li key={step}>{step}</li>)}</ol>
+        </figcaption>
+      </figure>
+      {p.facts.length > 0 ? (
+        <>
+          <h3 className="mt-2 text-xl font-semibold">{p.factsHeading}</h3>
+          <ul role="list" className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            {p.facts.map((f) => (
+              <li key={f.title} className={CARD}>
+                <p className="font-semibold">{f.title}</p>
+                <p className="mt-1">{f.body}</p>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
     </Section>
   );
 }
@@ -155,11 +191,13 @@ export function MethodPage({
   lang = "en",
   bench,
   credits,
+  pipeline = null,
 }: {
   t?: MethodStrings;
   lang?: string;
   bench: BenchResults | null;
   credits: Credits;
+  pipeline?: PipelineStats | null;
 }) {
   return (
     <div lang={lang} className="flex flex-col gap-10 font-sans text-[17px] leading-relaxed text-[#1C2420] xl:text-[19px]">
@@ -170,6 +208,7 @@ export function MethodPage({
       </header>
       <Files t={t} />
       <Matching t={t} />
+      <Pipeline lang={lang === "es" ? "es" : "en"} stats={pipeline} />
       <Tiers t={t} />
       <List id="not" title={t.notHeading} items={t.notItems} />
       <Bench t={t} bench={bench} />
