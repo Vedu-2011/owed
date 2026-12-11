@@ -71,6 +71,7 @@ const REASON_WORDS: Record<string, string> = {
   unverified_dba: "One name has a “DBA” (another name the group uses), and the computer can't check that.",
   status_warning: "The IRS list has a warning on this group.",
   ambiguous: "Another group is just as close, so the computer won't pick one.",
+  host_campus_name: "The only match is a school's name written on another group's record (like a student club at that school).",
 };
 
 /** Longest name /how compares (letter counting gets slow on very long text). */

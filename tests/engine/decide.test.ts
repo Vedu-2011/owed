@@ -222,3 +222,33 @@ test("attached and spaced suite markers agree", () => {
   ]);
   expect(result).toMatchObject({ tier: "confirmed", best: { sameStreet: true, streetConflict: false } });
 });
+
+// Error check (Dec 10): a student honor-society chapter lists its CAMPUS in SORT_NAME. The campus name matching the
+// owner exactly must not make the university and the chapter the same group. Made-up names only.
+const campus = { ...owner, ownerName: "Mossgate Lantern University" };
+const chapter: OrganizationInput = {
+  ...org, ein: "FIC-CHAPTER", name: "Quillfeather Honor Society In Weaving", altName: campus.ownerName,
+};
+
+test("a campus name in SORT_NAME of a different student group is not a match", () => {
+  const result = decide(campus, [chapter]);
+  expect(result.tier).toBe("cant_tell");
+  expect(result.reasonCodes).toContain("host_campus_name");
+  expect(explain(result)).toContain("The match is only a campus name listed on another group's record");
+});
+
+test("the same campus name in SORT_NAME still confirms when the IRS NAME shares a distinct word", () => {
+  const result = decide(campus, [{ ...chapter, name: "Mossgate Lantern University Alumni Fund" }]);
+  expect(result).toMatchObject({ tier: "confirmed", reasonCodes: ["exact_name_and_anchor"] });
+});
+
+test("a non-campus owner whose name sits in SORT_NAME of an unrelated NAME still confirms", () => {
+  const result = decide(owner, [{ ...org, name: "Sootberry River Society", altName: owner.ownerName }]);
+  expect(result.tier).toBe("confirmed");
+});
+
+test("the real university record still beats the chapter that borrows its name", () => {
+  const university = { ...org, ein: "FIC-UNI", name: campus.ownerName, altName: null };
+  const result = decide(campus, [chapter, university]);
+  expect(result).toMatchObject({ tier: "confirmed", best: { ein: "FIC-UNI" } });
+});
