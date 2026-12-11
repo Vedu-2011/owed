@@ -1,0 +1,8 @@
+{
+  "date": "December 9, 2026",
+  "set": "frozen",
+  "pairs": 200,
+  "confirmedShown": 61,
+  "confirmedRight": 60,
+  "misses": [{ "id": "F-017", "ourTier": "confirmed", "label": "different", "note": "Two groups share a name." }]
+}
