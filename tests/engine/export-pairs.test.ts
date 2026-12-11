@@ -57,7 +57,7 @@ describe("pair export", () => {
   it("blind file has no score, tier or split key", () => {
     const pair = toLabelPair("P001", {
       owner: { id: "x", ownerName: "Made Up Booster Club", ownerCity: "Pinewood", ownerZip: "00041", ownerStreet: null },
-      org: { ein: "123456789", name: "Made Up Boosters", altName: null, city: "Pinewood", zip: "", street: null },
+      org: { ein: "123456789", name: "Made Up Boosters", altName: null, city: "Pinewood", zip: "", street: "" },
     });
     expect(pair.org).toEqual({ id: "123456789", name: "Made Up Boosters", sortName: null, city: "Pinewood", zip: null });
     const file = { version: 1 as const, madeUp: false, createdAt: null, pairs: [pair] };
