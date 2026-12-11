@@ -1,30 +1,15 @@
 // The "Tell this group" kit: which records it lists, the amounts it names, and the copied message text (EN + ES).
 // Made-up groups only (no real names in tests).
 import { describe, expect, it } from "vitest";
-import type { ClaimState, OrgResult, Tier } from "@/lib/schema";
+import type { OrgResult } from "@/lib/schema";
 import { qrShape } from "@/lib/ui/qr";
 import { groupUrl, SITE_URL } from "@/lib/ui/site-url";
 import { firstIds, MESSAGE_IDS, messageArgs, proofMatch, tellFacts } from "@/lib/ui/tell-group";
 import { TELL_EN, TELL_ES, TELL_STRINGS } from "@/lib/ui/tell-strings";
 import { UI_STRINGS } from "@/lib/ui/strings";
+import { madeUpOrg, type MadeUpRecord } from "./made-up-org";
 
-type P = { id: string; amount: number | null; tier?: Tier; claim?: ClaimState };
-function org(props: P[]): OrgResult {
-  const ein = "T-001";
-  const name = "Made Up Booster Club";
-  return {
-    org: { ein, name, altName: null, street: "", city: "Fabletown", zip: "90000", county: "Fable County", kind: "school_support" },
-    properties: props.map((p) => ({
-      id: p.id, ownerName: name.toUpperCase(), ownerStreet: null, ownerCity: "Fabletown", ownerZip: "90000",
-      amount: p.amount, type: "AC01: CHECKING ACCOUNTS", holder: "Sample Bank", reportedOn: null, claimState: p.claim ?? ("none" as const),
-    })),
-    matches: props.map((p) => ({
-      ein, propertyId: p.id, tier: p.tier ?? ("confirmed" as const), nameScore: 100, addressScore: 100, why: ["Same ZIP"],
-      aiUsed: false, checks: { anchor: true, notAPerson: true, orgListed: true },
-    })),
-    totalConfirmed: 0, totalLikely: 0, fileDate: "2026-12-02",
-  };
-}
+const org = (props: MadeUpRecord[]) => madeUpOrg(props);
 
 const URL_ = "https://example.test/org/T-001";
 const args = (r: OrgResult, maxIds = MESSAGE_IDS) =>
