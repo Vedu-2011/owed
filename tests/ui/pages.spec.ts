@@ -181,3 +181,16 @@ test("old /search?q= links land on the home search with the same words", async (
   await page.goto("/es/search?q=pta");
   await expect(page).toHaveURL(/\/es\?q=pta$/);
 });
+
+// Judge sweep saw React error #418 (text did not match after load) once at 375px. Guard every main page against it.
+const HYDRATION = /hydrat|#418|#423|#425|did not match|didn't match/i;
+test("no hydration errors at 375px on the main pages", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  const errs: string[] = [];
+  page.on("console", (m) => { if (m.type() === "error" && HYDRATION.test(m.text())) errs.push(m.text().slice(0, 200)); });
+  page.on("pageerror", (e) => { if (HYDRATION.test(e.message)) errs.push(e.message.slice(0, 200)); });
+  for (const path of ["/", "/?q=pta", `/org/${EX.confirmed.ein}`, "/es", `/es/org/${EX.confirmed.ein}`, "/places", "/claim", "/how", "/method"]) {
+    await page.goto(path, { waitUntil: "networkidle" });
+  }
+  expect(errs).toEqual([]);
+});
