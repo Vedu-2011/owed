@@ -1,7 +1,7 @@
 // Words for the "How the pipeline works" section of /method (EN + ES). Every number comes from pipeline.json
 // (scripts/pipeline-stats/build.mjs copies them by code from the run files) or from facts.ts (checked against the notes).
 // With no pipeline.json (made-up sample data) the steps show without numbers.
-import { pairsOneIn, sameBothWays, type PipelineStats } from "@/lib/ui/pipeline";
+import { confirmedAddsUp, pairsOneIn, sameBothWays, type PipelineStats } from "@/lib/ui/pipeline";
 import { BUG_FACTS } from "./facts";
 
 export type StageKey =
@@ -31,6 +31,8 @@ export interface PipelineStrings {
   strip: readonly string[];
   factsHeading: string;
   facts: readonly Fact[];
+  /** One sentence that connects the Confirmed count, the held-back records, the published files and the home page. */
+  reconcile: string | null;
   /** The same steps as plain sentences, for screen readers. */
   steps: readonly string[];
 }
@@ -59,7 +61,7 @@ function steps(s: Record<StageKey, Stage>): string[] {
 function english(p: PipelineStats | null): PipelineStrings {
   const stages: Record<StageKey, Stage> = {
     state: { label: ["State file"], value: p && n(p.stateRows), detail: ["rows: money the State holds", "for an owner"] },
-    groups: { label: ["Keep rows that", "look like a group"], value: p && n(p.groupRows), detail: ["words like PTA, church,", "school, foundation, inc."] },
+    groups: { label: ["Keep rows that", "look like a group"], value: p && n(p.ownerRowsMatched), detail: ["words like PTA, church,", "school, foundation, inc."] },
     irs: { label: ["IRS list of", "California groups"], value: p && n(p.irsGroups), detail: ["tax-exempt groups"] },
     blocking: { label: ["Blocking:", "make short lists"], value: null, detail: ["only compare names that share", "a ZIP, or a city and a word"] },
     pairs: {
@@ -100,13 +102,16 @@ function english(p: PipelineStats | null): PipelineStrings {
           `${p.published.people} private people published`,
         ]
       : [],
+    reconcile: p && confirmedAddsUp(p)
+      ? `How the numbers connect: ${n(p.tiers.confirmed)} Confirmed records, minus ${n(p.heldBack.confirmed)} held back for privacy, leaves ${n(p.published.confirmedProperties)} published, for ${n(p.published.confirmedGroups)} groups. ${n(p.published.groupsWithCash)} of those groups are owed cash. That is the number on the home page.`
+      : null,
     factsHeading: "For engineers",
     facts: p
       ? [
           {
             title: "Same answer twice",
             body: twiceOk
-              ? `I ran the whole match again from scratch with the same code and files. All ${n(p.twice.rows)} output rows came out the same, checked both ways with DuckDB (0 differences).`
+              ? `I ran the whole match again from scratch with the same code and files. All ${n(p.twice.rows)} output rows came out the same, checked both ways with DuckDB (0 differences). Both runs had the same fingerprint (${p.runKey}), a SHA-256 of the code and both input files.`
               : `I ran the whole match again from scratch. The two runs had ${n(p.twice.onlyInFirst + p.twice.onlyInSecond)} different rows.`,
           },
           {
@@ -130,7 +135,7 @@ function english(p: PipelineStats | null): PipelineStrings {
 function spanish(p: PipelineStats | null): PipelineStrings {
   const stages: Record<StageKey, Stage> = {
     state: { label: ["Archivo del Estado"], value: p && n(p.stateRows), detail: ["filas: dinero que el Estado", "guarda para un dueño"] },
-    groups: { label: ["Quedan las filas que", "parecen un grupo"], value: p && n(p.groupRows), detail: ["palabras como PTA, iglesia,", "escuela, fundación, inc."] },
+    groups: { label: ["Quedan las filas que", "parecen un grupo"], value: p && n(p.ownerRowsMatched), detail: ["palabras como PTA, iglesia,", "escuela, fundación, inc."] },
     irs: { label: ["Lista del IRS de", "grupos de California"], value: p && n(p.irsGroups), detail: ["grupos exentos de impuestos"] },
     blocking: { label: ["Bloques:", "listas cortas"], value: null, detail: ["solo compara nombres con el", "mismo ZIP, o ciudad y palabra"] },
     pairs: {
@@ -171,13 +176,16 @@ function spanish(p: PipelineStats | null): PipelineStrings {
           `${p.published.people} personas privadas`,
         ]
       : [],
+    reconcile: p && confirmedAddsUp(p)
+      ? `Cómo se conectan los números: ${n(p.tiers.confirmed)} registros Confirmados, menos ${n(p.heldBack.confirmed)} retenidos por privacidad, dejan ${n(p.published.confirmedProperties)} publicados, para ${n(p.published.confirmedGroups)} grupos. ${n(p.published.groupsWithCash)} de esos grupos tienen dinero en efectivo a su nombre. Ese es el número de la página principal.`
+      : null,
     factsHeading: "Para ingenieros",
     facts: p
       ? [
           {
             title: "El mismo resultado dos veces",
             body: twiceOk
-              ? `Corrí toda la comparación otra vez desde cero, con el mismo código y los mismos archivos. Las ${n(p.twice.rows)} filas salieron iguales, revisadas en las dos direcciones con DuckDB (0 diferencias).`
+              ? `Corrí toda la comparación otra vez desde cero, con el mismo código y los mismos archivos. Las ${n(p.twice.rows)} filas salieron iguales, revisadas en las dos direcciones con DuckDB (0 diferencias). Las dos corridas tuvieron la misma huella (${p.runKey}), un SHA-256 del código y de los dos archivos de entrada.`
               : `Corrí toda la comparación otra vez desde cero. Las dos corridas tuvieron ${n(p.twice.onlyInFirst + p.twice.onlyInSecond)} filas distintas.`,
           },
           {

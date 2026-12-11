@@ -70,13 +70,15 @@ function Pipeline({ lang, stats }: { lang: "en" | "es"; stats: PipelineStats | n
         <div className="mx-auto w-full max-w-[480px] lg:hidden" data-testid="pipeline-tall">
           <PipelineDiagram t={p} layout="tall" />
         </div>
-        <div className="hidden overflow-hidden rounded-2xl lg:block" data-testid="pipeline-wide">
+        {/* On wide screens the picture spills past the text column so its small words stay readable. */}
+        <div className="hidden overflow-hidden rounded-2xl lg:block xl:-mx-24" data-testid="pipeline-wide">
           <PipelineDiagram t={p} layout="wide" />
         </div>
         <figcaption className="sr-only">
           <ol>{p.steps.map((step) => <li key={step}>{step}</li>)}</ol>
         </figcaption>
       </figure>
+      {p.reconcile ? <p className="max-w-prose" data-testid="pipeline-reconcile">{p.reconcile}</p> : null}
       {p.facts.length > 0 ? (
         <>
           <h3 className="mt-2 text-xl font-semibold">{p.factsHeading}</h3>

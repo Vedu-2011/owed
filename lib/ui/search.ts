@@ -35,13 +35,19 @@ function indexFor(orgs: readonly SearchDoc[]): MiniSearch<SearchDoc> {
   return ms;
 }
 
-/** Word search over name, other name, town and county. Every typed word must match (as a word start). */
+// A typed word of 5+ letters may be off by about 1 letter in 5 ("elementry" finds "elementary"); short words must be exact,
+// so "moon moht" or a 3-letter word never pulls in look-alikes. Exact hits still rank first.
+const TYPO_MIN_LETTERS = 5;
+const TYPO_SHARE = 0.2;
+const forgiveTypos = (term: string): number | false => (term.length >= TYPO_MIN_LETTERS ? TYPO_SHARE : false);
+
+/** Word search over name, other name, town and county. Every typed word must match (as a word start, or with a small typo). */
 export function searchOrgs<T extends SearchDoc>(orgs: readonly T[], query: string, limit = 25): T[] {
   const q = tidy(query);
   if (!q) return [];
   const byEin = new Map(orgs.map((o) => [o.ein, o]));
   return indexFor(orgs)
-    .search(q, { combineWith: "AND", prefix: true, boost: { name: 3, altName: 2 } })
+    .search(q, { combineWith: "AND", prefix: true, fuzzy: forgiveTypos, boost: { name: 3, altName: 2 } })
     .slice(0, limit)
     .map((r) => byEin.get(String(r.id)))
     .filter((o): o is T => o !== undefined);

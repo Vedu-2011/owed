@@ -46,6 +46,8 @@ export interface HomeStrings {
   seeProof: string;
   seeProofFor: (name: string) => string;
   withoutBiggest: (dollars: string, groups: string) => string;
+  /** Under the headline when one group holds a big share of it. */
+  biggestUpTop: (dollars: string, percent: string, rest: string, groups: string) => string;
   findCardTitle: string;
   findButtonFirst: string;
   findButtonNext: string;
@@ -129,6 +131,7 @@ export const HOME_EN: HomeStrings = {
   seeProof: "See the proof",
   seeProofFor: (name) => `See the proof for ${name}`,
   withoutBiggest: (d, g) => `Without that one group, the total is ${d} for ${g}.`,
+  biggestUpTop: (d, p, r, g) => `One group holds ${d} of this (${p}%). Without it, the total is ${r} for ${g}.`,
   findCardTitle: "A random find",
   findButtonFirst: "Show me a random find",
   findButtonNext: "Show me another find",
@@ -213,6 +216,7 @@ export const HOME_ES: HomeStrings = {
   seeProof: "Ver la prueba",
   seeProofFor: (name) => `Ver la prueba de ${name}`,
   withoutBiggest: (d, g) => `Sin ese grupo, el total es ${d} para ${g}.`,
+  biggestUpTop: (d, p, r, g) => `Un solo grupo tiene ${d} de esto (${p}%). Sin él, el total es ${r} para ${g}.`,
   findCardTitle: "Un hallazgo al azar",
   findButtonFirst: "Mostrar un hallazgo al azar",
   findButtonNext: "Mostrar otro hallazgo",

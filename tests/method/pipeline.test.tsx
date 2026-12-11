@@ -8,7 +8,7 @@ import { METHOD_ES } from "@/components/method/es";
 import { MethodPage } from "@/components/method/MethodPage";
 import { PipelineDiagram } from "@/components/method/PipelineDiagram";
 import { pipelineStrings } from "@/components/method/pipeline-strings";
-import { pairsOneIn, readPipeline, sameBothWays, type PipelineStats } from "@/lib/ui/pipeline";
+import { confirmedAddsUp, pairsOneIn, readPipeline, sameBothWays, type PipelineStats } from "@/lib/ui/pipeline";
 
 const root = fileURLToPath(new URL("../..", import.meta.url));
 const credits = loadCredits();
@@ -20,8 +20,9 @@ const FAKE: PipelineStats = {
   stateRows: 1_234_567, stateProperties: 1_000_001, groupRows: 76_543, ownerRowsMatched: 70_000, irsGroups: 50_000,
   pairsScored: 3_500_000, pairsIfAll: 3_500_000_000,
   tiers: { confirmed: 321, likely: 54, cantTell: 9_876 },
-  heldBack: { groups: 7, properties: 9 },
-  published: { confirmedProperties: 312, confirmedGroups: 211, likelyProperties: 50, groupFiles: 260, placeFiles: 90, megabytes: 0.42, people: 0 },
+  heldBack: { groups: 7, confirmed: 9, properties: 11 },
+  published: { confirmedProperties: 312, confirmedGroups: 211, groupsWithCash: 205, likelyProperties: 50, groupFiles: 260, placeFiles: 90, megabytes: 0.42, people: 0 },
+  runKey: "abc123def456",
   run: { seconds: 299.6, peakMiB: 700 },
   twice: { rows: 10_251, secondRows: 10_251, onlyInFirst: 0, onlyInSecond: 0, seconds: 301.2, peakMiB: 710 },
   tests: { passed: 123, regressionFile: "tests/engine/decide.test.ts", regressionTest: "a campus name in SORT_NAME of a different student group is not a match" },
@@ -33,7 +34,7 @@ describe("pipeline section on /method", () => {
 
   it("shows each number from pipeline.json in English and Spanish", () => {
     for (const [page, oneIn] of [[en, "1 in 1,000"], [es, "1 de cada 1,000"]]) {
-      for (const n of ["1,234,567", "76,543", "50,000", "3,500,000", "321", "54", "9,876", "312", "211", "10,251", "123"]) {
+      for (const n of ["1,234,567", "70,000", "50,000", "3,500,000", "321", "54", "9,876", "312", "211", "10,251", "123"]) {
         expect(page, n).toContain(n);
       }
       expect(page).toContain(oneIn);
@@ -50,6 +51,26 @@ describe("pipeline section on /method", () => {
     expect(en).toContain("3 wrong Confirmed matches became Can't tell");
     expect(es).toContain("Para ingenieros");
     expect(es).toContain("Cómo funciona el proceso");
+  });
+
+  it("the rows box shows the rows actually compared, so rows × IRS groups ÷ pairs gives the '1 in N' on the picture", () => {
+    const t = pipelineStrings("en", FAKE);
+    expect(t.stages.groups.value).toBe("70,000");
+    expect(FAKE.pairsIfAll).toBe(FAKE.ownerRowsMatched * FAKE.irsGroups);
+    expect(Math.round((70_000 * 50_000) / 3_500_000)).toBe(pairsOneIn(FAKE));
+  });
+
+  it("says how Confirmed, held back, published and the home page number connect, only when they add up", () => {
+    expect(en).toContain("321 Confirmed records, minus 9 held back for privacy, leaves 312 published, for 211 groups. 205 of those groups are owed cash.");
+    expect(es).toContain("321 registros Confirmados, menos 9 retenidos por privacidad, dejan 312 publicados, para 211 grupos. 205 de esos grupos");
+    const off = { ...FAKE, heldBack: { ...FAKE.heldBack, confirmed: 8 } };
+    expect(confirmedAddsUp(off)).toBe(false);
+    expect(pipelineStrings("en", off).reconcile).toBeNull();
+  });
+
+  it("names the run fingerprint in the same-answer fact", () => {
+    expect(en).toContain("same fingerprint (abc123def456), a SHA-256 of the code and both input files");
+    expect(es).toContain("misma huella (abc123def456)");
   });
 
   it("never claims the same answer twice when the runs differ", () => {
@@ -122,5 +143,8 @@ describe.skipIf(!existsSync(path.join(LIVE, "pipeline.json")))("public-data/live
     expect(p!.published.confirmedProperties).toBe(index.totals.confirmed.properties);
     expect(p!.published.confirmedGroups).toBe(index.totals.confirmed.orgs);
     expect(p!.tiers.confirmed - p!.published.confirmedProperties).toBeLessThanOrEqual(p!.heldBack.properties);
+    expect(confirmedAddsUp(p!)).toBe(true);
+    expect(p!.published.groupsWithCash).toBe(index.totals.confirmed.orgsWithCash);
+    expect(p!.pairsIfAll).toBe(p!.ownerRowsMatched * p!.irsGroups);
   });
 });

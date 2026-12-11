@@ -17,17 +17,20 @@
   },
   "heldBack": {
     "groups": 18,
+    "confirmed": 22,
     "properties": 24
   },
   "published": {
     "confirmedProperties": 586,
     "confirmedGroups": 380,
+    "groupsWithCash": 374,
     "likelyProperties": 43,
     "groupFiles": 408,
     "placeFiles": 256,
     "megabytes": 0.61,
     "people": 0
   },
+  "runKey": "d67c75d97fe0",
   "run": {
     "seconds": 359,
     "peakMiB": 895

@@ -19,16 +19,18 @@ export const PipelineSchema = z.object({
   pairsScored: count,
   pairsIfAll: count,
   tiers: z.object({ confirmed: count, likely: count, cantTell: count }),
-  heldBack: z.object({ groups: count, properties: count }),
+  heldBack: z.object({ groups: count, confirmed: count, properties: count }),
   published: z.object({
     confirmedProperties: count,
     confirmedGroups: count,
+    groupsWithCash: count,
     likelyProperties: count,
     groupFiles: count,
     placeFiles: count,
     megabytes: z.number().nonnegative(),
     people: z.literal(0),
   }),
+  runKey: z.string().regex(/^[0-9a-f]{12}$/),
   run: z.object({ seconds: z.number().positive(), peakMiB: count }),
   twice: z.object({
     rows: count,
@@ -58,6 +60,11 @@ export function readPipeline(dir: string = DATA_DIR): PipelineStats | null {
 /** True only when the second run matched the first row for row, both ways. */
 export function sameBothWays(p: PipelineStats): boolean {
   return p.twice.rows === p.twice.secondRows && p.twice.onlyInFirst === 0 && p.twice.onlyInSecond === 0;
+}
+
+/** True when Confirmed − held back = published, so the page can say how the numbers connect. */
+export function confirmedAddsUp(p: PipelineStats): boolean {
+  return p.tiers.confirmed - p.heldBack.confirmed === p.published.confirmedProperties;
 }
 
 /** "about 1 in 959": how many of all possible pairs were actually scored. */

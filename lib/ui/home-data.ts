@@ -62,6 +62,12 @@ export function shareFacts(results: readonly OrgResult[]): ShareFacts | null {
   };
 }
 
+/** One group at or above this share of the headline gets a line right under it, so nobody reads the total as typical. */
+export const BIG_SHARE_PERCENT = 20;
+export function biggestStandsOut(share: ShareFacts | null): share is ShareFacts {
+  return share !== null && share.withoutBiggest.orgCount > 0 && share.biggest.percent >= BIG_SHARE_PERCENT;
+}
+
 /** Kind groups shown on the home bar chart. PTAs and school support groups share one bar. */
 export const KIND_GROUPS = ["schools", "food", "health", "youth", "faith", "other"] as const;
 export type KindGroup = (typeof KIND_GROUPS)[number];

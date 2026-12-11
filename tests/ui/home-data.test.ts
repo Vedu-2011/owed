@@ -7,8 +7,9 @@ import type { OrgKind, OrgResult, Tier } from "@/lib/schema";
 import { readPlaces } from "@/components/place/data";
 import { DATA_DIR, readAllOrgs } from "@/lib/ui/data";
 import {
-  countyTotals, findPool, groupRows, kindGroupOf, kindTotals, placeSlug, plainType, shareFacts, topGroups,
+  biggestStandsOut, countyTotals, findPool, groupRows, kindGroupOf, kindTotals, placeSlug, plainType, shareFacts, topGroups,
 } from "@/lib/ui/home-data";
+import { HOME_STRINGS } from "@/lib/ui/home-strings";
 import { homeFacts, tierTotal } from "@/lib/ui/money";
 import { readStats } from "@/lib/ui/stats";
 
@@ -107,6 +108,22 @@ describe("county totals", () => {
     const c = countyTotals(ALL);
     const cents = c.counties.reduce((s, x) => s + Math.round(x.dollars * 100), 0) + Math.round(c.noCounty.dollars * 100);
     expect(cents / 100).toBe(homeFacts(ALL).headline.dollars);
+  });
+});
+
+describe("biggest group line under the headline", () => {
+  it("shows only when one group is at least a fifth of the total and there are others", () => {
+    expect(biggestStandsOut(shareFacts(ALL))).toBe(true); // Bramble holds 1000 of 1130.3
+    const even = [org("Hazel One", "other", null, [{ amount: 10, tier: "confirmed" }]), org("Hazel Two", "other", null, [{ amount: 10, tier: "confirmed" }]),
+      org("Hazel Three", "other", null, [{ amount: 10, tier: "confirmed" }]), org("Hazel Four", "other", null, [{ amount: 10, tier: "confirmed" }]),
+      org("Hazel Five", "other", null, [{ amount: 10, tier: "confirmed" }]), org("Hazel Six", "other", null, [{ amount: 10, tier: "confirmed" }])];
+    expect(biggestStandsOut(shareFacts(even))).toBe(false); // each is 16.7%
+    expect(biggestStandsOut(shareFacts([A]))).toBe(false); // only one group
+    expect(biggestStandsOut(null)).toBe(false);
+  });
+  it("reads the same numbers in English and Spanish", () => {
+    expect(HOME_STRINGS.en.biggestUpTop("$1,000", "88.5", "$130", "3 groups")).toBe("One group holds $1,000 of this (88.5%). Without it, the total is $130 for 3 groups.");
+    expect(HOME_STRINGS.es.biggestUpTop("$1,000", "88.5", "$130", "3 grupos")).toBe("Un solo grupo tiene $1,000 de esto (88.5%). Sin él, el total es $130 para 3 grupos.");
   });
 });
 

@@ -103,17 +103,21 @@ const stats = {
   tiers: { confirmed: tierRows(match, "confirmed"), likely: tierRows(match, "likely"), cantTell: tierRows(match, "cant_tell") },
   heldBack: {
     groups: whole(report.withheld.orgs, "withheld orgs"),
+    confirmed: whole(report.withheld.properties.confirmed, "withheld confirmed"),
     properties: whole(report.withheld.properties.confirmed, "withheld confirmed") + whole(report.withheld.properties.likely, "withheld likely"),
   },
   published: {
     confirmedProperties: whole(report.confirmed.properties, "confirmed properties"),
     confirmedGroups: whole(report.confirmed.orgs, "confirmed orgs"),
+    groupsWithCash: whole(report.confirmed.orgsWithCash, "confirmed orgs with cash"),
     likelyProperties: whole(report.likely.properties, "likely properties"),
     groupFiles: whole(report.orgFiles, "org files"),
     placeFiles: whole(report.places, "place files"),
     megabytes: Number(report.megabytes),
     people: 0,
   },
+  // The first 12 hex characters of the run key: SHA-256 of the engine + matcher code and both input files.
+  runKey: String(match.run).slice(0, 12),
   run: timing(arg("match-log"), match.run),
   twice: sameTwice(path.join(dataDir, "match", "matches.parquet"), arg("second-run"), match.run),
   tests: tests(arg("tests")),
