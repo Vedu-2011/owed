@@ -4,10 +4,12 @@ Written Dec 10, 2026. Everything under the line "--- START OF DEVPOST TEXT ---" 
 (`<!-- src: ... -->`) tell the planner where each number comes from. Strip them before pasting (the check script does it:
 `npx vitest run tests/docs`). Format: `<!-- src: path -->` means the number just before it is in that file;
 `<!-- src: path | token -->` means that exact token is in that file; `<!-- src: run: ... -->` means a command printed it.
-Live data is still OFF on the site until the lead turns it on for the preview. Re-check every number on the day it is
+Live data is ON for the preview (OWED_DATA=live); the practice-data version is what shows if that switch is off. Re-check every number on the day it is
 pasted. The matching test (300 pairs) is NOT scored yet; if it still is not scored, keep the "not scored yet" sentence.
 
 --- START OF DEVPOST TEXT ---
+
+**In short:** Owed checks California's unclaimed-property list against the IRS list of tax-exempt groups and shows a charity, PTA or booster club what the State may be holding for it. It found $3,029,681.92 for 363 groups, counting only the surest matches. Claiming is free.
 
 ## Inspiration
 
@@ -49,6 +51,11 @@ Behind that number: **547** <!-- src: public-data/live/index.json --> properties
 **Likely** is a second, smaller pile: $175,595.22 <!-- src: public-data/live/index.json --> across
 42 <!-- src: public-data/live/index.json --> properties and 35 <!-- src: public-data/live/index.json --> groups.
 It is shown on the group's page with the word "likely" and is never added into the big number.
+
+One group holds about half of the big number: $1,544,006.13 <!-- src: public-data/live/index.json | 1544006.13 --> is one hospital, mostly a single commission payable.
+Without it the total is about $1,485,676 <!-- src: run: 3029681.92 - 1544006.13 --> for 362 groups. The middle group is owed about $1,293 <!-- src: run: median of totalConfirmed over the 363 groups with cash -->,
+so most groups should expect hundreds or low thousands, not millions. The map page adds up to about $165,000 less than the home page
+because 38 groups have no county on file, so they are on the home page and in search but not on a county.
 
 ## How I built it
 
@@ -117,7 +124,7 @@ the totals add up and that no private person's name or any email or phone number
   list of likely partners, then score only those. That idea is the heart of the "How it decides" page.
 - A smaller number you can defend beats a bigger number you cannot.
 - "Same name" does not mean "same group". The State's own help page notes that companies can have the same name <!-- src: docs/SOURCES.md | companies can have the same name -->.
-- The best test is the one you do not tune on. I drew 300 pairs at random before changing anything,. **The 300-pair test is not scored yet**, so I do not claim an accuracy percent. When it is scored, the
+- The best test is the one you do not tune on. I drew 300 pairs at random before changing anything. **The 300-pair test is not scored yet**, so I do not claim an accuracy percent. When it is scored, the
   Method page will show the score and every miss.
 
 ## What's next
