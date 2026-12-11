@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
-import { connection } from "next/server";
+import { after, connection } from "next/server";
 import { networkInterfaces } from "node:os";
 
 import { LabelTool } from "@/components/label/LabelTool";
@@ -36,7 +36,22 @@ export default async function LabelPage({ searchParams }: { searchParams: Promis
   await connection();
   const host = (await headers()).get("host");
   const given = (await searchParams).key;
-  const key = await readOrCreateKey(benchDir());
+  let key: string;
+  try {
+    key = await readOrCreateKey(benchDir());
+  } catch {
+    // Setup problem (for example DATA_DIR missing). Only this Mac gets told; everyone else sees a plain 404.
+    if (!isLocalHost(host)) notFound();
+    return (
+      <div className="space-y-3 py-6">
+        <h1 className="text-2xl font-bold">The label tool is not set up yet</h1>
+        <p className="text-lg">
+          Set DATA_DIR in .env.local to a full folder path (starting with /), make sure that folder can be written to,
+          then restart the dev server and reload this page.
+        </p>
+      </div>
+    );
+  }
   if (keysMatch(typeof given === "string" ? given : null, key)) {
     return <LabelTool labelKey={key} phoneUrls={phoneUrls(host, key)} />;
   }
@@ -44,7 +59,9 @@ export default async function LabelPage({ searchParams }: { searchParams: Promis
   // The link is printed only in the terminal that runs the dev server, which only this Mac can see.
   if (!isLocalHost(host)) notFound();
   // Dev-only tool: the terminal is the one safe place to show the link.
-  console.info(`\n  Label tool link (keep it private): http://localhost:${port(host)}/label?key=${key}\n`);
+  // after() runs outside rendering, so React's dev log stream never carries the key to the browser.
+  const link = `http://localhost:${port(host)}/label?key=${key}`;
+  after(() => console.info(`\n  Label tool link (keep it private): ${link}\n`));
   return (
     <div className="space-y-3 py-6">
       <h1 className="text-2xl font-bold">Open your private label link</h1>

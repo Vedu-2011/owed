@@ -171,6 +171,7 @@ export function LabelTool({ labelKey, phoneUrls = [] }: LabelToolProps) {
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
       // Holding a key down must not answer (or undo) more than one pair.
+      if (event.repeat && (event.key === "Enter" || event.key === " ")) event.preventDefault(); // no repeat clicks on a focused button
       if (event.repeat || event.metaKey || event.ctrlKey || event.altKey) return;
       const choice = CHOICES.find((item) => item.key === event.key);
       if (choice) {

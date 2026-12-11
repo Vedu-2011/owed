@@ -5,7 +5,7 @@ import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 let requestHost = "localhost:3003";
-vi.mock("next/server", () => ({ connection: async () => undefined }));
+vi.mock("next/server", () => ({ connection: async () => undefined, after: (fn: () => void) => fn() }));
 vi.mock("next/headers", () => ({ headers: async () => new Headers({ host: requestHost }) }));
 
 import { DELETE, GET, POST } from "@/app/label/api/route";
