@@ -25,6 +25,7 @@ the made-up sample data. The AI coding tools listed under "AI tools" wrote code 
 | Playwright (@playwright/test) | Browser tests and screenshots | Apache-2.0 |
 | axe-core (@axe-core/playwright) | Accessibility checks | MPL-2.0 |
 | Geist font (via next/font) | The site's font | SIL OFL 1.1 |
+| qrcode (+ @types/qrcode), added Dec 11, 2026 | Makes the QR code on the printable group notice | MIT |
 
 ## Services and tools
 | Tool | Use |
