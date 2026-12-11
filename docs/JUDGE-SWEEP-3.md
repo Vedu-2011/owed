@@ -1,0 +1,43 @@
+# JUDGE SWEEP 3 — mock judges modeled on the real panel (Dec 10, 2026, job W)
+
+Three fresh Sonnet judges, each given the criteria wording (CLAUDE.md "Judging" line + docs/JUDGES.md), the live production
+build on :3000 (OWED_DATA=live, via Playwright at 375 and 1440) and docs/SCRIPT.md as the "video". Not real judges; a guide only.
+Personas follow docs/JUDGES.md: a senior distributed-systems engineer, a senior engineer at a big social network, a
+forward-deployed AI engineer.
+
+Note: the judges may have read SCRIPT v2 (it still said "$3,029,681.92 … 363 groups"). SCRIPT v3 landed on `next` during the
+run and already uses the live numbers ($3,234,207.61, 374 groups), so the "script numbers are stale" findings are fixed by v3.
+
+## Before (round 1)
+
+| Criterion | Distributed systems | Social network | Forward-deployed AI |
+|---|---|---|---|
+| Impact /30 | 24 | 23 | 24 |
+| Creativity /20 | 15 | 14 | 15 |
+| CS /15 | 12 | 11 | 12 |
+| Working result /15 | 10 | 10 | 11 |
+| Accessibility /10 | 8 | 8 | 8 |
+| Presentation /10 | 6 | 6 | 7 |
+| **Total /100** | **75** | **72** | **77** |
+
+## What they found, checked against the raw pages (round 1)
+
+| # | Finding | Judges | Checked? | Where it goes |
+|---|---|---|---|---|
+| 1 | Home headline shows a different total on every load; /es "differs" from / | all 3 | REAL, but the cause was the count-up animation: the server sends $3,234,208 on / and /es; screenshots caught it mid-count ($2.5M–$3.0M). A paused video frame would too. | SITE: count-up removed |
+| 2 | 608 Confirmed vs 586 published vs 380 groups vs 374 nonprofits: no reason given | dist, FDE | REAL (608 − 22 held back for privacy = 586 published, in 380 groups; 374 of them are owed cash = the home number) | SITE: one line under the diagram |
+| 3 | LA County: 90 groups on the home page, 93 on /places (Riverside 11 vs 12) | dist | REAL (home counted groups owed cash; /places counted groups with any Confirmed record) | SITE: home uses the /places rule; test checks every county |
+| 4 | "1 in 959" doesn't follow from the numbers shown (284,440 × 204,755 / 60.5M ≈ 962) | dist | REAL (the matcher compared 283,484 rows; 284,440 is the State-file filter count before cleaning) | SITE: diagram shows the 283,484 rows actually compared |
+| 5 | Diagram small on desktop; reproducibility claims not shown how to check | dist | see fixes | SITE |
+| 6 | Search: "food bank", "PTA", "booster club" each find 1 group; typo finds nothing, no suggestion | social | see fixes | SITE |
+| 7 | One hospital dominates; the 47.7% line is far below the headline | social, FDE | REAL (line is under the top-10 list) | SITE |
+| 8 | Group page long on a phone: reasons repeat per record; "Reported on: Not given" on every record | social | see fixes | SITE |
+| 9 | /es "Por qué importa" quote is in English with no translation | social | see fixes | SITE |
+| 10 | No printable checklist for the treasurer | FDE | see fixes | SITE |
+| 11 | Accuracy test (11 of 13) was taken before the honor-society fix and not re-run | dist, FDE | REAL (said on /method) | PLANNER: re-score the frozen 300 pairs ($0, saved labels) — not app/ components/ lib/ui/ |
+| 12 | SCRIPT row 2:15–2:40 too dense; show the pipeline picture; show /es on screen | all 3 | — | PLANNER: docs/SCRIPT.md (not this job's folders) |
+
+## What impressed them
+- Honest limits stated in plain words: tiers, held-back groups, misses listed, "No AI decides a match".
+- Checkable proof on each group page: the State's property ID, side-by-side name/city/ZIP/street, plain reasons.
+- No console errors, no sideways scroll at 375, friendly 404 and no-result states, 0 private people shown.
