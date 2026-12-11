@@ -27,6 +27,7 @@ const reasonText = {
   unverified_dba: "The trade name needs a verified match",
   status_warning: "The organization has a status warning that needs review",
   ambiguous: "Another organization is too close to pick a single match",
+  host_campus_name: "The match is only a campus name listed on another group's record",
 } as const;
 
 export type ReasonCode = keyof typeof reasonText;
@@ -69,6 +70,20 @@ function schoolGroupType(name: string): string | undefined {
   return /\bparent teacher (?:student association|association|organization)\b/.exec(name)?.[0];
 }
 
+const campusWords = new Set(["university", "college"]);
+
+// A student chapter (honor society, fraternity) lists its CAMPUS in SORT_NAME. When the owner is a campus and the
+// IRS NAME shares no distinct word with it, the match came only from that campus listing: not the same group.
+function isHostCampusName(
+  owner: NormalizedOwner,
+  org: NormalizedOrganization,
+  nameField: string,
+): boolean {
+  if (nameField !== "SORT_NAME" || !owner.name.tokens.some((token) => campusWords.has(token))) return false;
+  const distinct = new Set(owner.name.informativeTokens);
+  return !org.name.informativeTokens.some((token) => distinct.has(token));
+}
+
 function evaluate(owner: NormalizedOwner, org: NormalizedOrganization): Candidate {
   const result = scoreNormalized(owner, org);
   const compared = result.nameField === "NAME" ? org.name : org.altName;
@@ -109,6 +124,7 @@ function evaluate(owner: NormalizedOwner, org: NormalizedOrganization): Candidat
   if (!verifiedTradeName && [leftName, org.name.comparisonKey, rightName].some((name) => dbaMarker.test(name))) {
     reasonCodes.push("unverified_dba");
   }
+  if (!verifiedTradeName && isHostCampusName(owner, org, result.nameField)) reasonCodes.push("host_campus_name");
   if (org.original.statusWarning) reasonCodes.push("status_warning");
   if ((!owner.name.informativeTokens.length || !compared.informativeTokens.length)
     && !(result.sameCity && result.anchor)) {
