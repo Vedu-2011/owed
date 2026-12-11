@@ -1,6 +1,7 @@
 // Saves the wide pipeline picture for the video: docs/video/pipeline.svg and a 1920x1080 docs/video/pipeline.png.
 // Same component and same numbers as /method (public-data/live/pipeline.json). English only (the video is in English).
-// Usage: npx tsx scripts/pipeline-stats/export-picture.tsx
+// Usage: npx tsx scripts/pipeline-stats/export-picture.tsx            (English, into docs/video)
+//        npx tsx scripts/pipeline-stats/export-picture.tsx --es <dir>  (Spanish copy into another folder, to check it)
 import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "@playwright/test";
@@ -10,12 +11,14 @@ import { pipelineStrings } from "../../components/method/pipeline-strings";
 import { readPipeline } from "../../lib/ui/pipeline";
 
 const FONT = "'Public Sans', Helvetica, Arial, sans-serif";
-const out = path.join(process.cwd(), "docs", "video");
+const esAt = process.argv.indexOf("--es");
+const lang = esAt >= 0 ? "es" : "en";
+const out = esAt >= 0 ? path.resolve(process.argv[esAt + 1] ?? "") : path.join(process.cwd(), "docs", "video");
 
 async function main() {
   const stats = readPipeline(path.join(process.cwd(), "public-data", "live"));
   if (!stats) throw new Error("public-data/live/pipeline.json is missing or broken: run scripts/pipeline-stats/build.mjs first");
-  const svg = renderToStaticMarkup(<PipelineDiagram t={pipelineStrings("en", stats)} layout="wide" font={FONT} />)
+  const svg = renderToStaticMarkup(<PipelineDiagram t={pipelineStrings(lang, stats)} layout="wide" font={FONT} />)
     .replace(' class="h-auto w-full"', "")
     .replace(' aria-hidden="true"', ' role="img"');
   fs.mkdirSync(out, { recursive: true });
@@ -29,7 +32,7 @@ async function main() {
   } finally {
     await browser.close();
   }
-  console.log("wrote docs/video/pipeline.svg and docs/video/pipeline.png");
+  console.log(`wrote pipeline.svg and pipeline.png (${lang}) in ${path.relative(process.cwd(), out) || "."}`);
 }
 
 main().catch((err) => {

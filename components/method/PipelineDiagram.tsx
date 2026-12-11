@@ -49,20 +49,21 @@ function StageBox({ box, stage, size, shadow, oneLine }: { box: Box; stage: Stag
   );
 }
 
-/** A tier: name and note on the left, the count on the right. */
+/** A tier: name on the left and the count on the right of the top line, the note on its own line below. */
 function TierBox({ box, stage, size }: { box: Box; stage: Stage; size: Size }) {
   const tone = TONE[box.key] ?? WHITE;
-  const mid = box.y + box.h / 2;
+  const top = box.y + box.h * 0.44;
+  const bottom = box.y + box.h * 0.82;
   return (
     <g>
       <rect x={box.x} y={box.y} width={box.w} height={box.h} rx={size.pad} fill={tone.fill} />
-      <text x={box.x + size.pad} y={mid - size.label * 0.2} fontSize={size.label} fontWeight={700} fill={tone.ink}>{stage.label[0]}</text>
-      <text x={box.x + size.pad} y={mid + size.detail * 0.95} fontSize={size.detail} fill={tone.muted}>{stage.detail[0]}</text>
+      <text x={box.x + size.pad} y={top} fontSize={size.label} fontWeight={700} fill={tone.ink}>{stage.label[0]}</text>
       {stage.value ? (
-        <text x={box.x + box.w - size.pad} y={mid + size.value * 0.35} fontSize={size.value} fontWeight={700} fill={tone.ink} textAnchor="end">
+        <text x={box.x + box.w - size.pad} y={top + size.value * 0.08} fontSize={size.value} fontWeight={700} fill={tone.ink} textAnchor="end">
           {stage.value}
         </text>
       ) : null}
+      <text x={box.x + size.pad} y={bottom} fontSize={size.detail} fill={tone.muted}>{stage.detail[0]}</text>
     </g>
   );
 }
@@ -125,7 +126,7 @@ function Wide({ t, font }: { t: PipelineStrings; font: string }) {
       {t.subtitle ? <text x={COL[0]} y={145} fontSize={27} fill={MUTED}>{t.subtitle}</text> : null}
       {[...row1, ...row2].map((b) => <StageBox key={b.key} box={b} stage={s[b.key]} size={WIDE_SIZE} shadow="owed-wide" />)}
       <StageBox box={irs} stage={s.irs} size={WIDE_SIZE} shadow="owed-wide" oneLine />
-      {tiers.map((b) => <TierBox key={b.key} box={b} stage={s[b.key]} size={{ ...WIDE_SIZE, value: 42 }} />)}
+      {tiers.map((b) => <TierBox key={b.key} box={b} stage={s[b.key]} size={{ ...WIDE_SIZE, value: 40 }} />)}
       <Arrows id="owed-wide" arrows={arrows} width={5} />
       {t.strip.map((line, i) => (
         <g key={line}>
