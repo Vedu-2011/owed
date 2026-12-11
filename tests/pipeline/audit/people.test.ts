@@ -1,4 +1,4 @@
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdtempSync, symlinkSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -19,6 +19,12 @@ describe("problemWithName", () => {
     expect(problemWithName("Pat Example")).toBe("person");
     expect(problemWithName("Example, Pat Q")).toBe("person");
     expect(problemWithName("Pat Q Example JR")).toBe("person");
+  });
+  it("flags surnames that are also group words, longer names and trusts", () => {
+    for (const n of ["Robert Church", "Mary Ann Smith", "John Robert Smith", "John & Mary Smith", "Maria De La Cruz", "Smith Family Trust"]) {
+      expect(problemWithName(n), n).not.toBeNull();
+    }
+    expect(problemWithName("Larkspur Vale Food Pantry")).toBeNull();
   });
   it("flags trustees, estates, emails and phones", () => {
     expect(problemWithName("Moon Moth PTA FBO Pat Example")).toBe("representative");
@@ -51,6 +57,18 @@ describe("auditResults", () => {
   });
 });
 
+describe("every field and bad input", () => {
+  it("finds an email or phone in any field, including ones not named in the schema", () => {
+    const r = auditResults([{ org: org("Moon Moth PTA"), properties: [row("Moon Moth PTA", { ownerAddress2: "x@y.test", ownerZip: "555-010-1234" })] }]);
+    expect(r.failures).toMatchObject({ email: 1, phone: 1 });
+  });
+  it("counts null entries as bad files instead of crashing", () => {
+    const r = auditResults([null, { org: org("Moon Moth PTA"), properties: [] }]);
+    expect(r.failures.badFile).toBe(1);
+    expect(r.ok).toBe(false);
+  });
+});
+
 describe("command line", () => {
   const run = (dir: string) => spawnSync("node", [path.resolve("pipeline/audit/people.mjs"), dir], { encoding: "utf8" });
   it("exits 1 on a failure and prints counts, never the name", () => {
@@ -60,6 +78,20 @@ describe("command line", () => {
     expect(r.status).toBe(1);
     expect(r.stdout).toContain("FAIL");
     expect(r.stdout + r.stderr).not.toContain("Pat Example");
+  });
+  it("bad JSON fails with counts only (no file text)", () => {
+    const dir = mkdtempSync(path.join(tmpdir(), "owed-people-"));
+    writeFileSync(path.join(dir, "a.json"), '{"org": {"name": "Pat Example" oops');
+    const r = run(dir);
+    expect(r.status).toBe(1);
+    expect(r.stdout + r.stderr).not.toContain("Pat Example");
+  });
+  it("still runs when started through a symlink", () => {
+    const dir = mkdtempSync(path.join(tmpdir(), "owed-people-"));
+    writeFileSync(path.join(dir, "a.json"), JSON.stringify({ org: org("Moon Moth PTA"), properties: [row("Pat Example")] }));
+    const link = path.join(dir, "link.mjs");
+    symlinkSync(path.resolve("pipeline/audit/people.mjs"), link);
+    expect(spawnSync("node", [link, dir], { encoding: "utf8" }).status).toBe(1);
   });
   it("exits 0 on clean data and 2 when there is nothing to check", () => {
     const dir = mkdtempSync(path.join(tmpdir(), "owed-people-"));
