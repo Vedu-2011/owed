@@ -2,6 +2,8 @@
 // Long record lists start short: the first few records show, the rest wait behind a "Show all N records" button.
 // Hidden records are display:none (not read by screen readers) until opened; opening moves focus to the first
 // newly shown record so keyboard and screen-reader users land on the new content.
+// The server marks hidden-at-first items with EXTRA_RECORD from lib/ui/more-records.ts (a plain module: a server
+// component cannot read plain values from a "use client" file).
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
 interface MoreRecordsProps {
@@ -11,9 +13,6 @@ interface MoreRecordsProps {
   showFewerLabel: string;
   children: ReactNode;
 }
-
-/** Put this class on anything that should hide while the list is short. */
-export const EXTRA_RECORD = "group-data-[collapsed=true]/records:hidden";
 
 export function MoreRecords({ hasMore, showAllLabel, showFewerLabel, children }: MoreRecordsProps) {
   const id = useId();

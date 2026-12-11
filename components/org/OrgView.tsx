@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { KindIcon } from "@/components/home/KindIcon";
-import { EXTRA_RECORD, MoreRecords } from "@/components/org/MoreRecords";
+import { MoreRecords } from "@/components/org/MoreRecords";
 import { NotUsButton } from "@/components/org/NotUs";
 import { NotUsCount } from "@/components/org/NotUsCount";
 import { ProofPanel, RelatedGroups } from "@/components/org/Proof";
@@ -16,6 +16,7 @@ import { HOME_STRINGS } from "@/lib/ui/home-strings";
 import { formatDate, formatDollars, tierTotal } from "@/lib/ui/money";
 import { ORG_STRINGS } from "@/lib/ui/org-strings";
 import { UI_STRINGS, type Lang, type UiStrings } from "@/lib/ui/strings";
+import { EXTRA_RECORD } from "@/lib/ui/more-records";
 import { claimStarted } from "@/lib/ui/small-groups";
 import { plainWhy } from "@/lib/ui/why-words";
 
