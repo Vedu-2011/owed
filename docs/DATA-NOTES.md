@@ -134,7 +134,7 @@ The frozen score above was measured BEFORE this fix. It was not run again (the f
 
 Fix (rule `host_campus_name`, engine/decide.ts): when the owner's name has "university" or "college" in it, the match came only from the IRS SORT_NAME, and the IRS NAME shares no distinct word with the owner, the pair is held back as Can't tell. Tests use made-up names (tests/engine/decide.test.ts).
 
-Effect on the statewide match (same files: Controller 2026-12-02, IRS 2026-11-10):
+Effect on the statewide match (same files: Controller 2026-12-02, IRS 2026-11-10). STATUS: the engine fix is on `next`. The re-made public data (the "After fix" column) is NOT on `next` yet: it is on branch `feat/codex-c-day1` and waits for the planner, because it changes the headline in the Devpost text, the script and the gallery pictures. `public-data/live` on `next` is still the "Before fix" column.
 
 | | Before fix | After fix |
 |---|---|---|

@@ -146,7 +146,7 @@ export const METHOD_EN: MethodStrings = {
   benchResult: (r) =>
     `On the ${r.set} set (${r.pairs} pairs, scored ${r.date}), Owed said Confirmed ${r.shown} times and was right ${r.right} times: ${r.accuracy}.`,
   benchContext: (c) =>
-    `The two reviewers agreed on ${c.agreement} of the pairs; when they disagreed, the pair counts as can't tell. Because only a few pairs were Confirmed, the true rate could be anywhere from ${c.low} to ${c.high} (95% range).${c.beforeFix ? " This score was taken before a fix to how a school's name on a student club's record is matched. The fix is in the live numbers; the test was not run again." : ""}`,
+    `The two reviewers agreed on ${c.agreement} of the pairs; when they disagreed, the pair counts as can't tell. Because only a few pairs were Confirmed, the true rate could be anywhere from ${c.low} to ${c.high} (95% range).${c.beforeFix ? " This score was taken before a fix to how a school's name on a student club's record is matched. The test was not run again." : ""}`,
   benchMissesHeading: "Every miss",
   benchNoMisses: "No misses.",
   benchMiss: (m) => `Pair ${m.id}: Owed said ${m.ourTier}; the label says ${m.label}.`,

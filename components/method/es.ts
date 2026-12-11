@@ -94,7 +94,7 @@ export const METHOD_ES: MethodStrings = {
   benchResult: (r) =>
     `En el conjunto ${r.set} (${r.pairs} pares, calificado el ${r.date}), Owed dijo Confirmado ${r.shown} veces y acertó ${r.right} veces: ${r.accuracy}.`,
   benchContext: (c) =>
-    `Los dos revisores coincidieron en ${c.agreement} de los pares; cuando no coincidieron, el par cuenta como no se puede saber. Como solo unos pocos pares fueron Confirmados, la tasa real podría estar entre ${c.low} y ${c.high} (rango de 95%).${c.beforeFix ? " Esta calificación se hizo antes de corregir cómo se compara el nombre de una escuela en el registro de un club estudiantil. La corrección ya está en los números en vivo; la prueba no se repitió." : ""}`,
+    `Los dos revisores coincidieron en ${c.agreement} de los pares; cuando no coincidieron, el par cuenta como no se puede saber. Como solo unos pocos pares fueron Confirmados, la tasa real podría estar entre ${c.low} y ${c.high} (rango de 95%).${c.beforeFix ? " Esta calificación se hizo antes de corregir cómo se compara el nombre de una escuela en el registro de un club estudiantil. La prueba no se repitió." : ""}`,
   benchMissesHeading: "Cada error",
   benchNoMisses: "Sin errores.",
   benchMiss: (m) => `Par ${m.id}: Owed dijo ${m.ourTier}; la etiqueta dice ${m.label}.`,
