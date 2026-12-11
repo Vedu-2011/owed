@@ -4,7 +4,7 @@
 // blocks.duckdb), never on the property id alone. Prints counts and totals only, never a name.
 import { existsSync } from "node:fs";
 import { mkdir, mkdtemp, readFile, rename, writeFile } from "node:fs/promises";
-import { basename, isAbsolute, join } from "node:path";
+import { isAbsolute, join } from "node:path";
 import { duckRows } from "../match/duck";
 import { cantTellQuery, rowsQuery } from "./queries";
 import { buildPublicData, centsText, toCents, type JoinedRow, type PublicData } from "./build";
@@ -42,31 +42,33 @@ function reconcile(data: PublicData, stats: Stats): void {
       throw new Error(`${tier}: ${rows} properties / ${centsText(cents)} (published + withheld) does not equal stats.json ${s.rows} / ${s.reportedCashUnpaid}. Nothing written.`);
     }
   }
-  if (toCents(stats.confirmedHeadline) !== toCents(stats.tiers.find((t) => t.tier === "confirmed")?.reportedCashUnpaid ?? "x")) {
+  if (toCents(stats.confirmedHeadline) !== toCents(stats.tiers.find((t) => t.tier === "confirmed")?.reportedCashUnpaid ?? "0")) {
     throw new Error("stats.json headline and Confirmed tier disagree. Nothing written.");
   }
 }
 
-/** Write a fresh folder next to live, then swap. The old copy is moved (never deleted); if the swap fails it goes back. */
+/**
+ * Write a fresh folder in DATA_DIR (outside the repo), then swap it in. The old live folder is moved to
+ * DATA_DIR/publish-old (never deleted); if the swap fails it is put back. Nothing private is ever left in the repo.
+ */
 async function swapIn(repo: string, root: string, data: PublicData): Promise<number> {
   const live = join(repo, "public-data", "live");
-  const staging = await mkdtemp(join(repo, "public-data", ".live-"));
+  const work = join(root, "publish");
+  const keep = join(root, "publish-old");
+  await mkdir(work, { recursive: true, mode: 0o700 });
+  await mkdir(keep, { recursive: true, mode: 0o700 });
+  const staging = await mkdtemp(join(work, ".live-"));
   const bytes = await writeAll(staging, data);
-  const old = join(repo, "public-data", `.live-old-${new Date().toISOString().replace(/[:.]/g, "-")}`);
+  const old = join(keep, `live-${new Date().toISOString().replace(/[:.]/g, "-")}`);
   const hadLive = existsSync(live);
-  if (hadLive) await rename(live, old);
+  if (hadLive) await rename(live, old); // fails before any change if DATA_DIR is on another disk
   try {
     await rename(staging, live);
   } catch (error) {
-    if (hadLive) await rename(old, live);
+    if (hadLive) {
+      await rename(old, live).catch(() => console.error("Could not put the old live folder back; it is in DATA_DIR/publish-old."));
+    }
     throw error;
-  }
-  if (hadLive) {
-    const keep = join(root, "publish-old");
-    await mkdir(keep, { recursive: true, mode: 0o700 });
-    await rename(old, join(keep, basename(old))).catch(() => {
-      console.error("Old live copy left in public-data/.live-old-*; move it out of the repo by hand.");
-    });
   }
   return bytes;
 }
@@ -127,7 +129,6 @@ async function main() {
     megabytes: Math.round((bytes / 1e6) * 100) / 100,
   };
   // Private report (counts and cents only) so tests can reconcile published + withheld with stats.json exactly.
-  await mkdir(join(root, "publish"), { recursive: true, mode: 0o700 });
   await writeFile(join(root, "publish", "report.json"), JSON.stringify(report, null, 2) + "\n", { mode: 0o600 });
   console.log(JSON.stringify(report, null, 2));
 }

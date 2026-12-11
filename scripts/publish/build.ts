@@ -73,9 +73,10 @@ export function toCents(text: string | null): number {
 
 export const centsText = (cents: number) => `${Math.floor(cents / 100)}.${String(cents % 100).padStart(2, "0")}`;
 
-// Care-of / attention words (same list as pipeline/load/controller.ts: C/O, CARE OF, IN CARE OF, ATT, ATTN, ATTENTION, FAO)
-// and a lone "%" start text about a person or an office: cut it and everything after.
-const CARE_OF = /(?:^|[^\p{L}\p{N}])(?:c\s*\/\s*o|(?:in )?care\s+of|att(?:n|ention)?\.?|fao)(?:[^\p{L}\p{N}]|$)|(?:^|\s)%/iu;
+// Care-of / attention markers (C/O, IN CARE OF, ATTN, ATTENTION, FAO) and a lone "%" start text about a person or an
+// office: cut it and everything after. Bare "care of" and "att" are NOT cut: real names use them ("Hospice Care of ...").
+// If nothing is left, the matched organization's own name is shown instead.
+const CARE_OF = /(?:^|[^\p{L}\p{N}])(?:c\s*\/\s*o|in care of|attn|attention|fao)(?:[^\p{L}\p{N}]|$)|(?:^|\s)%/iu;
 
 /** The owner name with any care-of / attention text removed. Empty when nothing is left. */
 export function stripCareOf(name: string): string {
