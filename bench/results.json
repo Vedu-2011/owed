@@ -1,0 +1,13 @@
+{
+  "date": "December 10, 2026",
+  "set": "frozen",
+  "pairs": 200,
+  "confirmedShown": 13,
+  "confirmedRight": 11,
+  "context": { "agreementPercent": "95.0", "rangeLow": "57.8", "rangeHigh": "95.7", "scoredBeforeFix": true },
+  "misses": [
+    { "id": "P253", "ourTier": "confirmed", "label": "different", "note": "A university matched to a student honor society that lists the university's name. Fixed after this test." },
+    { "id": "P275", "ourTier": "confirmed", "label": "different", "note": "Same cause as P253. Fixed after this test." },
+    { "id": "P197", "ourTier": "likely", "label": "different", "note": "A university and its own foundation have almost the same name. Likely only means probably." }
+  ]
+}

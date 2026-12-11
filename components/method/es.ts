@@ -89,10 +89,12 @@ export const METHOD_ES: MethodStrings = {
     "Propiedades que ya tienen un reclamo pagado. Owed no las cuenta en ningún total.",
   ],
   benchHeading: "La prueba honesta",
-  benchIntro: `Antes de ajustar nada, se escogieron ${P.benchPairs.value} pares de nombres al azar. Una persona marca cada par: mismo grupo, grupo distinto o no se puede saber. La meta: cuando Owed dice Confirmado, acierta al menos ${P.benchTarget.value} de cada 100 veces en pares que nunca se usaron para ajustar. Se lista cada error.`,
+  benchIntro: `Antes de ajustar nada, se escogieron ${P.benchPairs.value} pares de nombres al azar. Dos revisores ciegos de Claude (no una persona) marcan cada par: mismo grupo, grupo distinto o no se puede saber. La meta: cuando Owed dice Confirmado, acierta al menos ${P.benchTarget.value} de cada 100 veces en pares que nunca se usaron para ajustar. Se lista cada error.`,
   benchPending: "El resultado completo aún no está en esta página. Dos revisores ciegos de Claude (no una persona) etiquetaron 300 pares. En los 200 que califiqué una sola vez, 11 de 13 coincidencias Confirmadas eran correctas. Es una muestra pequeña, así que no es una tasa para todo el Estado.",
   benchResult: (r) =>
     `En el conjunto ${r.set} (${r.pairs} pares, calificado el ${r.date}), Owed dijo Confirmado ${r.shown} veces y acertó ${r.right} veces: ${r.accuracy}.`,
+  benchContext: (c) =>
+    `Los dos revisores coincidieron en ${c.agreement} de los pares; cuando no coincidieron, el par cuenta como no se puede saber. Como solo unos pocos pares fueron Confirmados, la tasa real podría estar entre ${c.low} y ${c.high} (rango de 95%).${c.beforeFix ? " Esta calificación se hizo antes de corregir cómo se compara el nombre de una escuela en el registro de un club estudiantil. La corrección ya está en los números en vivo; la prueba no se repitió." : ""}`,
   benchMissesHeading: "Cada error",
   benchNoMisses: "Sin errores.",
   benchMiss: (m) => `Par ${m.id}: Owed dijo ${m.ourTier}; la etiqueta dice ${m.label}.`,

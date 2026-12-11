@@ -121,3 +121,27 @@ Labels by two blind Claude reviewers, not by a person. The 200 frozen pairs were
 | Can't tell | 179 | 31 | 128 | 20 | not scored; 31 of the 47 "same" pairs (66%) sit here |
 
 Plain reading: in this sample, Confirmed was right 11 times out of 13. That is below the 95% bar the planner set for adopting a relaxation, so loosening any rule would have made it worse. The range is wide because only 13 Confirmed pairs landed in the sample, and the pairs were drawn evenly across name-score bands, so this is NOT a statewide rate. Do not quote it as one. Confirmed money in this sample (each property once, paid claims = $0): $20,459.23. The same engine also misses real matches: about two in three "same" pairs were left as "Can't tell". Nothing was tuned on the frozen pairs.
+
+### Error check on the 3 frozen pairs the engine got wrong (Dec 10 2026, no names here)
+
+The frozen score above was measured BEFORE this fix. It was not run again (the frozen file can be scored one time only). This is error analysis, not tuning.
+
+| Class | Count | What it was |
+|---|---|---|
+| (a) The AI reviewers made a mistake | 0 | |
+| (b) A real engine bug | 2 | Both were Confirmed pairs: a university matched to a student honor-society chapter. The chapter's IRS SORT_NAME holds the campus name, and an exact SORT_NAME match counted as proof. The spec says SORT_NAME "is a useful comparison field, not proof by itself". |
+| (c) Truly ambiguous | 1 | A Likely pair: a university and its own foundation (almost the same words). "Likely" only claims "probably". No rule changed for this one, because that would be tuning on the frozen set. |
+
+Fix (rule `host_campus_name`, engine/decide.ts): when the owner's name has "university" or "college" in it, the match came only from the IRS SORT_NAME, and the IRS NAME shares no distinct word with the owner, the pair is held back as Can't tell. Tests use made-up names (tests/engine/decide.test.ts).
+
+Effect on the statewide match (same files: Controller 2026-12-02, IRS 2026-11-10):
+
+| | Before fix | After fix |
+|---|---|---|
+| Confirmed properties (before the privacy check) | 569 | 608 |
+| Confirmed reported cash (before the privacy check) | $3,084,555.34 | $3,283,622.94 |
+| Likely properties | 44 | 45 |
+| Published Confirmed (after the privacy check) | $3,029,681.92 · 547 properties | $3,234,207.61 · 586 properties |
+
+Why Confirmed grew: 42 properties of real universities (their own IRS record has the exact same name, city and ZIP) had been held back as "another group is just as close", because student chapters borrowed the campus name. With the chapters held back, the university's own record wins. 3 Confirmed became Can't tell (2 wrong-looking matches of a university to a student group, 1 to a student association); 1 Likely became Can't tell. The same 18 "Exact name through SORT_NAME" Confirmed rows were looked at one by one: the ones that are a university owner and a fraternity or honor-society record are the bug; the rest (a hospital run by a district, PTA/PTO and teachers' association chapters with their own EIN, a church) are real aliases and are untouched.
+Checks after the fix: bench/sanity.ts on EVERY Confirmed (608) and Likely (45) row = 0 failures; cash reconciles to the cent (published + withheld = match report); people check passes.
