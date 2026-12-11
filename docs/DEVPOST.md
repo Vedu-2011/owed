@@ -5,7 +5,7 @@ Written Dec 10, 2026. Everything under the line "--- START OF DEVPOST TEXT ---" 
 `npx vitest run tests/docs`). Format: `<!-- src: path -->` means the number just before it is in that file;
 `<!-- src: path | token -->` means that exact token is in that file; `<!-- src: run: ... -->` means a command printed it.
 Live data is ON for the preview (OWED_DATA=live); the practice-data version is what shows if that switch is off. Re-check every number on the day it is
-pasted. The matching test (300 pairs) is NOT scored yet; if it still is not scored, keep the "not scored yet" sentence.
+pasted. The 300-pair test IS scored now (docs/DATA-NOTES.md, Dec 10); the frozen result must stay exactly as written there.
 
 --- START OF DEVPOST TEXT ---
 
@@ -124,12 +124,11 @@ the totals add up and that no private person's name or any email or phone number
   list of likely partners, then score only those. That idea is the heart of the "How it decides" page.
 - A smaller number you can defend beats a bigger number you cannot.
 - "Same name" does not mean "same group". The State's own help page notes that companies can have the same name <!-- src: docs/SOURCES.md | companies can have the same name -->.
-- The best test is the one you do not tune on. I drew 300 pairs at random before changing anything. **The 300-pair test is not scored yet**, so I do not claim an accuracy percent. When it is scored, the
-  Method page will show the score and every miss.
+- The best test is the one you do not tune on. I drew 300 pairs at random before changing anything. The labels came from two separate, blind Claude reviewers, **not a person**. They agreed on 285 <!-- src: docs/DATA-NOTES.md | 285 of 300 --> of 300 pairs, and the 15 they disagreed on count as "can't tell". I scored 100 of the pairs to check my rules, and changed nothing. Then I scored the other 200 exactly once. Of the 13 Confirmed pairs in that sample, 11 <!-- src: docs/DATA-NOTES.md | 11 times out of 13 --> were the same group and 2 were different (84.6% <!-- src: docs/DATA-NOTES.md | 84.6% -->, range 57.8%–95.7% <!-- src: docs/DATA-NOTES.md | 57.8%–95.7% -->). That is a small sample drawn evenly across score bands, so it is NOT a statewide rate and I do not quote it as one. It also shows the other side: about two in three real matches were left as "can't tell", so Owed finds fewer groups than exist.
 
 ## What's next
 
-- Score the 300-pair test and show the result, with every miss.
+- Have a person check a bigger sample than 300 pairs, so the accuracy number has a tighter range.
 - Look at the 18 held-back groups by hand.
 - Add the other State price bands (under $500), and the Thursday file refresh, to see which matched properties get claimed.
 - Real native-speaker check of the Spanish pages. Right now the Spanish was written with AI help and checked only by code tests.

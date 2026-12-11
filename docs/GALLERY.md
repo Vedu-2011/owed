@@ -15,7 +15,7 @@ Alt text for each is the "Must show" line, in plain words.
 | 6 | Map `/places` | 1440 | The California county map with dollars on hover for one county; the legend. |
 | 7 | A place page `/place/<slug>` | 375 | The town or county name, its dollars, the list of groups found there. |
 | 8 | How it decides `/how` | 1440 | Two names typed in, and the clean → compare → decide steps with the result. |
-| 9 | Method `/method` | 1440 | The data dates, the limits list, and the "not scored yet" line (or the score, if it is scored by then). |
+| 9 | Method `/method` | 1440 | The data dates, the limits list, and the limits and the 300-pair test result (two blind Claude reviewers, not a person). |
 | 10 | Spanish home `/es` | 375 | The Spanish headline, the Spanish safety line, and the language switch back to English. |
 
 ## After taking them
