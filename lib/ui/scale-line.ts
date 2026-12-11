@@ -50,7 +50,7 @@ export function scaleFacts(scale: SiteScale, lang: Lang): ScaleFacts {
 export function scaleSentence(f: ScaleFacts, lang: Lang): string {
   const most = f.companyMost;
   if (lang === "es") {
-    return `California guarda ${f.held} a nombre de lo que parecen ser grupos. ${most ? "La mayor parte" : "Una parte"} (${f.companyPercent}%) está a nombres que terminan como los de una empresa, como Inc. o LLC. Owed pudo comprobar que ${f.proven} es de organizaciones sin fines de lucro (${f.provenPercent}%).`;
+    return `California guarda ${f.held} a nombre de lo que parecen ser grupos. ${most ? "La mayor parte" : "Una parte"} (${f.companyPercent}%) está a nombres que terminan como los de una empresa, como Inc. o LLC. Hasta ahora, Owed comprobó que ${f.proven} es de organizaciones sin fines de lucro (${f.provenPercent}%).`;
   }
-  return `California holds ${f.held} under names that look like groups. ${most ? "Most of it" : "Some of it"} (${f.companyPercent}%) is under names that end like a company's, such as Inc. or LLC. Owed could prove ${f.proven} belongs to nonprofits (${f.provenPercent}%).`;
+  return `California holds ${f.held} under names that look like groups. ${most ? "Most of it" : "Some of it"} (${f.companyPercent}%) is under names that end like a company's, such as Inc. or LLC. So far, Owed has proven that ${f.proven} belongs to nonprofits (${f.provenPercent}%).`;
 }

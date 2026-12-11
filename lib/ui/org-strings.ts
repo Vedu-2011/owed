@@ -13,6 +13,8 @@ export interface OrgStrings {
   verdicts: Record<ProofVerdict, string>;
   empty: string;
   streetHidden: string;
+  /** Same as streetHidden, for when the matcher did compare the street and found it the same. */
+  streetHiddenChecked: string;
   altNameUsed: string;
   propertiesTitle: (n: number) => string;
   share: string;
@@ -49,6 +51,7 @@ export const ORG_EN: OrgStrings = {
   },
   empty: "Not given",
   streetHidden: "Not shown on this site",
+  streetHiddenChecked: "Owed checked it; not shown here",
   altNameUsed: "The State's records use this second name, not the first one. Search for it on the State's site.",
   propertiesTitle: (n) => `What the State is holding (${ITEMS(n, "record", "records")})`,
   share: "Share this page",
@@ -82,6 +85,7 @@ export const ORG_ES: OrgStrings = {
   },
   empty: "No se indica",
   streetHidden: "No se muestra en este sitio",
+  streetHiddenChecked: "Owed la revisó; no se muestra aquí",
   altNameUsed: "Los registros del Estado usan este segundo nombre, no el primero. Búsquelo en el sitio del Estado.",
   propertiesTitle: (n) => `Lo que guarda el Estado (${ITEMS(n, "registro", "registros")})`,
   share: "Compartir esta página",

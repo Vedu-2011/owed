@@ -97,7 +97,7 @@ const groupsEs = (n: number) => `${n.toLocaleString("en-US")} ${n === 1 ? "grupo
 
 export const HOME_EN: HomeStrings = {
   heroLead: (n) => `that the State is holding for ${n} California nonprofits`,
-  kindNouns: { health: "health groups", faith: "faith groups", youth: "youth groups", schools: "PTAs", food: "food banks", other: "other nonprofits" },
+  kindNouns: { health: "health groups", faith: "faith groups", youth: "youth groups", schools: "school groups", food: "food banks", other: "other nonprofits" },
   heroKinds: (nouns, other) => {
     const words = nouns.map((w, i) => (i === 0 ? w[0].toUpperCase() + w.slice(1) : w));
     if (other > 0) return `${words.join(", ")} and ${other} ${other === 1 ? "other kind" : "other kinds"} of groups.`;
@@ -157,7 +157,7 @@ export const HOME_EN: HomeStrings = {
   quoteWho: "California State Controller Malia Cohen, March 2026",
   quoteTranslation: null,
   quoteSource: "quoted by Patch",
-  whyBody: "Most of that money belongs to people. Owed looks for the part that belongs to groups that serve kids and neighbors: PTAs, food banks, clinics and churches that may not know it is there.",
+  whyBody: "Most of that money belongs to people. Owed looks for the part that belongs to groups that serve kids and neighbors: churches, clinics, youth groups, school groups and food banks that may not know it is there.",
   topTitle: "The biggest finds",
   topSub: "Confirmed cash the State is holding, by group. Bars are to scale.",
   seeProof: "See the proof",
@@ -167,7 +167,7 @@ export const HOME_EN: HomeStrings = {
   findCardTitle: "A random find",
   findButtonFirst: "Show me a random find",
   findButtonNext: "Show me another find",
-  findWhat: (type, holder) => `${type}, reported by ${holder}`,
+  findWhat: (type, holder) => `What the State calls it: ${type}. Sent to the State by ${holder.replace(/\.+$/, "")}.`,
   findWhy: "Why it matches",
   mapTitle: "Where the money is",
   mapSub: "Confirmed cash by county. Point at or tap a county to see its total.",
@@ -198,7 +198,7 @@ export const HOME_EN: HomeStrings = {
 
 export const HOME_ES: HomeStrings = {
   heroLead: (n) => `que el Estado guarda para ${n} organizaciones sin fines de lucro de California`,
-  kindNouns: { health: "grupos de salud", faith: "grupos de fe", youth: "grupos juveniles", schools: "PTA", food: "bancos de comida", other: "otras organizaciones" },
+  kindNouns: { health: "grupos de salud", faith: "grupos de fe", youth: "grupos juveniles", schools: "grupos escolares", food: "bancos de comida", other: "otras organizaciones" },
   heroKinds: (nouns, other) => {
     const words = nouns.map((w, i) => (i === 0 ? w[0].toUpperCase() + w.slice(1) : w));
     if (other > 0) return `${words.join(", ")} y ${other} ${other === 1 ? "otro tipo" : "otros tipos"} de grupos.`;
@@ -258,7 +258,7 @@ export const HOME_ES: HomeStrings = {
   quoteWho: "Malia Cohen, Contralora del Estado de California, marzo de 2026",
   quoteTranslation: "Traducción: «más de 15 mil millones de dólares en propiedad no reclamada, que son más de 84 millones de propiedades distintas».",
   quoteSource: "citada por Patch",
-  whyBody: "La mayor parte de ese dinero es de personas. Owed busca la parte que es de grupos que sirven a niños y vecinos: PTA, bancos de comida, clínicas e iglesias que quizá no saben que está ahí.",
+  whyBody: "La mayor parte de ese dinero es de personas. Owed busca la parte que es de grupos que sirven a niños y vecinos: iglesias, clínicas, grupos juveniles, grupos escolares y bancos de comida que quizá no saben que está ahí.",
   topTitle: "Los hallazgos más grandes",
   topSub: "Efectivo confirmado que guarda el Estado, por grupo. Las barras están a escala.",
   seeProof: "Ver la prueba",
@@ -268,7 +268,7 @@ export const HOME_ES: HomeStrings = {
   findCardTitle: "Un hallazgo al azar",
   findButtonFirst: "Mostrar un hallazgo al azar",
   findButtonNext: "Mostrar otro hallazgo",
-  findWhat: (type, holder) => `${type}, reportado por ${holder}`,
+  findWhat: (type, holder) => `Cómo lo llama el Estado: ${type}. Lo envió al Estado ${holder.replace(/\.+$/, "")}.`,
   findWhy: "Por qué coincide",
   mapTitle: "Dónde está el dinero",
   mapSub: "Efectivo confirmado por condado. Señale o toque un condado para ver su total.",

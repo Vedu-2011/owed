@@ -46,7 +46,7 @@ export function ProofPanel({ org, property, why, lang }: { org: Org; property: P
             return (
               <tr key={r.field} className={`block py-3 md:table-row md:py-0 ${i % 2 ? "bg-paper" : ""}`} data-proof={r.field} data-verdict={r.verdict}>
                 <th scope="row" className={`${CELL} font-semibold`}>{o.fields[r.field]}</th>
-                <td className={CELL}><span className={LABEL}>{o.stateRecord}</span>{r.stateHidden ? <span>{o.streetHidden}</span> : <span lang="en">{r.state ?? o.empty}</span>}</td>
+                <td className={CELL}><span className={LABEL}>{o.stateRecord}</span>{r.stateHidden ? <span>{r.verdict === "same" ? o.streetHiddenChecked : o.streetHidden}</span> : <span lang="en">{r.state ?? o.empty}</span>}</td>
                 <td className={CELL}><span className={LABEL}>{o.irsRecord}</span><span lang="en">{r.irs ?? o.empty}</span></td>
                 <td className={`${CELL} pt-2`}>
                   <span className={`inline-flex items-start gap-2 rounded-lg px-3 py-1.5 text-base font-semibold ${style.cls}`}>{style.icon}{o.verdicts[r.verdict]}</span>
