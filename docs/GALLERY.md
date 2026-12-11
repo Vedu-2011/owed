@@ -1,6 +1,6 @@
-# GALLERY — 10 screenshots for the Devpost page
+# GALLERY — 11 screenshots for the Devpost page
 
-Written Dec 10, 2026. Take them later from the live preview (live data ON), saved to docs/screenshots/devpost/.
+Written Dec 10, 2026. Retaken Dec 10 on the final data (see the bottom); saved to docs/gallery/devpost/.
 Phone shots at 375 px wide, desktop shots at 1440 px. PNG. No real person's name, email or phone in any shot; if a
 group page shows one, pick another group. Use the same demo group in shots 2–4 and 8.
 Alt text for each is the "Must show" line, in plain words.
@@ -15,7 +15,7 @@ Alt text for each is the "Must show" line, in plain words.
 | 6 | Map `/places` | 1440 | The California county map with dollars on hover for one county; the legend. |
 | 7 | A place page `/place/<slug>` | 375 | The town or county name, its dollars, the list of groups found there. |
 | 8 | How it decides `/how` | 1440 | Two names typed in, and the clean → compare → decide steps with the result. |
-| 9 | Method `/method` | 1440 | The data dates, the limits list, and the limits and the 300-pair test result (two blind Claude reviewers, not a person). |
+| 9 | Method `/method` | 1440 | The data dates, the limits list and the 300-pair test result (two blind Claude reviewers, not a person). |
 | 10 | Spanish home `/es` | 375 | The Spanish headline, the Spanish safety line, and the language switch back to English. |
 
 ## After taking them

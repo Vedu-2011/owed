@@ -27,7 +27,7 @@ A few hundred dollars can pay for a season of a club or a month of a pantry, so 
 ## What it does
 
 Owed looks for money the State is holding for nonprofits. It checks the State's list against the IRS list of tax-exempt groups.
-I started out calling it a tool for PTAs. The data said otherwise: of the 374 groups with money, only 5 <!-- src: run: count of kind "pta" among groups with cash in public-data/live/index.json --> are PTAs. Most are churches, clinics, schools and clubs I would not have guessed.
+I started out calling it a tool for PTAs. The data said otherwise: of the 374 groups with money, only 5 <!-- src: run: count of kind "pta" among groups with cash in public-data/live/index.json --> are PTAs. It is a mix, with kinds of group I would not have guessed.
 
 - **Search.** Type a group or a town and see what the State is holding. No result does not mean nothing is owed, and the page links to the State's own search.
 - **Group page.** Each amount is listed with its State ID, plus a plain line that says why I think it is this group.
@@ -55,10 +55,10 @@ It is shown on the group's page with the word "likely" and is never added into t
 
 This is the part I want you to notice. The big number is not "a lot for every group".
 
-- Half of the groups are owed less than $1,311 <!-- src: run: median of Confirmed cash over the 374 groups with cash = 1310.66, public-data/live/index.json | 1310.66 -->.
+- Half of the groups are owed less than $1,311 <!-- src: run: 187th of 374 sorted Confirmed amounts = 1310.66, so half are under $1,311; public-data/live/index.json | 1310.66 -->.
 - 237 <!-- src: run: count of groups under $2,000 in public-data/live/index.json --> of the 374 groups are owed less than $2,000.
 - But six groups are owed $50,000 or more, and together they hold 60 <!-- src: run: share of dollars held by the groups at $50,000 or more (bucket top in lib/ui/small-groups.ts) -->% of the dollars.
-- The biggest single group is one hospital with $1,544,006.13 <!-- src: public-data/live/index.json | 1544006.13 -->, about 48 <!-- src: run: 1544006.13 / 3234207.61 = 47.7% -->% of the total, mostly one payable. Without it the total is $1,690,201.48 <!-- src: run: 3234207.61 - 1544006.13 --> for 373 groups.
+- The biggest single group is one hospital with $1,544,006.13 <!-- src: public-data/live/index.json | 1544006.13 -->, about 48 <!-- src: run: 1544006.13 / 3234207.61 = 47.7% -->% of the total, mostly commissions. Without it the total is $1,690,201.48 <!-- src: run: 3234207.61 - 1544006.13 --> for 373 groups.
 - $654,912.05 <!-- src: run: sum of Confirmed cash on properties whose claimState is "pending" in public-data/live/orgs --> of the total (about 20%) is on properties where a claim has already been started, across 43 <!-- src: run: count of groups with a pending claim in public-data/live/orgs --> groups. It is still counted, because the State still holds it.
 
 So the honest headline is two sentences: California is holding $3.2 million for 374 nonprofits, and for most of them it is a few hundred to a couple of thousand dollars. The map page adds up to about $295,000 less than the home page, because 40 <!-- src: run: count of groups with cash and no county in public-data/live/index.json --> groups have no county on file. They are on the home page and in search, but not on a county.
@@ -69,7 +69,7 @@ So the honest headline is two sentences: California is holding $3.2 million for 
 3,898,892 <!-- src: docs/DATA-NOTES.md --> owner rows for 3,364,790 <!-- src: docs/DATA-NOTES.md --> separate properties.
 From the IRS, the California tax-exempt list: 204,755 <!-- src: docs/ORGS-NOTES.md --> rows.
 
-**People are never shown.** Most rows in the State file are private people. I keep a row only if the owner name looks
+**I work to keep private people out.** Most rows in the State file are private people. I keep a row only if the owner name looks
 like an organization. That left 283,627 <!-- src: docs/DATA-NOTES.md --> rows. Everything else is thrown away when the
 file is loaded. A "care of" name inside an owner line is cut off. After matching, a second check looks for any group
 whose name looks like a person's name. It held back 18 <!-- src: ~/Hackathons/_coord/handoffs/2026-12-10-1835--build-4-all--codex-c--day3-publish.md | 18 orgs -->
@@ -83,7 +83,7 @@ groups to protect people's privacy. Those groups' money is not in the number abo
 4. sets a tier. **Confirmed** needs the cleaned names to be equal, the city to be present and the same, and no conflict
    in street or ZIP. **Likely** needs a strong name score and the same city. Everything else is "can't tell" and is not counted.
 
-Money is added up by code only, and when the code cannot tell, it says so. I wrote the rules down first and did not tune them on my test answers.
+Money is added up by code only, and when the code cannot tell, it says so. I wrote the rules down first and changed no rule before the test was scored.
 
 **The site.** Next.js and React, with Tailwind. Each group, town and county is a small data file made ahead of time, so pages load fast on a slow phone. A code check reads every data file before it goes on the site.
 
@@ -128,12 +128,12 @@ the totals add up and that no private person's name or any email or phone number
   list of likely partners, then score only those. That idea is the heart of the "How it decides" page.
 - A smaller number you can defend beats a bigger one you cannot.
 - "Same name" does not mean "same group". The State's own help page notes that companies can have the same name <!-- src: docs/SOURCES.md | companies can have the same name -->.
-- The best test is the one you do not tune on. I drew 300 pairs at random before changing anything. The labels came from two separate, blind Claude reviewers, **not a person**. They agreed on 285 <!-- src: docs/DATA-NOTES.md | 285 of 300 --> of 300 pairs, and the 15 they disagreed on count as "can't tell". I scored 100 of the pairs to check my rules, and changed nothing. Then I scored the other 200 exactly once. Of the 13 Confirmed pairs in that sample, 11 were the same group and 2 were different (84.6% <!-- src: docs/DATA-NOTES.md | 84.6% -->, range 57.8%–95.7% <!-- src: docs/DATA-NOTES.md | 57.8%–95.7% -->). That is a small sample drawn evenly across score bands, so it is NOT a statewide rate and I do not quote it as one. Also, about two in three real matches were left as "can't tell", so Owed finds fewer groups than exist.
+- The best test is the one you do not tune on. I drew 300 pairs, evenly across name-score bands, before changing anything. The labels came from two separate, blind Claude reviewers, **not a person**. They agreed on 285 <!-- src: docs/DATA-NOTES.md | 285 of 300 --> of 300 pairs, and the 15 they disagreed on count as "can't tell". I scored 100 of the pairs to check my rules, and changed nothing. Then I scored the other 200 exactly once. Of the 13 Confirmed pairs in that sample, 11 were the same group and 2 were different (84.6% <!-- src: docs/DATA-NOTES.md | 84.6% -->, range 57.8%–95.7% <!-- src: docs/DATA-NOTES.md | 57.8%–95.7% -->). That is a small sample drawn evenly across score bands, so it is NOT a statewide rate and I do not quote it as one. Also, about two in three real matches were left as "can't tell", so Owed finds fewer groups than exist.
 
 ## What's next
 
 - Have a person check a bigger sample than 300 pairs, so the accuracy number has a tighter range.
-- Look at the 18 held-back groups by hand.
+- Check the 18 held-back groups by hand.
 - Add the State's under-$500 files and the weekly refresh, to see which matched properties get claimed.
 - A native-speaker check of the Spanish pages. They were written with AI help and checked only by code tests.
 - Tell nonprofits. I will not contact anyone until the test is scored again by a person and the numbers hold up.
@@ -144,8 +144,7 @@ Next.js 16, React 19, TypeScript, Tailwind CSS 4, shadcn/ui and Base UI, Zod (ch
 Parquet (matching on my laptop), Vitest, Playwright and axe-core (browser and accessibility tests), Vercel (hosting),
 Upstash Redis (for the "not us" button), Public Sans and Source Serif 4 fonts. Full list with licenses: the credits section of the Method page.
 
-**What I made myself:** the idea, the matching rules and tiers, the plan for the data and the test, every decision about
-what to show and what to hold back, and the words on the site. **AI tools:** Claude Code (Anthropic) and Codex (OpenAI)
+**What I made myself:** the idea, the matching rules and tiers, the plan for the data and the test, what to show and what to hold back, and the words on the site. **AI tools:** Claude Code (Anthropic) and Codex (OpenAI)
 wrote code from my plans, and Claude chat helped me plan. Two blind Claude reviewers labeled the 300 test pairs (not a person).
 There is no AI in the matching itself and no paid AI call: the code decides. Scripts and tests check the results.
 
@@ -160,7 +159,6 @@ There is no AI in the matching itself and no paid AI call: the code decides. Scr
 - FingerLakes1, New York letters to nonprofits: https://www.fingerlakes1.com/2026/11/23/new-york-finds-10-8-million-in-unclaimed-funds-that-may-belong-to-nonprofits/
 
 **Confirmed vs Likely, in one line:** Confirmed means the cleaned names are equal and the city and street or ZIP do not
-disagree. Likely means a strong name match in the same city. Both can still be wrong, which is why the Claim page says
-to check the owner on the State's site first.
+disagree. Likely means a strong name match in the same city. Both can still be wrong, so the Claim page says to check the owner on the State's site first.
 
 --- END OF DEVPOST TEXT ---
