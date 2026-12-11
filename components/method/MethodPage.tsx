@@ -96,7 +96,7 @@ function Bench({ t, bench }: { t: MethodStrings; bench: BenchResults | null }) {
               {bench.misses.map((m) => (
                 <li key={m.id}>
                   {t.benchMiss({ id: m.id, ourTier: t.tierNames[m.ourTier], label: t.labelNames[m.label] })}
-                  {m.note ? ` ${m.note}` : ""}
+                  {m.note ? <> <span lang="en">{m.note}</span></> : null}
                 </li>
               ))}
             </ul>
@@ -123,15 +123,15 @@ function CreditsList({ t, credits }: { t: MethodStrings; credits: Credits }) {
       <p>{t.creditsIntro}</p>
       <p className="rounded-xl bg-[#FBEFD3] p-4 text-[#6B4200]">{t.creditsNote}</p>
       {/* The credits file is written in English, so this block is marked as English for screen readers. */}
-      <div lang="en" className="flex flex-col gap-5">
+      <div className="flex flex-col gap-5">
         <div>
           <h3 className="text-xl font-semibold">{t.creditsBuilt}</h3>
-          <p className="mt-1">{credits.built}</p>
+          <p lang="en" className="mt-1">{credits.built}</p>
         </div>
         {credits.groups.map((g) => (
           <div key={g.title}>
             <h3 className="text-xl font-semibold">{t.groupTitles[g.title] ?? g.title}</h3>
-            <ul role="list" className="mt-2 flex flex-col gap-2">
+            <ul role="list" lang="en" className="mt-2 flex flex-col gap-2">
               {g.items.map((it) => (
                 <li key={it.name}>
                   <span className="font-semibold">{it.name}</span>
