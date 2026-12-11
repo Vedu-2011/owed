@@ -37,9 +37,10 @@ I first called it a PTA tool, but of the 374 groups with money, only 5 are PTAs.
 - **Three steps to claim.** Claiming is free on the State Controller's own site, ClaimIt. No deadline. The page walks through
   the steps in plain words. It says what papers to get ready, and it says the State can take up to 180 days to decide.
   Paid "finders" can charge at most 10%. You do not need one.
+- **Tell this group.** Each group page has a one-page notice to print and a short message to copy, so someone who knows the group can tell them. Owed never contacts anyone.
+- **Money near you.** Type a ZIP code or a town on the home page to see groups there and in the county.
 - **Map.** A page for every county and town. 58 counties and 198 towns.
 - **How it decides.** A page where you type any two names and watch the computer clean them up, compare them and decide.
-  A ten-year-old can follow it.
 - **Spanish.** The home, group, claim and method pages also come in Spanish.
 
 The number on the home page is **$3,234,207.61** that is waiting for
@@ -47,7 +48,7 @@ The number on the home page is **$3,234,207.61** that is waiting for
 counted once, and it leaves out property that has already been paid out. The State's file is dated December 2, 2026, the IRS list November 10, 2026, and the site shows both.
 
 Behind that number: **586** properties from **380** groups are Confirmed.
-(380 groups have a Confirmed match, but 374 of them have more than $0 in cash, so the home page says 374.)
+(380 groups have a Confirmed match; 374 have cash above $0.)
 **Likely** is a second, smaller pile: $176,125.81 across
 43 properties and 35 groups.
 It is shown on the group's page with the word "likely" and is never added into the big number.
@@ -60,7 +61,7 @@ It is shown on the group's page with the word "likely" and is never added into t
 - The biggest single group is one hospital with $1,544,006.13, about 48% of the total, mostly one kind of property. Without it the total is $1,690,201.48 for 373 groups.
 - $654,912.05 of the total (about 20%) is on properties where a claim has already been started, across 43 groups. It is still counted, because the State still holds it.
 
-The map page adds up to about $295,000 less than the home page, because 40 groups have no county on file. They are on the home page and in search, but not on a county.
+The map page adds up to about $295,000 less than the home page, because 40 groups have no county on file.
 
 ## How I built it
 
@@ -86,13 +87,10 @@ Money is added up by code only, and when the code cannot tell, it says so. I wro
 
 **The site.** Next.js and React, with Tailwind. Each group, town and county is a small data file made ahead of time, so pages load fast on a slow phone.
 
-**Same answer twice.** I ran the whole match from scratch two times. The two output files were identical, row for row
-(251,091 rows). Each run took about six minutes
-(359 seconds) on my laptop. A separate check re-scored every Confirmed (608 ) and Likely
-(45 ) row and found 0 mistakes in the rules being applied.
+**Same answer twice.** I ran the whole match from scratch two times and the two output files were identical, row for row. A separate check re-scored every Confirmed and Likely row and found 0 mistakes in how the rules were applied.
 
-**Tests.** 437 automated tests pass, including tests that read the real data files and check that
-the totals add up and that no private person's name or any email or phone number is in them.
+**Tests.** 523 automated tests pass, including tests that read the real data files and check that
+the totals add up and that no private person's name, email or phone number is in them.
 
 ## Challenges
 
@@ -123,9 +121,9 @@ the totals add up and that no private person's name or any email or phone number
 
 ## What's next
 
-- Have a person check a bigger sample than my AI reviewers did, and check the 18 held-back groups by hand.
-- A native-speaker check of the Spanish pages (AI-assisted, checked only by code tests).
-- Tell nonprofits, but only after a person re-scores the test.
+- Have a person check a bigger sample than my AI reviewers did, and the 18 held-back groups.
+- A native-speaker check of the Spanish pages (AI-assisted so far).
+- Tell nonprofits myself, but only after a person re-scores the test.
 
 ## Connection to computer science
 

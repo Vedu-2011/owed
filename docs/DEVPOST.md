@@ -36,9 +36,10 @@ I first called it a PTA tool, but of the 374 groups with money, only 5 <!-- src:
 - **Three steps to claim.** Claiming is free on the State Controller's own site, ClaimIt. No deadline <!-- src: docs/SOURCES.md | no time limit -->. The page walks through
   the steps in plain words. It says what papers to get ready, and it says the State can take up to 180 days to decide <!-- src: docs/SOURCES.md | 180 days -->.
   Paid "finders" can charge at most 10% <!-- src: docs/SOURCES.md | 10% -->. You do not need one.
+- **Tell this group.** Each group page has a one-page notice to print and a short message to copy, so someone who knows the group can tell them. Owed never contacts anyone.
+- **Money near you.** Type a ZIP code or a town on the home page to see groups there and in the county.
 - **Map.** A page for every county and town. 58 <!-- src: run: count of kind "county" in public-data/live/places/index.json --> counties and 198 <!-- src: run: count of kind "town" in public-data/live/places/index.json --> towns.
 - **How it decides.** A page where you type any two names and watch the computer clean them up, compare them and decide.
-  A ten-year-old can follow it.
 - **Spanish.** The home, group, claim and method pages also come in Spanish.
 
 The number on the home page is **$3,234,207.61** <!-- src: public-data/live/index.json --> that is waiting for
@@ -46,7 +47,7 @@ The number on the home page is **$3,234,207.61** <!-- src: public-data/live/inde
 counted once, and it leaves out property that has already been paid out. The State's file is dated December 2, 2026 <!-- src: public-data/live/index.json | 2026-12-02 -->, the IRS list November 10, 2026 <!-- src: public-data/live/index.json | 2026-11-10 -->, and the site shows both.
 
 Behind that number: **586** <!-- src: public-data/live/index.json --> properties from **380** <!-- src: public-data/live/index.json --> groups are Confirmed.
-(380 groups have a Confirmed match, but 374 of them have more than $0 in cash, so the home page says 374.)
+(380 groups have a Confirmed match; 374 have cash above $0.)
 **Likely** is a second, smaller pile: $176,125.81 <!-- src: public-data/live/index.json --> across
 43 <!-- src: public-data/live/index.json --> properties and 35 <!-- src: public-data/live/index.json --> groups.
 It is shown on the group's page with the word "likely" and is never added into the big number.
@@ -59,7 +60,7 @@ It is shown on the group's page with the word "likely" and is never added into t
 - The biggest single group is one hospital with $1,544,006.13 <!-- src: public-data/live/index.json | 1544006.13 -->, about 48 <!-- src: run: 1544006.13 / 3234207.61 = 47.7% -->% of the total, mostly one kind of property. Without it the total is $1,690,201.48 <!-- src: run: 3234207.61 - 1544006.13 --> for 373 groups.
 - $654,912.05 <!-- src: run: sum of Confirmed cash on properties whose claimState is "pending" in public-data/live/orgs --> of the total (about 20%) is on properties where a claim has already been started, across 43 <!-- src: run: count of groups with a pending claim in public-data/live/orgs --> groups. It is still counted, because the State still holds it.
 
-The map page adds up to about $295,000 less than the home page, because 40 <!-- src: run: count of groups with cash and no county in public-data/live/index.json --> groups have no county on file. They are on the home page and in search, but not on a county.
+The map page adds up to about $295,000 less than the home page, because 40 <!-- src: run: count of groups with cash and no county in public-data/live/index.json --> groups have no county on file.
 
 ## How I built it
 
@@ -85,13 +86,10 @@ Money is added up by code only, and when the code cannot tell, it says so. I wro
 
 **The site.** Next.js and React, with Tailwind. Each group, town and county is a small data file made ahead of time, so pages load fast on a slow phone.
 
-**Same answer twice.** I ran the whole match from scratch two times. The two output files were identical, row for row
-(251,091 <!-- src: ~/Hackathons/_coord/handoffs/2026-12-10-1830--build-4-all--codex--claude--day3-match.md --> rows). Each run took about six minutes
-(359 <!-- src: public-data/live/pipeline.json | "seconds": 359 --> seconds) on my laptop. A separate check re-scored every Confirmed (608 <!-- src: docs/DATA-NOTES.md --> ) and Likely
-(45 <!-- src: docs/DATA-NOTES.md --> ) row and found 0 mistakes in the rules being applied.
+**Same answer twice.** I ran the whole match from scratch two times and the two output files were identical, row for row. A separate check re-scored every Confirmed and Likely row and found 0 mistakes in how the rules were applied.
 
-**Tests.** 437 <!-- src: run: npx vitest run (Dec 10, 2026) --> automated tests pass, including tests that read the real data files and check that
-the totals add up and that no private person's name or any email or phone number is in them.
+**Tests.** 523 <!-- src: run: npx vitest run (Dec 11, 2026) --> automated tests pass, including tests that read the real data files and check that
+the totals add up and that no private person's name, email or phone number is in them.
 
 ## Challenges
 
@@ -122,9 +120,9 @@ the totals add up and that no private person's name or any email or phone number
 
 ## What's next
 
-- Have a person check a bigger sample than my AI reviewers did, and check the 18 held-back groups by hand.
-- A native-speaker check of the Spanish pages (AI-assisted, checked only by code tests).
-- Tell nonprofits, but only after a person re-scores the test.
+- Have a person check a bigger sample than my AI reviewers did, and the 18 held-back groups.
+- A native-speaker check of the Spanish pages (AI-assisted so far).
+- Tell nonprofits myself, but only after a person re-scores the test.
 
 ## Connection to computer science
 
