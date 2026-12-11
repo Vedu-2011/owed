@@ -64,10 +64,10 @@ test("home headline is built by code and search finds a group", async ({ page })
 
 test("home says what the headline counts, in English and Spanish", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByText("strong matches we checked by name and town")).toBeVisible();
+  await expect(page.getByText("confirmed matches we checked by name and town")).toBeVisible();
   await expect(page.getByTestId("biggest-line")).toHaveText(/^The biggest single group holds \$[\d,]+ of this \([\d.]+%\)\.$/);
   await page.goto("/es");
-  await expect(page.getByText("coincidencias seguras que revisamos por nombre y ciudad")).toBeVisible();
+  await expect(page.getByText("coincidencias confirmadas que revisamos por nombre y ciudad")).toBeVisible();
   await expect(page.getByTestId("biggest-line")).toContainText("El grupo más grande tiene");
 });
 

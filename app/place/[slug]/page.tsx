@@ -38,11 +38,11 @@ export default async function PlacePage({ params }: PageProps<"/place/[slug]">) 
         <p><Link href="/places" className="text-lg text-[#0E5A3A] underline underline-offset-4">All places</Link></p>
         <h1 className="text-3xl font-bold leading-tight sm:text-5xl">{place.name}</h1>
         <p className="text-2xl font-semibold" data-testid="place-total">
-          <span className="tabular-nums text-[#0E5A3A]">{formatDollars(place.confirmedDollars)}</span> in strong matches
+          <span className="tabular-nums text-[#0E5A3A]">{formatDollars(place.confirmedDollars)}</span> in confirmed matches
           {place.confirmedOrgCount > 0 ? <> for {place.confirmedOrgCount} {place.confirmedOrgCount === 1 ? "group" : "groups"}</> : null}
         </p>
         <p className="max-w-prose text-lg">
-          From the State Controller&apos;s file dated {formatDate(fileDate)}. We only count our strongest matches.
+          From the State Controller&apos;s file dated {formatDate(fileDate)}. We only count Confirmed matches.
           {place.likelyOrgCount > 0 ? ` ${place.likelyOrgCount} more ${place.likelyOrgCount === 1 ? "group has" : "groups have"} a likely match that is not counted.` : ""}
         </p>
         {countyPlace && <p className="text-lg">This town is in <Link href={`/place/${countyPlace.slug}`} className="text-[#0E5A3A] underline underline-offset-4">{countyPlace.name}</Link>.</p>}
@@ -51,7 +51,7 @@ export default async function PlacePage({ params }: PageProps<"/place/[slug]">) 
 
       {groups.length > 0 && (
         <section aria-labelledby="groups-title" className="space-y-4">
-          <h2 id="groups-title" className="text-2xl font-bold">Groups with strong matches here</h2>
+          <h2 id="groups-title" className="text-2xl font-bold">Groups with confirmed matches here</h2>
           <ul className="space-y-3">
             {groups.map(({ r, dollars }) => (
               <li key={r.org.ein} className="flex items-baseline justify-between gap-4 rounded-2xl bg-white p-5 shadow-sm">
@@ -65,11 +65,11 @@ export default async function PlacePage({ params }: PageProps<"/place/[slug]">) 
       {towns.length > 0 && (
         <section aria-labelledby="towns-title" className="space-y-4">
           <h2 id="towns-title" className="text-2xl font-bold">Towns in this county</h2>
-          <PlaceTable places={biggestFirst(towns)} caption={`Strong matches by town in ${place.name}`} nameHeading="Town" />
+          <PlaceTable places={biggestFirst(towns)} caption={`Confirmed matches by town in ${place.name}`} nameHeading="Town" />
         </section>
       )}
       {groups.length === 0 && towns.length === 0 && (
-        <p className="max-w-prose text-lg">No strong matches to list for this place yet. Try searching for your group by name on the <Link href="/" className="text-[#0E5A3A] underline underline-offset-4">home page</Link>.</p>
+        <p className="max-w-prose text-lg">No confirmed matches to list for this place yet. Try searching for your group by name on the <Link href="/" className="text-[#0E5A3A] underline underline-offset-4">home page</Link>.</p>
       )}
     </div>
   );

@@ -39,7 +39,7 @@ export function PlaceTable({ places, caption, nameHeading = "Place" }: { places:
         <thead>
           <tr className="bg-[#F1EEE6] text-base">
             <th scope="col" className="px-5 py-3">{nameHeading}</th>
-            <th scope="col" className="px-5 py-3 text-right">Strong matches</th>
+            <th scope="col" className="px-5 py-3 text-right">Confirmed matches</th>
             <th scope="col" className="px-5 py-3 text-right">Groups</th>
           </tr>
         </thead>

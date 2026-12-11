@@ -66,7 +66,7 @@ export const METHOD_ES: MethodStrings = {
     {
       name: "Confirmado",
       line: "Los nombres arreglados son idénticos, el código postal coincide, la ciudad coincide y hay una sola mejor coincidencia clara.",
-      counts: "Cuenta en la cifra principal: coincidencias seguras que revisamos por nombre y ciudad.",
+      counts: "Cuenta en la cifra principal: coincidencias confirmadas que revisamos por nombre y ciudad.",
     },
     {
       name: "Probable",

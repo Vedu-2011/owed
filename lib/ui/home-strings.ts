@@ -134,7 +134,7 @@ export const HOME_ES: HomeStrings = {
   findHint: "Escriba el nombre de un grupo o una ciudad. Elija un resultado para ver la prueba.",
   resultsCount: (n) => `${groupsEs(n)} encontrados`,
   noResults: (q) => `Ningún grupo llamado “${q}” está en nuestra lista.`,
-  noResultsHelp: "Eso no significa que a su grupo no le deban nada. Solo mostramos coincidencias seguras. Busque también en la lista del Estado.",
+  noResultsHelp: "Eso no significa que a su grupo no le deban nada. Solo mostramos coincidencias confirmadas. Busque también en la lista del Estado.",
   stateSearch: "Buscar en la lista del Estado",
   openGroup: "Abrir",
   confirmedShort: "confirmado",
