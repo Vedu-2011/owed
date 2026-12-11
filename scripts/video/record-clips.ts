@@ -4,7 +4,7 @@
 // Only the clips named in ONLY (comma list of numbers, e.g. ONLY=5,6) are re-recorded when set.
 import { chromium, type BrowserContext, type Page } from "@playwright/test";
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import path from "node:path";
 
@@ -252,7 +252,7 @@ async function record(beat: Beat, ffmpeg: boolean): Promise<{ name: string; secs
     await context.close();
     await browser.close();
     const webm = path.join(OUT_DIR, `${name}.webm`);
-    if (video) renameSync(await video.path(), webm);
+    if (video) copyFileSync(await video.path(), webm); // copy, not rename: the temp folder may be on another volume
     rmSync(tmp, { recursive: true, force: true });
     if (ffmpeg && existsSync(webm)) {
       // Trim the first 0.5 s (blank page load), re-encode for editors that do not open webm.
@@ -272,9 +272,8 @@ async function main() {
     console.log(`recording ${beat.n}/${BEATS.length}: ${beat.slug}`);
     results.set(beat.n, await record(beat, ffmpeg));
   }
-  // SHOTLIST: keep earlier lengths for clips that were not re-recorded this run.
+  // SHOTLIST: lengths of clips not re-recorded this run are read from the files already on disk.
   const listPath = path.join(path.dirname(OUT_DIR), "SHOTLIST.md");
-  const old = existsSync(listPath) ? readFileSync(listPath, "utf8") : "";
   let total = 0;
   const lines = BEATS.map((b) => {
     const name = `${String(b.n).padStart(2, "0")}-${b.slug}`;
@@ -283,7 +282,6 @@ async function main() {
     total += secs;
     return `| ${name} | ${b.scriptLine} | ${mmss(secs)} |`;
   });
-  void old;
   writeFileSync(listPath, [
     "# SHOTLIST — Owed demo clips (made by scripts/video/record-clips.ts from the live-data build)",
     "",

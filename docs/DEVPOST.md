@@ -88,7 +88,7 @@ Money is added up by code only, and when the code cannot tell, it says so. I wro
 
 **Same answer twice.** I ran the whole match from scratch two times and the two output files were identical, row for row. A separate check re-scored every Confirmed and Likely row and found 0 mistakes in how the rules were applied.
 
-**Tests.** 522 <!-- src: run: npx vitest run (Dec 11, 2026) --> automated tests pass, including tests that read the real data files and check that
+**Tests.** 523 <!-- src: run: npx vitest run (Dec 11, 2026) --> automated tests pass, including tests that read the real data files and check that
 the totals add up and that no private person's name, email or phone number is in them.
 
 ## Challenges

@@ -1,4 +1,4 @@
-# SCRIPT — Owed demo video v6 (about 2:50 with pauses, hard limit 3:00; about 343 words ≈ 2:17 spoken, under the 2:30 cap)
+# SCRIPT — Owed demo video v6 (about 2:50 with pauses, hard limit 3:00; 356 words ≈ 2:22 spoken, under the 2:30 cap)
 
 Written Dec 10, 2026; v5 Dec 11 from docs/JUDGE-SWEEP-4.md (open small, fewer numbers aloud, limits said out loud); v6 Dec 11 adds the "Tell this group" kit + printable notice (next 57283f4) and "Money near you", and trims words elsewhere to pay for them.
 
@@ -31,7 +31,7 @@ record, exact name + same street + same ZIP): **Somis Christian Community Church
 | **IMPACT** 2:36–2:50 | Phone moment (375 px): home headline and safety line. Then `/es` for 3 seconds (hold still). End card: name, project, URL. | "It is free, with no login, light enough for a cheap phone, and the main pages come in Spanish. I am Vedhanth, and I built it solo. Please check your group." |
 
 ## Word count and timing check
-Recount narration with `wc -w` after every edit: at about 2.5 words a second it must stay at or under 2:50 with pauses (hard limit 3:00). v6 is 353 words including the quote marks, about 2:21 spoken (cap 2:30). Rehearse once with a timer, and the screen stays up a few seconds past the last word. Over 2:50?
+Recount narration with `wc -w` after every edit: at about 2.5 words a second it must stay at or under 2:50 with pauses (hard limit 3:00). v6 is 356 words (run npm run script:check to recount), about 2:22 spoken (cap 2:30). Rehearse once with a timer, and the screen stays up a few seconds past the last word. Over 2:50?
 Cut the map hover in the NEAR YOU row first, then the "honest part" chart row. Never cut the claim steps, the safety line, the limits sentence or the bug story.
 Recount after any edit: paste the narration column into `wc -w`.
 
