@@ -1,4 +1,4 @@
-// The home page's title + share text: built from data, names PTAs as one kind among others, never "charities and PTAs".
+// The home page's title + share text: built from data, names school groups (PTAs included) as one kind among others, never "charities and PTAs".
 import { describe, expect, it } from "vitest";
 import type { OrgKind, OrgResult } from "@/lib/schema";
 import { readAllOrgs } from "@/lib/ui/data";
@@ -24,7 +24,7 @@ describe("homeMetaText", () => {
     const en = homeMetaText(rs, "en");
     expect(en.title).toBe("Owed — money the State is holding for 3 California nonprofits");
     expect(en.description).toBe(
-      "$2,400 for 3 California nonprofits. PTAs and health groups. Half of these groups are owed less than $301. Find your group and claim it for free on the State's site.",
+      "$2,400 for 3 California nonprofits. School groups and health groups. Half of these groups are owed less than $301. Find your group and claim it for free on the State's site.",
     );
     expect(homeMetaText(rs, "es").title).toContain("3 organizaciones sin fines de lucro de California");
   });
