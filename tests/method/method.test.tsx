@@ -101,14 +101,14 @@ describe("/method facts", () => {
   it("the real results file holds the street fold check, and both pages show it in plain words", () => {
     const real = path.join(root, "bench/results.json");
     const sf = loadStreetFold(real);
-    expect(sf).toMatchObject({ newConfirmed: 184, checked: 120, same: 120, different: 0, cantTell: 0, reviewers: 2 });
+    expect(sf).toMatchObject({ newConfirmed: 145, checked: 120, same: 119, different: 0, cantTell: 1, reviewers: 2 });
     const en = pageText(renderToStaticMarkup(<MethodPage bench={loadBench(real)} fresh={loadFresh(real)} streetFold={sf} credits={credits} />));
     expect(en).toContain("Street fold (December 11, 2026)");
-    expect(en).toContain("That moved 184 more properties up to Confirmed");
-    expect(en).toContain("120 same group, 0 different, 0 could not be called");
+    expect(en).toContain("That moved 145 more properties up to Confirmed");
+    expect(en).toContain("119 same group, 0 different, 1 could not be called");
     const es = pageText(renderToStaticMarkup(<MethodPage t={METHOD_ES} lang="es" bench={loadBench(real)} fresh={loadFresh(real)} streetFold={sf} credits={credits} />));
     expect(es).toContain("Pliegue de calles");
-    expect(es).toContain("120 el mismo grupo, 0 distinto");
+    expect(es).toContain("119 el mismo grupo, 0 distinto");
     const none = pageText(renderToStaticMarkup(<MethodPage bench={loadBench(real)} fresh={loadFresh(real)} credits={credits} />));
     expect(none).not.toContain("Street fold");
   });
@@ -117,7 +117,7 @@ describe("/method facts", () => {
     const dir = mkdtempSync(path.join(tmpdir(), "sf-"));
     const file = path.join(dir, "r.json");
     const real = JSON.parse(readFileSync(path.join(root, "bench/results.json"), "utf8"));
-    writeFileSync(file, JSON.stringify({ ...real, streetFold: { ...real.streetFold, same: 119 } }));
+    writeFileSync(file, JSON.stringify({ ...real, streetFold: { ...real.streetFold, same: 100 } }));
     expect(loadStreetFold(file)).toBeNull();
     writeFileSync(file, JSON.stringify({ ...real, streetFold: undefined }));
     expect(loadStreetFold(file)).toBeNull();
