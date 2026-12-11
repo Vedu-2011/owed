@@ -1,91 +1,148 @@
-import Link from "next/link";
+// The home page, English and Spanish. Every number is added up by code from the published files.
 import { Suspense } from "react";
-import { LangBar } from "@/components/home/LangBar";
+import { CountUp } from "@/components/home/CountUp";
+import { HeroSearch } from "@/components/home/HeroSearch";
+import { HomeMap, type MapCounty } from "@/components/home/HomeMap";
+import { RandomFind } from "@/components/home/RandomFind";
+import {
+  ClaimBand, HowSteps, KindBars, ScaleStrip, SectionTitle, TopCounties, TopGroups, WhyItMatters,
+} from "@/components/home/sections";
+import { MAP_COUNTIES, SHADE_FILLS, readPlaces, shadeStep } from "@/components/place/data";
 import { SampleNote } from "@/components/sample-note";
 import { DATA_SOURCE, readAllOrgs, readIndex } from "@/lib/ui/data";
+import { countyTotals, findPool, groupRows, kindTotals, shareFacts, topGroups } from "@/lib/ui/home-data";
 import { homeLines } from "@/lib/ui/home-lines";
+import { HOME_STRINGS, type HomeStrings } from "@/lib/ui/home-strings";
 import { formatDate, formatDollars, homeFacts } from "@/lib/ui/money";
-import { searchOrgs } from "@/lib/ui/search";
-import { UI_STRINGS, type Lang, type UiStrings } from "@/lib/ui/strings";
+import { readStats } from "@/lib/ui/stats";
+import { UI_STRINGS, type Lang } from "@/lib/ui/strings";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
+const TOP_COUNTIES = 8;
+const LINK = "font-semibold text-money underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus";
+
 export function HomeView({ searchParams, lang }: { searchParams: SearchParams; lang: Lang }) {
   const t = UI_STRINGS[lang];
+  const h = HOME_STRINGS[lang];
   const index = readIndex();
-  const facts = homeFacts(readAllOrgs());
-  const { dollars, orgCount } = facts.headline;
+  const results = readAllOrgs();
+  const facts = homeFacts(results);
   const lines = homeLines(facts, lang);
+  const share = shareFacts(results);
+  const stats = readStats();
   const fileDate = formatDate(index.fileDate, lang);
+  const rows = groupRows(results);
+  const top = topGroups(results, 10);
+  const { counties, noCounty } = countyTotals(results);
+  const countyHrefs = new Set(readPlaces().places.filter((p) => p.kind === "county").map((p) => p.slug));
+  const searchProps = {
+    lang, orgBase: t.orgBase, action: t.home, label: h.findTitle, placeholder: t.searchPlaceholder, button: t.searchButton,
+  };
 
   return (
-    <div lang={lang} className="space-y-10">
-      <LangBar lang={lang} path={t.home} />
-      <section className="space-y-4">
-        <SampleNote lang={lang} />
-        <h1 className="text-3xl leading-tight tracking-tight sm:text-5xl xl:text-6xl" data-testid="headline">
-          <span className="text-money tabular-nums">{formatDollars(dollars)}</span>
-          {t.headlineRest(orgCount.toLocaleString("en-US"))}
-        </h1>
-        <p className="text-lg text-quiet max-w-prose">
-          {DATA_SOURCE === "sample" ? t.practiceFileBefore : t.liveBefore} <span className="font-semibold">{fileDate}</span>.
-        </p>
-        <div className="space-y-1 text-lg max-w-prose" data-testid="headline-lines">
-          <p>{t.headlineWords}</p>
-          {lines.biggest && <p data-testid="biggest-line">{lines.biggest}</p>}
-          {lines.likely && <p className="text-quiet" data-testid="likely-line">{lines.likely}</p>}
-          {lines.cantTell && <p className="text-quiet" data-testid="cant-tell-line">{lines.cantTell}</p>}
+    <div lang={lang} className="-mt-6">
+      <section id="find" aria-labelledby="hero-title" className="bleed bg-money pt-8 pb-12 text-paper sm:pt-12 sm:pb-16">
+        <div className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:items-start">
+          <div className="space-y-5">
+            <SampleNote lang={lang} />
+            <h1 id="hero-title" data-testid="headline" className="space-y-2">
+              <span className="block font-heading text-6xl leading-none tracking-tight sm:text-7xl xl:text-8xl">
+                <CountUp dollars={facts.headline.dollars} />
+              </span>{" "}
+              <span className="block max-w-xl text-2xl font-semibold leading-snug sm:text-3xl">
+                {h.heroLead(facts.headline.orgCount.toLocaleString("en-US"))}
+              </span>
+            </h1>
+            <p className="text-lg text-paper/85">
+              {DATA_SOURCE === "sample" ? h.heroSub.practice(fileDate) : h.heroSub.live(fileDate)} {t.headlineWords}
+            </p>
+            <div className="space-y-1 text-base text-paper/85" data-testid="headline-lines">
+              {lines.likely && <p data-testid="likely-line">{lines.likely}</p>}
+              {lines.cantTell && <p data-testid="cant-tell-line">{lines.cantTell}</p>}
+            </div>
+          </div>
+          <Suspense fallback={<HeroSearch rows={[]} defaultQuery="" {...searchProps} />}>
+            {searchParams.then((sp) => <HeroSearch rows={rows} defaultQuery={firstString(sp.q)} {...searchProps} />)}
+          </Suspense>
         </div>
       </section>
 
-      <section aria-labelledby="search-title" className="space-y-4 rounded-2xl bg-white p-5 shadow-[0_1px_2px_rgb(28_36_32/.06),0_4px_16px_rgb(28_36_32/.06)] sm:p-6">
-        <h2 id="search-title" className="text-2xl font-bold">{t.searchTitle}</h2>
-        <form action={t.home} method="get" role="search" className="flex flex-col gap-3 sm:flex-row">
-          <label htmlFor="q" className="sr-only">{t.searchLabel}</label>
-          <Suspense fallback={<SearchInput defaultValue="" placeholder={t.searchPlaceholder} />}>
-            {searchParams.then((sp) => <SearchInput defaultValue={firstString(sp.q)} placeholder={t.searchPlaceholder} />)}
-          </Suspense>
-          <button type="submit" className="min-h-12 rounded-xl bg-money px-6 text-lg font-semibold text-white hover:bg-money-dark focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus">
-            {t.searchButton}
-          </button>
-        </form>
-        <Suspense fallback={null}>
-          {searchParams.then((sp) => <Results query={firstString(sp.q)} t={t} />)}
-        </Suspense>
+      {stats ? (
+        <div className="bleed bg-paper py-14">
+          <ScaleStrip stats={stats} h={h} sco={formatDate(stats.fileDate, lang)} irs={formatDate(stats.irsDate, lang)} />
+        </div>
+      ) : null}
+
+      <div className="bleed bg-white py-14"><WhyItMatters h={h} /></div>
+
+      <section aria-labelledby="top-title" className="bleed space-y-8 bg-field py-14">
+        <SectionTitle id="top-title" title={h.topTitle} sub={h.topSub} />
+        <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-start">
+          <div className="space-y-5">
+            <TopGroups rows={top} h={h} orgBase={t.orgBase} />
+            <ShareLines lines={lines} share={share} h={h} />
+          </div>
+          <div className="lg:sticky lg:top-32">
+            <RandomFind pool={findPool(results)} orgBase={t.orgBase} lang={lang} />
+          </div>
+        </div>
       </section>
+
+      <section aria-labelledby="map-title" className="bleed space-y-8 bg-paper py-14">
+        <SectionTitle id="map-title" title={h.mapTitle} sub={h.mapSub} />
+        <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-start">
+          <HomeMap counties={mapCounties(counties, countyHrefs)} legend={SHADE_FILLS} lang={lang} />
+          <div className="space-y-4">
+            <h3 className="font-heading text-2xl">{h.topCounties}</h3>
+            <TopCounties counties={counties.slice(0, TOP_COUNTIES)} hrefs={countyHrefs} h={h} />
+            {noCounty.orgCount > 0 ? (
+              <p className="text-base text-quiet" data-testid="no-county">{h.noCounty(h.kindGroups(noCounty.orgCount), formatDollars(noCounty.dollars))}</p>
+            ) : null}
+            <a href={h.placesHref} className={`inline-flex min-h-12 items-center text-lg ${LINK}`}>{h.allPlaces}</a>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="kind-title" className="bleed space-y-8 bg-green-tint py-14">
+        <SectionTitle id="kind-title" title={h.kindTitle} sub={h.kindSub} />
+        <div className="max-w-3xl"><KindBars kinds={kindTotals(results)} h={h} /></div>
+      </section>
+
+      <div className="bleed bg-paper py-14"><HowSteps h={h} /></div>
+
+      <div className="bleed bg-white py-14"><ClaimBand h={h} safety={t.safetyLine} lang={lang} /></div>
     </div>
   );
+}
+
+function ShareLines({ lines, share, h }: { lines: ReturnType<typeof homeLines>; share: ReturnType<typeof shareFacts>; h: HomeStrings }) {
+  if (!lines.biggest) return null;
+  return (
+    <div className="space-y-1 rounded-xl bg-white/70 p-4 text-lg">
+      <p data-testid="biggest-line">{lines.biggest}</p>
+      {share && share.withoutBiggest.orgCount > 0 ? (
+        <p data-testid="without-biggest-line">
+          {h.withoutBiggest(formatDollars(share.withoutBiggest.dollars), h.kindGroups(share.withoutBiggest.orgCount), formatDollars(share.median))}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+function mapCounties(counties: ReturnType<typeof countyTotals>["counties"], hrefs: ReadonlySet<string>): MapCounty[] {
+  const bySlug = new Map(counties.map((c) => [c.slug, c]));
+  const max = Math.max(0, ...counties.map((c) => c.dollars));
+  return MAP_COUNTIES.map((m) => {
+    const c = bySlug.get(m.slug);
+    const dollars = c?.dollars ?? 0;
+    return {
+      slug: m.slug, name: c?.name ?? `${m.name} County`, dollars, orgCount: c?.orgCount ?? 0,
+      fill: SHADE_FILLS[shadeStep(dollars, max)], href: hrefs.has(m.slug) ? `/place/${m.slug}` : null,
+    };
+  });
 }
 
 function firstString(v: string | string[] | undefined): string {
   return (Array.isArray(v) ? v[0] : v ?? "").slice(0, 100);
-}
-
-function SearchInput({ defaultValue, placeholder }: { defaultValue: string; placeholder: string }) {
-  return (
-    <input
-      id="q" name="q" type="search" defaultValue={defaultValue} autoComplete="off" placeholder={placeholder}
-      className="min-h-12 flex-1 rounded-xl bg-field px-4 text-lg placeholder:text-quiet focus-visible:outline-3 focus-visible:outline-focus"
-    />
-  );
-}
-
-function Results({ query, t }: { query: string; t: UiStrings }) {
-  if (!query.trim()) return null;
-  const found = searchOrgs(readIndex().orgs, query);
-  return (
-    <div aria-live="polite" className="space-y-3">
-      <p className="text-base text-quiet">{found.length === 0 ? t.none(query) : t.found(found.length, query)}</p>
-      <ul className="space-y-2">
-        {found.map((o) => (
-          <li key={o.ein}>
-            <Link href={`${t.orgBase}/${o.ein}`} className="block rounded-xl bg-field px-4 py-3 hover:bg-green-tint focus-visible:outline-3 focus-visible:outline-focus">
-              <span className="block text-lg font-semibold" lang="en">{o.name}</span>
-              <span className="block text-quiet" lang="en">{o.city}{o.county ? `, ${o.county}` : ""}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
 }

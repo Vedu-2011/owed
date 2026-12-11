@@ -5,17 +5,18 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { kindGroupOf, type GroupRow } from "@/lib/ui/home-data";
-import type { HomeStrings } from "@/lib/ui/home-strings";
+import { HOME_STRINGS } from "@/lib/ui/home-strings";
 import { formatDollars } from "@/lib/ui/money";
 import { searchOrgs } from "@/lib/ui/search";
+import type { Lang } from "@/lib/ui/strings";
 
 const SHOWN = 8;
-const STATE_SEARCH = "https://claimit.ca.gov/"; // docs/SOURCES.md: the Controller's ClaimIt search
+import { STATE_SEARCH_URL as STATE_SEARCH } from "@/lib/ui/sourced";
 
 interface HeroSearchProps {
   rows: readonly GroupRow[];
   defaultQuery: string;
-  h: HomeStrings;
+  lang: Lang;
   orgBase: string;
   action: string;
   label: string;
@@ -23,8 +24,9 @@ interface HeroSearchProps {
   button: string;
 }
 
-export function HeroSearch({ rows, defaultQuery, h, orgBase, action, label, placeholder, button }: HeroSearchProps) {
+export function HeroSearch({ rows, defaultQuery, lang, orgBase, action, label, placeholder, button }: HeroSearchProps) {
   const router = useRouter();
+  const h = HOME_STRINGS[lang];
   const [query, setQuery] = useState(defaultQuery);
   const [typed, setTyped] = useState(false);
   const listRef = useRef<HTMLUListElement>(null);
