@@ -34,4 +34,4 @@ export function rowsQuery(root: string, blocks: string): string {
 export const cantTellQuery = (root: string) => `
   SELECT count(*) AS properties, count(DISTINCT ein) AS orgs
   FROM read_parquet(${sqlText(join(root, "match/matches.parquet"))})
-  WHERE tier = 'cant_tell' AND NOT list_contains(reasonCodes, 'weak_name');`;
+  WHERE tier = 'cant_tell' AND NOT coalesce(list_contains(reasonCodes, 'weak_name'), false);`;

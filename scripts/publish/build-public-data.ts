@@ -4,13 +4,72 @@
 // blocks.duckdb), never on the property id alone. Prints counts and totals only, never a name.
 import { existsSync } from "node:fs";
 import { mkdir, mkdtemp, readFile, rename, writeFile } from "node:fs/promises";
-import { isAbsolute, join } from "node:path";
+import { basename, isAbsolute, join } from "node:path";
 import { duckRows } from "../match/duck";
 import { cantTellQuery, rowsQuery } from "./queries";
 import { buildPublicData, centsText, toCents, type JoinedRow, type PublicData } from "./build";
 import { auditResults, problemWithName } from "../../pipeline/audit/people.mjs";
 
-interface Stats { run: string; fileDate: string; irsDate: string; confirmedHeadline: string }
+interface Stats {
+  run: string; fileDate: string; irsDate: string; confirmedHeadline: string;
+  tiers: { tier: string; rows: number; reportedCashUnpaid: string }[];
+}
+
+const EMAIL = /[^\s@]+@[^\s@]+\.[a-z]{2,}/i;
+const PHONE = /(^|[^0-9])(?:\+?1[ ./-]*)?(?:\([ ]*[0-9]{3}[ ]*\)|[0-9]{3})[ ./-]*[0-9]{3}[ ./-]*[0-9]{4}([^0-9]|$)/;
+
+/** Every string in every published file, except property ids ("id", "propertyId": 10-digit Controller numbers). Counts only. */
+function contactHits(data: PublicData): number {
+  let hits = 0;
+  const walk = (value: unknown, key = ""): void => {
+    if (typeof value === "string") { if (key !== "id" && key !== "propertyId" && (EMAIL.test(value) || PHONE.test(value))) hits += 1; }
+    else if (Array.isArray(value)) value.forEach((v) => walk(v));
+    else if (value && typeof value === "object") for (const [k, v] of Object.entries(value)) walk(v, k);
+  };
+  walk([data.index, data.orgs, data.places, data.search]);
+  return hits;
+}
+
+/** Same total, same number of properties per tier as the match job: no row was lost in a join. */
+function reconcile(data: PublicData, stats: Stats): void {
+  for (const tier of ["confirmed", "likely"] as const) {
+    const s = stats.tiers.find((t) => t.tier === tier);
+    if (!s) throw new Error(`stats.json has no ${tier} tier. Nothing written.`);
+    const total = data.index.totals[tier];
+    const rows = total.properties + data.withheld.properties[tier];
+    const cents = toCents(total.cents) + data.withheld.cents[tier];
+    if (rows !== s.rows || cents !== toCents(s.reportedCashUnpaid)) {
+      throw new Error(`${tier}: ${rows} properties / ${centsText(cents)} (published + withheld) does not equal stats.json ${s.rows} / ${s.reportedCashUnpaid}. Nothing written.`);
+    }
+  }
+  if (toCents(stats.confirmedHeadline) !== toCents(stats.tiers.find((t) => t.tier === "confirmed")?.reportedCashUnpaid ?? "x")) {
+    throw new Error("stats.json headline and Confirmed tier disagree. Nothing written.");
+  }
+}
+
+/** Write a fresh folder next to live, then swap. The old copy is moved (never deleted); if the swap fails it goes back. */
+async function swapIn(repo: string, root: string, data: PublicData): Promise<number> {
+  const live = join(repo, "public-data", "live");
+  const staging = await mkdtemp(join(repo, "public-data", ".live-"));
+  const bytes = await writeAll(staging, data);
+  const old = join(repo, "public-data", `.live-old-${new Date().toISOString().replace(/[:.]/g, "-")}`);
+  const hadLive = existsSync(live);
+  if (hadLive) await rename(live, old);
+  try {
+    await rename(staging, live);
+  } catch (error) {
+    if (hadLive) await rename(old, live);
+    throw error;
+  }
+  if (hadLive) {
+    const keep = join(root, "publish-old");
+    await mkdir(keep, { recursive: true, mode: 0o700 });
+    await rename(old, join(keep, basename(old))).catch(() => {
+      console.error("Old live copy left in public-data/.live-old-*; move it out of the repo by hand.");
+    });
+  }
+  return bytes;
+}
 
 async function all<Row>(query: string): Promise<Row[]> {
   const out: Row[] = [];
@@ -47,36 +106,24 @@ async function main() {
     rows, cantTell, fileDate: stats.fileDate, irsDate: stats.irsDate, nameProblem: problemWithName,
   });
 
-  // Reconcile with the match job to the cent before anything is written: published + withheld by the people check.
-  const published = toCents(data.index.totals.confirmed.cents);
-  const withheld = data.withheld.cents.confirmed;
-  if (published + withheld !== toCents(stats.confirmedHeadline)) {
-    throw new Error(`Confirmed ${centsText(published)} + withheld ${centsText(withheld)} does not equal stats.json ${stats.confirmedHeadline}. Nothing written.`);
-  }
+  // Reconcile with the match job before anything is written: published + withheld by the people check, per tier.
+  reconcile(data, stats);
   // Same people check as pipeline/audit (job E). Controller property ids are 10-digit numbers that its phone pattern
-  // reads as a phone number, so the ids are blanked for this check only (every other field is checked as published).
+  // reads as a phone number, so the ids are blanked for this check only. Then every published string gets the
+  // email/phone check (the audit only samples 200 property rows).
   const people = auditResults(data.orgs.map((f) => ({ ...f, properties: f.properties.map((p) => ({ ...p, id: "" })) })));
   if (!people.ok) throw new Error(`People check failed (${JSON.stringify(people.failures)}). Nothing written.`);
+  const contacts = contactHits(data);
+  if (contacts > 0) throw new Error(`${contacts} published strings look like an email or phone number. Nothing written.`);
 
-  // Write a fresh folder, then swap it in. The old copy is moved (never deleted) to DATA_DIR/publish-old/.
-  const repo = process.cwd();
-  const live = join(repo, "public-data", "live");
-  const staging = await mkdtemp(join(repo, "public-data", ".live-"));
-  const bytes = await writeAll(staging, data);
-  if (existsSync(live)) {
-    const old = join(root, "publish-old");
-    await mkdir(old, { recursive: true, mode: 0o700 });
-    await rename(live, join(old, `live-${new Date().toISOString().replace(/[:.]/g, "-")}`));
-  }
-  await rename(staging, live);
-
+  const bytes = await swapIn(process.cwd(), root, data);
   const t = data.index.totals;
   const report = {
     fileDate: stats.fileDate, irsDate: stats.irsDate,
     confirmed: { ...t.confirmed, matchesStats: centsText(toCents(stats.confirmedHeadline)) },
     withheld: data.withheld,
     likely: t.likely, cantTell: t.cantTell, orgFiles: data.orgs.length, places: data.places.places.length,
-    people: { orgs: people.orgs, rows: people.rows, sampled: people.sampled, ok: people.ok },
+    people: { orgs: people.orgs, rows: people.rows, sampled: people.sampled, ok: people.ok }, contactHits: contacts,
     megabytes: Math.round((bytes / 1e6) * 100) / 100,
   };
   // Private report (counts and cents only) so tests can reconcile published + withheld with stats.json exactly.

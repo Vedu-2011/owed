@@ -62,6 +62,11 @@ describe("what is published", () => {
     }
     expect(stripCareOf("Lantern Club, c/o Pretend Office")).toBe("Lantern Club");
     expect(stripCareOf("C/O Pretend Office")).toBe("");
+    expect(stripCareOf("Lantern Club CARE OF Pretend Office")).toBe("Lantern Club");
+    expect(stripCareOf("Lantern Club FAO Pretend Office")).toBe("Lantern Club");
+    expect(stripCareOf("Lantern Club Att. Pretend Office")).toBe("Lantern Club");
+    expect(stripCareOf("100% Kids Lantern Club")).toBe("100% Kids Lantern Club");
+    expect(stripCareOf("Attic Theater Guild")).toBe("Attic Theater Guild");
   });
   it("every file parses with lib/schema and carries both dates", () => {
     for (const f of d.orgs) {
