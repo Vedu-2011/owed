@@ -54,7 +54,7 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
   const firstSmall = smallFirstPicks(results, SMALL_FIRST);
   const firstSmallEins = new Set(firstSmall.map((g) => g.ein));
   // The later "small ones" cards skip the groups already shown up top.
-  const smallPicks = smallGroupPicks(results, SMALL_PICKS + SMALL_FIRST).filter((g) => !firstSmallEins.has(g.ein)).slice(0, SMALL_PICKS);
+  const smallPicks = smallGroupPicks(results.filter((r) => !firstSmallEins.has(r.org.ein)), SMALL_PICKS);
   const half = halfBelow(results);
   const started = claimStarted(results);
   const namedKindList = namedKinds(results);

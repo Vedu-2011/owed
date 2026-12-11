@@ -21,6 +21,7 @@ describe("shortDollars", () => {
     expect(shortDollars(3_234_207.61, "es")).toBe("$3.2 millones");
     expect(shortDollars(2_500_000_000, "en")).toBe("$2.5B");
     expect(shortDollars(950_000, "en")).toBe("$950,000");
+    expect(shortDollars(999_600_000, "en")).toBe("$1B");
   });
 });
 
@@ -33,6 +34,8 @@ describe("scale sentence", () => {
     expect(some).not.toContain("Most");
     expect(some).toContain("(30%)");
     expect(some).toContain("end like a company's");
+    const justOver = scaleSentence(scaleFacts(made(100e6, 50.2e6, 1e6, "1.00"), "en"), "en");
+    expect(justOver).toContain("Most of it (50%)");
     const es = scaleSentence(scaleFacts(made(100e6, 90e6, 1e6, "1.00"), "es"), "es");
     expect(es).toContain("La mayor parte (90%)");
     expect(es).toContain("como los de una empresa");
