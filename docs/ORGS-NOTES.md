@@ -47,7 +47,7 @@ A fixed-seed hash of each EIN selects 20 rows across the whole file. The loader 
 
 ## County
 
-The public HUD FHA file lists ZIP, state, county code, and county name. The download returned a July 3, 2021 HTTP Last-Modified date and contained 64,763 records. The loader uses the five-digit ZIP only when every record for that ZIP in the national file agrees on one California county. Missing ZIPs, cross-state rows, and multiple counties leave `county` null. This is a county lookup for a filing ZIP from a dated public source. HUD warns that ZIPs can cross jurisdictions. [File layout](https://apps.hud.gov/pub/chums/file_layouts.html#Zipcode) · [Download](https://apps.hud.gov/pub/chums/ZIP.txt) · [HUD-USPS documentation](https://www.huduser.gov/portal/datasets/usps_crosswalk.html)
+The [public HUD FHA ZIP file and layout](https://apps.hud.gov/pub/chums/file_layouts.html#zip) list ZIP, state, county code, and county name. The [download](https://apps.hud.gov/pub/chums/ZIP.txt) returned a July 3, 2021 HTTP Last-Modified date and contained 64,763 records. The loader uses the five-digit ZIP only when every record for that ZIP in the national file agrees on one California county. Missing ZIPs, cross-state rows, and multiple counties leave `county` null. This is a county lookup for a filing ZIP from a dated public source. HUD warns that ZIPs can cross jurisdictions. [HUD-USPS documentation](https://www.huduser.gov/portal/datasets/usps_crosswalk.html)
 
 The November IRS snapshot has 188,411 records with a county and 16,344 with a null county. Keep both groups in statewide totals.
 
