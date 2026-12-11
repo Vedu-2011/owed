@@ -8,12 +8,13 @@ const EX = activeExamples();
 const esc = (v: string) => v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 const SAFETY = "Owed is not the State. Claiming is free on the State Controller's site. Never pay anyone to claim.";
-const PAGES: { name: string; path: string; es?: boolean }[] = [
+type PageSpec = { name: string; path: string; es?: boolean };
+const PAGES: PageSpec[] = [
   { name: "home", path: "/" },
   { name: "search", path: `/?q=${encodeURIComponent(EX.confirmed.name)}` },
   { name: "org-confirmed", path: `/org/${EX.confirmed.ein}` },
   { name: "org-likely", path: `/org/${EX.likely.ein}` },
-  { name: "org-cant-tell", path: `/org/${EX.cantTell.ein}` },
+  ...(EX.cantTell ? [{ name: "org-cant-tell", path: `/org/${EX.cantTell.ein}` }] : []),
   { name: "not-found", path: "/org/NOPE-1" },
   { name: "claim", path: "/claim" },
   { name: "how", path: "/how" },

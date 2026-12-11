@@ -15,8 +15,8 @@ export interface ActiveExamples {
   confirmed: Example;
   /** A group with a Likely match and no Confirmed one. */
   likely: Example;
-  /** A group with only Can't-tell matches. */
-  cantTell: Example;
+  /** A group with only Can't-tell matches. Null when the data set publishes none (live does not). */
+  cantTell: Example | null;
   /** A group whose name spells out "Parent Teacher Association", plus the same name written with "PTA". */
   ptaShortForm: (Example & { shortQuery: string }) | null;
 }
@@ -46,8 +46,8 @@ export function activeExamples(): ActiveExamples {
     else if (tiers.has("likely")) likely ??= ex;
     else if (tiers.has("cant_tell")) cantTell ??= ex;
   }
-  if (!confirmed || !likely || !cantTell) throw new Error(`Data set "${SOURCE}" has no example for every tier`);
-  cached = { confirmed, likely, cantTell, ptaShortForm };
+  if (!confirmed || !likely) throw new Error(`Data set "${SOURCE}" has no Confirmed or no Likely example`);
+  cached = { confirmed, likely, cantTell: cantTell ?? null, ptaShortForm };
   return cached;
 }
 
