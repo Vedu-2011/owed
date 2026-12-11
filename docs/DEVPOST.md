@@ -9,24 +9,26 @@ pasted. The 300-pair test IS scored (docs/DATA-NOTES.md, Dec 10); the frozen res
 
 --- START OF DEVPOST TEXT ---
 
-**In short:** California is holding unclaimed money for nonprofits, and most of those nonprofits are small. Owed read the State's whole list (3,364,790 <!-- src: public-data/live/stats.json | 3364790 --> properties) and checked it against every nonprofit the IRS lists in California. It found $3,234,207.61 <!-- src: public-data/live/index.json | 3234207.61 --> waiting for 374 <!-- src: public-data/live/index.json --> groups, counting only the surest matches. Half of those groups are owed less than $1,311 <!-- src: run: halfBelow() in lib/ui/small-groups.ts on public-data/live (median 1310.66) -->. Claiming is free.
+**In short:** California is holding $1,314.20 <!-- src: public-data/live/orgs/770039617.json | 1314.2 --> for Somis Christian Community Church, a small church in Simi Valley. They probably don't know. That is typical: half of the groups are owed less than $1,311 <!-- src: run: halfBelow() in lib/ui/small-groups.ts on public-data/live (median 1310.66) -->. Owed read the State's list (3,364,790 <!-- src: public-data/live/stats.json | 3364790 --> properties) and checked it against every nonprofit the IRS lists in California. It found $3,234,207.61 <!-- src: public-data/live/index.json | 3234207.61 --> waiting for 374 <!-- src: public-data/live/index.json --> groups, counting only the surest matches.
+
+**How big is the whole pile?** About $858 million <!-- src: public-data/live/stats.json | 858473524.94 --> of the State's list sits under organization-looking names, mostly companies. Owed has proven that $3.2 million <!-- src: public-data/live/stats.json | 3234207.61 --> of it belongs to specific nonprofits.
 
 ## Inspiration
 
 In November 2026 I read that California is holding more than $15 billion <!-- src: docs/SOURCES.md | $15 billion --> in unclaimed property, over 84 million separate
-items <!-- src: docs/SOURCES.md | 84 million -->. That is the State's own number, not mine. Most of it belongs to people.
-But some of it belongs to groups: food banks, clinics, churches, booster clubs, and a few PTAs. A treasurer changes, the old
+items <!-- src: docs/SOURCES.md | 84 million -->. That is the State's number. Most of it belongs to people.
+But some of it belongs to groups: food banks, clinics, churches, and booster clubs. A treasurer changes, the old
 bank account closes, a refund check goes nowhere, and the money ends up at the State. Nobody tells the group.
 
 New York says it is sending letters to more than 4,000 nonprofits <!-- src: docs/SOURCES.md | 4,000 -->. I wanted to know: can one person with a
 laptop do that check for every nonprofit in California, show the proof, and keep it honest?
 
-A few hundred dollars can pay for a season of a club or a month of a pantry, so I built Owed.
+So I built Owed.
 
 ## What it does
 
-Owed looks for money the State is holding for nonprofits. It checks the State's list against the IRS list of tax-exempt groups.
-I started out calling it a tool for PTAs. The data said otherwise: of the 374 groups with money, only 5 <!-- src: run: count of kind "pta" among groups with cash in public-data/live/index.json --> are PTAs. 
+Owed checks the State's list against the IRS list of tax-exempt groups.
+I first called it a PTA tool, but of the 374 groups with money, only 5 <!-- src: run: count of kind "pta" among groups with cash in public-data/live/index.json --> are PTAs. 
 
 - **Search.** Type a group or a town and see what the State is holding. No result does not mean nothing is owed, and the page links to the State's own search.
 - **Group page.** Each amount is listed with its State ID, plus a plain line that says why I think it is this group.
