@@ -17,9 +17,10 @@ export async function POST(request: Request) {
   const ein = typeof body?.ein === "string" ? body.ein : "";
   if (!readOrg(ein)) return NextResponse.json({ error: MESSAGES.bad }, { status: 400 });
 
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const h = request.headers;
+  const ip = h.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip")?.trim() || h.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   const day = new Date().toISOString().slice(0, 10);
-  const fingerprint = dailyFingerprint(ip, day, process.env.OWED_NOTUS_SECRET ?? "owed");
+  const fingerprint = dailyFingerprint(ip, day, process.env.OWED_NOTUS_SECRET ?? process.env.KV_REST_API_TOKEN ?? "owed");
   try {
     const result = await recordNotUs(store, ein, fingerprint, day);
     if (result.status === "limit") return NextResponse.json({ error: MESSAGES.limit }, { status: 429 });

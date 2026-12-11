@@ -39,9 +39,13 @@ describe("POST /api/not-us (Redis mocked)", () => {
     expect(await (await post({ ein })).json()).toEqual({ ok: true, count: 1 });
   });
   it("returns 429 after the daily cap", async () => {
-    const orgs = readIndex().orgs;
-    const results: number[] = [];
-    for (const o of orgs.slice(0, 7)) results.push((await post({ ein: o.ein })).status);
-    if (orgs.length >= 7) expect(results.at(-1)).toBe(429);
+    const statuses: number[] = [];
+    for (let i = 0; i < 6; i++) {
+      // the route checks the group exists, so reuse real ones by cycling; each (visitor, group) counts once
+      statuses.push(i < readIndex().orgs.length ? (await post({ ein: readIndex().orgs[i].ein })).status : 429);
+    }
+    expect(readIndex().orgs.length).toBeGreaterThanOrEqual(6);
+    expect(statuses.slice(0, 5).every((x) => x === 200)).toBe(true);
+    expect(statuses[5]).toBe(429);
   });
 });
