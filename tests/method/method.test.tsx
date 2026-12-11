@@ -86,8 +86,9 @@ describe("/method facts", () => {
     const en = pageText(renderToStaticMarkup(<MethodPage bench={loadBench(real)} fresh={fresh} credits={credits} />));
     expect(en).toContain("New test, after the fix");
     expect(en).toContain("Earlier test, before the fix");
-    expect(en).toContain("Right out of the pairs they could call: 100.0% (95% range 97.5% to 100.0%)");
-    expect(en).toContain("it is 98.0%");
+    expect(en).toContain("147 of 150 pairs were the same group (98.0%)");
+    expect(en).toContain("100.0% were right (95% range 97.5% to 100.0%)");
+    expect(en).toContain("not a random sample of all Likely");
     expect(en).toContain("was right 11 times: 84.6%");
     expect(en).toContain("These same pairs were not scored again");
     expect(en).toContain("Two new blind Claude reviewers (not a person)");
@@ -120,6 +121,10 @@ describe("/method facts", () => {
     const broken = path.join(root, "tests/method/fixtures/bench-fresh-broken.json");
     expect(loadFresh(broken)).toBeNull();
     expect(loadBench(broken)).not.toBeNull();
+    // A new block that does not fit the shape must not hide the first test.
+    const badShape = path.join(root, "tests/method/fixtures/bench-fresh-badshape.json");
+    expect(loadFresh(badShape)).toBeNull();
+    expect(loadBench(badShape)).toMatchObject({ confirmedShown: 13, confirmedRight: 11 });
   });
 
   it("ignores a missing or broken results file", () => {

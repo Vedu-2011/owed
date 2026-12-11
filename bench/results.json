@@ -57,7 +57,8 @@
       "cantTell": 8,
       "percent": "88.9",
       "rangeLow": "67.2",
-      "rangeHigh": "96.9"
+      "rangeHigh": "96.9",
+      "strictPercent": "61.5"
     },
     "misses": [
       {

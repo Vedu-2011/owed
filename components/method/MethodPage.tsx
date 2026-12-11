@@ -133,9 +133,9 @@ function Fresh({ t, fresh }: { t: MethodStrings; fresh: FreshResults }) {
   return (
     <div className={CARD} data-testid="fresh-test">
       <h3 className="text-xl font-semibold">{t.freshHeading}</h3>
-      <p>{t.freshIntro({ pairs: fresh.pairs, date: fresh.date, confirmedTotal: fresh.confirmedTotal })}</p>
+      <p>{t.freshIntro({ confirmedShown: confirmed.shown, likelyShown: likely.shown, date: fresh.date, confirmedTotal: fresh.confirmedTotal })}</p>
       <p className="font-semibold">
-        {t.freshConfirmed({ ...confirmed, low: confirmed.rangeLow, high: confirmed.rangeHigh, strict: confirmed.strictPercent ?? confirmed.percent })}
+        {t.freshConfirmed({ ...confirmed, low: confirmed.rangeLow, high: confirmed.rangeHigh, strict: confirmed.strictPercent })}
       </p>
       <p>{t.freshLikely({ ...likely, low: likely.rangeLow, high: likely.rangeHigh })}</p>
       <p>{t.freshAgreement({ pairs: fresh.pairs, agreement: `${fresh.agreementPercent}%` })}</p>
