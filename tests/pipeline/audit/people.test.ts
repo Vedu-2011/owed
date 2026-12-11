@@ -35,6 +35,15 @@ describe("problemWithName", () => {
 });
 
 describe("auditResults", () => {
+  it("does not read 10-digit id and propertyId fields as phone numbers", () => {
+    const r = auditResults([{ org: org("Moon Moth PTA"), properties: [row("Moon Moth PTA", { id: "1234567890", propertyId: "123-456-7890" })] }]);
+    expect(r.failures.phone).toBe(0);
+    expect(r.ok).toBe(true);
+  });
+  it("still flags a phone number in any other field", () => {
+    const r = auditResults([{ org: org("Moon Moth PTA"), properties: [row("Moon Moth PTA", { note: "1234567890" })] }]);
+    expect(r.failures.phone).toBe(1);
+  });
   it("passes clean made-up data", () => {
     const r = auditResults([{ org: org("Moon Moth PTA"), properties: [row("Moon Moth PTA")] }]);
     expect(r).toMatchObject({ ok: true, orgs: 1, rows: 1, sampled: 1 });

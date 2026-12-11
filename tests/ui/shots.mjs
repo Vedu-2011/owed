@@ -4,7 +4,7 @@ import { mkdirSync } from "node:fs";
 
 const base = process.env.BASE_URL ?? "http://localhost:3000";
 const out = process.env.OUT ?? "docs/screenshots/shots";
-const pages = { home: "/", org: "/org/FIC-001", claim: "/claim", how: "/how" };
+const pages = process.env.PAGES ? JSON.parse(process.env.PAGES) : { home: "/", org: "/org/FIC-001", claim: "/claim", how: "/how" };
 mkdirSync(out, { recursive: true });
 const browser = await chromium.launch();
 for (const width of [375, 1440]) {

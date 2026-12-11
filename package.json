@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
+    "audit": "node pipeline/audit/people.mjs",
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
