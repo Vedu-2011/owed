@@ -51,3 +51,6 @@ Look at order on Devpost: 1, 11, 3, 5, 6, 8, then the rest.
 - Shot 11 shows the bar widths scaled by group count, not dollars; the dollars are written beside each bar.
 - Tier words are one set: "Confirmed match" and "Likely match" on every page.
 - The old set (before the fixed data, $3,029,682) was replaced; it is in git history if needed.
+
+## Retaken Dec 11, 2026 (production build, OWED_DATA=live, port 3005, stopped by port after)
+Shots 1, 2 (home, 1440 and 375) and 9 (`/method`, scrolled to "The honest test": 147 of 150 Confirmed right, 0 different, 3 can't tell). Same files in docs/gallery/devpost/.
