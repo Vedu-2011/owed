@@ -80,7 +80,7 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
                   {h.biggestUpTop(formatDollars(share.biggest.dollars), String(share.biggest.percent), formatDollars(share.withoutBiggest.dollars), h.kindGroups(share.withoutBiggest.orgCount))}
                 </p>
               )}
-              {started.dollars > 0 && <p data-testid="claim-started-line">{h.claimStartedLine(formatDollars(started.dollars))}</p>}
+              {started.dollars > 0 && <p data-testid="claim-started-line">{h.claimStartedLine(formatDollars(started.dollars), formatDollars(facts.headline.dollars - started.dollars))}</p>}
               {lines.likely && <p data-testid="likely-line">{lines.likely}</p>}
               {lines.cantTell && <p data-testid="cant-tell-line">{lines.cantTell}</p>}
             </div>

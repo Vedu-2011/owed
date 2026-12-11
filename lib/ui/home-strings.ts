@@ -9,7 +9,8 @@ export interface HomeStrings {
   kindNouns: Record<KindGroup, string>;
   heroKinds: (nouns: string[]) => string;
   halfBelow: (dollars: string) => string;
-  claimStartedLine: (dollars: string) => string;
+  /** started = Confirmed cash the State's file marks as having a pending claim; open = the rest of the headline. */
+  claimStartedLine: (started: string, open: string) => string;
   sortLabel: string;
   sorts: { biggest: string; records: string; newest: string };
   recordsCount: (n: number) => string;
@@ -90,7 +91,7 @@ export const HOME_EN: HomeStrings = {
   kindNouns: { health: "health groups", faith: "faith groups", youth: "youth groups", schools: "PTAs", food: "food banks", other: "other nonprofits" },
   heroKinds: (nouns) => `${nouns.map((w, i) => (i === 0 ? w[0].toUpperCase() + w.slice(1) : w)).join(", ")} and more.`,
   halfBelow: (d) => `Half of these groups are owed less than ${d}.`,
-  claimStartedLine: (d) => `${d} of this already has a claim started.`,
+  claimStartedLine: (d, o) => `${d} of this already has a claim started, says the State's file. ${o} has no claim yet.`,
   sortLabel: "Sort by",
   sorts: { biggest: "Biggest", records: "Most records", newest: "Newest file date" },
   recordsCount: (n) => `${n.toLocaleString("en-US")} Confirmed ${n === 1 ? "record" : "records"}`,
@@ -107,7 +108,7 @@ export const HOME_EN: HomeStrings = {
   smallCardsTitle: "A few of the small ones",
   mapTop: "The county with the most",
   heroSub: {
-    live: (d) => `Confirmed matches only. From the State Controller's file of ${d}.`,
+    live: (d) => `From the State Controller's file of ${d}.`,
     practice: (d) => `Practice data, made up for testing. File of ${d}.`,
   },
   findTitle: "Find your group",
@@ -180,7 +181,7 @@ export const HOME_ES: HomeStrings = {
   kindNouns: { health: "grupos de salud", faith: "grupos de fe", youth: "grupos juveniles", schools: "PTA", food: "bancos de comida", other: "otras organizaciones" },
   heroKinds: (nouns) => `${nouns.map((w, i) => (i === 0 ? w[0].toUpperCase() + w.slice(1) : w)).join(", ")} y más.`,
   halfBelow: (d) => `A la mitad de estos grupos les deben menos de ${d}.`,
-  claimStartedLine: (d) => `${d} de esto ya tiene un reclamo iniciado.`,
+  claimStartedLine: (d, o) => `${d} de esto ya tiene un reclamo iniciado, según el archivo del Estado. ${o} todavía no tiene reclamo.`,
   sortLabel: "Ordenar por",
   sorts: { biggest: "Más grandes", records: "Más registros", newest: "Archivo más nuevo" },
   recordsCount: (n) => `${n.toLocaleString("en-US")} ${n === 1 ? "registro confirmado" : "registros confirmados"}`,
@@ -197,7 +198,7 @@ export const HOME_ES: HomeStrings = {
   smallCardsTitle: "Algunos de los pequeños",
   mapTop: "El condado con más dinero",
   heroSub: {
-    live: (d) => `Solo coincidencias confirmadas. Del archivo del Contralor del Estado del ${d}.`,
+    live: (d) => `Del archivo del Contralor del Estado del ${d}.`,
     practice: (d) => `Datos de práctica, inventados para pruebas. Archivo del ${d}.`,
   },
   findTitle: "Busque su grupo",

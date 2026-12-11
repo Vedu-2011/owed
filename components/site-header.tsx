@@ -36,7 +36,7 @@ export function SiteHeader() {
   const nav = es ? NAV_ES : NAV_EN;
   const isHere = (href: string) => href === pathname;
   return (
-    <header className="print:hidden sticky top-0 z-30 bg-paper/95 shadow-[0_1px_0_rgb(28_36_32/.04),0_6px_18px_-12px_rgb(28_36_32/.25)] backdrop-blur supports-[backdrop-filter]:bg-paper/85">
+    <header className="print:hidden md:sticky top-0 z-30 bg-paper/95 shadow-[0_1px_0_rgb(28_36_32/.04),0_6px_18px_-12px_rgb(28_36_32/.25)] backdrop-blur supports-[backdrop-filter]:bg-paper/85">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 px-4 md:px-8 lg:flex-nowrap">
         <Link
           href={es ? "/es" : "/"}
@@ -47,8 +47,10 @@ export function SiteHeader() {
         <a href={switchHref(pathname)} lang={es ? "en" : "es"} hrefLang={es ? "en" : "es"} className={`${LINK} text-money lg:order-last lg:ml-auto`}>
           {es ? "English" : "Español"}
         </a>
-        <nav aria-label={es ? "Principal" : "Main"} className="-mx-4 w-[calc(100%+2rem)] overflow-x-auto px-1 pb-1 [mask-image:linear-gradient(to_right,black_88%,transparent)] lg:mx-0 lg:[mask-image:none] lg:w-auto lg:overflow-visible lg:p-0">
-          <ul className="flex w-max gap-1 px-3 lg:px-0">
+        {/* Phones and tablets: the links wrap onto two rows (no hidden sideways scroll); the header is not sticky there,
+            so two rows never cover the page. Wide screens: one row, sticky. */}
+        <nav aria-label={es ? "Principal" : "Main"} className="-mx-3 w-[calc(100%+1.5rem)] pb-1 lg:mx-0 lg:w-auto lg:p-0">
+          <ul className="flex flex-wrap gap-x-1 lg:w-max lg:flex-nowrap">
             {nav.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} aria-current={isHere(item.href) ? "page" : undefined} className={`${LINK} aria-[current=page]:bg-green-tint aria-[current=page]:text-green-ink`}>

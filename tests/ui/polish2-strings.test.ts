@@ -33,3 +33,14 @@ describe("Spanish quote translation (judges3 #9)", () => {
     expect(es).toContain("84 millones");
   });
 });
+
+describe("claim-started line (judges3 round 2)", () => {
+  it("says how much has no claim yet, in both languages", () => {
+    expect(HOME_STRINGS.en.claimStartedLine("$10", "$90")).toBe("$10 of this already has a claim started, says the State's file. $90 has no claim yet.");
+    expect(HOME_STRINGS.es.claimStartedLine("$10", "$90")).toContain("$90 todavía no tiene reclamo");
+  });
+  it("the hero no longer says 'Confirmed matches' twice", () => {
+    expect(HOME_STRINGS.en.heroSub.live("Dec 2")).not.toMatch(/confirmed/i);
+    expect(HOME_STRINGS.es.heroSub.live("2 dic")).not.toMatch(/confirmad/i);
+  });
+});
