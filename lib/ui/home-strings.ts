@@ -43,6 +43,8 @@ export interface HomeStrings {
   peopleNote: string;
   whyTitle: string;
   quoteWho: string;
+  /** Spanish page only: the English quote in Spanish, marked as a translation. */
+  quoteTranslation: string | null;
   quoteSource: string;
   whyBody: string;
   topTitle: string;
@@ -132,6 +134,7 @@ export const HOME_EN: HomeStrings = {
   peopleNote: "Owed only shows groups. Records in a person's name are never published.",
   whyTitle: "Why this matters",
   quoteWho: "California State Controller Malia Cohen, March 2026",
+  quoteTranslation: null,
   quoteSource: "quoted by Patch",
   whyBody: "Most of that money belongs to people. Owed looks for the part that belongs to groups that serve kids and neighbors: PTAs, food banks, clinics and churches that may not know it is there.",
   topTitle: "The biggest finds",
@@ -221,6 +224,7 @@ export const HOME_ES: HomeStrings = {
   peopleNote: "Owed solo muestra grupos. Los registros a nombre de una persona nunca se publican.",
   whyTitle: "Por qué importa",
   quoteWho: "Malia Cohen, Contralora del Estado de California, marzo de 2026",
+  quoteTranslation: "Traducción: «más de 15 mil millones de dólares en propiedad no reclamada, que son más de 84 millones de propiedades distintas».",
   quoteSource: "citada por Patch",
   whyBody: "La mayor parte de ese dinero es de personas. Owed busca la parte que es de grupos que sirven a niños y vecinos: PTA, bancos de comida, clínicas e iglesias que quizá no saben que está ahí.",
   topTitle: "Los hallazgos más grandes",

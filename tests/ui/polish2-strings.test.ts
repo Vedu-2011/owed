@@ -1,6 +1,7 @@
 // Round-2 wording that depends on a number: one big group vs many, and "Confirmed records".
 import { describe, expect, it } from "vitest";
 import { HOME_STRINGS } from "@/lib/ui/home-strings";
+import { STATE_TOTAL_QUOTE } from "@/lib/ui/sourced";
 
 describe("round-2 home wording", () => {
   it("says 'holds' for one big group and 'hold' for several", () => {
@@ -18,5 +19,17 @@ describe("round-2 home wording", () => {
   it("has a plain title for when small groups are not the majority", () => {
     expect(HOME_STRINGS.en.smallTitleEven).toBe("How much each group is owed");
     expect(HOME_STRINGS.es.smallTitleEven).toBe("Cuánto le deben a cada grupo");
+  });
+});
+
+describe("Spanish quote translation (judges3 #9)", () => {
+  it("gives the English quote in Spanish on /es only, with the same numbers", () => {
+    expect(HOME_STRINGS.en.quoteTranslation).toBeNull();
+    const es = HOME_STRINGS.es.quoteTranslation ?? "";
+    expect(es).toMatch(/^Traducción:/);
+    expect(STATE_TOTAL_QUOTE.text).toMatch(/\$15 billion/);
+    expect(es).toContain("15 mil millones");
+    expect(STATE_TOTAL_QUOTE.text).toMatch(/84 million/);
+    expect(es).toContain("84 millones");
   });
 });

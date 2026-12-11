@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { STATE_TOTAL_QUOTE } from "@/lib/ui/sourced";
-import { plainWhy } from "@/lib/ui/why-words";
+import { plainWhy, sameReasonsAs } from "@/lib/ui/why-words";
 
 describe("plainWhy", () => {
   it("turns engine reason lines into plain words", () => {
@@ -20,5 +20,22 @@ describe("outside facts", () => {
     const sources = fs.readFileSync("docs/SOURCES.md", "utf8");
     expect(sources).toContain(STATE_TOTAL_QUOTE.text);
     expect(sources).toContain(STATE_TOTAL_QUOTE.url);
+  });
+});
+
+describe("sameReasonsAs", () => {
+  const list = [
+    { propertyId: "A1", why: ["Same ZIP", "Same city"] },
+    { propertyId: "B2", why: ["Same city"] },
+    { propertyId: "C3", why: ["Same ZIP", "Same city"] },
+    { propertyId: "D4", why: ["Same city", "Same ZIP"] },
+  ];
+  it("points a repeat at the first record with the exact same reasons", () => {
+    expect(sameReasonsAs(list, 0)).toBeNull();
+    expect(sameReasonsAs(list, 1)).toBeNull();
+    expect(sameReasonsAs(list, 2)).toBe("A1");
+  });
+  it("treats a different order as different reasons (shown in full)", () => {
+    expect(sameReasonsAs(list, 3)).toBeNull();
   });
 });

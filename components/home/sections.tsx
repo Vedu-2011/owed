@@ -52,6 +52,7 @@ export function WhyItMatters({ h }: { h: HomeStrings }) {
           <blockquote lang="en" className="font-heading text-2xl leading-snug sm:text-3xl">
             <p>&ldquo;{STATE_TOTAL_QUOTE.text}&rdquo;</p>
           </blockquote>
+          {h.quoteTranslation ? <p className="text-lg" data-testid="quote-translation">{h.quoteTranslation}</p> : null}
           <figcaption className="text-base text-quiet">
             {h.quoteWho}, <a href={STATE_TOTAL_QUOTE.url} className={LINK}>{h.quoteSource}</a>
           </figcaption>
