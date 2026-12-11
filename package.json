@@ -9,6 +9,8 @@
     "lint": "eslint",
     "test": "vitest run",
     "audit": "node pipeline/audit/people.mjs",
+    "script:check": "node scripts/video/script-check.mjs",
+    "clips": "node scripts/video/record-clips.ts",
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
