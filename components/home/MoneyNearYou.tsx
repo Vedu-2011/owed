@@ -50,7 +50,7 @@ export function MoneyNearYou({ data, lang, orgBase, action, defaultQuery, placeS
   }
 
   return (
-    <section aria-labelledby={ids.title} className="space-y-4 rounded-2xl bg-paper p-5 text-ink shadow-[0_8px_30px_rgb(0_0_0/.18)]" data-testid="near-you">
+    <section id="near-you" aria-labelledby={ids.title} className="scroll-mt-32 space-y-4 rounded-2xl bg-paper p-5 text-ink shadow-[0_8px_30px_rgb(0_0_0/.18)]" data-testid="near-you">
       <h2 id={ids.title} className="font-heading text-2xl">{w.title}</h2>
       <form action={action} method="get" onSubmit={onSubmit} className="space-y-2">
         <label htmlFor={ids.input} className="block text-lg font-semibold">{w.label}</label>

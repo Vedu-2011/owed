@@ -2,6 +2,7 @@
 // real small-group cards, the claim-started total and the "most records" list. Pure functions, money in whole cents.
 import type { OrgResult } from "@/lib/schema";
 import { groupRows, kindGroupOf, kindTotals, type GroupRow, type KindGroup } from "@/lib/ui/home-data";
+import { tierTotal } from "@/lib/ui/money";
 
 const toCents = (dollars: number) => Math.round(dollars * 100);
 
@@ -89,6 +90,21 @@ export function smallGroupPicks(results: readonly OrgResult[], n = 6): GroupRow[
     }
   }
   return picked.sort((a, b) => toCents(b.dollars) - toCents(a.dollars) || a.ein.localeCompare(b.ein));
+}
+
+/** The "small groups first" line on the home: Confirmed cash under this many dollars. */
+export const SMALL_FIRST_UNDER = 2_000;
+
+/**
+ * A few small groups to show before the biggest ones: only groups with Confirmed cash under `under` dollars,
+ * picked the same mixed way as smallGroupPicks (kinds and towns mixed, near the middle of those small amounts).
+ */
+export function smallFirstPicks(results: readonly OrgResult[], n = 3, under: number = SMALL_FIRST_UNDER): GroupRow[] {
+  const small = results.filter((r) => {
+    const c = toCents(tierTotal(r, "confirmed"));
+    return c > 0 && c < under * 100;
+  });
+  return smallGroupPicks(small, n);
 }
 
 /** Confirmed cash (still held) where the State's record says someone has already started a claim. */
