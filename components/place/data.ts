@@ -69,3 +69,25 @@ export function shadeStep(dollars: number, max: number): 0 | 1 | 2 | 3 | 4 {
 }
 
 export const SHADE_FILLS = ["#ECEAE4", "#DDEFE4", "#A9D6BC", "#4FA074", "#0E5A3A"] as const;
+
+const NoCountyIndexSchema = z.object({
+  orgs: z.array(z.object({ county: z.string().nullable(), totalConfirmed: z.number().nonnegative().finite().optional() })),
+});
+
+/** Groups with Confirmed money but no county on file: they are in the home-page total but on no county row. Pure, from data. */
+export function leftOutNoCounty(index: unknown): { groups: number; dollars: number } {
+  const parsed = NoCountyIndexSchema.safeParse(index);
+  if (!parsed.success) return { groups: 0, dollars: 0 };
+  const rows = parsed.data.orgs.filter((o) => o.county === null && (o.totalConfirmed ?? 0) > 0);
+  return { groups: rows.length, dollars: rows.reduce((s, o) => s + (o.totalConfirmed ?? 0), 0) };
+}
+
+export function readLeftOutNoCounty(): { groups: number; dollars: number } {
+  const file = path.join(process.cwd(), "public-data", DATA_SOURCE, "index.json");
+  if (!fs.existsSync(file)) return { groups: 0, dollars: 0 };
+  try {
+    return leftOutNoCounty(JSON.parse(fs.readFileSync(file, "utf8")));
+  } catch {
+    return { groups: 0, dollars: 0 };
+  }
+}

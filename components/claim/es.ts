@@ -4,7 +4,7 @@ import { CHECKED_ON_ES } from "./dates";
 import { CLAIM_EN, type ClaimStrings } from "./content";
 
 export const CLAIM_ES: ClaimStrings = {
-  title: "Cómo reclamar el dinero de su grupo — Owed",
+  title: "Cómo reclamar el dinero de su grupo",
   description:
     "Tres pasos gratis para reclamar el dinero que el Estado de California tiene guardado para su organización benéfica, PTA o club.",
   h1: "Cómo recuperar el dinero de su grupo",

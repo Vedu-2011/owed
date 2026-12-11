@@ -47,7 +47,7 @@ export function PlaceTable({ places, caption, nameHeading = "Place" }: { places:
           {biggestFirst(places).map((p, i) => (
             <tr key={p.slug} className={i % 2 ? "bg-[#FBF8F2]" : ""}>
               <th scope="row" className="px-5 py-3 font-semibold">
-                <Link href={`/place/${p.slug}`} className="text-[#0E5A3A] underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#B45309]">{p.name}</Link>
+                <Link href={`/place/${p.slug}`} className="inline-flex min-h-11 items-center text-[#0E5A3A] underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#B45309]">{p.name}</Link>
               </th>
               <td className="px-5 py-3 text-right font-semibold tabular-nums">{formatDollars(p.confirmedDollars)}</td>
               <td className="px-5 py-3 text-right tabular-nums">{p.confirmedOrgCount}</td>

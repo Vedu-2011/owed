@@ -107,7 +107,7 @@ export const SOURCES: readonly SourceLink[] = [
 ];
 
 export const CLAIM_EN: ClaimStrings = {
-  title: "How to claim your group's money — Owed",
+  title: "How to claim your group's money",
   description: "Three free steps to claim money the State of California is holding for your charity, PTA or club.",
   h1: "How to get your group's money back",
   intro: INTRO,
