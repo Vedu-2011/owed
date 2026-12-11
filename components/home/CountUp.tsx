@@ -1,10 +1,10 @@
 "use client";
-// The hero dollar number. The server sends the real value (so it is right with no JavaScript and for screen
-// readers); after load it counts up from 0 once, unless the person asked for less motion.
+// The hero dollar number. A visually hidden copy always holds the final value (screen readers and screenshots never
+// see a half-counted number). Only a decorative aria-hidden copy counts up, in under a second, unless less motion is asked for.
 import { useEffect, useRef } from "react";
 import { formatDollars } from "@/lib/ui/money";
 
-const DURATION_MS = 1400;
+const DURATION_MS = 800;
 
 export function CountUp({ dollars }: { dollars: number }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -25,5 +25,10 @@ export function CountUp({ dollars }: { dollars: number }) {
     return () => { cancelAnimationFrame(frame); el.textContent = formatDollars(dollars); };
   }, [dollars]);
 
-  return <span ref={ref} className="tabular-nums">{formatDollars(dollars)}</span>;
+  return (
+    <>
+      <span className="sr-only">{formatDollars(dollars)}</span>
+      <span ref={ref} aria-hidden="true" className="tabular-nums">{formatDollars(dollars)}</span>
+    </>
+  );
 }

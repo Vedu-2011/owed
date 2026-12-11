@@ -30,6 +30,10 @@ export interface HomeStrings {
   noResults: (q: string) => string;
   noResultsHelp: string;
   stateSearch: string;
+  noMatchTitle: string;
+  closeNamesTitle: string;
+  likelyHelp: string;
+  likelyHelpLink: string;
   openGroup: string;
   confirmedShort: string;
   noConfirmedYet: string;
@@ -108,6 +112,10 @@ export const HOME_EN: HomeStrings = {
   noResults: (q) => `No group named “${q}” is on our list.`,
   noResultsHelp: "That doesn't mean your group is owed nothing. We only list matches we are sure about. Search the State's own list too.",
   stateSearch: "Search the State's list",
+  noMatchTitle: "No match is not the same as owed nothing.",
+  closeNamesTitle: "Did you mean one of these?",
+  likelyHelp: "“Likely match only” means we are close but not sure. Read the details and check it yourself before you claim.",
+  likelyHelpLink: "How to check if this is yours",
   openGroup: "Open",
   confirmedShort: "confirmed",
   noConfirmedYet: "Likely match only",
@@ -192,6 +200,10 @@ export const HOME_ES: HomeStrings = {
   noResults: (q) => `Ningún grupo llamado “${q}” está en nuestra lista.`,
   noResultsHelp: "Eso no significa que a su grupo no le deban nada. Solo mostramos coincidencias confirmadas. Busque también en la lista del Estado.",
   stateSearch: "Buscar en la lista del Estado",
+  noMatchTitle: "Que no haya coincidencia no significa que no le deban nada.",
+  closeNamesTitle: "¿Quiso decir alguno de estos?",
+  likelyHelp: "“Solo coincidencia probable” significa que está cerca pero no estamos seguros. Lea los datos y compruebe usted mismo antes de reclamar.",
+  likelyHelpLink: "Cómo comprobar si es suyo",
   openGroup: "Abrir",
   confirmedShort: "confirmado",
   noConfirmedYet: "Solo coincidencia probable",

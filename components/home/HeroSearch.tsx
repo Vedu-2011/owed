@@ -7,7 +7,7 @@ import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent 
 import { kindGroupOf, type GroupRow } from "@/lib/ui/home-data";
 import { HOME_STRINGS } from "@/lib/ui/home-strings";
 import { formatDollars } from "@/lib/ui/money";
-import { searchOrgs } from "@/lib/ui/search";
+import { closeNames, searchOrgs } from "@/lib/ui/search";
 import type { Lang } from "@/lib/ui/strings";
 
 const SHOWN = 8;
@@ -42,6 +42,7 @@ export function HeroSearch({ rows, defaultQuery, lang, orgBase, action, label, p
   }, [defaultQuery]);
   const found = query.trim() ? searchOrgs(rows, query) : [];
   const shown = found.slice(0, SHOWN);
+  const close = query.trim() && found.length === 0 ? closeNames(rows, query) : [];
 
   const links = () => Array.from(listRef.current?.querySelectorAll<HTMLAnchorElement>("a[data-result]") ?? []);
 
@@ -125,11 +126,30 @@ export function HeroSearch({ rows, defaultQuery, lang, orgBase, action, label, p
                   </li>
                 ))}
               </ul>
+              {shown.some((g) => g.dollars <= 0) ? (
+                <p className="px-3 pt-2 pb-2 text-[15px] text-quiet" data-testid="likely-help">
+                  {h.likelyHelp}{" "}
+                  <Link href={h.claimHref} className="font-semibold text-money underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-focus">{h.likelyHelpLink}</Link>
+                </p>
+              ) : null}
             </>
           ) : (
             <div className="space-y-2 p-3" data-testid="no-results">
               <p className="text-lg font-semibold">{h.noResults(query.trim())}</p>
+              <p className="text-base font-semibold" data-testid="no-match-title">{h.noMatchTitle}</p>
               <p className="text-base text-quiet">{h.noResultsHelp}</p>
+              {close.length > 0 ? (
+                <div data-testid="close-names">
+                  <p className="text-base text-quiet">{h.closeNamesTitle}</p>
+                  <ul>
+                    {close.map((g) => (
+                      <li key={g.ein}>
+                        <Link href={`${orgBase}/${g.ein}`} className="inline-flex min-h-12 items-center text-lg font-semibold text-money underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-focus" lang="en">{g.name}, {g.city}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
               <a href={STATE_SEARCH} className="inline-flex min-h-12 items-center rounded-lg font-semibold text-money underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-focus">
                 {h.stateSearch}
               </a>
