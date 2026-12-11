@@ -61,7 +61,8 @@ export function closeNames<T extends SearchDoc>(orgs: readonly T[], query: strin
   if (!q || parseEin(query)) return [];
   const byEin = new Map(orgs.map((o) => [o.ein, o]));
   return indexFor(orgs)
-    .search(q, { combineWith: "OR", prefix: true, fuzzy: 0.25, boost: { name: 3, altName: 2 } })
+    .search(q, { combineWith: "OR", prefix: true, fuzzy: (term) => (term.length >= 5 ? 0.25 : false), // short words stay exact, so "this" never fuzzes into unrelated names
+    boost: { name: 3, altName: 2 } })
     .slice(0, limit)
     .map((r) => byEin.get(String(r.id)))
     .filter((o): o is T => o !== undefined);
