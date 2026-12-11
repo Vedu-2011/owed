@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { LangBar } from "@/components/home/LangBar";
 import { SampleNote } from "@/components/sample-note";
 import { DATA_SOURCE, readAllOrgs, readIndex } from "@/lib/ui/data";
+import { homeLines } from "@/lib/ui/home-lines";
 import { formatDate, formatDollars, homeFacts } from "@/lib/ui/money";
 import { searchOrgs } from "@/lib/ui/search";
 import { UI_STRINGS, type Lang, type UiStrings } from "@/lib/ui/strings";
@@ -14,7 +15,7 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
   const index = readIndex();
   const facts = homeFacts(readAllOrgs());
   const { dollars, orgCount } = facts.headline;
-  const groups = (n: number) => (lang === "es" ? `${n.toLocaleString("en-US")} ${n === 1 ? "grupo" : "grupos"}` : `${n.toLocaleString("en-US")} ${n === 1 ? "group" : "groups"}`);
+  const lines = homeLines(facts, lang);
   const fileDate = formatDate(index.fileDate, lang);
 
   return (
@@ -31,15 +32,9 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
         </p>
         <div className="space-y-1 text-lg max-w-prose" data-testid="headline-lines">
           <p>{t.headlineWords}</p>
-          {facts.biggest && (
-            <p data-testid="biggest-line">{t.biggestLine(formatDollars(facts.biggest.dollars), facts.biggest.percent.toLocaleString("en-US"))}</p>
-          )}
-          {facts.likely.dollars > 0 && (
-            <p className="text-quiet" data-testid="likely-line">{t.likelyLine(formatDollars(facts.likely.dollars), groups(facts.likely.orgCount))}</p>
-          )}
-          {facts.cantTell.dollars > 0 && (
-            <p className="text-quiet" data-testid="cant-tell-line">{t.cantTellLine(formatDollars(facts.cantTell.dollars), groups(facts.cantTell.orgCount))}</p>
-          )}
+          {lines.biggest && <p data-testid="biggest-line">{lines.biggest}</p>}
+          {lines.likely && <p className="text-quiet" data-testid="likely-line">{lines.likely}</p>}
+          {lines.cantTell && <p className="text-quiet" data-testid="cant-tell-line">{lines.cantTell}</p>}
         </div>
       </section>
 

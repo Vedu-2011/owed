@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readAllOrgs } from "@/lib/ui/data";
 import { formatDollars, homeFacts, tierTotal } from "@/lib/ui/money";
-import { UI_STRINGS } from "@/lib/ui/strings";
+import { homeLines } from "@/lib/ui/home-lines";
 
 describe("home honest-headline lines equal the data", () => {
   const all = readAllOrgs();
@@ -30,13 +30,25 @@ describe("home honest-headline lines equal the data", () => {
   });
 
   for (const lang of ["en", "es"] as const) {
-    it(`${lang}: the sentence carries exactly the data's numbers`, () => {
-      const t = UI_STRINGS[lang];
-      const line = t.biggestLine(formatDollars(facts.biggest!.dollars), String(facts.biggest!.percent));
-      expect(line).toContain(formatDollars(facts.biggest!.dollars));
-      expect(line).toContain(`${facts.biggest!.percent}%`);
-      expect(t.likelyLine("$1", "2 x")).toContain("$1");
-      expect(t.headlineWords.length).toBeGreaterThan(10);
+    it(`${lang}: the rendered sentences carry exactly the data's numbers`, () => {
+      const lines = homeLines(facts, lang);
+      if (facts.biggest) {
+        expect(lines.biggest).toContain(formatDollars(facts.biggest.dollars));
+        expect(lines.biggest).toContain(`${facts.biggest.percent}%`);
+      } else expect(lines.biggest).toBeNull();
+      if (facts.likely.dollars > 0) {
+        expect(lines.likely).toContain(formatDollars(facts.likely.dollars));
+        expect(lines.likely).toContain(String(facts.likely.orgCount));
+      } else expect(lines.likely).toBeNull();
+      if (facts.cantTell.dollars > 0) expect(lines.cantTell).toContain(formatDollars(facts.cantTell.dollars));
+      else expect(lines.cantTell).toBeNull();
     });
   }
+
+  it("one group is singular, and empty data hides every line", () => {
+    const one = { ...facts, likely: { dollars: 5, orgCount: 1 } };
+    expect(homeLines(one, "en").likely).toContain("1 group;");
+    expect(homeLines(one, "es").likely).toContain("1 grupo;");
+    expect(homeLines(homeFacts([]), "en")).toEqual({ biggest: null, likely: null, cantTell: null });
+  });
 });

@@ -39,7 +39,7 @@ export function activeExamples(): ActiveExamples {
       ptaShortForm = { ein: o.ein, name: o.name, city: o.city, shortQuery: o.name.replace(PTA, "PTA") };
     }
     if (confirmed && likely && cantTell && ptaShortForm) break;
-    if (confirmed && likely && cantTell) continue;
+    if (confirmed && likely && (cantTell || ptaShortForm)) continue;
     const tiers = tiersOf(o.ein);
     const ex = { ein: o.ein, name: o.name, city: o.city };
     if (tiers.has("confirmed")) confirmed ??= ex;
