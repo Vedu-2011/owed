@@ -36,6 +36,7 @@ for (const pg of PAGES) {
       await page.goto(pg.path);
       await expect(page.getByRole("contentinfo").getByTestId("safety-line")).toHaveText(SAFETY);
       if (pg.es) await expect(page.getByTestId("safety-line-es")).toContainText("Nunca le pague");
+      if (pg.es) await expect(page.getByRole("contentinfo").getByTestId("safety-line-es-footer")).toContainText("Nunca le pague");
       const axe = await new AxeBuilder({ page }).analyze();
       const bad = axe.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
       expect(bad.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
@@ -46,10 +47,11 @@ for (const pg of PAGES) {
 
 test("home headline is built by code and search finds a group", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByTestId("headline")).toHaveText(/^\$[\d,]+ found for \d+ charities and PTAs$/);
+  await expect(page.getByTestId("headline")).toHaveText(/^\$[\d,]+ that California is holding for \d+ charities, PTAs and other nonprofits$/);
+  await page.locator("form[data-ready]").waitFor();
   await page.getByRole("searchbox").fill(EX.confirmed.name);
-  await page.getByRole("button", { name: "Search" }).click();
-  await page.locator(`a[href="/org/${EX.confirmed.ein}"]`).first().click();
+  // Results show while typing; a tap on one opens the group page.
+  await page.getByTestId("search-results").locator(`a[href="/org/${EX.confirmed.ein}"]`).click();
   await expect(page).toHaveURL(new RegExp(`/org/${esc(EX.confirmed.ein)}$`));
   await expect(page.getByText(/property ID/).first()).toBeVisible();
   await page.getByRole("link", { name: "See the 3 steps to claim" }).click();
@@ -75,20 +77,21 @@ test("PTA short form finds the spelled-out group", async ({ page }) => {
 
 test("keyboard only: home → search → group → claim, focus is visible", async ({ page }) => {
   await page.goto("/");
+  await page.locator("form[data-ready]").waitFor();
   await page.getByRole("searchbox").focus();
   await page.keyboard.type(EX.confirmed.name);
-  await page.keyboard.press("Enter");
-  await expect(page.locator(`a[href="/org/${EX.confirmed.ein}"]`).first()).toBeVisible();
+  await expect(page.getByTestId("search-results").locator(`a[href="/org/${EX.confirmed.ein}"]`)).toBeVisible();
   const outline = async () => page.evaluate(() => {
     const el = document.activeElement as HTMLElement;
     const cs = getComputedStyle(el);
     return { w: parseFloat(cs.outlineWidth), style: cs.outlineStyle, tag: el.tagName };
   });
-  // Tab until the group link has focus (max 15 presses), then it must show an outline.
+  // Arrow down / Tab until the group link has focus (max 15 presses), then it must show an outline.
+  await page.keyboard.press("ArrowDown");
   let reached = false;
   for (let i = 0; i < 15 && !reached; i++) {
-    await page.keyboard.press("Tab");
     reached = await page.evaluate((href) => document.activeElement?.tagName === "A" && document.activeElement.getAttribute("href") === href, `/org/${EX.confirmed.ein}`);
+    if (!reached) await page.keyboard.press("ArrowDown");
   }
   expect(reached).toBe(true);
   const o = await outline();
@@ -106,9 +109,9 @@ test("keyboard only: home → search → group → claim, focus is visible", asy
 test("Spanish path: home → search → group → claim stays in Spanish", async ({ page }) => {
   await page.goto("/es");
   await expect(page.locator("main [lang=es]").first()).toBeVisible();
+  await page.locator("form[data-ready]").waitFor();
   await page.getByRole("searchbox").fill(EX.confirmed.name);
-  await page.getByRole("button", { name: "Buscar" }).click();
-  await page.locator(`a[href="/es/org/${EX.confirmed.ein}"]`).first().click();
+  await page.getByTestId("search-results").locator(`a[href="/es/org/${EX.confirmed.ein}"]`).click();
   await expect(page).toHaveURL(new RegExp(`/es/org/${esc(EX.confirmed.ein)}$`));
   await page.getByRole("link", { name: "Vea los 3 pasos para reclamar" }).click();
   await expect(page).toHaveURL(/\/es\/claim$/);
@@ -124,3 +127,37 @@ for (const path of ["/", `/org/${EX.confirmed.ein}`, "/claim", "/es"]) {
     expect(axe.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id)).toEqual([]);
   });
 }
+
+test("search button opens the group when the name is typed in full", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("form[data-ready]").waitFor();
+  await page.getByRole("searchbox").fill(EX.confirmed.name);
+  await page.getByRole("button", { name: "Search" }).click();
+  await expect(page).toHaveURL(new RegExp(`/org/${esc(EX.confirmed.ein)}$`));
+  await expect(page.getByTestId("proof-panel")).toBeVisible();
+});
+
+test("a search with no match says that is not the same as owed nothing, and links to the State's search", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("form[data-ready]").waitFor();
+  await page.getByRole("searchbox").fill("Zzqx Nothing Like This");
+  await expect(page.getByTestId("no-results")).toContainText("doesn't mean your group is owed nothing");
+  await expect(page.getByRole("link", { name: "Search the State's list" })).toHaveAttribute("href", "https://claimit.ca.gov/");
+});
+
+test("home shows top finds, a random find that changes, the map and kinds", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByTestId("top-groups").getByRole("link").first()).toBeVisible();
+  const card = page.getByTestId("random-find");
+  const pool = await page.getByTestId("top-groups").getByRole("link").count();
+  expect(pool).toBeGreaterThan(0);
+  const before = await card.getAttribute("data-ein");
+  await page.getByRole("button", { name: "Show me a random find" }).click();
+  await expect(page.getByRole("button", { name: "Show me another find" })).toBeVisible();
+  const after = await card.getAttribute("data-ein");
+  expect(after).toBeTruthy();
+  if (before && after) expect(after === before).toBe(false);
+  await expect(page.getByTestId("county-map")).toBeVisible();
+  await expect(page.getByTestId("top-counties").locator("li").first()).toBeVisible();
+  await expect(page.getByTestId("kind-bars").locator("li")).toHaveCount(6);
+});

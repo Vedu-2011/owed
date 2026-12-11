@@ -7,11 +7,13 @@ import { isoDate, OrgResultSchema, ORG_KINDS, type OrgResult } from "@/lib/schem
 
 export const DATA_SOURCE = process.env.OWED_DATA === "live" ? "live" : "sample";
 // OWED_DATA_DIR lets tests point at a made-up copy; production uses public-data/<sample|live>.
-const DIR = process.env.OWED_DATA_DIR ?? path.join(process.cwd(), "public-data", DATA_SOURCE);
+export const DATA_DIR = process.env.OWED_DATA_DIR ?? path.join(process.cwd(), "public-data", DATA_SOURCE);
+const DIR = DATA_DIR;
 
 const IndexSchema = z.object({
   source: z.string(),
   fileDate: isoDate,
+  irsDate: isoDate.optional(),
   orgs: z.array(z.object({
     ein: z.string().min(1), name: z.string().min(1), altName: z.string().nullable().optional(), city: z.string(),
     county: z.string().nullable(), kind: z.enum(ORG_KINDS),
@@ -37,6 +39,9 @@ export function readOrg(ein: string): OrgResult | null {
   return OrgResultSchema.parse(JSON.parse(fs.readFileSync(file, "utf8")));
 }
 
+// Every org file, read once per server process (the home page adds them all up on each visit).
+let cachedAll: OrgResult[] | null = null;
 export function readAllOrgs(): OrgResult[] {
-  return readIndex().orgs.map((o) => readOrg(o.ein)).filter((r): r is OrgResult => r !== null);
+  cachedAll ??= readIndex().orgs.map((o) => readOrg(o.ein)).filter((r): r is OrgResult => r !== null);
+  return cachedAll;
 }

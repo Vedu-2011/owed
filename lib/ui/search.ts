@@ -1,5 +1,7 @@
 import MiniSearch from "minisearch";
-import type { OrgSummary } from "@/lib/ui/data";
+
+/** Anything with these fields can be searched (the index rows on the server, the home rows in the browser). */
+export interface SearchDoc { ein: string; name: string; altName?: string | null; city: string; county: string | null }
 
 // Same low-risk short forms as docs/MATCHING-SPEC.md section 2, so "PTA" finds "Parent Teacher Association".
 const SHORT_FORMS: Record<string, string> = {
@@ -12,13 +14,13 @@ const tidy = (s: string) =>
 
 const FIELDS = ["name", "altName", "city", "county"] as const;
 
-// One index per list of orgs, built the first time someone searches (on the server; nothing is sent to the browser).
-const built = new WeakMap<OrgSummary[], MiniSearch<OrgSummary>>();
+// One index per list of orgs, built the first time someone searches (on the server, or in the browser on the home page).
+const built = new WeakMap<readonly SearchDoc[], MiniSearch<SearchDoc>>();
 
-function indexFor(orgs: OrgSummary[]): MiniSearch<OrgSummary> {
+function indexFor(orgs: readonly SearchDoc[]): MiniSearch<SearchDoc> {
   const hit = built.get(orgs);
   if (hit) return hit;
-  const ms = new MiniSearch<OrgSummary>({
+  const ms = new MiniSearch<SearchDoc>({
     idField: "ein",
     fields: [...FIELDS],
     extractField: (doc, field) => {
@@ -28,13 +30,13 @@ function indexFor(orgs: OrgSummary[]): MiniSearch<OrgSummary> {
     processTerm: (term) => term,
     tokenize: (text) => text.split(" ").filter(Boolean),
   });
-  ms.addAll(orgs);
+  ms.addAll([...orgs]);
   built.set(orgs, ms);
   return ms;
 }
 
 /** Word search over name, other name, town and county. Every typed word must match (as a word start). */
-export function searchOrgs(orgs: OrgSummary[], query: string, limit = 25): OrgSummary[] {
+export function searchOrgs<T extends SearchDoc>(orgs: readonly T[], query: string, limit = 25): T[] {
   const q = tidy(query);
   if (!q) return [];
   const byEin = new Map(orgs.map((o) => [o.ein, o]));
@@ -42,5 +44,5 @@ export function searchOrgs(orgs: OrgSummary[], query: string, limit = 25): OrgSu
     .search(q, { combineWith: "AND", prefix: true, boost: { name: 3, altName: 2 } })
     .slice(0, limit)
     .map((r) => byEin.get(String(r.id)))
-    .filter((o): o is OrgSummary => o !== undefined);
+    .filter((o): o is T => o !== undefined);
 }
