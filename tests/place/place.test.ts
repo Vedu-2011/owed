@@ -32,3 +32,15 @@ describe("places data", () => {
     expect(slugify("  San José / Test! ")).toBe("san-jose-test");
   });
 });
+
+describe("groups with no county", () => {
+  it("counts only groups with Confirmed money and no county, from the data", async () => {
+    const { leftOutNoCounty } = await import("@/components/place/data");
+    const out = leftOutNoCounty({ orgs: [
+      { county: null, totalConfirmed: 100.5 }, { county: null, totalConfirmed: 0 },
+      { county: "Alameda County", totalConfirmed: 900 }, { county: null, totalConfirmed: 50 },
+    ] });
+    expect(out).toEqual({ groups: 2, dollars: 150.5 });
+    expect(leftOutNoCounty("junk")).toEqual({ groups: 0, dollars: 0 });
+  });
+});

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { HowMatcher } from "@/components/how/HowMatcher";
 
 export const metadata: Metadata = {
-  title: "How a computer matches names · Owed",
+  title: "How a computer matches names",
   description: "Type two group names and watch a computer tidy them, compare them and decide if they are the same group.",
 };
 

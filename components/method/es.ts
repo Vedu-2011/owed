@@ -90,7 +90,7 @@ export const METHOD_ES: MethodStrings = {
   ],
   benchHeading: "La prueba honesta",
   benchIntro: `Antes de ajustar nada, se escogieron ${P.benchPairs.value} pares de nombres al azar. Una persona marca cada par: mismo grupo, grupo distinto o no se puede saber. La meta: cuando Owed dice Confirmado, acierta al menos ${P.benchTarget.value} de cada 100 veces en pares que nunca se usaron para ajustar. Se lista cada error.`,
-  benchPending: "Aún sin calificar. Los pares todavía no tienen etiqueta, así que no hay ningún número que mostrar.",
+  benchPending: "El resultado completo aún no está en esta página. Dos revisores ciegos de Claude (no una persona) etiquetaron 300 pares. En los 200 que califiqué una sola vez, 11 de 13 coincidencias Confirmadas eran correctas. Es una muestra pequeña, así que no es una tasa para todo el Estado.",
   benchResult: (r) =>
     `En el conjunto ${r.set} (${r.pairs} pares, calificado el ${r.date}), Owed dijo Confirmado ${r.shown} veces y acertó ${r.right} veces: ${r.accuracy}.`,
   benchMissesHeading: "Cada error",
