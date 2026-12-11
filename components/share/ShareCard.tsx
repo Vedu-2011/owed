@@ -43,7 +43,7 @@ function GroupImage({ card }: { card: GroupCard }) {
     <Frame place={card.place}>
       <div style={{ display: "flex", flexDirection: "column", marginTop: 36 }}>
         <div style={{ fontSize: 32, color: C.quiet }}>{card.kicker}</div>
-        {card.amount ? <div style={{ fontSize: 112, fontWeight: 700, color: C.money, lineHeight: 1.05, letterSpacing: -2 }}>{card.amount}</div> : null}
+        {card.amount ? <div style={{ fontSize: 112, fontWeight: 700, color: card.tone === "amber" ? C.amberInk : C.money, lineHeight: 1.05, letterSpacing: -2 }}>{card.amount}</div> : null}
         <div style={{ display: "flex", fontSize: nameSize(card.name), fontWeight: 700, lineHeight: 1.12, marginTop: 6 }}>
           {card.joiner ? `${card.joiner} ${card.name}` : card.name}
         </div>

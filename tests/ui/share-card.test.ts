@@ -73,4 +73,10 @@ describe("helpers", () => {
     const all = JSON.stringify(CARD_WORDS);
     expect(all).not.toMatch(/@|\(\d{3}\)|\d{3}-\d{4}/);
   });
+  it("a group whose records have no cash amount says 'property (not cash) for', never 'is holding <name>'", () => {
+    const c = groupCard(madeUpOrg([{ id: "A1", amount: null }]), "en", "live");
+    expect(c.amount).toBe("");
+    expect(c.joiner).toBe("property (not cash) for");
+    expect(groupCard(madeUpOrg([{ id: "A1", amount: null }]), "es", "live").joiner).toBe("bienes (no dinero en efectivo) para");
+  });
 });

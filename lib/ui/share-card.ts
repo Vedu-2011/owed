@@ -13,7 +13,7 @@ export interface GroupCard {
   kicker: string;
   /** "" when there is no amount to show (can't tell, or all paid out). */
   amount: string;
-  /** "for" / "para" between the amount and the name; "" when there is no amount. */
+  /** "for" / "para" between the amount and the name; "property (not cash) for" when the records have no cash; "" otherwise. */
   joiner: string;
   name: string;
   place: string;
@@ -33,6 +33,8 @@ export interface StateCard {
 interface CardWords {
   kicker: Record<TellStatus, string>;
   joiner: string;
+  /** Joiner when a Confirmed or Likely group's records have no cash amount (property, not cash). */
+  noCash: string;
   badge: Record<TellStatus, string>;
   fileLine: (date: string) => string;
   practice: string;
@@ -53,6 +55,7 @@ const EN: CardWords = {
     paid: "The State already paid out what it held for",
   },
   joiner: "for",
+  noCash: "property (not cash) for",
   badge: { confirmed: "Confirmed match", likely: "Likely match, not proven", maybe: "Can't tell yet", paid: "Already paid out" },
   fileLine: (d) => `State file ${d}`,
   practice: "Practice data, made-up groups",
@@ -76,6 +79,7 @@ const ES: CardWords = {
     paid: "El Estado ya pagó lo que guardaba para",
   },
   joiner: "para",
+  noCash: "bienes (no dinero en efectivo) para",
   badge: { confirmed: "Coincidencia confirmada", likely: "Coincidencia probable, no comprobada", maybe: "Aún no se sabe", paid: "Ya pagado" },
   fileLine: (d) => `Archivo del Estado del ${d}`,
   practice: "Datos de práctica, grupos inventados",
@@ -114,7 +118,7 @@ export function groupCard(result: OrgResult, lang: Lang, source: DataSource): Gr
   return {
     kicker: w.kicker[facts.status],
     amount,
-    joiner: amount ? w.joiner : "",
+    joiner: amount ? w.joiner : facts.status === "confirmed" || facts.status === "likely" ? w.noCash : "",
     name: result.org.name,
     place: w.place(result.org.city),
     badge: badgeText(w, w.badge[facts.status], shortDate(result.fileDate, lang), source),
