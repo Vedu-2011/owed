@@ -4,6 +4,7 @@ import { HeroSearch } from "@/components/home/HeroSearch";
 import { HomeMap, type MapCounty } from "@/components/home/HomeMap";
 import { MoneyNearYou } from "@/components/home/MoneyNearYou";
 import { RandomFind } from "@/components/home/RandomFind";
+import { ScaleLine } from "@/components/home/ScaleLine";
 import { ClaimBand, HowSteps, KindBars, ScaleStrip, SectionTitle, WhyItMatters } from "@/components/home/sections";
 import { SmallGroups } from "@/components/home/SmallGroups";
 import { TopFinds, type TopLists } from "@/components/home/TopFinds";
@@ -98,6 +99,7 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
               {lines.likely && <p data-testid="likely-line">{lines.likely}</p>}
               {lines.cantTell && <p data-testid="cant-tell-line">{lines.cantTell}</p>}
             </div>
+            {stats?.scale ? <ScaleLine scale={stats.scale} lang={lang} /> : null}
           </div>
           <div className="min-w-0 space-y-8">
             <Suspense fallback={<HeroSearch rows={[]} defaultQuery="" {...searchProps} />}>
