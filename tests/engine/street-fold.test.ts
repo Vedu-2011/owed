@@ -31,6 +31,7 @@ describe("street fold: same street spelled differently is not a conflict", () =>
     ["cut-off ending, same house number", "1234 Wintergreen Boulevar", "1234 Wintergreen Boulevard"],
     ["cut-off at a word, 8+ characters", "1234 Main", "1234 Main Street"],
     ["same unit on both sides", "14 Starling Ave Ste 2", "14 Starling Avenue Suite 2"],
+    ["floor id equals the suite id on the other side", "1201 K St Fl 16", "1201 K St Ste 16"],
     ["unit room id on one side", "100 Main St Rm 101", "100 Main St"],
   ])("%s", (_label, left, right) => {
     expect(conflicts(left, right)).toBe(false);
@@ -58,6 +59,7 @@ describe("street fold: different streets stay a conflict", () => {
     ["park / parkway", "100 Park", "100 Parkway"],
     ["oak hill / oak hills", "1234 Oak Hill", "1234 Oak Hills Rd"],
     ["bare street vs the same street with a direction", "123 Main St", "123 Main St N"],
+    ["floor on one side vs a different suite on the other", "1201 K St Fl 16", "1201 K St Ste 800"],
     ["a street word that looks like a unit word is kept", "200 Lake Floor Rd", "200 Lake Ave"],
   ])("%s", (_label, left, right) => {
     expect(conflicts(left, right)).toBe(true);

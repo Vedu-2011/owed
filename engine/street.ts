@@ -81,3 +81,9 @@ function cutOff(a: string, b: string): boolean {
   if (s[last] === l[last]) return l.length > s.length && l.slice(s.length).every(isSuffixWord);
   return l.length === s.length && isSuffixWord(l[last]) && s[last].length >= MIN_CUT_WORD_CHARS && l[last].startsWith(s[last]);
 }
+
+/** The id part of a unit the fold dropped ("rm 101" gives "101"), so it can be compared with a unit the normalizer already pulled out. */
+export function foldedUnitId(folded: FoldedStreet | null): string | null {
+  const id = folded?.unit.split(" ").slice(1).join(" ");
+  return id ? id : null;
+}

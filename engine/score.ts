@@ -2,7 +2,7 @@ import { normalizeOrganization, normalizeOwner } from "./inputs";
 import type { NormalizedOrganization, NormalizedOwner, OrganizationInput, OwnerInput } from "./inputs";
 
 import { conflictingLegalEndings, exactNameMatch } from "./normalize";
-import { foldedStreetsAgree } from "./street";
+import { foldedStreetsAgree, foldedUnitId } from "./street";
 
 type Name = NormalizedOwner["name"];
 
@@ -71,11 +71,12 @@ export function scoreNormalized(owner: NormalizedOwner, org: NormalizedOrganizat
   const sameZip = sameKey(owner.zip.key, org.zip.key);
   const sameCity = sameKey(owner.city.key, org.city.key);
   const sameStreet = sameKey(owner.street.anchorKey, org.street.anchorKey);
+  const unitId = (street: typeof owner.street) => street.unit ?? foldedUnitId(street.folded);
   const streetsAgree = !owner.street.folded || !org.street.folded
     || foldedStreetsAgree(owner.street.folded, org.street.folded);
   const streetConflict = !streetsAgree
     || conflictingKey(owner.street.box, org.street.box)
-    || (streetsAgree && conflictingKey(owner.street.unit, org.street.unit));
+    || (streetsAgree && conflictingKey(unitId(owner.street), unitId(org.street)));
   const anchor = sameZip || sameStreet;
   const addressScore = (anchor ? 70 : 0) + (sameCity ? 30 : 0);
   const why = [
