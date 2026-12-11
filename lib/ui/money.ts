@@ -38,7 +38,7 @@ export function formatDollars(dollars: number, opts: { cents?: boolean } = {}): 
 }
 
 /** "2026-12-03" → "December 3, 2026" (read as a calendar date, no time zone shift). */
-export function formatDate(iso: string): string {
+export function formatDate(iso: string, lang: "en" | "es" = "en"): string {
   const [y, m, d] = iso.slice(0, 10).split("-").map(Number);
-  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(lang === "es" ? "es-US" : "en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 }

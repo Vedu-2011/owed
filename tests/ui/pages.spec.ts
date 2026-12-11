@@ -4,7 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 const SAFETY = "Owed is not the State. Claiming is free on the State Controller's site. Never pay anyone to claim.";
-const PAGES = [
+const PAGES: { name: string; path: string; es?: boolean }[] = [
   { name: "home", path: "/" },
   { name: "search", path: "/?q=juniper+hollow" },
   { name: "org-confirmed", path: "/org/FIC-001" },
@@ -12,6 +12,14 @@ const PAGES = [
   { name: "org-cant-tell", path: "/org/FIC-028" },
   { name: "not-found", path: "/org/NOPE-1" },
   { name: "claim", path: "/claim" },
+  { name: "how", path: "/how" },
+  { name: "method", path: "/method" },
+  { name: "places", path: "/places" },
+  { name: "es-home", path: "/es", es: true },
+  { name: "es-search", path: "/es?q=juniper+hollow", es: true },
+  { name: "es-org", path: "/es/org/FIC-001", es: true },
+  { name: "es-claim", path: "/es/claim", es: true },
+  { name: "es-method", path: "/es/method", es: true },
 ];
 const WIDTHS = [375, 1440];
 const SHOT_DIR = process.env.SHOT_DIR;
@@ -22,6 +30,7 @@ for (const pg of PAGES) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(pg.path);
       await expect(page.getByRole("contentinfo").getByTestId("safety-line")).toHaveText(SAFETY);
+      if (pg.es) await expect(page.getByTestId("safety-line-es")).toContainText("Nunca le pague");
       const axe = await new AxeBuilder({ page }).analyze();
       const bad = axe.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
       expect(bad.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
@@ -47,3 +56,55 @@ test("PTA short form finds the spelled-out group", async ({ page }) => {
   await page.goto("/?q=Tumbleglass+Elementary+School+PTA");
   await expect(page.getByRole("link", { name: /Tumbleglass Elementary School Parent Teacher Association/ })).toBeVisible();
 });
+
+test("keyboard only: home → search → group → claim, focus is visible", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("searchbox").focus();
+  await page.keyboard.type("moon moth");
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("link", { name: /Moon Moth PTA/ })).toBeVisible();
+  const outline = async () => page.evaluate(() => {
+    const el = document.activeElement as HTMLElement;
+    const cs = getComputedStyle(el);
+    return { w: parseFloat(cs.outlineWidth), style: cs.outlineStyle, tag: el.tagName };
+  });
+  // Tab until the group link has focus (max 15 presses), then it must show an outline.
+  let reached = false;
+  for (let i = 0; i < 15 && !reached; i++) {
+    await page.keyboard.press("Tab");
+    reached = await page.evaluate(() => /Moon Moth PTA/.test((document.activeElement as HTMLElement)?.textContent ?? "") && document.activeElement?.tagName === "A");
+  }
+  expect(reached).toBe(true);
+  const o = await outline();
+  expect(o.style).not.toBe("none");
+  expect(o.w).toBeGreaterThanOrEqual(2);
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/org\/FIC-001$/);
+  const claim = page.getByRole("link", { name: "See the 3 steps to claim" });
+  await claim.focus();
+  expect((await outline()).style).not.toBe("none");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/claim$/);
+});
+
+test("Spanish path: home → search → group → claim stays in Spanish", async ({ page }) => {
+  await page.goto("/es");
+  await expect(page.locator("main [lang=es]").first()).toBeVisible();
+  await page.getByRole("searchbox").fill("moon moth");
+  await page.getByRole("button", { name: "Buscar" }).click();
+  await page.getByRole("link", { name: /Moon Moth PTA/ }).click();
+  await expect(page).toHaveURL(/\/es\/org\/FIC-001$/);
+  await page.getByRole("link", { name: "Vea los 3 pasos para reclamar" }).click();
+  await expect(page).toHaveURL(/\/es\/claim$/);
+});
+
+for (const path of ["/", "/org/FIC-001", "/claim", "/es"]) {
+  test(`200% zoom (640px wide, no side scroll): ${path}`, async ({ page }) => {
+    await page.setViewportSize({ width: 640, height: 800 }); // 1280 css px at 200%
+    await page.goto(path);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+    const axe = await new AxeBuilder({ page }).analyze();
+    expect(axe.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id)).toEqual([]);
+  });
+}
