@@ -24,7 +24,7 @@ describe("homeMetaText", () => {
     const en = homeMetaText(rs, "en");
     expect(en.title).toBe("Owed — money the State is holding for 3 California nonprofits");
     expect(en.description).toBe(
-      "$2,400 for 3 California nonprofits. PTAs, health groups. Half of these groups are owed less than $301. Find your group and claim it for free on the State's site.",
+      "$2,400 for 3 California nonprofits. PTAs and health groups. Half of these groups are owed less than $301. Find your group and claim it for free on the State's site.",
     );
     expect(homeMetaText(rs, "es").title).toContain("3 organizaciones sin fines de lucro de California");
   });

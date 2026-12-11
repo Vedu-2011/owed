@@ -89,7 +89,11 @@ const groupsEs = (n: number) => `${n.toLocaleString("en-US")} ${n === 1 ? "grupo
 export const HOME_EN: HomeStrings = {
   heroLead: (n) => `that the State is holding for ${n} California nonprofits`,
   kindNouns: { health: "health groups", faith: "faith groups", youth: "youth groups", schools: "PTAs", food: "food banks", other: "other nonprofits" },
-  heroKinds: (nouns, other) => `${nouns.map((w, i) => (i === 0 ? w[0].toUpperCase() + w.slice(1) : w)).join(", ")}${other > 0 ? ` and ${other} other ${other === 1 ? "kind" : "kinds"} of groups` : ""}.`,
+  heroKinds: (nouns, other) => {
+    const words = nouns.map((w, i) => (i === 0 ? w[0].toUpperCase() + w.slice(1) : w));
+    if (other > 0) return `${words.join(", ")} and ${other} ${other === 1 ? "kind" : "kinds"} of groups.`;
+    return words.length > 1 ? `${words.slice(0, -1).join(", ")} and ${words[words.length - 1]}.` : `${words.join(", ")}.`;
+  },
   halfBelow: (d) => `Half of these groups are owed less than ${d}.`,
   claimStartedLine: (d, o) => `${d} of this already has a claim started, says the State's file. ${o} has no claim yet.`,
   sortLabel: "Sort by",
@@ -179,7 +183,11 @@ export const HOME_EN: HomeStrings = {
 export const HOME_ES: HomeStrings = {
   heroLead: (n) => `que el Estado guarda para ${n} organizaciones sin fines de lucro de California`,
   kindNouns: { health: "grupos de salud", faith: "grupos de fe", youth: "grupos juveniles", schools: "PTA", food: "bancos de comida", other: "otras organizaciones" },
-  heroKinds: (nouns, other) => `${nouns.map((w, i) => (i === 0 ? w[0].toUpperCase() + w.slice(1) : w)).join(", ")}${other > 0 ? ` y ${other} ${other === 1 ? "otro tipo" : "otros tipos"} de grupos` : ""}.`,
+  heroKinds: (nouns, other) => {
+    const words = nouns.map((w, i) => (i === 0 ? w[0].toUpperCase() + w.slice(1) : w));
+    if (other > 0) return `${words.join(", ")} y ${other} ${other === 1 ? "otro tipo" : "otros tipos"} de grupos.`;
+    return words.length > 1 ? `${words.slice(0, -1).join(", ")} y ${words[words.length - 1]}.` : `${words.join(", ")}.`;
+  },
   halfBelow: (d) => `A la mitad de estos grupos les deben menos de ${d}.`,
   claimStartedLine: (d, o) => `${d} de esto ya tiene un reclamo iniciado, según el archivo del Estado. ${o} todavía no tiene reclamo.`,
   sortLabel: "Ordenar por",
