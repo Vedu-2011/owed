@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  // No Next.js badge in the corner during dev, so screenshots are clean.
+  devIndicators: false,
   partialPrefetching: true,
   // Dev only, opt-in: set DEV_ORIGIN to the Mac's exact Wi-Fi address (e.g. 192.168.1.20) so a phone can load dev assets.
   // Empty by default; no effect on production builds.
