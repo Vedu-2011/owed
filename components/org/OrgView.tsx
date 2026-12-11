@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { KindIcon } from "@/components/home/KindIcon";
+import { EXTRA_RECORD, MoreRecords } from "@/components/org/MoreRecords";
 import { NotUsButton } from "@/components/org/NotUs";
 import { NotUsCount } from "@/components/org/NotUsCount";
 import { ProofPanel, RelatedGroups } from "@/components/org/Proof";
@@ -15,6 +16,7 @@ import { HOME_STRINGS } from "@/lib/ui/home-strings";
 import { formatDate, formatDollars, tierTotal } from "@/lib/ui/money";
 import { ORG_STRINGS } from "@/lib/ui/org-strings";
 import { UI_STRINGS, type Lang, type UiStrings } from "@/lib/ui/strings";
+import { claimStarted } from "@/lib/ui/small-groups";
 import { plainWhy } from "@/lib/ui/why-words";
 
 const TIER_ORDER: Tier[] = ["confirmed", "likely", "cant_tell"];
@@ -24,6 +26,8 @@ const TIER_STYLE: Record<Tier, { badge: string; icon: string }> = {
   cant_tell: { badge: "bg-gray-tint text-gray-ink", icon: "?" },
 };
 const RELATED_MAX = 6;
+/** Records shown before "Show all N records". */
+const RECORDS_FIRST = 6;
 const CARD = "rounded-2xl bg-white shadow-[0_1px_2px_rgb(28_36_32/.06),0_4px_16px_rgb(28_36_32/.06)]";
 const cents = (d: number | null) => Math.round((d ?? 0) * 100);
 
@@ -58,6 +62,10 @@ export function OrgView({ ein, lang }: { ein: string; lang: Lang }) {
   const bestTier = TIER_ORDER.find((tier) => matches.some((m) => m.tier === tier));
   const proof = proofMatch(result);
   const group = kindGroupOf(org.kind);
+  const started = claimStarted([result]).dollars;
+  // Records in the order they show (strongest tier first); the first few show, the rest wait behind a button.
+  const ordered = TIER_ORDER.flatMap((tier) => matches.filter((m) => m.tier === tier));
+  const place = new Map(ordered.map((m, i) => [m, i]));
 
   return (
     <div lang={lang} className="-mt-6">
@@ -90,6 +98,7 @@ export function OrgView({ ein, lang }: { ein: string; lang: Lang }) {
                   <p className="text-lg">{DATA_SOURCE === "sample" ? t.held.practice : t.held.live}</p>
                   <p className="font-heading text-5xl leading-none tabular-nums text-money sm:text-6xl">{formatDollars(sure, { cents: true })}</p>
                   <p className="text-lg">{t.held.tail}</p>
+                  {started > 0 ? <p className="text-base font-semibold text-amber-ink" data-testid="org-claim-started">{o.claimStarted(formatDollars(started, { cents: true }))}</p> : null}
                 </>
               ) : (
                 <p className="text-lg">{t.noStrong}</p>
@@ -110,11 +119,13 @@ export function OrgView({ ein, lang }: { ein: string; lang: Lang }) {
 
       <section aria-labelledby="props-title" className="bleed space-y-8 bg-field py-12">
         <h2 id="props-title" className="font-heading text-3xl sm:text-4xl">{o.propertiesTitle(matches.length)}</h2>
+        <MoreRecords hasMore={ordered.length > RECORDS_FIRST} showAllLabel={o.showAll(ordered.length)} showFewerLabel={o.showFewer}>
         {TIER_ORDER.map((tier) => {
           const list = matches.filter((m) => m.tier === tier);
           if (list.length === 0) return null;
+          const allExtra = list.every((m) => (place.get(m) ?? 0) >= RECORDS_FIRST);
           return (
-            <section key={tier} aria-labelledby={`tier-${tier}`} className="space-y-4">
+            <section key={tier} aria-labelledby={`tier-${tier}`} className={`space-y-4 ${allExtra ? EXTRA_RECORD : ""}`}>
               <div>
                 <h3 id={`tier-${tier}`} className="text-2xl font-bold">{t.tiers[tier].title}</h3>
                 <p className="max-w-2xl text-base text-quiet">{t.tiers[tier].note}</p>
@@ -122,12 +133,14 @@ export function OrgView({ ein, lang }: { ein: string; lang: Lang }) {
               <ul className="grid gap-4 lg:grid-cols-2">
                 {list.map((m) => {
                   const p = byId.get(m.propertyId);
-                  return p ? <PropertyCard key={m.propertyId} match={m} property={p} t={t} lang={lang} /> : null;
+                  const at = place.get(m) ?? 0;
+                  return p ? <PropertyCard key={m.propertyId} match={m} property={p} t={t} lang={lang} extra={at >= RECORDS_FIRST} firstExtra={at === RECORDS_FIRST} /> : null;
                 })}
               </ul>
             </section>
           );
         })}
+        </MoreRecords>
       </section>
 
       <section aria-labelledby="how-title" className="bleed bg-white py-12">
@@ -150,18 +163,30 @@ export function OrgView({ ein, lang }: { ein: string; lang: Lang }) {
       </section>
 
       <div className="bleed bg-paper py-12"><RelatedGroups rows={sameTown(result)} town={org.city} lang={lang} orgBase={t.orgBase} /></div>
+
+      {/* Phones: the way to claim stays in reach while reading the records. It stops at the end of the group page. */}
+      <div className="sticky bottom-0 z-30 -mx-4 bg-paper/95 px-4 py-3 shadow-[0_-4px_16px_rgb(28_36_32/.10)] md:hidden" data-testid="sticky-claim">
+        <Link href={t.claimHref} className="flex min-h-14 w-full items-center justify-center rounded-xl bg-money px-5 text-lg font-semibold text-white hover:bg-money-dark focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus">
+          {o.stickyClaim}
+        </Link>
+      </div>
     </div>
   );
 }
 
-function PropertyCard({ match, property, t, lang }: { match: Match; property: Property; t: UiStrings; lang: Lang }) {
+interface PropertyCardProps { match: Match; property: Property; t: UiStrings; lang: Lang; extra: boolean; firstExtra: boolean }
+
+function PropertyCard({ match, property, t, lang, extra, firstExtra }: PropertyCardProps) {
   const o = ORG_STRINGS[lang];
   const tier = t.tiers[match.tier];
   const style = TIER_STYLE[match.tier];
   const claim = t.claim[property.claimState];
   const plain = plainType(property.type);
   return (
-    <li className={`space-y-3 p-5 ${CARD}`} data-testid="property-card">
+    <li
+      className={`space-y-3 p-5 ${CARD} ${extra ? EXTRA_RECORD : ""} focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus`}
+      data-testid="property-card" tabIndex={firstExtra ? -1 : undefined} data-first-extra={firstExtra || undefined}
+    >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <p className="font-heading text-3xl tabular-nums">
           {property.amount === null ? t.noAmount : formatDollars(property.amount, { cents: true })}
