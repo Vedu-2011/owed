@@ -47,7 +47,7 @@ export function SiteHeader() {
         <a href={switchHref(pathname)} lang={es ? "en" : "es"} hrefLang={es ? "en" : "es"} className={`${LINK} text-money lg:order-last lg:ml-auto`}>
           {es ? "English" : "Español"}
         </a>
-        <nav aria-label={es ? "Principal" : "Main"} className="-mx-4 w-[calc(100%+2rem)] overflow-x-auto px-1 pb-1 lg:mx-0 lg:w-auto lg:overflow-visible lg:p-0">
+        <nav aria-label={es ? "Principal" : "Main"} className="-mx-4 w-[calc(100%+2rem)] overflow-x-auto px-1 pb-1 [mask-image:linear-gradient(to_right,black_88%,transparent)] lg:mx-0 lg:[mask-image:none] lg:w-auto lg:overflow-visible lg:p-0">
           <ul className="flex w-max gap-1 px-3 lg:px-0">
             {nav.map((item) => (
               <li key={item.href}>
