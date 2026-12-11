@@ -41,3 +41,19 @@ run and already uses the live numbers ($3,234,207.61, 374 groups), so the "scrip
 - Honest limits stated in plain words: tiers, held-back groups, misses listed, "No AI decides a match".
 - Checkable proof on each group page: the State's property ID, side-by-side name/city/ZIP/street, plain reasons.
 - No console errors, no sideways scroll at 375, friendly 404 and no-result states, 0 private people shown.
+
+## What I fixed after round 1 (job W step 3, branch feat/lead-engineers)
+
+| # | Fix | Checked on the live build (:3000) |
+|---|---|---|
+| 1 | Hero number is plain text from the first frame (no count-up; job Y's animated copy dropped in the merge) | headline reads "$3,234,208 that the State is holding for 374 California nonprofits" on load |
+| 2 | /method: "How the numbers connect: 608 Confirmed records, minus 22 held back for privacy, leaves 586 published, for 380 groups. 374 of those groups are owed cash. That is the number on the home page." (EN + ES; shown only when the numbers add up, by code) | text read on /method and /es/method |
+| 3 | Home county group counts use the /places rule (any Confirmed record) | unit test checks every county against /places |
+| 4 | Diagram's "keep rows that look like a group" box shows the 283,484 rows the matcher actually compared | /method |
+| 5 | Wide diagram spills past the text column on ≥1280px; "same answer twice" fact shows the run fingerprint (SHA-256 of code + both inputs, d67c75d97fe0) | screenshot at 1440, no sideways scroll |
+| 6 | Search forgives a 1-letter slip in words of 5+ letters ("elementry", "hospitl foundation" now find groups); "PTA"/"PTO"/"PTSA" alone finds every school parent group (1 → 5). "food bank" still finds 1: only 1 food bank is in the data | Playwright searches on :3000 |
+| 7 | One line right under the headline: "One group holds $1,544,006 of this (47.7%). Without it, the total is $1,690,201 for 373 groups." (EN + ES; shown when one group ≥ 20%) | home + /es |
+| 8 | Group page: a record with the exact same reasons as an earlier one shows "Same reasons as record <ID> above." instead of the box again; the "Reported on: Not given" row is hidden (0 of 629 live records have a date) | /org/465322628: 11 cards, 10 short lines, 0 "Not given" |
+| 9 | /es quote: Spanish translation under the English original, marked "Traducción:" | /es |
+| 10 | /claim: "Print this checklist" button (EN + ES); on paper the header/footer hide, steps and "what you'll need" get tick boxes, the ClaimIt link prints its address | print-media screenshot |
+| 11, 12 | Not this job's folders (accuracy re-score, SCRIPT) — left for the planner | — |
