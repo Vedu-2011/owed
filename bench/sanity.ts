@@ -37,6 +37,9 @@ async function main() {
   if (!/^[0-9a-f]{64}$/.test(run)) throw new Error("Unrecognized match run");
   const database = join(match, run, "blocks.duckdb");
   const parquet = sqlText(join(match, "matches.parquet"));
+  // SANITY_ALL=1 checks every Confirmed and Likely row instead of 30 each.
+  const everyRow = process.env.SANITY_ALL === "1";
+  const sampleSize = everyRow ? 1_000_000 : 30;
   const results = {
     confirmed: { sampled: 0, exactName: 0, verifiedTrade: 0, sameCity: 0, sameZip: 0, sameStreet: 0, failures: 0 },
     likely: { sampled: 0, exactName: 0, verifiedTrade: 0, sameCity: 0, sameZip: 0, sameStreet: 0, failures: 0 },
@@ -46,7 +49,7 @@ async function main() {
       SELECT * FROM read_parquet(${parquet}) WHERE tier IN ('confirmed', 'likely')
       QUALIFY row_number() OVER (
         PARTITION BY tier ORDER BY sha256('owed-sanity-2026-12-06:' || propertyId), propertyId
-      ) <= 30
+      ) <= ${sampleSize}
     )
     SELECT sampled.*, o.input AS owner, i.input AS org
     FROM sampled JOIN owners o ON ownerRow = o.row_id AND propertyId = o.input->>'id'
@@ -71,7 +74,7 @@ async function main() {
     count.failures += Number(Boolean(failed));
   }
   console.log(JSON.stringify(results));
-  if (Object.values(results).some(({ sampled, failures }) => sampled !== 30 || failures)) process.exitCode = 1;
+  if (Object.values(results).some(({ sampled, failures }) => (!everyRow && sampled !== 30) || failures)) process.exitCode = 1;
 }
 
 main().catch(() => {
