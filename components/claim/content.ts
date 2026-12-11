@@ -11,15 +11,33 @@ export interface ClaimStep {
   body: readonly string[];
 }
 
+/** Every word the /claim page shows. en.ts-style content lives below; es.ts has the same keys. */
+export interface ClaimStrings {
+  title: string;
+  description: string;
+  h1: string;
+  intro: string;
+  stepsHeading: string;
+  stepsLabel: string;
+  stepWord: string;
+  needsHeading: string;
+  needs: readonly string[];
+  needsNote: string;
+  goodHeading: string;
+  good: readonly string[];
+  steps: readonly ClaimStep[];
+  claimitHome: SourceLink;
+  sourcesHeading: string;
+  sourcesIntro: string;
+  sources: readonly SourceLink[];
+}
+
 export const CHECKED_ON = "December 5, 2026";
 
 export const CLAIMIT_HOME: SourceLink = {
   label: "Go to ClaimIt, the State's claim site",
   href: "https://claimit.ca.gov/",
 };
-
-export const SAFETY_LINE =
-  "Owed is not the State. Claiming is free on the State Controller's site. Never pay anyone to claim.";
 
 export const INTRO =
   "If the State of California is holding money for your charity, PTA or club, you can get it back on the State's own website. It's free, and it takes three steps.";
@@ -87,3 +105,23 @@ export const SOURCES: readonly SourceLink[] = [
     href: "https://www.sco.ca.gov/upd_claim_filinginstr_business.html",
   },
 ];
+
+export const CLAIM_EN: ClaimStrings = {
+  title: "How to claim your group's money — Owed",
+  description: "Three free steps to claim money the State of California is holding for your charity, PTA or club.",
+  h1: "How to get your group's money back",
+  intro: INTRO,
+  stepsHeading: "Three steps",
+  stepsLabel: "Three steps",
+  stepWord: "Step",
+  needsHeading: "What you'll need",
+  needs: NEEDS,
+  needsNote: NEEDS_NOTE,
+  goodHeading: "Good to know",
+  good: GOOD_TO_KNOW,
+  steps: STEPS,
+  claimitHome: CLAIMIT_HOME,
+  sourcesHeading: "Where this comes from",
+  sourcesIntro: `We read these State pages on ${CHECKED_ON}. If the State's site says something different, follow the State.`,
+  sources: SOURCES,
+};

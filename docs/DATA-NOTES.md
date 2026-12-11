@@ -1,0 +1,90 @@
+# State Controller data notes
+
+The [California State Controller download page](https://sco.ca.gov/upd_download_property_records.html) links to the [$500-and-up ZIP](https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip). This run used that band alone. The server returned `Last-Modified: Wed, 02 Dec 2026 10:12:59 GMT`. Use **2026-12-02** as the snapshot date. The download finished Dec 5, 2026 at 2:48:52 p.m. PST.
+
+The ZIP is 167,609,055 bytes, with SHA-256 `37e90f4d90c6611bec08daa06db660aefd6a9879b3f0f2409075195df2fb3eb7`. Its four CSV parts total 1,030,443,251 bytes.
+
+| CSV part | Bytes | DuckDB owner rows | `wc -l` minus its header |
+|---|---:|---:|---:|
+| `From_500_To_Beyond_1_of_4.csv` | 279,586,634 | 999,997 | 1,000,000 |
+| `From_500_To_Beyond_2_of_4.csv` | 259,725,656 | 1,000,000 | 1,000,000 |
+| `From_500_To_Beyond_3_of_4.csv` | 260,861,709 | 999,987 | 1,000,000 |
+| `From_500_To_Beyond_4_of_4.csv` | 230,269,252 | 898,908 | 898,908 |
+| **Total** | **1,030,443,251** | **3,898,892** | **3,898,908** |
+
+A separate strict CSV reader agreed with DuckDB and found 25 fields on every row. Quoted CSV fields contain 16 embedded line breaks, which `wc -l` counts as separate physical lines.
+
+## Header and mapping
+
+All four CSVs have this exact header, also saved privately at `$DATA_DIR/codex-b/header.txt`.
+
+```csv
+"PROPERTY_ID","PROPERTY_TYPE","CASH_REPORTED","SHARES_REPORTED","NAME_OF_SECURITIES_REPORTED","NO_OF_OWNERS","OWNER_NAME","OWNER_STREET_1","OWNER_STREET_2","OWNER_STREET_3","OWNER_CITY","OWNER_STATE","OWNER_ZIP","OWNER_COUNTRY_CODE","CURRENT_CASH_BALANCE","NUMBER_OF_PENDING_CLAIMS","NUMBER_OF_PAID_CLAIMS","HOLDER_NAME","HOLDER_STREET_1","HOLDER_STREET_2","HOLDER_STREET_3","HOLDER_CITY","HOLDER_STATE","HOLDER_ZIP","CUSIP"
+```
+
+| Property field | Source and rule |
+|---|---|
+| `id` | `PROPERTY_ID`, a string. The same ID can appear on more than one owner row. |
+| `ownerName` | `OWNER_NAME` after whitespace cleanup and removal of explicit care-of or attention text (`c/o`, `care of`, `attn`, `att`, `attention`, `fao`). Owners that name a trustee or other representative (trustee, executor, guardian, agent, custodian, `FBO`, `estate of`, `dba`, and similar) are left out entirely, because a private person may sit behind the name. |
+| `ownerStreet` | First usable numbered delivery address or PO box from `OWNER_STREET_1` through `OWNER_STREET_3`. Only the first line of each field is read, and text after `c/o`, `care of`, `attn`, `fao` or a leading `%` is cut. Missing or unrecognized forms become `null`. Extra address lines may contain people’s names. |
+| `ownerCity` | `OWNER_CITY`, or `null` when blank or screened out. |
+| `ownerZip` | `OWNER_ZIP` preserved as text when ZIP-shaped and the country field is blank or indicates the U.S. Otherwise `null`. Leading zeros stay. |
+| `amount` | `CASH_REPORTED` in dollars as exact decimal cents. Blank, invalid, or zero cash on a recognized shares, securities, or safe-deposit record becomes `null`. Positive cash stays even on a record with shares. If the owner rows of one property ID disagree on cash, or only some of them have readable cash, `amount` is `null` on every row of that property (the Dec 2 file has none). |
+| `type`, `holder` | `PROPERTY_TYPE`, `HOLDER_NAME`. Empty or screened values become empty strings per the contract. Holder care-of and attention text is removed. |
+| `reportedOn` | `null`. The file has no report date per property. |
+| `claimState` | `NUMBER_OF_PAID_CLAIMS` and `NUMBER_OF_PENDING_CLAIMS`. Positive paid count takes precedence, followed by positive pending. Two zeros become `none`. Insufficient values become `unknown`. |
+
+The export has no claim event date. Pending and paid counts describe a snapshot. A missing property in the next snapshot could reflect a claim, a correction, or a change in reporting band. See [the Thursday plan](../pipeline/watch/README.md).
+
+`OWNER_STATE` exists in the raw export. The current Property contract has no field for it. Country is used only to screen ZIPs. The securities name, share count, owner count, holder address and CUSIP stay out of Parquet. The share count is used to recognize noncash records. Raw data stays on the MacBook.
+
+## Counts and reported cash
+
+| Owner rows | Rows | Sum of `CASH_REPORTED` across rows |
+|---|---:|---:|
+| All | 3,898,892 | $9,356,671,120.25 |
+| Organization-looking | 283,627 | $864,581,265.07 |
+| Excluded, including person-looking and ambiguous rows | 3,615,265 | $8,492,089,855.18 |
+
+The row sums include repeated cash on shared properties. Use the distinct property totals when quoting dollars.
+
+| Distinct property IDs | IDs | `CASH_REPORTED` counted once per property |
+|---|---:|---:|
+| All | 3,364,790 | $7,696,134,910.23 |
+| At least one organization-looking owner row | 282,353 | $858,473,524.94 |
+| No organization-looking owner rows | 3,082,437 | $6,837,661,385.29 |
+
+485,081 IDs appeared on multiple rows. Cash reported, current cash balance and both claim counts agreed across all rows sharing an ID. Of the organization-looking IDs, 18,771 also had excluded owner rows. These IDs are counted once in the group with an organization-looking row. 982 IDs had more than one candidate organization name. Keep those candidate rows through IRS matching and count each property ID once when adding up money. The exact sum of the separate `CURRENT_CASH_BALANCE` field was $9,549,857,915.35 across all distinct IDs. The loader uses the reported-cash field for the Property contract and for the cash breakdown above.
+
+The first pass looks for whole words or phrases such as `FOUNDATION`, `FNDN`, `ASSOCIATION`, `ASSN`, `ASSOC`, `PTA`, `PTSA`, `PTO`, `BOOSTER(S)`, `MINISTRY`, `SOCIETY`, `NONPROFIT`, `COOPERATIVE`, `COUNCIL`, `COMMITTEE`, `GUILD`, `SYNAGOGUE`, `MOSQUE`, `UNIVERSITY`, `COLLEGE`, `HOSPITAL`, `FOOD BANK`, and recognizable `CHURCH` and `SCHOOL` phrases. It also accepts suffixes such as `INC`, `CORP`, `LLC`, `LLP`, `LTD`, `COMPANY` and `CO`. An ambiguous leading care-of entry is dropped. The candidate pool includes businesses and can miss charities without recognizable words. IRS matching and the matching gates come before publication or any charity total.
+
+A readback of the local Parquet counted 283,627 rows and 282,353 distinct IDs. Among the rows, 35,438 had missing street values, 19,843 had missing city values, and 10,531 had missing ZIP values; 6,919 had no amount. The output had no blank owner names, no `@`, no phone-shaped text, no line breaks and no explicit care-of or attention markers in the checked text fields, and none of the representative words in an owner name.
+
+### Loader refresh, Dec 10 2026 (review round 2 fixes)
+
+The Parquet was rebuilt from the same Dec 2 snapshot (no new download) after the review fixes: disputed cash is withheld, trustee and representative owners are screened out, street lines keep only the street, owner and holder names stop at a line break or a trailing `%`, and phones are checked after whitespace is tidied (also with `/`, spaced dashes and spaced parentheses). The day-1 file was copied to `_coord/_to_delete/2026-12-10/` first. Every difference from the day-1 numbers (the handoff said 3,898,892 owner rows and 284,440 organization-looking rows):
+
+| Number | Day 1 | Now | Why |
+|---|---:|---:|---|
+| Owner rows read | 3,898,892 | 3,898,892 | Same file. |
+| Organization-looking rows | 284,440 | 283,627 | 839 day-1 rows left out, 26 came back under a shorter name after a care-of cut. Net minus 813. |
+| Of the 839: representative words in the name | | 807 | `DBA`/`D/B/A` 214, `TR`/`TRS` 225, `AGENT(S)` 110, `GUARDIAN(S)` 85, `TRUSTEE(S)`/`TTEE(S)` 72, `ADMINISTRATOR(S)` 49, `FBO` 23, `ESTATE OF` 10, `EXEC` 9, `IN TRUST FOR` 3, other 7. |
+| Of the 839: care-of, `att` or `fao` text now cut | | 31 | Name no longer looks like an organization once the text after the marker is cut. |
+| Of the 839: other | | 1 | A line-break or `%` cut. |
+| Of the 26 that came back | | 26 | 24 are IDs that were not in the day-1 file (their name was cut at a care-of marker), 2 are renamed rows. |
+| Distinct IDs with an organization-looking row | 283,143 | 282,353 | 814 IDs lost their only organization row and 24 IDs were added. 25 more rows were left out but their ID keeps another organization row. |
+| Organization cash across rows | $866,536,177.64 | $864,581,265.07 | Fewer rows. |
+| Organization cash, each ID once | $860,250,364.98 | $858,473,524.94 | The 790 fewer IDs. |
+| Properties with disputed cash | 0 | 0 | The Dec 2 file never disagrees, so no amount was withheld on real data. The new rule is tested with made-up rows. |
+| Whole-file totals (3,364,790 IDs, $7,696,134,910.23 reported, $9,549,857,915.35 balance) | same | same | Unchanged. |
+
+The representative rows are dropped on purpose: the name may hide a private person acting for a group or running a one-person business. Some are real organizations, so the organization total can be a little low. It cannot be too high because of this fix. Known limits: a street line can still hold unmarked extra text after the street (the loader only cuts marked contact text), and a person's name that ends in `Inc` looks like a company.
+
+## Run locally
+
+Use Node 22.18 or later and the DuckDB CLI. This run used DuckDB 2.0.1. Install the CLI with `uv tool install duckdb-cli==2.0.1` or point `DUCKDB_BIN` at an installed binary.
+
+1. Download and extract the four CSV parts to `$DATA_DIR/raw/`.
+2. Run `DATA_DIR=~/Hackathons/_data/owed node pipeline/load/controller.ts` from the repo. It prints only aggregate counts and writes `$DATA_DIR/parquet/controller_orgs.parquet` on success.
+3. Read `amount` as decimal for money arithmetic. For the JSON Property contract, cast it in DuckDB with `amount::DOUBLE AS amount`. DuckDB CLI JSON represents a DECIMAL as a string.
+4. Run `REQUIRE_CONTROLLER_DUCKDB=1 npm test -- tests/pipeline/load/controller.test.ts` to exercise the load and Parquet readback with made-up rows.

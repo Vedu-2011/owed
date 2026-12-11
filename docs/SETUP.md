@@ -12,6 +12,9 @@ Owed has its own six tabs. The six By the Book tabs are NOT used for Owed. Each 
 | Owed 4 | Codex | codex | ~/Hackathons/_worktrees/build-4-all--codex | 3001 | engine/ bench/ scripts/ tests/engine/ public-data/live/orgs/ public-data/live/index.json |
 | Owed 5 | Codex | codex-b | ~/Hackathons/_worktrees/build-4-all--codex-b | 3004 | pipeline/load/ pipeline/watch/ tests/pipeline/load/ docs/DATA-NOTES.md (the State Controller file) |
 | Owed 6 | Codex | codex-c | ~/Hackathons/_worktrees/build-4-all--codex-c | 3005 | pipeline/orgs/ tests/pipeline/orgs/ public-data/live/places/ docs/ORGS-NOTES.md (the IRS file) |
+Day 2 changes (prompts/day2-decisions.md #5): Owed 6 also owns scripts/publish/** and ALL of public-data/live/**; Owed 4 owns
+scripts/match/** (not public-data/live); Owed 3 adds app/place/ components/place/ tests/place/; Owed 2 adds app/method/
+components/method/ tests/method/; Owed 5 adds pipeline/audit/.
 This table wins over "Who owns which folder" in ARCHITECTURE.md. The lead makes the five lane worktrees right after the
 repo exists (the folders already exist, empty). Nothing is written into a lane folder before that.
 A lane that needs a new package writes it on BOARD; only the lead changes package.json / lockfile.
