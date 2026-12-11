@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { NotUsButton } from "@/components/org/NotUs";
+import { NotUsCount } from "@/components/org/NotUsCount";
 import { SampleNote } from "@/components/sample-note";
 import type { Match, Property, Tier } from "@/lib/schema";
 import { DATA_SOURCE, readIndex, readOrg } from "@/lib/ui/data";
@@ -92,6 +95,13 @@ export default async function OrgPage({ params }: PageProps<"/org/[ein]">) {
           </section>
         );
       })}
+
+      <section aria-labelledby="not-us-title" className="space-y-3 rounded-2xl bg-white p-5 shadow-[0_1px_2px_rgb(28_36_32/.06),0_4px_16px_rgb(28_36_32/.06)]">
+        <h2 id="not-us-title" className="text-2xl">Is this not your group?</h2>
+        <p className="text-base text-quiet">If these matches are about a different group, tell us. We only keep a count.</p>
+        <Suspense fallback={null}><NotUsCount ein={org.ein} /></Suspense>
+        <NotUsButton ein={org.ein} />
+      </section>
 
       <section className="space-y-3 rounded-2xl bg-white p-5 shadow-[0_1px_2px_rgb(28_36_32/.06),0_4px_16px_rgb(28_36_32/.06)]">
         <h2 className="text-2xl font-bold">How to get this money</h2>
