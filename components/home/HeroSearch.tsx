@@ -1,0 +1,132 @@
+"use client";
+// The search box in the hero. Results show as you type (MiniSearch, in the browser).
+// Without JavaScript the same form sends ?q= and the server renders the same list.
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { kindGroupOf, type GroupRow } from "@/lib/ui/home-data";
+import type { HomeStrings } from "@/lib/ui/home-strings";
+import { formatDollars } from "@/lib/ui/money";
+import { searchOrgs } from "@/lib/ui/search";
+
+const SHOWN = 8;
+const STATE_SEARCH = "https://claimit.ca.gov/"; // docs/SOURCES.md: the Controller's ClaimIt search
+
+interface HeroSearchProps {
+  rows: readonly GroupRow[];
+  defaultQuery: string;
+  h: HomeStrings;
+  orgBase: string;
+  action: string;
+  label: string;
+  placeholder: string;
+  button: string;
+}
+
+export function HeroSearch({ rows, defaultQuery, h, orgBase, action, label, placeholder, button }: HeroSearchProps) {
+  const router = useRouter();
+  const [query, setQuery] = useState(defaultQuery);
+  const [typed, setTyped] = useState(false);
+  const listRef = useRef<HTMLUListElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const ids = { input: useId(), hint: useId(), list: useId() };
+  const found = query.trim() ? searchOrgs(rows, query) : [];
+  const shown = found.slice(0, SHOWN);
+
+  const links = () => Array.from(listRef.current?.querySelectorAll<HTMLAnchorElement>("a[data-result]") ?? []);
+
+  function onSubmit(e: FormEvent<HTMLFormElement>) {
+    if (!query.trim()) { e.preventDefault(); return; }
+    if (found.length === 0) return; // let the server page say "no group" too
+    e.preventDefault();
+    const top = found[0];
+    const exact = top.name.toLowerCase() === query.trim().toLowerCase();
+    if (found.length === 1 || exact) router.push(`${orgBase}/${top.ein}`);
+    else links()[0]?.focus();
+  }
+
+  function onInputKey(e: KeyboardEvent<HTMLInputElement>) {
+    if (e.key === "ArrowDown" && shown.length > 0) { e.preventDefault(); links()[0]?.focus(); }
+    if (e.key === "Escape") { setQuery(""); }
+  }
+
+  function onListKey(e: KeyboardEvent<HTMLUListElement>) {
+    const all = links();
+    const i = all.indexOf(document.activeElement as HTMLAnchorElement);
+    if (i < 0) return;
+    if (e.key === "ArrowDown") { e.preventDefault(); all[Math.min(i + 1, all.length - 1)]?.focus(); }
+    if (e.key === "ArrowUp") { e.preventDefault(); if (i === 0) inputRef.current?.focus(); else all[i - 1]?.focus(); }
+    if (e.key === "Escape") { e.preventDefault(); inputRef.current?.focus(); }
+  }
+
+  return (
+    <div className="space-y-3">
+      <form action={action} method="get" role="search" onSubmit={onSubmit} className="space-y-2">
+        <label htmlFor={ids.input} className="block text-lg font-semibold text-paper">{label}</label>
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <input
+            ref={inputRef} id={ids.input} name="q" type="search" value={query} autoComplete="off" spellCheck={false}
+            placeholder={placeholder} aria-describedby={ids.hint} aria-controls={ids.list}
+            onChange={(e) => { setQuery(e.target.value.slice(0, 100)); setTyped(true); }}
+            onKeyDown={onInputKey}
+            className="min-h-14 flex-1 rounded-xl bg-white px-4 text-lg text-ink shadow-[0_2px_10px_rgb(0_0_0/.15)] placeholder:text-quiet focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#F5B060]"
+          />
+          <button
+            type="submit"
+            className="min-h-14 rounded-xl bg-paper px-7 text-lg font-semibold text-money hover:bg-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#F5B060]"
+          >
+            {button}
+          </button>
+        </div>
+        <p id={ids.hint} className="text-[15px] text-paper/85">{h.findHint}</p>
+      </form>
+
+      <p aria-live="polite" className="sr-only">{typed && query.trim() ? (found.length ? h.resultsCount(found.length) : h.noResults(query.trim())) : ""}</p>
+
+      {query.trim() ? (
+        <div className="rounded-2xl bg-white p-2 text-ink shadow-[0_8px_30px_rgb(0_0_0/.18)]" data-testid="search-results">
+          {found.length > 0 ? (
+            <>
+              <p className="px-3 pt-2 pb-1 text-[15px] text-quiet">{h.resultsCount(found.length)}</p>
+              <ul id={ids.list} ref={listRef} onKeyDown={onListKey} className="space-y-1">
+                {shown.map((g) => (
+                  <li key={g.ein}>
+                    <Link
+                      href={`${orgBase}/${g.ein}`} data-result
+                      className="grid min-h-12 grid-cols-[1fr_auto] items-center gap-x-4 rounded-xl px-3 py-2.5 hover:bg-green-tint focus-visible:bg-green-tint focus-visible:outline-3 focus-visible:outline-offset-[-3px] focus-visible:outline-focus"
+                    >
+                      <span className="min-w-0">
+                        <span className="block truncate text-lg font-semibold" lang="en">{g.name}</span>
+                        <span className="block truncate text-[15px] text-quiet">
+                          <span lang="en">{g.city}</span>, {h.kinds[kindGroupOf(g.kind)]}
+                        </span>
+                      </span>
+                      <span className="text-right">
+                        {g.dollars > 0 ? (
+                          <>
+                            <span className="block font-heading text-xl tabular-nums text-money">{formatDollars(g.dollars)}</span>
+                            <span className="block text-[15px] text-quiet">{h.confirmedShort}</span>
+                          </>
+                        ) : (
+                          <span className="block text-[15px] text-quiet">{h.noConfirmedYet}</span>
+                        )}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <div className="space-y-2 p-3" data-testid="no-results">
+              <p className="text-lg font-semibold">{h.noResults(query.trim())}</p>
+              <p className="text-base text-quiet">{h.noResultsHelp}</p>
+              <a href={STATE_SEARCH} className="inline-flex min-h-12 items-center rounded-lg font-semibold text-money underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-focus">
+                {h.stateSearch}
+              </a>
+            </div>
+          )}
+        </div>
+      ) : null}
+    </div>
+  );
+}
