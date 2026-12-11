@@ -3,7 +3,7 @@
 // Without JavaScript the same form sends ?q= and the server renders the same list.
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { kindGroupOf, type GroupRow } from "@/lib/ui/home-data";
 import { HOME_STRINGS } from "@/lib/ui/home-strings";
 import { formatDollars } from "@/lib/ui/money";
@@ -32,6 +32,14 @@ export function HeroSearch({ rows, defaultQuery, lang, orgBase, action, label, p
   const listRef = useRef<HTMLUListElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const ids = { input: useId(), hint: useId(), list: useId() };
+  const [ready, setReady] = useState(false);
+
+  // Text typed before the page finished loading lives only in the input box; pick it up once React is running.
+  useEffect(() => {
+    const early = inputRef.current?.value ?? "";
+    if (early && early !== defaultQuery) { setQuery(early.slice(0, 100)); setTyped(true); }
+    setReady(true);
+  }, [defaultQuery]);
   const found = query.trim() ? searchOrgs(rows, query) : [];
   const shown = found.slice(0, SHOWN);
 
@@ -63,12 +71,12 @@ export function HeroSearch({ rows, defaultQuery, lang, orgBase, action, label, p
 
   return (
     <div className="space-y-3">
-      <form action={action} method="get" role="search" onSubmit={onSubmit} className="space-y-2">
+      <form action={action} method="get" role="search" onSubmit={onSubmit} className="space-y-2" data-ready={ready && rows.length > 0 ? "true" : undefined}>
         <label htmlFor={ids.input} className="block text-lg font-semibold text-paper">{label}</label>
         <div className="flex flex-col gap-3 sm:flex-row">
           <input
             ref={inputRef} id={ids.input} name="q" type="search" value={query} autoComplete="off" spellCheck={false}
-            placeholder={placeholder} aria-describedby={ids.hint} aria-controls={ids.list}
+            placeholder={placeholder} aria-describedby={ids.hint} aria-controls={shown.length ? ids.list : undefined}
             onChange={(e) => { setQuery(e.target.value.slice(0, 100)); setTyped(true); }}
             onKeyDown={onInputKey}
             className="min-h-14 flex-1 rounded-xl bg-white px-4 text-lg text-ink shadow-[0_2px_10px_rgb(0_0_0/.15)] placeholder:text-quiet focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#F5B060]"
