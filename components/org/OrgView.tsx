@@ -6,7 +6,7 @@ import { NotUsButton } from "@/components/org/NotUs";
 import { NotUsCount } from "@/components/org/NotUsCount";
 import { SampleNote } from "@/components/sample-note";
 import type { Match, Property, Tier } from "@/lib/schema";
-import { DATA_SOURCE, readIndex, readOrg } from "@/lib/ui/data";
+import { DATA_SOURCE, readOrg } from "@/lib/ui/data";
 import { formatDate, formatDollars, tierTotal } from "@/lib/ui/money";
 import { UI_STRINGS, type Lang, type UiStrings } from "@/lib/ui/strings";
 
