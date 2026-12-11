@@ -3,7 +3,7 @@
 // with that county marked on a small California map. The result is kept in the address bar (?near=), so a shared link
 // opens with it shown. Only published data is used (lib/ui/near-you.ts); an empty result says so and links to the State.
 import Link from "next/link";
-import { useId, useState, type FormEvent } from "react";
+import { useId, useMemo, useState, type FormEvent } from "react";
 import countyMap from "@/components/place/ca-counties.json";
 import { formatDollars } from "@/lib/ui/money";
 import { placeSlug } from "@/lib/ui/home-data";
@@ -31,7 +31,7 @@ export function MoneyNearYou({ data, lang, orgBase, action, defaultQuery, placeS
   const ids = { input: useId(), hint: useId(), title: useId() };
   const [query, setQuery] = useState(defaultQuery);
   const [asked, setAsked] = useState(defaultQuery);
-  const result = nearYou(asked, data);
+  const result = useMemo(() => nearYou(asked, data), [asked, data]);
   const hrefFor = (name: string | null) => {
     const slug = name ? placeSlug(name) : "";
     return slug && placeSlugs.includes(slug) ? `/place/${slug}` : null;

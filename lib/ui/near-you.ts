@@ -104,8 +104,8 @@ export function nearYou(raw: string, data: NearData): NearResult {
     const exact = data.rows.filter((r) => r.zip === zip);
     if (exact.length > 0) {
       const town = mostCommon(exact.map((r) => r.city));
-      const here = data.rows.filter((r) => r.zip === zip || normPlace(r.city) === normPlace(town));
-      return found("zip", zip, town, countyOf(exact, data.towns), here, data);
+      // Only that ZIP counts as "here"; the rest of the town shows with the rest of the county.
+      return found("zip", zip, town, countyOf(exact, data.towns), exact, data);
     }
     const area = data.rows.filter((r) => r.zip.slice(0, 3) === zip.slice(0, 3));
     if (area.length > 0) return found("zipArea", zip, zip.slice(0, 3), countyOf(area, data.towns), area, data);

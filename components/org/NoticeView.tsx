@@ -10,7 +10,7 @@ import { proofRows } from "@/lib/ui/proof";
 import { qrShape } from "@/lib/ui/qr";
 import { readOrg } from "@/lib/ui/data";
 import { groupUrl } from "@/lib/ui/site-url";
-import { NOTICE_IDS, messageArgs, proofMatch, tellFacts, type TellRecord } from "@/lib/ui/tell-group";
+import { NOTICE_IDS, firstIds, messageArgs, proofMatch, tellFacts, type TellRecord } from "@/lib/ui/tell-group";
 import { TELL_STRINGS, type TellStrings } from "@/lib/ui/tell-strings";
 import { UI_STRINGS, type Lang } from "@/lib/ui/strings";
 
@@ -27,10 +27,12 @@ export function NoticeView({ ein, lang }: { ein: string; lang: Lang }) {
   const url = groupUrl(t.orgBase, org.ein);
   const date = formatDate(result.fileDate, lang);
   const args = messageArgs({ facts, name: org.name, city: org.city, date, url, maxIds: NOTICE_IDS });
-  const proof = proofMatch(result);
+  const proof = proofMatch(result, new Set(facts.records.map((r) => r.id)));
   const rows = proof ? proofRows(org, proof.property, proof.match.why).filter((r) => r.field !== "street") : [];
   const qr = qrShape(url);
-  const shown = facts.records.slice(0, NOTICE_IDS);
+  // The notice lists every open record (Likely ones marked), so its "and N more" counts this list, not the message's.
+  const { ids: shownIds, more } = firstIds(facts.records, NOTICE_IDS);
+  const shown = facts.records.filter((r) => shownIds.includes(r.id));
 
   return (
     <div lang={lang} className="space-y-6 print:space-y-0" data-testid="notice-page">
@@ -87,7 +89,7 @@ export function NoticeView({ ein, lang }: { ein: string; lang: Lang }) {
             </section>
           ) : <div />}
           <figure className="flex flex-col items-center gap-1 sm:w-44 print:w-36">
-            <svg viewBox={`0 0 ${qr.size} ${qr.size}`} className="size-40 print:size-28" role="img" aria-label={`QR code: ${url}`} data-testid="notice-qr" shapeRendering="crispEdges">
+            <svg viewBox={`0 0 ${qr.size} ${qr.size}`} className="size-40 print:size-28" role="img" aria-label={w.qrAria(url)} data-testid="notice-qr" shapeRendering="crispEdges">
               <rect width={qr.size} height={qr.size} fill="#FFFFFF" />
               <path d={qr.d} fill="#1C2420" />
             </svg>
@@ -102,7 +104,7 @@ export function NoticeView({ ein, lang }: { ein: string; lang: Lang }) {
             <ul className="grid gap-x-6 gap-y-1 text-base sm:grid-cols-2 print:grid-cols-3 print:text-sm" data-testid="notice-ids">
               {shown.map((r) => <IdLine key={r.id} r={r} w={w} />)}
             </ul>
-            {args.more > 0 ? <p className="text-base text-quiet print:text-sm">{w.idsMore(args.more)}</p> : null}
+            {more > 0 ? <p className="text-base text-quiet print:text-sm">{w.idsMore(more)}</p> : null}
           </section>
         ) : null}
 

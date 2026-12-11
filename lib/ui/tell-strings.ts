@@ -49,6 +49,8 @@ export interface TellStrings {
   steps: readonly { title: string; body: string }[];
   whoCanClaim: string;
   qrLabel: string;
+  /** What a screen reader says for the QR code. */
+  qrAria: (url: string) => string;
   madeWith: string;
   message: (a: MessageArgs) => string;
 }
@@ -100,6 +102,7 @@ export const TELL_EN: TellStrings = {
   ],
   whoCanClaim: "Who can claim: a person allowed to sign for the group, like an officer.",
   qrLabel: "Scan for the proof and every record:",
+  qrAria: (url) => `QR code that opens ${url}`,
   madeWith: "Made with Owed, a free site that matches the State's file to the IRS list of nonprofits.",
   message: (a) => {
     const ids = idList(a.ids, a.more, "and", "more");
@@ -162,6 +165,7 @@ export const TELL_ES: TellStrings = {
   ],
   whoCanClaim: "Quién puede reclamar: una persona que puede firmar por el grupo, como un directivo.",
   qrLabel: "Escanee para ver la prueba y todos los registros:",
+  qrAria: (url) => `Código QR que abre ${url}`,
   madeWith: "Hecho con Owed, un sitio gratis que compara el archivo del Estado con la lista de organizaciones sin fines de lucro del IRS.",
   message: (a) => {
     const ids = idList(a.ids, a.more, "y", "más");

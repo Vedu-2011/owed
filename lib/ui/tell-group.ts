@@ -8,10 +8,14 @@ import type { MessageArgs } from "@/lib/ui/tell-strings";
 const TIER_ORDER: Tier[] = ["confirmed", "likely", "cant_tell"];
 const cents = (d: number | null) => Math.round((d ?? 0) * 100);
 
-/** The match the proof shows: the strongest tier first, then not paid yet, then the biggest amount. */
-export function proofMatch(result: OrgResult): { match: Match; property: Property } | null {
+/**
+ * The match the proof shows: the strongest tier first, then not paid yet, then the biggest amount.
+ * `onlyIds` (the notice) keeps the proof to records the page lists, so a "may be holding" notice never shows a paid record.
+ */
+export function proofMatch(result: OrgResult, onlyIds?: ReadonlySet<string>): { match: Match; property: Property } | null {
   const byId = new Map(result.properties.map((p) => [p.id, p]));
   const ranked = result.matches
+    .filter((m) => !onlyIds || onlyIds.size === 0 || onlyIds.has(m.propertyId))
     .map((m) => ({ match: m, property: byId.get(m.propertyId) }))
     .filter((x): x is { match: Match; property: Property } => x.property !== undefined)
     .sort((a, b) => TIER_ORDER.indexOf(a.match.tier) - TIER_ORDER.indexOf(b.match.tier)
@@ -68,9 +72,13 @@ export const NOTICE_IDS = 9;
 
 export interface ArgsInput { facts: TellFacts; name: string; city: string; date: string; url: string; maxIds: number }
 
-/** Everything the notice lead and the copied message need, with money formatted. */
+/**
+ * Everything the notice lead and the copied message need, with money formatted.
+ * A Confirmed message names only Confirmed IDs: the copied text has no room to mark a Likely one.
+ */
 export function messageArgs({ facts, name, city, date, url, maxIds }: ArgsInput): MessageArgs {
-  const { ids, more } = firstIds(facts.records, maxIds);
+  const own = facts.status === "confirmed" ? facts.records.filter((r) => r.tier === "confirmed") : facts.records;
+  const { ids, more } = firstIds(own, maxIds);
   const main = facts.status === "confirmed" ? facts.confirmed : facts.status === "likely" ? facts.likely : 0;
   return {
     status: facts.status, name, city, date, url, ids, more,

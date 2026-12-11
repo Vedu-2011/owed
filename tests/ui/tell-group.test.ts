@@ -47,6 +47,13 @@ describe("firstIds", () => {
 });
 
 describe("the copied message", () => {
+  it("names only Confirmed IDs when the group also has Likely records (the text can't mark them)", () => {
+    const r = org([{ id: "A1", amount: 10 }, { id: "B1", amount: 500, tier: "likely" }, { id: "B2", amount: 400, tier: "likely" }]);
+    const a = args(r);
+    expect(a.ids).toEqual(["A1"]);
+    expect(a.more).toBe(0);
+    expect(TELL_EN.message(a)).not.toMatch(/B1|B2/);
+  });
   it("names the Confirmed amount, the file date, the free State site, the IDs, the link and the safety words", () => {
     const r = org(["1", "2", "3", "4", "5"].map((id) => ({ id: `P${id}`, amount: 100 * Number(id) })));
     const text = TELL_EN.message(args(r));
@@ -113,5 +120,20 @@ describe("strings, links and QR", () => {
   it("proofMatch picks the strongest, unpaid, biggest record", () => {
     const r = org([{ id: "B1", amount: 900, tier: "likely" }, { id: "A1", amount: 5, claim: "paid" }, { id: "A2", amount: 3 }]);
     expect(proofMatch(r)?.property.id).toBe("A2");
+  });
+});
+
+describe("the notice proof", () => {
+  it("comes from a record the notice lists, never a paid one", () => {
+    // The only Confirmed record is paid, so the notice is about the open Likely record.
+    const r = org([{ id: "A1", amount: 900, claim: "paid" }, { id: "B1", amount: 5, tier: "likely" }]);
+    const f = tellFacts(r);
+    expect(f.status).toBe("likely");
+    expect(proofMatch(r)?.property.id).toBe("A1");
+    expect(proofMatch(r, new Set(f.records.map((x) => x.id)))?.property.id).toBe("B1");
+  });
+  it("reads the QR code out in the page's language", () => {
+    expect(TELL_EN.qrAria("https://x.test/o/1")).toBe("QR code that opens https://x.test/o/1");
+    expect(TELL_ES.qrAria("https://x.test/o/1")).toMatch(/^Código QR que abre/);
   });
 });

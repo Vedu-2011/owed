@@ -25,15 +25,16 @@ const ok = (q: string) => {
 };
 
 describe("nearYou", () => {
-  it("ZIP → that ZIP's town, its county, and the rest of the county nearby", () => {
+  it("ZIP → only that ZIP's groups count; the rest of the town and county show nearby", () => {
     const r = ok("90001");
     expect(r.by).toBe("zip");
     expect(r.place).toBe("Fabletown");
     expect(r.county).toBe("Fable County");
-    expect(r.here.map((x) => x.ein)).toEqual(["2", "1", "3"]);
-    // Pine Hollow has no county on its IRS record; the places list puts it in Fable County.
-    expect(r.nearby.map((x) => x.ein)).toEqual(["4"]);
-    expect(r.hereConfirmed).toEqual({ dollars: 300.3, orgCount: 2 });
+    expect(r.here.map((x) => x.ein)).toEqual(["1", "3"]);
+    // Group 2 is in Fabletown but another ZIP. Pine Hollow has no county on its IRS record; the places list puts it in
+    // Fable County.
+    expect(r.nearby.map((x) => x.ein)).toEqual(["2", "4"]);
+    expect(r.hereConfirmed).toEqual({ dollars: 100.1, orgCount: 1 });
   });
   it("a ZIP no group has falls back to the same first 3 digits, and says so", () => {
     const r = ok("90099");
