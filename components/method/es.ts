@@ -1,0 +1,119 @@
+// Spanish words for /es/method. Same keys, same numbers and same meaning as METHOD_EN.
+// Translated by AI, checked by code tests only (every English key has a Spanish key; numbers come from facts.ts).
+import {
+  CONTROLLER_FACTS as C,
+  CONTROLLER_URL,
+  CONTROLLER_ZIP_URL,
+  IRS_FACTS as I,
+  IRS_LIST_URL,
+  IRS_URL,
+  PLAN_FACTS as P,
+} from "./facts";
+import type { MethodStrings } from "./content";
+
+export const METHOD_ES: MethodStrings = {
+  title: "Cómo funciona Owed y qué deja fuera",
+  description:
+    "Los dos archivos públicos que lee Owed, cómo compara nombres, lo que no cuenta, la prueba honesta y todos los créditos.",
+  h1: "Cómo funciona Owed y qué deja fuera",
+  intro:
+    "Owed compara dos listas públicas: el dinero que el Estado de California tiene guardado y los grupos que conoce el IRS. Abajo se dice de dónde sale cada número y de qué fecha.",
+  filesHeading: "Los dos archivos",
+  filesIntro: "Los dos archivos son públicos. Owed suma los números con código, nunca a mano.",
+  files: [
+    {
+      title: "Contralor del Estado: propiedad sin reclamar, de $500 en adelante",
+      who: "Oficina del Contralor del Estado de California",
+      rows: [
+        { label: "Fecha del archivo", value: "2 de diciembre de 2026" },
+        { label: "Descargado", value: "5 de diciembre de 2026" },
+        { label: "Tamaño del archivo ZIP", value: `${C.bytes.value} bytes` },
+        { label: "Filas de dueños", value: C.ownerRows.value },
+        { label: "Propiedades distintas", value: C.properties.value },
+        { label: "Filas que parecen un grupo (no una persona)", value: C.orgRows.value },
+        { label: "Propiedades con un dueño que parece un grupo", value: C.orgProperties.value },
+      ],
+      links: [
+        { label: "Página de descarga del Contralor del Estado", href: CONTROLLER_URL },
+        { label: "El archivo de $500 en adelante", href: CONTROLLER_ZIP_URL },
+      ],
+    },
+    {
+      title: "Lista del IRS de grupos de California exentos de impuestos",
+      who: "Servicio de Impuestos Internos (IRS)",
+      rows: [
+        { label: "El IRS la publicó", value: "10 de noviembre de 2026" },
+        { label: "Descargado", value: "5 de diciembre de 2026" },
+        { label: "Tamaño del archivo", value: `${I.bytes.value} bytes` },
+        { label: "Grupos (filas)", value: I.rows.value },
+      ],
+      links: [
+        { label: "El archivo de California", href: IRS_URL },
+        { label: "Página del IRS sobre la lista", href: IRS_LIST_URL },
+      ],
+    },
+  ],
+  howHeading: "Cómo funciona la comparación",
+  howSteps: [
+    "Se arreglan los dos nombres: letras minúsculas, sin signos, y las siglas se escriben completas (PTA pasa a ser parent teacher association).",
+    "Se comparan los nombres arreglados, palabra por palabra y letra por letra, y se da una nota de 0 a 100.",
+    "Se revisa el lugar: el código postal (ZIP) y la ciudad deben coincidir. Si no coinciden, es una señal de alerta. No se comparan las direcciones de calle.",
+    "Se verifica que haya una sola mejor coincidencia clara, no dos grupos que se vean iguales.",
+  ],
+  howLink: { label: "Pruébelo usted mismo en la página How (en inglés)", href: "/how" },
+  tiersHeading: "Los tres niveles",
+  tiers: [
+    {
+      name: "Confirmado",
+      line: "Los nombres arreglados son idénticos, el código postal coincide, la ciudad coincide y hay una sola mejor coincidencia clara.",
+      counts: "Cuenta en el total de Owed.",
+    },
+    {
+      name: "Probable",
+      line: `Los nombres son muy parecidos (una nota de ${P.nameScore.value} o más de 100), la ciudad coincide y la mejor coincidencia le gana a la siguiente por al menos ${P.lead.value} puntos.`,
+      counts: "Se muestra como dudoso. Nunca se cuenta.",
+    },
+    {
+      name: "No se puede saber",
+      line: "Todo lo demás: falta la ciudad o el código postal, un nombre que comparten muchos grupos, dos candidatos parecidos o lugares que no coinciden. La computadora no adivina.",
+      counts: "Nunca se cuenta.",
+    },
+  ],
+  notHeading: "Lo que no se incluye",
+  notItems: [
+    "Personas. Owed solo mira grupos. Un nombre que parece de una persona se deja fuera, y una prueba lo revisa.",
+    "Distritos escolares y otras agencias de gobierno. El Estado se ocupa de ellos por su cuenta.",
+    "Otros estados. Solo California.",
+    "Cantidades menores. Solo se usa el archivo del Estado de “$500 en adelante”.",
+    "El segundo número de dinero del archivo del Estado, el “saldo en efectivo actual” (current cash balance). No encontré un significado oficial del Estado para él, así que no se muestra ni se suma. Owed muestra la cantidad que el Estado dice que se reportó.",
+    "Propiedades que ya tienen un reclamo pagado. Owed no las cuenta en ningún total.",
+  ],
+  benchHeading: "La prueba honesta",
+  benchIntro: `Antes de ajustar nada, se escogieron ${P.benchPairs.value} pares de nombres al azar. Una persona marca cada par: mismo grupo, grupo distinto o no se puede saber. La meta: cuando Owed dice Confirmado, acierta al menos ${P.benchTarget.value} de cada 100 veces en pares que nunca se usaron para ajustar. Se lista cada error.`,
+  benchPending: "Aún sin calificar. Los pares todavía no tienen etiqueta, así que no hay ningún número que mostrar.",
+  benchResult: (r) =>
+    `En el conjunto ${r.set} (${r.pairs} pares, calificado el ${r.date}), Owed dijo Confirmado ${r.shown} veces y acertó ${r.right} veces: ${r.accuracy}.`,
+  benchMissesHeading: "Cada error",
+  benchNoMisses: "Sin errores.",
+  benchMiss: (m) => `Par ${m.id}: Owed dijo ${m.ourTier}; la etiqueta dice ${m.label}.`,
+  tierNames: { confirmed: "Confirmado", likely: "Probable", cant_tell: "No se puede saber" },
+  labelNames: { same: "mismo grupo", different: "grupo distinto", cant_tell: "no se puede saber" },
+  limitsHeading: "Límites",
+  limits: [
+    "Confirmado significa que los dos registros apuntan con fuerza al mismo grupo. No significa que el grupo sea dueño del dinero. Solo el Estado decide un reclamo.",
+    "Los archivos son fotos de las fechas de arriba. El dinero puede reclamarse o cambiar después.",
+    "La lista del IRS puede incluir grupos que ya cerraron. Estar en la lista no prueba que el grupo siga funcionando.",
+    "Grupos distintos pueden tener el mismo nombre. Cuando la computadora no puede saber, lo dice.",
+    "La prueba es pequeña y una persona puso las etiquetas.",
+  ],
+  creditsHeading: "Créditos",
+  creditsIntro: "Cada biblioteca, herramienta, servicio, conjunto de datos y herramienta de IA que se usó. La lista se lee del archivo de créditos del proyecto (en inglés).",
+  creditsBuilt: "Lo que hice yo mismo",
+  creditsNote: "Las páginas en español se tradujeron con IA y solo se revisaron con pruebas de código, no con una persona que hable español.",
+  creditUse: "Se usa para",
+  creditLicense: "Licencia",
+  groupTitles: { Libraries: "Bibliotecas", "Services and tools": "Servicios y herramientas", Data: "Datos", "AI tools": "Herramientas de IA" },
+  claimLink: { label: "Cómo reclamar el dinero de su grupo", href: "/es/claim" },
+  switchLink: { label: "Read in English", href: "/method" },
+  safetyLine: "Owed no es el Estado. Reclamar es gratis en el sitio del Contralor del Estado. Nunca le pague a nadie para reclamar.",
+};

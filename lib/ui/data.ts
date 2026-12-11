@@ -6,13 +6,14 @@ import { z } from "zod";
 import { isoDate, OrgResultSchema, ORG_KINDS, type OrgResult } from "@/lib/schema";
 
 export const DATA_SOURCE = process.env.OWED_DATA === "live" ? "live" : "sample";
-const DIR = path.join(process.cwd(), "public-data", DATA_SOURCE);
+// OWED_DATA_DIR lets tests point at a made-up copy; production uses public-data/<sample|live>.
+const DIR = process.env.OWED_DATA_DIR ?? path.join(process.cwd(), "public-data", DATA_SOURCE);
 
 const IndexSchema = z.object({
   source: z.string(),
   fileDate: isoDate,
   orgs: z.array(z.object({
-    ein: z.string().min(1), name: z.string().min(1), city: z.string(),
+    ein: z.string().min(1), name: z.string().min(1), altName: z.string().nullable().optional(), city: z.string(),
     county: z.string().nullable(), kind: z.enum(ORG_KINDS),
   })),
 });
@@ -21,8 +22,11 @@ export type OrgSummary = OrgIndex["orgs"][number];
 
 const EIN_SAFE = /^[A-Za-z0-9-]{1,20}$/;
 
+// The index is read and checked once per server process (live has thousands of rows), not on every request.
+let cachedIndex: OrgIndex | null = null;
 export function readIndex(): OrgIndex {
-  return IndexSchema.parse(JSON.parse(fs.readFileSync(path.join(DIR, "index.json"), "utf8")));
+  cachedIndex ??= IndexSchema.parse(JSON.parse(fs.readFileSync(path.join(DIR, "index.json"), "utf8")));
+  return cachedIndex;
 }
 
 /** One organization's file, or null if there is none (bad or unknown EIN). */
