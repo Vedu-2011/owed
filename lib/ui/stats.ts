@@ -20,6 +20,13 @@ export type SiteStats = z.infer<typeof StatsSchema>;
 export function readStats(dir: string = DATA_DIR): SiteStats | null {
   const file = path.join(dir, "stats.json");
   if (!fs.existsSync(file)) return null;
-  const parsed = StatsSchema.safeParse(JSON.parse(fs.readFileSync(file, "utf8")));
+  let raw: unknown;
+  try {
+    raw = JSON.parse(fs.readFileSync(file, "utf8"));
+  } catch (err) {
+    console.error("stats.json could not be read; hiding the numbers strip", err);
+    return null;
+  }
+  const parsed = StatsSchema.safeParse(raw);
   return parsed.success ? parsed.data : null;
 }

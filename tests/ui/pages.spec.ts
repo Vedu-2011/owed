@@ -36,6 +36,7 @@ for (const pg of PAGES) {
       await page.goto(pg.path);
       await expect(page.getByRole("contentinfo").getByTestId("safety-line")).toHaveText(SAFETY);
       if (pg.es) await expect(page.getByTestId("safety-line-es")).toContainText("Nunca le pague");
+      if (pg.es) await expect(page.getByRole("contentinfo").getByTestId("safety-line-es-footer")).toContainText("Nunca le pague");
       const axe = await new AxeBuilder({ page }).analyze();
       const bad = axe.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
       expect(bad.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);

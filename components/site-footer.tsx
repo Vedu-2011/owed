@@ -1,6 +1,7 @@
 "use client";
 import { usePathname } from "next/navigation";
 import { formatDate } from "@/lib/ui/money";
+import { UI_ES } from "@/lib/ui/strings";
 // The safety line every Owed page must show (docs/SETUP.md special rule 5, prompts/_owed-rules.md).
 export const SAFETY_LINE =
   "Owed is not the State. Claiming is free on the State Controller's site. Never pay anyone to claim.";
@@ -11,7 +12,7 @@ const IRS_FILE = "https://www.irs.gov/charities-non-profits/exempt-organizations
 
 interface FooterProps { fileDate: string; irsDate: string | null; sample: boolean }
 
-const A = "rounded underline underline-offset-4 hover:text-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#F5B060]";
+const A = "inline-flex min-h-11 items-center rounded underline underline-offset-4 hover:text-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#F5B060]";
 
 export function SiteFooter({ fileDate, irsDate, sample }: FooterProps) {
   const es = usePathname().startsWith("/es");
@@ -22,7 +23,10 @@ export function SiteFooter({ fileDate, irsDate, sample }: FooterProps) {
     <footer className="mt-auto bg-ink py-10 text-paper">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 md:px-8 lg:grid-cols-[1.3fr_1fr]">
         <div className="space-y-3">
-          <p className="max-w-prose font-heading text-xl leading-snug sm:text-2xl" data-testid="safety-line">{SAFETY_LINE}</p>
+          {es ? (
+            <p className="max-w-prose font-heading text-xl leading-snug sm:text-2xl" lang="es" data-testid="safety-line-es-footer">{UI_ES.safetyLine}</p>
+          ) : null}
+          <p className={es ? "max-w-prose text-lg leading-snug text-paper/90" : "max-w-prose font-heading text-xl leading-snug sm:text-2xl"} data-testid="safety-line">{SAFETY_LINE}</p>
           <p className="text-[15px] text-paper/85" lang={es ? "es" : undefined}>
             {es ? "Owed es un proyecto estudiantil gratuito. Sin registro, sin costo." : "Owed is a free student project. No sign-up, no fees."}
           </p>

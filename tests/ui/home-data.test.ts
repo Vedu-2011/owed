@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import type { OrgKind, OrgResult, Tier } from "@/lib/schema";
 import { readAllOrgs } from "@/lib/ui/data";
 import {
@@ -57,10 +57,11 @@ describe("share facts (the honest line)", () => {
     expect(f.total).toEqual({ dollars: 1130.3, orgCount: 4 });
     expect(f.biggest).toEqual({ dollars: 1000, percent: 88.5 });
     expect(f.withoutBiggest).toEqual({ dollars: 130.3, orgCount: 3 });
-    expect(f.median).toBe(60.05); // middle of 10.20, 20, 100.10, 1000
+    expect(f.median).toBe(20); // middle of 10.20, 20, 100.10 (the biggest, 1000, is left out like the sentence says)
   });
-  it("odd count takes the middle one; no money gives null", () => {
-    expect(shareFacts([A, B, D])!.median).toBe(100.1);
+  it("even count averages the two middle ones; one group gives 0; no money gives null", () => {
+    expect(shareFacts([A, B, D])!.median).toBe(60.05); // 20 and 100.10 once 1000 is left out
+    expect(shareFacts([B])!.median).toBe(0);
     expect(shareFacts([E])).toBeNull();
   });
   it("agrees with the existing home headline", () => {
@@ -145,5 +146,9 @@ describe("stats reader", () => {
     expect(readStats(dir)).toBeNull();
     fs.writeFileSync(path.join(dir, "stats.json"), JSON.stringify({ fileDate: "2026-12-02", propertiesScanned: -1 }));
     expect(readStats(dir)).toBeNull();
+    fs.writeFileSync(path.join(dir, "stats.json"), "{ not json");
+    const quiet = vi.spyOn(console, "error").mockImplementation(() => {});
+    expect(readStats(dir)).toBeNull();
+    quiet.mockRestore();
   });
 });

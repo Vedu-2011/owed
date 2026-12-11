@@ -40,6 +40,7 @@ export interface ShareFacts {
   /** The headline with the biggest group taken out. */
   withoutBiggest: { dollars: number; orgCount: number };
   /** The middle group's Confirmed cash (half the groups have less, half more). */
+  /** Middle amount of the groups WITHOUT the biggest one (0 when there is only one group). */
   median: number;
 }
 
@@ -49,8 +50,10 @@ export function shareFacts(results: readonly OrgResult[]): ShareFacts | null {
   if (cents.length === 0) return null;
   const sum = cents.reduce((s, c) => s + c, 0);
   const max = cents[cents.length - 1];
-  const mid = Math.floor(cents.length / 2);
-  const medianCents = cents.length % 2 ? cents[mid] : Math.round((cents[mid - 1] + cents[mid]) / 2);
+  // The "typical group" sits in the same sentence as "without that one group", so it leaves the biggest out too.
+  const rest = cents.slice(0, -1);
+  const mid = Math.floor(rest.length / 2);
+  const medianCents = rest.length === 0 ? 0 : rest.length % 2 ? rest[mid] : Math.round((rest[mid - 1] + rest[mid]) / 2);
   return {
     total: { dollars: sum / 100, orgCount: cents.length },
     biggest: { dollars: max / 100, percent: Math.round((max / sum) * 1000) / 10 },
