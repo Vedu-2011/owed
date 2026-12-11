@@ -45,7 +45,9 @@ describe("docs/DEVPOST.md numbers", () => {
         bad.push(`${r.token} -> missing file ${r.file}`);
         continue;
       }
-      if (!norm(readFileSync(file, "utf8")).includes(norm(r.token))) bad.push(`${r.token} -> not in ${r.file}`);
+      const tok = norm(r.token).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const whole = new RegExp(`(?<![\\d.])${tok}(?![\\d])`);
+      if (!whole.test(norm(readFileSync(file, "utf8")))) bad.push(`${r.token} -> not in ${r.file}`);
     }
     expect(bad).toEqual([]);
   });
@@ -55,6 +57,11 @@ describe("docs/DEVPOST.md numbers", () => {
     expect(idx.totals.confirmed.orgsWithCash).toBe(363);
     expect(idx.totals.likely.cents).toBe("175595.22");
     expect(idx.totals.cantTell.properties).toBe(700);
+    expect(idx.totals.cantTell.orgs).toBe(402);
+    expect(idx.totals.confirmed.properties).toBe(547);
+    expect(idx.totals.confirmed.orgs).toBe(369);
+    expect(idx.totals.likely.properties).toBe(42);
+    expect(idx.totals.likely.orgs).toBe(35);
     expect(body).toContain("$3,029,681.92");
     expect(body).toContain("$175,595.22");
   });
@@ -63,7 +70,7 @@ describe("docs/DEVPOST.md numbers", () => {
     expect(len).toBeGreaterThanOrEqual(10000);
     expect(len).toBeLessThanOrEqual(13000);
   });
-  it("names no email, phone or private person", () => {
+  it("has no email or phone number", () => {
     const clean = body.replace(/<!--[\s\S]*?-->/g, "");
     expect(clean).not.toMatch(/@|\b\d{3}[-. ]\d{3}[-. ]\d{4}\b/);
   });

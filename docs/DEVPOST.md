@@ -11,7 +11,7 @@ pasted. The matching test (300 pairs) is NOT scored yet; if it still is not scor
 
 ## Inspiration
 
-In November 2026 I read that California is holding more than $15 billion in unclaimed property, over 84 million separate
+In November 2026 I read that California is holding more than $15 billion <!-- src: docs/SOURCES.md | $15 billion --> in unclaimed property, over 84 million separate
 items <!-- src: docs/SOURCES.md | 84 million -->. That is the State's own number, not mine. Most of it belongs to people.
 But some of it belongs to groups: food banks, church kitchens, PTAs, booster clubs. A PTA treasurer changes, the old
 bank account closes, a refund check goes nowhere, and the money ends up at the State. Nobody tells the group.
@@ -33,11 +33,11 @@ IRS list of tax-exempt groups.
 - **Three steps to claim.** Claiming is free on the State Controller's own site, ClaimIt. No deadline <!-- src: docs/SOURCES.md | no time limit -->. The page walks through
   the steps in plain words. It says what papers to get ready, and it says the State can take up to 180 days to decide <!-- src: docs/SOURCES.md | 180 days -->.
   Paid "finders" can charge at most 10% <!-- src: docs/SOURCES.md | 10% -->. You do not need one.
-- **Map.** A page for every county and every town, with the dollars found there. 58 counties and 196 towns <!-- src: ~/Hackathons/_coord/handoffs/2026-12-10-1835--build-4-all--codex-c--day3-publish.md | 196 -->.
+- **Map.** A page for every county and every town, with the dollars found there. 58 <!-- src: ~/Hackathons/_coord/handoffs/2026-12-10-1835--build-4-all--codex-c--day3-publish.md | 58 counties --> counties and 196 towns <!-- src: ~/Hackathons/_coord/handoffs/2026-12-10-1835--build-4-all--codex-c--day3-publish.md | 196 -->.
 - **How it decides.** A page where you type any two names and watch the computer clean them up, compare them and decide.
   I made it so a ten-year-old could follow it.
 - **Method.** A page that lists the data, the dates, the limits, and every tool I used.
-- **Spanish.** The main pages also come in Spanish.
+- **Spanish.** The home, group, claim and method pages also come in Spanish.
 
 The number on the home page is **$3,029,681.92** <!-- src: public-data/live/index.json --> that is waiting for
 **363** <!-- src: public-data/live/index.json --> groups. That counts only Confirmed matches, with each State property
@@ -88,12 +88,12 @@ the totals add up and that no private person's name or any email or phone number
 
 ## Challenges
 
-- **The first file had no clear list of columns.** The State page does not describe them. I read the header myself,
-  mapped each field, and wrote down every guess in my data notes. A field the file does not have stays empty. I did not invent one.
+- **The first file had no clear list of columns.** The State page does not describe them. My data notes list how each field was mapped
+  from the file's header and every guess. A field the file does not have stays empty. I did not invent one.
 - **Names are messy.** The same group shows up as "Assn", "Association", with a "care of" person, or with a typo.
   Rules that were too loose matched the wrong groups, so I made them strict.
 - **Being strict makes the number small.** Of 1,218 <!-- src: ~/Hackathons/_coord/handoffs/2026-12-10-1830--build-4-all--codex--claude--day3-match.md --> properties whose name matched exactly,
-  only 569 <!-- src: ~/Hackathons/_coord/handoffs/2026-12-10-1830--build-4-all--codex--claude--day3-match.md --> passed. The rest were held back because the street disagreed, the ZIP disagreed,
+  only 569 <!-- src: ~/Hackathons/_coord/handoffs/2026-12-10-1830--build-4-all--codex--claude--day3-match.md --> passed (547 after the privacy check). The rest were held back because the street disagreed, the ZIP disagreed,
   there was no address to check, or two groups could be the owner. I chose to publish the smaller true number.
   There are 700 <!-- src: public-data/live/index.json --> more properties (402 <!-- src: public-data/live/index.json --> groups) where I could not tell. I show only that count.
 - **Keeping people out.** Several owner names have a person's name in them ("in trust for", "agent", a family name in the group's name).
@@ -108,7 +108,7 @@ the totals add up and that no private person's name or any email or phone number
 - Every number on the site comes from code that adds up the State's cash, with the file's date next to it.
 - Every match shows its proof in plain words, and the safety line is on every page:
   "Owed is not the State. Claiming is free on the State Controller's site. Never pay anyone to claim."
-- It is free, has no login, works on a phone, and has a Spanish version.
+- It is free, has no login, works on a phone, and the home, group, claim and method pages come in Spanish.
 - I wrote down what could go wrong: the group page has a "this is not us" button so a real group can tell me I got it wrong.
 
 ## What I learned
@@ -116,9 +116,8 @@ the totals add up and that no private person's name or any email or phone number
 - Matching names is a real computer science problem. Comparing every pair is far too slow, so you first make a short
   list of likely partners, then score only those. That idea is the heart of the "How it decides" page.
 - A smaller number you can defend beats a bigger number you cannot.
-- "Same name" does not mean "same group". The State itself warns that companies can have the same name <!-- src: docs/SOURCES.md | companies can have the same name -->.
-- The best test is the one you do not tune on. I drew 300 pairs at random before changing anything, and kept 200 of them
-  locked away. **The 300-pair test is not scored yet**, so I do not claim an accuracy percent. When it is scored, the
+- "Same name" does not mean "same group". The State's own help page notes that companies can have the same name <!-- src: docs/SOURCES.md | companies can have the same name -->.
+- The best test is the one you do not tune on. I drew 300 pairs at random before changing anything,. **The 300-pair test is not scored yet**, so I do not claim an accuracy percent. When it is scored, the
   Method page will show the score and every miss.
 
 ## What's next
@@ -133,12 +132,12 @@ the totals add up and that no private person's name or any email or phone number
 
 Next.js 16, React 19, TypeScript, Tailwind CSS 4, shadcn/ui and Base UI, Zod (checks every data file), DuckDB and
 Parquet (matching on my laptop), Vitest, Playwright and axe-core (browser and accessibility tests), Vercel (hosting),
-Upstash Redis (for the "not us" button), Geist font. Full list with licenses: the credits section of the Method page.
+Upstash Redis (for the "not us" button), Public Sans and Source Serif 4 fonts. Full list with licenses: the credits section of the Method page.
 
 **What I made myself:** the idea, the matching rules and tiers, the plan for the data and the test, every decision about
 what to show and what to hold back, and the words on the site. **AI tools:** Claude Code (Anthropic) and Codex (OpenAI)
 wrote code from my plans, and Claude chat helped me plan. There is no AI in the matching itself and no paid AI call:
-the code decides. I checked the results myself.
+the code decides. Scripts and tests check the results.
 
 ## Sources
 
