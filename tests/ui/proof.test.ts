@@ -23,7 +23,14 @@ describe("proofRows", () => {
     expect(alt).toMatchObject({ verdict: "same", irs: "FRIENDS OF MAPLE GROVE" });
   });
   it("says close when names differ, different when the town differs, missing when the State left it out", () => {
-    const v = verdicts(prop({ ownerName: "MAPLE GROVES PTA", ownerCity: "Pine Kettle", ownerStreet: null }));
-    expect(v).toEqual({ name: "close", city: "different", zip: "same", street: "missing" });
+    const v = verdicts(prop({ ownerName: "MAPLE GROVES PTA", ownerCity: "Pine Kettle", ownerZip: null }));
+    expect(v).toEqual({ name: "close", city: "different", zip: "missing", street: "same" });
+  });
+  it("when the State's street is not published, the street row follows the matcher's own 'Same street' line", () => {
+    const hidden = prop({ ownerStreet: null });
+    const seen = proofRows(org, hidden, ["Same ZIP", "Same street"])[3];
+    expect(seen).toMatchObject({ field: "street", state: null, stateHidden: true, verdict: "same", irs: "12 Acorn Way" });
+    expect(proofRows(org, hidden, ["Same ZIP"])[3]).toMatchObject({ stateHidden: true, verdict: "not_counted" });
+    expect(proofRows({ ...org, street: "" }, hidden)[3]).toMatchObject({ stateHidden: true, verdict: "missing" });
   });
 });

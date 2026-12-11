@@ -69,15 +69,18 @@ export function HomeMap({ counties, legend, lang }: HomeMapProps) {
           <p className="text-base text-quiet">{h.mapPick}</p>
         )}
       </div>
-      <figcaption className="flex flex-wrap items-center gap-x-3 gap-y-2 text-base text-quiet">
-        <span>{lang === "es" ? "Menos" : "Less"}</span>
-        {legend.map((fill, i) => (
-          <span key={fill} className="inline-flex items-center gap-1.5">
-            <span className="inline-block size-5 rounded" style={{ background: fill }} aria-hidden="true" />
-            {i === 0 ? (lang === "es" ? "nada" : "none") : null}
-          </span>
-        ))}
-        <span>{lang === "es" ? "Más dinero" : "More money"}</span>
+      <figcaption className="flex flex-wrap items-center gap-x-4 gap-y-2 text-base text-quiet">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="inline-block size-5 rounded" style={{ background: legend[0] }} aria-hidden="true" />
+          {lang === "es" ? "Nada" : "None"}
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span>{lang === "es" ? "Menos" : "Less"}</span>
+          {legend.slice(1).map((fill) => (
+            <span key={fill} className="inline-block size-5 rounded" style={{ background: fill }} aria-hidden="true" />
+          ))}
+          <span>{lang === "es" ? "Más dinero" : "More money"}</span>
+        </span>
       </figcaption>
     </figure>
   );

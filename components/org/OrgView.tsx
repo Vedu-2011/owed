@@ -101,7 +101,7 @@ export function OrgView({ ein, lang }: { ein: string; lang: Lang }) {
       </section>
 
       {proof ? (
-        <div className="bleed bg-paper py-12"><ProofPanel org={org} property={proof.property} lang={lang} /></div>
+        <div className="bleed bg-paper py-12"><ProofPanel org={org} property={proof.property} why={proof.match.why} lang={lang} /></div>
       ) : null}
 
       <section aria-labelledby="props-title" className="bleed space-y-8 bg-field py-12">

@@ -3,9 +3,13 @@
 import { exactNameMatch, normalize, normalizeName } from "@/engine/normalize";
 import type { Org, Property } from "@/lib/schema";
 
-export type ProofVerdict = "same" | "same_after_cleanup" | "close" | "different" | "missing";
+export type ProofVerdict = "same" | "same_after_cleanup" | "close" | "different" | "missing" | "not_counted";
 export type ProofField = "name" | "city" | "zip" | "street";
-export interface ProofRow { field: ProofField; state: string | null; irs: string | null; verdict: ProofVerdict }
+/** stateHidden: the published files leave out the State's street, so the panel can't show it. */
+export interface ProofRow { field: ProofField; state: string | null; irs: string | null; verdict: ProofVerdict; stateHidden?: boolean }
+
+/** The matcher's own line (engine/score.ts) when the two streets agree. */
+const SAME_STREET_LINE = "Same street";
 
 const blank = (v: string | null | undefined) => !v || !v.trim();
 const plainKey = (v: string) => v.normalize("NFKC").trim().toLowerCase().replace(/\s+/g, " ");
@@ -25,14 +29,22 @@ function compare(field: ProofField, state: string | null, irs: string | null, a:
   return { field, state, irs, verdict: a === b ? "same" : "different" };
 }
 
-/** One row each for name, city, ZIP and street. */
-export function proofRows(org: Org, p: Property): ProofRow[] {
+// The site never publishes the State's street, but the matcher saw it. Its "why" lines say if the streets agreed.
+function streetRow(org: Org, p: Property, why: readonly string[], a: string | null, b: string | null): ProofRow {
+  if (!blank(p.ownerStreet)) return compare("street", p.ownerStreet, org.street, a, b);
+  const irs = blank(org.street) ? null : org.street;
+  const verdict: ProofVerdict = why.includes(SAME_STREET_LINE) ? "same" : irs ? "not_counted" : "missing";
+  return { field: "street", state: null, irs, verdict, stateHidden: true };
+}
+
+/** One row each for name, city, ZIP and street. `why` = the matcher's reason lines for this property. */
+export function proofRows(org: Org, p: Property, why: readonly string[] = []): ProofRow[] {
   const s = normalize({ name: p.ownerName, city: p.ownerCity, zip: p.ownerZip, street: p.ownerStreet });
   const i = normalize({ name: org.name, city: org.city, zip: org.zip, street: org.street });
   return [
     nameRow(org, p),
     compare("city", p.ownerCity, org.city, s.city.key, i.city.key),
     compare("zip", p.ownerZip, org.zip, s.zip.key, i.zip.key),
-    compare("street", p.ownerStreet, org.street, s.street.base ?? s.street.box, i.street.base ?? i.street.box),
+    streetRow(org, p, why, s.street.base ?? s.street.box, i.street.base ?? i.street.box),
   ];
 }

@@ -12,6 +12,7 @@ export interface OrgStrings {
   fields: Record<ProofField, string>;
   verdicts: Record<ProofVerdict, string>;
   empty: string;
+  streetHidden: string;
   propertiesTitle: (n: number) => string;
   share: string;
   copied: string;
@@ -37,8 +38,10 @@ export const ORG_EN: OrgStrings = {
     close: "Close, not exact",
     different: "Not the same",
     missing: "Not in one of the records, so not compared",
+    not_counted: "The matcher did not count the street",
   },
   empty: "Not given",
+  streetHidden: "Not shown on this site",
   propertiesTitle: (n) => `What the State is holding (${ITEMS(n, "record", "records")})`,
   share: "Share this page",
   copied: "Link copied. Paste it anywhere.",
@@ -62,8 +65,10 @@ export const ORG_ES: OrgStrings = {
     close: "Parecido, no exacto",
     different: "No es igual",
     missing: "Falta en uno de los registros, así que no se comparó",
+    not_counted: "El programa no contó la calle",
   },
   empty: "No se indica",
+  streetHidden: "No se muestra en este sitio",
   propertiesTitle: (n) => `Lo que guarda el Estado (${ITEMS(n, "registro", "registros")})`,
   share: "Compartir esta página",
   copied: "Enlace copiado. Péguelo donde quiera.",

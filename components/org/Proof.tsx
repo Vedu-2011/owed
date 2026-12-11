@@ -16,14 +16,15 @@ const VERDICT_STYLE: Record<ProofVerdict, { cls: string; icon: React.ReactNode }
   close: { cls: "bg-amber-tint text-amber-ink", icon: <span aria-hidden="true" className="w-5 shrink-0 text-center font-bold">≈</span> },
   different: { cls: "bg-rose-tint text-rose-ink", icon: <X aria-hidden="true" className="size-5 shrink-0" /> },
   missing: { cls: "bg-gray-tint text-gray-ink", icon: <Minus aria-hidden="true" className="size-5 shrink-0" /> },
+  not_counted: { cls: "bg-gray-tint text-gray-ink", icon: <Minus aria-hidden="true" className="size-5 shrink-0" /> },
 };
 
 const CELL = "block px-4 py-1 md:table-cell md:py-4 md:align-top";
 const LABEL = "md:hidden block text-[15px] font-semibold text-quiet";
 
-export function ProofPanel({ org, property, lang }: { org: Org; property: Property; lang: Lang }) {
+export function ProofPanel({ org, property, why, lang }: { org: Org; property: Property; why: readonly string[]; lang: Lang }) {
   const o = ORG_STRINGS[lang];
-  const rows = proofRows(org, property);
+  const rows = proofRows(org, property, why);
   return (
     <section aria-labelledby="proof-title" className="space-y-5" data-testid="proof-panel">
       <div className="space-y-2">
@@ -45,7 +46,7 @@ export function ProofPanel({ org, property, lang }: { org: Org; property: Proper
             return (
               <tr key={r.field} className={`block py-3 md:table-row md:py-0 ${i % 2 ? "bg-paper" : ""}`} data-proof={r.field} data-verdict={r.verdict}>
                 <th scope="row" className={`${CELL} font-semibold`}>{o.fields[r.field]}</th>
-                <td className={CELL}><span className={LABEL}>{o.stateRecord}</span><span lang="en">{r.state ?? o.empty}</span></td>
+                <td className={CELL}><span className={LABEL}>{o.stateRecord}</span>{r.stateHidden ? <span>{o.streetHidden}</span> : <span lang="en">{r.state ?? o.empty}</span>}</td>
                 <td className={CELL}><span className={LABEL}>{o.irsRecord}</span><span lang="en">{r.irs ?? o.empty}</span></td>
                 <td className={`${CELL} pt-2`}>
                   <span className={`inline-flex items-start gap-2 rounded-lg px-3 py-1.5 text-base font-semibold ${style.cls}`}>{style.icon}{o.verdicts[r.verdict]}</span>
