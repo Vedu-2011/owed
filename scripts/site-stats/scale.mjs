@@ -55,6 +55,7 @@ export function scaleFromParquet(parquetPath, { duckdb = "duckdb" } = {}) {
     properties: t.properties + Number(g.properties), withCash: t.withCash + Number(g.with_cash), cents: t.cents + toCents(g.cash),
   }), { properties: 0, withCash: 0, cents: 0n });
   const shape = (t) => ({ properties: t.properties, propertiesWithCash: t.withCash, ...money(t.cents) });
+  /** @type {Record<string, ReturnType<typeof shape>>} */
   const kinds = {};
   for (const kind of [...KIND_RULES.map(([k]) => k), "other"]) kinds[kind] = shape(sum((g) => g.kind === kind));
   return { orgLooking: shape(sum(() => true)), kinds, endsLikeCompany: shape(sum((g) => g.company_ending === true)) };
