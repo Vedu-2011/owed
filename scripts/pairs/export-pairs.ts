@@ -139,7 +139,9 @@ async function main() {
   const target = join(bench, "to-label.json");
   const privateDir = join(root, "bench-private");
   const splitFile = join(privateDir, "split.json");
-  if (existsSync(splitFile)) throw new Error("A real draw already exists (bench-private/split.json). Not drawing again.");
+  if (existsSync(splitFile) && existsSync(target)) {
+    throw new Error("A real draw already exists (bench-private/split.json). Not drawing again.");
+  }
 
   const shards: SamplePair[][][] = [];
   for (let shard = 0; shard < shardCount; shard++) {
@@ -173,8 +175,12 @@ async function main() {
     const from = join(bench, name);
     if (!existsSync(from)) continue;
     if (name === "to-label.json" && JSON.parse(await readFile(from, "utf8")).madeUp !== true) {
-      throw new Error("bench/to-label.json is a real set, not practice. Not replacing it.");
+      // A real pairs file without a split file is a crashed earlier export (the split file is written last).
+      // Same seeds give the same pairs, so it is replaced, but never once someone has started labelling.
+      if (existsSync(join(bench, "labels.json"))) throw new Error("Labels already exist for the current pairs. Not replacing them.");
+      continue;
     }
+    if (name === "labels.json" && existsSync(target)) continue;
     let to = join(practice, name);
     if (existsSync(to)) to = join(practice, `${Date.now()}-${name}`);
     await rename(from, to);
@@ -186,7 +192,7 @@ async function main() {
     pairs: split.map(({ id, split: which, band, nameScore, ownerRow, ein }) => ({ id, split: which, band, nameScore, ownerRow, ein })),
   }, null, 2) + "\n", { mode: 0o600, flag: "wx" });
   await writeFile(targetTemp, JSON.stringify(file, null, 2) + "\n", { mode: 0o600, flag: "wx" });
-  // Pairs file first, split file last: the split file is what blocks a second draw, so a crash can be re-run.
+  // Pairs file first, split file last: the split file is what blocks a second draw, so a crash between the two renames can be re-run (see the guard above).
   await rename(targetTemp, target);
   await rename(splitTemp, splitFile);
   const perBand = scoreBands.map((_l, band) => split.filter((row) => row.band === band).length);
