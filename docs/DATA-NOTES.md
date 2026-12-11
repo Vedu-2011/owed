@@ -25,11 +25,11 @@ All four CSVs have this exact header, also saved privately at `$DATA_DIR/codex-b
 | Property field | Source and rule |
 |---|---|
 | `id` | `PROPERTY_ID`, a string. The same ID can appear on more than one owner row. |
-| `ownerName` | `OWNER_NAME` after whitespace cleanup and removal of explicit care-of or attention text. |
-| `ownerStreet` | First usable numbered delivery address or PO box from `OWNER_STREET_1` through `OWNER_STREET_3`. Missing or unrecognized forms become `null`. Extra address lines may contain people’s names. |
+| `ownerName` | `OWNER_NAME` after whitespace cleanup and removal of explicit care-of or attention text (`c/o`, `care of`, `attn`, `att`, `attention`, `fao`). Owners that name a trustee or other representative (trustee, executor, guardian, agent, custodian, `FBO`, `estate of`, and similar) are left out entirely, because a private person may sit behind the name. |
+| `ownerStreet` | First usable numbered delivery address or PO box from `OWNER_STREET_1` through `OWNER_STREET_3`. Only the first line of each field is read, and text after `c/o`, `care of`, `attn`, `fao` or a leading `%` is cut. Missing or unrecognized forms become `null`. Extra address lines may contain people’s names. |
 | `ownerCity` | `OWNER_CITY`, or `null` when blank or screened out. |
 | `ownerZip` | `OWNER_ZIP` preserved as text when ZIP-shaped and the country field is blank or indicates the U.S. Otherwise `null`. Leading zeros stay. |
-| `amount` | `CASH_REPORTED` in dollars as exact decimal cents. Blank, invalid, or zero cash on a recognized shares, securities, or safe-deposit record becomes `null`. Positive cash stays even on a record with shares. |
+| `amount` | `CASH_REPORTED` in dollars as exact decimal cents. Blank, invalid, or zero cash on a recognized shares, securities, or safe-deposit record becomes `null`. Positive cash stays even on a record with shares. If the owner rows of one property ID disagree on cash, or only some of them have readable cash, `amount` is `null` on every row of that property (the Dec 2 file has none). |
 | `type`, `holder` | `PROPERTY_TYPE`, `HOLDER_NAME`. Empty or screened values become empty strings per the contract. Holder care-of and attention text is removed. |
 | `reportedOn` | `null`. The file has no report date per property. |
 | `claimState` | `NUMBER_OF_PAID_CLAIMS` and `NUMBER_OF_PENDING_CLAIMS`. Positive paid count takes precedence, followed by positive pending. Two zeros become `none`. Insufficient values become `unknown`. |
@@ -43,22 +43,40 @@ The export has no claim event date. Pending and paid counts describe a snapshot.
 | Owner rows | Rows | Sum of `CASH_REPORTED` across rows |
 |---|---:|---:|
 | All | 3,898,892 | $9,356,671,120.25 |
-| Organization-looking | 284,440 | $866,536,177.64 |
-| Excluded, including person-looking and ambiguous rows | 3,614,452 | $8,490,134,942.61 |
+| Organization-looking | 283,827 | $865,312,333.47 |
+| Excluded, including person-looking and ambiguous rows | 3,615,065 | $8,491,358,786.78 |
 
 The row sums include repeated cash on shared properties. Use the distinct property totals when quoting dollars.
 
 | Distinct property IDs | IDs | `CASH_REPORTED` counted once per property |
 |---|---:|---:|
 | All | 3,364,790 | $7,696,134,910.23 |
-| At least one organization-looking owner row | 283,143 | $860,250,364.98 |
-| No organization-looking owner rows | 3,081,647 | $6,835,884,545.25 |
+| At least one organization-looking owner row | 282,544 | $859,066,495.20 |
+| No organization-looking owner rows | 3,082,246 | $6,837,068,415.03 |
 
-485,081 IDs appeared on multiple rows. Cash reported, current cash balance and both claim counts agreed across all rows sharing an ID. Of the organization-looking IDs, 18,896 also had excluded owner rows. These IDs are counted once in the group with an organization-looking row. 1,003 IDs had more than one candidate organization name. Keep those candidate rows through IRS matching and count each property ID once when adding up money. The exact sum of the separate `CURRENT_CASH_BALANCE` field was $9,549,857,915.35 across all distinct IDs. The loader uses the reported-cash field for the Property contract and for the cash breakdown above.
+485,081 IDs appeared on multiple rows. Cash reported, current cash balance and both claim counts agreed across all rows sharing an ID. Of the organization-looking IDs, 18,793 also had excluded owner rows. These IDs are counted once in the group with an organization-looking row. 990 IDs had more than one candidate organization name. Keep those candidate rows through IRS matching and count each property ID once when adding up money. The exact sum of the separate `CURRENT_CASH_BALANCE` field was $9,549,857,915.35 across all distinct IDs. The loader uses the reported-cash field for the Property contract and for the cash breakdown above.
 
 The first pass looks for whole words or phrases such as `FOUNDATION`, `FNDN`, `ASSOCIATION`, `ASSN`, `ASSOC`, `PTA`, `PTSA`, `PTO`, `BOOSTER(S)`, `MINISTRY`, `SOCIETY`, `NONPROFIT`, `COOPERATIVE`, `COUNCIL`, `COMMITTEE`, `GUILD`, `SYNAGOGUE`, `MOSQUE`, `UNIVERSITY`, `COLLEGE`, `HOSPITAL`, `FOOD BANK`, and recognizable `CHURCH` and `SCHOOL` phrases. It also accepts suffixes such as `INC`, `CORP`, `LLC`, `LLP`, `LTD`, `COMPANY` and `CO`. An ambiguous leading care-of entry is dropped. The candidate pool includes businesses and can miss charities without recognizable words. IRS matching and the matching gates come before publication or any charity total.
 
-A readback of the local Parquet counted 284,440 rows and 283,143 distinct IDs. Among the rows, 35,538 had missing street values, 19,889 had missing city values, and 10,563 had missing ZIP values. The output had no blank owner names or explicit care-of or attention markers in the checked text fields.
+A readback of the local Parquet counted 283,827 rows and 282,544 distinct IDs. Among the rows, 35,456 had missing street values, 19,847 had missing city values, and 10,540 had missing ZIP values; 6,925 had no amount. The output had no blank owner names, no `@`, no phone-shaped text and no explicit care-of or attention markers in the checked text fields, and none of the representative words in an owner name.
+
+### Loader refresh, Dec 10 2026 (review round 2 fixes)
+
+The Parquet was rebuilt from the same Dec 2 snapshot (no new download) after four review fixes: disputed cash is withheld, trustee and representative owners are screened out, street lines keep only the street, and phones are checked after whitespace is tidied. The day-1 file was copied to `_coord/_to_delete/2026-12-10/` first. Every difference from the day-1 numbers (the handoff said 3,898,892 owner rows and 284,440 organization-looking rows):
+
+| Number | Day 1 | Now | Why |
+|---|---:|---:|---|
+| Owner rows read | 3,898,892 | 3,898,892 | Same file. |
+| Organization-looking rows | 284,440 | 283,827 | 623 day-1 rows left out, 10 came back under a shorter name after a care-of cut. Net minus 613. |
+| Of the 623: representative words in the name | | 592 | `TR`/`TRS` 225, `GUARDIAN(S)` 85, `AGENT(S)` 110, `ADMINISTRATOR(S)` 49, `TRUSTEE(S)`/`TTEE(S)` 74, `FBO` 23, `ESTATE OF` 10, `EXEC` 9, other 7. |
+| Of the 623: care-of, `att` or `fao` text now cut | | 31 | 10 now appear under the cut name (8 of them are IDs that were not in the day-1 file, 2 are renamed rows); 21 no longer look like an organization. |
+| Distinct IDs with an organization-looking row | 283,143 | 282,544 | 607 IDs lost their only organization row and 8 IDs were added. 16 more IDs lost a row but keep another organization row. |
+| Organization cash across rows | $866,536,177.64 | $865,312,333.47 | Fewer rows. |
+| Organization cash, each ID once | $860,250,364.98 | $859,066,495.20 | 607 lost minus 8 added = 599 fewer IDs. |
+| Properties with disputed cash | 0 | 0 | The Dec 2 file never disagrees, so no amount was withheld on real data. The new rule is tested with made-up rows. |
+| Whole-file totals (3,364,790 IDs, $7,696,134,910.23 reported, $9,549,857,915.35 balance) | same | same | Unchanged. |
+
+The 592 representative rows are dropped on purpose: the name may hide a private person acting for a group. Some are real organizations, so the organization total can be a little low. It cannot be too high because of this fix.
 
 ## Run locally
 
