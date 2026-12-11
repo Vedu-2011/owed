@@ -1,5 +1,5 @@
 // Reads bench/results.json (written by the matching lane after the labeled test is scored). Until it exists or if it
-// does not match this shape, the page says "Being tested — results coming". Nothing here is a made-up score.
+// does not match this shape, the page says "Not scored yet". Nothing here is a made-up score.
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { z } from "zod";

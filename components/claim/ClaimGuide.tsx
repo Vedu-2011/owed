@@ -130,6 +130,11 @@ export function ClaimGuide({ t = CLAIM_EN, lang = "en" }: { t?: ClaimStrings; la
         <MainLink t={t} />
 
         <Sources t={t} />
+        {lang === "es" ? (
+          <p className="font-semibold" data-testid="safety-line-es">
+            Owed no es el Estado. Reclamar es gratis en el sitio del Contralor del Estado. Nunca le pague a nadie para reclamar.
+          </p>
+        ) : null}
       </div>
     </div>
   );

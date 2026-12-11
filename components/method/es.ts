@@ -57,7 +57,7 @@ export const METHOD_ES: MethodStrings = {
   howSteps: [
     "Se arreglan los dos nombres: letras minúsculas, sin signos, y las siglas se escriben completas (PTA pasa a ser parent teacher association).",
     "Se comparan los nombres arreglados, palabra por palabra y letra por letra, y se da una nota de 0 a 100.",
-    "Se revisa el lugar: el código postal (ZIP) y la ciudad deben coincidir. Si no coinciden, es una señal de alerta.",
+    "Se revisa el lugar: el código postal (ZIP) y la ciudad deben coincidir. Si no coinciden, es una señal de alerta. No se comparan las direcciones de calle.",
     "Se verifica que haya una sola mejor coincidencia clara, no dos grupos que se vean iguales.",
   ],
   howLink: { label: "Pruébelo usted mismo en la página How (en inglés)", href: "/how" },
@@ -86,11 +86,11 @@ export const METHOD_ES: MethodStrings = {
     "Otros estados. Solo California.",
     "Cantidades menores. Solo se usa el archivo del Estado de “$500 en adelante”.",
     "El segundo número de dinero del archivo del Estado, el “saldo en efectivo actual” (current cash balance). No encontré un significado oficial del Estado para él, así que no se muestra ni se suma. Owed muestra la cantidad que el Estado dice que se reportó.",
-    "Propiedades que ya tienen un reclamo pagado.",
+    "Propiedades que ya tienen un reclamo pagado. Owed no las cuenta en ningún total.",
   ],
   benchHeading: "La prueba honesta",
   benchIntro: `Antes de ajustar nada, se escogieron ${P.benchPairs.value} pares de nombres al azar. Una persona marca cada par: mismo grupo, grupo distinto o no se puede saber. La meta: cuando Owed dice Confirmado, acierta al menos ${P.benchTarget.value} de cada 100 veces en pares que nunca se usaron para ajustar. Se lista cada error.`,
-  benchPending: "En prueba — los resultados llegarán pronto.",
+  benchPending: "Aún sin calificar. Los pares todavía no tienen etiqueta, así que no hay ningún número que mostrar.",
   benchResult: (r) =>
     `En el conjunto ${r.set} (${r.pairs} pares, calificado el ${r.date}), Owed dijo Confirmado ${r.shown} veces y acertó ${r.right} veces: ${r.accuracy}.`,
   benchMissesHeading: "Cada error",
@@ -114,4 +114,6 @@ export const METHOD_ES: MethodStrings = {
   creditLicense: "Licencia",
   groupTitles: { Libraries: "Bibliotecas", "Services and tools": "Servicios y herramientas", Data: "Datos", "AI tools": "Herramientas de IA" },
   claimLink: { label: "Cómo reclamar el dinero de su grupo", href: "/es/claim" },
+  switchLink: { label: "Read in English", href: "/method" },
+  safetyLine: "Owed no es el Estado. Reclamar es gratis en el sitio del Contralor del Estado. Nunca le pague a nadie para reclamar.",
 };

@@ -161,6 +161,7 @@ export function MethodPage({
   return (
     <div lang={lang} className="flex flex-col gap-10 font-sans text-[17px] leading-relaxed text-[#1C2420] xl:text-[19px]">
       <header className="flex flex-col gap-4">
+        <a href={t.switchLink.href} lang={lang === "es" ? "en" : "es"} hrefLang={lang === "es" ? "en" : "es"} className={LINK}>{t.switchLink.label}</a>
         <h1 className="text-[30px] font-semibold leading-tight sm:text-4xl xl:text-5xl">{t.h1}</h1>
         <p className="max-w-prose text-lg xl:text-xl">{t.intro}</p>
       </header>
@@ -172,6 +173,7 @@ export function MethodPage({
       <List id="limits" title={t.limitsHeading} items={t.limits} />
       <CreditsList t={t} credits={credits} />
       <Link href={t.claimLink.href} className={LINK}>{t.claimLink.label}</Link>
+      {lang === "es" ? <p className="font-semibold" data-testid="safety-line-es">{t.safetyLine}</p> : null}
     </div>
   );
 }

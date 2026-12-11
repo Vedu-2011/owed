@@ -59,6 +59,8 @@ export interface MethodStrings {
   creditLicense: string;
   groupTitles: Record<string, string>;
   claimLink: Link;
+  switchLink: Link;
+  safetyLine: string;
 }
 
 export const METHOD_EN: MethodStrings = {
@@ -106,7 +108,7 @@ export const METHOD_EN: MethodStrings = {
   howSteps: [
     "Tidy both names: small letters, no punctuation, short forms spelled out (PTA becomes parent teacher association).",
     "Compare the tidy names, word by word and letter by letter, and give a score from 0 to 100.",
-    "Check the place: the ZIP code and the city must agree. A different ZIP or city is a warning sign.",
+    "Check the place: the ZIP code and the city must agree. A different ZIP or city is a warning sign. Street addresses are not compared.",
     "Make sure there is one clear best match, not two groups that look the same.",
   ],
   howLink: { label: "Try it yourself on the How page", href: "/how" },
@@ -135,11 +137,11 @@ export const METHOD_EN: MethodStrings = {
     "Other states. This is California only.",
     "Smaller amounts. Only the State's “$500 and up” file is used.",
     "The State file's second money number, “current cash balance.” I could not find an official State meaning for it, so it is not shown or added. Owed shows the amount the State says was reported.",
-    "Properties that already have a paid claim.",
+    "Properties that already have a paid claim. Owed does not count them in any total.",
   ],
   benchHeading: "The honest test",
   benchIntro: `Before tuning anything, ${P.benchPairs.value} name pairs were picked at random. A person labels each pair: same group, different group, or can't tell. The goal: when Owed says Confirmed, it is right at least ${P.benchTarget.value} times in 100 on pairs it has never been tuned on. Every miss is listed.`,
-  benchPending: "Being tested — results coming.",
+  benchPending: "Not scored yet. The pairs have not been labeled, so there is no number to show.",
   benchResult: (r) =>
     `On the ${r.set} set (${r.pairs} pairs, scored ${r.date}), Owed said Confirmed ${r.shown} times and was right ${r.right} times: ${r.accuracy}.`,
   benchMissesHeading: "Every miss",
@@ -163,4 +165,6 @@ export const METHOD_EN: MethodStrings = {
   creditLicense: "License",
   groupTitles: { Libraries: "Libraries", "Services and tools": "Services and tools", Data: "Data", "AI tools": "AI tools" },
   claimLink: { label: "How to claim your group's money", href: "/claim" },
+  switchLink: { label: "Leer en español", href: "/es/method" },
+  safetyLine: "Owed is not the State. Claiming is free on the State Controller's site. Never pay anyone to claim.",
 };

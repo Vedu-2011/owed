@@ -51,8 +51,8 @@ describe("/method facts", () => {
     }
   });
 
-  it("says 'Being tested — results coming' until bench results exist, and never shows a score then", () => {
-    expect(pageText(pages.en)).toContain("Being tested — results coming.");
+  it("says 'Not scored yet' until bench results exist, and never shows a score then", () => {
+    expect(pageText(pages.en)).toContain("Not scored yet.");
     expect(pageText(pages.en)).not.toContain("Owed said Confirmed");
     expect(pageText(pages.es)).toContain(METHOD_ES.benchPending);
   });
@@ -61,7 +61,7 @@ describe("/method facts", () => {
     const text = pageText(pages.enBench);
     expect(text).toContain("right 60 times: 98.4%");
     expect(text).toContain("Pair F-017: Owed said Confirmed; the label says different group.");
-    expect(text).not.toContain("Being tested");
+    expect(text).not.toContain("Not scored yet");
   });
 
   it("ignores a missing or broken results file", () => {
@@ -133,5 +133,22 @@ describe("Spanish parity", () => {
     expect(pages.es).toContain('lang="es"');
     expect(pages.es).toContain('lang="en"'); // the English-only credits block
     expect(CLAIM_ES.stepsLabel).not.toBe(CLAIM_EN.stepsLabel);
+  });
+
+  it("the Spanish page shows the safety line in Spanish and links to the English page (and back)", () => {
+    expect(pages.es).toContain(METHOD_ES.safetyLine);
+    expect(pages.en).not.toContain("Nunca le pague");
+    expect(pages.es).toContain('href="/method"');
+    expect(pages.en).toContain('href="/es/method"');
+  });
+
+  it("says street addresses are not compared", () => {
+    expect(pageText(pages.en)).toContain("Street addresses are not compared");
+  });
+
+  it("shows 'Not scored yet' (no number) when the bench has 0 Confirmed shown", () => {
+    const zero = renderToStaticMarkup(<MethodPage bench={{ ...bench!, confirmedShown: 0, confirmedRight: 0 }} credits={credits} />);
+    expect(pageText(zero)).toContain("Not scored yet");
+    expect(pageText(zero)).not.toMatch(/\d+(\.\d)?%/);
   });
 });
