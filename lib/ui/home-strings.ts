@@ -5,9 +5,9 @@ import type { Lang } from "@/lib/ui/strings";
 
 export interface HomeStrings {
   heroLead: (orgs: string) => string;
-  /** Plural nouns for the kinds named under the headline ("health groups", "PTAs"). */
+  /** Plural nouns for the kinds named under the headline, top kinds by dollars ("health groups", "faith groups"). */
   kindNouns: Record<KindGroup, string>;
-  heroKinds: (nouns: string[]) => string;
+  heroKinds: (nouns: string[], otherKinds: number) => string;
   halfBelow: (dollars: string) => string;
   /** started = Confirmed cash the State's file marks as having a pending claim; open = the rest of the headline. */
   claimStartedLine: (started: string, open: string) => string;
@@ -89,7 +89,7 @@ const groupsEs = (n: number) => `${n.toLocaleString("en-US")} ${n === 1 ? "grupo
 export const HOME_EN: HomeStrings = {
   heroLead: (n) => `that the State is holding for ${n} California nonprofits`,
   kindNouns: { health: "health groups", faith: "faith groups", youth: "youth groups", schools: "PTAs", food: "food banks", other: "other nonprofits" },
-  heroKinds: (nouns) => `${nouns.map((w, i) => (i === 0 ? w[0].toUpperCase() + w.slice(1) : w)).join(", ")} and more.`,
+  heroKinds: (nouns, other) => `${nouns.map((w, i) => (i === 0 ? w[0].toUpperCase() + w.slice(1) : w)).join(", ")}${other > 0 ? ` and ${other} other ${other === 1 ? "kind" : "kinds"} of groups` : ""}.`,
   halfBelow: (d) => `Half of these groups are owed less than ${d}.`,
   claimStartedLine: (d, o) => `${d} of this already has a claim started, says the State's file. ${o} has no claim yet.`,
   sortLabel: "Sort by",
@@ -179,7 +179,7 @@ export const HOME_EN: HomeStrings = {
 export const HOME_ES: HomeStrings = {
   heroLead: (n) => `que el Estado guarda para ${n} organizaciones sin fines de lucro de California`,
   kindNouns: { health: "grupos de salud", faith: "grupos de fe", youth: "grupos juveniles", schools: "PTA", food: "bancos de comida", other: "otras organizaciones" },
-  heroKinds: (nouns) => `${nouns.map((w, i) => (i === 0 ? w[0].toUpperCase() + w.slice(1) : w)).join(", ")} y más.`,
+  heroKinds: (nouns, other) => `${nouns.map((w, i) => (i === 0 ? w[0].toUpperCase() + w.slice(1) : w)).join(", ")}${other > 0 ? ` y ${other} ${other === 1 ? "otro tipo" : "otros tipos"} de grupos` : ""}.`,
   halfBelow: (d) => `A la mitad de estos grupos les deben menos de ${d}.`,
   claimStartedLine: (d, o) => `${d} de esto ya tiene un reclamo iniciado, según el archivo del Estado. ${o} todavía no tiene reclamo.`,
   sortLabel: "Ordenar por",
