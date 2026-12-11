@@ -1,0 +1,37 @@
+import { describe, expect, it } from "vitest";
+import { closeNames, parseEin, searchOrgs, type SearchDoc } from "@/lib/ui/search";
+
+// Made-up groups only.
+const orgs: SearchDoc[] = [
+  { ein: "123456789", name: "Maple Hill Parent Teacher Association", city: "Fairview", county: "Marin", altName: null },
+  { ein: "987654321", name: "Riverbend Food Pantry", city: "Oakdale", county: "Marin", altName: null },
+];
+
+describe("EIN search", () => {
+  it("reads 9 digits with or without the dash", () => {
+    expect(parseEin("12-3456789")).toBe("123456789");
+    expect(parseEin(" 123456789 ")).toBe("123456789");
+    expect(parseEin("12345678")).toBeNull();
+    expect(parseEin("maple")).toBeNull();
+  });
+  it("finds the group straight from its EIN", () => {
+    expect(searchOrgs(orgs, "12-3456789").map((o) => o.ein)).toEqual(["123456789"]);
+    expect(searchOrgs(orgs, "987654321").map((o) => o.name)).toEqual(["Riverbend Food Pantry"]);
+    expect(searchOrgs(orgs, "111111111")).toEqual([]);
+  });
+});
+
+describe("close names", () => {
+  it("main search forgives a small slip in words of 5+ letters", () => {
+    expect(searchOrgs(orgs, "Rivrbend Pantri").map((o) => o.ein)).toEqual(["987654321"]);
+    expect(searchOrgs(orgs, "Mapel")).toEqual([]); // 1 slip in 5 letters is too many for the main search
+  });
+  it("offers close names when one word matches nothing", () => {
+    expect(searchOrgs(orgs, "Riverbend Bakery")).toEqual([]);
+    expect(closeNames(orgs, "Riverbend Bakery").map((o) => o.ein)).toContain("987654321");
+  });
+  it("offers nothing for an EIN or empty text", () => {
+    expect(closeNames(orgs, "111111111")).toEqual([]);
+    expect(closeNames(orgs, "  ")).toEqual([]);
+  });
+});

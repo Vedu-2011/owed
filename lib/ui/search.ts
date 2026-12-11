@@ -41,13 +41,35 @@ const TYPO_MIN_LETTERS = 5;
 const TYPO_SHARE = 0.2;
 const forgiveTypos = (term: string): number | false => (term.length >= TYPO_MIN_LETTERS ? TYPO_SHARE : false);
 
-/** Word search over name, other name, town and county. Every typed word must match (as a word start, or with a small typo). */
+/** A typed 9-digit EIN (with or without the dash) as plain digits, or null if the text is not an EIN. */
+export function parseEin(query: string): string | null {
+  const m = /^\s*(\d{2})-?(\d{7})\s*$/.exec(query);
+  return m ? `${m[1]}${m[2]}` : null;
+}
+
+/** Word search over name, other name, town and county. Every typed word must match (as a word start, or with a small
+ * typo). A 9-digit EIN finds that group. */
 export function searchOrgs<T extends SearchDoc>(orgs: readonly T[], query: string, limit = 25): T[] {
+  const ein = parseEin(query);
+  if (ein) return orgs.filter((o) => o.ein.replace(/\D/g, "") === ein).slice(0, 1);
   const q = tidy(query);
   if (!q) return [];
   const byEin = new Map(orgs.map((o) => [o.ein, o]));
   return indexFor(orgs)
     .search(q, { combineWith: "AND", prefix: true, fuzzy: forgiveTypos, boost: { name: 3, altName: 2 } })
+    .slice(0, limit)
+    .map((r) => byEin.get(String(r.id)))
+    .filter((o): o is T => o !== undefined);
+}
+
+/** Up to `limit` names that are close to what was typed (spelling slips, a missing word). Used only when nothing matched. */
+export function closeNames<T extends SearchDoc>(orgs: readonly T[], query: string, limit = 3): T[] {
+  const q = tidy(query);
+  if (!q || parseEin(query)) return [];
+  const byEin = new Map(orgs.map((o) => [o.ein, o]));
+  return indexFor(orgs)
+    .search(q, { combineWith: "OR", prefix: true, fuzzy: (term) => (term.length >= 5 ? 0.25 : false), // short words stay exact, so "this" never fuzzes into unrelated names
+    boost: { name: 3, altName: 2 } })
     .slice(0, limit)
     .map((r) => byEin.get(String(r.id)))
     .filter((o): o is T => o !== undefined);

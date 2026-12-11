@@ -8,6 +8,7 @@ import { isAbsolute, join } from "node:path";
 import { duckRows } from "../match/duck";
 import { cantTellQuery, rowsQuery } from "./queries";
 import { buildPublicData, centsText, toCents, type JoinedRow, type PublicData } from "./build";
+import { writeSiteStats } from "./site-stats";
 import { auditResults, problemWithName } from "../../pipeline/audit/people.mjs";
 
 interface Stats {
@@ -130,6 +131,8 @@ async function main() {
   };
   // Private report (counts and cents only) so tests can reconcile published + withheld with stats.json exactly.
   await writeFile(join(root, "publish", "report.json"), JSON.stringify(report, null, 2) + "\n", { mode: 0o600 });
+  // The strip's numbers read publish/report.json, so this runs after it is written.
+  writeSiteStats(process.cwd(), root);
   console.log(JSON.stringify(report, null, 2));
 }
 

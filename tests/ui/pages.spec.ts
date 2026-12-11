@@ -144,7 +144,7 @@ test("a search with no match says that is not the same as owed nothing, and link
   await page.goto("/");
   await page.locator("form[data-ready]").waitFor();
   await page.getByRole("searchbox").fill("Zzqx Nothing Like This");
-  await expect(page.getByTestId("no-results")).toContainText("doesn't mean your group is owed nothing");
+  await expect(page.getByTestId("no-results")).toContainText("No match is not the same as owed nothing");
   await expect(page.getByRole("link", { name: "Search the State's list" })).toHaveAttribute("href", "https://claimit.ca.gov/");
 });
 
@@ -193,4 +193,19 @@ test("no hydration errors at 375px on the main pages", async ({ page }) => {
     await page.goto(path, { waitUntil: "networkidle" });
   }
   expect(errs).toEqual([]);
+});
+
+test("a misspelled search offers close names", async ({ page }) => {
+  await page.goto(`/?q=${encodeURIComponent(EX.confirmed.name.replace(/^(\w)(\w)/, "$2$1"))}`);
+  await page.locator("form[data-ready]").waitFor();
+  const box = page.getByTestId("search-results");
+  await expect(box).toBeVisible();
+  // Either the typo still finds the group, or close names are offered: never a dead end.
+  await expect(box.locator('[data-result], [data-testid="close-names"] a')).not.toHaveCount(0);
+});
+
+test("a likely-only result explains how to check it", async ({ page }) => {
+  await page.goto(`/?q=${encodeURIComponent(EX.likely.name)}`);
+  await page.locator("form[data-ready]").waitFor();
+  await expect(page.getByTestId("likely-help").getByRole("link", { name: "How to check if this is yours" })).toHaveAttribute("href", "/claim");
 });
