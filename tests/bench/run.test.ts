@@ -71,8 +71,8 @@ describe("bench scripts on a made-up data folder", () => {
   it("scores only the dev pairs by default and counts only answered ones", async () => {
     const text = (await runScore(false, dir)).join("\n");
     expect(text).toContain("DEV set · 3 of 4 pairs answered");
-    expect(text).toMatch(/Confirmed\s+1 pairs · same 1/);
-    expect(text).toMatch(/Can't tell\s+2 pairs · same 1 · different 1/);
+    expect(text).toMatch(/Confirmed\s+1 pairs · said same 1/);
+    expect(text).toMatch(/Can't tell\s+2 pairs · said same 1 · different 1/);
     // p2 is $50.50; p3's property has a paid claim, so it counts $0; frozen money (p5, p6) is never read.
     expect(text).toContain("Confirmed money in this sample (each property once): $100.00");
     expect(text).not.toMatch(/Glimmer|Loamweald|Starling|FROZEN/);
@@ -100,7 +100,7 @@ describe("bench scripts on a made-up data folder", () => {
     const full = await makeDataDir();
     const first = (await runScore(true, full)).join("\n");
     expect(first).toContain("FROZEN set · 2 of 2 pairs answered");
-    expect(first).toMatch(/Confirmed\s+1 pairs · same 1/);
+    expect(first).toMatch(/Confirmed\s+1 pairs · said same 1/);
     const saved = JSON.parse(await readFile(join(full, FROZEN_MARKER), "utf8"));
     expect(saved.result.answered).toBe(2);
     await expect(runScore(true, full)).rejects.toThrow(/already scored/);

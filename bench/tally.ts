@@ -201,9 +201,12 @@ export function parseCents(value: string | null | undefined): number {
   return match[1] ? -cents : cents;
 }
 
-function tierLine(label: string, t: TierTally): string {
-  return `  ${label.padEnd(10)} ${String(t.pairs).padStart(4)} pairs · same ${t.same} · different ${t.different} · can't tell ${t.unsure}`
-    + ` · precision ${formatPercent(t.precision)} ${formatInterval(t.interval)}`.trimEnd();
+function tierLine(label: string, t: TierTally, missed = false): string {
+  const counts = `  ${label.padEnd(10)} ${String(t.pairs).padStart(4)} pairs · said same ${t.same} · different ${t.different} · can't tell ${t.unsure}`;
+  // In Can't tell, "same" means a real match we are not showing, so the useful number is that share, not "precision".
+  return missed
+    ? `${counts} · share said same ${formatPercent(t.precision)}`
+    : `${counts} · precision ${formatPercent(t.precision)} ${formatInterval(t.interval)}`.trimEnd();
 }
 
 export function renderTally(title: string, t: Tally): string[] {
@@ -211,7 +214,7 @@ export function renderTally(title: string, t: Tally): string[] {
     title,
     tierLine("Confirmed", t.tiers.confirmed),
     tierLine("Likely", t.tiers.likely),
-    tierLine("Can't tell", t.tiers.cant_tell),
+    tierLine("Can't tell", t.tiers.cant_tell, true),
     `  "Same" pairs: ${t.sameTotal} · in Confirmed ${t.sameByTier.confirmed} · in Likely ${t.sameByTier.likely}`
       + ` · in Can't tell ${t.sameByTier.cant_tell} (${formatPercent(t.sameInCantTellShare)})`,
     `  Confirmed money in this sample (each property once): ${formatCents(t.confirmedCents)}`,
