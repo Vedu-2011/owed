@@ -96,15 +96,22 @@ export interface CountyFacts {
   noCounty: { dollars: number; orgCount: number };
 }
 
-/** Confirmed cash per county (biggest first), from the same org files as the headline, so the two always agree. */
+/**
+ * Confirmed cash per county (biggest first), from the same org files as the headline, so the two always agree.
+ * A county's group count is every group with a Confirmed record (cash or not), the same rule as the /places file,
+ * so the home page and /places show the same number for a county.
+ */
 export function countyTotals(results: readonly OrgResult[]): CountyFacts {
   const byName = new Map<string, { cents: number; orgCount: number }>();
   let noCents = 0, noOrgs = 0;
   for (const r of results) {
     const c = toCents(tierTotal(r, "confirmed"));
-    if (c <= 0) continue;
     const county = r.org.county?.trim();
-    if (!county) { noCents += c; noOrgs += 1; continue; }
+    if (!county) {
+      if (c > 0) { noCents += c; noOrgs += 1; }
+      continue;
+    }
+    if (!r.matches.some((m) => m.tier === "confirmed")) continue;
     const hit = byName.get(county) ?? { cents: 0, orgCount: 0 };
     byName.set(county, { cents: hit.cents + c, orgCount: hit.orgCount + 1 });
   }

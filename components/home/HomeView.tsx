@@ -1,6 +1,5 @@
 // The home page, English and Spanish. Every number is added up by code from the published files.
 import { Suspense } from "react";
-import { CountUp } from "@/components/home/CountUp";
 import { HeroSearch } from "@/components/home/HeroSearch";
 import { HomeMap, type MapCounty } from "@/components/home/HomeMap";
 import { RandomFind } from "@/components/home/RandomFind";
@@ -60,7 +59,8 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
             <SampleNote lang={lang} />
             <h1 id="hero-title" data-testid="headline" className="space-y-2">
               <span className="block font-heading text-6xl leading-none tracking-tight sm:text-7xl xl:text-8xl">
-                <CountUp dollars={facts.headline.dollars} />
+                {/* No count-up: a paused video frame or a screenshot must always show the real total. */}
+                <span className="tabular-nums">{formatDollars(facts.headline.dollars)}</span>
               </span>{" "}
               <span className="block max-w-xl text-2xl font-semibold leading-snug sm:text-3xl">
                 {h.heroLead(facts.headline.orgCount.toLocaleString("en-US"))}
