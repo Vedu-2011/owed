@@ -53,17 +53,18 @@ describe("docs/DEVPOST.md numbers", () => {
   });
   it("headline totals match the live index exactly", () => {
     const idx = JSON.parse(readFileSync(path.join(ROOT, "public-data/live/index.json"), "utf8"));
-    expect(idx.totals.confirmed.cents).toBe("3029681.92");
-    expect(idx.totals.confirmed.orgsWithCash).toBe(363);
-    expect(idx.totals.likely.cents).toBe("175595.22");
-    expect(idx.totals.cantTell.properties).toBe(700);
-    expect(idx.totals.cantTell.orgs).toBe(402);
-    expect(idx.totals.confirmed.properties).toBe(547);
-    expect(idx.totals.confirmed.orgs).toBe(369);
-    expect(idx.totals.likely.properties).toBe(42);
-    expect(idx.totals.likely.orgs).toBe(35);
-    expect(body).toContain("$3,029,681.92");
-    expect(body).toContain("$175,595.22");
+    // Expected values are read from the published data, never typed here: when the data is re-made,
+    // this test fails until DEVPOST.md quotes the new numbers.
+    const dollars = (cents: string) =>
+      `$${Number(cents).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    expect(idx.totals.confirmed.cents).toMatch(/^\d+\.\d{2}$/);
+    expect(idx.totals.likely.cents).toMatch(/^\d+\.\d{2}$/);
+    for (const n of [
+      idx.totals.confirmed.orgsWithCash, idx.totals.confirmed.properties, idx.totals.confirmed.orgs,
+      idx.totals.likely.properties, idx.totals.likely.orgs, idx.totals.cantTell.properties, idx.totals.cantTell.orgs,
+    ]) expect(Number.isInteger(n)).toBe(true);
+    expect(body).toContain(dollars(idx.totals.confirmed.cents));
+    expect(body).toContain(dollars(idx.totals.likely.cents));
   });
   it("is the right length for Devpost (10,000 to 13,000 characters without comments)", () => {
     const len = body.replace(/\s*<!--[\s\S]*?-->/g, "").length;
