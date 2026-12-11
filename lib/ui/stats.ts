@@ -7,6 +7,20 @@ import { isoDate } from "@/lib/schema";
 import { DATA_DIR } from "@/lib/ui/data";
 
 const count = z.number().int().nonnegative();
+const dollars = z.number().nonnegative();
+const amount = z.object({ properties: count, dollars });
+
+/**
+ * The "how big is this" block (scripts/site-stats/scale.mjs): money held under organization-looking names,
+ * the part under names that end like a company's (INC, LLC...), and what Owed proved (published Confirmed).
+ */
+export const ScaleSchema = z.object({
+  orgLooking: amount,
+  endsLikeCompany: amount,
+  proven: amount.extend({ shareOfDollarsPercent: z.string().regex(/^\d+(\.\d+)?$/) }),
+}).refine((s) => s.endsLikeCompany.dollars <= s.orgLooking.dollars && s.proven.dollars <= s.orgLooking.dollars && s.orgLooking.dollars > 0);
+export type SiteScale = z.infer<typeof ScaleSchema>;
+
 export const StatsSchema = z.object({
   fileDate: isoDate,
   irsDate: isoDate,
@@ -14,6 +28,8 @@ export const StatsSchema = z.object({
   nonprofitsChecked: count,
   pairsCompared: count,
   peoplePublished: count.nullable(),
+  // Older or sample stats files have no scale block, and a broken one must not hide the other numbers: null then.
+  scale: ScaleSchema.nullable().optional().catch(null).transform((v) => v ?? null),
 });
 export type SiteStats = z.infer<typeof StatsSchema>;
 

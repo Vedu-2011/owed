@@ -20,7 +20,7 @@ export function TellGroup({ result, lang }: { result: OrgResult; lang: Lang }) {
     facts, name: org.name, city: org.city, date: formatDate(result.fileDate, lang), url: groupUrl(t.orgBase, org.ein), maxIds: MESSAGE_IDS,
   }));
   return (
-    <section aria-labelledby="tell-title" className="space-y-5" data-testid="tell-group">
+    <section id="tell" aria-labelledby="tell-title" className="scroll-mt-32 space-y-5" data-testid="tell-group">
       <div className="space-y-2">
         <h2 id="tell-title" className="font-heading text-3xl sm:text-4xl">{w.kitTitle}</h2>
         <p className="max-w-2xl text-lg">{w.kitBody(org.name)}</p>
