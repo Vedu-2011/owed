@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CountyMap, PlaceTable } from "@/components/place/MapAndTable";
-import { readPlaces } from "@/components/place/data";
+import { readLeftOutNoCounty, readPlaces } from "@/components/place/data";
 import { SampleNote } from "@/components/sample-note";
 import { formatDate, formatDollars } from "@/lib/ui/money";
 
@@ -10,6 +10,7 @@ export default function PlacesPage() {
   const { fileDate, places } = readPlaces();
   const counties = places.filter((p) => p.kind === "county");
   const towns = places.filter((p) => p.kind === "town");
+  const leftOut = readLeftOutNoCounty();
   const total = counties.reduce((sum, c) => sum + c.confirmedDollars, 0);
   return (
     <div className="space-y-10">
@@ -20,6 +21,12 @@ export default function PlacesPage() {
           Strong matches add up to <strong className="tabular-nums text-[#0E5A3A]">{formatDollars(total)}</strong> across
           California counties, from the State Controller&apos;s file dated {formatDate(fileDate)}. Darker counties hold more.
         </p>
+        {leftOut.groups > 0 ? (
+          <p className="max-w-prose text-lg">
+            Left out: {leftOut.groups} {leftOut.groups === 1 ? "group" : "groups"} with {formatDollars(leftOut.dollars)} have no county on file, so they are
+            not on the map or in the table. They are still counted on the home page.
+          </p>
+        ) : null}
         <p className="max-w-prose text-lg">Owed is not the State. Claiming is free on the State Controller&apos;s site. Never pay anyone to claim.</p>
       </section>
       <section aria-labelledby="map-title" className="space-y-4 rounded-2xl bg-white p-5 shadow-sm sm:p-6">
