@@ -1,13 +1,78 @@
 {
-  "date": "December 10, 2026",
-  "set": "frozen",
-  "pairs": 200,
-  "confirmedShown": 13,
-  "confirmedRight": 11,
-  "context": { "agreementPercent": "95.0", "rangeLow": "57.8", "rangeHigh": "95.7", "scoredBeforeFix": true },
-  "misses": [
-    { "id": "P253", "ourTier": "confirmed", "label": "different", "note": "A university matched to a student honor society that lists the university's name. The rule was added after this test." },
-    { "id": "P275", "ourTier": "confirmed", "label": "different", "note": "Same cause as P253. The rule was added after this test." },
-    { "id": "P197", "ourTier": "likely", "label": "different", "note": "A university and its own foundation have almost the same name. Likely only means probably." }
-  ]
+  "version": 2,
+  "previous": {
+    "date": "December 10, 2026",
+    "set": "frozen",
+    "pairs": 200,
+    "confirmedShown": 13,
+    "confirmedRight": 11,
+    "context": {
+      "agreementPercent": "95.0",
+      "rangeLow": "57.8",
+      "rangeHigh": "95.7",
+      "scoredBeforeFix": true
+    },
+    "misses": [
+      {
+        "id": "P253",
+        "ourTier": "confirmed",
+        "label": "different",
+        "note": "A university matched to a student honor society that lists the university's name. The rule was added after this test."
+      },
+      {
+        "id": "P275",
+        "ourTier": "confirmed",
+        "label": "different",
+        "note": "Same cause as P253. The rule was added after this test."
+      },
+      {
+        "id": "P197",
+        "ourTier": "likely",
+        "label": "different",
+        "note": "A university and its own foundation have almost the same name. Likely only means probably."
+      }
+    ]
+  },
+  "fresh": {
+    "date": "December 10, 2026",
+    "set": "fresh",
+    "pairs": 176,
+    "confirmedTotal": 608,
+    "agreementPercent": "97.2",
+    "afterFix": true,
+    "confirmed": {
+      "shown": 150,
+      "right": 147,
+      "different": 0,
+      "cantTell": 3,
+      "percent": "100.0",
+      "strictPercent": "98.0",
+      "rangeLow": "97.5",
+      "rangeHigh": "100.0"
+    },
+    "likely": {
+      "shown": 26,
+      "right": 16,
+      "different": 2,
+      "cantTell": 8,
+      "percent": "88.9",
+      "rangeLow": "67.2",
+      "rangeHigh": "96.9"
+    },
+    "misses": [
+      {
+        "id": "F030",
+        "ourTier": "likely",
+        "label": "different",
+        "note": "Two councils of churches with almost the same name, one of them for Korean churches. Likely only means probably."
+      },
+      {
+        "id": "F172",
+        "ourTier": "likely",
+        "label": "different",
+        "note": "A college and its own foundation have almost the same name. Likely only means probably."
+      }
+    ],
+    "cantTellNote": "The 3 Confirmed pairs the reviewers could not call were each a local teacher or parent group matched to its state parent group at the same address. I did not change any rule after seeing this."
+  }
 }
