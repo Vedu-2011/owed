@@ -20,7 +20,7 @@ export function SiteFooter({ fileDate, irsDate, sample }: FooterProps) {
   const sco = formatDate(fileDate, lang);
   const irs = irsDate ? formatDate(irsDate, lang) : null;
   return (
-    <footer className="mt-auto bg-ink py-10 text-paper">
+    <footer className="print:hidden mt-auto bg-ink py-10 text-paper">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 md:px-8 lg:grid-cols-[1.3fr_1fr]">
         <div className="space-y-3">
           {es ? (

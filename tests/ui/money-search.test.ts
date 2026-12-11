@@ -64,4 +64,10 @@ describe("review fixes", () => {
     expect(searchOrgs(orgs, "Tumbleglass Elementary School PTA").map((o) => o.ein)).toEqual(["FIC-004"]);
     expect(searchOrgs(orgs, "amber acorn parent teacher student association").map((o) => o.ein)).toEqual(["FIC-009"]);
   });
+  it("forgives one typo in a long word, but not in short words", () => {
+    const orgs = readIndex().orgs;
+    expect(searchOrgs(orgs, "tumbelglass elementry")[0]?.ein).toBe("FIC-004");
+    expect(searchOrgs(orgs, "moon moht")).toEqual([]);
+    expect(searchOrgs(orgs, "zzzzzz")).toEqual([]);
+  });
 });

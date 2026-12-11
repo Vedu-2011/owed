@@ -4,10 +4,12 @@ import os from "node:os";
 import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import type { OrgKind, OrgResult, Tier } from "@/lib/schema";
-import { readAllOrgs } from "@/lib/ui/data";
+import { readPlaces } from "@/components/place/data";
+import { DATA_DIR, readAllOrgs } from "@/lib/ui/data";
 import {
-  countyTotals, findPool, groupRows, kindGroupOf, kindTotals, placeSlug, plainType, shareFacts, topGroups,
+  biggestStandsOut, countyTotals, findPool, groupRows, kindGroupOf, kindTotals, placeSlug, plainType, shareFacts, topGroups,
 } from "@/lib/ui/home-data";
+import { HOME_STRINGS } from "@/lib/ui/home-strings";
 import { homeFacts, tierTotal } from "@/lib/ui/money";
 import { readStats } from "@/lib/ui/stats";
 
@@ -96,10 +98,32 @@ describe("county totals", () => {
     expect(c.noCounty).toEqual({ dollars: 10.2, orgCount: 1 });
     expect(placeSlug("San Luis Obispo County")).toBe("san-luis-obispo-county");
   });
+  it("counts a group with only non-cash Confirmed records, like the /places file does (no dollars added)", () => {
+    const F = org("Fern Reading Circle", "other", "Moss County", [{ amount: null, tier: "confirmed" }]);
+    const G = org("Gorse Garden Club", "other", "Moss County", [{ amount: 7, tier: "likely" }]);
+    const c = countyTotals([D, F, G]);
+    expect(c.counties).toEqual([{ slug: "moss-county", name: "Moss County", dollars: 20, orgCount: 2 }]);
+  });
   it("map counties + no-county = headline", () => {
     const c = countyTotals(ALL);
     const cents = c.counties.reduce((s, x) => s + Math.round(x.dollars * 100), 0) + Math.round(c.noCounty.dollars * 100);
     expect(cents / 100).toBe(homeFacts(ALL).headline.dollars);
+  });
+});
+
+describe("biggest group line under the headline", () => {
+  it("shows only when one group is at least a fifth of the total and there are others", () => {
+    expect(biggestStandsOut(shareFacts(ALL))).toBe(true); // Bramble holds 1000 of 1130.3
+    const even = [org("Hazel One", "other", null, [{ amount: 10, tier: "confirmed" }]), org("Hazel Two", "other", null, [{ amount: 10, tier: "confirmed" }]),
+      org("Hazel Three", "other", null, [{ amount: 10, tier: "confirmed" }]), org("Hazel Four", "other", null, [{ amount: 10, tier: "confirmed" }]),
+      org("Hazel Five", "other", null, [{ amount: 10, tier: "confirmed" }]), org("Hazel Six", "other", null, [{ amount: 10, tier: "confirmed" }])];
+    expect(biggestStandsOut(shareFacts(even))).toBe(false); // each is 16.7%
+    expect(biggestStandsOut(shareFacts([A]))).toBe(false); // only one group
+    expect(biggestStandsOut(null)).toBe(false);
+  });
+  it("reads the same numbers in English and Spanish", () => {
+    expect(HOME_STRINGS.en.biggestUpTop("$1,000", "88.5", "$130", "3 groups")).toBe("One group holds $1,000 of this (88.5%). Without it, the total is $130 for 3 groups.");
+    expect(HOME_STRINGS.es.biggestUpTop("$1,000", "88.5", "$130", "3 grupos")).toBe("Un solo grupo tiene $1,000 de esto (88.5%). Sin él, el total es $130 para 3 grupos.");
   });
 });
 
@@ -131,6 +155,14 @@ describe("active data set (sample or live)", () => {
     expect(top.reduce((s, g) => s + g.dollars, 0)).toBeLessThanOrEqual(head + 0.001);
     for (let i = 1; i < top.length; i++) expect(top[i - 1].dollars).toBeGreaterThanOrEqual(top[i].dollars);
     expect(top[0]?.dollars ?? 0).toBeCloseTo(Math.max(0, ...all.map((r) => tierTotal(r, "confirmed"))), 2);
+  });
+  it.skipIf(!fs.existsSync(path.join(DATA_DIR, "places", "index.json")))("each county's dollars and group count are the same on the home page and /places", () => {
+    const home = new Map(countyTotals(all).counties.map((c) => [c.slug, c]));
+    for (const p of readPlaces().places.filter((x) => x.kind === "county")) {
+      const h = home.get(p.slug);
+      expect({ slug: p.slug, cents: Math.round((h?.dollars ?? 0) * 100), groups: h?.orgCount ?? 0 })
+        .toEqual({ slug: p.slug, cents: Math.round(p.confirmedDollars * 100), groups: p.confirmedOrgCount });
+    }
   });
   it("stats file is readable and has whole numbers", () => {
     const s = readStats();

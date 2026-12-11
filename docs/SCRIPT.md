@@ -1,11 +1,11 @@
-# SCRIPT — Owed demo video v3 (target 2:46 with pauses, hard limit 3:00; the planner asked for 2:50 at most)
+# SCRIPT — Owed demo video v4 (target 2:46 with pauses, hard limit 3:00; the planner asked for 2:50 at most)
 
 Written Dec 10, 2026 for the real judging rubric (docs/JUDGES.md). Voice: Vedhanth's own, "I" voice. Ask before using an AI voice.
 The organizer's order is the video order: PROBLEM → DEMO → TECH → IMPACT AND INCLUSION. Most criteria are judged FROM this video.
 Record on the live preview (live data on) at 1440 px wide, except the one phone moment. Every number said out loud must match the screen
 at that second. Numbers were read on Dec 10 from public-data/live (`<!-- src -->` tells where; the Devpost check is `npx vitest run tests/docs`).
 If the data is re-made, read the home page and fix the numbers. Say no private person's name; "this clinic" is fine.
-There is no pipeline picture yet (docs/video/pipeline.png does not exist), so the TECH part uses the live `/method` page.
+The TECH part shows docs/video/pipeline.png full screen, then the live `/method` page. Numbers in TECH are read from public-data/live/pipeline.json, the same file /method reads.
 
 Story: "California is holding money for nonprofits, mostly small ones." Only 5 of the 374 groups are PTAs, so never say "PTAs".
 
@@ -18,19 +18,20 @@ Story: "California is holding money for nonprofits, mostly small ones." Only 5 o
 | 1:18–1:30 | Click "See the 3 steps to claim" (`/claim`). Linger on the safety line. | "Then three steps to claim. It is free, and there is no deadline. Owed is not the State. Nobody should ever pay to claim." |
 | 1:30–1:40 | Click "Map" (`/places`), hover, click a county with money. Back to home, scroll to "Most groups are owed a small amount". **[NUMBER]** 237 of 374 under $2,000 · half under $1,311 · six groups hold 60%. | "There is a map of every county. And this chart is the honest part: 237 of the 374 groups are owed under two thousand dollars." |
 | **TECH** 1:40–1:55 | Click "How it decides" (`/how`): type two made-up names, step through clean, compare, decide. | "Here is how it decides. I type two names and watch it clean them, compare them and decide. It is plain code, not AI, and I wrote the rules down before I tested them." |
-| 1:55–2:22 | `/method`: scroll to the pipeline steps / "same answer twice" line, then the test card (11 of 13), then the limits list. **[NUMBER]** 60,528,273 pairs · about 5 minutes · 11 of 13 · 18 groups held back. | "Comparing every State row with every nonprofit would be almost seven hundred billion checks. Blocking makes a short list for each name, so it compared sixty million, in about five minutes on my laptop, and gave the same answer twice. Two blind Claude reviewers labeled 300 pairs, and my test caught a bug: a university matched to an honor-society chapter. I fixed it with a new rule. I also held back 18 groups for privacy." |
-| **IMPACT** 2:22–2:46 | Phone moment (375 px): home on a phone, headline and safety line in view. Optionally flip to `/es`. Then the end card: name, project, URL. | "That is three point two million real dollars for real groups, found from public files. It is free, with no login, and the main pages come in Spanish. The claim and group pages are about two hundred kilobytes, so they work on a cheap phone, and they pass automatic accessibility checks. I am Vedhanth, and I built it solo. Please check your group." |
+| 1:55–2:12 | Full-screen docs/video/pipeline.png (hold about 12 s), then cut to `/method` at the pipeline steps. **[NUMBER]** about 58 billion checks if every row met every group · 60,528,273 pairs · about six minutes (359 s). | "Comparing every State row with every nonprofit would be about fifty-eight billion checks. Blocking makes a short list for each name, so it compared sixty million pairs, in about six minutes on my laptop. It gave the same answer twice." |
+| 2:12–2:30 | `/method` test card (11 of 13), then the limits list. **[NUMBER]** 11 of 13 · 18 groups held back. **[NUMBER]** 147 of 150 right, 0 wrong, 3 unsure (bench/results.json v2). | "Two blind Claude reviewers labeled 300 pairs. My test caught a bug: a university matched to an honor-society chapter. I fixed it with a new rule. On 150 new random strong matches, checked blind by two AI reviewers, not a person, 147 were right, 0 wrong, 3 unsure. I also held back 18 groups for privacy." |
+| **IMPACT** 2:30–2:48 | Phone moment (375 px): home, headline and safety line. Then `/es` for 3 seconds (hold still, no scrolling). End card: name, project, URL. | "That is three point two million real dollars for real groups, found from public files. It is free, with no login, and the main pages come in Spanish. The claim and group pages are about two hundred kilobytes, so they work on a cheap phone. I am Vedhanth, and I built it solo. Please check your group." |
 
 ## Word count and timing check
-Narration is about 380 words; at about 2.5 words a second that is 2:32 of speaking. Per-row slots are tight (TECH and IMPACT rows run about 25 s of speech each), so rehearse once with a timer, and the screen stays up a few seconds past the last word. Over 2:50?
+Recount narration with `wc -w` after every edit: at about 2.5 words a second it must stay at or under 2:50 with pauses. The old dense 2:15–2:40 row is now two rows (about 18 s each). Rehearse once with a timer, and the screen stays up a few seconds past the last word. Over 2:50?
 Cut "There is a map of every county." first, then "a season of a club, or a month of a pantry". Never cut the claim steps, the safety line or the bug story.
 Recount after any edit: paste the narration column into `wc -w`.
 
 ## Number sources (a **[NUMBER]** said out loud must be in one of these)
 - 3,234,207.61 · 374 · Dec 2 / Nov 10: public-data/live/index.json  · 3,364,790 · 60,528,273: public-data/live/stats.json
 - 237 of 374 under $2,000 · half under $1,311 · six groups 60%: lib/ui/small-groups.ts on public-data/live (same as docs/DEVPOST.md)
-- "almost seven hundred billion": 3,364,790 × 204,755 = 689 billion (docs/DATA-NOTES.md, docs/ORGS-NOTES.md)
-- 11 of 13 · 300 pairs · 18 groups held back · about five minutes (313 s): docs/DATA-NOTES.md and docs/DEVPOST.md
+- "about fifty-eight billion": pairsIfAll 58,044,766,420 in public-data/live/pipeline.json (283,484 group-like rows × 204,755), the same number /method shows
+- about six minutes (359 s): public-data/live/pipeline.json run.seconds, same as /method. 11 of 13 · 300 pairs · 18 groups: docs/DATA-NOTES.md and docs/DEVPOST.md
 - "about two hundred kilobytes": gzip HTML + JS + CSS of /claim, /how, /method and /org pages (201–209 KB; the home page is 294 KB, so do not say "every page"), measured on a live build Dec 10. Fonts and images are not counted.
 - Accessibility: say only "passes automatic accessibility checks". Playwright + axe run in the gate (0 serious or critical). It is an automatic check, not a test with a real screen-reader user. Do not say more than that.
 

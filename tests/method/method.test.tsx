@@ -7,7 +7,7 @@ import { CLAIM_EN } from "@/components/claim/content";
 import { CHECKED_ON_ES } from "@/components/claim/dates";
 import { CHECKED_ON } from "@/components/claim/content";
 import { CLAIM_ES } from "@/components/claim/es";
-import { confirmedAccuracy, loadBench } from "@/components/method/bench";
+import { confirmedAccuracy, loadBench, loadFresh } from "@/components/method/bench";
 import { METHOD_EN } from "@/components/method/content";
 import { loadCredits } from "@/components/method/credits";
 import { METHOD_ES } from "@/components/method/es";
@@ -78,9 +78,59 @@ describe("/method facts", () => {
     expect(es).toContain("antes de corregir");
   });
 
+  it("the real results file also holds the new test, and the page shows both with plain wording", () => {
+    const real = path.join(root, "bench/results.json");
+    const fresh = loadFresh(real);
+    expect(fresh).toMatchObject({ pairs: 176, afterFix: true, confirmed: { shown: 150, right: 147, different: 0, cantTell: 3 }, likely: { shown: 26, right: 16, different: 2, cantTell: 8 } });
+    expect(fresh!.confirmed.right + fresh!.confirmed.different + fresh!.confirmed.cantTell).toBe(fresh!.confirmed.shown);
+    const en = pageText(renderToStaticMarkup(<MethodPage bench={loadBench(real)} fresh={fresh} credits={credits} />));
+    expect(en).toContain("New test, after the fix");
+    expect(en).toContain("Earlier test, before the fix");
+    expect(en).toContain("147 of 150 pairs were the same group (98.0%)");
+    expect(en).toContain("100.0% were right (95% range 97.5% to 100.0%)");
+    expect(en).toContain("not a random sample of all Likely");
+    expect(en).toContain("was right 11 times: 84.6%");
+    expect(en).toContain("These same pairs were not scored again");
+    expect(en).toContain("Two new blind Claude reviewers (not a person)");
+    const es = pageText(renderToStaticMarkup(<MethodPage t={METHOD_ES} lang="es" bench={loadBench(real)} fresh={fresh} credits={credits} />));
+    expect(es).toContain("Prueba nueva, después de la corrección");
+    expect(es).toContain("no una persona");
+  });
+
+  it("every number on the real two-test page appears in a cited source or the results file", () => {
+    const real = path.join(root, "bench/results.json");
+    const source = `${cited}\n${readFileSync(real, "utf8")}\n${confirmedAccuracy(loadBench(real)!)}`;
+    for (const [lang, html] of [
+      ["en", renderToStaticMarkup(<MethodPage bench={loadBench(real)} fresh={loadFresh(real)} credits={credits} />)],
+      ["es", renderToStaticMarkup(<MethodPage t={METHOD_ES} lang="es" bench={loadBench(real)} fresh={loadFresh(real)} credits={credits} />)],
+    ] as const) {
+      for (const n of numbersIn(pageText(html))) expect(source, `${n} on the ${lang} page`).toContain(n);
+    }
+  });
+
+  it("the history file bench/results-v1.json is the first test, unchanged inside results.json", () => {
+    const v1 = JSON.parse(read("bench/results-v1.json"));
+    const now = JSON.parse(read("bench/results.json"));
+    expect(now.version).toBe(2);
+    expect(now.previous).toEqual(v1);
+  });
+
+  it("shows no new-test card when the file has none, or when its counts do not add up", () => {
+    expect(loadFresh(fixture)).toBeNull();
+    expect(loadFresh(path.join(root, "package.json"))).toBeNull();
+    const broken = path.join(root, "tests/method/fixtures/bench-fresh-broken.json");
+    expect(loadFresh(broken)).toBeNull();
+    expect(loadBench(broken)).not.toBeNull();
+    // A new block that does not fit the shape must not hide the first test.
+    const badShape = path.join(root, "tests/method/fixtures/bench-fresh-badshape.json");
+    expect(loadFresh(badShape)).toBeNull();
+    expect(loadBench(badShape)).toMatchObject({ confirmedShown: 13, confirmedRight: 11 });
+  });
+
   it("ignores a missing or broken results file", () => {
     expect(loadBench(path.join(root, "tests/method/fixtures/nope.json"))).toBeNull();
     expect(loadBench(path.join(root, "package.json"))).toBeNull();
+    expect(loadFresh(path.join(root, "tests/method/fixtures/nope.json"))).toBeNull();
   });
 });
 

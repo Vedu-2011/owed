@@ -1,6 +1,7 @@
 // Round-2 wording that depends on a number: one big group vs many, and "Confirmed records".
 import { describe, expect, it } from "vitest";
 import { HOME_STRINGS } from "@/lib/ui/home-strings";
+import { STATE_TOTAL_QUOTE } from "@/lib/ui/sourced";
 
 describe("round-2 home wording", () => {
   it("says 'holds' for one big group and 'hold' for several", () => {
@@ -18,5 +19,28 @@ describe("round-2 home wording", () => {
   it("has a plain title for when small groups are not the majority", () => {
     expect(HOME_STRINGS.en.smallTitleEven).toBe("How much each group is owed");
     expect(HOME_STRINGS.es.smallTitleEven).toBe("Cuánto le deben a cada grupo");
+  });
+});
+
+describe("Spanish quote translation (judges3 #9)", () => {
+  it("gives the English quote in Spanish on /es only, with the same numbers", () => {
+    expect(HOME_STRINGS.en.quoteTranslation).toBeNull();
+    const es = HOME_STRINGS.es.quoteTranslation ?? "";
+    expect(es).toMatch(/^Traducción:/);
+    expect(STATE_TOTAL_QUOTE.text).toMatch(/\$15 billion/);
+    expect(es).toContain("15 mil millones");
+    expect(STATE_TOTAL_QUOTE.text).toMatch(/84 million/);
+    expect(es).toContain("84 millones");
+  });
+});
+
+describe("claim-started line (judges3 round 2)", () => {
+  it("says how much has no claim yet, in both languages", () => {
+    expect(HOME_STRINGS.en.claimStartedLine("$10", "$90")).toBe("$10 of this already has a claim started, says the State's file. $90 has no claim yet.");
+    expect(HOME_STRINGS.es.claimStartedLine("$10", "$90")).toContain("$90 todavía no tiene reclamo");
+  });
+  it("the hero no longer says 'Confirmed matches' twice", () => {
+    expect(HOME_STRINGS.en.heroSub.live("Dec 2")).not.toMatch(/confirmed/i);
+    expect(HOME_STRINGS.es.heroSub.live("2 dic")).not.toMatch(/confirmad/i);
   });
 });

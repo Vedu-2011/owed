@@ -1,6 +1,5 @@
 // The home page, English and Spanish. Every number is added up by code from the published files.
 import { Suspense } from "react";
-import { CountUp } from "@/components/home/CountUp";
 import { HeroSearch } from "@/components/home/HeroSearch";
 import { HomeMap, type MapCounty } from "@/components/home/HomeMap";
 import { RandomFind } from "@/components/home/RandomFind";
@@ -10,12 +9,12 @@ import { TopFinds, type TopLists } from "@/components/home/TopFinds";
 import { MAP_COUNTIES, SHADE_FILLS, readPlaces, shadeStep } from "@/components/place/data";
 import { SampleNote } from "@/components/sample-note";
 import { DATA_SOURCE, readAllOrgs, readIndex } from "@/lib/ui/data";
-import { countyTotals, findPool, groupRows, kindTotals, shareFacts, topGroups } from "@/lib/ui/home-data";
+import { biggestStandsOut, countyTotals, findPool, groupRows, kindTotals, shareFacts, topGroups } from "@/lib/ui/home-data";
 import { homeLines } from "@/lib/ui/home-lines";
 import { HOME_STRINGS, type HomeStrings } from "@/lib/ui/home-strings";
 import { formatDate, formatDollars, homeFacts } from "@/lib/ui/money";
 import {
-  amountBuckets, claimStarted, halfBelow, hasRecordDates, mostRecords, namedKinds, newestRecords, smallGroupPicks,
+  amountBuckets, claimStarted, halfBelow, hasRecordDates, mostRecords, namedKinds, newestRecords, otherKindCount, smallGroupPicks,
 } from "@/lib/ui/small-groups";
 import { readStats } from "@/lib/ui/stats";
 import { UI_STRINGS, type Lang } from "@/lib/ui/strings";
@@ -45,7 +44,9 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
   };
   const half = halfBelow(results);
   const started = claimStarted(results);
-  const kindWords = namedKinds(results).map((k) => h.kindNouns[k]);
+  const namedKindList = namedKinds(results);
+  const kindWords = namedKindList.map((k) => h.kindNouns[k]);
+  const otherKinds = otherKindCount(results, namedKindList);
   const { counties, noCounty } = countyTotals(results);
   const countyHrefs = new Set(readPlaces().places.filter((p) => p.kind === "county").map((p) => p.slug));
   const searchProps = {
@@ -60,7 +61,8 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
             <SampleNote lang={lang} />
             <h1 id="hero-title" data-testid="headline" className="space-y-2">
               <span className="block font-heading text-6xl leading-none tracking-tight sm:text-7xl xl:text-8xl">
-                <CountUp dollars={facts.headline.dollars} />
+                {/* No count-up: a paused video frame or a screenshot must always show the real total. */}
+                <span className="tabular-nums">{formatDollars(facts.headline.dollars)}</span>
               </span>{" "}
               <span className="block max-w-xl text-2xl font-semibold leading-snug sm:text-3xl">
                 {h.heroLead(facts.headline.orgCount.toLocaleString("en-US"))}
@@ -68,14 +70,19 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
             </h1>
             {kindWords.length > 0 || half !== null ? (
               <p className="max-w-xl text-xl text-paper" data-testid="hero-kinds">
-                {kindWords.length > 0 ? h.heroKinds(kindWords) : null} {half !== null ? <span data-testid="half-line">{h.halfBelow(formatDollars(half))}</span> : null}
+                {kindWords.length > 0 ? h.heroKinds(kindWords, otherKinds) : null} {half !== null ? <span data-testid="half-line">{h.halfBelow(formatDollars(half))}</span> : null}
               </p>
             ) : null}
             <p className="text-lg text-paper/85">
               {DATA_SOURCE === "sample" ? h.heroSub.practice(fileDate) : h.heroSub.live(fileDate)} {t.headlineWords}
             </p>
             <div className="space-y-1 text-base text-paper/85" data-testid="headline-lines">
-              {started.dollars > 0 && <p data-testid="claim-started-line">{h.claimStartedLine(formatDollars(started.dollars))}</p>}
+              {biggestStandsOut(share) && (
+                <p data-testid="biggest-up-top">
+                  {h.biggestUpTop(formatDollars(share.biggest.dollars), String(share.biggest.percent), formatDollars(share.withoutBiggest.dollars), h.kindGroups(share.withoutBiggest.orgCount))}
+                </p>
+              )}
+              {started.dollars > 0 && <p data-testid="claim-started-line">{h.claimStartedLine(formatDollars(started.dollars), formatDollars(facts.headline.dollars - started.dollars))}</p>}
               {lines.likely && <p data-testid="likely-line">{lines.likely}</p>}
               {lines.cantTell && <p data-testid="cant-tell-line">{lines.cantTell}</p>}
             </div>

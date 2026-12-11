@@ -18,7 +18,7 @@ import { ORG_STRINGS } from "@/lib/ui/org-strings";
 import { UI_STRINGS, type Lang, type UiStrings } from "@/lib/ui/strings";
 import { EXTRA_RECORD } from "@/lib/ui/more-records";
 import { claimStarted } from "@/lib/ui/small-groups";
-import { plainWhy } from "@/lib/ui/why-words";
+import { plainWhy, sameReasonsAs } from "@/lib/ui/why-words";
 
 const TIER_ORDER: Tier[] = ["confirmed", "likely", "cant_tell"];
 const TIER_STYLE: Record<Tier, { badge: string; icon: string }> = {
@@ -132,10 +132,10 @@ export function OrgView({ ein, lang }: { ein: string; lang: Lang }) {
                 <p className="max-w-2xl text-base text-quiet">{t.tiers[tier].note}</p>
               </div>
               <ul className="grid gap-4 lg:grid-cols-2">
-                {list.map((m) => {
+                {list.map((m, i) => {
                   const p = byId.get(m.propertyId);
                   const at = place.get(m) ?? 0;
-                  return p ? <PropertyCard key={m.propertyId} match={m} property={p} t={t} lang={lang} extra={at >= RECORDS_FIRST} firstExtra={at === RECORDS_FIRST} /> : null;
+                  return p ? <PropertyCard key={m.propertyId} match={m} property={p} t={t} lang={lang} extra={at >= RECORDS_FIRST} firstExtra={at === RECORDS_FIRST} sameWhyAs={sameReasonsAs(list, i)} /> : null;
                 })}
               </ul>
             </section>
@@ -175,9 +175,13 @@ export function OrgView({ ein, lang }: { ein: string; lang: Lang }) {
   );
 }
 
-interface PropertyCardProps { match: Match; property: Property; t: UiStrings; lang: Lang; extra: boolean; firstExtra: boolean }
+interface PropertyCardProps {
+  match: Match; property: Property; t: UiStrings; lang: Lang; extra: boolean; firstExtra: boolean;
+  /** Property ID of an earlier record in the same list with the exact same reasons, or null. */
+  sameWhyAs: string | null;
+}
 
-function PropertyCard({ match, property, t, lang, extra, firstExtra }: PropertyCardProps) {
+function PropertyCard({ match, property, t, lang, extra, firstExtra, sameWhyAs }: PropertyCardProps) {
   const o = ORG_STRINGS[lang];
   const tier = t.tiers[match.tier];
   const style = TIER_STYLE[match.tier];
@@ -199,18 +203,23 @@ function PropertyCard({ match, property, t, lang, extra, firstExtra }: PropertyC
         <dt className="font-semibold text-quiet">{t.kind}</dt>
         <dd><span lang="en">{plain}</span>{plain !== property.type ? <span className="text-quiet"> ({o.stateCode}: <span lang="en">{property.type.split(/\s*[:-]\s*/)[0]}</span>)</span> : null}</dd>
         <dt className="font-semibold text-quiet">{t.reportedBy}</dt><dd lang="en">{property.holder}</dd>
-        <dt className="font-semibold text-quiet">{t.reportedOn}</dt><dd>{property.reportedOn ? formatDate(property.reportedOn, lang) : t.notGiven}</dd>
+        {/* The State's file leaves this blank on most records; an empty row on every card is just noise. */}
+        {property.reportedOn ? <><dt className="font-semibold text-quiet">{t.reportedOn}</dt><dd>{formatDate(property.reportedOn, lang)}</dd></> : null}
         <dt className="font-semibold text-quiet">{t.recordName}</dt><dd lang="en">{property.ownerName}</dd>
         <dt className="font-semibold text-quiet">{DATA_SOURCE === "sample" ? t.propertyId.practice : t.propertyId.live}</dt>
         <dd className="tabular-nums">{property.id}</dd>
       </dl>
       {claim && <p className="rounded-lg bg-amber-tint px-3 py-2 text-amber-ink">{claim}</p>}
-      <div className="rounded-xl bg-field p-4">
-        <h4 className="text-base font-bold">{match.tier === "cant_tell" ? t.whyCant : t.whyOther}</h4>
-        <ul className="mt-1 list-disc space-y-1 pl-5 text-base">
-          {match.why.map((w) => plainWhy(w, lang)).map((w) => <li key={w.text} lang={w.lang}>{w.text}</li>)}
-        </ul>
-      </div>
+      {sameWhyAs ? (
+        <p className="rounded-xl bg-field px-4 py-3 text-base text-quiet" data-testid="same-why">{o.sameWhyAs(sameWhyAs)}</p>
+      ) : (
+        <div className="rounded-xl bg-field p-4">
+          <h4 className="text-base font-bold">{match.tier === "cant_tell" ? t.whyCant : t.whyOther}</h4>
+          <ul className="mt-1 list-disc space-y-1 pl-5 text-base">
+            {match.why.map((w) => plainWhy(w, lang)).map((w) => <li key={w.text} lang={w.lang}>{w.text}</li>)}
+          </ul>
+        </div>
+      )}
     </li>
   );
 }

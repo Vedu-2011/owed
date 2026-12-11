@@ -25,6 +25,8 @@ export interface OrgStrings {
   showAll: (n: number) => string;
   showFewer: string;
   stickyClaim: string;
+  /** Shown instead of the reasons box when a record has the exact same reasons as an earlier one on the page. */
+  sameWhyAs: (propertyId: string) => string;
 }
 
 const ITEMS = (n: number, one: string, many: string) => `${n.toLocaleString("en-US")} ${n === 1 ? one : many}`;
@@ -59,6 +61,7 @@ export const ORG_EN: OrgStrings = {
   showAll: (n) => `Show all ${ITEMS(n, "record", "records")}`,
   showFewer: "Show fewer records",
   stickyClaim: "How to claim this — free",
+  sameWhyAs: (id) => `Same reasons as record ${id} above.`,
 };
 
 export const ORG_ES: OrgStrings = {
@@ -91,6 +94,7 @@ export const ORG_ES: OrgStrings = {
   showAll: (n) => `Mostrar los ${ITEMS(n, "registro", "registros")}`,
   showFewer: "Mostrar menos registros",
   stickyClaim: "Cómo reclamarlo — gratis",
+  sameWhyAs: (id) => `Las mismas razones que el registro ${id} de arriba.`,
 };
 
 export const ORG_STRINGS: Record<Lang, OrgStrings> = { en: ORG_EN, es: ORG_ES };

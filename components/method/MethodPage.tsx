@@ -1,7 +1,10 @@
 import Link from "next/link";
-import { confirmedAccuracy, type BenchResults } from "./bench";
+import { confirmedAccuracy, type BenchResults, type FreshResults } from "./bench";
 import { METHOD_EN, type MethodStrings } from "./content";
 import type { Credits } from "./credits";
+import type { PipelineStats } from "@/lib/ui/pipeline";
+import { PipelineDiagram } from "./PipelineDiagram";
+import { pipelineStrings } from "./pipeline-strings";
 
 // Colors and spacing follow docs/design/PLAN.md (hex values until the lead adds shared tokens).
 const CARD = "rounded-2xl bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgb(28_36_32/0.06),0_4px_16px_rgb(28_36_32/0.06)]";
@@ -58,6 +61,41 @@ function Matching({ t }: { t: MethodStrings }) {
   );
 }
 
+function Pipeline({ lang, stats }: { lang: "en" | "es"; stats: PipelineStats | null }) {
+  const p = pipelineStrings(lang, stats);
+  return (
+    <Section id="pipeline" title={p.heading}>
+      <p className="max-w-prose">{p.intro}</p>
+      <figure className="flex flex-col gap-3">
+        <div className="mx-auto w-full max-w-[480px] lg:hidden" data-testid="pipeline-tall">
+          <PipelineDiagram t={p} layout="tall" />
+        </div>
+        {/* On wide screens the picture spills past the text column so its small words stay readable. */}
+        <div className="hidden overflow-hidden rounded-2xl lg:block xl:-mx-24" data-testid="pipeline-wide">
+          <PipelineDiagram t={p} layout="wide" />
+        </div>
+        <figcaption className="sr-only">
+          <ol>{p.steps.map((step) => <li key={step}>{step}</li>)}</ol>
+        </figcaption>
+      </figure>
+      {p.reconcile ? <p className="max-w-prose" data-testid="pipeline-reconcile">{p.reconcile}</p> : null}
+      {p.facts.length > 0 ? (
+        <>
+          <h3 className="mt-2 text-xl font-semibold">{p.factsHeading}</h3>
+          <ul role="list" className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            {p.facts.map((f) => (
+              <li key={f.title} className={CARD}>
+                <p className="font-semibold">{f.title}</p>
+                <p className="mt-1">{f.body}</p>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
+    </Section>
+  );
+}
+
 function Tiers({ t }: { t: MethodStrings }) {
   return (
     <Section id="tiers" title={t.tiersHeading}>
@@ -76,34 +114,58 @@ function Tiers({ t }: { t: MethodStrings }) {
   );
 }
 
-function Bench({ t, bench }: { t: MethodStrings; bench: BenchResults | null }) {
+function MissList({ t, misses }: { t: MethodStrings; misses: BenchResults["misses"] }) {
+  if (misses.length === 0) return <p>{t.benchNoMisses}</p>;
+  return (
+    <ul role="list" className="mt-2 flex flex-col gap-2">
+      {misses.map((m) => (
+        <li key={m.id}>
+          {t.benchMiss({ id: m.id, ourTier: t.tierNames[m.ourTier], label: t.labelNames[m.label] })}
+          {m.note ? <> <span lang="en">{m.note}</span></> : null}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Fresh({ t, fresh }: { t: MethodStrings; fresh: FreshResults }) {
+  const { confirmed, likely } = fresh;
+  return (
+    <div className={CARD} data-testid="fresh-test">
+      <h3 className="text-xl font-semibold">{t.freshHeading}</h3>
+      <p>{t.freshIntro({ confirmedShown: confirmed.shown, likelyShown: likely.shown, date: fresh.date, confirmedTotal: fresh.confirmedTotal })}</p>
+      <p className="font-semibold">
+        {t.freshConfirmed({ ...confirmed, low: confirmed.rangeLow, high: confirmed.rangeHigh, strict: confirmed.strictPercent })}
+      </p>
+      <p>{t.freshLikely({ ...likely, low: likely.rangeLow, high: likely.rangeHigh })}</p>
+      <p>{t.freshAgreement({ pairs: fresh.pairs, agreement: `${fresh.agreementPercent}%` })}</p>
+      {fresh.cantTellNote ? <p lang="en">{fresh.cantTellNote}</p> : null}
+      <p>{t.freshLimit}</p>
+      <h4 className="mt-2 text-lg font-semibold">{t.freshMissesHeading}</h4>
+      <MissList t={t} misses={fresh.misses} />
+    </div>
+  );
+}
+
+function Bench({ t, bench, fresh }: { t: MethodStrings; bench: BenchResults | null; fresh: FreshResults | null }) {
   const accuracy = bench ? confirmedAccuracy(bench) : null;
   return (
     <Section id="bench" title={t.benchHeading}>
       <p>{t.benchIntro}</p>
+      {fresh ? <Fresh t={t} fresh={fresh} /> : null}
       {bench === null || accuracy === null ? (
-        <p className="rounded-xl bg-[#FBEFD3] p-4 font-semibold text-[#6B4200]">{t.benchPending}</p>
+        fresh ? null : <p className="rounded-xl bg-[#FBEFD3] p-4 font-semibold text-[#6B4200]">{t.benchPending}</p>
       ) : (
-        <div className={CARD}>
+        <div className={CARD} data-testid="first-test">
+          {fresh ? <h3 className="text-xl font-semibold">{t.previousHeading}</h3> : null}
           <p className="font-semibold">
             {t.benchResult({ right: bench.confirmedRight, shown: bench.confirmedShown, accuracy, pairs: bench.pairs, date: bench.date, set: bench.set })}
           </p>
           {bench.context ? (
-            <p>{t.benchContext({ agreement: `${bench.context.agreementPercent}%`, low: `${bench.context.rangeLow}%`, high: `${bench.context.rangeHigh}%`, beforeFix: bench.context.scoredBeforeFix })}</p>
+            <p>{t.benchContext({ agreement: `${bench.context.agreementPercent}%`, low: `${bench.context.rangeLow}%`, high: `${bench.context.rangeHigh}%`, beforeFix: bench.context.scoredBeforeFix, freshAbove: fresh !== null })}</p>
           ) : null}
           <h3 className="mt-4 text-xl font-semibold">{t.benchMissesHeading}</h3>
-          {bench.misses.length === 0 ? (
-            <p>{t.benchNoMisses}</p>
-          ) : (
-            <ul role="list" className="mt-2 flex flex-col gap-2">
-              {bench.misses.map((m) => (
-                <li key={m.id}>
-                  {t.benchMiss({ id: m.id, ourTier: t.tierNames[m.ourTier], label: t.labelNames[m.label] })}
-                  {m.note ? <> <span lang="en">{m.note}</span></> : null}
-                </li>
-              ))}
-            </ul>
-          )}
+          <MissList t={t} misses={bench.misses} />
         </div>
       )}
     </Section>
@@ -154,12 +216,16 @@ export function MethodPage({
   t = METHOD_EN,
   lang = "en",
   bench,
+  fresh = null,
   credits,
+  pipeline = null,
 }: {
   t?: MethodStrings;
   lang?: string;
   bench: BenchResults | null;
+  fresh?: FreshResults | null;
   credits: Credits;
+  pipeline?: PipelineStats | null;
 }) {
   return (
     <div lang={lang} className="flex flex-col gap-10 font-sans text-[17px] leading-relaxed text-[#1C2420] xl:text-[19px]">
@@ -170,9 +236,10 @@ export function MethodPage({
       </header>
       <Files t={t} />
       <Matching t={t} />
+      <Pipeline lang={lang === "es" ? "es" : "en"} stats={pipeline} />
       <Tiers t={t} />
       <List id="not" title={t.notHeading} items={t.notItems} />
-      <Bench t={t} bench={bench} />
+      <Bench t={t} bench={bench} fresh={fresh} />
       <List id="limits" title={t.limitsHeading} items={t.limits} />
       <CreditsList t={t} credits={credits} />
       <Link href={t.claimLink.href} className={LINK}>{t.claimLink.label}</Link>

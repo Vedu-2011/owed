@@ -25,3 +25,11 @@ export function plainWhy(line: string, lang: Lang): WhyLine {
   }
   return { text: line, lang: "en" };
 }
+
+/** For the record at `index`, the property ID of the first earlier record in `list` with the exact same reasons, or null.
+ * Lets the group page show the reasons once instead of the same box on every card. */
+export function sameReasonsAs(list: readonly { propertyId: string; why: readonly string[] }[], index: number): string | null {
+  const key = JSON.stringify(list[index]?.why ?? null);
+  const earlier = list.slice(0, index).find((m) => JSON.stringify(m.why) === key);
+  return earlier ? earlier.propertyId : null;
+}

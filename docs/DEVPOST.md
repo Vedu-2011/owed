@@ -26,7 +26,7 @@ A few hundred dollars can pay for a season of a club or a month of a pantry, so 
 ## What it does
 
 Owed looks for money the State is holding for nonprofits. It checks the State's list against the IRS list of tax-exempt groups.
-I started out calling it a tool for PTAs. The data said otherwise: of the 374 groups with money, only 5 <!-- src: run: count of kind "pta" among groups with cash in public-data/live/index.json --> are PTAs. It is a mix, with kinds of group I would not have guessed.
+I started out calling it a tool for PTAs. The data said otherwise: of the 374 groups with money, only 5 <!-- src: run: count of kind "pta" among groups with cash in public-data/live/index.json --> are PTAs. 
 
 - **Search.** Type a group or a town and see what the State is holding. No result does not mean nothing is owed, and the page links to the State's own search.
 - **Group page.** Each amount is listed with its State ID, plus a plain line that says why I think it is this group.
@@ -36,8 +36,7 @@ I started out calling it a tool for PTAs. The data said otherwise: of the 374 gr
   Paid "finders" can charge at most 10% <!-- src: docs/SOURCES.md | 10% -->. You do not need one.
 - **Map.** A page for every county and town. 58 <!-- src: run: count of kind "county" in public-data/live/places/index.json --> counties and 198 <!-- src: run: count of kind "town" in public-data/live/places/index.json --> towns.
 - **How it decides.** A page where you type any two names and watch the computer clean them up, compare them and decide.
-  I made it so a ten-year-old could follow it.
-- **Method.** A page that lists the data, the dates, the limits and my tools.
+  A ten-year-old can follow it.
 - **Spanish.** The home, group, claim and method pages also come in Spanish.
 
 The number on the home page is **$3,234,207.61** <!-- src: public-data/live/index.json --> that is waiting for
@@ -74,21 +73,20 @@ groups to protect people's privacy. Those groups' money is not in the number abo
 
 **The matcher.** This is the part that is mine, and it is plain code, not AI. For each State row, the code:
 1. cleans the name (capital letters, punctuation, short forms like ASSN, FNDN, PTA/PTSA/PTO),
-2. makes a short list of possible partners so it never compares everything with everything. It compared
-   60,528,273 <!-- src: public-data/live/stats.json | 60528273 --> pairs instead of billions,
+2. makes a short list of possible partners so it never compares everything with everything. Checking every group-like row against every nonprofit would be about 58 billion <!-- src: public-data/live/pipeline.json | 58044766420 --> checks. With blocking it compared
+   60,528,273 <!-- src: public-data/live/stats.json | 60528273 --> pairs,
 3. scores how alike the names and the addresses are,
 4. sets a tier. **Confirmed** needs the cleaned names to be equal, the city to be present and the same, and no conflict
    in street or ZIP. **Likely** needs a strong name score and the same city. Everything else is "can't tell" and is not counted.
 
 Money is added up by code only, and when the code cannot tell, it says so. I wrote the rules down first and changed no rule before the test was scored.
 
-**The site.** Next.js and React, with Tailwind. Each group, town and county is a small data file made ahead of time, so pages load fast on a slow phone. A code check reads every data file before it goes on the site.
+**The site.** Next.js and React, with Tailwind. Each group, town and county is a small data file made ahead of time, so pages load fast on a slow phone.
 
 **Same answer twice.** I ran the whole match from scratch two times. The two output files were identical, row for row
-(251,091 <!-- src: ~/Hackathons/_coord/handoffs/2026-12-10-1830--build-4-all--codex--claude--day3-match.md --> rows). Each run took about five minutes
-(313 <!-- src: ~/Hackathons/_coord/handoffs/2026-12-10-1830--build-4-all--codex--claude--day3-match.md | 313 s --> seconds) on my laptop. A separate check re-scored every Confirmed (608 <!-- src: docs/DATA-NOTES.md --> ) and Likely
+(251,091 <!-- src: ~/Hackathons/_coord/handoffs/2026-12-10-1830--build-4-all--codex--claude--day3-match.md --> rows). Each run took about six minutes
+(359 <!-- src: public-data/live/pipeline.json | "seconds": 359 --> seconds) on my laptop. A separate check re-scored every Confirmed (608 <!-- src: docs/DATA-NOTES.md --> ) and Likely
 (45 <!-- src: docs/DATA-NOTES.md --> ) row and found 0 mistakes in the rules being applied.
-(The 608 and 45 are before the 18 groups were held back.)
 
 **Tests.** 437 <!-- src: run: npx vitest run (Dec 10, 2026) --> automated tests pass, including tests that read the real data files and check that
 the totals add up and that no private person's name or any email or phone number is in them.
@@ -100,46 +98,46 @@ the totals add up and that no private person's name or any email or phone number
   rule counted that as proof. It should not: the IRS file itself says that field is not proof. I made a new rule that holds those pairs back
   as "can't tell", and I did not touch any other rule. The fix moved 3 <!-- src: docs/DATA-NOTES.md | 3 Confirmed became --> properties out of Confirmed. It also let 42 <!-- src: docs/DATA-NOTES.md | 42 properties --> properties of real universities in,
   because the chapters had been blocking them. The headline went from $3,029,681.92 <!-- src: docs/DATA-NOTES.md | 3,029,681.92 --> to $3,234,207.61 <!-- src: public-data/live/index.json | 3234207.61 -->. I could not score the frozen 200 again (that is the
-  point of a frozen test), so the 84.6% below was measured before the fix. I say so on the Method page.
+  point of a frozen test), so the 84.6% below was measured before the fix.
 - **Being strict makes the number small.** Before the fix, of 1,218 <!-- src: ~/Hackathons/_coord/handoffs/2026-12-10-1830--build-4-all--codex--claude--day3-match.md --> properties whose name matched exactly,
   only 569 <!-- src: ~/Hackathons/_coord/handoffs/2026-12-10-1830--build-4-all--codex--claude--day3-match.md --> passed. The rest were held back because the street disagreed, the ZIP disagreed,
   there was no address to check, or two groups could be the owner. I chose to publish the smaller true number.
-  There are 647 <!-- src: public-data/live/index.json --> more properties (393 <!-- src: public-data/live/index.json --> groups) where I could not tell. I show only that count.
+  647 <!-- src: public-data/live/index.json --> more properties (393 <!-- src: public-data/live/index.json --> groups) are "can't tell". I show only that count.
 
 ## Accomplishments that I'm proud of
 
-- It runs on a whole state, not a demo of five groups, and it gives the same answer every time.
+- It runs on a whole state and gives the same answer every time.
 - Every match shows its proof in plain words, and the safety line is on every page:
   "Owed is not the State. Claiming is free on the State Controller's site. Never pay anyone to claim."
-- Each group page has a "this is not us" button, so a real group can tell me I got it wrong.
+- Each group page has a "this is not us" button.
 
 ## What I learned
 
-- A smaller number you can defend beats a bigger one you cannot.
 - "Same name" does not mean "same group". The State's own help page says companies can have the same name <!-- src: docs/SOURCES.md | companies can have the same name -->.
-- The best test is the one you do not tune on. I drew 300 pairs, evenly across name-score bands, before changing anything. The labels came from two separate, blind Claude reviewers, **not a person**. They agreed on 285 <!-- src: docs/DATA-NOTES.md | 285 of 300 --> of 300 pairs, and the 15 they disagreed on count as "can't tell". I scored 100 of the pairs to check my rules, and changed nothing. Then I scored the other 200 exactly once. Of the 13 Confirmed pairs in that sample, 11 were the same group and 2 were different (84.6% <!-- src: docs/DATA-NOTES.md | 84.6% -->, range 57.8%–95.7% <!-- src: docs/DATA-NOTES.md | 57.8%–95.7% -->). That is a small sample drawn evenly across score bands, so it is NOT a statewide rate and I do not quote it as one. Also, about two in three real matches were left as "can't tell", so Owed finds fewer groups than exist.
+- Test on data you did not tune on. I drew 300 pairs, evenly across name-score bands, before changing anything. Two separate, blind Claude reviewers labeled them, **not a person**. They agreed on 285 <!-- src: docs/DATA-NOTES.md | 285 of 300 --> of 300, and the 15 they split on count as "can't tell". I scored the other 200 exactly once: 11 of the 13 Confirmed pairs were right (84.6% <!-- src: docs/DATA-NOTES.md | 84.6% -->, range 57.8%–95.7% <!-- src: docs/DATA-NOTES.md | 57.8%–95.7% -->). That is a small sample, NOT a statewide rate. About two in three real matches were left as "can't tell", so Owed finds fewer groups than exist.
+
+**Accuracy after the fix:** I drew 150 new random strong (Confirmed) matches the fixed rules had never been scored on, and two AI reviewers checked them blind (not a person). 147 <!-- src: bench/results.json | "right": 147 --> were right, 0 <!-- src: bench/results.json | "different": 0 --> were wrong, and 3 <!-- src: bench/results.json | "cantTell": 3 --> were unsure. The 3 were each a local teacher or parent group matched to its state parent group at the same address. I changed no rule after seeing them. Likely did worse (16 of 26 right), so it is never added into the big number.
 
 ## What's next
 
-- Have a person check a bigger sample than 300 pairs, so the accuracy number has a tighter range.
-- Check the 18 held-back groups by hand.
-- A native-speaker check of the Spanish pages. They were written with AI help and checked only by code tests.
+- Have a person check a bigger sample than my AI reviewers did, and check the 18 held-back groups by hand.
+- A native-speaker check of the Spanish pages (AI-assisted, checked only by code tests).
 - Tell nonprofits, but only after a person re-scores the test.
 
 ## Connection to computer science
 
-The project is a computing problem: link 204,755 <!-- src: docs/ORGS-NOTES.md --> nonprofits to 3,364,790 <!-- src: docs/DATA-NOTES.md --> unclaimed properties when the only link is a messy name. Checking every pair is almost seven hundred billion comparisons. So I used blocking: make a short list of likely partners for each name and compare only those. That was 60,528,273 <!-- src: public-data/live/stats.json | 60528273 --> pairs, about five minutes on a laptop. Cleaning names, scoring how alike they are, and choosing when to trust a score are computational thinking. The code gives the same answer every time, and the "can't tell" tier means a group is never told something false. The How it decides page lets anyone watch the steps.
+The project is a computing problem: link 204,755 <!-- src: docs/ORGS-NOTES.md --> nonprofits to 3,364,790 <!-- src: docs/DATA-NOTES.md --> unclaimed properties when the only link is a messy name. Blocking (a short list of likely partners per name, instead of 58 billion <!-- src: public-data/live/pipeline.json | 58044766420 --> checks) cut it to 60,528,273 <!-- src: public-data/live/stats.json | 60528273 --> pairs. Cleaning names, scoring how alike they are, and choosing when to trust a score are computational thinking. The How it decides page lets anyone watch the steps.
 
 ## Accessibility and inclusion
 
 - **Cost.** Free. No login, no account, no ad. Claiming is free on the State's site too.
 - **Language.** The home, group, claim and method pages come in Spanish (not the other pages). A native speaker has not checked them yet.
-- **Ability.** Built with plain headings and keyboard use in mind. An automatic axe check found 0 serious or critical problems on the pages I tested. It is not a test with a real screen-reader user.
+- **Ability.** Plain headings, made for keyboard use. An automatic axe check found 0 serious or critical problems on the pages I tested. It is not a test with a real screen-reader user.
 - **Device and internet.** Phone first. The claim and group pages are about 200 <!-- src: run: gzip size of HTML + JS + CSS from a local production build, Dec 10, 2026 (claim 201 KB, how 209 KB, method 205 KB, group page 207 KB; home 294 KB) --> KB over the network (home page 294 KB; fonts and images not counted), so it loads on a slow connection.
 
 ## Which prizes it fits
 
-Grand Prize (a real problem, real dollars, a working result on a whole state) and Best Education & Social Impact (small nonprofits find money that is theirs, and the site teaches how name matching works). Not Best AI/ML: the matching is plain code on purpose.
+Grand Prize (real dollars, a working result on a whole state) and Best Education & Social Impact (small nonprofits find money that is theirs, and the site teaches how name matching works).
 
 ## Built with
 
@@ -156,12 +154,9 @@ There is no AI in the matching itself and no paid AI call: the code decides. Scr
 - State Controller, Download Unclaimed Property Records: https://sco.ca.gov/upd_download_property_records.html (file dated December 2, 2026 <!-- src: public-data/live/index.json | 2026-12-02 -->)
 - IRS, Exempt Organizations Business Master File Extract: https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf (dated November 10, 2026 <!-- src: public-data/live/index.json | 2026-11-10 -->)
 - State Controller, ClaimIt (how to claim, FAQ, investigators): https://claimit.ca.gov/app/claim/how-to-search
-- State Controller, Claim Filing Instructions: https://www.sco.ca.gov/upd_claim_property_filing_instruction.html
-- State Controller, law and regulations (February 2026): https://www.sco.ca.gov/files-upd/guide_upd_updlaw.pdf
 - Patch, "CA Has $15B In Unclaimed Property": https://patch.com/california/across-ca/ca-has-15-billion-unclaimed-property-could-some-it-be-yours (the State's number, not mine)
 - FingerLakes1, New York letters to nonprofits: https://www.fingerlakes1.com/2026/11/23/new-york-finds-10-8-million-in-unclaimed-funds-that-may-belong-to-nonprofits/
 
-**Confirmed vs Likely, in one line:** Confirmed means the cleaned names are equal and the city and street or ZIP do not
-disagree. Likely means a strong name match in the same city. Both can still be wrong, so the Claim page says to check the owner on the State's site first.
+Both tiers can still be wrong, so the Claim page says to check the owner on the State's site first.
 
 --- END OF DEVPOST TEXT ---

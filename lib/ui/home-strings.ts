@@ -5,11 +5,12 @@ import type { Lang } from "@/lib/ui/strings";
 
 export interface HomeStrings {
   heroLead: (orgs: string) => string;
-  /** Plural nouns for the kinds named under the headline ("health groups", "PTAs"). */
+  /** Plural nouns for the kinds named under the headline, top kinds by dollars ("health groups", "faith groups"). */
   kindNouns: Record<KindGroup, string>;
-  heroKinds: (nouns: string[]) => string;
+  heroKinds: (nouns: string[], otherKinds: number) => string;
   halfBelow: (dollars: string) => string;
-  claimStartedLine: (dollars: string) => string;
+  /** started = Confirmed cash the State's file marks as having a pending claim; open = the rest of the headline. */
+  claimStartedLine: (started: string, open: string) => string;
   sortLabel: string;
   sorts: { biggest: string; records: string; newest: string };
   recordsCount: (n: number) => string;
@@ -43,6 +44,8 @@ export interface HomeStrings {
   peopleNote: string;
   whyTitle: string;
   quoteWho: string;
+  /** Spanish page only: the English quote in Spanish, marked as a translation. */
+  quoteTranslation: string | null;
   quoteSource: string;
   whyBody: string;
   topTitle: string;
@@ -50,6 +53,8 @@ export interface HomeStrings {
   seeProof: string;
   seeProofFor: (name: string) => string;
   withoutBiggest: (dollars: string, groups: string) => string;
+  /** Under the headline when one group holds a big share of it. */
+  biggestUpTop: (dollars: string, percent: string, rest: string, groups: string) => string;
   findCardTitle: string;
   findButtonFirst: string;
   findButtonNext: string;
@@ -84,9 +89,13 @@ const groupsEs = (n: number) => `${n.toLocaleString("en-US")} ${n === 1 ? "grupo
 export const HOME_EN: HomeStrings = {
   heroLead: (n) => `that the State is holding for ${n} California nonprofits`,
   kindNouns: { health: "health groups", faith: "faith groups", youth: "youth groups", schools: "PTAs", food: "food banks", other: "other nonprofits" },
-  heroKinds: (nouns) => `${nouns.map((w, i) => (i === 0 ? w[0].toUpperCase() + w.slice(1) : w)).join(", ")} and more.`,
+  heroKinds: (nouns, other) => {
+    const words = nouns.map((w, i) => (i === 0 ? w[0].toUpperCase() + w.slice(1) : w));
+    if (other > 0) return `${words.join(", ")} and ${other} ${other === 1 ? "other kind" : "other kinds"} of groups.`;
+    return words.length > 1 ? `${words.slice(0, -1).join(", ")} and ${words[words.length - 1]}.` : `${words.join(", ")}.`;
+  },
   halfBelow: (d) => `Half of these groups are owed less than ${d}.`,
-  claimStartedLine: (d) => `${d} of this already has a claim started.`,
+  claimStartedLine: (d, o) => `${d} of this already has a claim started, says the State's file. ${o} has no claim yet.`,
   sortLabel: "Sort by",
   sorts: { biggest: "Biggest", records: "Most records", newest: "Newest file date" },
   recordsCount: (n) => `${n.toLocaleString("en-US")} Confirmed ${n === 1 ? "record" : "records"}`,
@@ -103,7 +112,7 @@ export const HOME_EN: HomeStrings = {
   smallCardsTitle: "A few of the small ones",
   mapTop: "The county with the most",
   heroSub: {
-    live: (d) => `Confirmed matches only. From the State Controller's file of ${d}.`,
+    live: (d) => `From the State Controller's file of ${d}.`,
     practice: (d) => `Practice data, made up for testing. File of ${d}.`,
   },
   findTitle: "Find your group",
@@ -130,6 +139,7 @@ export const HOME_EN: HomeStrings = {
   peopleNote: "Owed only shows groups. Records in a person's name are never published.",
   whyTitle: "Why this matters",
   quoteWho: "California State Controller Malia Cohen, March 2026",
+  quoteTranslation: null,
   quoteSource: "quoted by Patch",
   whyBody: "Most of that money belongs to people. Owed looks for the part that belongs to groups that serve kids and neighbors: PTAs, food banks, clinics and churches that may not know it is there.",
   topTitle: "The biggest finds",
@@ -137,6 +147,7 @@ export const HOME_EN: HomeStrings = {
   seeProof: "See the proof",
   seeProofFor: (name) => `See the proof for ${name}`,
   withoutBiggest: (d, g) => `Without that one group, the total is ${d} for ${g}.`,
+  biggestUpTop: (d, p, r, g) => `One group holds ${d} of this (${p}%). Without it, the total is ${r} for ${g}.`,
   findCardTitle: "A random find",
   findButtonFirst: "Show me a random find",
   findButtonNext: "Show me another find",
@@ -172,9 +183,13 @@ export const HOME_EN: HomeStrings = {
 export const HOME_ES: HomeStrings = {
   heroLead: (n) => `que el Estado guarda para ${n} organizaciones sin fines de lucro de California`,
   kindNouns: { health: "grupos de salud", faith: "grupos de fe", youth: "grupos juveniles", schools: "PTA", food: "bancos de comida", other: "otras organizaciones" },
-  heroKinds: (nouns) => `${nouns.map((w, i) => (i === 0 ? w[0].toUpperCase() + w.slice(1) : w)).join(", ")} y más.`,
+  heroKinds: (nouns, other) => {
+    const words = nouns.map((w, i) => (i === 0 ? w[0].toUpperCase() + w.slice(1) : w));
+    if (other > 0) return `${words.join(", ")} y ${other} ${other === 1 ? "otro tipo" : "otros tipos"} de grupos.`;
+    return words.length > 1 ? `${words.slice(0, -1).join(", ")} y ${words[words.length - 1]}.` : `${words.join(", ")}.`;
+  },
   halfBelow: (d) => `A la mitad de estos grupos les deben menos de ${d}.`,
-  claimStartedLine: (d) => `${d} de esto ya tiene un reclamo iniciado.`,
+  claimStartedLine: (d, o) => `${d} de esto ya tiene un reclamo iniciado, según el archivo del Estado. ${o} todavía no tiene reclamo.`,
   sortLabel: "Ordenar por",
   sorts: { biggest: "Más grandes", records: "Más registros", newest: "Archivo más nuevo" },
   recordsCount: (n) => `${n.toLocaleString("en-US")} ${n === 1 ? "registro confirmado" : "registros confirmados"}`,
@@ -191,7 +206,7 @@ export const HOME_ES: HomeStrings = {
   smallCardsTitle: "Algunos de los pequeños",
   mapTop: "El condado con más dinero",
   heroSub: {
-    live: (d) => `Solo coincidencias confirmadas. Del archivo del Contralor del Estado del ${d}.`,
+    live: (d) => `Del archivo del Contralor del Estado del ${d}.`,
     practice: (d) => `Datos de práctica, inventados para pruebas. Archivo del ${d}.`,
   },
   findTitle: "Busque su grupo",
@@ -218,6 +233,7 @@ export const HOME_ES: HomeStrings = {
   peopleNote: "Owed solo muestra grupos. Los registros a nombre de una persona nunca se publican.",
   whyTitle: "Por qué importa",
   quoteWho: "Malia Cohen, Contralora del Estado de California, marzo de 2026",
+  quoteTranslation: "Traducción: «más de 15 mil millones de dólares en propiedad no reclamada, que son más de 84 millones de propiedades distintas».",
   quoteSource: "citada por Patch",
   whyBody: "La mayor parte de ese dinero es de personas. Owed busca la parte que es de grupos que sirven a niños y vecinos: PTA, bancos de comida, clínicas e iglesias que quizá no saben que está ahí.",
   topTitle: "Los hallazgos más grandes",
@@ -225,6 +241,7 @@ export const HOME_ES: HomeStrings = {
   seeProof: "Ver la prueba",
   seeProofFor: (name) => `Ver la prueba de ${name}`,
   withoutBiggest: (d, g) => `Sin ese grupo, el total es ${d} para ${g}.`,
+  biggestUpTop: (d, p, r, g) => `Un solo grupo tiene ${d} de esto (${p}%). Sin él, el total es ${r} para ${g}.`,
   findCardTitle: "Un hallazgo al azar",
   findButtonFirst: "Mostrar un hallazgo al azar",
   findButtonNext: "Mostrar otro hallazgo",

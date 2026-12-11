@@ -5,7 +5,7 @@ import type { ClaimState, OrgKind, OrgResult, Tier } from "@/lib/schema";
 import { readAllOrgs } from "@/lib/ui/data";
 import { headline } from "@/lib/ui/money";
 import {
-  amountBuckets, bucketSummary, claimStarted, groupsBelow, halfBelow, hasRecordDates, mostRecords, namedKinds, newestRecords, smallGroupPicks,
+  amountBuckets, bucketSummary, claimStarted, groupsBelow, halfBelow, hasRecordDates, mostRecords, namedKinds, newestRecords, otherKindCount, smallGroupPicks,
 } from "@/lib/ui/small-groups";
 
 type P = { amount: number | null; tier?: Tier; claim?: ClaimState; date?: string };
@@ -131,13 +131,21 @@ describe("mostRecords / newestRecords / namedKinds", () => {
     expect(hasRecordDates([none, old])).toBe(true);
     expect(newestRecords([none, old, fresh]).map((g) => g.ein)).toEqual([fresh.org.ein, old.org.ein]);
   });
-  it("names the kinds with the most groups, never 'other'", () => {
+  it("names the kinds with the most dollars (not the most groups), never 'other'", () => {
     const rs = [
-      org("health", "A", [{ amount: 1 }]), org("health", "A", [{ amount: 1 }]),
-      org("pta", "A", [{ amount: 1 }]), org("other", "A", [{ amount: 1 }]), org("other", "A", [{ amount: 1 }]),
+      org("health", "A", [{ amount: 500 }]), org("health", "A", [{ amount: 1 }]),
+      org("pta", "A", [{ amount: 1 }]), org("pta", "A", [{ amount: 1 }]), org("pta", "A", [{ amount: 1 }]),
+      org("faith", "A", [{ amount: 90 }]), org("youth", "A", [{ amount: 40 }]), org("food", "A", [{ amount: 30 }]),
+      org("other", "A", [{ amount: 9000 }]),
       org("food", "A", [{ amount: 0, tier: "likely" }]),
     ];
-    expect(namedKinds(rs)).toEqual(["health", "schools"]);
+    const named = namedKinds(rs);
+    expect(named).toEqual(["health", "faith", "youth"]);
+    expect(otherKindCount(rs, named)).toBe(3); // food, schools, other
+  });
+  it("puts the biggest-dollar kind first even when it has the fewest groups", () => {
+    const rs = [org("pta", "A", [{ amount: 1 }]), org("pta", "A", [{ amount: 1 }]), org("faith", "A", [{ amount: 50 }])];
+    expect(namedKinds(rs)).toEqual(["faith", "schools"]);
   });
 });
 

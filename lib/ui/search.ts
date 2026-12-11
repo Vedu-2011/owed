@@ -12,6 +12,11 @@ const tidy = (s: string) =>
   s.normalize("NFKC").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim()
     .split(" ").map((w) => SHORT_FORMS[w] ?? w).join(" ");
 
+// Typed alone, "PTA", "PTO" or "PTSA" means "a school's parent group", so it finds all of them (a parent at a school
+// with a PTO still types "PTA"). Next to other words, the short form keeps its exact meaning ("Marblehead PTA").
+const PARENT_GROUP_ALONE = new Set(["pta", "pto", "ptsa"].map((w) => SHORT_FORMS[w]));
+const PARENT_GROUP_ANY = "parent teacher";
+
 const FIELDS = ["name", "altName", "city", "county"] as const;
 
 // One index per list of orgs, built the first time someone searches (on the server, or in the browser on the home page).
@@ -35,21 +40,29 @@ function indexFor(orgs: readonly SearchDoc[]): MiniSearch<SearchDoc> {
   return ms;
 }
 
+// A typed word of 5+ letters may be off by about 1 letter in 5 ("elementry" finds "elementary"); short words must be exact,
+// so "moon moht" or a 3-letter word never pulls in look-alikes. Exact hits still rank first.
+const TYPO_MIN_LETTERS = 5;
+const TYPO_SHARE = 0.2;
+const forgiveTypos = (term: string): number | false => (term.length >= TYPO_MIN_LETTERS ? TYPO_SHARE : false);
+
 /** A typed 9-digit EIN (with or without the dash) as plain digits, or null if the text is not an EIN. */
 export function parseEin(query: string): string | null {
   const m = /^\s*(\d{2})-?(\d{7})\s*$/.exec(query);
   return m ? `${m[1]}${m[2]}` : null;
 }
 
-/** Word search over name, other name, town and county. Every typed word must match (as a word start). A 9-digit EIN finds that group. */
+/** Word search over name, other name, town and county. Every typed word must match (as a word start, or with a small
+ * typo). A 9-digit EIN finds that group. */
 export function searchOrgs<T extends SearchDoc>(orgs: readonly T[], query: string, limit = 25): T[] {
   const ein = parseEin(query);
   if (ein) return orgs.filter((o) => o.ein.replace(/\D/g, "") === ein).slice(0, 1);
-  const q = tidy(query);
-  if (!q) return [];
+  const tidied = tidy(query);
+  if (!tidied) return [];
+  const q = PARENT_GROUP_ALONE.has(tidied) ? PARENT_GROUP_ANY : tidied;
   const byEin = new Map(orgs.map((o) => [o.ein, o]));
   return indexFor(orgs)
-    .search(q, { combineWith: "AND", prefix: true, boost: { name: 3, altName: 2 } })
+    .search(q, { combineWith: "AND", prefix: true, fuzzy: forgiveTypos, boost: { name: 3, altName: 2 } })
     .slice(0, limit)
     .map((r) => byEin.get(String(r.id)))
     .filter((o): o is T => o !== undefined);

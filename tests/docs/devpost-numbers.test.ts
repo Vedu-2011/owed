@@ -76,3 +76,28 @@ describe("docs/DEVPOST.md numbers", () => {
     expect(clean).not.toMatch(/@|\b\d{3}[-. ]\d{3}[-. ]\d{4}\b/);
   });
 });
+
+describe("docs/DEVPOST-PASTE.md", () => {
+  const paste = readFileSync(path.join(ROOT, "docs/DEVPOST-PASTE.md"), "utf8");
+  const plain = body.replace(/\s*<!--[\s\S]*?-->/g, "");
+  const nums = (t: string) => new Set(t.match(/\$?\d[\d,]*(?:\.\d+)?/g)?.map((n) => n.replace(/[$,]/g, "")) ?? []);
+  it("stays under 13,000 characters", () => {
+    expect(paste.length).toBeLessThan(13000);
+  });
+  it("has a tagline of 60 characters or fewer", () => {
+    const tag = paste.match(/## Field: Tagline[^\n]*\n(.+)\n/)?.[1] ?? "";
+    expect(tag.length).toBeGreaterThan(0);
+    expect(tag.length).toBeLessThanOrEqual(60);
+  });
+  it("only quotes numbers that are also in DEVPOST.md", () => {
+    const known = nums(plain);
+    const preface = paste.split("## Field: Project name")[0];
+    const extra = [...nums(paste.replace(preface, ""))].filter((n) => !known.has(n) && !["3", "60", "5", "00", "01"].includes(n));
+    expect(extra).toEqual([]);
+  });
+  it("keeps the real numbers and no src comments", () => {
+    expect(paste).toContain("147");
+    expect(paste).not.toContain("<!--");
+    expect(paste).not.toMatch(/@/);
+  });
+});

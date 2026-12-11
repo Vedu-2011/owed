@@ -24,9 +24,14 @@ describe("homeMetaText", () => {
     const en = homeMetaText(rs, "en");
     expect(en.title).toBe("Owed — money the State is holding for 3 California nonprofits");
     expect(en.description).toBe(
-      "$2,400 for 3 California nonprofits. Health groups, PTAs and more. Half of these groups are owed less than $301. Find your group and claim it for free on the State's site.",
+      "$2,400 for 3 California nonprofits. PTAs and health groups. Half of these groups are owed less than $301. Find your group and claim it for free on the State's site.",
     );
     expect(homeMetaText(rs, "es").title).toContain("3 organizaciones sin fines de lucro de California");
+  });
+  it("says 'other kinds of groups' when more kinds remain, in both languages", () => {
+    const many = [org("health", 500), org("faith", 400), org("youth", 300), org("food", 200), org("pta", 100)];
+    expect(homeMetaText(many, "en").description).toContain("Health groups, faith groups, youth groups and 2 other kinds of groups.");
+    expect(homeMetaText(many, "es").description).toContain("y 2 otros tipos de grupos.");
   });
   it("falls back to plain words with no money", () => {
     expect(homeMetaText([], "en").description).not.toMatch(/\$/);

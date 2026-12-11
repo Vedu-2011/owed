@@ -136,11 +136,16 @@ export function newestRecords(results: readonly OrgResult[], n = 10): GroupRow[]
     .slice(0, n);
 }
 
-/** Kinds that have Confirmed money, most groups first, without "other" (used to name a few kinds in the hero). */
-export function namedKinds(results: readonly OrgResult[], n = 4): KindGroup[] {
+/** Kinds that have Confirmed money, biggest dollars first, without "other" (used to name a few kinds in the hero). */
+export function namedKinds(results: readonly OrgResult[], n = 3): KindGroup[] {
   return [...kindTotals(results)]
-    .filter((k) => k.orgCount > 0 && k.group !== "other")
-    .sort((a, b) => b.orgCount - a.orgCount || b.dollars - a.dollars)
+    .filter((k) => k.orgCount > 0 && k.dollars > 0 && k.group !== "other")
+    .sort((a, b) => toCents(b.dollars) - toCents(a.dollars) || b.orgCount - a.orgCount)
     .slice(0, n)
     .map((k) => k.group);
+}
+
+/** How many kinds with Confirmed money are not named in the hero line ("and N other kinds of groups"). */
+export function otherKindCount(results: readonly OrgResult[], named: readonly KindGroup[]): number {
+  return kindTotals(results).filter((k) => k.orgCount > 0 && k.dollars > 0 && !named.includes(k.group)).length;
 }

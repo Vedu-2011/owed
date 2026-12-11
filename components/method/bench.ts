@@ -32,16 +32,65 @@ export const BenchResults = z.object({
 });
 export type BenchResults = z.infer<typeof BenchResults>;
 
-/** Returns null when the file is missing or does not match the shape. */
-export function loadBench(file: string = BENCH_PATH): BenchResults | null {
+// strictPercent = right out of everything shown (can't-tell counts as not right); percent = right out of the pairs that were called.
+const Counts = z.object({
+  strictPercent: z.string().min(1),
+  shown: z.number().int().nonnegative(),
+  right: z.number().int().nonnegative(),
+  different: z.number().int().nonnegative(),
+  cantTell: z.number().int().nonnegative(),
+  percent: z.string().min(1),
+  rangeLow: z.string().min(1),
+  rangeHigh: z.string().min(1),
+});
+
+/** The newer test: pairs drawn at random from the final match, after the fix. Percents are copied by hand from the scoring script output (bench/score-fresh.ts); loadFresh checks the counts add up. */
+export const FreshResults = z.object({
+  date: z.string().min(1),
+  set: z.string().min(1),
+  pairs: z.number().int().positive(),
+  confirmedTotal: z.number().int().positive(),
+  agreementPercent: z.string().min(1),
+  afterFix: z.boolean(),
+  confirmed: Counts,
+  likely: Counts,
+  misses: z.array(Miss),
+  cantTellNote: z.string().optional(),
+});
+export type FreshResults = z.infer<typeof FreshResults>;
+
+// "previous" and "fresh" are read separately, so a broken new block never hides the first test (or the other way round).
+const BenchFile = z.object({ version: z.literal(2), previous: z.unknown(), fresh: z.unknown().optional() });
+
+const countsAddUp = (c: z.infer<typeof Counts>) => c.right + c.different + c.cantTell === c.shown;
+
+function readJson(file: string): unknown {
   if (!existsSync(file)) return null;
   try {
-    const parsed = BenchResults.safeParse(JSON.parse(readFileSync(file, "utf8")));
-    if (!parsed.success || parsed.data.confirmedRight > parsed.data.confirmedShown) return null;
-    return parsed.data;
+    return JSON.parse(readFileSync(file, "utf8"));
   } catch {
     return null;
   }
+}
+
+/** The first test (before the fix). Reads the old flat shape or the version-2 file's "previous" part. Null when missing or broken. */
+export function loadBench(file: string = BENCH_PATH): BenchResults | null {
+  const raw = readJson(file);
+  const wrapper = BenchFile.safeParse(raw);
+  const old = BenchResults.safeParse(wrapper.success ? wrapper.data.previous : raw);
+  if (!old.success || old.data.confirmedRight > old.data.confirmedShown) return null;
+  return old.data;
+}
+
+/** The new test (after the fix). Null when the file has none, it does not fit the shape, or its counts do not add up. */
+export function loadFresh(file: string = BENCH_PATH): FreshResults | null {
+  const wrapper = BenchFile.safeParse(readJson(file));
+  if (!wrapper.success) return null;
+  const parsed = FreshResults.safeParse(wrapper.data.fresh);
+  if (!parsed.success) return null;
+  const { confirmed, likely, pairs } = parsed.data;
+  if (!countsAddUp(confirmed) || !countsAddUp(likely) || confirmed.shown + likely.shown !== pairs) return null;
+  return parsed.data;
 }
 
 /** Share of Confirmed matches that were right, with one decimal. Null when none were shown. */

@@ -44,7 +44,15 @@ export interface MethodStrings {
   benchIntro: string;
   benchPending: string;
   benchResult: (r: { right: number; shown: number; accuracy: string; pairs: number; date: string; set: string }) => string;
-  benchContext: (c: { agreement: string; low: string; high: string; beforeFix: boolean }) => string;
+  benchContext: (c: { agreement: string; low: string; high: string; beforeFix: boolean; freshAbove: boolean }) => string;
+  freshHeading: string;
+  freshIntro: (f: { confirmedShown: number; likelyShown: number; date: string; confirmedTotal: number }) => string;
+  freshConfirmed: (c: { shown: number; right: number; different: number; cantTell: number; percent: string; low: string; high: string; strict: string }) => string;
+  freshLikely: (c: { shown: number; right: number; different: number; cantTell: number; percent: string; low: string; high: string }) => string;
+  freshAgreement: (f: { pairs: number; agreement: string }) => string;
+  freshLimit: string;
+  freshMissesHeading: string;
+  previousHeading: string;
   benchMissesHeading: string;
   benchNoMisses: string;
   benchMiss: (m: { id: string; ourTier: string; label: string }) => string;
@@ -146,7 +154,15 @@ export const METHOD_EN: MethodStrings = {
   benchResult: (r) =>
     `On the ${r.set} set (${r.pairs} pairs, scored ${r.date}), Owed said Confirmed ${r.shown} times and was right ${r.right} times: ${r.accuracy}.`,
   benchContext: (c) =>
-    `Across all 300 pairs the two reviewers agreed on ${c.agreement}; when they disagreed, the pair counts as can't tell. Because only a few pairs were Confirmed, the 95% range for the Confirmed rate is ${c.low} to ${c.high}. These pairs were picked evenly across name-score bands, so this is not a statewide rate. It is below the goal above, and the misses are listed below.${c.beforeFix ? " This score was taken before a fix to how a school's name on a student club's record is matched. The test was not run again." : ""}`,
+    `Across all 300 pairs the two reviewers agreed on ${c.agreement}; when they disagreed, the pair counts as can't tell. Because only a few pairs were Confirmed, the 95% range for the Confirmed rate is ${c.low} to ${c.high}. These pairs were picked evenly across name-score bands, so this is not a statewide rate. It is below the goal above, and the misses are listed below.${c.beforeFix ? ` This score was taken before a fix to how a school's name on a student club's record is matched. ${c.freshAbove ? "These same pairs were not scored again; the new test above uses new pairs." : "The test was not run again."}` : ""}`,
+  freshHeading: "New test, after the fix",
+  freshIntro: (f) => `After the fix I made a second test on the final match. ${f.confirmedShown} of the ${f.confirmedTotal} Confirmed properties at the time were drawn at random with a fixed seed (written down before any label), none from the first test. Only ${f.likelyShown} Likely properties were left to draw, because the rest were already in the first test, so that group is small and not a random sample of all Likely. Two new blind Claude reviewers (not a person) labeled each pair. Scored once on ${f.date}, and I changed no rule afterward.`,
+  freshConfirmed: (c) => `Confirmed: ${c.right} of ${c.shown} pairs were the same group (${c.strict}%). ${c.different} were a different group, and the reviewers could not call ${c.cantTell}. Counting only the pairs they could call, ${c.percent}% were right (95% range ${c.low}% to ${c.high}%).`,
+  freshLikely: (c) => `Likely: ${c.shown} pairs. ${c.right} were the same group, ${c.different} a different group, and ${c.cantTell} could not be called. Counting only the pairs they could call, ${c.percent}% were right (95% range ${c.low}% to ${c.high}%). Likely only means probably.`,
+  freshAgreement: (f) => `The two reviewers agreed on ${f.agreement} of the ${f.pairs} pairs; when they disagreed, the pair counts as can't tell.`,
+  freshLimit: "The reviewers read names, city and ZIP only, and both are AI, so they may share blind spots. A person's check would be better. This is a random sample of Confirmed properties, but it is still a sample, not a check of every match.",
+  freshMissesHeading: "Misses in the new test",
+  previousHeading: "Earlier test, before the fix",
   benchMissesHeading: "Every miss",
   benchNoMisses: "No misses.",
   benchMiss: (m) => `Pair ${m.id}: Owed said ${m.ourTier}; the label says ${m.label}.`,

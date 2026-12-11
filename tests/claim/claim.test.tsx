@@ -25,6 +25,12 @@ describe("/claim page", () => {
     for (const item of NEEDS) expect(text).toContain(item);
   });
 
+  it("offers a printable checklist with a tick box for each thing you need (judges3 #10)", () => {
+    expect(html).toContain('data-testid="print-checklist"');
+    expect(text).toContain("Print this checklist");
+    expect(html.match(/☐/g)).toHaveLength(STEPS.length + NEEDS.length);
+  });
+
   it("links to the State's own claim site", () => {
     expect(hrefs).toContain("https://claimit.ca.gov/");
   });
