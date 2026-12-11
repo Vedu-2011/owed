@@ -89,7 +89,7 @@ test("keyboard only: home → search → group → claim, focus is visible", asy
 
 test("Spanish path: home → search → group → claim stays in Spanish", async ({ page }) => {
   await page.goto("/es");
-  await expect(page.locator("html")).toHaveAttribute("lang", /./);
+  await expect(page.locator("main [lang=es]").first()).toBeVisible();
   await page.getByRole("searchbox").fill("moon moth");
   await page.getByRole("button", { name: "Buscar" }).click();
   await page.getByRole("link", { name: /Moon Moth PTA/ }).click();
