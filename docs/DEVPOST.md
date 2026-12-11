@@ -55,7 +55,7 @@ It is shown on the group's page with the word "likely" and is never added into t
 - Half of the groups are owed less than $1,311 <!-- src: run: 187th of 374 sorted Confirmed amounts = 1310.66, so half are under $1,311; public-data/live/index.json | 1310.66 -->.
 - 237 <!-- src: run: count of groups under $2,000 in public-data/live/index.json --> of the 374 groups are owed less than $2,000.
 - But six groups are owed $50,000 or more, and together they hold 60 <!-- src: run: share of dollars held by the groups at $50,000 or more (bucket top in lib/ui/small-groups.ts) -->% of the dollars.
-- The biggest single group is one hospital with $1,544,006.13 <!-- src: public-data/live/index.json | 1544006.13 -->, about 48 <!-- src: run: 1544006.13 / 3234207.61 = 47.7% -->% of the total, mostly commissions. Without it the total is $1,690,201.48 <!-- src: run: 3234207.61 - 1544006.13 --> for 373 groups.
+- The biggest single group is one hospital with $1,544,006.13 <!-- src: public-data/live/index.json | 1544006.13 -->, about 48 <!-- src: run: 1544006.13 / 3234207.61 = 47.7% -->% of the total, mostly one kind of property. Without it the total is $1,690,201.48 <!-- src: run: 3234207.61 - 1544006.13 --> for 373 groups.
 - $654,912.05 <!-- src: run: sum of Confirmed cash on properties whose claimState is "pending" in public-data/live/orgs --> of the total (about 20%) is on properties where a claim has already been started, across 43 <!-- src: run: count of groups with a pending claim in public-data/live/orgs --> groups. It is still counted, because the State still holds it.
 
 The map page adds up to about $295,000 less than the home page, because 40 <!-- src: run: count of groups with cash and no county in public-data/live/index.json --> groups have no county on file. They are on the home page and in search, but not on a county.
@@ -133,9 +133,9 @@ The project is a computing problem: link 204,755 <!-- src: docs/ORGS-NOTES.md --
 ## Accessibility and inclusion
 
 - **Cost.** Free. No login, no account, no ad. Claiming is free on the State's site too.
-- **Language.** The home, group, claim and method pages come in Spanish. A native speaker has not checked them yet.
-- **Ability.** Built for a keyboard and a screen reader. An automatic axe check found 0 serious or critical problems on the pages I tested. It is not a test with a real screen-reader user.
-- **Device and internet.** Phone first. A page is about 200 <!-- src: run: gzip size of HTML + JS + CSS from a local production build, Dec 10, 2026 (claim 201 KB, how 209 KB, method 205 KB, group page 207 KB; home 294 KB) --> KB over the network (fonts and images not counted), so it loads on a slow connection.
+- **Language.** The home, group, claim and method pages come in Spanish (not the other pages). A native speaker has not checked them yet.
+- **Ability.** Built with plain headings and keyboard use in mind. An automatic axe check found 0 serious or critical problems on the pages I tested. It is not a test with a real screen-reader user.
+- **Device and internet.** Phone first. The claim and group pages are about 200 <!-- src: run: gzip size of HTML + JS + CSS from a local production build, Dec 10, 2026 (claim 201 KB, how 209 KB, method 205 KB, group page 207 KB; home 294 KB) --> KB over the network (home page 294 KB; fonts and images not counted), so it loads on a slow connection.
 
 ## Which prizes it fits
 
