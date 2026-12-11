@@ -35,6 +35,7 @@ for (const pg of PAGES) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(pg.path);
       await expect(page.getByRole("contentinfo").getByTestId("safety-line")).toHaveText(SAFETY);
+      await expect(page.locator("html")).toHaveAttribute("lang", pg.es ? "es" : "en");
       if (pg.es) await expect(page.getByTestId("safety-line-es")).toContainText("Nunca le pague");
       if (pg.es) await expect(page.getByRole("contentinfo").getByTestId("safety-line-es-footer")).toContainText("Nunca le pague");
       const axe = await new AxeBuilder({ page }).analyze();
@@ -160,4 +161,14 @@ test("home shows top finds, a random find that changes, the map and kinds", asyn
   await expect(page.getByTestId("county-map")).toBeVisible();
   await expect(page.getByTestId("top-counties").locator("li").first()).toBeVisible();
   await expect(page.getByTestId("kind-bars").locator("li")).toHaveCount(6);
+});
+
+test("switching language in the header changes <html lang> both ways", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await page.getByRole("banner").getByRole("link", { name: "Español" }).click();
+  await expect(page).toHaveURL(/\/es$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "es");
+  await page.getByRole("banner").getByRole("link", { name: "English" }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });
