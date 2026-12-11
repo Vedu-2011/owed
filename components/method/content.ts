@@ -117,7 +117,7 @@ export const METHOD_EN: MethodStrings = {
     {
       name: "Confirmed",
       line: "The tidy names match exactly, the ZIP code matches, the city matches, and there is one clear best match.",
-      counts: "Counted in Owed's total.",
+      counts: "Counted in the headline: strong matches we checked by name and town.",
     },
     {
       name: "Likely",

@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { LangBar } from "@/components/home/LangBar";
 import { SampleNote } from "@/components/sample-note";
 import { DATA_SOURCE, readAllOrgs, readIndex } from "@/lib/ui/data";
-import { formatDate, formatDollars, headline } from "@/lib/ui/money";
+import { formatDate, formatDollars, homeFacts } from "@/lib/ui/money";
 import { searchOrgs } from "@/lib/ui/search";
 import { UI_STRINGS, type Lang, type UiStrings } from "@/lib/ui/strings";
 
@@ -12,7 +12,9 @@ type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 export function HomeView({ searchParams, lang }: { searchParams: SearchParams; lang: Lang }) {
   const t = UI_STRINGS[lang];
   const index = readIndex();
-  const { dollars, orgCount } = headline(readAllOrgs());
+  const facts = homeFacts(readAllOrgs());
+  const { dollars, orgCount } = facts.headline;
+  const groups = (n: number) => (lang === "es" ? `${n.toLocaleString("en-US")} ${n === 1 ? "grupo" : "grupos"}` : `${n.toLocaleString("en-US")} ${n === 1 ? "group" : "groups"}`);
   const fileDate = formatDate(index.fileDate, lang);
 
   return (
@@ -27,6 +29,18 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
         <p className="text-lg text-quiet max-w-prose">
           {DATA_SOURCE === "sample" ? t.practiceFileBefore : t.liveBefore} <span className="font-semibold">{fileDate}</span>.
         </p>
+        <div className="space-y-1 text-lg max-w-prose" data-testid="headline-lines">
+          <p>{t.headlineWords}</p>
+          {facts.biggest && (
+            <p data-testid="biggest-line">{t.biggestLine(formatDollars(facts.biggest.dollars), facts.biggest.percent.toLocaleString("en-US"))}</p>
+          )}
+          {facts.likely.dollars > 0 && (
+            <p className="text-quiet" data-testid="likely-line">{t.likelyLine(formatDollars(facts.likely.dollars), groups(facts.likely.orgCount))}</p>
+          )}
+          {facts.cantTell.dollars > 0 && (
+            <p className="text-quiet" data-testid="cant-tell-line">{t.cantTellLine(formatDollars(facts.cantTell.dollars), groups(facts.cantTell.orgCount))}</p>
+          )}
+        </div>
       </section>
 
       <section aria-labelledby="search-title" className="space-y-4 rounded-2xl bg-white p-5 shadow-[0_1px_2px_rgb(28_36_32/.06),0_4px_16px_rgb(28_36_32/.06)] sm:p-6">

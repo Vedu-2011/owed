@@ -30,6 +30,36 @@ export function headline(results: OrgResult[]): Headline {
   return { dollars: cents / 100, orgCount };
 }
 
+export interface HomeFacts {
+  headline: Headline;
+  /** The one group holding the most Confirmed dollars, and its share of the headline (0–100, one decimal). */
+  biggest: { dollars: number; percent: number } | null;
+  likely: { dollars: number; orgCount: number };
+  cantTell: { dollars: number; orgCount: number };
+}
+
+function tierSum(results: OrgResult[], tier: Tier): { cents: number; orgCount: number; maxCents: number } {
+  let cents = 0, orgCount = 0, maxCents = 0;
+  for (const r of results) {
+    const c = toCents(tierTotal(r, tier));
+    if (c > 0) { cents += c; orgCount += 1; maxCents = Math.max(maxCents, c); }
+  }
+  return { cents, orgCount, maxCents };
+}
+
+/** Every number on the home page's honest-headline lines, added up by code from the org files. */
+export function homeFacts(results: OrgResult[]): HomeFacts {
+  const sure = tierSum(results, "confirmed");
+  const likely = tierSum(results, "likely");
+  const cant = tierSum(results, "cant_tell");
+  return {
+    headline: { dollars: sure.cents / 100, orgCount: sure.orgCount },
+    biggest: sure.cents > 0 ? { dollars: sure.maxCents / 100, percent: Math.round((sure.maxCents / sure.cents) * 1000) / 10 } : null,
+    likely: { dollars: likely.cents / 100, orgCount: likely.orgCount },
+    cantTell: { dollars: cant.cents / 100, orgCount: cant.orgCount },
+  };
+}
+
 export function formatDollars(dollars: number, opts: { cents?: boolean } = {}): string {
   return dollars.toLocaleString("en-US", {
     style: "currency", currency: "USD",
