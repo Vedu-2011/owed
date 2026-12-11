@@ -164,3 +164,44 @@ Counting the 3 Confirmed can't-tell pairs as misses, Confirmed is 147 of 150 = 9
 Classifying the "different" pairs (no names here): there are NO "different" Confirmed pairs, so nothing to classify. The 2 "different" Likely pairs are (c) truly ambiguous near-twins: two councils of churches with almost the same name, and a college with its own foundation. "Likely" only claims "probably". The 3 Confirmed pairs the reviewers could not call (one said same, one said can't tell) were each a local teacher or parent group matched to its state parent group at the same address. That is a pattern to watch, not a proven error, and no rule was changed for it (tuning on this set would spoil it).
 
 Plain reading: on 150 random Confirmed properties (about a quarter of the 608), no reviewer pair found a wrong match. That is evidence, not proof: reviewers read only names, city and ZIP, both are AI and may share blind spots, and the 3 can't-tell pairs sit at the edge. It checks how often Confirmed is right; it does not measure how many real matches Owed misses (the first test said about two in three "same" pairs were left as Can't tell). The old 11 of 13 stays on /method as history, marked "before the fix". /method shows both (`bench/results.json` version 2: `previous` = the first test, `fresh` = this one; `bench/results-v1.json` is the unchanged copy of the first file).
+
+## Scale numbers (job GG, Dec 11 2026) — public-data/live/stats.json → `scale`
+Computed by code (`scripts/site-stats/scale.mjs`, run by `scripts/site-stats/build.mjs`, which the publisher runs after every publish)
+from `DATA_DIR/parquet/controller_orgs.parquet` — the loader's output **before any matching**. Counts and dollars only; no name, no row.
+Source file date: 2026-12-02 (State Controller).
+
+| What | Properties | Reported cash |
+|---|---|---|
+| Owner name looks like an organization (passed the loader's filter) | 282,353 (275,438 with a cash amount) | $858,473,524.94 |
+| …sorted as school / PTA / booster | 4,369 | $12,234,715.34 |
+| …sorted as church / faith group | 1,501 | $3,779,126.19 |
+| …sorted as food bank | 31 | $107,753.39 |
+| …everything else org-looking | 276,452 | $842,351,930.02 |
+| …name ends like a company (INC, LLC, CORP…) | 260,186 | $792,402,612.74 |
+| **Proven by Owed** (Confirmed, published, matched to a specific IRS nonprofit) | 586 | $3,234,207.61 (0.38% of the org-looking dollars) |
+
+Plain sentence for the site: "Owed has proven $3,234,207.61 of the $858,473,524.94 held in organization-looking names so far."
+
+**Rules (exact):**
+- "Organization-looking" = the loader's own filter (`pipeline/load/controller.ts`): the owner name has a nonprofit-type word
+  (FOUNDATION, ASSOCIATION, PTA, BOOSTERS, MINISTRY, SOCIETY, COUNCIL, CHURCH OF…, SCHOOL…, etc.) **or** ends with INC/LLC/CORP/CO…,
+  and is not a trustee/executor/care-of style owner. **It includes ordinary companies, not only nonprofits.** About 92% of the dollars
+  are in names that end like a company. So $858M is NOT "money owed to charities" — it is the pool Owed searches.
+- A property is counted once, however many owner rows it has. Its cash is the property's reported cash (securities-only
+  properties have no cash number: counted, $0). Disputed-cash properties are withheld by the loader (no amount).
+- Kinds are mutually exclusive; the first rule that any owner row of the property hits wins, in this order. Upper-cased name, whole words:
+  1. school: PTA, PTSA, PTO, BOOSTER(S), SCHOOL(S), ACADEMY, UNIVERSITY, COLLEGE, PARENT-TEACHER
+  2. church: CHURCH, CHURCHES, MINISTRY/MINISTRIES, SYNAGOGUE, MOSQUE, PARISH, DIOCESE, CONGREGATION
+  3. food bank: FOOD BANK, FOODBANK, FOOD PANTRY/PANTRIES, SOUP KITCHEN, MEALS ON WHEELS
+  4. other: everything else
+  Rough sort by words only: "school" can include a private company with SCHOOL in its name (e.g. a tutoring business) and a school
+  district; "church" misses faith groups with no such word. "Ends like a company" overlaps the kinds.
+- "Proven" = the published Confirmed total in `public-data/live/index.json` (`totals.confirmed`), the same number as the home headline.
+  It is the cash on properties matched at Confirmed tier to a specific IRS nonprofit. Likely and "can't tell" are not counted as proven.
+  The share is exact (basis points from cents), rounded to 2 decimals.
+- Caveat for anyone quoting it: the Confirmed number is small next to the pool on purpose. Most org-looking owners are
+  companies Owed does not try to prove, and most nonprofit names have no strong enough match to publish.
+- The older `codex-b/controller-summary.json` ($860,250,364.98 / 283,143 properties) is from the first loader run (Dec 5). The loader
+  was tightened on Dec 10 (trustee/representative owners left out, disputed cash withheld), so these numbers come from the
+  current parquet instead. A test fixture with made-up names covers the math (`tests/publish/scale.test.ts`).
+- Re-run after any republish: `node scripts/site-stats/build.mjs` (the publisher does it by itself).

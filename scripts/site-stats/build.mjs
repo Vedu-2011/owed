@@ -2,6 +2,7 @@
 // Live numbers are copied by code from the private run files in DATA_DIR (never typed):
 //   codex-b/controller-summary.json → properties in the State's file
 //   match/stats.json                → IRS rows checked, name pairs compared, file dates
+//   parquet/controller_orgs.parquet → the "scale" numbers (scale.mjs; counts and dollars only, no names)
 //   publish/report.json             → the people check passed (so 0 private people are published)
 // scripts/publish/ belongs to the publish lane. If it ever writes its own stats.json, this script leaves it alone.
 //
@@ -10,6 +11,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { buildScale } from "./scale.mjs";
 
 const MARK = "scripts/site-stats";
 const root = process.cwd();
@@ -40,6 +42,8 @@ function liveStats() {
     pairsCompared: wholeNumber(match.pairs, "pairs"),
     // Only when the publisher's people check passed; otherwise the home page hides this number.
     peoplePublished: report.people?.ok === true ? 0 : null,
+    // Aggregates only: dollars held under organization-looking names, and how much of it Owed has proven (Confirmed).
+    scale: buildScale(path.join(dataDir, "parquet", "controller_orgs.parquet"), index.totals.confirmed),
   };
 }
 
