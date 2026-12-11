@@ -215,6 +215,46 @@ describe.runIf(haveDuckDB || process.env.REQUIRE_CONTROLLER_DUCKDB === "1")("Duc
     ]);
   });
 
+  it("cuts name and holder at a trailing % or a new line, and keeps a % inside a word", () => {
+    const { csv, parquet } = testPaths();
+    writeCsv(csv, [
+      { PROPERTY_ID: "0601", OWNER_NAME: "Moon Moth PTA % Tivri Mallowmere", HOLDER_NAME: "Velvet Kite Inc.\nTivri Mallowmere", CASH_REPORTED: "10" },
+      { PROPERTY_ID: "0602", OWNER_NAME: "Moon Moth PTA\nTivri Mallowmere", CASH_REPORTED: "10" },
+      { PROPERTY_ID: "0603", OWNER_NAME: "100% Kids Foundation", CASH_REPORTED: "10" },
+      { PROPERTY_ID: "0604", OWNER_NAME: "% Tivri Mallowmere Foundation", CASH_REPORTED: "10" },
+    ]);
+    const summary = loadController([csv], parquet);
+    expect(exportedRows(parquet).map((row) => row.ownerName)).toEqual(["Moon Moth PTA", "Moon Moth PTA", "100% Kids Foundation"]);
+    const holders = execFileSync(duckdb, ["-no-agent", "-json", "-c",
+      `SELECT holder FROM read_parquet('${parquet.replaceAll("'", "''")}') WHERE id = '0601'`], { encoding: "utf8" });
+    expect(JSON.parse(holders)).toEqual([{ holder: "Velvet Kite Inc." }]);
+    expect(summary.organizationRows).toBe(3);
+  });
+
+  it("recognizes phone numbers written with slashes, spaced dashes or spaced parentheses", () => {
+    const { csv, parquet } = testPaths();
+    const org = { OWNER_NAME: "Moon Moth PTA", CASH_REPORTED: "10", OWNER_STREET_2: "7 Other Road" };
+    writeCsv(csv, [
+      { ...org, PROPERTY_ID: "0701", OWNER_STREET_1: "42 Copper Finch Lane 650/555/1234" },
+      { ...org, PROPERTY_ID: "0702", OWNER_STREET_1: "42 Copper Finch Lane 650 - 555 - 1234" },
+      { ...org, PROPERTY_ID: "0703", OWNER_STREET_1: "42 Copper Finch Lane ( 650 ) 555 1234" },
+      { ...org, PROPERTY_ID: "0704", OWNER_STREET_1: "12345 Copper Finch Lane" },
+    ]);
+    loadController([csv], parquet);
+    expect(exportedRows(parquet).map((row) => row.ownerStreet)).toEqual(
+      ["7 Other Road", "7 Other Road", "7 Other Road", "12345 Copper Finch Lane"]);
+  });
+
+  it("also screens owners written as in trust for, deceased, executor short forms or d/b/a", () => {
+    const { csv, parquet } = testPaths();
+    writeCsv(csv, [
+      "Moon Moth PTA In Trust For Tivri", "Moon Moth PTA Dec'd", "Moon Moth PTA Exr", "Moon Moth PTA Pers Rep",
+      "Moon Moth PTA DBA Tivri Mallowmere", "Moon Moth PTA",
+    ].map((OWNER_NAME, index) => ({ PROPERTY_ID: String(800 + index), OWNER_NAME, CASH_REPORTED: "10" })));
+    loadController([csv], parquet);
+    expect(exportedRows(parquet).map((row) => row.ownerName)).toEqual(["Moon Moth PTA"]);
+  });
+
   it("keeps the prior Parquet if a replacement fails to parse", () => {
     const { csv, parquet } = testPaths();
     writeCsv(csv, [{ PROPERTY_ID: "0020", OWNER_NAME: "Moon Moth PTA" }]);

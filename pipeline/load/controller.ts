@@ -1,6 +1,6 @@
 import { spawnSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
-import { chmodSync, closeSync, mkdirSync, openSync, readSync, renameSync } from "node:fs";
+import { chmodSync, closeSync, mkdirSync, openSync, readSync, renameSync, rmSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -19,8 +19,8 @@ const contact = String.raw`(?i)(^|[^\p{L}\p{N}])(c\s*/\s*o|(?:in )?care\s+of|att
 // A "%" before a name is the old way to write "care of"; only delivery lines are cut at it (a name may hold "100%").
 const percentContact = String.raw`(^|\s)%[\s\S]*`;
 // Owners that name a trustee or other representative may be a private person acting for the group: leave them out.
-const representativeWords = String.raw`\b(?:TRUSTEES?|TTEES?|TRS?|EXECUTORS?|EXECUTRIX|EXEC|ADMINISTRATORS?|ADMINISTRATRIX|ADMR|CONSERVATORS?|GUARDIANS?|CUSTODIANS?|CUST|FBO|F/B/O|FOR THE BENEFIT OF|ATTORNEYS?[- ]IN[- ]FACT|AGENTS?|REPRESENTATIVES?|ESTATE OF|DECEASED|UTMA|UGMA|RECEIVER|ASSIGNEE|NOMINEE|POA)\b`;
-const phone = String.raw`(^|[^0-9])(?:\+?1[ .-]?)?(?:\([0-9]{3}\)|[0-9]{3})[ .-]?[0-9]{3}[ .-]?[0-9]{4}([^0-9]|$)`;
+const representativeWords = String.raw`\b(?:TRUSTEES?|TTEES?|TRS?|EXECUTORS?|EXECUTRIX|EXEC|ADMINISTRATORS?|ADMINISTRATRIX|ADMR|CONSERVATORS?|GUARDIANS?|CUSTODIANS?|CUST|FBO|F/B/O|FOR THE BENEFIT OF|ATTORNEYS?[- ]IN[- ]FACT|AGENTS?|REPRESENTATIVES?|ESTATE OF|DECEASED|DEC'D|IN TRUST FOR|EXRS?|PERS REP|DBA|D/B/A|UTMA|UGMA|RECEIVER|ASSIGNEE|NOMINEE|POA)\b`;
+const phone = String.raw`(^|[^0-9])(?:\+?1[ ./-]*)?(?:\([ ]*[0-9]{3}[ ]*\)|[0-9]{3})[ ./-]*[0-9]{3}[ ./-]*[0-9]{4}([^0-9]|$)`;
 const orgWords = String.raw`\b(?:FOUNDATION|FNDN|ASSOCIATION|ASSN|ASSOC|PTA|PTSA|PTO|BOOSTERS?|MINISTR(?:Y|IES)|SOCIETY|NONPROFIT|NON-PROFIT|COOPERATIVE|CO-OP|COUNCIL|COMMITTEE|GUILD|SYNAGOGUE|MOSQUE|UNIVERSITY|COLLEGE|HOSPITAL|FOOD BANK|YOUTH CENT(?:ER|RE)|CHURCH (?:OF|AT|IN)|(?:BAPTIST|METHODIST|COMMUNITY|CATHOLIC|LUTHERAN|PRESBYTERIAN|EPISCOPAL) CHURCH|(?:ELEMENTARY|MIDDLE|HIGH|CHARTER) SCHOOL)\b`;
 const legalEnding = String.raw`[\s,.](?:INC|INCORPORATED|CORP|CORPORATION|LLC|L\.L\.C|LLP|LTD|LIMITED|COMPANY|CO)[.,\s]*$`;
 const street = String.raw`(?i)^(?:[0-9]{1,8}[A-Z]?(?:-[0-9]+)?\s+.*\p{L}|P\.?\s*O\.?\s+BOX\s+[0-9]|POST OFFICE BOX\s+[0-9])`;
@@ -88,6 +88,8 @@ export function loadController(csvPaths: readonly string[], parquetPath: string)
         '[,;[:space:]]+$', ''
       ))
     );
+    -- A phone number anywhere in the cell (even on a later line) means the whole cell is dropped.
+    CREATE MACRO no_phone(value) AS (CASE WHEN NOT regexp_matches(tidy(value), ${sqlString(phone)}) THEN value END);
     CREATE MACRO one_line(value) AS (
       regexp_replace(regexp_replace(regexp_replace(value, '^[[:space:]]+', ''), '[\r\n][\s\S]*', ''),
         ${sqlString(percentContact)}, '')
@@ -116,7 +118,7 @@ export function loadController(csvPaths: readonly string[], parquetPath: string)
         CASE WHEN regexp_full_match(trim(PROPERTY_ID), '[0-9]+') THEN trim(PROPERTY_ID) END AS id,
         cash_value(CASH_REPORTED) AS cash,
         cash_value(CURRENT_CASH_BALANCE) AS balance,
-        without_contact(OWNER_NAME) AS cleaned_name
+        without_contact(one_line(no_phone(OWNER_NAME))) AS cleaned_name
       FROM source
     ), screened AS (
       SELECT *,
@@ -138,7 +140,7 @@ export function loadController(csvPaths: readonly string[], parquetPath: string)
         AND coalesce(upper(trim(OWNER_COUNTRY_CODE)), '') IN ('', 'US', 'USA', 'UNITED STATES', 'UNITED STATES OF AMERICA')
         THEN trim(OWNER_ZIP) END AS "ownerZip",
       CASE WHEN kept THEN coalesce(safe_text(PROPERTY_TYPE), '') END AS type,
-      CASE WHEN kept THEN coalesce(without_contact(HOLDER_NAME), '') END AS holder,
+      CASE WHEN kept THEN coalesce(without_contact(one_line(no_phone(HOLDER_NAME))), '') END AS holder,
       CASE WHEN kept THEN
         CASE WHEN cash = 0 AND (
           try_cast(SHARES_REPORTED AS DOUBLE) > 0
@@ -201,6 +203,7 @@ export function loadController(csvPaths: readonly string[], parquetPath: string)
     "-no-agent", "-batch", "-bail", "-json", "-init", "/dev/null", "-c", sql,
   ], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
   if (result.error || result.status !== 0) {
+    rmSync(partial, { force: true }); // our own half-written temp file; the previous Parquet stays untouched
     throw new Error("Controller load failed. Check DuckDB 2.0+, the CSV format and available memory. Raw diagnostics are suppressed.");
   }
   const summaries: ControllerSummary[] = JSON.parse(result.stdout);
