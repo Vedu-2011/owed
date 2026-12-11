@@ -48,6 +48,17 @@ describe("pair export", () => {
     expect(Math.max(...devPerBand) - Math.min(...devPerBand)).toBeLessThanOrEqual(1);
   });
 
+  it("ids and order do not reveal the split", () => {
+    const split = assignSplit(pickPairs(bands, visible));
+    const mean = (rows: typeof split) => rows.reduce((sum, { id }) => sum + Number(id.slice(1)), 0) / rows.length;
+    const dev = mean(split.filter((r) => r.split === "dev"));
+    const frozen = mean(split.filter((r) => r.split === "frozen"));
+    expect(Math.abs(dev - frozen)).toBeLessThan(25);
+    const first100 = split.slice(0, 100).filter((r) => r.split === "dev").length;
+    expect(first100).toBeGreaterThan(15);
+    expect(first100).toBeLessThan(60);
+  });
+
   it("shuffle is seeded and does not change its input", () => {
     const input = [1, 2, 3, 4, 5, 6, 7, 8];
     expect(shuffle(input, 5)).toEqual(shuffle(input, 5));

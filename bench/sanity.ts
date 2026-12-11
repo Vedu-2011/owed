@@ -73,6 +73,15 @@ async function main() {
         : evidence.nameScore < 80 || !evidence.sharedInformativeTokens.length);
     count.failures += Number(Boolean(failed));
   }
+  // The joins above drop rows silently if the Parquet and the run folder are from different runs.
+  const expected: Record<string, number> = {};
+  for await (const row of duckRows<{ tier: string; n: number }>(
+    `SELECT tier, count(*)::BIGINT AS n FROM read_parquet(${parquet}) WHERE tier IN ('confirmed', 'likely') GROUP BY tier;`)) {
+    expected[row.tier] = Number(row.n);
+  }
+  const mismatch = (["confirmed", "likely"] as const).some((tier) =>
+    results[tier].sampled !== (everyRow ? expected[tier] ?? 0 : Math.min(30, expected[tier] ?? 0)));
+  if (mismatch) throw new Error("Sample does not line up with the Parquet.");
   console.log(JSON.stringify(results));
   if (Object.values(results).some(({ sampled, failures }) => (!everyRow && sampled !== 30) || failures)) process.exitCode = 1;
 }

@@ -16,7 +16,8 @@ import type { OrganizationInput, OwnerInput } from "../../engine/inputs";
 
 export const TOTAL_PAIRS = 300;
 export const DEV_PAIRS = 100;
-const EXPORT_SEED = 20261210;
+const ORDER_SEED = 20261210;
+const SPLIT_SEED = 20261211;
 
 export type Drawn = SamplePair & { band: number };
 export type SplitRow = Drawn & { id: string; split: "dev" | "frozen" };
@@ -67,18 +68,23 @@ export function shuffle<T>(items: readonly T[], seed: number): T[] {
   return out;
 }
 
-/** 100 dev / 200 frozen, spread evenly over the bands. Order of the result = the order /label shows. */
+/**
+ * 100 dev / 200 frozen, spread evenly over the bands. The split is chosen with its own seed and the
+ * display order (and so the P-ids) with another, so an id or its position never tells which split a pair is in.
+ */
 export function assignSplit(drawn: readonly Drawn[], dev = DEV_PAIRS): SplitRow[] {
-  const order = shuffle(drawn, EXPORT_SEED);
   const bandCount = Math.max(...drawn.map(({ band }) => band)) + 1;
-  const devWant = Array.from({ length: bandCount }, (_v, band) =>
-    Math.floor(dev / bandCount) + (band < dev - Math.floor(dev / bandCount) * bandCount ? 1 : 0));
-  const used = devWant.map(() => 0);
-  return order.map((pair, index) => {
-    const isDev = used[pair.band] < devWant[pair.band];
-    if (isDev) used[pair.band]++;
-    return { ...pair, id: `P${String(index + 1).padStart(3, "0")}`, split: isDev ? "dev" as const : "frozen" as const };
+  const base = Math.floor(dev / bandCount);
+  const devWant = Array.from({ length: bandCount }, (_v, band) => base + (band < dev - base * bandCount ? 1 : 0));
+  const isDev = new Set<Drawn>();
+  devWant.forEach((want, band) => {
+    shuffle(drawn.filter((pair) => pair.band === band), SPLIT_SEED + band).slice(0, want).forEach((pair) => isDev.add(pair));
   });
+  return shuffle(drawn, ORDER_SEED).map((pair, index) => ({
+    ...pair,
+    id: `P${String(index + 1).padStart(3, "0")}`,
+    split: isDev.has(pair) ? "dev" as const : "frozen" as const,
+  }));
 }
 
 type Fields = { owner: OwnerInput; org: OrganizationInput };
@@ -173,11 +179,16 @@ async function main() {
     if (existsSync(to)) to = join(practice, `${Date.now()}-${name}`);
     await rename(from, to);
   }
-  await writeFile(splitFile, JSON.stringify({
-    version: 1, seed: EXPORT_SEED, run, drawnAt: file.createdAt, bandLimits: scoreBands.map((l) => (Number.isFinite(l) ? l : null)),
+  const splitTemp = `${splitFile}.${process.pid}.tmp`;
+  const targetTemp = `${target}.${process.pid}.tmp`;
+  await writeFile(splitTemp, JSON.stringify({
+    version: 1, seeds: { order: ORDER_SEED, split: SPLIT_SEED }, run, drawnAt: file.createdAt, bandLimits: scoreBands.map((l) => (Number.isFinite(l) ? l : null)),
     pairs: split.map(({ id, split: which, band, nameScore, ownerRow, ein }) => ({ id, split: which, band, nameScore, ownerRow, ein })),
   }, null, 2) + "\n", { mode: 0o600, flag: "wx" });
-  await writeFile(target, JSON.stringify(file, null, 2) + "\n", { mode: 0o644 });
+  await writeFile(targetTemp, JSON.stringify(file, null, 2) + "\n", { mode: 0o600, flag: "wx" });
+  // Pairs file first, split file last: the split file is what blocks a second draw, so a crash can be re-run.
+  await rename(targetTemp, target);
+  await rename(splitTemp, splitFile);
   const perBand = scoreBands.map((_l, band) => split.filter((row) => row.band === band).length);
   console.log(JSON.stringify({
     pairs: file.pairs.length, dev: split.filter((r) => r.split === "dev").length,
@@ -187,7 +198,8 @@ async function main() {
 
 if (process.argv[1]?.endsWith("export-pairs.ts")) {
   main().catch((error) => {
-    console.error(`Pair export failed: ${error instanceof Error ? error.message : "unknown error"}`);
+    // Only our own errors are printed; a parser error could quote a line of owner data.
+    console.error(`Pair export failed: ${error instanceof Error && error.name === "Error" ? error.message : "unexpected error"}`);
     process.exitCode = 1;
   });
 }
