@@ -188,6 +188,18 @@ describe("smallFirstPicks", () => {
     }
     expect(new Set(picks.map((g) => g.city))).toEqual(new Set(["Alpha", "Beta", "Zeta"]));
   });
+  it("PTAs, food, youth and faith groups come first; other kinds only fill empty spots", () => {
+    const rows = [
+      org("health", "H1", [{ amount: 500 }]),
+      org("other", "O1", [{ amount: 600 }]),
+      org("pta", "P1", [{ amount: 700 }]),
+      org("faith", "F1", [{ amount: 800 }]),
+    ];
+    const picks = smallFirstPicks(rows, 3);
+    expect(picks.map((g) => g.city).slice(0, 2)).toEqual(["F1", "P1"]);
+    expect(picks).toHaveLength(3);
+    expect(["H1", "O1"]).toContain(picks[2].city);
+  });
   it("on the served data: at most 3, all Confirmed under $2,000, no repeats", () => {
     const picks = smallFirstPicks(readAllOrgs(), 3);
     expect(picks.length).toBeLessThanOrEqual(3);
