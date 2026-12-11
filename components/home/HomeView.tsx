@@ -2,6 +2,7 @@
 import { Suspense } from "react";
 import { HeroSearch } from "@/components/home/HeroSearch";
 import { HomeMap, type MapCounty } from "@/components/home/HomeMap";
+import { MoneyNearYou } from "@/components/home/MoneyNearYou";
 import { RandomFind } from "@/components/home/RandomFind";
 import { ClaimBand, HowSteps, KindBars, ScaleStrip, SectionTitle, WhyItMatters } from "@/components/home/sections";
 import { SmallGroups } from "@/components/home/SmallGroups";
@@ -11,6 +12,7 @@ import { SampleNote } from "@/components/sample-note";
 import { DATA_SOURCE, readAllOrgs, readIndex } from "@/lib/ui/data";
 import { biggestStandsOut, countyTotals, findPool, groupRows, kindTotals, shareFacts, topGroups } from "@/lib/ui/home-data";
 import { homeLines } from "@/lib/ui/home-lines";
+import { nearRows, type NearData } from "@/lib/ui/near-you";
 import { HOME_STRINGS, type HomeStrings } from "@/lib/ui/home-strings";
 import { formatDate, formatDollars, homeFacts } from "@/lib/ui/money";
 import {
@@ -24,6 +26,8 @@ type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 const TOP_COUNTIES = 8;
 const TOP_GROUPS = 10;
 const SMALL_PICKS = 6;
+// The loading shell of "Money near you" sends no rows; its form falls back to a normal ?near= request.
+const NO_NEAR_DATA: NearData = { rows: [], towns: [], counties: [] };
 const LINK = "font-semibold text-money underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus";
 
 export function HomeView({ searchParams, lang }: { searchParams: SearchParams; lang: Lang }) {
@@ -48,7 +52,15 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
   const kindWords = namedKindList.map((k) => h.kindNouns[k]);
   const otherKinds = otherKindCount(results, namedKindList);
   const { counties, noCounty } = countyTotals(results);
-  const countyHrefs = new Set(readPlaces().places.filter((p) => p.kind === "county").map((p) => p.slug));
+  const places = readPlaces().places;
+  const countyHrefs = new Set(places.filter((p) => p.kind === "county").map((p) => p.slug));
+  const near: NearData = {
+    rows: nearRows(results),
+    towns: places.filter((p) => p.kind === "town").map((p) => ({ name: p.name, county: p.county })),
+    counties: places.filter((p) => p.kind === "county").map((p) => p.name),
+  };
+  const placeSlugs = places.map((p) => p.slug);
+  const nearProps = { data: near, lang, orgBase: t.orgBase, action: t.home, placeSlugs };
   const searchProps = {
     lang, orgBase: t.orgBase, action: t.home, label: h.findTitle, placeholder: t.searchPlaceholder, button: t.searchButton,
   };
@@ -87,9 +99,14 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
               {lines.cantTell && <p data-testid="cant-tell-line">{lines.cantTell}</p>}
             </div>
           </div>
-          <Suspense fallback={<HeroSearch rows={[]} defaultQuery="" {...searchProps} />}>
-            {searchParams.then((sp) => <HeroSearch rows={rows} defaultQuery={firstString(sp.q)} {...searchProps} />)}
-          </Suspense>
+          <div className="min-w-0 space-y-8">
+            <Suspense fallback={<HeroSearch rows={[]} defaultQuery="" {...searchProps} />}>
+              {searchParams.then((sp) => <HeroSearch rows={rows} defaultQuery={firstString(sp.q)} {...searchProps} />)}
+            </Suspense>
+            <Suspense fallback={<MoneyNearYou {...nearProps} data={NO_NEAR_DATA} defaultQuery="" />}>
+              {searchParams.then((sp) => <MoneyNearYou {...nearProps} defaultQuery={firstString(sp.near)} />)}
+            </Suspense>
+          </div>
         </div>
       </section>
 

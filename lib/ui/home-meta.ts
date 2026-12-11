@@ -52,6 +52,6 @@ export function homeMetadata(results: readonly OrgResult[], lang: Lang): Metadat
     title: { absolute: title },
     description,
     openGraph: { title, description, type: "website", locale: lang === "es" ? "es_US" : "en_US", siteName: "Owed" },
-    twitter: { card: "summary", title, description },
+    twitter: { card: "summary_large_image", title, description },
   };
 }

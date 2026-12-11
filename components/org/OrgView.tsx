@@ -8,6 +8,7 @@ import { NotUsCount } from "@/components/org/NotUsCount";
 import { ProofPanel, RelatedGroups } from "@/components/org/Proof";
 import { matchedOnlyOnAltName } from "@/lib/ui/proof";
 import { ShareButton } from "@/components/org/ShareButton";
+import { TellGroup } from "@/components/org/TellGroup";
 import { SampleNote } from "@/components/sample-note";
 import type { Match, OrgResult, Property, Tier } from "@/lib/schema";
 import { DATA_SOURCE, readAllOrgs, readOrg } from "@/lib/ui/data";
@@ -19,6 +20,7 @@ import { UI_STRINGS, type Lang, type UiStrings } from "@/lib/ui/strings";
 import { EXTRA_RECORD } from "@/lib/ui/more-records";
 import { claimStarted } from "@/lib/ui/small-groups";
 import { plainWhy, sameReasonsAs } from "@/lib/ui/why-words";
+import { proofMatch } from "@/lib/ui/tell-group";
 
 const TIER_ORDER: Tier[] = ["confirmed", "likely", "cant_tell"];
 const TIER_STYLE: Record<Tier, { badge: string; icon: string }> = {
@@ -30,19 +32,6 @@ const RELATED_MAX = 6;
 /** Records shown before "Show all N records". */
 const RECORDS_FIRST = 6;
 const CARD = "rounded-2xl bg-white shadow-[0_1px_2px_rgb(28_36_32/.06),0_4px_16px_rgb(28_36_32/.06)]";
-const cents = (d: number | null) => Math.round((d ?? 0) * 100);
-
-/** The match the proof panel shows: the strongest tier first, then the biggest amount still held. */
-function proofMatch(result: OrgResult): { match: Match; property: Property } | null {
-  const byId = new Map(result.properties.map((p) => [p.id, p]));
-  const ranked = result.matches
-    .map((m) => ({ match: m, property: byId.get(m.propertyId) }))
-    .filter((x): x is { match: Match; property: Property } => x.property !== undefined)
-    .sort((a, b) => TIER_ORDER.indexOf(a.match.tier) - TIER_ORDER.indexOf(b.match.tier)
-      || Number(a.property.claimState === "paid") - Number(b.property.claimState === "paid")
-      || cents(b.property.amount) - cents(a.property.amount));
-  return ranked[0] ?? null;
-}
 
 function sameTown(result: OrgResult) {
   const town = result.org.city.trim().toLowerCase();
@@ -162,6 +151,8 @@ export function OrgView({ ein, lang }: { ein: string; lang: Lang }) {
           </div>
         </div>
       </section>
+
+      <div className="bleed bg-green-tint py-12"><TellGroup result={result} lang={lang} /></div>
 
       <div className="bleed bg-paper py-12"><RelatedGroups rows={sameTown(result)} town={org.city} lang={lang} orgBase={t.orgBase} /></div>
 
