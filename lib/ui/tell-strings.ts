@@ -61,7 +61,7 @@ const idList = (ids: readonly string[], more: number, and: string, moreWord: str
 export const TELL_EN: TellStrings = {
   kitTitle: "Tell this group",
   kitBody: (name) => `Most groups don't know this money exists. If you know someone at ${name}, give them the printable notice or send them a short message.`,
-  kitNever: "Owed never contacts anyone. You decide who to tell.",
+  kitNever: "Owed never sends anything. You choose whether to tell them.",
   noticeLink: "Open the printable notice",
   copyButton: "Copy a short message",
   copied: "Message copied. Paste it into an email or a text.",
@@ -124,7 +124,7 @@ export const TELL_EN: TellStrings = {
 export const TELL_ES: TellStrings = {
   kitTitle: "Avísele a este grupo",
   kitBody: (name) => `La mayoría de los grupos no saben que este dinero existe. Si conoce a alguien de ${name}, entréguele el aviso para imprimir o mándele un mensaje corto.`,
-  kitNever: "Owed nunca contacta a nadie. Usted decide a quién avisarle.",
+  kitNever: "Owed nunca envía nada. Usted decide si les avisa.",
   noticeLink: "Abrir el aviso para imprimir",
   copyButton: "Copiar un mensaje corto",
   copied: "Mensaje copiado. Péguelo en un correo o un mensaje de texto.",

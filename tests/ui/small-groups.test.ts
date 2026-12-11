@@ -5,7 +5,7 @@ import type { ClaimState, OrgKind, OrgResult, Tier } from "@/lib/schema";
 import { readAllOrgs } from "@/lib/ui/data";
 import { headline } from "@/lib/ui/money";
 import {
-  amountBuckets, bucketSummary, claimStarted, groupsBelow, halfBelow, hasRecordDates, mostRecords, namedKinds, newestRecords, otherKindCount, smallGroupPicks,
+  amountBuckets, bucketSummary, claimStarted, groupsBelow, halfBelow, hasRecordDates, mostRecords, namedKinds, newestRecords, otherKindCount, smallFirstPicks, smallGroupPicks,
 } from "@/lib/ui/small-groups";
 
 type P = { amount: number | null; tier?: Tier; claim?: ClaimState; date?: string };
@@ -166,5 +166,44 @@ describe("on the published data", () => {
   });
   it("claim-started money is part of the headline", () => {
     expect(claimStarted(results).dollars).toBeLessThanOrEqual(headline(results).dollars);
+  });
+});
+
+describe("smallFirstPicks", () => {
+  it("only Confirmed cash under the line; Likely-only and big groups never show", () => {
+    const rows = [
+      org("food", "Alpha", [{ amount: 150 }]),
+      org("health", "Beta", [{ amount: 1999.99 }]),
+      org("youth", "Gamma", [{ amount: 2000 }]),
+      org("faith", "Delta", [{ amount: 50_000 }]),
+      org("other", "Eps", [{ amount: 300, tier: "likely" }]),
+      org("pta", "Zeta", [{ amount: 900 }, { amount: 5000, claim: "paid" }]),
+      org("other", "Eta", [{ amount: null }]),
+    ];
+    const picks = smallFirstPicks(rows, 3);
+    expect(picks).toHaveLength(3);
+    for (const g of picks) {
+      expect(g.dollars).toBeGreaterThan(0);
+      expect(g.dollars).toBeLessThan(2000);
+    }
+    expect(new Set(picks.map((g) => g.city))).toEqual(new Set(["Alpha", "Beta", "Zeta"]));
+  });
+  it("PTAs, food, youth and faith groups come first; other kinds only fill empty spots", () => {
+    const rows = [
+      org("health", "H1", [{ amount: 500 }]),
+      org("other", "O1", [{ amount: 600 }]),
+      org("pta", "P1", [{ amount: 700 }]),
+      org("faith", "F1", [{ amount: 800 }]),
+    ];
+    const picks = smallFirstPicks(rows, 3);
+    expect(picks.map((g) => g.city).slice(0, 2)).toEqual(["F1", "P1"]);
+    expect(picks).toHaveLength(3);
+    expect(["H1", "O1"]).toContain(picks[2].city);
+  });
+  it("on the served data: at most 3, all Confirmed under $2,000, no repeats", () => {
+    const picks = smallFirstPicks(readAllOrgs(), 3);
+    expect(picks.length).toBeLessThanOrEqual(3);
+    expect(new Set(picks.map((g) => g.ein)).size).toBe(picks.length);
+    for (const g of picks) expect(g.dollars > 0 && g.dollars < 2000).toBe(true);
   });
 });

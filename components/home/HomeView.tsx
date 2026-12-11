@@ -4,7 +4,9 @@ import { HeroSearch } from "@/components/home/HeroSearch";
 import { HomeMap, type MapCounty } from "@/components/home/HomeMap";
 import { MoneyNearYou } from "@/components/home/MoneyNearYou";
 import { RandomFind } from "@/components/home/RandomFind";
+import { ScaleLine } from "@/components/home/ScaleLine";
 import { ClaimBand, HowSteps, KindBars, ScaleStrip, SectionTitle, WhyItMatters } from "@/components/home/sections";
+import { SmallFirst } from "@/components/home/SmallFirst";
 import { SmallGroups } from "@/components/home/SmallGroups";
 import { TopFinds, type TopLists } from "@/components/home/TopFinds";
 import { MAP_COUNTIES, SHADE_FILLS, readPlaces, shadeStep } from "@/components/place/data";
@@ -16,7 +18,8 @@ import { nearRows, type NearData } from "@/lib/ui/near-you";
 import { HOME_STRINGS, type HomeStrings } from "@/lib/ui/home-strings";
 import { formatDate, formatDollars, homeFacts } from "@/lib/ui/money";
 import {
-  amountBuckets, claimStarted, halfBelow, hasRecordDates, mostRecords, namedKinds, newestRecords, otherKindCount, smallGroupPicks,
+  amountBuckets, claimStarted, halfBelow, hasRecordDates, mostRecords, namedKinds, newestRecords, otherKindCount, SMALL_FIRST_UNDER,
+  smallFirstPicks, smallGroupPicks,
 } from "@/lib/ui/small-groups";
 import { readStats } from "@/lib/ui/stats";
 import { UI_STRINGS, type Lang } from "@/lib/ui/strings";
@@ -26,8 +29,10 @@ type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 const TOP_COUNTIES = 8;
 const TOP_GROUPS = 10;
 const SMALL_PICKS = 6;
+const SMALL_FIRST = 3;
 // The loading shell of "Money near you" sends no rows; its form falls back to a normal ?near= request.
 const NO_NEAR_DATA: NearData = { rows: [], towns: [], counties: [] };
+const HERO_LINK = "inline-flex min-h-12 items-center text-lg font-semibold text-paper underline underline-offset-4 hover:no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-paper";
 const LINK = "font-semibold text-money underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus";
 
 export function HomeView({ searchParams, lang }: { searchParams: SearchParams; lang: Lang }) {
@@ -46,6 +51,10 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
     records: mostRecords(results, TOP_GROUPS),
     newest: hasRecordDates(results) ? newestRecords(results, TOP_GROUPS) : undefined,
   };
+  const firstSmall = smallFirstPicks(results, SMALL_FIRST);
+  const firstSmallEins = new Set(firstSmall.map((g) => g.ein));
+  // The later "small ones" cards skip the groups already shown up top.
+  const smallPicks = smallGroupPicks(results.filter((r) => !firstSmallEins.has(r.org.ein)), SMALL_PICKS);
   const half = halfBelow(results);
   const started = claimStarted(results);
   const namedKindList = namedKinds(results);
@@ -98,6 +107,11 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
               {lines.likely && <p data-testid="likely-line">{lines.likely}</p>}
               {lines.cantTell && <p data-testid="cant-tell-line">{lines.cantTell}</p>}
             </div>
+            {stats?.scale ? <ScaleLine scale={stats.scale} lang={lang} /> : null}
+            <nav aria-label={h.helpLabel} className="flex flex-wrap gap-x-6 gap-y-1" data-testid="help-links">
+              <a href="#near-you" className={HERO_LINK}>{h.helpNear}</a>
+              {firstSmall.length > 0 ? <a href="#small-first" className={HERO_LINK}>{h.helpTell}</a> : null}
+            </nav>
           </div>
           <div className="min-w-0 space-y-8">
             <Suspense fallback={<HeroSearch rows={[]} defaultQuery="" {...searchProps} />}>
@@ -118,6 +132,8 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
 
       <div className="bleed bg-white py-14"><WhyItMatters h={h} /></div>
 
+      <SmallFirst picks={firstSmall} under={SMALL_FIRST_UNDER} h={h} orgBase={t.orgBase} />
+
       <section aria-labelledby="top-title" className="bleed space-y-8 bg-field py-14">
         <SectionTitle id="top-title" title={h.topTitle} sub={h.topSub} />
         <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-start">
@@ -131,7 +147,7 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
         </div>
       </section>
 
-      <SmallGroups buckets={amountBuckets(results)} picks={smallGroupPicks(results, SMALL_PICKS)} h={h} orgBase={t.orgBase} />
+      <SmallGroups buckets={amountBuckets(results)} picks={smallPicks} h={h} orgBase={t.orgBase} />
 
       <section aria-labelledby="map-title" className="bleed space-y-8 bg-paper py-14">
         <SectionTitle id="map-title" title={h.mapTitle} sub={h.mapSub} />

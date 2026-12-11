@@ -2,6 +2,7 @@
 // real small-group cards, the claim-started total and the "most records" list. Pure functions, money in whole cents.
 import type { OrgResult } from "@/lib/schema";
 import { groupRows, kindGroupOf, kindTotals, type GroupRow, type KindGroup } from "@/lib/ui/home-data";
+import { tierTotal } from "@/lib/ui/money";
 
 const toCents = (dollars: number) => Math.round(dollars * 100);
 
@@ -89,6 +90,29 @@ export function smallGroupPicks(results: readonly OrgResult[], n = 6): GroupRow[
     }
   }
   return picked.sort((a, b) => toCents(b.dollars) - toCents(a.dollars) || a.ein.localeCompare(b.ein));
+}
+
+/** The "small groups first" line on the home: Confirmed cash under this many dollars. */
+export const SMALL_FIRST_UNDER = 2_000;
+
+/** Kinds shown first in the "small groups first" row: the community groups Owed is about. */
+export const SMALL_FIRST_KINDS: readonly KindGroup[] = ["schools", "food", "youth", "faith"];
+
+/**
+ * A few small groups to show before the biggest ones: only groups with Confirmed cash under `under` dollars.
+ * PTAs, food, youth and faith groups come first; other kinds only fill empty spots. Within each, picked the same
+ * mixed way as smallGroupPicks (kinds and towns mixed, near the middle of those small amounts). Biggest first.
+ */
+export function smallFirstPicks(results: readonly OrgResult[], n = 3, under: number = SMALL_FIRST_UNDER): GroupRow[] {
+  const small = results.filter((r) => {
+    const c = toCents(tierTotal(r, "confirmed"));
+    return c > 0 && c < under * 100;
+  });
+  const first = small.filter((r) => SMALL_FIRST_KINDS.includes(kindGroupOf(r.org.kind)));
+  const rest = small.filter((r) => !SMALL_FIRST_KINDS.includes(kindGroupOf(r.org.kind)));
+  const picks = smallGroupPicks(first, n);
+  const fill = picks.length < n ? smallGroupPicks(rest, n - picks.length) : [];
+  return [...picks, ...fill].sort((a, b) => toCents(b.dollars) - toCents(a.dollars) || a.ein.localeCompare(b.ein));
 }
 
 /** Confirmed cash (still held) where the State's record says someone has already started a claim. */

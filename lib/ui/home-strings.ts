@@ -23,6 +23,15 @@ export interface HomeStrings {
   bucketDollars: (dollars: string) => string;
   bucketsCaption: string;
   smallCardsTitle: string;
+  /** The first group row on the home: a few small Confirmed groups, before the biggest ones. */
+  smallFirstTitle: string;
+  smallFirstSub: (under: string) => string;
+  tellThem: string;
+  tellThemFor: (name: string) => string;
+  /** Two quick links in the hero: to "Money near you" and to the small-groups row (each card links to its kit). */
+  helpLabel: string;
+  helpNear: string;
+  helpTell: string;
   mapTop: string;
   heroSub: { live: (date: string) => string; practice: (date: string) => string };
   findTitle: string;
@@ -110,6 +119,13 @@ export const HOME_EN: HomeStrings = {
   bucketDollars: (d) => `${d} in all`,
   bucketsCaption: "Groups by how much the State is holding for them",
   smallCardsTitle: "A few of the small ones",
+  smallFirstTitle: "Small groups like these",
+  smallFirstSub: (u) => `Not every find is big. Each of these groups is owed less than ${u}. Know someone there? Each one has a message you can copy and a notice you can print.`,
+  tellThem: "Tell this group",
+  tellThemFor: (name) => `Tell this group: ${name}`,
+  helpLabel: "Ways to help",
+  helpNear: "Look up money near you",
+  helpTell: "Tell a small group it is owed",
   mapTop: "The county with the most",
   heroSub: {
     live: (d) => `From the State Controller's file of ${d}.`,
@@ -204,6 +220,13 @@ export const HOME_ES: HomeStrings = {
   bucketDollars: (d) => `${d} en total`,
   bucketsCaption: "Grupos según cuánto les guarda el Estado",
   smallCardsTitle: "Algunos de los pequeños",
+  smallFirstTitle: "Grupos pequeños como estos",
+  smallFirstSub: (u) => `No todos los hallazgos son grandes. A cada uno de estos grupos le deben menos de ${u}. ¿Conoce a alguien ahí? Cada uno tiene un mensaje para copiar y un aviso para imprimir.`,
+  tellThem: "Avísele a este grupo",
+  tellThemFor: (name) => `Avísele a este grupo: ${name}`,
+  helpLabel: "Cómo ayudar",
+  helpNear: "Busque dinero cerca de usted",
+  helpTell: "Avísele a un grupo pequeño",
   mapTop: "El condado con más dinero",
   heroSub: {
     live: (d) => `Del archivo del Contralor del Estado del ${d}.`,
