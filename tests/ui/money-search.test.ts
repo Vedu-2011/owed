@@ -1,4 +1,11 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+// These tests name made-up sample groups (FIC-001…), so they always read the sample folder, even when OWED_DATA=live.
+// Runs before the imports below, because the data reader fixes its folder when it is first loaded.
+vi.hoisted(() => {
+  delete process.env.OWED_DATA;
+  process.env.OWED_DATA_DIR = `${process.cwd()}/public-data/sample`;
+});
 import { readAllOrgs, readIndex, readOrg } from "@/lib/ui/data";
 import { formatDate, formatDollars, headline, tierTotal } from "@/lib/ui/money";
 import { searchOrgs } from "@/lib/ui/search";
@@ -56,5 +63,11 @@ describe("review fixes", () => {
     const orgs = readIndex().orgs;
     expect(searchOrgs(orgs, "Tumbleglass Elementary School PTA").map((o) => o.ein)).toEqual(["FIC-004"]);
     expect(searchOrgs(orgs, "amber acorn parent teacher student association").map((o) => o.ein)).toEqual(["FIC-009"]);
+  });
+  it("forgives one typo in a long word, but not in short words", () => {
+    const orgs = readIndex().orgs;
+    expect(searchOrgs(orgs, "tumbelglass elementry")[0]?.ein).toBe("FIC-004");
+    expect(searchOrgs(orgs, "moon moht")).toEqual([]);
+    expect(searchOrgs(orgs, "zzzzzz")).toEqual([]);
   });
 });

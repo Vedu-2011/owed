@@ -1,0 +1,140 @@
+// Spanish words for /es/method. Same keys, same numbers and same meaning as METHOD_EN.
+// Translated by AI, checked by code tests only (every English key has a Spanish key; numbers come from facts.ts).
+import {
+  CONTROLLER_FACTS as C,
+  CONTROLLER_URL,
+  CONTROLLER_ZIP_URL,
+  IRS_FACTS as I,
+  IRS_LIST_URL,
+  IRS_URL,
+  PLAN_FACTS as P,
+} from "./facts";
+import type { MethodStrings } from "./content";
+
+const ES_MONTHS: Record<string, string> = { January: "enero", February: "febrero", March: "marzo", April: "abril", May: "mayo", June: "junio", July: "julio", August: "agosto", September: "septiembre", October: "octubre", November: "noviembre", December: "diciembre" };
+/** The bench files carry English dates ("December 10, 2026"); show them as "10 de diciembre de 2026". */
+export function esDateText(text: string): string {
+  return text.replace(/\b([A-Z][a-z]+) (\d{1,2}), (\d{4})\b/g, (whole, m: string, d: string, y: string) => (ES_MONTHS[m] ? `${Number(d)} de ${ES_MONTHS[m]} de ${y}` : whole));
+}
+/** Set names from the bench files, in Spanish prose. */
+export function esSetName(set: string): string {
+  return set === "frozen" ? "congelado" : set;
+}
+
+export const METHOD_ES: MethodStrings = {
+  title: "Cómo funciona Owed y qué deja fuera",
+  description:
+    "Los dos archivos públicos que lee Owed, cómo compara nombres, lo que no cuenta, la prueba honesta y todos los créditos.",
+  h1: "Cómo funciona Owed y qué deja fuera",
+  intro:
+    "Owed compara dos listas públicas: el dinero que el Estado de California tiene guardado y los grupos que conoce el IRS. Abajo se dice de dónde sale cada número y de qué fecha.",
+  filesHeading: "Los dos archivos",
+  filesIntro: "Los dos archivos son públicos. Owed suma los números con código, nunca a mano.",
+  files: [
+    {
+      title: "Contralor del Estado: propiedad sin reclamar, de $500 en adelante",
+      who: "Oficina del Contralor del Estado de California",
+      rows: [
+        { label: "Fecha del archivo", value: "2 de diciembre de 2026" },
+        { label: "Descargado", value: "5 de diciembre de 2026" },
+        { label: "Tamaño del archivo ZIP", value: `${C.bytes.value} bytes` },
+        { label: "Filas de dueños", value: C.ownerRows.value },
+        { label: "Propiedades distintas", value: C.properties.value },
+        { label: "Filas que parecen un grupo (no una persona)", value: C.orgRows.value },
+        { label: "Propiedades con un dueño que parece un grupo", value: C.orgProperties.value },
+      ],
+      links: [
+        { label: "Página de descarga del Contralor del Estado", href: CONTROLLER_URL },
+        { label: "El archivo de $500 en adelante", href: CONTROLLER_ZIP_URL },
+      ],
+    },
+    {
+      title: "Lista del IRS de grupos de California exentos de impuestos",
+      who: "Servicio de Impuestos Internos (IRS)",
+      rows: [
+        { label: "El IRS la publicó", value: "10 de noviembre de 2026" },
+        { label: "Descargado", value: "5 de diciembre de 2026" },
+        { label: "Tamaño del archivo", value: `${I.bytes.value} bytes` },
+        { label: "Grupos (filas)", value: I.rows.value },
+      ],
+      links: [
+        { label: "El archivo de California", href: IRS_URL },
+        { label: "Página del IRS sobre la lista", href: IRS_LIST_URL },
+      ],
+    },
+  ],
+  howHeading: "Cómo funciona la comparación",
+  howSteps: [
+    "Se arreglan los dos nombres: letras minúsculas, sin signos, y las siglas se escriben completas (PTA pasa a ser parent teacher association).",
+    "Se comparan los nombres arreglados, palabra por palabra y letra por letra, y se da una nota de 0 a 100.",
+    "Se revisa el lugar: el código postal (ZIP) y la ciudad deben coincidir. Si no coinciden, es una señal de alerta. No se comparan las direcciones de calle.",
+    "Se verifica que haya una sola mejor coincidencia clara, no dos grupos que se vean iguales.",
+  ],
+  howLink: { label: "Pruébelo usted mismo en la página How (en inglés)", href: "/how" },
+  tiersHeading: "Los tres niveles",
+  tiers: [
+    {
+      name: "Confirmado",
+      line: "Los nombres arreglados son idénticos, el código postal coincide, la ciudad coincide y hay una sola mejor coincidencia clara.",
+      counts: "Cuenta en la cifra principal: coincidencias confirmadas que revisamos por nombre y ciudad.",
+    },
+    {
+      name: "Probable",
+      line: `Los nombres son muy parecidos (una nota de ${P.nameScore.value} o más de 100), la ciudad coincide y la mejor coincidencia le gana a la siguiente por al menos ${P.lead.value} puntos.`,
+      counts: "Se muestra como dudoso. Nunca se cuenta.",
+    },
+    {
+      name: "No se puede saber",
+      line: "Todo lo demás: falta la ciudad o el código postal, un nombre que comparten muchos grupos, dos candidatos parecidos o lugares que no coinciden. La computadora no adivina.",
+      counts: "Nunca se cuenta.",
+    },
+  ],
+  notHeading: "Lo que no se incluye",
+  notItems: [
+    "Personas. Owed solo mira grupos. Un nombre que parece de una persona se deja fuera, y una prueba lo revisa.",
+    "Distritos escolares y otras agencias de gobierno. El Estado se ocupa de ellos por su cuenta.",
+    "Otros estados. Solo California.",
+    "Cantidades menores. Solo se usa el archivo del Estado de “$500 en adelante”.",
+    "El segundo número de dinero del archivo del Estado, el “saldo en efectivo actual” (current cash balance). No encontré un significado oficial del Estado para él, así que no se muestra ni se suma. Owed muestra la cantidad que el Estado dice que se reportó.",
+    "Propiedades que ya tienen un reclamo pagado. Owed no las cuenta en ningún total.",
+  ],
+  benchHeading: "La prueba honesta",
+  benchIntro: `Antes de ajustar nada, se escogieron ${P.benchPairs.value} pares de nombres al azar. Dos revisores ciegos de Claude (no una persona) marcan cada par: mismo grupo, grupo distinto o no se puede saber. La meta: cuando Owed dice Confirmado, acierta al menos ${P.benchTarget.value} de cada 100 veces en pares que nunca se usaron para ajustar. Se lista cada error.`,
+  benchPending: "El resultado completo aún no está en esta página. Dos revisores ciegos de Claude (no una persona) etiquetaron 300 pares. En los 200 que califiqué una sola vez, 11 de 13 coincidencias Confirmadas eran correctas. Es una muestra pequeña, así que no es una tasa para todo el Estado.",
+  benchResult: (r) =>
+    `En el conjunto ${esSetName(r.set)} (${r.pairs} pares, calificado el ${esDateText(r.date)}), Owed dijo Confirmado ${r.shown} veces y acertó ${r.right} veces: ${r.accuracy}.`,
+  benchContext: (c) =>
+    `En los 300 pares, los dos revisores coincidieron en ${c.agreement}; cuando no coincidieron, el par cuenta como no se puede saber. Como solo unos pocos pares fueron Confirmados, el rango de 95% para la tasa de Confirmados es de ${c.low} a ${c.high}. Los pares se eligieron de forma pareja entre rangos de puntaje de nombre, así que esta no es una tasa de todo el estado. Está por debajo de la meta de arriba, y los errores se listan abajo.${c.beforeFix ? ` Esta calificación se hizo antes de corregir cómo se compara el nombre de una escuela en el registro de un club estudiantil. ${c.freshAbove ? "Estos mismos pares no se calificaron otra vez; la prueba nueva de arriba usa pares nuevos." : "La prueba no se repitió."}` : ""}`,
+  freshHeading: "Prueba nueva, después de la corrección",
+  freshIntro: (f) => `Después de la corrección hice una segunda prueba con el resultado final. Se escogieron al azar ${f.confirmedShown} de las ${f.confirmedTotal} propiedades Confirmadas de ese momento, con una semilla fija (escrita antes de cualquier etiqueta), ninguna de la primera prueba. Solo quedaban ${f.likelyShown} propiedades Probables por escoger, porque las demás ya estaban en la primera prueba, así que ese grupo es pequeño y no es una muestra al azar de todas las Probables. Dos revisores ciegos nuevos de Claude (no una persona) etiquetaron cada par. Se calificó una sola vez el ${esDateText(f.date)} y no cambié ninguna regla después.`,
+  freshConfirmed: (c) => `Confirmadas: ${c.right} de ${c.shown} pares eran el mismo grupo (${c.strict}%). ${c.different} eran un grupo distinto, y los revisores no pudieron decidir ${c.cantTell}. Contando solo los pares que pudieron decidir, ${c.percent}% acertó (rango de 95%: ${c.low}% a ${c.high}%).`,
+  freshLikely: (c) => `Probables: ${c.shown} pares. ${c.right} eran el mismo grupo, ${c.different} un grupo distinto, y ${c.cantTell} no se pudieron decidir. Contando solo los pares que pudieron decidir, ${c.percent}% acertó (rango de 95%: ${c.low}% a ${c.high}%). Probable solo significa que es probable.`,
+  freshAgreement: (f) => `Los dos revisores coincidieron en ${f.agreement} de los ${f.pairs} pares; cuando no coincidieron, el par cuenta como no se puede saber.`,
+  freshLimit: "Los revisores leyeron solo nombres, ciudad y código postal, y ambos son IA, así que pueden compartir los mismos puntos ciegos. Sería mejor que lo revisara una persona. Es una muestra al azar de propiedades Confirmadas, pero sigue siendo una muestra, no una revisión de cada coincidencia.",
+  freshMissesHeading: "Errores de la prueba nueva",
+  streetFoldLine: (f) => `Pliegue de calles (${esDateText(f.date)}): ahora el comparador trata AVENUE y AVE, los ceros antes del número de casa, un número de suite o unidad, y un nombre de calle cortado como la misma dirección. Eso subió ${f.newConfirmed} propiedades más a Confirmadas. ${f.reviewers === 1 ? "Un revisor ciego de Claude" : `${f.reviewers} revisores ciegos de Claude`} (no una persona), cada uno por separado, revisó ${f.checked} de ellas escogidas al azar: ${f.same} el mismo grupo, ${f.different} distinto, ${f.cantTell} no se pudieron decidir. Al calificar otra vez la prueba nueva de arriba con la regla nueva, las Confirmadas siguieron en ${f.freshRight} de ${f.freshShown} el mismo grupo, ${f.freshDifferent} distinto.`,
+  previousHeading: "Prueba anterior, antes de la corrección",
+  benchMissesHeading: "Cada error",
+  benchNoMisses: "Sin errores.",
+  benchMiss: (m) => `Par ${m.id}: Owed dijo ${m.ourTier}; la etiqueta dice ${m.label}.`,
+  tierNames: { confirmed: "Confirmado", likely: "Probable", cant_tell: "No se puede saber" },
+  labelNames: { same: "mismo grupo", different: "grupo distinto", cant_tell: "no se puede saber" },
+  limitsHeading: "Límites",
+  limits: [
+    "Confirmado significa que los dos registros apuntan con fuerza al mismo grupo. No significa que el grupo sea dueño del dinero. Solo el Estado decide un reclamo.",
+    "Los archivos son fotos de las fechas de arriba. El dinero puede reclamarse o cambiar después.",
+    "La lista del IRS puede incluir grupos que ya cerraron. Estar en la lista no prueba que el grupo siga funcionando.",
+    "Grupos distintos pueden tener el mismo nombre. Cuando la computadora no puede saber, lo dice.",
+    "La prueba es pequeña y una persona puso las etiquetas.",
+  ],
+  creditsHeading: "Créditos",
+  creditsIntro: "Cada biblioteca, herramienta, servicio, conjunto de datos y herramienta de IA que se usó. La lista se lee del archivo de créditos del proyecto (en inglés).",
+  creditsBuilt: "Lo que hice yo mismo",
+  creditsNote: "Las páginas en español se tradujeron con IA y solo se revisaron con pruebas de código, no con una persona que hable español.",
+  creditUse: "Se usa para",
+  creditLicense: "Licencia",
+  groupTitles: { Libraries: "Bibliotecas", "Services and tools": "Servicios y herramientas", Data: "Datos", "AI tools": "Herramientas de IA" },
+  claimLink: { label: "Cómo reclamar el dinero de su grupo", href: "/es/claim" },
+  switchLink: { label: "Read in English", href: "/method" },
+  safetyLine: "Owed no es el Estado. Reclamar es gratis en el sitio del Contralor del Estado. Nunca le pague a nadie para reclamar.",
+};

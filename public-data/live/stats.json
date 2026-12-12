@@ -1,0 +1,56 @@
+{
+  "by": "scripts/site-stats",
+  "source": "live",
+  "fileDate": "2026-12-02",
+  "irsDate": "2026-11-10",
+  "propertiesScanned": 3364790,
+  "nonprofitsChecked": 204755,
+  "pairsCompared": 60528273,
+  "peoplePublished": 0,
+  "scale": {
+    "orgLooking": {
+      "properties": 282353,
+      "propertiesWithCash": 275438,
+      "dollars": 858473524.94,
+      "cents": "858473524.94"
+    },
+    "kinds": {
+      "school": {
+        "properties": 4369,
+        "propertiesWithCash": 4303,
+        "dollars": 12234715.34,
+        "cents": "12234715.34"
+      },
+      "church": {
+        "properties": 1501,
+        "propertiesWithCash": 1424,
+        "dollars": 3779126.19,
+        "cents": "3779126.19"
+      },
+      "foodBank": {
+        "properties": 31,
+        "propertiesWithCash": 31,
+        "dollars": 107753.39,
+        "cents": "107753.39"
+      },
+      "other": {
+        "properties": 276452,
+        "propertiesWithCash": 269680,
+        "dollars": 842351930.02,
+        "cents": "842351930.02"
+      }
+    },
+    "endsLikeCompany": {
+      "properties": 260186,
+      "propertiesWithCash": 253731,
+      "dollars": 792402612.74,
+      "cents": "792402612.74"
+    },
+    "proven": {
+      "properties": 729,
+      "dollars": 3674775.5,
+      "cents": "3674775.50",
+      "shareOfDollarsPercent": "0.43"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "by": "scripts/pipeline-stats",
+  "source": "live",
+  "fileDate": "2026-12-02",
+  "irsDate": "2026-11-10",
+  "stateRows": 3898892,
+  "stateProperties": 3364790,
+  "groupRows": 284440,
+  "ownerRowsMatched": 283484,
+  "irsGroups": 204755,
+  "pairsScored": 60528273,
+  "pairsIfAll": 58044766420,
+  "tiers": {
+    "confirmed": 753,
+    "likely": 55,
+    "cantTell": 250283
+  },
+  "heldBack": {
+    "groups": 21,
+    "confirmed": 24,
+    "properties": 27
+  },
+  "published": {
+    "confirmedProperties": 729,
+    "confirmedGroups": 475,
+    "groupsWithCash": 469,
+    "likelyProperties": 52,
+    "groupFiles": 511,
+    "placeFiles": 286,
+    "megabytes": 0.76,
+    "people": 0
+  },
+  "runKey": "a33c28e15fbf",
+  "run": {
+    "seconds": 322.4,
+    "peakMiB": 882
+  },
+  "twice": {
+    "rows": 251091,
+    "secondRows": 251091,
+    "onlyInFirst": 0,
+    "onlyInSecond": 0,
+    "seconds": 6359.3,
+    "peakMiB": 648
+  },
+  "tests": {
+    "passed": 581,
+    "regressionFile": "tests/engine/decide.test.ts",
+    "regressionTest": "a campus name in SORT_NAME of a different student group is not a match"
+  }
+}

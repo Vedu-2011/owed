@@ -7,9 +7,24 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-heading: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-source-serif), Georgia, "Times New Roman", serif;
+  --color-paper: #FBF8F2;
+  --color-ink: #1C2420;
+  --color-quiet: #55605A;
+  --color-money: #0E5A3A;
+  --color-money-dark: #0A4A30;
+  --color-green-tint: #DDEFE4;
+  --color-green-ink: #0B4A30;
+  --color-amber-tint: #FBEFD3;
+  --color-amber-ink: #6B4200;
+  --color-gray-tint: #ECEAE4;
+  --color-gray-ink: #45484A;
+  --color-rose-tint: #FBE4E1;
+  --color-rose-ink: #7A1F1F;
+  --color-field: #F1EEE6;
+  --color-focus: #B45309;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -122,9 +137,38 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-paper text-ink;
+    font-size: 17px;
+    line-height: 1.55;
   }
+  @media (min-width: 1280px) {
+    body { font-size: 19px; }
+  }
+  h1, h2, h3 { font-family: var(--font-heading); font-weight: 600; }
+  :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
   html {
     @apply font-sans;
+    scroll-padding-top: 7rem; /* the sticky header never covers a #link target */
   }
+  @media (max-width: 767px) {
+    html { scroll-padding-bottom: 6rem; } /* the phone claim bar on group pages never covers a focused link */
+  }
+  body { overflow-x: clip; } /* lets home bands run edge to edge without a side scroll */
+}
+/* Full-width band inside the centered <main> (home page). */
+/* Inner edges line up with the header and footer (max-w-6xl + px-4 / md:px-8). */
+@layer components {
+  .bleed { margin-inline: calc(50% - 50vw); padding-inline: max(1rem, calc(50vw - 34rem)); }
+  @media (min-width: 768px) { .bleed { padding-inline: max(2rem, calc(50vw - 34rem)); } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* The printable group notice (/org/<id>/notice): its own paper size and margins, and no page padding around it. */
+@page notice { size: letter; margin: 0.45in; }
+@media print {
+  .notice-sheet { page: notice; }
+  main:has(.notice-sheet) { max-width: none; padding: 0; }
 }
