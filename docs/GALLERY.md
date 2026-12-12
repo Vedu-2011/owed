@@ -47,10 +47,16 @@ Look at order on Devpost: 1, 11, 3, 5, 6, 8, then the rest.
 - Shot 6: the map's tooltips are native (they do not show in a picture); the page text says the map total ($3,366,247) is lower than home ($3,674,776) because 46 groups have no county. Do not put shots 1 and 6 side by side without that line.
 - Shot 3: the phone's sticky "How to claim this" bar covers the bottom of the picture, as it does on a real phone.
 - Shots 4, 5, 8 and 9 are tall full-page pictures (long pages).
-- Shot 10: the search box placeholder is cut off on a phone ("Escriba una organización, PTA o ciu…"). It is the page, not the screenshot.
+- Shot 10: the phone picture ends in the middle of the Spanish home numbers; the search box is below the fold. It is the page, not the screenshot.
 - Shot 11 shows the bar widths scaled by group count, not dollars; the dollars are written beside each bar.
 - Tier words are one set: "Confirmed match" and "Likely match" on every page.
 - The old set (before the fixed data, $3,029,682) was replaced; it is in git history if needed.
 
 ## Retaken Dec 11, 2026 (production build, OWED_DATA=live, port 3005, stopped by port after)
 Shots 1, 2 (home, 1440 and 375) and 9 (`/method`, scrolled to "The honest test": 147 of 150 Confirmed right, 0 different, 3 can't tell). Same files in docs/gallery/devpost/.
+
+## Retaken Dec 11, 2026 after the street fold (all 11 shots)
+The street fold moved the headline from $3,234,208 / 374 groups to $3,674,776 / 469 groups, so the earlier Dec 10 and Dec 11 files were stale. All 11 files in docs/gallery/devpost/ were retaken from `OWED_DATA=live next start -p 3005` (production build), 1440 px desktop and 375 px phone, 2x.
+Same demo group (Oak Instrumental Music Booster Club, EIN 330791818, $1,000.00) and same place (Los Alamitos, $8,489, 2 groups); both unchanged by the fold.
+Checked by eye: shot 1 ($3,674,776, 469 groups, $1,402, $737,264, 0.43%), 6 (map $3,366,247; 46 groups with $308,529 left out), 9 (/method honest test: 147 of 150, 0 different), 10 (Spanish, same numbers), 11 (292 of 469; 6 groups hold 53%).
+Known and left alone (feature freeze): /method step 3 still says "Street addresses are not compared" and shot 9's section is about the earlier test; the street check is described lower on that page.

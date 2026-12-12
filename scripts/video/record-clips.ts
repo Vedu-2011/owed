@@ -166,7 +166,7 @@ const BEATS: Beat[] = [
     },
   },
   {
-    n: 8, slug: "small-groups-chart", scriptLine: "1:48 'honest part': most groups owed a small amount, one hospital almost half",
+    n: 8, slug: "small-groups-chart", scriptLine: "1:48 'honest part': most groups owed a small amount, one hospital more than forty percent",
     async run(page) {
       await page.goto(`${BASE}/`); await page.locator("form[data-ready]").waitFor();
       await wait(page, 1000);
