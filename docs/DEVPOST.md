@@ -9,9 +9,9 @@ pasted. The 300-pair test IS scored (docs/DATA-NOTES.md, Dec 10); the frozen res
 
 --- START OF DEVPOST TEXT ---
 
-**In short:** California is holding $1,314.20 <!-- src: public-data/live/orgs/770039617.json | 1314.2 --> for Somis Christian Community Church, a small church in Simi Valley. They probably don't know. That is typical: half of the groups are owed less than $1,311 <!-- src: run: halfBelow() in lib/ui/small-groups.ts on public-data/live (median 1310.66) -->. Owed read the State's list (3,364,790 <!-- src: public-data/live/stats.json | 3364790 --> properties) and checked it against every nonprofit the IRS lists in California. It found $3,234,207.61 <!-- src: public-data/live/index.json | 3234207.61 --> waiting for 374 <!-- src: public-data/live/index.json --> groups, counting only the surest matches.
+**In short:** California is holding $1,314.20 <!-- src: public-data/live/orgs/770039617.json | 1314.2 --> for Somis Christian Community Church, a small church in Simi Valley. They probably don't know. That is typical: half of the groups are owed less than $1,402 <!-- src: run: halfBelow() in lib/ui/small-groups.ts on public-data/live (median 1401.86) -->. Owed read the State's list (3,364,790 <!-- src: public-data/live/stats.json | 3364790 --> properties) and checked it against every nonprofit the IRS lists in California. It found $3,674,775.50 <!-- src: public-data/live/index.json | 3674775.50 --> waiting for 469 <!-- src: public-data/live/index.json --> groups, counting only the surest matches.
 
-**How big is the whole pile?** About $858 million <!-- src: public-data/live/stats.json | 858473524.94 --> of the State's list sits under organization-looking names, mostly companies. Owed has proven that $3.2 million <!-- src: public-data/live/stats.json | 3234207.61 --> of it belongs to specific nonprofits.
+**How big is the whole pile?** About $858 million <!-- src: public-data/live/stats.json | 858473524.94 --> of the State's list sits under organization-looking names, mostly companies. Owed has proven that $3.7 million <!-- src: public-data/live/stats.json | 3674775.5 --> of it (0.43 <!-- src: public-data/live/stats.json | 0.43 -->%) belongs to specific nonprofits.
 
 ## Inspiration
 
@@ -28,50 +28,50 @@ So I built Owed.
 ## What it does
 
 Owed checks the State's list against the IRS list of tax-exempt groups.
-I first called it a PTA tool, but of the 374 groups with money, only 5 <!-- src: run: count of kind "pta" among groups with cash in public-data/live/index.json --> are PTAs. 
+I first called it a PTA tool, but of the 469 groups with money, only 12 <!-- src: run: count of kind "pta" among groups with cash in public-data/live/index.json --> are PTAs. 
 
 - **Search.** Type a group or a town and see what the State is holding. No result does not mean nothing is owed, and the page links to the State's own search.
 - **Group page.** Each amount is listed with its State ID, plus a plain line that says why I think it is this group.
   Every match is "Confirmed" or "Likely". Anything weaker is not counted at all. I do not list it as "possible".
 - **Three steps to claim.** Claiming is free on the State Controller's own site, ClaimIt. No deadline <!-- src: docs/SOURCES.md | no time limit -->. The page walks through
-  the steps in plain words. It says what papers to get ready, and it says the State can take up to 180 days to decide <!-- src: docs/SOURCES.md | 180 days -->.
+  the steps in plain words. It says what papers to get ready and that the State can take up to 180 days to decide <!-- src: docs/SOURCES.md | 180 days -->.
   Paid "finders" can charge at most 10% <!-- src: docs/SOURCES.md | 10% -->. You do not need one.
-- **Tell this group.** Each group page has a one-page notice to print and a short message to copy, so someone who knows the group can tell them. Owed never contacts anyone.
-- **Money near you.** Type a ZIP code or a town on the home page to see groups there and in the county.
-- **Map.** A page for every county and town. 58 <!-- src: run: count of kind "county" in public-data/live/places/index.json --> counties and 198 <!-- src: run: count of kind "town" in public-data/live/places/index.json --> towns.
+- **Tell this group.** Each group page has a notice to print and a message to copy, so someone who knows the group can tell them. Owed never contacts anyone.
+- **Money near you.** Type a ZIP code or a town to see groups there and in the county.
+- **Map.** A page for every county and town. 58 <!-- src: run: count of kind "county" in public-data/live/places/index.json --> counties and 228 <!-- src: run: count of kind "town" in public-data/live/places/index.json --> towns.
 - **How it decides.** A page where you type any two names and watch the computer clean them up, compare them and decide.
 - **Spanish.** The home, group, claim and method pages also come in Spanish.
 
-The number on the home page is **$3,234,207.61** <!-- src: public-data/live/index.json --> that is waiting for
-**374** <!-- src: public-data/live/index.json --> groups. That counts only Confirmed matches, with each State property
-counted once, and it leaves out property that has already been paid out. The State's file is dated December 2, 2026 <!-- src: public-data/live/index.json | 2026-12-02 -->, the IRS list November 10, 2026 <!-- src: public-data/live/index.json | 2026-11-10 -->, and the site shows both.
+The number on the home page is **$3,674,775.50** <!-- src: public-data/live/index.json --> that is waiting for
+**469** <!-- src: public-data/live/index.json --> groups. That counts only Confirmed matches, with each State property
+counted once, and it leaves out property that has already been paid out.
 
-Behind that number: **586** <!-- src: public-data/live/index.json --> properties from **380** <!-- src: public-data/live/index.json --> groups are Confirmed.
-(380 groups have a Confirmed match; 374 have cash above $0.)
-**Likely** is a second, smaller pile: $176,125.81 <!-- src: public-data/live/index.json --> across
-43 <!-- src: public-data/live/index.json --> properties and 35 <!-- src: public-data/live/index.json --> groups.
+Behind that number: **729** <!-- src: public-data/live/index.json --> properties from **475** <!-- src: public-data/live/index.json --> groups are Confirmed.
+(475 groups have a Confirmed match; 469 have cash above $0.)
+**Likely** is a second, smaller pile: $208,507.00 <!-- src: public-data/live/index.json --> across
+52 <!-- src: public-data/live/index.json --> properties and 44 <!-- src: public-data/live/index.json --> groups.
 It is shown on the group's page with the word "likely" and is never added into the big number.
 
 ## Most of these groups are small
 
-- Half of the groups are owed less than $1,311 <!-- src: run: 187th of 374 sorted Confirmed amounts = 1310.66, so half are under $1,311; public-data/live/index.json | 1310.66 -->.
-- 237 <!-- src: run: count of groups under $2,000 in public-data/live/index.json --> of the 374 groups are owed less than $2,000.
-- But six groups are owed $50,000 or more, and together they hold 60 <!-- src: run: share of dollars held by the groups at $50,000 or more (bucket top in lib/ui/small-groups.ts) -->% of the dollars.
-- The biggest single group is one hospital with $1,544,006.13 <!-- src: public-data/live/index.json | 1544006.13 -->, about 48 <!-- src: run: 1544006.13 / 3234207.61 = 47.7% -->% of the total, mostly one kind of property. Without it the total is $1,690,201.48 <!-- src: run: 3234207.61 - 1544006.13 --> for 373 groups.
-- $654,912.05 <!-- src: run: sum of Confirmed cash on properties whose claimState is "pending" in public-data/live/orgs --> of the total (about 20%) is on properties where a claim has already been started, across 43 <!-- src: run: count of groups with a pending claim in public-data/live/orgs --> groups. It is still counted, because the State still holds it.
+- Half of the groups are owed less than $1,402 <!-- src: run: 235th of 469 sorted Confirmed amounts = 1401.86, so half are under $1,402; public-data/live/index.json | 1401.86 -->.
+- 292 <!-- src: run: count of groups under $2,000 in public-data/live/index.json --> of the 469 groups are owed less than $2,000.
+- But six groups are owed $50,000 or more, and together they hold 53 <!-- src: run: share of dollars held by the groups at $50,000 or more (bucket top in lib/ui/small-groups.ts) -->% of the dollars.
+- The biggest single group is one hospital with $1,551,911.13 <!-- src: public-data/live/index.json | 1551911.13 -->, about 42 <!-- src: run: 1551911.13 / 3674775.50 = 42.2% -->% of the total. Without it the total is $2,122,864.37 <!-- src: run: 3674775.50 - 1551911.13 --> for 468 groups.
+- $737,263.91 <!-- src: run: sum of Confirmed cash on properties whose claimState is "pending" in public-data/live/orgs --> of the total (about 20%) is on properties where a claim has already been started, across 53 <!-- src: run: count of groups with a pending claim in public-data/live/orgs --> groups. It is still counted, because the State still holds it.
 
-The map page adds up to about $295,000 less than the home page, because 40 <!-- src: run: count of groups with cash and no county in public-data/live/index.json --> groups have no county on file.
+The map page adds up to about $309,000 less than the home page, because 46 <!-- src: run: count of groups with cash and no county in public-data/live/index.json --> groups have no county on file.
 
 ## How I built it
 
-**The data.** Two public files, both free. From the State Controller, the "$500 and up" download. It has
+**The data.** Two public files. From the State Controller, the "$500 and up" download. It has
 3,898,892 <!-- src: docs/DATA-NOTES.md --> owner rows for 3,364,790 <!-- src: docs/DATA-NOTES.md --> separate properties.
 From the IRS, the California tax-exempt list: 204,755 <!-- src: docs/ORGS-NOTES.md --> rows.
 
 **I work to keep private people out.** Most rows in the State file are private people. I keep a row only if the owner name looks
 like an organization. That left 283,627 <!-- src: docs/DATA-NOTES.md --> rows. Everything else is thrown away when the
 file is loaded. A "care of" name inside an owner line is cut off. After matching, a second check looks for any group
-whose name looks like a person's name. It held back 18 <!-- src: ~/Hackathons/_coord/handoffs/2026-12-10-1835--build-4-all--codex-c--day3-publish.md | 18 orgs -->
+whose name looks like a person's name. It held back 21 <!-- src: public-data/live/pipeline.json | "groups": 21 -->
 groups to protect people's privacy. Those groups' money is not in the number above, and neither are 24 properties of theirs.
 
 **The matcher.** This is the part that is mine, and it is plain code, not AI. For each State row, the code:
@@ -88,21 +88,20 @@ Money is added up by code only, and when the code cannot tell, it says so. I wro
 
 **Same answer twice.** I ran the whole match from scratch two times and the two output files were identical, row for row. A separate check re-scored every Confirmed and Likely row and found 0 mistakes in how the rules were applied.
 
-**Tests.** 523 <!-- src: run: npx vitest run (Dec 11, 2026) --> automated tests pass, including tests that read the real data files and check that
+**Tests.** 582 <!-- src: run: npx vitest run (Dec 11, 2026) --> automated tests pass, including tests that read the real data files and check that
 the totals add up and that no private person's name, email or phone number is in them.
 
 ## Challenges
 
-- **My own test found a bug, and I fixed it.** I had two blind Claude reviewers label 300 name pairs, and I scored 200 of them once. 11 <!-- src: docs/DATA-NOTES.md | 11 times out of 13 --> of the 13 Confirmed pairs were right. The 2 that were wrong
+- **My own test found a bug, and I fixed it.** Two blind Claude reviewers labeled 300 name pairs, and I scored 200 of them once. 11 <!-- src: docs/DATA-NOTES.md | 11 times out of 13 --> of the 13 Confirmed pairs were right. The 2 that were wrong
   were both a university matched to a student honor-society chapter. The chapter's IRS record carried the campus name in a side field, and my
   rule counted that as proof. It should not: the IRS file itself says that field is not proof. I made a new rule that holds those pairs back
   as "can't tell", and I did not touch any other rule. The fix moved 3 <!-- src: docs/DATA-NOTES.md | 3 Confirmed became --> properties out of Confirmed. It also let 42 <!-- src: docs/DATA-NOTES.md | 42 properties --> properties of real universities in,
-  because the chapters had been blocking them. The headline went from $3,029,681.92 <!-- src: docs/DATA-NOTES.md | 3,029,681.92 --> to $3,234,207.61 <!-- src: public-data/live/index.json | 3234207.61 -->. I could not score the frozen 200 again (that is the
-  point of a frozen test), so the 84.6% below was measured before the fix.
-- **Being strict makes the number small.** Before the fix, of 1,218 <!-- src: ~/Hackathons/_coord/handoffs/2026-12-10-1830--build-4-all--codex--claude--day3-match.md --> properties whose name matched exactly,
-  only 569 <!-- src: ~/Hackathons/_coord/handoffs/2026-12-10-1830--build-4-all--codex--claude--day3-match.md --> passed. The rest were held back because the street disagreed, the ZIP disagreed,
+  because the chapters had been blocking them. The headline went from $3,029,681.92 <!-- src: docs/DATA-NOTES.md | 3,029,681.92 --> to $3,234,207.61 <!-- src: docs/DATA-NOTES.md | 3,234,207.61 -->, and a later street fix (below) took it to $3,674,775.50 <!-- src: public-data/live/index.json | 3674775.50 -->. The frozen 200 cannot be scored again, so the 84.6% below was measured before the fix.
+- **Being strict makes the number small.** Before the fixes, of 1,218 <!-- src: ~/Hackathons/_coord/handoffs/2026-12-10-1830--build-4-all--codex--claude--day3-match.md --> properties whose name matched exactly,
+  only 569 <!-- src: ~/Hackathons/_coord/handoffs/2026-12-10-1830--build-4-all--codex--claude--day3-match.md --> passed. The rest were held back because the street or ZIP disagreed,
   there was no address to check, or two groups could be the owner. I chose to publish the smaller true number.
-  647 <!-- src: public-data/live/index.json --> more properties (393 <!-- src: public-data/live/index.json --> groups) are "can't tell". I show only that count.
+  Today 552 <!-- src: public-data/live/index.json --> properties (330 <!-- src: public-data/live/index.json --> groups) are "can't tell". I show only that count.
 
 ## Accomplishments that I'm proud of
 
@@ -116,12 +115,14 @@ the totals add up and that no private person's name, email or phone number is in
 - "Same name" does not mean "same group". The State's own help page says companies can have the same name <!-- src: docs/SOURCES.md | companies can have the same name -->.
 - Test on data you did not tune on. I drew 300 pairs, evenly across name-score bands, before changing anything. Two separate, blind Claude reviewers labeled them, **not a person**. They agreed on 285 <!-- src: docs/DATA-NOTES.md | 285 of 300 --> of 300, and the 15 they split on count as "can't tell". I scored the other 200 exactly once: 11 of the 13 Confirmed pairs were right (84.6% <!-- src: docs/DATA-NOTES.md | 84.6% -->, range 57.8%–95.7% <!-- src: docs/DATA-NOTES.md | 57.8%–95.7% -->). That is a small sample, NOT a statewide rate. About two in three real matches were left as "can't tell", so Owed finds fewer groups than exist.
 
-**Accuracy after the fix:** I drew 150 new random strong (Confirmed) matches the fixed rules had never been scored on, and two AI reviewers checked them blind (not a person). 147 <!-- src: bench/results.json | "right": 147 --> were right, 0 <!-- src: bench/results.json | "different": 0 --> were wrong, and 3 <!-- src: bench/results.json | "cantTell": 3 --> were unsure. The 3 were each a local teacher or parent group matched to its state parent group at the same address. I changed no rule after seeing them. Likely did worse (16 of 26 right), so it is never added into the big number.
+**Accuracy after the fix:** I drew 150 new random strong (Confirmed) matches the fixed rules had never been scored on, and two AI reviewers checked them blind (not a person). 147 <!-- src: bench/results.json | "right": 147 --> were right, 0 <!-- src: bench/results.json | "different": 0 --> were wrong, and 3 <!-- src: bench/results.json | "cantTell": 3 --> were unsure. The 3 were each a local teacher or parent group matched to its state parent group at the same address. I changed no rule because of them. Likely did worse (16 of 26 right), so it is never added into the big number.
+
+**Street spelling:** I later made the street check read "Main St" and "MAIN STREET" as the same street. Two AI reviewers, each alone, checked 120 <!-- src: bench/results.json | "checked": 120 --> of the newly Confirmed pairs blind: 0 <!-- src: bench/results.json | "different": 0 --> were different. The fresh test stayed at 147 of 150 right.
 
 ## What's next
 
-- Have a person check a bigger sample than my AI reviewers did, and the 18 held-back groups.
-- A native-speaker check of the Spanish pages (AI-assisted so far).
+- Have a person check a bigger sample than my AI reviewers did, and the 21 held-back groups.
+- A native-speaker check of the Spanish pages.
 - Tell nonprofits myself, but only after a person re-scores the test.
 
 ## Connection to computer science

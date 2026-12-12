@@ -31,20 +31,20 @@ Look at order on Devpost: 1, 11, 3, 5, 6, 8, then the rest.
 
 | # | File | Caption |
 |---|---|---|
-| 1 | 01-home-desktop.png | $3,234,208 that the State is holding for 374 California nonprofits. Half of them are owed less than $1,311. $654,912 already has a claim started. |
+| 1 | 01-home-desktop.png | $3,674,776 that the State is holding for 469 California nonprofits. Half of them are owed less than $1,402. $737,264 already has a claim started. |
 | 2 | 02-home-phone.png | The same home page on a phone, with the search box and button. |
 | 3 | 03-group-phone.png | A small group: $1,000.00 in a Confirmed match for a music booster club, with the free "How to claim this" bar. |
 | 4 | 04-group-list-desktop.png | The same group on a desktop: the property, why we think it is them, and the free claim steps. |
 | 5 | 05-claim-desktop.png | Three steps to claim for free on the State's site. There is no deadline. |
-| 6 | 06-map-desktop.png | California counties shaded by Confirmed dollars. 40 groups with $295,285 have no county and are said to be left out. |
+| 6 | 06-map-desktop.png | California counties shaded by Confirmed dollars. 46 groups with $308,529 have no county and are said to be left out. |
 | 7 | 07-place-phone.png | Los Alamitos: $8,489 in Confirmed matches for 2 groups. |
 | 8 | 08-how-desktop.png | Two made-up names go through tidy, compare, check the place, decide, and come out Confirmed. |
 | 9 | 09-method-desktop.png | The two public files with their dates, how matching works, the test result and what is left out. |
 | 10 | 10-spanish-home-phone.png | The Spanish home page with the same numbers and a link back to English. |
-| 11 | 11-small-groups-desktop.png | "Most groups are owed a small amount": 237 of 374 groups are owed under $2,000; the 6 groups owed $50,000 or more hold 60% of the dollars; six real small groups with "See the proof". |
+| 11 | 11-small-groups-desktop.png | "Most groups are owed a small amount": 292 of 469 groups are owed under $2,000; the 6 groups owed $50,000 or more hold 53% of the dollars; six real small groups with "See the proof". |
 
 ## Honest notes from the check
-- Shot 6: the map's tooltips are native (they do not show in a picture); the page text says the map total ($2,938,923) is lower than home ($3,234,208) because 40 groups have no county. Do not put shots 1 and 6 side by side without that line.
+- Shot 6: the map's tooltips are native (they do not show in a picture); the page text says the map total ($3,366,247) is lower than home ($3,674,776) because 46 groups have no county. Do not put shots 1 and 6 side by side without that line.
 - Shot 3: the phone's sticky "How to claim this" bar covers the bottom of the picture, as it does on a real phone.
 - Shots 4, 5, 8 and 9 are tall full-page pictures (long pages).
 - Shot 10: the search box placeholder is cut off on a phone ("Escriba una organización, PTA o ciu…"). It is the page, not the screenshot.

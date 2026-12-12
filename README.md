@@ -14,7 +14,7 @@ These come from `public-data/live/` (State file dated 2026-12-02, IRS list dated
 on the home page, and only the surest matches ("Confirmed") are counted, with each State property counted once.
 
 - 3,364,790 State properties read, checked against 204,755 IRS rows for California.
-- $3,234,207.61 waiting for 374 groups. Half of those groups are owed less than $1,311.
+- $3,674,775.50 waiting for 469 groups. Half of those groups are owed less than $1,402.
 - 60,528,273 name pairs compared (a short list per name, not every pair).
 - 0 private people published.
 

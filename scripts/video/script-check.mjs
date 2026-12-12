@@ -35,12 +35,12 @@ const companyShare = stats.scale.endsLikeCompany.dollars / stats.scale.orgLookin
 // say: must appear in the narration (said aloud). screen: must appear in the on-screen column.
 const claims = [
   { say: "about thirteen hundred dollars for somis", data: `church ${dollars(church.totalConfirmed)}`, ok: near(church.totalConfirmed, 1300, 50) },
-  { say: "three point two million dollars", data: dollars(index.totals.confirmed.dollars), ok: near(index.totals.confirmed.dollars / 1e6, 3.2, 0.05) },
-  { say: "374 nonprofits", data: `${index.totals.confirmed.orgsWithCash} groups with cash`, ok: index.totals.confirmed.orgsWithCash === 374 },
+  { say: "three point seven million dollars", data: dollars(index.totals.confirmed.dollars), ok: near(index.totals.confirmed.dollars / 1e6, 3.7, 0.05) },
+  { say: "469 nonprofits", data: `${index.totals.confirmed.orgsWithCash} groups with cash`, ok: index.totals.confirmed.orgsWithCash === 469 },
   { say: "eight hundred fifty-eight million", data: dollars(stats.scale.orgLooking.dollars), ok: Math.round(stats.scale.orgLooking.dollars / 1e6) === 858 },
   { say: "mostly companies", data: `ends-like-company ${(companyShare * 100).toFixed(0)}% of those dollars`, ok: companyShare > 0.5 },
-  { say: "about thirteen hundred dollars or less", data: `median group ${dollars(median)}`, ok: near(median, 1300, 50) },
-  { say: "almost half of the total", data: `top group ${(topShare * 100).toFixed(1)}% of dollars`, ok: topShare > 0.45 && topShare < 0.5 },
+  { say: "about fourteen hundred dollars or less", data: `median group ${dollars(median)}`, ok: near(median, 1400, 50) },
+  { say: "more than forty percent of the total", data: `top group ${(topShare * 100).toFixed(1)}% of dollars`, ok: topShare > 0.4 && topShare < 0.45 },
   { say: "three point four million state properties", data: `${pipe.stateProperties.toLocaleString("en-US")} properties`, ok: near(pipe.stateProperties / 1e6, 3.4, 0.05) },
   { say: "more than sixty million pairs", data: `${pipe.pairsScored.toLocaleString("en-US")} pairs scored`, ok: pipe.pairsScored > 60e6 && pipe.pairsScored < 61e6 },
   { say: "150 new strong matches", data: `${fresh.shown} shown`, ok: fresh.shown === 150 },
@@ -49,13 +49,13 @@ const claims = [
   { say: "three unsure", data: `${fresh.cantTell} can't tell`, ok: fresh.cantTell === 3 },
   { screen: "$1,314.20", data: dollars(church.totalConfirmed), ok: dollars(church.totalConfirmed) === "$1,314.20" },
   { screen: "770039617", data: church.org.ein, ok: church.org.ein === "770039617" },
-  { screen: "237 of 374 under $2,000", data: `${amounts.filter((x) => x < 2000).length} of ${amounts.length}`, ok: amounts.filter((x) => x < 2000).length === 237 && amounts.length === 374 },
-  { screen: "half under $1,311", data: `${amounts[186]} (187th of ${amounts.length})`, ok: Math.floor(amounts[186]) + 1 === 1311 },
-  { screen: "six groups hold 60%", data: `${big.length} groups at $50,000+ hold ${(big.reduce((s, x) => s + x, 0) / total * 100).toFixed(1)}%`, ok: big.length === 6 && Math.round(big.reduce((s, x) => s + x, 0) / total * 100) === 60 },
-  { screen: "one hospital 47.7%", data: `${(topShare * 100).toFixed(1)}%`, ok: (topShare * 100).toFixed(1) === "47.7" },
+  { screen: "292 of 469 under $2,000", data: `${amounts.filter((x) => x < 2000).length} of ${amounts.length}`, ok: amounts.filter((x) => x < 2000).length === 292 && amounts.length === 469 },
+  { screen: "half under $1,402", data: `${median} (${Math.ceil(amounts.length / 2)}th of ${amounts.length})`, ok: Math.floor(median) + 1 === 1402 },
+  { screen: "six groups hold 53%", data: `${big.length} groups at $50,000+ hold ${(big.reduce((s, x) => s + x, 0) / total * 100).toFixed(1)}%`, ok: big.length === 6 && Math.round(big.reduce((s, x) => s + x, 0) / total * 100) === 53 },
+  { screen: "one hospital 42.2%", data: `${(topShare * 100).toFixed(1)}%`, ok: (topShare * 100).toFixed(1) === "42.2" },
   { screen: "58 billion", data: pipe.pairsIfAll.toLocaleString("en-US"), ok: Math.round(pipe.pairsIfAll / 1e9) === 58 },
-  { screen: "359 s", data: `${pipe.run.seconds} s`, ok: pipe.run.seconds === 359 },
-  { screen: "18 held back", data: `${pipe.heldBack.groups} groups`, ok: pipe.heldBack.groups === 18 },
+  { screen: "322 s", data: `${Math.round(pipe.run.seconds)} s`, ok: Math.round(pipe.run.seconds) === 322 },
+  { screen: "21 held back", data: `${pipe.heldBack.groups} groups`, ok: pipe.heldBack.groups === 21 },
   { screen: "$858M", data: dollars(stats.scale.orgLooking.dollars), ok: Math.round(stats.scale.orgLooking.dollars / 1e6) === 858 },
 ];
 
@@ -75,7 +75,7 @@ for (const c of claims) {
 }
 
 // Guard: every digit-number in the narration must be one of the claims above, so a new number cannot slip in unchecked.
-const known = new Set(["374", "150", "147"]);
+const known = new Set(["469", "150", "147"]);
 const loose = (narration.match(/\d[\d,.]*/g) ?? []).map((n) => n.replace(/[,.]+$/, "")).filter((n) => !known.has(n));
 line(loose.length === 0, "guard", "no unchecked digits in the narration", loose.length ? `unchecked: ${loose.join(", ")}` : "none", "");
 
