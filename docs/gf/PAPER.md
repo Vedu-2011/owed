@@ -1,0 +1,102 @@
+# Owed: matching California's unclaimed-property file to nonprofits, with stated error ranges
+
+**Working paper, v1 · Vedhanth Mellamputi · high-school student, Irvington High School, Fremont, California · Dec 16, 2026 data**
+Status: not peer reviewed. Student work; it can be wrong. For learning and checking only. Not financial or legal advice.
+Live tool: https://owed-ashen.vercel.app · Research page: https://owed-ashen.vercel.app/research (live after the Dec 19 merge)
+
+## Abstract
+
+California's State Controller publishes a file of unclaimed property. The IRS publishes a list of exempt organizations. I matched the two with plain, deterministic rules (no AI in the matcher) and kept only the most certain tier, called Confirmed, for any dollar total. On the State file dated Dec 16, 2026 and the IRS list dated Dec 7, 2026, Confirmed matches are **$3,977,248.02** across **782** properties held for **487** nonprofit groups. Half of those groups are owed $1,450 or less, and 297 of 487 are owed under $2,000. Two AI reviewers (not a person) read 150 random Confirmed pairs: 147 were the same group, none were different, 3 could not be called (95% range 97.5%–100.0%). The same engine misses real matches, and I do not yet have a recall estimate. I describe the data, the method, the checks, three findings, the legal cap on finder fees, the limits, and five studies I would like to run with a researcher who has better tools than I do.
+
+## 1. Motivation
+
+Small nonprofits run close to the edge. The Nonprofit Finance Fund's 2025 survey summary says "Over half (52%) of respondents reported having 3 months or less of cash on hand" (Nonprofit Finance Fund, 2025 survey executive summary, https://nff.org/wp-content/uploads/NFF-2025-Survey-Executive-Summary-1.pdf). For a group like that, a check of a few hundred dollars that sits in a state account is not small.
+
+California says it holds "more than $15 billion in unclaimed property, representing over 84 million individual properties" (Controller Malia Cohen, quoted by Patch, Mar 2026: https://patch.com/california/across-ca/ca-has-15-billion-unclaimed-property-could-some-it-be-yours). Searching and claiming is free on the State's site. The law lets a paid "investigator" or finder take at most "10 percent of the recovered property" and forbids asking the owner to pay before the claim is approved (Controller, Unclaimed Property Law and Regulations, Feb 2026, CCP §1582: https://www.sco.ca.gov/files-upd/guide_upd_updlaw.pdf).
+
+The research question that started this: how much of the State's file belongs to organizations that could be found and told, and what does it look like when we do it with rules a person can read?
+
+## 2. Data
+
+All data are public. No private person is in any output: rows with a person's name are dropped at load, and a second check holds back groups that look like a person (21 groups held back).
+
+| Source | Date | Size used here |
+|---|---|---|
+| State Controller, unclaimed property records (California) | Dec 16, 2026 | 3,938,391 rows, 3,397,770 distinct properties |
+| IRS Exempt Organizations Business Master File, California | Dec 7, 2026 | 205,183 organizations |
+
+Links and exact quotes are in docs/SOURCES.md. The State file has no street address and no EIN for owners, only owner name, city and ZIP, and the holder (the company that handed the money to the State). That limit shapes every choice below. A look-alike public tool exists; Owed is not the first to search this file.
+
+## 3. Matching method
+
+The rules are in code and in docs/MATCHING-SPEC.md. In short:
+
+1. **Clean names** the same way on both sides: case, accents, punctuation, "and", legal endings, a short list of low-risk abbreviations (for example PTA). No words are dropped from the middle of a name.
+2. **Score** each candidate pair: name score = 100 × (0.6 × token overlap + 0.4 × character similarity). The score is a way to find candidates; it never decides alone.
+3. **Gates decide the tier, in code.** *Confirmed* needs an exact name after cleanup (or a name the IRS itself lists as an alternate), an exact ZIP, no conflict in city, no chapter or local-number clash, and a unique best candidate with a clear lead. *Likely* is weaker and is never added into any total. Everything else is *Can't tell*.
+4. **Scale.** 61,369,488 name pairs were scored, out of about 58,900,447,529 if every property were compared to every organization. Tiers: 806 Confirmed pairs, 56 Likely, 253,574 Can't tell. The whole run is repeated from scratch and gives the same rows (0 rows differ).
+5. **Money is added by code only**, each property once, Confirmed only, paid claims at $0.
+
+I did not use AI in the matcher, the money math, or the offer checker.
+
+## 4. Validation
+
+Both checks used two blind Claude reviewers (AI, **not a person**). Each saw only names, city and ZIP, not the score or tier. Disagreements count as "can't tell". Precision means same ÷ (same + different), with a 95% Wilson range.
+
+| Check | Pairs | Confirmed result | Likely result |
+|---|---|---|---|
+| First check (December 10, 2026), before a fix | 200 | 11 of 13 right; range 57.8%–95.7% | see data notes |
+| Fresh random check (December 10, 2026), after the fix | 176 | 147 right, 0 different, 3 can't tell of 150; precision 100.0%, range 97.5%–100.0%% | 16 right, 2 different, 8 can't tell; range 67.2–96.9% |
+| Newest file, new pairs (Dec 16, 2026) | 100 | 100 right, 0 wrong; 95% lower bound 96.3% | none |
+
+The first check found two wrong Confirmed pairs (a university matched to an honor society that lists the university's name). A rule was added afterward, and the fresh check was drawn after the fix. I changed no rule after seeing the fresh result. **Limits of these checks:** the reviewers are AI and may share blind spots; they read three fields only; "right" means the names, city and ZIP point to the same group, not that the group owns the money; a sample of 150 of 608 Confirmed pairs at the time is not all of them.
+
+**Recall is not measured.** In the first check about two in three "same" pairs had been left as Can't tell. Owed therefore under-counts. [GAP: the validation report (recall estimate, sensitivity) from the data lane is not on branch gf yet; replace this sentence with its numbers.]
+
+## 5. Findings
+
+All dollars are Confirmed only, State file Dec 16, 2026. Likely is never added in.
+
+1. **One payment is 38.4% of the money.** The largest property type, "Commissions", is a single payment of $1,528,861.15. Without it the total is lower by that share. Medians and counts are more honest than the total here: the middle group is owed $1,450.
+2. **Most groups are owed small amounts, but a few hold most of the dollars.** 297 of 487 groups are owed under $2,000 and hold $295,019.18 (7.4% of the dollars); the 50 groups owed $10,000 or more hold $3,097,875.57 (77.9%).
+3. **The holder list is short and uneven.** The largest holder in this file is ELEVANCE HEALTH INC (13 groups, $1,557,908.65). By the kinds I could label by rule, banks hold $453,392.93 and insurers $150,004.05; 84.7% of the dollars sit with holders my rules label "other". The rules are crude, so I show that share and do not hide it.
+4. **New money appears quickly.** Since the Dec 2 file, 33 more groups and $168,848.71 appeared in Confirmed.
+5. **Who is left behind: a gap.** The question "which nonprofits, among all California nonprofits, are least likely to find their money" needs the full IRS list as a denominator and a size or revenue field. [GAP: analysis/REPORT.md (left-behind analysis against all California nonprofits) is not on branch gf yet. No left-behind number is claimed here.]
+6. **Not a Confirmed result:** 285,891 properties worth $873,114,715.36 have owner names that merely look like organizations. Confirmed money is 0.46% of that. The rest is unmatched, not proven to belong to a nonprofit, and should not be quoted as money owed.
+
+## 6. Finder-fee rules
+
+California limits what a paid finder (an "investigator") may take: "not in excess of 10 percent of the recovered property", and no fee may be collected before the claim is approved (CCP §1582, quoted in the Controller's guide above). Claiming yourself is free. If every Confirmed group used a finder at the full 10%, the most they could pay together is **up to $397,724.80**. That number is a ceiling, not a saving: most groups would never hire one. Owed has a plain-rule checker for offers; it cites the same law and makes no AI call.
+
+## 7. Limits
+
+- Only California. The State file has no street or EIN for owners, so Confirmed relies on name + ZIP + city.
+- Confirmed is conservative; recall is unknown and is probably low.
+- All accuracy labels are from AI reviewers. No person has checked them.
+- Amounts are what the State listed on the file date. Claims already paid are counted as $0 only where the file shows it.
+- "Right match" does not mean a group is entitled to the money. The State decides claims.
+- I am a student, I have not had this reviewed by a researcher, and I would like it to be.
+
+## 8. Open questions and studies I would like to do with someone
+
+1. **Recall.** Data: a stratified random sample of State rows plus the IRS list. Method: have people with a nonprofit-finance background label several hundred pairs (two raters, report agreement), then estimate recall and precision by stratum with confidence intervals.
+2. **Who is left behind.** Data: the full IRS list with revenue and age (and, if available, Form 990 totals). Method: compare the share of groups with a Confirmed match across revenue bands; logistic model of "has a match" on size, age, county and type. Needs a proper denominator.
+3. **How much would a finder really take?** Data: the Controller's paid-claim counts by claimant type (if the State will share them), plus Owed's ceiling. Method: compare ceiling to realized finder shares; test the "up to 10%" bound.
+4. **Where money gets lost: holders and property types.** Data: this file across several State releases (the file changes). Method: track how new properties age and which holders repeat; test whether a handful of holders drive the totals.
+5. **Does telling a group help?** Data: opt-in notices to a random half of matched groups, then public claim status later. Method: a randomized comparison. This needs an ethics review and a partner; I would not run it alone.
+
+## 9. Reproducibility
+
+Public data, deterministic code, and the same run twice gives the same rows. The matching rules (docs/MATCHING-SPEC.md), data notes (docs/DATA-NOTES.md), sources (docs/SOURCES.md) and the checks (bench/) are in the project repository. Every number in this paper is filled from the data files by `node docs/gf/paper.ts` and a test (`tests/docs/gf-paper.test.ts`) checks it. A downloadable dataset, codebook and validation report are being added on the Research page: [GAP: the downloadable dataset and codebook are not on branch gf yet; link them when they are.]
+
+## 10. Disclosure
+
+Owed was built Dec 5–12, 2026 for BUILD 4 ALL and improved for the Global FinTech Innovation Challenge. Claude Code (Anthropic) wrote the code from my plans and helped draft this paper; I chose the questions, the rules and the limits. Two AI reviewers labeled the accuracy checks.
+
+## References
+
+- Nonprofit Finance Fund. 2025 survey, executive summary. https://nff.org/wp-content/uploads/NFF-2025-Survey-Executive-Summary-1.pdf
+- California State Controller. Download Unclaimed Property Records; Unclaimed Property Law and Regulations (Feb 2026), CCP §1582; Investigator Handbook. https://www.sco.ca.gov
+- Internal Revenue Service. Exempt Organizations Business Master File Extract. https://www.irs.gov
+- Patch. "CA Has $15B In Unclaimed Property: How To Get What You're Owed." Mar 2026.
+- (more references are added after the research-hooks step)
