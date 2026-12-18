@@ -9,7 +9,7 @@ Owed
 ## Field: Tagline (60 characters or less)
 Find nonprofit money the State holds, and spot a bad finder
 
-## Field: About the project (paste everything between the two lines; 10076 characters)
+## Field: About the project (paste everything between the two lines; 10126 characters)
 -----
 **Before this competition:** Owed already existed. I built it Dec 5–12, 2026 for BUILD 4 ALL: it matched the State's unclaimed-property file to the IRS list of California nonprofits and let people search, see the proof and learn to claim for free. **Built for this competition (from Dec 17, 2026):** a page on where nonprofit money gets lost, an "Is this offer fair?" checker for finder fees, a re-run of the whole match on the State's newer file, a new accuracy check, and Spanish for the new pages. **AI:** Claude Code wrote the code from my plans; there is no AI in the matcher, the money math or the offer checker. Full disclosure is near the end.
 
@@ -39,7 +39,7 @@ California Code of Civil Procedure §1582, read in the State Controller's law bo
 The cap does not apply to county probated estates. The checker covers cash property claims by a finder and cannot know your whole situation.
 
 ## How I built it
-Two public files: the State Controller's unclaimed-property download (dated Dec 16, 2026, 3,938,391 owner rows) and the IRS list of tax-exempt groups (dated Dec 7, 2026, 205,183 organizations). Plain code cleans names, scores 61,369,488 pairs and sets a tier. Money is added by code only. A privacy filter drops rows that look like a person before anything is saved, and 21 more groups were held back after matching. The pages are made from small data files built ahead of time, so they load on a slow phone. The offer checker is a short list of rules with a test for each one. 730 automated tests pass.
+Two public files: the State Controller's unclaimed-property download (dated Dec 16, 2026, 3,938,391 owner rows) and the IRS list of tax-exempt groups (dated Dec 7, 2026, 205,183 organizations). Plain code cleans names, scores 61,369,488 pairs and sets a tier. Money is added by code only. A privacy filter drops rows that look like a person before anything is saved, and 21 more groups were held back after matching. The pages are made from small data files built ahead of time, so they load on a slow phone. The offer checker is a short list of rules with a test for each one. 888 automated tests pass.
 
 ## Challenges
 - One payment is 38.4% of all the dollars, so a chart of dollars alone would be one bar. I show counts too.
@@ -59,7 +59,7 @@ Two public files: the State Controller's unclaimed-property download (dated Dec 
 ## Disclosure
 **Pre-existing work.** Owed (BUILD 4 ALL, Dec 5–12, 2026): the matcher, privacy rules, search, group pages, claim steps, map, "how it decides", Method page and first Spanish pages. https://devpost.com/software/owed-j7934s
 **New for this event (from Dec 17, 2026):** the four items above, from the git history after Dec 17, 5:30 PM PT. The full commit list is in docs/gf/DISCLOSURE.md.
-**AI help.** Claude Code (Anthropic) wrote the code from my plans. Claude chat helped me plan. Blind Claude reviewers (not a person) labeled name pairs in the accuracy checks. There is no AI in the matcher or the money math, and the site makes no AI call.
+**AI help.** Claude Code (Anthropic) wrote the code from my plans. Claude chat helped me plan. Blind Claude reviewers (not a person) labeled name pairs in the accuracy checks. The video voiceover is AI (macOS text-to-speech). There is no AI in the matcher or the money math, and the site makes no AI call.
 **What I made myself.** The idea, the rules and tiers, what to show and what to hold back, the safety wording, and the choice of what is new.
 **Third party.** Public State and IRS files; Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Zod, DuckDB, Parquet, Vitest, Playwright, axe-core, Vercel, Upstash Redis. Licenses: Method page credits.
 
@@ -79,7 +79,7 @@ Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Zod, DuckDB, Parquet, Vites
 ## Field: Try-it links
 - Live site: <LIVE URL, https://owed-ashen.vercel.app unless a new one is set>
 - Code repo: <REPO URL or none>
-- Video (2:30 or less): <VIDEO URL>
+- Video (2:30 or less): <VIDEO URL> (AI voiceover, macOS text-to-speech)
 
 ## Field: Prize picks
 Best Practical Impact and Best Innovation. (Prizes are 1st, 2nd, 3rd, Best Innovation, Best Practical Impact.)
