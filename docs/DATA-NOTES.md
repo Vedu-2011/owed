@@ -233,3 +233,28 @@ Run: `npx --offline tsx pipeline/insights/run.ts [--live <folder>] [--out <file>
 - Concentration to show honestly: one property (code MS02 Commissions) is $1,528,861.15 = 41.6% of the headline. Show property counts next to dollars.
 - finderFee: `maxFeesAvoided` = 10% of `totals.cash` (CCP §1582 cap), by code.
 - newSince is filled only when a run is given an older State file's property ids (`--prev-ids`); otherwise null.
+
+## Fresh State file: Dec 16 2026 run (gf2, Dec 17 2026)
+
+Old → new headline (Confirmed, the only tier added into money):
+
+| | Dec 2 file + Nov 10 IRS | Dec 16 file + Dec 7 IRS |
+|---|---|---|
+| Confirmed cash | $3,674,775.50 | $3,977,248.02 |
+| Confirmed properties | 729 | 782 |
+| Groups with cash | 469 | 487 |
+| Org files published | 511 | 529 |
+
+- Same code, same rules. Nothing in `engine/` or the matcher changed. Only the two input files changed. The run key (`match/stats.json` → `run`) is different because the inputs are different.
+- Published only after both gates passed: the people check had 0 failures (529 org names + 200 sampled rows; email 0, phone 0, representative 0, person-looking 0) and the totals reconcile to the cent (`index.json` Confirmed $3,977,248.02 + held back $50,914.15 = the matcher's $4,028,162.17).
+- What moved (by PROPERTY_ID, Confirmed only): 690 properties are in both runs with the same amount; 39 left the Confirmed list ($102,225.56); 92 joined ($404,698.08). Of the 92, 34 ($168,848.71, 33 groups) are new State rows that were not in the Dec 2 file (this is `insights.json` → `newSince`); the other 58 were already in the Dec 2 file and were not Confirmed then. Of the 39 that left, 38 are still in the State file and still unpaid (35 "none", 3 "pending"), so they dropped out because the newer IRS list or the owner rows changed, not because anyone was paid. One left the State file. I did not look into why, one by one.
+- Property ids from Dec 2 were read from the raw Dec 2 CSVs (3,364,790 distinct ids, same as the Dec 2 distinct count).
+- Insights on the new data: "other" holders = 84.7% of cash and 77.6% of properties (the Dec 2 figures were 83.1% and 76.7%). One MS02 Commissions property is still $1,528,861.15 = 38.4% of the new headline. The finder-fee cap line is up to $397,724.80. Two property codes that were new (TR89, 68) got Spanish names in `labels-es.ts`.
+- Scripts and settings added for this run: `OWED_FILE_DATE` and `OWED_IRS_DATE` (match dates, defaults Dec 2 and Nov 10), `OWED_PUBLISH_REPO` (where the publisher writes, so a trial can go into a separate folder), `scripts/pairs/export-fresh-gf.ts` (draws the fresh pairs) and `bench/score-gf.ts` (scores them once).
+
+### Fresh accuracy check: 100 new random Confirmed pairs (Dec 17 2026)
+
+- Draw: seed 20261217, display order seed 20261218, both written in the script before any label existed. 806 Confirmed properties were available; 596 pairs used in earlier checks (by visible name, city, ZIP and EIN) were excluded; 100 were drawn.
+- Labels: two fresh blind Claude Sonnet reviewers (subagents, no paid API), each given ONLY names, city and ZIP, "same / different / cant_tell, never guess". **Labels are by two blind Claude reviewers, not by a person.**
+- Result: right 100, wrong 0, unsure 0. The two reviewers agreed on 100 of 100 pairs. 95% lower bound on precision 96.3%.
+- Read it plainly: neither reviewer found a wrong match in 100 random Confirmed pairs. Both are AI, they read only names, city and ZIP, and both said "same" for every pair, so this shows no wrong matches were visible from those fields. It cannot show whether they would have caught one. No rule was changed after seeing the result. The file was scored once (`gf-scored.json` marker).
