@@ -39,7 +39,7 @@ Recount after any edit: paste the narration column into `wc -w`.
 - $1,314.20 (opening group) · Somis Christian Community Church · EIN 770039617: public-data/live/orgs/770039617.json
 - about $873 million organization-looking · $4.0M proven (0.46%): public-data/live/stats.json `scale` (orgLooking.dollars 873114715.36; proven.dollars 3977248.02). Say "mostly companies" (endsLikeCompany is $806M of it) and "eight hundred seventy-three million"; never "owed to charities".
 - 297 of 487 under $2,000 · half under $1,450 · eight groups 54.8% · one hospital 39.0% (computed from public-data/live/index.json Dec 17): lib/ui/small-groups.ts on public-data/live (same as docs/DEVPOST.md)
-- "about fifty-nine billion": pairsIfAll 58,900,447,529 in public-data/live/pipeline.json (287,207 group-like rows × 205,183), the same number /method shows
+- "about fifty-nine billion": pairsIfAll 58,900,447,529 in public-data/live/pipeline.json (287,063 matched group-like rows × 205,183), the same number /method shows
 - about 28 minutes (1,687 s; the Dec 2 run was 322 s): public-data/live/pipeline.json run.seconds, same as /method. 21 groups held back: pipeline.json heldBack.groups. 11 of 13 · 300 pairs: docs/DATA-NOTES.md and docs/DEVPOST.md
 - "about two hundred kilobytes": gzip HTML + JS + CSS of /claim, /how, /method and /org pages (201–209 KB; the home page is 294 KB, so do not say "every page"), measured on a live build Dec 10. Fonts and images are not counted.
 - Accessibility: say only "passes automatic accessibility checks". Playwright + axe run in the gate (0 serious or critical). It is an automatic check, not a test with a real screen-reader user. Do not say more than that.
