@@ -38,6 +38,8 @@ export interface PublishInput {
   irsDate: string; // IRS snapshot
   /** The people check (pipeline/audit/people.mjs problemWithName): non-null = the name looks like a person. */
   nameProblem: (name: string) => string | null;
+  /** Two-letter state of this file (default CA). Only decides the county names and whether the California map's counties are listed. */
+  state?: string;
 }
 
 export interface IndexEntry {
@@ -95,8 +97,10 @@ export function titleCase(text: string): string {
 
 const MAP_BY_KEY = new Map(MAP_COUNTIES.map((c) => [c.name.toLowerCase(), c]));
 /** IRS county ("LOS ANGELES") → "Los Angeles County" using the map's own spelling; null if unknown. */
-export function countyLabel(raw: string | null): string | null {
+export function countyLabel(raw: string | null, state = "CA"): string | null {
   if (!raw?.trim()) return null;
+  // Other states have no map in the app yet: the IRS/HUD county name is shown as "<Name> County".
+  if (state !== "CA") return `${titleCase(raw.trim().replace(/\s+county$/i, ""))} County`;
   const hit = MAP_BY_KEY.get(raw.trim().toLowerCase().replace(/\s+county$/, ""));
   return hit ? `${hit.name} County` : null;
 }
@@ -125,7 +129,7 @@ export interface Withheld {
   altNamesDropped: number; // the other name looks like a person: only that field is left out
 }
 
-function buildOrgFiles({ rows, fileDate, irsDate, nameProblem }: PublishInput):
+function buildOrgFiles({ rows, fileDate, irsDate, nameProblem, state = "CA" }: PublishInput):
   { files: PublicData["orgs"]; accs: OrgAcc[]; withheld: Withheld } {
   const seen = new Set<string>();
   const byEin = new Map<string, OrgAcc>();
@@ -152,7 +156,7 @@ function buildOrgFiles({ rows, fileDate, irsDate, nameProblem }: PublishInput):
       acc = {
         org: {
           ein: row.org.ein, name: row.org.name, altName: altOk ? alt : null, street: row.org.street,
-          city: titleCase(row.org.city), zip: row.org.zip, county: countyLabel(row.org.county), kind: row.org.kind as OrgKind,
+          city: titleCase(row.org.city), zip: row.org.zip, county: countyLabel(row.org.county, state), kind: row.org.kind as OrgKind,
         },
         rows: [], cents: { confirmed: 0, likely: 0 },
       };
@@ -203,7 +207,7 @@ function tierTotals(accs: OrgAcc[], tier: PublishedTier): TierTotals {
 
 interface PlaceAcc { name: string; kind: "town" | "county"; counties: Map<string, number>; conf: number; likely: number; confOrgs: number; likelyOrgs: number }
 
-function buildPlaces(accs: OrgAcc[], fileDate: string, irsDate: string): PublicData["places"] {
+function buildPlaces(accs: OrgAcc[], fileDate: string, irsDate: string, state = "CA"): PublicData["places"] {
   const places = new Map<string, PlaceAcc>();
   const add = (slug: string, name: string, kind: "town" | "county", county: string | null, a: OrgAcc) => {
     const p = places.get(slug) ?? { name, kind, counties: new Map(), conf: 0, likely: 0, confOrgs: 0, likelyOrgs: 0 };
@@ -215,7 +219,7 @@ function buildPlaces(accs: OrgAcc[], fileDate: string, irsDate: string): PublicD
     places.set(slug, p);
   };
   // Every county on the map is listed, even at $0, so the map has a number for each shape.
-  for (const c of MAP_COUNTIES) places.set(c.slug, { name: `${c.name} County`, kind: "county", counties: new Map(), conf: 0, likely: 0, confOrgs: 0, likelyOrgs: 0 });
+  if (state === "CA") for (const c of MAP_COUNTIES) places.set(c.slug, { name: `${c.name} County`, kind: "county", counties: new Map(), conf: 0, likely: 0, confOrgs: 0, likelyOrgs: 0 });
   for (const a of accs) {
     if (a.org.county) add(slugify(a.org.county), a.org.county, "county", null, a);
     const town = a.org.city.trim();
@@ -247,7 +251,7 @@ export function buildPublicData(input: PublishInput): PublicData {
       orgs: entries,
     },
     orgs: files,
-    places: buildPlaces(accs, fileDate, irsDate),
+    places: buildPlaces(accs, fileDate, irsDate, input.state),
     search: {
       fileDate, irsDate, fields: ["ein", "name", "altName", "city", "county", "kind"],
       rows: entries.map((e) => [e.ein, e.name, e.altName, e.city, e.county, e.kind]),

@@ -8,14 +8,16 @@ export interface SavingsLineProps {
   /** The group's Confirmed cash, in dollars. */
   confirmedDollars: number;
   lang?: Lang;
+  /** The group's id (EIN). When given, the link opens /check?org=<id> so the checker shows this group's own math. */
+  orgId?: string | null;
   className?: string;
 }
 
-export function SavingsLine({ confirmedDollars, lang = "en", className = "" }: SavingsLineProps) {
+export function SavingsLine({ confirmedDollars, lang = "en", orgId = null, className = "" }: SavingsLineProps) {
   const cap = maxFinderFee(confirmedDollars);
   if (cap <= 0) return null;
   const w = wordsFor(lang);
-  const href = checkHref(lang === "es" ? "/es/check" : "/check", confirmedDollars);
+  const href = checkHref(lang === "es" ? "/es/check" : "/check", confirmedDollars, orgId);
   return (
     <p lang={lang} data-testid="savings-line" className={`rounded-xl bg-green-tint p-4 text-green-ink ${className}`}>
       {w.savings(money(Math.round(cap * 100)))}{" "}

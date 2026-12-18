@@ -6,9 +6,9 @@ import { expect, test } from "@playwright/test";
 
 const CASES = [
   { path: "/insights", lang: "en", h1: "Where nonprofit money gets lost", big: /money nonprofits lose is/,
-    finder: /Paying a finder up to 10% would cost these groups up to \$/, safety: "Owed is not the State.", learning: "For learning and checking only." },
+    finder: /If every group used a finder at the 10% cap, finders could take up to \$/, safety: "Owed is not the State.", learning: "For learning and checking only." },
   { path: "/es/insights", lang: "es", h1: "Dónde se pierde el dinero", big: /del dinero que pierden las organizaciones/,
-    finder: /Pagarle a un buscador hasta el 10%/, safety: "Owed no es el Estado.", learning: "Solo para aprender y revisar." },
+    finder: /Si cada grupo usara un buscador al límite de 10%/, safety: "Owed no es el Estado.", learning: "Solo para aprender y revisar." },
 ];
 const SHOT_DIR = process.env.SHOT_DIR;
 
@@ -29,6 +29,8 @@ for (const c of CASES) {
       await expect(page.getByTestId("top-holders").locator("tbody tr").first()).toContainText("$");
       expect(await page.getByTestId("tips").locator("li").count()).toBeGreaterThanOrEqual(2);
       await expect(page.getByTestId("finder-line")).toContainText(c.finder);
+      // Round 2: the "other" holders' share is said plainly (sample and live both have some).
+      await expect(page.getByTestId("other-note")).toContainText("$");
       await expect(page.getByTestId("file-dates")).toContainText("2026");
       await expect(page.getByTestId("insights-safety")).toContainText(c.safety);
       await expect(page.getByTestId("learning-line")).toContainText(c.learning);

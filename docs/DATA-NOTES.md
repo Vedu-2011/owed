@@ -258,3 +258,60 @@ Old → new headline (Confirmed, the only tier added into money):
 - Labels: two fresh blind Claude Sonnet reviewers (subagents, no paid API), each given ONLY names, city and ZIP, "same / different / cant_tell, never guess". **Labels are by two blind Claude reviewers, not by a person.**
 - Result: right 100, wrong 0, unsure 0. The two reviewers agreed on 100 of 100 pairs. 95% lower bound on precision 96.3%.
 - Read it plainly: neither reviewer found a wrong match in 100 random Confirmed pairs. Both are AI, they read only names, city and ZIP, and both said "same" for every pair, so this shows no wrong matches were visible from those fields. It cannot show whether they would have caught one. No rule was changed after seeing the result. The file was scored once (`gf-scored.json` marker).
+
+## Insights round 2 — stats block and two new holder kinds (Dec 17, 2026, gf2)
+
+- Schema: `lib/schema/insights.ts` (gf1, commit 929b672) gained an optional `stats` block and the holder kinds `health_plan` and `payments`. Old files still parse.
+- `stats` (pipeline/insights/build.ts), from the same Confirmed, unpaid rows as everything else. A "group" is a nonprofit with cash above $0, the same groups `bySize` counts:
+  `medianGroupCash` (even count: the middle two averaged, to the cent) · `meanGroupCash` = totals.cash / totals.groups to the cent (the schema check recomputes it) ·
+  `groupsUnder500` = the "<100" and "100-499" size rows · `topPropertyShare` = biggest single property / totals.cash (0–1) · `topPropertyTypeLabel` = that property's type, official label.
+  It is left out when no group has readable cash. On the Dec 16 file: median $1,450.00 · mean $8,166.83 · 1 group under $500 · the top property is 38.4% of the headline (Commissions).
+- New keyword rules, whole words only, first match wins. Order is now: bank · insurance · payroll_vendor · government · **health_plan** (HEALTH, HEALTHCARE, MEDICAL, DENTAL, HMO, PPO) ·
+  **payments** (PAYMENT(S), MERCHANT(S)) · other. The two new rules are last on purpose (found in review: first draft put them before government, so "STATE OF … DEPARTMENT OF HEALTH" would have moved from government to health_plan): they only take holders that used to be "other", so no old answer changes.
+  **health_plan is broad:** it also takes hospitals, clinics and dental offices (any name with HEALTH, MEDICAL or DENTAL), not only insurers and plans. gf1: word the label as "Health plans and health care" or similar, not "Health plans". The people check (name test) now also runs on health_plan and payments holders for the top-15 list, because "JANE DOE MEDICAL" is possible. The words were written down before I looked at the "other" list, they are general words (no company names),
+  and nothing was tuned to land on a number. A name with LIFE and HEALTH is insurance (insurance rule is first); one with PAYROLL and PAYMENTS is payroll_vendor; one with STATE OF and HEALTH is government.
+- Before / after on the Dec 16 file (Confirmed $3,977,248.02, 782 properties): "other" holders were **84.7% of the cash and 77.6% of the properties**; now they are **36.7% of the cash ($1,458,560.48) and 65.5% of the properties (512 of 782)**.
+  New rows: health_plan 85 properties / 51 groups / $1,876,680.72 (the one $1.5M property is a health-plan holder, which is most of that) · payments 10 / 8 / $34,266.97. payroll_vendor is still empty.
+- Still in "other", because no general word matches: PayPal, Ford Motor Company, and most retailers and utilities. I did not add their names.
+- Concentration: the health_plan row is 83% one holder and one property. Show property counts next to dollars.
+- `public-data/live/insights.json` was regenerated with `--prev-ids run-dec16/prev-ids.txt --prev-date 2026-12-02`, so `newSince` is unchanged (34 properties / 33 groups / $168,848.71). Only the new kinds, the by-kind rows, topHolders kinds and `stats` differ.
+- Tests: `tests/pipeline/insights/insights.test.ts` (kind rules incl. the order cases and whole-word misses; stats on the invented sample, the under-$500 edge, even-count median, no-cash case), plus the live-data check that the file on disk equals a fresh build.
+
+## Oklahoma (second state) — built and published Dec 17, 2026 (gf2, job 030)
+
+**Numbers (published, `public-data/live/ok/`):** Confirmed **$387,614.27 · 336 properties · 165 groups** (State file dated 2026-10-29, IRS list 2026-12-07). Likely $36,809.59 / 30 properties / 23 groups (never added in). Can't tell: 324 properties / 169 groups.
+The matcher found 339 Confirmed properties / 168 groups / $391,292.68; the people check held 5 groups back (3 Confirmed properties, $3,678.41), and 391,292.68 − 3,678.41 = 387,614.27 to the cent.
+**Blind check: PASS.** 100 new random Confirmed pairs (30% of the 339), two blind reviewers: **0 wrong, 99 right, 1 can't tell**; the reviewers agreed on 99 of 100; Confirmed precision 100% (Wilson low end 96.3%).
+The bar was 0 wrong and at least 95 right. The draw seed (20261217, in `scripts/pairs/export-fresh-gf.ts`) was in the code before any label existed; the draw is a different pool from the California tests, so nothing was excluded twice. Labels and the private tier file are in the data folder only.
+Caveat that stays: both reviewers are Claude and read only names, city and ZIP; they can share blind spots, and this checks how often Confirmed is right, not what we miss. Reviewer B said "same" for all 100, so the one can't-tell is A's alone.
+
+- **Sources** (free, no login, downloaded Dec 17 ~7 PM PT; sizes and SHA-256 in `~/Hackathons/_data/owed/gf/ok/raw/{SOURCE.md,SHA256.txt}`): `RegularFinderFile_20261029.csv` (472,620,888 bytes) and `InsuranceFinderFile_20261029.csv` (103,037,905 bytes) from the Oklahoma portal "Unclaimed Property Data Portal" (page: "Last updated: 10/28/2026"), IRS `eo_ok.csv` (3,884,293 bytes, last-modified 7 Dec 2026). There is no written license; the cite is Oklahoma SB 999 (2025): the records are "available for public inspection".
+- **File quirks.** One record per line, every field in quotes joined by `","`, with stray unescaped quotes inside some names and addresses, so DuckDB's CSV reader fails. `pipeline/load/oklahoma.ts` splits on `","`, strips the quotes, and rejects a line whose field count is wrong (0 rejected of 2,386,908 rows). The Insurance file has one extra last column (AccountNumber), dropped. It then writes the same column names the California loader reads, so the Controller rules in `pipeline/load/controller.ts` run **unchanged** (organizations only, same people filter).
+- **No claim counts.** Oklahoma's file has no "claims pending / paid" columns, so every Oklahoma row has `claimState: "unknown"` (not "none"). Do not show claim-state wording on Oklahoma pages ("nobody has claimed this yet" would be a guess). The unpaid-only rule cannot be applied; the page must say "reported", not "unclaimed right now".
+- **Scope is not like California's.** California's run used only the "$500 and up" band. Oklahoma's file lists properties of every size (they list `RemainingCash`, and holders may bundle items under $50), so the median group is small: median $289.30, mean $2,349.18, 109 of 165 groups under $500. Do not compare the two states' totals as if they were the same band.
+- **Round totals.** The sum of `RemainingCash` over every Oklahoma property is exactly $1,148,996,000.00. It looks too round, so I checked: 1,765,614 of 2,225,339 properties have non-zero cents, and the sum comes from adding cents in code. It is a coincidence, not a rounded file. Not used in any claim.
+- **Before matching:** 2,386,908 rows, 94,665 organization rows covering 94,160 properties, $102,201,476.81 reported cash in organization-owned properties (by property). Matched against 22,652 IRS Oklahoma nonprofits (counties known for 17,926, from the HUD ZIP file, the same rule as California; the rest have no county). Owners can live out of state; they are still matched on the name + address rules.
+- **State parameter, one rule set.** `OWED_STATE` (default `CA`) now picks the IRS file (`eo_<state>.csv` → `irs_<state>_orgs.parquet`), the IRS state filter in `scripts/match/prepare.ts`, and the county wording ("<Name> County") in the publisher. Nothing else changed: same tiers, same Confirmed rule. With the setting left at its default, the California code paths are the same (the California loader, matcher and publisher tests pass); I did not re-run the 20-minute California match to compare bytes. One side effect: the matcher run key is a hash of `scripts/match/*.ts`, so it changed even though the California rows did not; `pipeline.json` still shows the Dec 16 key and was not rewritten.
+- **Insights for Oklahoma** (`public-data/live/ok/insights.json`, same contract, `newSince` null): "other" holders 42.7% of the cash, 64.0% of the properties; the largest single property is only 3.8% of the headline (California's is 38.4%). Six property codes had no Spanish name; I wrote them in `labels-es.ts`. 12 holder names were kept out of the top list as person-looking.
+- **People check on Oklahoma:** 185 organization files, all names checked, and in the test **every** property row (366), not a 200 sample: 0 failures (email 0, phone 0, representative 0, person 0, missing EIN 0, unreadable 0). No personal data is in the repo; raw files stay in `~/Hackathons/_data/owed/gf/ok/`.
+- **Not done / for the next round:** no Oklahoma pages or map (gf1: `/ok`), no Oklahoma sentence in the Devpost docs (gf4), and the next State file will need a new draw (this check covers the Oct 29 file only).
+- Tests: `tests/pipeline/oklahoma/` (adapter, state parameter, and the live-file checks: sums, people on every row, Confirmed totals agree across index / insights / org files to the cent, California files unchanged).
+
+
+### Method page facts for the Dec 16 run (gf1, Dec 17 2026)
+
+`components/method/facts.ts` now shows the Dec 16 State file and the Dec 7 IRS list. Each line below is copied from
+`~/Hackathons/_data/owed/gf/gf2/run-dec16/` (`codex-b/controller-summary.json` for row counts; the saved HTTP headers
+for dates; `stat` for bytes; `wc -l` minus the header for IRS rows). tests/method checks that the page's numbers appear here.
+
+- State file date: December 16, 2026 (ZIP `last-modified: Wed, 16 Dec 2026 10:09:54 GMT`)
+- State file downloaded: December 17, 2026 (response `date: Thu, 17 Dec 2026 18:00:01 GMT`)
+- State ZIP bytes: 168,938,775 (SHA-256 `32ae4a930e87fdcc57ff230a527eecd5dba864ecd828212bc580be2986b9fac1`)
+- Owner rows: 3,938,391 (`rows`)
+- Unique properties: 3,397,770 (`uniqueProperties`)
+- Organization-looking rows: 287,207 (`organizationRows`)
+- Properties with an organization-looking row: 285,891 (`propertiesWithOrganization`)
+- IRS list posted: December 7, 2026 (`last-modified: Mon, 07 Dec 2026 05:12:07 GMT`)
+- IRS list downloaded: December 17, 2026 (response `date: Fri, 18 Dec 2026 01:48:18 GMT`, which is Dec 17, 5:48 PM Pacific)
+- IRS file bytes: 35,547,799
+- IRS rows: 205,183

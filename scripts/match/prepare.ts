@@ -8,6 +8,10 @@ import { normalizeOrganization, normalizeOwner } from "../../engine/inputs";
 import type { OrganizationInput, OwnerInput } from "../../engine/inputs";
 
 export const shardCount = 16;
+/** Two-letter state this run covers (OWED_STATE, default CA): picks irs_<state>_orgs.parquet and the IRS rows of that state. */
+export const runState = (process.env.OWED_STATE ?? "CA").trim().toUpperCase();
+if (!/^[A-Z]{2}$/.test(runState)) throw new Error("OWED_STATE must be a two-letter state code.");
+export const irsParquetName = `irs_${runState.toLowerCase()}_orgs.parquet`;
 // A fresh State/IRS file sets OWED_FILE_DATE / OWED_IRS_DATE (YYYY-MM-DD); with none set the Dec 2 / Nov 10 run is unchanged.
 export const sourceDates = {
   fileDate: process.env.OWED_FILE_DATE ?? "2026-12-02",
@@ -35,7 +39,7 @@ async function writeKeys<Row>(
 
 export async function prepare(root: string, work: string, database: string) {
   const owners = sqlText(join(root, "parquet", "controller_orgs.parquet"));
-  const orgs = sqlText(join(root, "parquet", "irs_ca_orgs.parquet"));
+  const orgs = sqlText(join(root, "parquet", irsParquetName));
   const ownerFile = join(work, "owner-keys.jsonl");
   const orgFile = join(work, "org-keys.jsonl");
 
@@ -52,7 +56,7 @@ export async function prepare(root: string, work: string, database: string) {
       WITH fields AS (
         SELECT ein, name, altName, city, zip, street,
                coalesce(STATUS <> '01', true) AS statusWarning
-        FROM read_parquet(${orgs}) WHERE STATE = 'CA'
+        FROM read_parquet(${orgs}) WHERE STATE = ${sqlText(runState)}
       )
       SELECT row_number() OVER (ORDER BY ein) AS row_id, to_json(fields) AS input
       FROM fields;

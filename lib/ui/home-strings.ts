@@ -36,6 +36,8 @@ export interface HomeStrings {
   heroSub: { live: (date: string) => string; practice: (date: string) => string };
   findTitle: string;
   findHint: string;
+  /** Shown under a typed name while the list is still loading (or failed to load). */
+  findLoading: string;
   resultsCount: (n: number) => string;
   noResults: (q: string) => string;
   noResultsHelp: string;
@@ -135,6 +137,7 @@ export const HOME_EN: HomeStrings = {
   },
   findTitle: "Find your group",
   findHint: "Type a group name or a town. Pick a result to see the proof.",
+  findLoading: "Loading the list… or press Search to look it up.",
   resultsCount: (n) => `${groupsEn(n)} found`,
   noResults: (q) => `No group named “${q}” is on our list.`,
   noResultsHelp: "We only list matches we are sure about. Search the State's own list too.",
@@ -238,6 +241,7 @@ export const HOME_ES: HomeStrings = {
   },
   findTitle: "Busque su grupo",
   findHint: "Escriba el nombre de un grupo o una ciudad. Elija un resultado para ver la prueba.",
+  findLoading: "Cargando la lista… o pulse Buscar para buscarlo.",
   resultsCount: (n) => `${groupsEs(n)} encontrados`,
   noResults: (q) => `Ningún grupo llamado “${q}” está en nuestra lista.`,
   noResultsHelp: "Solo mostramos coincidencias de las que estamos seguros. Busque también en la lista del Estado.",

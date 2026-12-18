@@ -4,12 +4,15 @@ import { SOURCES } from "@/lib/check/sources";
 import { findingText, money, wordsFor, type CheckWords, type Lang } from "@/lib/check/words";
 import { Suspense } from "react";
 import { readCheckForm, type CheckForm, type SearchParams } from "@/lib/check/params";
+import { orgCash, type OrgCash } from "@/lib/check/org";
+import { SAMPLE_AMOUNT_CENTS } from "@/lib/check/samples";
+import { CENTER_EN, CENTER_ES, type CenterWords } from "@/lib/check/words-center";
+import { CARD, FOCUS, LawBox, OrgCard, PacketLink, SamplePicker, WorkedExamples } from "./CheckParts";
 
-const CARD = "rounded-2xl bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgb(28_36_32/0.06),0_4px_16px_rgb(28_36_32/0.06)]";
-const FOCUS = "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus";
 const FIELD =
   `min-h-12 w-full rounded-xl bg-field px-4 text-lg text-ink shadow-[inset_0_1px_2px_rgb(28_36_32/.12)] placeholder:text-quiet ${FOCUS}`;
 const LINK = `underline decoration-2 underline-offset-4 text-money hover:text-money-dark rounded ${FOCUS}`;
+const centerFor = (lang: Lang): CenterWords => (lang === "es" ? CENTER_ES : CENTER_EN);
 
 const TONE: Readonly<Record<Severity, string>> = {
   stop: "bg-rose-tint text-rose-ink",
@@ -18,17 +21,18 @@ const TONE: Readonly<Record<Severity, string>> = {
 };
 const VERDICT_TONE = { stop: TONE.stop, careful: TONE.warn, ok: TONE.info, unknown: "bg-gray-tint text-gray-ink" } as const;
 
-function Form({ w, form, action }: { w: CheckWords; form: CheckForm; action: string }) {
+function Form({ w, form, action, amount }: { w: CheckWords; form: CheckForm; action: string; amount?: string }) {
   return (
     <form method="get" action={`${action}#result`} className={`${CARD} flex flex-col gap-6`} data-testid="check-form">
       <input type="hidden" name="go" value="1" />
+      {form.org ? <input type="hidden" name="org" value={form.org} /> : null}
       <div className="flex flex-col gap-2">
         <label htmlFor="amount" className="text-lg font-semibold">{w.amountLabel}</label>
         <p id="amount-hint" className="text-quiet">{w.amountHint}</p>
         <div className="flex items-center gap-2">
           <span aria-hidden className="text-xl font-semibold">$</span>
           <input id="amount" name="amount" inputMode="decimal" autoComplete="off" maxLength={20}
-            defaultValue={form.amount} aria-describedby="amount-hint" className={FIELD} />
+            defaultValue={amount ?? form.amount} aria-describedby="amount-hint" className={FIELD} />
         </div>
       </div>
 
@@ -103,7 +107,16 @@ function KeepRows({ r, w }: { r: CheckResult; w: CheckWords }) {
   );
 }
 
-function Result({ r, w, lang }: { r: CheckResult; w: CheckWords; lang: Lang }) {
+function keepSentence(r: CheckResult, c: CenterWords): string | null {
+  if (!r.keep) return null;
+  const finder = r.keep.withFinderCents;
+  const lost = finder === null ? null : r.keep.yourselfCents - finder;
+  return c.keepLine(money(r.keep.yourselfCents), finder === null ? null : money(finder), lost && lost > 0 ? money(lost) : null);
+}
+
+function Result({ r, w, lang, org }: { r: CheckResult; w: CheckWords; lang: Lang; org: string | null }) {
+  const c = centerFor(lang);
+  const keepLine = keepSentence(r, c);
   if (r.errors.length > 0) {
     return (
       <section id="result" tabIndex={-1} aria-labelledby="result-h" className={`${CARD} flex flex-col gap-3 ${FOCUS}`} data-testid="check-errors">
@@ -119,7 +132,8 @@ function Result({ r, w, lang }: { r: CheckResult; w: CheckWords; lang: Lang }) {
       <div className={`rounded-2xl p-5 sm:p-6 ${VERDICT_TONE[r.verdict]}`}>
         <h2 id="result-h" className="sr-only">{w.resultHeading}</h2>
         <p className="font-heading text-2xl leading-snug sm:text-3xl" data-testid="verdict" data-verdict={r.verdict}>{w.verdict[r.verdict]}</p>
-        <p className="mt-1 text-lg">{w.verdictLead[r.verdict]}</p>
+        {keepLine ? <p className="mt-3 text-xl font-semibold sm:text-2xl" data-testid="keep-line">{keepLine}</p> : null}
+        <p className="mt-2 text-lg">{w.verdictLead[r.verdict]}</p>
       </div>
       {r.findings.length > 0 ? (
         <ul role="list" className="flex flex-col gap-3">
@@ -130,18 +144,30 @@ function Result({ r, w, lang }: { r: CheckResult; w: CheckWords; lang: Lang }) {
         <h3 className="text-xl font-semibold">{w.keepHeading}</h3>
         <KeepRows r={r} w={w} />
       </div>
+      {org ? <PacketLink c={c} lang={lang} org={org} /> : null}
     </section>
   );
+}
+
+/** The amount box: what was typed, else the group's Confirmed cash when ?org= is known. */
+function prefillAmount(form: CheckForm, org: OrgCash | null): string | undefined {
+  if (form.amount || !org || org.confirmedCents <= 0) return undefined;
+  return (org.confirmedCents / 100).toFixed(2);
 }
 
 /** The part that reads the address bar. Inside <Suspense> so the rest of the page stays static. */
 async function FormAndResult({ searchParams, w, lang }: { searchParams: Promise<SearchParams>; w: CheckWords; lang: Lang }) {
   const form = readCheckForm(await searchParams);
+  const org = orgCash(form.org);
+  const known = org && org.confirmedCents > 0 ? form.org : null;
   const result = form.submitted ? checkOffer(form.input) : null;
+  const c = centerFor(lang);
   return (
     <>
-      {result ? <Result r={result} w={w} lang={lang} /> : null}
-      <Form w={w} form={form} action={w.checkHref} />
+      {result ? <Result r={result} w={w} lang={lang} org={known} /> : null}
+      {form.org ? <OrgCard c={c} lang={lang} orgId={form.org} org={org} /> : null}
+      <SamplePicker c={c} base={w.checkHref} amountCents={known && org ? org.confirmedCents : SAMPLE_AMOUNT_CENTS} org={known} />
+      <Form w={w} form={form} action={w.checkHref} amount={prefillAmount(form, org)} />
     </>
   );
 }
@@ -158,9 +184,15 @@ export function CheckView({ searchParams, lang }: { searchParams: Promise<Search
         <p className="font-semibold" data-testid="check-safety">{w.safety}</p>
       </header>
 
-      <Suspense fallback={<Form w={w} form={BLANK_FORM} action={w.checkHref} />}>
+      <Suspense fallback={<>
+        <SamplePicker c={centerFor(lang)} base={w.checkHref} amountCents={SAMPLE_AMOUNT_CENTS} org={null} />
+        <Form w={w} form={BLANK_FORM} action={w.checkHref} />
+      </>}>
         <FormAndResult searchParams={searchParams} w={w} lang={lang} />
       </Suspense>
+
+      <LawBox c={centerFor(lang)} />
+      <WorkedExamples c={centerFor(lang)} />
 
       <section aria-labelledby="free-h" className={`${CARD} flex flex-col gap-3 bg-green-tint`}>
         <h2 id="free-h" className="text-2xl font-semibold text-green-ink">{w.freeHeading}</h2>
