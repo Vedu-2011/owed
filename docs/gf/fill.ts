@@ -138,7 +138,12 @@ const STAMP = "Filled from public-data/live/*.json, bench/results.json, docs/DAT
 
 export function buildDevpost(): string {
   const body = render(read("docs/gf/DEVPOST.template.md"), buildValues());
-  return `# DEVPOST — Owed for Global FinTech Innovation Challenge 2026 (filled)\n\n${STAMP}\n\n${body}`;
+  return `# DEVPOST — Owed for Global FinTech Innovation Challenge 2026 (filled, short version)\n\n${STAMP}\n\n${body}`;
+}
+
+export function buildDevpostLong(): string {
+  const body = render(read("docs/gf/DEVPOST-LONG.template.md"), buildValues());
+  return `# DEVPOST (long version) — Owed for Global FinTech Innovation Challenge 2026\n\nThe short version in DEVPOST.md is what gets pasted. This long one keeps every number, the law quotes and the challenges. ${STAMP}\n\n${body}`;
 }
 
 export function buildPaste(): string {
@@ -164,5 +169,6 @@ export function buildPaste(): string {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   writeFileSync(path.join(ROOT, "docs/gf/DEVPOST.md"), buildDevpost());
   writeFileSync(path.join(ROOT, "docs/gf/DEVPOST-PASTE.md"), buildPaste());
+  writeFileSync(path.join(ROOT, "docs/gf/DEVPOST-LONG.md"), buildDevpostLong());
   console.log("wrote docs/gf/DEVPOST.md and docs/gf/DEVPOST-PASTE.md");
 }
