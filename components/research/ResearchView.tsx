@@ -126,6 +126,19 @@ export function ResearchView({ facts, checks, downloads, leftBehind, t = RESEARC
         ) : null}
       </header>
 
+      {leftBehind && numbers ? (
+        <Section id="left-behind-title" title={t.leftTitle} sub={lab.findingsSub}>
+          <p className="max-w-3xl text-lg text-quiet">{lab.findingsHow}</p>
+          <Findings n={numbers} lab={lab} lang={lang} />
+          <SizeChart rows={sizeBands(leftBehind)} lab={lab} lang={lang} />
+          <Detection n={numbers} lab={lab} lang={lang} />
+          <div className="flex flex-wrap gap-x-6" data-testid="read-more">
+            {has("report") ? <a href="/research/download/REPORT.md" className={LINK}>{lab.reportLink}</a> : null}
+            {has("paper") ? <a href="/research/download/PAPER.pdf" className={LINK}>{lab.paperLink}</a> : null}
+          </div>
+        </Section>
+      ) : null}
+
       <Section id="question" title={t.questionTitle}>
         <div className="max-w-3xl space-y-3">
           <p className="font-heading text-2xl leading-snug">{t.question}</p>
@@ -165,20 +178,8 @@ export function ResearchView({ facts, checks, downloads, leftBehind, t = RESEARC
         </div>
       </Section>
 
-      <Section id="left-behind-title" title={t.leftTitle} sub={lab.findingsSub}>
-        {leftBehind && numbers ? (
-          <>
-            <p className="max-w-3xl text-lg text-quiet">{lab.findingsHow}</p>
-            <Findings n={numbers} lab={lab} lang={lang} />
-            <SizeChart rows={sizeBands(leftBehind)} lab={lab} lang={lang} />
-            <Detection n={numbers} lab={lab} lang={lang} />
-            <div className="flex flex-wrap gap-x-6" data-testid="read-more">
-              {has("report") ? <a href="/research/download/REPORT.md" className={LINK}>{lab.reportLink}</a> : null}
-              {has("paper") ? <a href="/research/download/PAPER.pdf" className={LINK}>{lab.paperLink}</a> : null}
-            </div>
-          </>
-        ) : null}
-        {leftBehind ? <LeftBehindBlock d={leftBehind} t={t} lang={lang} /> : <Soon text={t.leftSoon} testId="left-soon" />}
+      <Section id="left-tables" title={leftBehind && numbers ? lab.moreTitle : t.leftTitle}>
+        {leftBehind ? <LeftBehindBlock d={leftBehind} t={t} lang={lang} tablesLabel={lab.tablesLabel} /> : <Soon text={t.leftSoon} testId="left-soon" />}
       </Section>
 
       <Section id="downloads-title" title={t.downloadsTitle} sub={t.downloadsSub}>
