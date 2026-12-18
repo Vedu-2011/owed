@@ -10,8 +10,8 @@ The video says the voice is AI. "I", not "we". Opens on one real small group, th
 | 3 | 03-insights | /insights: scroll the commission line, holders, treasurer tips. Desktop. | I built Owed to find this money. I'm a high school student, and the voice you hear is AI. Where does the money get lost? One commission payment is 38.4% of the dollars, so I show counts too. Finders could take up to $397,724.80, if every group hired one. |
 | 4 | 04-check-offer | /check: type the church's amount, a 25% fee, press the button; verdict and law quote. Desktop. | This is new for this competition: the offer checker. A finder asks for twenty-five percent of $1,314.20. California allows ten at most. The checker says stop and quotes the law. At ten percent the group keeps $1,182.78. Claiming it yourself is free. |
 | 5 | 05-check-phone | /check on a phone (375px), same offer, verdict. Phone. | It works on a phone. Plain rules, no AI in the verdict. |
-| 6 | 06-research | /method: the fresh accuracy test and the limits list. Desktop. | How sure am I? Two AI reviewers, not a person, read 100 random matches. 147 were the same group, 0 were different. The range is 97.5% to 100.0%. But I have not measured what I miss, so the total is probably too low. |
-| 7 | 07-oklahoma | Text card (no site page): Oklahoma numbers and caveats. | I also ran Oklahoma. $387,614.27 for 165 groups. 99 of 100 checked pairs right, none wrong. But Oklahoma's file lists every size and has no claim status, so it says reported, not unclaimed. It is only in my data, not on the site yet. |
+| 6 | 06-research | /research: the accuracy table (the newest check, 100 of 100) and the limits list. Desktop. | How sure am I? Two AI reviewers, not a person, read 100 random matches. 100 were the same group, 0 were different. The range is 96.3% to 100%. But I have not measured what I miss, so the total is probably too low. |
+| 7 | 07-oklahoma | /ok: the Oklahoma page, its total and the banner with the caveats (English only). Desktop. | I also ran Oklahoma. $387,614.27 for 165 groups. 99 of 100 checked pairs right, none wrong. But Oklahoma's file lists every size and has no claim status, so it says reported, not unclaimed. It has its own page on the site, in English only. |
 | 8 | 08-spanish | /es/check: the same offer in Spanish. Desktop. | It works in Spanish too. |
 | 9 | 09-close | Card: 'Built for this competition: Dec 17 on' + AI disclosure + live URL. | Owed began at an earlier hackathon. The offer checker, the loss page and the research checks are new here. AI helped me write the code, and the matching and money math are plain code. This is for learning, not legal advice. Check the group. Check the offer. Keep what's yours. |
 
@@ -19,6 +19,6 @@ Spoken words: 293. About 1:57 at 150 words a minute (limit 2:30 = 375 words). Ti
 
 ## Rules
 - Say "up to" for finder fees; never "saved". Never "first": a look-alike GitHub data project exists (docs/gf/JUDGES.md).
-- Oklahoma is NOT a site page. Show the text card and say so. Never call Oklahoma money "unclaimed".
+- Oklahoma has its own page, /ok (English only, live since Dec 18). Show it, not a text card. Never call Oklahoma money "unclaimed".
 - The offer check only runs after the button is pressed (the clip presses it).
 - Recheck every number against public-data/live/**.json the day of recording.
