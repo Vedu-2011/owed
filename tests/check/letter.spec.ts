@@ -1,0 +1,56 @@
+import { expect, test, type Page } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+test.use({ viewport: { width: 375, height: 800 } });
+
+async function noSeriousAxe(page: Page) {
+  const r = await new AxeBuilder({ page }).analyze();
+  expect(r.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+}
+
+for (const [lang, path, privacy] of [["en", "/check", "Nothing you paste is saved or sent anywhere"], ["es", "/es/check", "Nada de lo que pegue se guarda"]] as const) {
+  test.describe(`letter scanner (${lang})`, () => {
+    test("says nothing is stored, and scanning makes no network call", async ({ page }) => {
+      await page.goto(path);
+      await expect(page.getByTestId("letter-privacy")).toContainText(privacy);
+      const calls: string[] = [];
+      page.on("request", (r) => calls.push(r.url()));
+      await page.getByTestId("letter-sample-scam").click();
+      await page.getByTestId("letter-scan").click();
+      await expect(page.getByTestId("letter-result")).toBeVisible();
+      expect(calls).toEqual([]);
+      const store = await page.evaluate(() => localStorage.length + sessionStorage.length + document.cookie.length);
+      expect(store).toBe(0);
+    });
+
+    test("scam letter: marks hits, fills the checker link, verdict is stop", async ({ page }) => {
+      await page.goto(path);
+      await page.getByTestId("letter-sample-scam").click();
+      await expect(page.getByTestId("letter-marked").locator("mark").first()).toBeVisible();
+      const kinds = await page.getByTestId("letter-hit").evaluateAll((els) => els.map((e) => e.getAttribute("data-kind")));
+      for (const k of ["upfront", "bank", "ssn", "rush", "onlyThem", "signFirst", "saysState", "amount", "feeUsd"]) expect(kinds).toContain(k);
+      await page.getByTestId("letter-use").click();
+      await expect(page).toHaveURL(/go=1/);
+      await expect(page).not.toHaveURL(/Social|password|contrase/i);
+      await expect(page.getByTestId("verdict")).toHaveAttribute("data-verdict", "stop");
+    });
+
+    test("over-cap letter stops on the fee; fair letter does not stop", async ({ page }) => {
+      await page.goto(path);
+      await page.getByTestId("letter-sample-overCap").click();
+      await page.getByTestId("letter-use").click();
+      await expect(page.locator("[data-testid=finding][data-id=fee_over_cap]")).toBeVisible();
+      await page.goto(path);
+      await page.getByTestId("letter-sample-fair").click();
+      await page.getByTestId("letter-use").click();
+      await expect(page.getByTestId("verdict")).not.toHaveAttribute("data-verdict", "stop");
+    });
+
+    test("fits a phone and passes axe", async ({ page }) => {
+      await page.goto(path);
+      await page.getByTestId("letter-sample-scam").click();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+      await noSeriousAxe(page);
+    });
+  });
+}

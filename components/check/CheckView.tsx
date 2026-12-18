@@ -6,6 +6,7 @@ import { readCheckForm, type CheckForm, type SearchParams } from "@/lib/check/pa
 import { orgCash, type OrgCash } from "@/lib/check/org";
 import { SAMPLE_AMOUNT_CENTS } from "@/lib/check/samples";
 import { CENTER_EN, CENTER_ES, type CenterWords } from "@/lib/check/words-center";
+import { LetterScanner } from "./LetterScanner";
 import { CARD, FOCUS, LawBox, OrgCard, PacketLink, SamplePicker, WorkedExamples } from "./CheckParts";
 
 const FIELD =
@@ -168,6 +169,7 @@ async function FormAndResult({ searchParams, w, lang }: { searchParams: Promise<
     <>
       {result ? <Result r={result} w={w} lang={lang} org={known} /> : null}
       {form.org ? <OrgCard c={c} lang={lang} orgId={form.org} org={org} /> : null}
+      <LetterScanner lang={lang} base={w.checkHref} org={known} />
       <SamplePicker c={c} base={w.checkHref} amountCents={known && org ? org.confirmedCents : SAMPLE_AMOUNT_CENTS} org={known} />
       <Form w={w} form={form} action={w.checkHref} amount={prefillAmount(form, org)} />
     </>

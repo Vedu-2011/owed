@@ -1,0 +1,195 @@
+// Letter scanner for /check: plain rules (regular expressions), no AI, no network, nothing stored.
+// Finds the fee, the money, and the scam wording in a pasted letter or email, in English and Spanish.
+import type { FeeUnit, FlagKey } from "./rules";
+
+export type HitKind = "feePct" | "feeUsd" | "amount" | FlagKey;
+
+export interface Hit {
+  kind: HitKind;
+  start: number;
+  end: number;
+  /** The exact words from the letter. */
+  text: string;
+}
+
+export interface LetterScan {
+  /** Hits in reading order, never overlapping (the earlier, longer one wins). */
+  hits: readonly Hit[];
+  /** Dollars as text ("2,500.00") for the checker's amount box, or "". */
+  amount: string;
+  /** Fee as text ("15" or "500") for the checker's fee box, or "". */
+  fee: string;
+  unit: FeeUnit;
+  flags: readonly FlagKey[];
+}
+
+/** Longest letter we read. Past this the rest is ignored (keeps the page fast). */
+export const MAX_LETTER = 20_000;
+/** How far from a fee word a number may be to count as the fee. */
+const NEAR = 70;
+
+const FEE_WORDS =
+  /\b(fees?|charges?|commissions?|percent|percentage|cut|retainer|share|tarifas?|comisi[oó]n|comisiones|cargos?|cobr(?:o|amos|aremos|ar)|porcentaje|honorarios)\b/i;
+const MONEY_WORDS =
+  /\b(unclaimed|property|funds?|money|owed|owe|value|total|balance|held|holding|account|worth|dinero|fondos|propiedad|reclamar|reclamado|valor|saldo|cuenta|monto|suma)\b/i;
+
+const NUM = String.raw`\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|\d+(?:[.,]\d{1,2})?`;
+const PCT_RE = new RegExp(String.raw`(${NUM})\s?(?:%|percent\b|per cent\b|por ciento\b|por cien\b)`, "gi");
+const USD_RE = new RegExp(String.raw`(?:US?D\s?)?\$\s?(${NUM})|\b(${NUM})\s?(?:dollars|d[oó]lares|USD)\b`, "gi");
+
+interface PhraseRule { kind: FlagKey; re: RegExp }
+
+// One rule per scam sign. Each pattern is a phrase a real letter would use; "/g" so every hit is marked.
+const RAW_PHRASES: readonly PhraseRule[] = [
+  { kind: "upfront", re: /\b(?:up[- ]?front|in advance|advance (?:fee|payment)|processing fee|(?:service|admin(?:istrative)?|filing|release|handling) fee|pay (?:us )?(?:a |the )?(?:fee )?before|before (?:we|you|they) (?:can )?(?:release|send|receive|get|claim)|fee (?:is )?(?:due|payable) (?:now|first|today)|wire (?:us )?(?:the )?(?:money|fee)|gift cards?|send (?:us )?(?:a )?(?:payment|deposit)|deposit (?:is )?required)\b/gi },
+  { kind: "upfront", re: /\b(?:por adelantado|pago (?:previo|anticipado|inicial)|pagar (?:antes|primero)|antes de (?:recibir|cobrar|liberar|que (?:reciba|cobre))|cuota (?:de|por) (?:proceso|procesamiento|tramitaci[oó]n|servicio)|tarifa (?:de|por) (?:proceso|procesamiento|servicio|tramitaci[oó]n)|tarjetas? de regalo|dep[oó]sito (?:es )?requerido)\b/gi },
+  { kind: "bank", re: /\b(?:(?:bank|banking|online banking|account) (?:login|log-in|password|username|credentials|pin)|(?:your )?(?:bank|routing|checking|account) (?:account )?(?:number|info(?:rmation)?|details)|log ?in to your (?:bank|account)|(?:login|password|passcode|pin) (?:for|to) your (?:bank|account)|debit card (?:number|pin)|credit card number|online banking)\b/gi },
+  { kind: "bank", re: /\b(?:contrase[nñ]a (?:del|de su|de la) (?:banco|cuenta)|(?:usuario|clave) (?:del|de su) banco|n[uú]mero de (?:cuenta|ruta|tarjeta)|datos (?:de su )?(?:banc|cuenta)\w*|banca (?:en l[ií]nea|electr[oó]nica)|acceso a su (?:banco|cuenta))\b/gi },
+  { kind: "ssn", re: /\b(?:social security(?: number| no\.?| #)?|\bSSN\b|\bSS#|tax id(?:entification)?(?: number)?|\bITIN\b|driver'?s licen[sc]e (?:number|photo|copy)|copy of your (?:ID|license))\b/gi },
+  { kind: "ssn", re: /\b(?:seguro social|n[uú]mero de seguro social|licencia de conducir|copia de su (?:identificaci[oó]n|licencia))\b/gi },
+  { kind: "rush", re: /\b(?:act (?:now|fast|immediately|today)|(?:within|in) (?:the next )?\d+ (?:hours?|days?|business days?)|(?:expires?|expiring|deadline|last chance|final notice|urgent(?:ly)?|immediately|right away|time is running out|hurry|don'?t (?:wait|delay)|before it'?s too late|limited time|forfeit(?:ed)?|will be (?:lost|forfeited|destroyed|returned to the state)|only \d+ (?:hours?|days?) (?:left|remain)))\b/gi },
+  { kind: "rush", re: /\b(?:act[uú]e (?:ahora|ya|ya mismo|de inmediato|hoy)|(?:dentro de|en) (?:los )?(?:pr[oó]ximos? )?\d+ (?:horas?|d[ií]as?)|fecha l[ií]mite|[uú]ltima oportunidad|aviso final|urgente|de inmediato|inmediatamente|el tiempo se acaba|apr[eé]surese|ap[uú]rese|no espere|antes de que sea tarde|tiempo limitado|se perder[aá]|vence(?:r[aá])?)\b/gi },
+  { kind: "onlyThem", re: /\b(?:only (?:we|our (?:company|firm|office|team|agency)|licensed (?:agents?|recovery)[\w ]*) (?:can|may|are able to|are allowed to)|(?:you )?(?:cannot|can'?t|can not|are not able to|aren'?t able to) (?:claim|collect|recover|get) (?:it|this|the (?:money|funds))[\w ]{0,25}(?:yourself|on your own|without us)|exclusive(?:ly)? (?:agent|rights?|access)|(?:we are|we're) the only|without (?:our|a) (?:help|firm|agent|representative) you (?:cannot|can'?t|will not)|you need (?:us|a (?:licensed )?(?:recovery )?(?:agent|firm|company)) to (?:claim|collect|recover|get))\b/gi },
+  { kind: "onlyThem", re: /\b(?:solo (?:nosotros|nuestra (?:empresa|firma|oficina)|un agente)[\w ]{0,20}(?:puede|pueden|podemos)|usted no puede (?:reclamar|cobrar|recuperar)[\w ]{0,25}(?:solo|usted mismo|sin nosotros)|[uú]nic[oa]s? (?:agentes?|autorizados?|con acceso)|derechos exclusivos|necesita (?:a nosotros|un agente) para (?:reclamar|cobrar|recuperar))\b/gi },
+  { kind: "signFirst", re: /\b(?:sign (?:and return )?(?:the |this |our |your )?(?:enclosed |attached )?(?:agreement|contract|form|authorization|power of attorney|document)[\w ]{0,30}(?:first|today|now|immediately|right away|to (?:begin|start|proceed))|sign (?:first|now|today|below)|(?:agreement|contract) (?:must be |to be )?signed (?:first|today|before)|power of attorney|(?:we will|we'll) (?:tell|share|reveal|disclose) (?:you )?(?:the )?(?:details|amount|what|more) (?:after|once|when) you sign|(?:after|once) you sign|(?:can'?t|cannot|will not|won'?t) (?:tell|say|share|reveal|disclose)[\w ]{0,30}(?:until|before) you sign)\b/gi },
+  { kind: "signFirst", re: /\b(?:firme (?:primero|ahora|hoy|y devuelva|el (?:acuerdo|contrato)|la (?:autorizaci[oó]n|forma))|poder notarial|despu[eé]s de que firme|una vez que firme|le diremos (?:los detalles|el monto)[\w ]{0,20}(?:despu[eé]s|cuando) (?:de )?firm\w*|no (?:podemos|le podemos) (?:decir|revelar)[\w ]{0,30}hasta que firme)\b/gi },
+  { kind: "saysState", re: /\b(?:state controller(?:'s)?(?: office)?|controller'?s office|on behalf of (?:the )?(?:state|california|the controller)|(?:california )?(?:state )?(?:unclaimed property|treasury|revenue) (?:division|department|bureau|office|agency|services)|(?:official|government|state) (?:notice|agency|representative|agent|office|department)|(?:we are|we're|i am|i'm) (?:with|from|calling from|part of|working (?:for|with)) the (?:state|government|controller)|authorized by the state|state[- ]approved|(?:department|bureau|division) of (?:unclaimed|state))\b/gi },
+  { kind: "saysState", re: /\b(?:oficina del contralor|contralor(?:[ií]a)? (?:del estado|estatal)|en nombre del estado|(?:aviso|agente|representante|oficina|departamento) (?:oficial|del gobierno|del estado|estatal)|(?:somos|soy) (?:del|de la|parte del) (?:estado|gobierno|contralor)|autorizado por el estado|aprobado por el estado|divisi[oó]n de propiedad no reclamada)\b/gi },
+];
+
+// \b does not see accented letters ("última"), so swap it for a look-around that does.
+const LB = "(?<![A-Za-zÀ-ÿ])";
+const RB = "(?![A-Za-zÀ-ÿ])";
+const PHRASES: readonly PhraseRule[] = RAW_PHRASES.map(({ kind, re }) => ({
+  kind,
+  re: new RegExp(re.source.replace(/^\\b/, LB).replace(/\\b$/, RB), re.flags),
+}));
+
+function overlaps(a: { start: number; end: number }, b: { start: number; end: number }): boolean {
+  return a.start < b.end && b.start < a.end;
+}
+
+/** Number text → plain "1234.50" style number, or null when it is not a real amount. */
+function plainNumber(raw: string): number | null {
+  let s = raw.trim();
+  if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) s = s.replace(/,/g, "");
+  else if (/^\d+,\d{1,2}$/.test(s)) s = s.replace(",", ".");
+  const n = Number(s);
+  return Number.isFinite(n) ? n : null;
+}
+
+const asText = (n: number): string => (Number.isInteger(n) ? String(n) : n.toFixed(2));
+const asDollars = (n: number): string =>
+  n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false });
+
+function windowAround(text: string, start: number, end: number, re: RegExp): boolean {
+  return re.test(text.slice(Math.max(0, start - NEAR), Math.min(text.length, end + NEAR)));
+}
+
+/** Which kind of word is closest to this number: a fee word or a money word (ties go to money). */
+function nearestKind(text: string, n: { start: number; end: number }): "fee" | "money" | null {
+  const slice = (re: RegExp): number => {
+    let best = Infinity;
+    for (const m of text.matchAll(new RegExp(re.source, "gi"))) {
+      if (m.index === undefined) continue;
+      const d = m.index >= n.end ? m.index - n.end : Math.max(0, n.start - (m.index + m[0].length));
+      best = Math.min(best, d);
+    }
+    return best;
+  };
+  const fee = slice(FEE_WORDS);
+  const money = slice(MONEY_WORDS);
+  if (Math.min(fee, money) > NEAR) return null;
+  return fee < money ? "fee" : "money";
+}
+
+interface Num { start: number; end: number; text: string; value: number }
+
+function numbers(text: string, re: RegExp): Num[] {
+  const out: Num[] = [];
+  for (const m of text.matchAll(new RegExp(re.source, re.flags))) {
+    const value = plainNumber(m[1] ?? m[2] ?? "");
+    if (value !== null && value > 0 && m.index !== undefined) out.push({ start: m.index, end: m.index + m[0].length, text: m[0], value });
+  }
+  return out;
+}
+
+/** Reads the letter. Pure: same text in, same answer out. */
+export function scanLetter(raw: string): LetterScan {
+  const text = raw.slice(0, MAX_LETTER);
+  const hits: Hit[] = [];
+  const flags = new Set<FlagKey>();
+
+  for (const { kind, re } of PHRASES) {
+    for (const m of text.matchAll(new RegExp(re.source, re.flags))) {
+      if (m.index === undefined || m[0].length === 0) continue;
+      hits.push({ kind, start: m.index, end: m.index + m[0].length, text: m[0] });
+      flags.add(kind);
+    }
+  }
+
+  // Fee: a percent next to fee words; if the letter has exactly one percent, that one.
+  const pcts = numbers(text, PCT_RE).filter((n) => n.value <= 1000);
+  const feePct = pcts.find((n) => windowAround(text, n.start, n.end, FEE_WORDS)) ?? (pcts.length === 1 ? pcts[0] : undefined);
+  let fee = "";
+  let unit: FeeUnit = "pct";
+  if (feePct) {
+    hits.push({ kind: "feePct", start: feePct.start, end: feePct.end, text: feePct.text });
+    fee = asText(feePct.value);
+  }
+
+  // Dollar amounts: one near fee words (and no percent found) is the fee; the one near money words (else the biggest) is the amount.
+  const usd = numbers(text, USD_RE);
+  const feeUsd = feePct ? undefined : usd.find((n) => nearestKind(text, n) === "fee");
+  if (feeUsd) {
+    hits.push({ kind: "feeUsd", start: feeUsd.start, end: feeUsd.end, text: feeUsd.text });
+    fee = asText(feeUsd.value);
+    unit = "usd";
+  }
+  const rest = usd.filter((n) => n !== feeUsd);
+  const amountHit =
+    rest.find((n) => windowAround(text, n.start, n.end, MONEY_WORDS)) ??
+    [...rest].sort((a, b) => b.value - a.value)[0];
+  if (amountHit) hits.push({ kind: "amount", start: amountHit.start, end: amountHit.end, text: amountHit.text });
+
+  // Reading order; where two hits overlap keep the one that starts first (the longer one on a tie).
+  hits.sort((a, b) => a.start - b.start || b.end - a.end);
+  const kept: Hit[] = [];
+  for (const h of hits) if (!kept.some((k) => overlaps(k, h))) kept.push(h);
+
+  const usedFlags = new Set(kept.map((h) => h.kind));
+  return {
+    hits: kept,
+    amount: amountHit ? asDollars(amountHit.value) : "",
+    fee,
+    unit,
+    flags: [...flags].filter((f) => usedFlags.has(f)),
+  };
+}
+
+/** Link to the checker filled in from a scan. Only the numbers and ticked boxes travel in the link, never the letter. */
+export function scanHref(base: string, scan: LetterScan, org: string | null): string {
+  const q = new URLSearchParams({ go: "1" });
+  if (scan.amount) q.set("amount", scan.amount);
+  if (scan.fee) {
+    q.set("fee", scan.fee);
+    q.set("unit", scan.unit);
+  }
+  for (const f of scan.flags) q.set(f, "1");
+  if (org) q.set("org", org);
+  return `${base}?${q.toString()}#result`;
+}
+
+/** Splits the letter into plain and marked pieces, in order, so the page can highlight each hit. */
+export function segments(raw: string, hits: readonly Hit[]): readonly { text: string; hit: Hit | null }[] {
+  const text = raw.slice(0, MAX_LETTER);
+  const out: { text: string; hit: Hit | null }[] = [];
+  let at = 0;
+  for (const h of hits) {
+    if (h.start > at) out.push({ text: text.slice(at, h.start), hit: null });
+    out.push({ text: text.slice(h.start, h.end), hit: h });
+    at = h.end;
+  }
+  if (at < text.length) out.push({ text: text.slice(at), hit: null });
+  return out;
+}
