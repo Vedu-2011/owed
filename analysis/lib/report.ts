@@ -3,6 +3,8 @@
 
 import type { Cell, Partition } from "./tables";
 import type { ModelOut, Results } from "./analyze";
+import type { HoldersOut } from "./holders-run";
+import { holdersLimits, holdersSection, holdersTopFinding } from "./report-holders";
 
 export type ReportInput = Results & {
   dataDates: { controllerFile: string; irsFile: string };
@@ -70,7 +72,7 @@ function modelTable(m: ModelOut): string {
   return [`**${m.title}.** n = ${int(m.n)} organizations, ${int(m.events)} with Confirmed money, converged in ${m.iterations} steps.`, "", head, ...rows, dropped, omitted].join("\n");
 }
 
-function topFindings(r: ReportInput): string[] {
+function topFindings(r: ReportInput, holders?: HoldersOut): string[] {
   const inc = find(r, "size-income");
   const big = cell(inc, "9");
   const zero = cell(inc, "0");
@@ -89,6 +91,7 @@ function topFindings(r: ReportInput): string[] {
     `1. **Big organizations are far more likely to have money at the State.** ${pct(big.rate ?? 0, 1)} of California organizations with $50 million or more in income have Confirmed money, against ${pct(zero.rate ?? 0)} of those in income band 0 (no income reported on the latest return: mostly small Form 990-N filers and churches, not only true $0 filers). Compared with every California organization (${pct(all.rate)}), the biggest band is about ${num1((big.rate ?? 0) / all.rate)} times as likely, and about ${num1(crude)} times as likely as band 0. After adjusting for age, field, type and filing, the odds are ${orText(bigOr?.oddsRatio ?? 0)} times those of band 0 (range ${orText(bigOr?.oddsLo ?? 0)} to ${orText(bigOr?.oddsHi ?? 0)}). Part of this is mechanical: our data holds only properties of about $500 and up, and larger organizations receive more payments that can clear $500.`,
     `2. **Very old organizations are more likely, and brand-new ones are rarely on the list.** Ruled exempt before 1950: ${pct(oldest.rate ?? 0)}; ruled exempt 2020 to 2026: ${pct(newest.rate ?? 0)}. After adjusting, only the two ends clearly differ from the 1990s: before 1950 about ${orText(ageTerm("pre1950")?.oddsRatio ?? 0)} times the odds, the 2020s about ${orText(ageTerm("2020s")?.oddsRatio ?? 0)} times, and the 2010s about ${orText(ageTerm("2010s")?.oddsRatio ?? 0)} times. The 1950s to 1980s and the 2000s show no clear difference. Time is a likely reason for the new ones: money has to be sent, go unclaimed and be reported to the State first. It is an association, not proof.`,
     `3. **Health care stands out among our 14 field groups.** ${pct(health.rate ?? 0)} of health care organizations (NTEE letter E) have Confirmed money, the highest of the 14 groups, and the odds stay ${orText(healthOr?.oddsRatio ?? 0)} times higher (range ${orText(healthOr?.oddsLo ?? 0)} to ${orText(healthOr?.oddsHi ?? 0)}) after adjusting for size and age. Dollars per organization in health care are dominated by a single organization (${pct(health.topOrgShare ?? 0, 0)} of its Confirmed dollars), so read the dollar column for it as very uncertain.`,
+    ...(holders ? [holdersTopFinding(holders)] : []),
   ];
 }
 
@@ -164,20 +167,20 @@ function nextSteps(): string[] {
   ];
 }
 
-export function renderReport(r: ReportInput): string {
+export function renderReport(r: ReportInput, holders?: HoldersOut): string {
   const inc = find(r, "size-income");
   const primary = r.models.find((m) => m.id === "primary");
   const others = r.models.filter((m) => m.id !== "primary");
   const lines: string[] = [];
   lines.push("# Who is left behind? California nonprofits with money at the State");
   lines.push("");
-  lines.push("*Owed, Global FinTech round 3. For learning and checking only. Not financial or legal advice. Owed is not the State. Claiming is free on the State Controller's site. Never pay anyone to claim.*");
+  lines.push("*Owed, Global FinTech rounds 3 and 5. For learning and checking only. Not financial or legal advice. Owed is not the State. Claiming is free on the State Controller's site. Never pay anyone to claim.*");
   lines.push("");
   lines.push("*Made by an AI builder (Claude Code) and checked by AI reviewers. No person has reviewed the statistics.*");
   lines.push("");
-  lines.push("## The three strongest findings");
+  lines.push(holders ? "## The four strongest findings" : "## The three strongest findings");
   lines.push("");
-  lines.push(...topFindings(r));
+  lines.push(...topFindings(r, holders));
   lines.push("");
   lines.push("## 1. Question");
   lines.push("");
@@ -238,11 +241,13 @@ export function renderReport(r: ReportInput): string {
     lines.push(modelTable(m));
     lines.push("");
   }
-  lines.push("## 6. Limits");
+  if (holders) lines.push(...holdersSection(holders));
+  lines.push(`## ${holders ? 7 : 6}. Limits`);
   lines.push("");
   for (const l of limits(r)) lines.push(`- ${l}`);
+  if (holders) for (const l of holdersLimits()) lines.push(`- ${l}`);
   lines.push("");
-  lines.push("## 7. What a real study could test next");
+  lines.push(`## ${holders ? 8 : 7}. What a real study could test next`);
   lines.push("");
   for (const s of nextSteps()) lines.push(`- ${s}`);
   lines.push("");

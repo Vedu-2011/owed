@@ -2,6 +2,7 @@
 // Reads the IRS file, the published Confirmed organizations and the match output, then writes
 //   public-data/live/research/left-behind.json   (aggregates only; Confirmed counts of 1 to 4 hidden)
 //   analysis/REPORT.md                           (generated from the numbers; do not edit by hand)
+//   public-data/live/research/holders.json      (finding 4, round 5: which companies hold the money)
 // Paths can be set with environment variables (see DEFAULTS below). Fixed seed, no clock, no network.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -11,6 +12,7 @@ import { analyze, SEED } from "./lib/analyze";
 import { loadRows } from "./lib/load";
 import { BOOTSTRAP_RESAMPLES, SUPPRESS_BELOW } from "./lib/tables";
 import { renderReport } from "./lib/report";
+import { runHolders } from "./lib/holders-run";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dataDir = process.env.OWED_RUN_DIR ?? `${process.env.HOME}/Hackathons/_data/owed/gf/gf2/run-dec16`;
@@ -57,5 +59,6 @@ const out = {
 
 mkdirSync(join(root, "public-data/live/research"), { recursive: true });
 writeFileSync(join(root, "public-data/live/research/left-behind.json"), JSON.stringify(out, null, 2) + "\n");
-writeFileSync(join(root, "analysis/REPORT.md"), renderReport(out));
+const holders = runHolders(root); // finding 4: reads only the published files, no IRS data
+writeFileSync(join(root, "analysis/REPORT.md"), renderReport(out, holders));
 console.log(`wrote left-behind.json and REPORT.md: ${results.headline.orgs} orgs, ${results.headline.confirmedOrgs} Confirmed`);

@@ -1,0 +1,2249 @@
+{
+  "version": 1,
+  "title": "Which companies hold the Confirmed nonprofit money at the State?",
+  "dataDates": {
+    "controllerFile": "2026-12-16",
+    "irsFile": "2026-12-07"
+  },
+  "disclosure": "Aggregates only. Holder names are companies, copied from the State Controller's file; a name that could look like a person is withheld (null). No organization, address or person appears here. Groups with 1 to 4 organizations are hidden (null). For learning and checking only. Not financial or legal advice.",
+  "reproduce": {
+    "command": "npx tsx analysis/holders.ts",
+    "seed": 20261219,
+    "bootstrapResamples": 2000,
+    "suppressBelow": 5,
+    "oneProperty": 0.5,
+    "unit": "Resampling unit = one organization with all its Confirmed properties."
+  },
+  "totals": {
+    "properties": 782,
+    "orgs": 487,
+    "cash": 3977248.02,
+    "holders": 362,
+    "holdersPerCompanyName": 353
+  },
+  "concentration": {
+    "cash": {
+      "holders": 362,
+      "top1Share": 0.3917,
+      "top10Share": 0.6255,
+      "hhi": 0.1635,
+      "equivalentHolders": 6.1,
+      "gini": 0.8425,
+      "top1Range": {
+        "lo": 0.0816,
+        "hi": 0.6877
+      },
+      "top10Range": {
+        "lo": 0.4137,
+        "hi": 0.8301
+      },
+      "hhiRange": {
+        "lo": 0.0264,
+        "hi": 0.4766
+      }
+    },
+    "properties": {
+      "holders": 362,
+      "top1Share": 0.0683,
+      "top10Share": 0.2822,
+      "hhi": 0.0131,
+      "equivalentHolders": 76.1,
+      "gini": 0.4706,
+      "top1Range": {
+        "lo": 0.0528,
+        "hi": 0.1047
+      },
+      "top10Range": {
+        "lo": 0.2567,
+        "hi": 0.359
+      },
+      "hhiRange": {
+        "lo": 0.0123,
+        "hi": 0.0233
+      }
+    },
+    "orgLinks": {
+      "holders": 362,
+      "top1Share": 0.0823,
+      "top10Share": 0.2531,
+      "hhi": 0.0141,
+      "equivalentHolders": 70.9,
+      "gini": 0.3953,
+      "top1Range": {
+        "lo": 0.0621,
+        "hi": 0.1046
+      },
+      "top10Range": {
+        "lo": 0.2323,
+        "hi": 0.3047
+      },
+      "hhiRange": {
+        "lo": 0.012,
+        "hi": 0.0204
+      }
+    }
+  },
+  "concentrationMergedNames": {
+    "cash": {
+      "holders": 353,
+      "top1Share": 0.3917,
+      "top10Share": 0.6423,
+      "hhi": 0.1657,
+      "equivalentHolders": 6,
+      "gini": 0.8478,
+      "top1Range": {
+        "lo": 0.0987,
+        "hi": 0.6774
+      },
+      "top10Range": {
+        "lo": 0.4447,
+        "hi": 0.8324
+      },
+      "hhiRange": {
+        "lo": 0.031,
+        "hi": 0.4619
+      }
+    },
+    "properties": {
+      "holders": 353,
+      "top1Share": 0.116,
+      "top10Share": 0.2951,
+      "hhi": 0.0199,
+      "equivalentHolders": 50.3,
+      "gini": 0.4841,
+      "top1Range": {
+        "lo": 0.0914,
+        "hi": 0.1466
+      },
+      "top10Range": {
+        "lo": 0.2758,
+        "hi": 0.3778
+      },
+      "hhiRange": {
+        "lo": 0.0173,
+        "hi": 0.0319
+      }
+    },
+    "orgLinks": {
+      "holders": 353,
+      "top1Share": 0.1371,
+      "top10Share": 0.2695,
+      "hhi": 0.0231,
+      "equivalentHolders": 43.2,
+      "gini": 0.4092,
+      "top1Range": {
+        "lo": 0.1092,
+        "hi": 0.1675
+      },
+      "top10Range": {
+        "lo": 0.2504,
+        "hi": 0.3207
+      },
+      "hhiRange": {
+        "lo": 0.0178,
+        "hi": 0.0333
+      }
+    }
+  },
+  "withoutLargestProperty": {
+    "removed": {
+      "cash": 1528861.15,
+      "typeLabel": "Commissions",
+      "kind": "health_plan",
+      "shareOfAllCash": 0.3844
+    },
+    "concentration": {
+      "holders": 362,
+      "top1Share": 0.1144,
+      "top10Share": 0.4024,
+      "hhi": 0.0268,
+      "equivalentHolders": 37.3,
+      "gini": 0.7476,
+      "top1Range": {
+        "lo": 0.0722,
+        "hi": 0.193
+      },
+      "top10Range": {
+        "lo": 0.3951,
+        "hi": 0.5596
+      },
+      "hhiRange": {
+        "lo": 0.024,
+        "hi": 0.0569
+      }
+    },
+    "topHolderBefore": {
+      "name": "ELEVANCE HEALTH INC",
+      "cash": 1557908.65
+    },
+    "topHolderAfter": {
+      "name": "PAYPAL",
+      "cash": 280116.69
+    }
+  },
+  "topHolders": [
+    {
+      "rank": 1,
+      "name": "ELEVANCE HEALTH INC",
+      "kind": "health_plan",
+      "properties": 16,
+      "orgs": 13,
+      "cash": 1557908.65,
+      "shareOfCash": 0.3917,
+      "shareOfCashRange": {
+        "lo": 0.0052,
+        "hi": 0.6877
+      },
+      "shareOfOrgs": 0.0267,
+      "inTop10ByCash": 0.6425,
+      "inTop10ByOrgs": 0.9665,
+      "largestPropertyShare": 0.9814,
+      "largestPropertyCash": 1528861.15,
+      "oneProperty": true,
+      "singleProperty": false,
+      "cashWithoutLargest": 29047.5
+    },
+    {
+      "rank": 2,
+      "name": "PAYPAL",
+      "kind": "other",
+      "properties": 53,
+      "orgs": 53,
+      "cash": 280116.69,
+      "shareOfCash": 0.0704,
+      "shareOfCashRange": {
+        "lo": 0.027,
+        "hi": 0.1706
+      },
+      "shareOfOrgs": 0.1088,
+      "inTop10ByCash": 1,
+      "inTop10ByOrgs": 1,
+      "largestPropertyShare": 0.2294,
+      "largestPropertyCash": 64256.92,
+      "oneProperty": false,
+      "singleProperty": false,
+      "cashWithoutLargest": 215859.77
+    },
+    {
+      "rank": 3,
+      "name": "KAISER FOUNDATION HEALTH PLAN OF SO CAL",
+      "kind": "health_plan",
+      "properties": 13,
+      "orgs": 7,
+      "cash": 119423.28,
+      "shareOfCash": 0.03,
+      "shareOfCashRange": {
+        "lo": 0.0011,
+        "hi": 0.1129
+      },
+      "shareOfOrgs": 0.0144,
+      "inTop10ByCash": 0.634,
+      "inTop10ByOrgs": 0.5245,
+      "largestPropertyShare": 0.7174,
+      "largestPropertyCash": 85677.64,
+      "oneProperty": true,
+      "singleProperty": false,
+      "cashWithoutLargest": 33745.64
+    },
+    {
+      "rank": 4,
+      "name": "BANK OF AMERICA - NA (CALIFORNIA FOREIGN)",
+      "kind": "bank",
+      "properties": 2,
+      "orgs": 2,
+      "cash": 87184.84,
+      "shareOfCash": 0.0219,
+      "shareOfCashRange": {
+        "lo": 0,
+        "hi": 0.0947
+      },
+      "shareOfOrgs": 0.0041,
+      "inTop10ByCash": 0.6295,
+      "inTop10ByOrgs": 0.0065,
+      "largestPropertyShare": 0.9667,
+      "largestPropertyCash": 84284.84,
+      "oneProperty": true,
+      "singleProperty": false,
+      "cashWithoutLargest": 2900
+    },
+    {
+      "rank": 5,
+      "name": "FORD MOTOR COMPANY",
+      "kind": "other",
+      "properties": 28,
+      "orgs": 1,
+      "cash": 82830,
+      "shareOfCash": 0.0208,
+      "shareOfCashRange": {
+        "lo": 0,
+        "hi": 0.0821
+      },
+      "shareOfOrgs": 0.0021,
+      "inTop10ByCash": 0.623,
+      "inTop10ByOrgs": 0,
+      "largestPropertyShare": 0.1,
+      "largestPropertyCash": 8286,
+      "oneProperty": false,
+      "singleProperty": false,
+      "cashWithoutLargest": 74544
+    },
+    {
+      "rank": 6,
+      "name": null,
+      "kind": "other",
+      "properties": 15,
+      "orgs": 11,
+      "cash": 80161.71,
+      "shareOfCash": 0.0202,
+      "shareOfCashRange": {
+        "lo": 0.0017,
+        "hi": 0.066
+      },
+      "shareOfOrgs": 0.0226,
+      "inTop10ByCash": 0.6565,
+      "inTop10ByOrgs": 0.901,
+      "largestPropertyShare": 0.495,
+      "largestPropertyCash": 39679.8,
+      "oneProperty": false,
+      "singleProperty": false,
+      "cashWithoutLargest": 40481.91
+    },
+    {
+      "rank": 7,
+      "name": "US BANK NA",
+      "kind": "bank",
+      "properties": 8,
+      "orgs": 6,
+      "cash": 73620.19,
+      "shareOfCash": 0.0185,
+      "shareOfCashRange": {
+        "lo": 0.0007,
+        "hi": 0.0714
+      },
+      "shareOfOrgs": 0.0123,
+      "inTop10ByCash": 0.5995,
+      "inTop10ByOrgs": 0.363,
+      "largestPropertyShare": 0.4304,
+      "largestPropertyCash": 31689,
+      "oneProperty": false,
+      "singleProperty": false,
+      "cashWithoutLargest": 41931.19
+    },
+    {
+      "rank": 8,
+      "name": "JAMS INC.",
+      "kind": "other",
+      "properties": 4,
+      "orgs": 2,
+      "cash": 73139.17,
+      "shareOfCash": 0.0184,
+      "shareOfCashRange": {
+        "lo": 0,
+        "hi": 0.0709
+      },
+      "shareOfOrgs": 0.0041,
+      "inTop10ByCash": 0.6045,
+      "inTop10ByOrgs": 0.0055,
+      "largestPropertyShare": 0.5464,
+      "largestPropertyCash": 39963.34,
+      "oneProperty": true,
+      "singleProperty": false,
+      "cashWithoutLargest": 33175.83
+    },
+    {
+      "rank": 9,
+      "name": "AETNA INC",
+      "kind": "other",
+      "properties": 4,
+      "orgs": 3,
+      "cash": 68982.45,
+      "shareOfCash": 0.0173,
+      "shareOfCashRange": {
+        "lo": 0,
+        "hi": 0.0585
+      },
+      "shareOfOrgs": 0.0062,
+      "inTop10ByCash": 0.5815,
+      "inTop10ByOrgs": 0.0285,
+      "largestPropertyShare": 0.5001,
+      "largestPropertyCash": 34500,
+      "oneProperty": true,
+      "singleProperty": false,
+      "cashWithoutLargest": 34482.45
+    },
+    {
+      "rank": 10,
+      "name": "FARMERS & MERCHANTS BANK OF LB - 01",
+      "kind": "bank",
+      "properties": 1,
+      "orgs": 1,
+      "cash": 64376,
+      "shareOfCash": 0.0162,
+      "shareOfCashRange": {
+        "lo": 0,
+        "hi": 0.0752
+      },
+      "shareOfOrgs": 0.0021,
+      "inTop10ByCash": 0.5385,
+      "inTop10ByOrgs": 0,
+      "largestPropertyShare": 1,
+      "largestPropertyCash": 64376,
+      "oneProperty": false,
+      "singleProperty": true,
+      "cashWithoutLargest": 0
+    },
+    {
+      "rank": 11,
+      "name": "PAYPAL INC",
+      "kind": "other",
+      "properties": 37,
+      "orgs": 37,
+      "cash": 55434.39,
+      "shareOfCash": 0.0139,
+      "shareOfCashRange": {
+        "lo": 0.0063,
+        "hi": 0.0319
+      },
+      "shareOfOrgs": 0.076,
+      "inTop10ByCash": 0.533,
+      "inTop10ByOrgs": 1,
+      "largestPropertyShare": 0.0975,
+      "largestPropertyCash": 5407,
+      "oneProperty": false,
+      "singleProperty": false,
+      "cashWithoutLargest": 50027.39
+    },
+    {
+      "rank": 12,
+      "name": "STRIPE INC",
+      "kind": "other",
+      "properties": 7,
+      "orgs": 7,
+      "cash": 55069.22,
+      "shareOfCash": 0.0138,
+      "shareOfCashRange": {
+        "lo": 0.0012,
+        "hi": 0.0443
+      },
+      "shareOfOrgs": 0.0144,
+      "inTop10ByCash": 0.495,
+      "inTop10ByOrgs": 0.525,
+      "largestPropertyShare": 0.3438,
+      "largestPropertyCash": 18931.28,
+      "oneProperty": false,
+      "singleProperty": false,
+      "cashWithoutLargest": 36137.94
+    },
+    {
+      "rank": 13,
+      "name": "TRI COUNTIES BANK",
+      "kind": "bank",
+      "properties": 1,
+      "orgs": 1,
+      "cash": 50305.09,
+      "shareOfCash": 0.0126,
+      "shareOfCashRange": {
+        "lo": 0,
+        "hi": 0.0569
+      },
+      "shareOfOrgs": 0.0021,
+      "inTop10ByCash": 0.42,
+      "inTop10ByOrgs": 0,
+      "largestPropertyShare": 1,
+      "largestPropertyCash": 50305.09,
+      "oneProperty": false,
+      "singleProperty": true,
+      "cashWithoutLargest": 0
+    },
+    {
+      "rank": 14,
+      "name": "STANCORP FINANCIAL GROUP INC",
+      "kind": "other",
+      "properties": 3,
+      "orgs": 1,
+      "cash": 46138.4,
+      "shareOfCash": 0.0116,
+      "shareOfCashRange": {
+        "lo": 0,
+        "hi": 0.0515
+      },
+      "shareOfOrgs": 0.0021,
+      "inTop10ByCash": 0.3545,
+      "inTop10ByOrgs": 0,
+      "largestPropertyShare": 0.9771,
+      "largestPropertyCash": 45080,
+      "oneProperty": true,
+      "singleProperty": false,
+      "cashWithoutLargest": 1058.4
+    },
+    {
+      "rank": 15,
+      "name": "UNION BANK N.A.",
+      "kind": "bank",
+      "properties": 17,
+      "orgs": 9,
+      "cash": 40176.37,
+      "shareOfCash": 0.0101,
+      "shareOfCashRange": {
+        "lo": 0.0017,
+        "hi": 0.0316
+      },
+      "shareOfOrgs": 0.0185,
+      "inTop10ByCash": 0.251,
+      "inTop10ByOrgs": 0.748,
+      "largestPropertyShare": 0.3835,
+      "largestPropertyCash": 15408,
+      "oneProperty": false,
+      "singleProperty": false,
+      "cashWithoutLargest": 24768.37
+    },
+    {
+      "rank": 16,
+      "name": "HEALTH NET COMMUNITY SOLUTIONS INC",
+      "kind": "health_plan",
+      "properties": 5,
+      "orgs": 3,
+      "cash": 35683.66,
+      "shareOfCash": 0.009,
+      "shareOfCashRange": {
+        "lo": 0,
+        "hi": 0.0372
+      },
+      "shareOfOrgs": 0.0062,
+      "inTop10ByCash": 0.232,
+      "inTop10ByOrgs": 0.0315,
+      "largestPropertyShare": 0.5444,
+      "largestPropertyCash": 19425,
+      "oneProperty": true,
+      "singleProperty": false,
+      "cashWithoutLargest": 16258.66
+    },
+    {
+      "rank": 19,
+      "name": "GLOBAL PAYMENT INC",
+      "kind": "payments",
+      "properties": 8,
+      "orgs": 6,
+      "cash": 31084.79,
+      "shareOfCash": 0.0078,
+      "shareOfCashRange": {
+        "lo": 0.0008,
+        "hi": 0.029
+      },
+      "shareOfOrgs": 0.0123,
+      "inTop10ByCash": 0.1465,
+      "inTop10ByOrgs": 0.3535,
+      "largestPropertyShare": 0.4093,
+      "largestPropertyCash": 12721.91,
+      "oneProperty": false,
+      "singleProperty": false,
+      "cashWithoutLargest": 18362.88
+    },
+    {
+      "rank": 20,
+      "name": "STATE COMPENSATION INSURANCE FUND",
+      "kind": "insurance",
+      "properties": 16,
+      "orgs": 14,
+      "cash": 29572.56,
+      "shareOfCash": 0.0074,
+      "shareOfCashRange": {
+        "lo": 0.0023,
+        "hi": 0.0206
+      },
+      "shareOfOrgs": 0.0287,
+      "inTop10ByCash": 0.0505,
+      "inTop10ByOrgs": 0.9765,
+      "largestPropertyShare": 0.3217,
+      "largestPropertyCash": 9512.1,
+      "oneProperty": false,
+      "singleProperty": false,
+      "cashWithoutLargest": 20060.46
+    }
+  ],
+  "byKind": [
+    {
+      "id": "health_plan",
+      "label": "health_plan",
+      "holders": 34,
+      "properties": 85,
+      "orgs": 51,
+      "cash": 1876680.72,
+      "shareOfCash": 0.4719,
+      "shareOfCashRange": {
+        "lo": 0.0828,
+        "hi": 0.7295
+      },
+      "shareOfOrgs": 0.1047,
+      "shareOfOrgsRange": {
+        "lo": 0.0801,
+        "hi": 0.1314
+      },
+      "largestPropertyShare": 0.8147,
+      "largestPropertyCash": 1528861.15,
+      "oneProperty": true,
+      "largestHolderShare": 0.8301,
+      "cashWithoutLargest": 347819.57,
+      "suppressed": false
+    },
+    {
+      "id": "other",
+      "label": "other",
+      "holders": 241,
+      "properties": 512,
+      "orgs": 327,
+      "cash": 1458560.48,
+      "shareOfCash": 0.3667,
+      "shareOfCashRange": {
+        "lo": 0.1827,
+        "hi": 0.6806
+      },
+      "shareOfOrgs": 0.6715,
+      "shareOfOrgsRange": {
+        "lo": 0.6304,
+        "hi": 0.7105
+      },
+      "largestPropertyShare": 0.0441,
+      "largestPropertyCash": 64256.92,
+      "oneProperty": false,
+      "largestHolderShare": 0.1921,
+      "cashWithoutLargest": 1394303.56,
+      "suppressed": false
+    },
+    {
+      "id": "bank",
+      "label": "bank",
+      "holders": 51,
+      "properties": 105,
+      "orgs": 90,
+      "cash": 453392.93,
+      "shareOfCash": 0.114,
+      "shareOfCashRange": {
+        "lo": 0.0448,
+        "hi": 0.271
+      },
+      "shareOfOrgs": 0.1848,
+      "shareOfOrgsRange": {
+        "lo": 0.152,
+        "hi": 0.2197
+      },
+      "largestPropertyShare": 0.1859,
+      "largestPropertyCash": 84284.84,
+      "oneProperty": false,
+      "largestHolderShare": 0.1923,
+      "cashWithoutLargest": 369108.09,
+      "suppressed": false
+    },
+    {
+      "id": "insurance",
+      "label": "insurance",
+      "holders": 37,
+      "properties": 68,
+      "orgs": 55,
+      "cash": 150004.05,
+      "shareOfCash": 0.0377,
+      "shareOfCashRange": {
+        "lo": 0.0168,
+        "hi": 0.0864
+      },
+      "shareOfOrgs": 0.1129,
+      "shareOfOrgsRange": {
+        "lo": 0.0862,
+        "hi": 0.1417
+      },
+      "largestPropertyShare": 0.1051,
+      "largestPropertyCash": 15769.69,
+      "oneProperty": false,
+      "largestHolderShare": 0.1971,
+      "cashWithoutLargest": 134234.36,
+      "suppressed": false
+    },
+    {
+      "id": "payments",
+      "label": "payments",
+      "holders": 3,
+      "properties": 10,
+      "orgs": 8,
+      "cash": 34266.97,
+      "shareOfCash": 0.0086,
+      "shareOfCashRange": {
+        "lo": 0.0014,
+        "hi": 0.0305
+      },
+      "shareOfOrgs": 0.0164,
+      "shareOfOrgsRange": {
+        "lo": 0.0062,
+        "hi": 0.0287
+      },
+      "largestPropertyShare": 0.3713,
+      "largestPropertyCash": 12721.91,
+      "oneProperty": false,
+      "largestHolderShare": 0.9071,
+      "cashWithoutLargest": 21545.06,
+      "suppressed": false
+    },
+    {
+      "id": "government",
+      "label": "government",
+      "holders": 2,
+      "properties": null,
+      "orgs": null,
+      "cash": null,
+      "shareOfCash": null,
+      "shareOfCashRange": null,
+      "shareOfOrgs": null,
+      "shareOfOrgsRange": null,
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": null,
+      "suppressed": true
+    }
+  ],
+  "byType": [
+    {
+      "id": "MS08",
+      "label": "Accounts Payable",
+      "holders": 95,
+      "properties": 149,
+      "orgs": 103,
+      "cash": 540098.57,
+      "shareOfCash": 0.1358,
+      "shareOfCashRange": {
+        "lo": 0.0564,
+        "hi": 0.2929
+      },
+      "shareOfOrgs": 0.2115,
+      "shareOfOrgsRange": {
+        "lo": 0.1766,
+        "hi": 0.2485
+      },
+      "largestPropertyShare": 0.1586,
+      "largestPropertyCash": 85677.64,
+      "oneProperty": false,
+      "largestHolderShare": 0.2211,
+      "cashWithoutLargest": 454420.93,
+      "suppressed": false
+    },
+    {
+      "id": "MS17",
+      "label": "Misc. Intangible Property",
+      "holders": 5,
+      "properties": 102,
+      "orgs": 100,
+      "cash": 399358.53,
+      "shareOfCash": 0.1004,
+      "shareOfCashRange": {
+        "lo": 0.0437,
+        "hi": 0.2261
+      },
+      "shareOfOrgs": 0.2053,
+      "shareOfOrgsRange": {
+        "lo": 0.1704,
+        "hi": 0.2402
+      },
+      "largestPropertyShare": 0.1609,
+      "largestPropertyCash": 64256.92,
+      "oneProperty": false,
+      "largestHolderShare": 0.7014,
+      "cashWithoutLargest": 335101.61,
+      "suppressed": false
+    },
+    {
+      "id": "CK13",
+      "label": "Vendor Checks",
+      "holders": 50,
+      "properties": 104,
+      "orgs": 55,
+      "cash": 223305.45,
+      "shareOfCash": 0.0561,
+      "shareOfCashRange": {
+        "lo": 0.0197,
+        "hi": 0.1396
+      },
+      "shareOfOrgs": 0.1129,
+      "shareOfOrgsRange": {
+        "lo": 0.0842,
+        "hi": 0.1417
+      },
+      "largestPropertyShare": 0.0371,
+      "largestPropertyCash": 8286,
+      "oneProperty": false,
+      "largestHolderShare": 0.3709,
+      "cashWithoutLargest": 215019.45,
+      "suppressed": false
+    },
+    {
+      "id": "AC01",
+      "label": "Checking Accounts",
+      "holders": 18,
+      "properties": 28,
+      "orgs": 27,
+      "cash": 221817.23,
+      "shareOfCash": 0.0558,
+      "shareOfCashRange": {
+        "lo": 0.0145,
+        "hi": 0.16
+      },
+      "shareOfOrgs": 0.0554,
+      "shareOfOrgsRange": {
+        "lo": 0.0349,
+        "hi": 0.076
+      },
+      "largestPropertyShare": 0.38,
+      "largestPropertyCash": 84284.84,
+      "oneProperty": false,
+      "largestHolderShare": 0.38,
+      "cashWithoutLargest": 137532.39,
+      "suppressed": false
+    },
+    {
+      "id": "CK01",
+      "label": "Cashier's Checks",
+      "holders": 22,
+      "properties": 52,
+      "orgs": 36,
+      "cash": 209724.01,
+      "shareOfCash": 0.0527,
+      "shareOfCashRange": {
+        "lo": 0.0159,
+        "hi": 0.1389
+      },
+      "shareOfOrgs": 0.0739,
+      "shareOfOrgsRange": {
+        "lo": 0.0513,
+        "hi": 0.0986
+      },
+      "largestPropertyShare": 0.307,
+      "largestPropertyCash": 64376,
+      "oneProperty": false,
+      "largestHolderShare": 0.3779,
+      "cashWithoutLargest": 145348.01,
+      "suppressed": false
+    },
+    {
+      "id": "IN02",
+      "label": "Group Policy Benefits or Claim Payments",
+      "holders": 12,
+      "properties": 32,
+      "orgs": 21,
+      "cash": 160001.7,
+      "shareOfCash": 0.0402,
+      "shareOfCashRange": {
+        "lo": 0.0118,
+        "hi": 0.1046
+      },
+      "shareOfOrgs": 0.0431,
+      "shareOfOrgsRange": {
+        "lo": 0.0267,
+        "hi": 0.0616
+      },
+      "largestPropertyShare": 0.2156,
+      "largestPropertyCash": 34500,
+      "oneProperty": false,
+      "largestHolderShare": 0.4188,
+      "cashWithoutLargest": 125501.7,
+      "suppressed": false
+    },
+    {
+      "id": "MS09",
+      "label": "Credit Balance – Accounts Receivable",
+      "holders": 43,
+      "properties": 67,
+      "orgs": 55,
+      "cash": 133026.8,
+      "shareOfCash": 0.0334,
+      "shareOfCashRange": {
+        "lo": 0.0164,
+        "hi": 0.0725
+      },
+      "shareOfOrgs": 0.1129,
+      "shareOfOrgsRange": {
+        "lo": 0.0842,
+        "hi": 0.1437
+      },
+      "largestPropertyShare": 0.0894,
+      "largestPropertyCash": 11888.2,
+      "oneProperty": false,
+      "largestHolderShare": 0.1324,
+      "cashWithoutLargest": 121138.6,
+      "suppressed": false
+    },
+    {
+      "id": "SC01",
+      "label": "Dividends",
+      "holders": 4,
+      "properties": 25,
+      "orgs": 13,
+      "cash": 76626.93,
+      "shareOfCash": 0.0193,
+      "shareOfCashRange": {
+        "lo": 0.0029,
+        "hi": 0.0641
+      },
+      "shareOfOrgs": 0.0267,
+      "shareOfOrgsRange": {
+        "lo": 0.0123,
+        "hi": 0.0411
+      },
+      "largestPropertyShare": 0.5883,
+      "largestPropertyCash": 45080,
+      "oneProperty": true,
+      "largestHolderShare": 0.6021,
+      "cashWithoutLargest": 31546.93,
+      "suppressed": false
+    },
+    {
+      "id": "IN01",
+      "label": "Individual Policy Benefits or Claim Payments",
+      "holders": 20,
+      "properties": 22,
+      "orgs": 20,
+      "cash": 63354.36,
+      "shareOfCash": 0.0159,
+      "shareOfCashRange": {
+        "lo": 0.0061,
+        "hi": 0.0419
+      },
+      "shareOfOrgs": 0.0411,
+      "shareOfOrgsRange": {
+        "lo": 0.0246,
+        "hi": 0.0595
+      },
+      "largestPropertyShare": 0.2455,
+      "largestPropertyCash": 15554.25,
+      "oneProperty": false,
+      "largestHolderShare": 0.2455,
+      "cashWithoutLargest": 47800.11,
+      "suppressed": false
+    },
+    {
+      "id": "MS11",
+      "label": "Refunds Due",
+      "holders": 21,
+      "properties": 32,
+      "orgs": 19,
+      "cash": 62885.1,
+      "shareOfCash": 0.0158,
+      "shareOfCashRange": {
+        "lo": 0.0063,
+        "hi": 0.0392
+      },
+      "shareOfOrgs": 0.039,
+      "shareOfOrgsRange": {
+        "lo": 0.0226,
+        "hi": 0.0575
+      },
+      "largestPropertyShare": 0.159,
+      "largestPropertyCash": 10000,
+      "oneProperty": false,
+      "largestHolderShare": 0.2405,
+      "cashWithoutLargest": 52885.1,
+      "suppressed": false
+    },
+    {
+      "id": "IN05",
+      "label": "Premium Refunds",
+      "holders": 16,
+      "properties": 30,
+      "orgs": 28,
+      "cash": 62767.93,
+      "shareOfCash": 0.0158,
+      "shareOfCashRange": {
+        "lo": 0.0064,
+        "hi": 0.0389
+      },
+      "shareOfOrgs": 0.0575,
+      "shareOfOrgsRange": {
+        "lo": 0.039,
+        "hi": 0.078
+      },
+      "largestPropertyShare": 0.1212,
+      "largestPropertyCash": 7605,
+      "oneProperty": false,
+      "largestHolderShare": 0.2015,
+      "cashWithoutLargest": 55162.93,
+      "suppressed": false
+    },
+    {
+      "id": "AC02",
+      "label": "Savings Accounts",
+      "holders": 8,
+      "properties": 11,
+      "orgs": 10,
+      "cash": 57874.2,
+      "shareOfCash": 0.0146,
+      "shareOfCashRange": {
+        "lo": 0.0023,
+        "hi": 0.0439
+      },
+      "shareOfOrgs": 0.0205,
+      "shareOfOrgsRange": {
+        "lo": 0.0082,
+        "hi": 0.0329
+      },
+      "largestPropertyShare": 0.4531,
+      "largestPropertyCash": 26221.52,
+      "oneProperty": false,
+      "largestHolderShare": 0.4703,
+      "cashWithoutLargest": 31652.68,
+      "suppressed": false
+    },
+    {
+      "id": "MS16",
+      "label": "Misc. Outstanding Checks",
+      "holders": 12,
+      "properties": 16,
+      "orgs": 15,
+      "cash": 53577.09,
+      "shareOfCash": 0.0135,
+      "shareOfCashRange": {
+        "lo": 0.0039,
+        "hi": 0.0399
+      },
+      "shareOfOrgs": 0.0308,
+      "shareOfOrgsRange": {
+        "lo": 0.0164,
+        "hi": 0.0472
+      },
+      "largestPropertyShare": 0.2997,
+      "largestPropertyCash": 16058.63,
+      "oneProperty": false,
+      "largestHolderShare": 0.594,
+      "cashWithoutLargest": 37518.46,
+      "suppressed": false
+    },
+    {
+      "id": "CK15",
+      "label": "Other Outstanding Official Checks",
+      "holders": 5,
+      "properties": 8,
+      "orgs": 8,
+      "cash": 17258.21,
+      "shareOfCash": 0.0043,
+      "shareOfCashRange": {
+        "lo": 0.0006,
+        "hi": 0.0153
+      },
+      "shareOfOrgs": 0.0164,
+      "shareOfOrgsRange": {
+        "lo": 0.0062,
+        "hi": 0.0287
+      },
+      "largestPropertyShare": 0.5914,
+      "largestPropertyCash": 10207.22,
+      "oneProperty": true,
+      "largestHolderShare": 0.5914,
+      "cashWithoutLargest": 7050.99,
+      "suppressed": false
+    },
+    {
+      "id": "CK10",
+      "label": "Expense Checks",
+      "holders": 6,
+      "properties": 7,
+      "orgs": 7,
+      "cash": 12901.8,
+      "shareOfCash": 0.0032,
+      "shareOfCashRange": {
+        "lo": 0.0009,
+        "hi": 0.0092
+      },
+      "shareOfOrgs": 0.0144,
+      "shareOfOrgsRange": {
+        "lo": 0.0062,
+        "hi": 0.0267
+      },
+      "largestPropertyShare": 0.254,
+      "largestPropertyCash": 3276.8,
+      "oneProperty": false,
+      "largestHolderShare": 0.366,
+      "cashWithoutLargest": 9625,
+      "suppressed": false
+    },
+    {
+      "id": "CK12",
+      "label": "Credit Checks or Memos",
+      "holders": 5,
+      "properties": 5,
+      "orgs": 5,
+      "cash": 7413.63,
+      "shareOfCash": 0.0019,
+      "shareOfCashRange": {
+        "lo": 0.0002,
+        "hi": 0.0059
+      },
+      "shareOfOrgs": 0.0103,
+      "shareOfOrgsRange": {
+        "lo": 0.0021,
+        "hi": 0.0205
+      },
+      "largestPropertyShare": 0.4856,
+      "largestPropertyCash": 3600,
+      "oneProperty": false,
+      "largestHolderShare": 0.4856,
+      "cashWithoutLargest": 3813.63,
+      "suppressed": false
+    },
+    {
+      "id": "MS05",
+      "label": "Customer Overpayments",
+      "holders": 7,
+      "properties": 7,
+      "orgs": 7,
+      "cash": 6719.49,
+      "shareOfCash": 0.0017,
+      "shareOfCashRange": {
+        "lo": 0.0004,
+        "hi": 0.0052
+      },
+      "shareOfOrgs": 0.0144,
+      "shareOfOrgsRange": {
+        "lo": 0.0041,
+        "hi": 0.0267
+      },
+      "largestPropertyShare": 0.4204,
+      "largestPropertyCash": 2825,
+      "oneProperty": false,
+      "largestHolderShare": 0.4204,
+      "cashWithoutLargest": 3894.49,
+      "suppressed": false
+    },
+    {
+      "id": "85",
+      "label": "Vendor payments",
+      "holders": 5,
+      "properties": 6,
+      "orgs": 5,
+      "cash": 5665.19,
+      "shareOfCash": 0.0014,
+      "shareOfCashRange": {
+        "lo": 0.0003,
+        "hi": 0.0043
+      },
+      "shareOfOrgs": 0.0103,
+      "shareOfOrgsRange": {
+        "lo": 0.0021,
+        "hi": 0.0205
+      },
+      "largestPropertyShare": 0.2648,
+      "largestPropertyCash": 1500,
+      "oneProperty": false,
+      "largestHolderShare": 0.3389,
+      "cashWithoutLargest": 4165.19,
+      "suppressed": false
+    },
+    {
+      "id": "IR06",
+      "label": "Roth IRA Mutual Funds",
+      "holders": 1,
+      "properties": 3,
+      "orgs": 0,
+      "cash": 0,
+      "shareOfCash": 0,
+      "shareOfCashRange": {
+        "lo": 0,
+        "hi": 0
+      },
+      "shareOfOrgs": 0,
+      "shareOfOrgsRange": {
+        "lo": 0,
+        "hi": 0
+      },
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": 0,
+      "suppressed": false
+    },
+    {
+      "id": "SC10",
+      "label": "Un-exchanged Stock of Successor Corp.",
+      "holders": 1,
+      "properties": 1,
+      "orgs": 0,
+      "cash": 0,
+      "shareOfCash": 0,
+      "shareOfCashRange": {
+        "lo": 0,
+        "hi": 0
+      },
+      "shareOfOrgs": 0,
+      "shareOfOrgsRange": {
+        "lo": 0,
+        "hi": 0
+      },
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": 0,
+      "suppressed": false
+    },
+    {
+      "id": "SC12",
+      "label": "Underlying Shares or Other Outstanding Certificates",
+      "holders": 6,
+      "properties": 6,
+      "orgs": 0,
+      "cash": 0,
+      "shareOfCash": 0,
+      "shareOfCashRange": {
+        "lo": 0,
+        "hi": 0
+      },
+      "shareOfOrgs": 0,
+      "shareOfOrgsRange": {
+        "lo": 0,
+        "hi": 0
+      },
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": 0,
+      "suppressed": false
+    },
+    {
+      "id": "11",
+      "label": "Securities",
+      "holders": 1,
+      "properties": null,
+      "orgs": null,
+      "cash": null,
+      "shareOfCash": null,
+      "shareOfCashRange": null,
+      "shareOfOrgs": null,
+      "shareOfOrgsRange": null,
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": null,
+      "suppressed": true
+    },
+    {
+      "id": "56",
+      "label": "Checking accounts, dmnd depsit",
+      "holders": 2,
+      "properties": null,
+      "orgs": null,
+      "cash": null,
+      "shareOfCash": null,
+      "shareOfCashRange": null,
+      "shareOfOrgs": null,
+      "shareOfOrgsRange": null,
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": null,
+      "suppressed": true
+    },
+    {
+      "id": "60",
+      "label": "Court settlements",
+      "holders": 1,
+      "properties": null,
+      "orgs": null,
+      "cash": null,
+      "shareOfCash": null,
+      "shareOfCashRange": null,
+      "shareOfOrgs": null,
+      "shareOfOrgsRange": null,
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": null,
+      "suppressed": true
+    },
+    {
+      "id": "61",
+      "label": "Credit balances",
+      "holders": 1,
+      "properties": null,
+      "orgs": null,
+      "cash": null,
+      "shareOfCash": null,
+      "shareOfCashRange": null,
+      "shareOfOrgs": null,
+      "shareOfOrgsRange": null,
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": null,
+      "suppressed": true
+    },
+    {
+      "id": "68",
+      "label": "Insurance claim checks",
+      "holders": 1,
+      "properties": null,
+      "orgs": null,
+      "cash": null,
+      "shareOfCash": null,
+      "shareOfCashRange": null,
+      "shareOfOrgs": null,
+      "shareOfOrgsRange": null,
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": null,
+      "suppressed": true
+    },
+    {
+      "id": "70",
+      "label": "Interest checks",
+      "holders": 1,
+      "properties": null,
+      "orgs": null,
+      "cash": null,
+      "shareOfCash": null,
+      "shareOfCashRange": null,
+      "shareOfOrgs": null,
+      "shareOfOrgsRange": null,
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": null,
+      "suppressed": true
+    },
+    {
+      "id": "76",
+      "label": "Other",
+      "holders": 2,
+      "properties": null,
+      "orgs": null,
+      "cash": null,
+      "shareOfCash": null,
+      "shareOfCashRange": null,
+      "shareOfOrgs": null,
+      "shareOfOrgsRange": null,
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": null,
+      "suppressed": true
+    },
+    {
+      "id": "79",
+      "label": "Refunds",
+      "holders": 2,
+      "properties": null,
+      "orgs": null,
+      "cash": null,
+      "shareOfCash": null,
+      "shareOfCashRange": null,
+      "shareOfOrgs": null,
+      "shareOfOrgsRange": null,
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": null,
+      "suppressed": true
+    },
+    {
+      "id": "81",
+      "label": "Salaries/wages",
+      "holders": 1,
+      "properties": null,
+      "orgs": null,
+      "cash": null,
+      "shareOfCash": null,
+      "shareOfCashRange": null,
+      "shareOfOrgs": null,
+      "shareOfOrgsRange": null,
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": null,
+      "suppressed": true
+    },
+    {
+      "id": "82",
+      "label": "Savings accts/crdt union shrs",
+      "holders": 3,
+      "properties": null,
+      "orgs": null,
+      "cash": null,
+      "shareOfCash": null,
+      "shareOfCashRange": null,
+      "shareOfOrgs": null,
+      "shareOfOrgsRange": null,
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": null,
+      "suppressed": true
+    },
+    {
+      "id": "AC03",
+      "label": "Mature CD or Save Cert",
+      "holders": 3,
+      "properties": null,
+      "orgs": null,
+      "cash": null,
+      "shareOfCash": null,
+      "shareOfCashRange": null,
+      "shareOfOrgs": null,
+      "shareOfOrgsRange": null,
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": null,
+      "suppressed": true
+    },
+    {
+      "id": "AC06",
+      "label": "Security Deposit",
+      "holders": 2,
+      "properties": null,
+      "orgs": null,
+      "cash": null,
+      "shareOfCash": null,
+      "shareOfCashRange": null,
+      "shareOfOrgs": null,
+      "shareOfOrgsRange": null,
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": null,
+      "suppressed": true
+    },
+    {
+      "id": "CK04",
+      "label": "Treasurer's Checks",
+      "holders": 1,
+      "properties": null,
+      "orgs": null,
+      "cash": null,
+      "shareOfCash": null,
+      "shareOfCashRange": null,
+      "shareOfOrgs": null,
+      "shareOfOrgsRange": null,
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": null,
+      "suppressed": true
+    },
+    {
+      "id": "CK05",
+      "label": "Drafts",
+      "holders": 2,
+      "properties": null,
+      "orgs": null,
+      "cash": null,
+      "shareOfCash": null,
+      "shareOfCashRange": null,
+      "shareOfOrgs": null,
+      "shareOfOrgsRange": null,
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": null,
+      "suppressed": true
+    },
+    {
+      "id": "CK06",
+      "label": "Warrants",
+      "holders": 2,
+      "properties": null,
+      "orgs": null,
+      "cash": null,
+      "shareOfCash": null,
+      "shareOfCashRange": null,
+      "shareOfOrgs": null,
+      "shareOfOrgsRange": null,
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": null,
+      "suppressed": true
+    },
+    {
+      "id": "CK07",
+      "label": "Money Orders/Electronic Transfers with a Written Instrument",
+      "holders": 1,
+      "properties": null,
+      "orgs": null,
+      "cash": null,
+      "shareOfCash": null,
+      "shareOfCashRange": null,
+      "shareOfOrgs": null,
+      "shareOfOrgsRange": null,
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": null,
+      "suppressed": true
+    },
+    {
+      "id": "CT01",
+      "label": "Escrow Funds",
+      "holders": 2,
+      "properties": null,
+      "orgs": null,
+      "cash": null,
+      "shareOfCash": null,
+      "shareOfCashRange": null,
+      "shareOfOrgs": null,
+      "shareOfOrgsRange": null,
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": null,
+      "suppressed": true
+    },
+    {
+      "id": "CT05",
+      "label": "Other Court Deposits",
+      "holders": 1,
+      "properties": null,
+      "orgs": null,
+      "cash": null,
+      "shareOfCash": null,
+      "shareOfCashRange": null,
+      "shareOfOrgs": null,
+      "shareOfOrgsRange": null,
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": null,
+      "suppressed": true
+    },
+    {
+      "id": "HS01",
+      "label": "Health Savings Account",
+      "holders": 1,
+      "properties": null,
+      "orgs": null,
+      "cash": null,
+      "shareOfCash": null,
+      "shareOfCashRange": null,
+      "shareOfOrgs": null,
+      "shareOfOrgsRange": null,
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": null,
+      "suppressed": true
+    },
+    {
+      "id": "IN03",
+      "label": "Proceeds Due Beneficiaries",
+      "holders": 3,
+      "properties": null,
+      "orgs": null,
+      "cash": null,
+      "shareOfCash": null,
+      "shareOfCashRange": null,
+      "shareOfOrgs": null,
+      "shareOfOrgsRange": null,
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": null,
+      "suppressed": true
+    },
+    {
+      "id": "IN07",
+      "label": "Other Amounts Due Under Policy Terms",
+      "holders": 1,
+      "properties": null,
+      "orgs": null,
+      "cash": null,
+      "shareOfCash": null,
+      "shareOfCashRange": null,
+      "shareOfOrgs": null,
+      "shareOfOrgsRange": null,
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": null,
+      "suppressed": true
+    },
+    {
+      "id": "IR05",
+      "label": "Roth IRA Cash",
+      "holders": 1,
+      "properties": null,
+      "orgs": null,
+      "cash": null,
+      "shareOfCash": null,
+      "shareOfCashRange": null,
+      "shareOfOrgs": null,
+      "shareOfOrgsRange": null,
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": null,
+      "suppressed": true
+    },
+    {
+      "id": "MI02",
+      "label": "Royalties",
+      "holders": 1,
+      "properties": null,
+      "orgs": null,
+      "cash": null,
+      "shareOfCash": null,
+      "shareOfCashRange": null,
+      "shareOfOrgs": null,
+      "shareOfOrgsRange": null,
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": null,
+      "suppressed": true
+    },
+    {
+      "id": "MS01",
+      "label": "Wages, Payroll, Salary",
+      "holders": 3,
+      "properties": null,
+      "orgs": null,
+      "cash": null,
+      "shareOfCash": null,
+      "shareOfCashRange": null,
+      "shareOfOrgs": null,
+      "shareOfOrgsRange": null,
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": null,
+      "suppressed": true
+    },
+    {
+      "id": "MS02",
+      "label": "Commissions",
+      "holders": 1,
+      "properties": null,
+      "orgs": null,
+      "cash": null,
+      "shareOfCash": null,
+      "shareOfCashRange": null,
+      "shareOfOrgs": null,
+      "shareOfOrgsRange": null,
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": null,
+      "suppressed": true
+    },
+    {
+      "id": "MS03",
+      "label": "Worker's Compensation Benefits",
+      "holders": 1,
+      "properties": null,
+      "orgs": null,
+      "cash": null,
+      "shareOfCash": null,
+      "shareOfCashRange": null,
+      "shareOfOrgs": null,
+      "shareOfOrgsRange": null,
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": null,
+      "suppressed": true
+    },
+    {
+      "id": "MS04",
+      "label": "Payment for Goods & Services",
+      "holders": 3,
+      "properties": null,
+      "orgs": null,
+      "cash": null,
+      "shareOfCash": null,
+      "shareOfCashRange": null,
+      "shareOfOrgs": null,
+      "shareOfOrgsRange": null,
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": null,
+      "suppressed": true
+    },
+    {
+      "id": "MS06",
+      "label": "Unidentified Remittances",
+      "holders": 4,
+      "properties": null,
+      "orgs": null,
+      "cash": null,
+      "shareOfCash": null,
+      "shareOfCashRange": null,
+      "shareOfOrgs": null,
+      "shareOfOrgsRange": null,
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": null,
+      "suppressed": true
+    },
+    {
+      "id": "MS14",
+      "label": "Pension & Profit Sharing",
+      "holders": 1,
+      "properties": null,
+      "orgs": null,
+      "cash": null,
+      "shareOfCash": null,
+      "shareOfCashRange": null,
+      "shareOfOrgs": null,
+      "shareOfOrgsRange": null,
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": null,
+      "suppressed": true
+    },
+    {
+      "id": "MS15",
+      "label": "Dissolution or Liquidation",
+      "holders": 1,
+      "properties": null,
+      "orgs": null,
+      "cash": null,
+      "shareOfCash": null,
+      "shareOfCashRange": null,
+      "shareOfOrgs": null,
+      "shareOfOrgsRange": null,
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": null,
+      "suppressed": true
+    },
+    {
+      "id": "SC02",
+      "label": "Interest (Bond Coupons)",
+      "holders": 1,
+      "properties": null,
+      "orgs": null,
+      "cash": null,
+      "shareOfCash": null,
+      "shareOfCashRange": null,
+      "shareOfOrgs": null,
+      "shareOfOrgsRange": null,
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": null,
+      "suppressed": true
+    },
+    {
+      "id": "SC03",
+      "label": "Principal Payments",
+      "holders": 2,
+      "properties": null,
+      "orgs": null,
+      "cash": null,
+      "shareOfCash": null,
+      "shareOfCashRange": null,
+      "shareOfOrgs": null,
+      "shareOfOrgsRange": null,
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": null,
+      "suppressed": true
+    },
+    {
+      "id": "SC14",
+      "label": "Debentures",
+      "holders": 1,
+      "properties": null,
+      "orgs": null,
+      "cash": null,
+      "shareOfCash": null,
+      "shareOfCashRange": null,
+      "shareOfOrgs": null,
+      "shareOfOrgsRange": null,
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": null,
+      "suppressed": true
+    },
+    {
+      "id": "SC20",
+      "label": "Credit Balances",
+      "holders": 1,
+      "properties": null,
+      "orgs": null,
+      "cash": null,
+      "shareOfCash": null,
+      "shareOfCashRange": null,
+      "shareOfOrgs": null,
+      "shareOfOrgsRange": null,
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": null,
+      "suppressed": true
+    },
+    {
+      "id": "TR03",
+      "label": "Funds held in Fiduciary Capacity",
+      "holders": 1,
+      "properties": null,
+      "orgs": null,
+      "cash": null,
+      "shareOfCash": null,
+      "shareOfCashRange": null,
+      "shareOfOrgs": null,
+      "shareOfOrgsRange": null,
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": null,
+      "suppressed": true
+    },
+    {
+      "id": "TR04",
+      "label": "Escrow Accounts",
+      "holders": 3,
+      "properties": null,
+      "orgs": null,
+      "cash": null,
+      "shareOfCash": null,
+      "shareOfCashRange": null,
+      "shareOfOrgs": null,
+      "shareOfOrgsRange": null,
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": null,
+      "suppressed": true
+    },
+    {
+      "id": "TR89",
+      "label": "Interest on Lawyers' Trust Account (IOLTA)",
+      "holders": 1,
+      "properties": null,
+      "orgs": null,
+      "cash": null,
+      "shareOfCash": null,
+      "shareOfCashRange": null,
+      "shareOfOrgs": null,
+      "shareOfOrgsRange": null,
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": null,
+      "suppressed": true
+    },
+    {
+      "id": "UT03",
+      "label": "Refunds or Rebates",
+      "holders": 3,
+      "properties": null,
+      "orgs": null,
+      "cash": null,
+      "shareOfCash": null,
+      "shareOfCashRange": null,
+      "shareOfOrgs": null,
+      "shareOfOrgsRange": null,
+      "largestPropertyShare": null,
+      "largestPropertyCash": null,
+      "oneProperty": false,
+      "largestHolderShare": null,
+      "cashWithoutLargest": null,
+      "suppressed": true
+    }
+  ],
+  "kindByType": {
+    "types": [
+      {
+        "id": "MS08",
+        "label": "Accounts Payable"
+      },
+      {
+        "id": "MS17",
+        "label": "Misc. Intangible Property"
+      },
+      {
+        "id": "CK13",
+        "label": "Vendor Checks"
+      },
+      {
+        "id": "AC01",
+        "label": "Checking Accounts"
+      },
+      {
+        "id": "CK01",
+        "label": "Cashier's Checks"
+      },
+      {
+        "id": "IN02",
+        "label": "Group Policy Benefits or Claim Payments"
+      }
+    ],
+    "cells": [
+      {
+        "kind": "health_plan",
+        "type": "MS08",
+        "orgs": 25,
+        "cash": 231303.11,
+        "properties": 37
+      },
+      {
+        "kind": "health_plan",
+        "type": "MS17",
+        "orgs": 0,
+        "cash": 0,
+        "properties": 0
+      },
+      {
+        "kind": "health_plan",
+        "type": "CK13",
+        "orgs": 7,
+        "cash": 18926.5,
+        "properties": 12
+      },
+      {
+        "kind": "health_plan",
+        "type": "AC01",
+        "orgs": 0,
+        "cash": 0,
+        "properties": 0
+      },
+      {
+        "kind": "health_plan",
+        "type": "CK01",
+        "orgs": 0,
+        "cash": 0,
+        "properties": 0
+      },
+      {
+        "kind": "health_plan",
+        "type": "IN02",
+        "orgs": 13,
+        "cash": 61023.67,
+        "properties": 16
+      },
+      {
+        "kind": "other",
+        "type": "MS08",
+        "orgs": 76,
+        "cash": 279114.32,
+        "properties": 102
+      },
+      {
+        "kind": "other",
+        "type": "MS17",
+        "orgs": 99,
+        "cash": 397857.03,
+        "properties": 101
+      },
+      {
+        "kind": "other",
+        "type": "CK13",
+        "orgs": 44,
+        "cash": 193243.49,
+        "properties": 87
+      },
+      {
+        "kind": "other",
+        "type": "AC01",
+        "orgs": null,
+        "cash": null,
+        "properties": null
+      },
+      {
+        "kind": "other",
+        "type": "CK01",
+        "orgs": 11,
+        "cash": 79815.61,
+        "properties": 15
+      },
+      {
+        "kind": "other",
+        "type": "IN02",
+        "orgs": null,
+        "cash": null,
+        "properties": null
+      },
+      {
+        "kind": "bank",
+        "type": "MS08",
+        "orgs": 5,
+        "cash": 2996.54,
+        "properties": 5
+      },
+      {
+        "kind": "bank",
+        "type": "MS17",
+        "orgs": 0,
+        "cash": 0,
+        "properties": 0
+      },
+      {
+        "kind": "bank",
+        "type": "CK13",
+        "orgs": null,
+        "cash": null,
+        "properties": null
+      },
+      {
+        "kind": "bank",
+        "type": "AC01",
+        "orgs": 26,
+        "cash": 219994.23,
+        "properties": 27
+      },
+      {
+        "kind": "bank",
+        "type": "CK01",
+        "orgs": 26,
+        "cash": 129908.4,
+        "properties": 37
+      },
+      {
+        "kind": "bank",
+        "type": "IN02",
+        "orgs": 0,
+        "cash": 0,
+        "properties": 0
+      },
+      {
+        "kind": "insurance",
+        "type": "MS08",
+        "orgs": 0,
+        "cash": 0,
+        "properties": 0
+      },
+      {
+        "kind": "insurance",
+        "type": "MS17",
+        "orgs": 0,
+        "cash": 0,
+        "properties": 0
+      },
+      {
+        "kind": "insurance",
+        "type": "CK13",
+        "orgs": null,
+        "cash": null,
+        "properties": null
+      },
+      {
+        "kind": "insurance",
+        "type": "AC01",
+        "orgs": 0,
+        "cash": 0,
+        "properties": 0
+      },
+      {
+        "kind": "insurance",
+        "type": "CK01",
+        "orgs": 0,
+        "cash": 0,
+        "properties": 0
+      },
+      {
+        "kind": "insurance",
+        "type": "IN02",
+        "orgs": 7,
+        "cash": 31325.86,
+        "properties": 12
+      },
+      {
+        "kind": "payments",
+        "type": "MS08",
+        "orgs": null,
+        "cash": null,
+        "properties": null
+      },
+      {
+        "kind": "payments",
+        "type": "MS17",
+        "orgs": null,
+        "cash": null,
+        "properties": null
+      },
+      {
+        "kind": "payments",
+        "type": "CK13",
+        "orgs": 0,
+        "cash": 0,
+        "properties": 0
+      },
+      {
+        "kind": "payments",
+        "type": "AC01",
+        "orgs": 0,
+        "cash": 0,
+        "properties": 0
+      },
+      {
+        "kind": "payments",
+        "type": "CK01",
+        "orgs": 0,
+        "cash": 0,
+        "properties": 0
+      },
+      {
+        "kind": "payments",
+        "type": "IN02",
+        "orgs": 0,
+        "cash": 0,
+        "properties": 0
+      },
+      {
+        "kind": "government",
+        "type": "MS08",
+        "orgs": 0,
+        "cash": 0,
+        "properties": 0
+      },
+      {
+        "kind": "government",
+        "type": "MS17",
+        "orgs": 0,
+        "cash": 0,
+        "properties": 0
+      },
+      {
+        "kind": "government",
+        "type": "CK13",
+        "orgs": null,
+        "cash": null,
+        "properties": null
+      },
+      {
+        "kind": "government",
+        "type": "AC01",
+        "orgs": 0,
+        "cash": 0,
+        "properties": 0
+      },
+      {
+        "kind": "government",
+        "type": "CK01",
+        "orgs": 0,
+        "cash": 0,
+        "properties": 0
+      },
+      {
+        "kind": "government",
+        "type": "IN02",
+        "orgs": 0,
+        "cash": 0,
+        "properties": 0
+      }
+    ],
+    "hiddenCells": 7
+  },
+  "flags": [
+    {
+      "id": "health_plan",
+      "where": "holder kind",
+      "label": "health_plan",
+      "share": 0.8147,
+      "propertyCash": 1528861.15
+    },
+    {
+      "id": "SC01",
+      "where": "property type",
+      "label": "Dividends",
+      "share": 0.5883,
+      "propertyCash": 45080
+    },
+    {
+      "id": "CK15",
+      "where": "property type",
+      "label": "Other Outstanding Official Checks",
+      "share": 0.5914,
+      "propertyCash": 10207.22
+    },
+    {
+      "id": "ELEVANCE HEALTH INC",
+      "where": "holder",
+      "label": "ELEVANCE HEALTH INC",
+      "share": 0.9814,
+      "propertyCash": 1528861.15
+    },
+    {
+      "id": "KAISER FOUNDATION HEALTH PLAN OF SO CAL",
+      "where": "holder",
+      "label": "KAISER FOUNDATION HEALTH PLAN OF SO CAL",
+      "share": 0.7174,
+      "propertyCash": 85677.64
+    },
+    {
+      "id": "BANK OF AMERICA - NA (CALIFORNIA FOREIGN)",
+      "where": "holder",
+      "label": "BANK OF AMERICA - NA (CALIFORNIA FOREIGN)",
+      "share": 0.9667,
+      "propertyCash": 84284.84
+    },
+    {
+      "id": "JAMS INC.",
+      "where": "holder",
+      "label": "JAMS INC.",
+      "share": 0.5464,
+      "propertyCash": 39963.34
+    },
+    {
+      "id": "AETNA INC",
+      "where": "holder",
+      "label": "AETNA INC",
+      "share": 0.5001,
+      "propertyCash": 34500
+    },
+    {
+      "id": "STANCORP FINANCIAL GROUP INC",
+      "where": "holder",
+      "label": "STANCORP FINANCIAL GROUP INC",
+      "share": 0.9771,
+      "propertyCash": 45080
+    },
+    {
+      "id": "HEALTH NET COMMUNITY SOLUTIONS INC",
+      "where": "holder",
+      "label": "HEALTH NET COMMUNITY SOLUTIONS INC",
+      "share": 0.5444,
+      "propertyCash": 19425
+    }
+  ]
+}

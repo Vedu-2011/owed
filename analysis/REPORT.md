@@ -1,14 +1,15 @@
 # Who is left behind? California nonprofits with money at the State
 
-*Owed, Global FinTech round 3. For learning and checking only. Not financial or legal advice. Owed is not the State. Claiming is free on the State Controller's site. Never pay anyone to claim.*
+*Owed, Global FinTech rounds 3 and 5. For learning and checking only. Not financial or legal advice. Owed is not the State. Claiming is free on the State Controller's site. Never pay anyone to claim.*
 
 *Made by an AI builder (Claude Code) and checked by AI reviewers. No person has reviewed the statistics.*
 
-## The three strongest findings
+## The four strongest findings
 
 1. **Big organizations are far more likely to have money at the State.** 6.1% of California organizations with $50 million or more in income have Confirmed money, against 0.11% of those in income band 0 (no income reported on the latest return: mostly small Form 990-N filers and churches, not only true $0 filers). Compared with every California organization (0.24%), the biggest band is about 26 times as likely, and about 56 times as likely as band 0. After adjusting for age, field, type and filing, the odds are 22 times those of band 0 (range 13 to 37). Part of this is mechanical: our data holds only properties of about $500 and up, and larger organizations receive more payments that can clear $500.
 2. **Very old organizations are more likely, and brand-new ones are rarely on the list.** Ruled exempt before 1950: 0.59%; ruled exempt 2020 to 2026: 0.04%. After adjusting, only the two ends clearly differ from the 1990s: before 1950 about 1.97 times the odds, the 2020s about 0.18 times, and the 2010s about 0.61 times. The 1950s to 1980s and the 2000s show no clear difference. Time is a likely reason for the new ones: money has to be sent, go unclaimed and be reported to the State first. It is an association, not proof.
 3. **Health care stands out among our 14 field groups.** 1.27% of health care organizations (NTEE letter E) have Confirmed money, the highest of the 14 groups, and the odds stay 3.0 times higher (range 1.95 to 4.6) after adjusting for size and age. Dollars per organization in health care are dominated by a single organization (71% of its Confirmed dollars), so read the dollar column for it as very uncertain.
+4. **Which companies hold the money: a few, and one payment decides it.** The 362 holder names that sent Confirmed money to the State are very unequal in dollars: the biggest, ELEVANCE HEALTH INC, holds $1,557,909 (39.2% of all Confirmed dollars; range 8% to 69% if a different set of organizations had been Confirmed), and the 10 biggest hold 63% (range 41% to 83%). But 98% of that top holder's dollars is ONE $1,528,861 property, a commissions payment. Take that single property away and the biggest holder is PAYPAL with $280,117 (11%), and the 10 biggest hold 40%. Counted by organizations instead of dollars, no company dominates: the widest, PAYPAL, sent money to 53 of 487 organizations (10.9%), and the 10 widest holders account for 25% of the organization-holder pairs. By kind, health plans, hospitals and clinics hold the most dollars (47%), and that too is mostly the one property. Being on this list is not a fault: the law makes companies send unclaimed money to the State, and a company that pays more people sends more.
 
 ## 1. Question
 
@@ -410,7 +411,115 @@ The main pattern (bigger, older and health care organizations more likely) holds
 
 
 
-## 6. Limits
+## 6. Which companies hold the Confirmed money? (finding 4, added Dec 18)
+
+**Question.** The Confirmed money was sent to the State by companies ("holders": banks, insurers, payment companies and so on). Which holders sent the most, and is the money spread out or concentrated in a few? Data: the same 782 Confirmed, still-unpaid State properties behind the headline (487 organizations with dollars, $3,977,248, State file dated 2026-12-16). Aggregates only. Holder names are companies, copied from the State's file; a name that could look like a person is withheld.
+
+**Method.**
+
+- **Holder = the name the State wrote** (spaces tidied). The same company can appear under several names, so we also show concentration with names that differ only by a legal ending (INC, LLC, N A and so on) merged: 362 names become 353.
+- **Three measures**, because they answer different questions: dollars, number of State properties, and organization-holder pairs (how many organizations each holder reaches).
+- **Concentration:** the share of the biggest holder, the share of the 10 biggest, the HHI (the sum of squared shares: 1 = one holder has everything; 0.01 = 100 equal holders), "same as this many equal holders" (1 / HHI), and the Gini coefficient (0 = all holders equal, near 1 = one holder has nearly everything).
+- **Ranges:** a bootstrap over ORGANIZATIONS (2,000 resamples, seed 20261219). An organization can have money at several holders, so we resample whole organizations with all their properties, never single properties. **The range is not a measurement error:** the dollars are exactly what the State file says. It answers "if a different set of organizations had been Confirmed, how far could this number move?" It is a percentile range. Shares of the biggest holder are a maximum, which a bootstrap handles roughly: read them as rough. The Gini has NO range, because its point value fell outside its own bootstrap range (the number of holders changes in every resample); it is a description only.
+- **"One property drives it" (†):** the group has 2 or more properties and its single largest property is more than 50% of its dollars. We also redo the concentration numbers after taking away the single largest property in the file.
+- **Small groups:** groups with 1 to 4 organizations are hidden. This is a courtesy, not secrecy: every Confirmed organization is public on the Owed site.
+- **Reproduce:** `npx tsx analysis/holders.ts` (no IRS file needed). Same files in, same JSON and same report out.
+
+### Holders with the most Confirmed money
+
+The 15 biggest by dollars, plus the 10 that reach the most organizations. The # column is the rank by dollars among all holders, so a few ranks are skipped. "In the top 10" is the share of the resamples in which the holder made the top 10: 100% means it always did, a low number means its place depends on which organizations happen to be Confirmed.
+
+| # | Holder (as the State wrote it) | Kind | Properties | Orgs | Dollars | Share of dollars (95% range) | Largest single property | In the top 10 by dollars | In the top 10 by orgs |
+|---:|---|---|---:|---:|---:|---|---|---:|---:|
+| 1 | ELEVANCE HEALTH INC | Health plans, hospitals and clinics | 16 | 13 | $1,557,909 | 39.2% (0.5% to 68.8%) | 98% of its dollars † | 64% | 97% |
+| 2 | PAYPAL | Everything else | 53 | 53 | $280,117 | 7.0% (2.7% to 17.1%) | 23% of its dollars | 100% | 100% |
+| 3 | KAISER FOUNDATION HEALTH PLAN OF SO CAL | Health plans, hospitals and clinics | 13 | 7 | $119,423 | 3.0% (0.1% to 11.3%) | 72% of its dollars † | 63% | 52% |
+| 4 | BANK OF AMERICA - NA (CALIFORNIA FOREIGN) | Banks and credit unions | 2 | 2 | $87,185 | 2.2% (0.0% to 9.5%) | 97% of its dollars † | 63% | 1% |
+| 5 | FORD MOTOR COMPANY | Everything else | 28 | 1 | $82,830 | 2.1% (0.0% to 8.2%) | 10% of its dollars | 62% | 0% |
+| 6 | (name withheld: could look like a person) | Everything else | 15 | 11 | $80,162 | 2.0% (0.2% to 6.6%) | 50% of its dollars | 66% | 90% |
+| 7 | US BANK NA | Banks and credit unions | 8 | 6 | $73,620 | 1.8% (0.1% to 7.1%) | 43% of its dollars | 60% | 36% |
+| 8 | JAMS INC. | Everything else | 4 | 2 | $73,139 | 1.8% (0.0% to 7.1%) | 55% of its dollars † | 60% | 1% |
+| 9 | AETNA INC | Everything else | 4 | 3 | $68,982 | 1.7% (0.0% to 5.9%) | 50% of its dollars † | 58% | 3% |
+| 10 | FARMERS & MERCHANTS BANK OF LB - 01 | Banks and credit unions | 1 | 1 | $64,376 | 1.6% (0.0% to 7.5%) | only property | 54% | 0% |
+| 11 | PAYPAL INC | Everything else | 37 | 37 | $55,434 | 1.4% (0.6% to 3.2%) | 10% of its dollars | 53% | 100% |
+| 12 | STRIPE INC | Everything else | 7 | 7 | $55,069 | 1.4% (0.1% to 4.4%) | 34% of its dollars | 50% | 53% |
+| 13 | TRI COUNTIES BANK | Banks and credit unions | 1 | 1 | $50,305 | 1.3% (0.0% to 5.7%) | only property | 42% | 0% |
+| 14 | STANCORP FINANCIAL GROUP INC | Everything else | 3 | 1 | $46,138 | 1.2% (0.0% to 5.1%) | 98% of its dollars † | 35% | 0% |
+| 15 | UNION BANK N.A. | Banks and credit unions | 17 | 9 | $40,176 | 1.0% (0.2% to 3.2%) | 38% of its dollars | 25% | 75% |
+| 16 | HEALTH NET COMMUNITY SOLUTIONS INC | Health plans, hospitals and clinics | 5 | 3 | $35,684 | 0.9% (0.0% to 3.7%) | 54% of its dollars † | 23% | 3% |
+| 19 | GLOBAL PAYMENT INC | Payment companies | 8 | 6 | $31,085 | 0.8% (0.1% to 2.9%) | 41% of its dollars | 15% | 35% |
+| 20 | STATE COMPENSATION INSURANCE FUND | Insurance | 16 | 14 | $29,573 | 0.7% (0.2% to 2.1%) | 32% of its dollars | 5% | 98% |
+
+† = one property is more than half of that holder's dollars. A name on this list did nothing wrong: California law requires companies to send money to the State when it goes unclaimed. A bigger company pays more people, so it sends more; this table does not say which companies are careless, because we do not know how much each company paid out in all.
+
+### How concentrated is it?
+
+| Measure | Holders | Biggest holder's share (95% range) | 10 biggest holders' share (95% range) | HHI (95% range) | Same as this many equal holders | Gini |
+|---|---:|---|---|---|---:|---:|
+| Dollars | 362 | 39.2% (8.2% to 68.8%) | 62.5% (41.4% to 83.0%) | 0.164 (0.026 to 0.477) | 6.1 | 0.84 |
+| Properties (number of State records) | 362 | 6.8% (5.3% to 10.5%) | 28.2% (25.7% to 35.9%) | 0.013 (0.012 to 0.023) | 76.1 | 0.47 |
+| Organization-holder pairs (an organization with money at 3 holders counts 3 times) | 362 | 8.2% (6.2% to 10.5%) | 25.3% (23.2% to 30.5%) | 0.014 (0.012 to 0.020) | 70.9 | 0.40 |
+| Dollars, after taking away the single largest property | 362 | 11.4% (7.2% to 19.3%) | 40.2% (39.5% to 56.0%) | 0.027 (0.024 to 0.057) | 37.3 | 0.75 |
+| Dollars, names that differ only by a legal ending counted as one company | 353 | 39.2% (9.9% to 67.7%) | 64.2% (44.5% to 83.2%) | 0.166 (0.031 to 0.462) | 6.0 | 0.85 |
+| Properties, names that differ only by a legal ending counted as one company | 353 | 11.6% (9.1% to 14.7%) | 29.5% (27.6% to 37.8%) | 0.020 (0.017 to 0.032) | 50.3 | 0.48 |
+
+In dollars, the money is very concentrated: 63% sits with the 10 biggest holders, and the HHI is the same as about 6 equal holders. In properties and in organizations reached it is spread out (the same as about 76 and 71 equal holders). The gap is one property: the single largest property ($1,528,861, commissions, held by a health plans, hospitals and clinics holder) is 38.4% of all Confirmed dollars. Without it, the biggest holder's share falls from 39% to 11% and the 10 biggest holders' share from 63% to 40%. The dollar ranges are very wide (the biggest holder: 8% to 69%), because in some resamples the organization that owns that one property is not drawn at all.
+
+### By kind of holder
+
+| Kind of holder | Holders | Properties | Orgs | Dollars | Share of dollars (95% range) | Share of orgs (95% range) | Largest property | Largest holder |
+|---|---:|---:|---:|---:|---|---|---|---:|
+| Health plans, hospitals and clinics | 34 | 85 | 51 | $1,876,681 | 47.2% (8.3% to 73.0%) | 10.5% (8.0% to 13.1%) | 81% of its dollars † | 83% |
+| Everything else | 241 | 512 | 327 | $1,458,560 | 36.7% (18.3% to 68.1%) | 67.2% (63.0% to 71.0%) | 4% of its dollars | 19% |
+| Banks and credit unions | 51 | 105 | 90 | $453,393 | 11.4% (4.5% to 27.1%) | 18.5% (15.2% to 22.0%) | 19% of its dollars | 19% |
+| Insurance | 37 | 68 | 55 | $150,004 | 3.8% (1.7% to 8.6%) | 11.3% (8.6% to 14.2%) | 11% of its dollars | 20% |
+| Payment companies | 3 | 10 | 8 | $34,267 | 0.9% (0.1% to 3.0%) | 1.6% (0.6% to 2.9%) | 37% of its dollars | 91% |
+
+1 more row is not shown here (hidden because only 1 to 4 organizations are in it, or no dollars). Every row is in holders.json.
+
+Kinds come from simple whole-word rules on the holder's name (docs/DATA-NOTES.md). The broad "health" kind takes in hospitals, clinics and dental offices, not only insurers. "Everything else" is the biggest group: the rules do not know what most companies are.
+
+### By property type
+
+| Property type (State code) | Holders | Properties | Orgs | Dollars | Share of dollars (95% range) | Share of orgs (95% range) | Largest property | Largest holder |
+|---|---:|---:|---:|---:|---|---|---|---:|
+| Accounts Payable (MS08) | 95 | 149 | 103 | $540,099 | 13.6% (5.6% to 29.3%) | 21.1% (17.7% to 24.9%) | 16% of its dollars | 22% |
+| Misc. Intangible Property (MS17) | 5 | 102 | 100 | $399,359 | 10.0% (4.4% to 22.6%) | 20.5% (17.0% to 24.0%) | 16% of its dollars | 70% |
+| Vendor Checks (CK13) | 50 | 104 | 55 | $223,305 | 5.6% (2.0% to 14.0%) | 11.3% (8.4% to 14.2%) | 4% of its dollars | 37% |
+| Checking Accounts (AC01) | 18 | 28 | 27 | $221,817 | 5.6% (1.5% to 16.0%) | 5.5% (3.5% to 7.6%) | 38% of its dollars | 38% |
+| Cashier's Checks (CK01) | 22 | 52 | 36 | $209,724 | 5.3% (1.6% to 13.9%) | 7.4% (5.1% to 9.9%) | 31% of its dollars | 38% |
+| Group Policy Benefits or Claim Payments (IN02) | 12 | 32 | 21 | $160,002 | 4.0% (1.2% to 10.5%) | 4.3% (2.7% to 6.2%) | 22% of its dollars | 42% |
+| Credit Balance – Accounts Receivable (MS09) | 43 | 67 | 55 | $133,027 | 3.3% (1.6% to 7.2%) | 11.3% (8.4% to 14.4%) | 9% of its dollars | 13% |
+| Dividends (SC01) | 4 | 25 | 13 | $76,627 | 1.9% (0.3% to 6.4%) | 2.7% (1.2% to 4.1%) | 59% of its dollars † | 60% |
+
+51 more rows are not shown here (hidden because only 1 to 4 organizations are in them, or no dollars). Every row is in holders.json.
+
+### Where one property drives the result
+
+| Where | Group | Largest single property | Its share of the group's dollars |
+|---|---|---:|---:|
+| holder kind | health_plan | $1,528,861 | 81% |
+| property type | Dividends | $45,080 | 59% |
+| property type | Other Outstanding Official Checks | $10,207 | 59% |
+| holder | ELEVANCE HEALTH INC | $1,528,861 | 98% |
+| holder | KAISER FOUNDATION HEALTH PLAN OF SO CAL | $85,678 | 72% |
+| holder | BANK OF AMERICA - NA (CALIFORNIA FOREIGN) | $84,285 | 97% |
+| holder | JAMS INC. | $39,963 | 55% |
+| holder | AETNA INC | $34,500 | 50% |
+| holder | STANCORP FINANCIAL GROUP INC | $45,080 | 98% |
+| holder | HEALTH NET COMMUNITY SOLUTIONS INC | $19,425 | 54% |
+
+Read every dollar figure in these rows as "one payment", not as a pattern.
+
+### What we can and cannot say
+
+- We can say which holders sent the most Confirmed money, how unequal that is, and how much of the inequality is one payment.
+- We cannot say which companies are most likely to lose money. That needs each company's total payouts (the denominator), which this file does not have.
+- A holder's place depends on which organizations our matcher could confirm. A company whose payees are mostly individuals or hard to match will look small.
+- 362 holder names are probably fewer real companies (we found 353 after dropping legal endings, but a name like a bank under two branch spellings may still be split).
+- Holder kind is a keyword guess from the name, not a business record.
+
+## 7. Limits
 
 - **"Confirmed" is not "all the money".** It is the 487 organizations where the name AND an address detail agree. Likely and "can't tell" matches are not counted. Recall is unknown: we know how many we found, not how many exist.
 - **We used the Controller's "$500 and up" file** (about $500 and above, see docs/SOURCES.md and docs/DATA-NOTES.md). Organizations with only smaller amounts are not in our data at all.
@@ -423,8 +532,9 @@ The main pattern (bigger, older and health care organizations more likely) holds
 - **Many tests, one data set.** We show many groups (see the tables) and about 30 model terms per model. Some ranges that exclude 1 will be luck. We chose the size measure (income band) before looking at results; the asset-band model is shown as a check.
 - **Association, not cause.** We did not test why larger or older organizations hold more money at the State.
 - **Organizations only.** No private person is in any number here.
+- **Finding 4 is about the top of a list, not about blame.** Big holders send the most because they pay the most people. Without each company's total payouts we cannot rank carelessness.
 
-## 7. What a real study could test next
+## 8. What a real study could test next
 
 - Use the Controller's own full file (not only matches we could confirm) with a random sample of properties checked by hand, to estimate how many real owners we miss, for each size and field.
 - Add the size of the property: do bigger organizations lose more money, or just more often? Our dollars-per-organization numbers are too noisy to say.
