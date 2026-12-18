@@ -6,17 +6,8 @@
 create macro norm(s) as trim(regexp_replace(regexp_replace(replace(upper(coalesce(s, '')), '&', ' AND '), '[^A-Z0-9 ]', ' ', 'g'), '\s+', ' ', 'g'));
 create macro stopw() as ['THE','OF','AND','INC','INCORPORATED','A','AT','FOR','IN','CORP','CORPORATION','CO','LLC','LTD','DBA','NA','CA'];
 -- Extra short forms (written before any result was seen). The matcher itself expands only ASSN ASSOC FNDN CTR ELEM PTA PTSA PTO.
-create macro shortforms() as MAP {
-  'ASSN':'ASSOCIATION','ASSOC':'ASSOCIATION','FNDN':'FOUNDATION','FDN':'FOUNDATION','FOUND':'FOUNDATION','CTR':'CENTER','CNTR':'CENTER',
-  'ELEM':'ELEMENTARY','ST':'SAINT','STS':'SAINTS','MT':'MOUNT','FT':'FORT','UNIV':'UNIVERSITY','HOSP':'HOSPITAL','MED':'MEDICAL',
-  'SVC':'SERVICE','SVCS':'SERVICES','SERV':'SERVICES','INTL':'INTERNATIONAL','NATL':'NATIONAL','AMER':'AMERICAN','DEPT':'DEPARTMENT',
-  'DIST':'DISTRICT','SCH':'SCHOOL','SCHL':'SCHOOL','HS':'HIGH SCHOOL','JR':'JUNIOR','SR':'SENIOR','SOC':'SOCIETY','INST':'INSTITUTE',
-  'EDUC':'EDUCATION','ED':'EDUCATION','CONG':'CONGREGATION','CH':'CHURCH','CHR':'CHRISTIAN','BAPT':'BAPTIST','METH':'METHODIST',
-  'PRESB':'PRESBYTERIAN','LIB':'LIBRARY','DEV':'DEVELOPMENT','RES':'RESEARCH','SCI':'SCIENCE','TECH':'TECHNOLOGY','FED':'FEDERATION',
-  'COMM':'COMMUNITY','CNTY':'COUNTY','CO':'COUNTY','MGMT':'MANAGEMENT','PROG':'PROGRAM','ORG':'ORGANIZATION','BD':'BOARD','BRO':'BROTHERS'} ;
-create macro key_plain(s) as array_to_string(list_sort(list_distinct(list_filter(string_split(norm(s), ' '), lambda x: length(x) > 0 and not list_contains(stopw(), x)))), ' ');
-create macro key_exp(s) as array_to_string(list_sort(list_distinct(list_filter(string_split(array_to_string(
-  list_transform(string_split(norm(s), ' '), lambda x: coalesce(shortforms()[x], x)), ' '), ' '), lambda x: length(x) > 0 and not list_contains(stopw(), x)))), ' ');
+create table sf(k varchar, v varchar);
+insert into sf values ('ASSN','ASSOCIATION'),('ASSOC','ASSOCIATION'),('FNDN','FOUNDATION'),('FDN','FOUNDATION'),('FOUND','FOUNDATION'),('CTR','CENTER'),('CNTR','CENTER'),('ELEM','ELEMENTARY'),('ST','SAINT'),('STS','SAINTS'),('MT','MOUNT'),('FT','FORT'),('UNIV','UNIVERSITY'),('HOSP','HOSPITAL'),('MED','MEDICAL'),('SVC','SERVICE'),('SVCS','SERVICES'),('SERV','SERVICES'),('INTL','INTERNATIONAL'),('NATL','NATIONAL'),('AMER','AMERICAN'),('DEPT','DEPARTMENT'),('DIST','DISTRICT'),('SCH','SCHOOL'),('SCHL','SCHOOL'),('HS','HIGH SCHOOL'),('JR','JUNIOR'),('SR','SENIOR'),('SOC','SOCIETY'),('INST','INSTITUTE'),('EDUC','EDUCATION'),('ED','EDUCATION'),('CONG','CONGREGATION'),('CH','CHURCH'),('CHR','CHRISTIAN'),('BAPT','BAPTIST'),('METH','METHODIST'),('PRESB','PRESBYTERIAN'),('LIB','LIBRARY'),('DEV','DEVELOPMENT'),('RES','RESEARCH'),('SCI','SCIENCE'),('TECH','TECHNOLOGY'),('FED','FEDERATION'),('COMM','COMMUNITY'),('CNTY','COUNTY'),('CO','COUNTY'),('MGMT','MANAGEMENT'),('PROG','PROGRAM'),('ORG','ORGANIZATION'),('BD','BOARD'),('BRO','BROTHERS');
 create macro samecity(a, b) as upper(trim(coalesce(a,''))) = upper(trim(coalesce(b,''))) and length(trim(coalesce(a,''))) > 0 and upper(trim(a)) <> 'UNKNOWN';
 create macro samezip(a, b) as length(coalesce(a,'')) >= 5 and left(a, 5) = left(coalesce(b,''), 5) and left(a, 5) <> '00000';
 
@@ -25,6 +16,15 @@ create table cash as select id, any_value(ownerName) oname, any_value(ownerCity)
 create table irs as select ein, name gname, altName galt, city gcity, zip gzip from '${RUN_DIR}/parquet/irs_ca_orgs.parquet';
 create table m as select propertyId pid, ownerRow oid, ein best_ein, tier, nameScore, reasonCodes from '${RUN_DIR}/match/matches.parquet';
 create table w as select w.*, m.tier, m.best_ein from '${RECALL_DIR}/wide_pairs.parquet' w left join m on m.oid = w.oid;
+-- Word-set keys, computed once per distinct name: plain (glue words dropped) and expanded (extra short forms applied first).
+create table names as select distinct oname nm from w union select gname from irs union select galt from irs where galt is not null;
+create table toks as select nm, unnest(string_split(norm(nm), ' ')) t from names;
+create table keys as
+select nm,
+  array_to_string(list_sort(list_distinct(list(t) filter (length(t) > 0 and not list_contains(stopw(), t))) ), ' ') kplain,
+  array_to_string(list_sort(list_distinct(flatten(list(string_split(coalesce(sf.v, t), ' ')) filter (length(t) > 0)))), ' ') kexp_raw
+from toks left join sf on sf.k = toks.t group by nm;
+create table nk as select nm, kplain, array_to_string(list_sort(list_filter(string_split(kexp_raw, ' '), lambda x: length(x) > 0 and not list_contains(stopw(), x))), ' ') kexp from keys;
 
 -- V1: same city, ZIP differs. Owed's best candidate, name score >= 95, held back ONLY by a ZIP conflict (plus missing anchor / weak name),
 -- and the State city equals the IRS city.
@@ -37,16 +37,16 @@ where m.tier = 'cant_tell' and m.nameScore >= 95 and list_contains(m.reasonCodes
 -- (they differ before), and the city or the ZIP agrees.
 create table v2 as
 select distinct 'V2_more_short_forms' variant, w.pid, w.ein from w join irs i on i.ein = w.ein
-where (key_exp(w.oname) = key_exp(i.gname) and key_plain(w.oname) <> key_plain(i.gname)
-     or i.galt is not null and key_exp(w.oname) = key_exp(i.galt) and key_plain(w.oname) <> key_plain(i.galt))
+join nk o on o.nm = w.oname join nk g on g.nm = i.gname left join nk ga on ga.nm = i.galt
+where (o.kexp = g.kexp and o.kplain <> g.kplain or ga.nm is not null and o.kexp = ga.kexp and o.kplain <> ga.kplain)
   and (samecity(w.ocity, i.gcity) or samezip(w.ozip, i.gzip));
 
 -- V3: renamed / alternate name via IRS SORT_NAME. The State name has the same word set as the IRS SORT_NAME
 -- (not the IRS NAME), and the city or the ZIP agrees, but Owed did not confirm the pair.
 create table v3 as
 select distinct 'V3_sort_name' variant, w.pid, w.ein from w join irs i on i.ein = w.ein
-where i.galt is not null and length(i.galt) > 2
-  and key_plain(w.oname) = key_plain(i.galt) and key_plain(w.oname) <> key_plain(i.gname)
+join nk o on o.nm = w.oname join nk g on g.nm = i.gname join nk ga on ga.nm = i.galt
+where length(i.galt) > 2 and o.kplain = ga.kplain and o.kplain <> g.kplain
   and (samecity(w.ocity, i.gcity) or samezip(w.ozip, i.gzip));
 
 -- Drop pairs Owed already confirms/likes (same property AND same org), and properties already Confirmed/Likely to any org.
