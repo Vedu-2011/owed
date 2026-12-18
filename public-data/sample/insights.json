@@ -84,10 +84,22 @@
       "cash": 2150
     },
     {
+      "kind": "health_plan",
+      "properties": 1,
+      "groups": 1,
+      "cash": 450.0
+    },
+    {
+      "kind": "payments",
+      "properties": 1,
+      "groups": 1,
+      "cash": 371.15
+    },
+    {
       "kind": "other",
-      "properties": 3,
-      "groups": 3,
-      "cash": 1121.15
+      "properties": 1,
+      "groups": 1,
+      "cash": 300.0
     }
   ],
   "topHolders": [
@@ -176,6 +188,13 @@
   "finderFee": {
     "capPct": 10,
     "maxFeesAvoided": 4636.7
+  },
+  "stats": {
+    "medianGroupCash": 912.4,
+    "meanGroupCash": 1545.57,
+    "groupsUnder500": 13,
+    "topPropertyShare": 0.263,
+    "topPropertyTypeLabel": "Accounts Payable"
   },
   "newSince": null
 }
