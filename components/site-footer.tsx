@@ -47,6 +47,11 @@ export function SiteFooter({ fileDate, irsDate, sample }: FooterProps) {
             <a className={A} href={IRS_FILE}>{es ? "Lista de organizaciones exentas del IRS" : "IRS list of tax-exempt groups"}</a>
             {irs ? (es ? `, archivo del ${irs}.` : `, file of ${irs}.`) : "."}
           </p>
+          <p>
+            <a className={A} href={es ? "/es/research" : "/research"} data-testid="footer-research">
+              {es ? "Para investigadores: datos, método y descargas" : "For researchers: data, method and downloads"}
+            </a>
+          </p>
         </div>
       </div>
     </footer>

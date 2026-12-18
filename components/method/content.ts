@@ -69,6 +69,7 @@ export interface MethodStrings {
   creditLicense: string;
   groupTitles: Record<string, string>;
   claimLink: Link;
+  researchLink: Link;
   switchLink: Link;
   safetyLine: string;
 }
@@ -186,6 +187,7 @@ export const METHOD_EN: MethodStrings = {
   creditLicense: "License",
   groupTitles: { Libraries: "Libraries", "Services and tools": "Services and tools", Data: "Data", "AI tools": "AI tools" },
   claimLink: { label: "How to claim your group's money", href: "/claim" },
+  researchLink: { label: "For researchers: the data, accuracy ranges and downloads", href: "/research" },
   switchLink: { label: "Leer en español", href: "/es/method" },
   safetyLine: "Owed is not the State. Claiming is free on the State Controller's site. Never pay anyone to claim.",
 };

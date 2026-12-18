@@ -183,7 +183,10 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
       <section aria-labelledby="kind-title" className="bleed space-y-8 bg-green-tint py-14">
         <SectionTitle id="kind-title" title={h.kindTitle} sub={h.kindSub} />
         <div className="max-w-3xl"><KindBars kinds={kindTotals(results)} h={h} /></div>
-        <a href={h.insightsHref} className={`inline-flex min-h-12 items-center text-lg ${LINK}`} data-testid="insights-link">{h.insightsLink}</a>
+        <p className="flex flex-wrap gap-x-8">
+          <a href={h.insightsHref} className={`inline-flex min-h-12 items-center text-lg ${LINK}`} data-testid="insights-link">{h.insightsLink}</a>
+          <a href={h.researchHref} className={`inline-flex min-h-12 items-center text-lg ${LINK}`} data-testid="research-link">{h.researchLink}</a>
+        </p>
       </section>
 
       <div className="bleed bg-paper py-14"><HowSteps h={h} /></div>

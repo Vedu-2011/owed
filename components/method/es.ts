@@ -135,6 +135,7 @@ export const METHOD_ES: MethodStrings = {
   creditLicense: "Licencia",
   groupTitles: { Libraries: "Bibliotecas", "Services and tools": "Servicios y herramientas", Data: "Datos", "AI tools": "Herramientas de IA" },
   claimLink: { label: "Cómo reclamar el dinero de su grupo", href: "/es/claim" },
+  researchLink: { label: "Para investigadores: los datos, los rangos de precisión y las descargas", href: "/es/research" },
   switchLink: { label: "Read in English", href: "/method" },
   safetyLine: "Owed no es el Estado. Reclamar es gratis en el sitio del Contralor del Estado. Nunca le pague a nadie para reclamar.",
 };
