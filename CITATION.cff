@@ -8,6 +8,7 @@ authors:
     affiliation: "Irvington High School, Fremont, California"
 date-released: "2026-12-18"
 version: "1.0.0"
+license: CC-BY-4.0
 url: "https://owed-ashen.vercel.app/research"
 repository-code: "https://github.com/Vedu-2011/owed"
 abstract: >-
