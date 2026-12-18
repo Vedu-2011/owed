@@ -1,5 +1,6 @@
 // The home page, English and Spanish. Every number is added up by code from the published files.
 import { Suspense } from "react";
+import { HeroSafetyLine, SafetyBand, StartHere } from "@/components/home/FrontDoor";
 import { HeroSearch } from "@/components/home/HeroSearch";
 import { HomeMap, type MapCounty } from "@/components/home/HomeMap";
 import { MoneyNearYou } from "@/components/home/MoneyNearYou";
@@ -22,6 +23,8 @@ import {
   smallFirstPicks, smallGroupPicks,
 } from "@/lib/ui/small-groups";
 import { readStats } from "@/lib/ui/stats";
+import { FRONT_DOOR } from "@/lib/ui/front-door-strings";
+import { maxFinderFee } from "@/lib/check/rules";
 import { UI_STRINGS, type Lang } from "@/lib/ui/strings";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
@@ -38,6 +41,7 @@ const LINK = "font-semibold text-money underline underline-offset-4 focus-visibl
 export function HomeView({ searchParams, lang }: { searchParams: SearchParams; lang: Lang }) {
   const t = UI_STRINGS[lang];
   const h = HOME_STRINGS[lang];
+  const f = FRONT_DOOR[lang];
   const index = readIndex();
   const results = readAllOrgs();
   const facts = homeFacts(results);
@@ -89,6 +93,7 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
                 {h.heroLead(facts.headline.orgCount.toLocaleString("en-US"))}
               </span>
             </h1>
+            <HeroSafetyLine f={f} checkHref={f.cards[0].href} />
             {kindWords.length > 0 || half !== null ? (
               <p className="max-w-xl text-xl text-paper" data-testid="hero-kinds">
                 {kindWords.length > 0 ? h.heroKinds(kindWords, otherKinds) : null} {half !== null ? <span data-testid="half-line">{h.halfBelow(formatDollars(half))}</span> : null}
@@ -109,6 +114,7 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
             </div>
             {stats?.scale ? <ScaleLine scale={stats.scale} lang={lang} /> : null}
             <nav aria-label={h.helpLabel} className="flex flex-wrap gap-x-6 gap-y-1" data-testid="help-links">
+              <a href="#start-here" className={HERO_LINK}>{f.cards[2].title}</a>
               <a href="#near-you" className={HERO_LINK}>{h.helpNear}</a>
               {firstSmall.length > 0 ? <a href="#small-first" className={HERO_LINK}>{h.helpTell}</a> : null}
             </nav>
@@ -123,6 +129,18 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
           </div>
         </div>
       </section>
+
+      <div className="bleed bg-amber-tint/60 py-14">
+        <SafetyBand
+          f={f}
+          total={formatDollars(facts.headline.dollars)}
+          groups={h.kindGroups(facts.headline.orgCount)}
+          fee={formatDollars(maxFinderFee(facts.headline.dollars))}
+          safety={t.safetyLine}
+        />
+      </div>
+
+      <div className="bleed bg-white py-14"><StartHere f={f} /></div>
 
       {stats ? (
         <div className="bleed bg-paper py-14">
