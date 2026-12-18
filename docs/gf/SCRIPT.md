@@ -7,16 +7,16 @@ The video must say the voiceover is AI. "I", not "we". Numbers are from the Dec 
 ## Spoken script
 
 **[0:00] Hook · shot 01 (home)**
-California is holding almost four million dollars for 487 small nonprofits. Most of them don't know. And some people who offer to help get it back take a cut.
+California is holding almost four million dollars for 487 small nonprofits. Most don't know. And some people who offer help take a cut.
 
 **[0:14] Who · shot 01**
-I'm a high school student. I built Owed. It finds the money, shows proof, and checks if a finder's offer is fair. The voice is AI.
+I'm a high school student. I built Owed. It finds the money and checks if a finder's offer is fair. The voice is AI.
 
 **[0:26] Before and new · title card**
-Owed started in an earlier hackathon, BUILD 4 ALL. This video is about what I built new for this one.
+Owed began at an earlier hackathon, BUILD 4 ALL. This video shows what I built new for this one.
 
 **[0:34] Where money gets lost · shot 02 (/insights)**
-First, where does the money get lost? I sorted every confirmed dollar by kind of payment and by who held it. The biggest item is one commission payment, thirty-eight percent of the dollars, so I show counts too. Finders could take up to about three hundred ninety-eight thousand, only if every group used one at the ten percent limit. The page ends with tips for treasurers.
+First, where does the money get lost? I sorted every confirmed dollar by kind of payment and by who held it. The biggest item is one commission payment, thirty-eight percent of the dollars, so I show counts too. Finders could take up to about three hundred ninety-eight thousand, if every group used one. The page ends with tips for treasurers.
 
 **[1:08] Is this offer fair · shots 03 and 04 (/check)**
 Second, the offer checker. A finder wants twenty-five percent of thirteen hundred fourteen dollars. California lets a finder take ten percent at most. The checker says stop, and quotes the law. At ten percent, the group keeps eleven hundred eighty-three dollars. Claiming it free keeps all of it.
@@ -25,10 +25,10 @@ Second, the offer checker. A finder wants twenty-five percent of thirteen hundre
 A real group, a church in Simi Valley. The State's record sits next to the IRS record. Claiming is free on the State's site. Never pay anyone to claim.
 
 **[1:55] Phone and Spanish · shots 06, 07, 08**
-It works on a phone. The checker and the insights page are also in Spanish.
+It works on a phone, and in Spanish.
 
 **[2:03] How it's built, and the limits**
-The matching and the money math are plain code. AI helped me write it, and two AI reviewers, not a person, checked my samples. This is for learning and checking only, not legal or financial advice.
+The matching and the money math are plain code. AI helped me write it, and two AI reviewers, not a person, checked my samples. This is for learning only, not legal or financial advice.
 
 **[2:20] Close · shot 01**
 Check the group. Check the offer. Keep what's yours.
@@ -57,4 +57,4 @@ Check the group. Check the offer. Keep what's yours.
 - SavingsLine is not on the group page on `gf` yet, so do not say the page shows a savings line. Re-check before recording.
 - Recheck every number against `public-data/live/*.json` the day of recording. Captions on.
 
-Word count (spoken text above): 344 words, about 2.3 minutes at 150 wpm, plus pauses. Under the 2:30 limit.
+Word count (spoken text above): 320 words, about 2.1 minutes at 150 wpm, so about 2:08 of speech with about 20 seconds left for the typing-and-pressing moment in the checker, the title card and pauses. Time a real read-through before recording.
