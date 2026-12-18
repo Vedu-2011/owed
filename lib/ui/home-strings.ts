@@ -116,7 +116,7 @@ export const HOME_EN: HomeStrings = {
   recordsCount: (n) => `${n.toLocaleString("en-US")} Confirmed ${n === 1 ? "record" : "records"}`,
   smallTitle: "Most groups are owed a small amount",
   smallTitleEven: "How much each group is owed",
-  smallSub: (below, of, edge) => `${below.toLocaleString("en-US")} of ${of.toLocaleString("en-US")} groups are owed less than ${edge}.`,
+  smallSub: (below, of, edge) => `${below.toLocaleString("en-US")} of ${of.toLocaleString("en-US")} groups ${below === 1 ? "is" : "are"} owed less than ${edge}.`,
   bigShare: (n, edge, p) =>
     n === 1
       ? `The 1 group owed ${edge} or more holds ${p}% of the dollars.`

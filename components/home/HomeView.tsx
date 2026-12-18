@@ -114,7 +114,6 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
               {lines.likely && <p data-testid="likely-line">{lines.likely}</p>}
               {lines.cantTell && <p data-testid="cant-tell-line">{lines.cantTell}</p>}
             </div>
-            {stats?.scale ? <ScaleLine scale={stats.scale} lang={lang} /> : null}
             <nav aria-label={h.helpLabel} className="flex flex-wrap gap-x-6 gap-y-1" data-testid="help-links">
               <a href="#start-here" className={HERO_LINK}>{f.cards[2].title}</a>
               <a href="#near-you" className={HERO_LINK}>{h.helpNear}</a>
@@ -155,6 +154,12 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
       {stats ? (
         <div className="bleed bg-paper py-14">
           <ScaleStrip stats={stats} h={h} sco={formatDate(stats.fileDate, lang)} irs={formatDate(stats.irsDate, lang)} />
+        </div>
+      ) : null}
+
+      {stats?.scale ? (
+        <div className="bleed bg-money py-10 text-paper" data-testid="scale-band">
+          <ScaleLine scale={stats.scale} lang={lang} />
         </div>
       ) : null}
 
