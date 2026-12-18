@@ -19,7 +19,7 @@ const num2 = (x: number, lang: Lang) => new Intl.NumberFormat(locale(lang), { mi
 
 function TableCard({ caption, testId, children }: { caption: string; testId: string; children: React.ReactNode }) {
   return (
-    <div className={`${CARD} overflow-x-auto px-0 sm:px-0`}>
+    <div role="region" aria-label={caption} tabIndex={0} className={`${CARD} overflow-x-auto px-0 sm:px-0 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus`}>
       <table className="w-full min-w-0 text-left text-base sm:text-lg" data-testid={testId}>
         <caption className="px-4 pb-3 text-left text-base font-semibold text-quiet sm:px-5">{caption}</caption>
         {children}
