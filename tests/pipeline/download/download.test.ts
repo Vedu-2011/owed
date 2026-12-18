@@ -130,6 +130,28 @@ describe.skipIf(!hasDl)("public-data/live/download (committed files)", () => {
     for (const [hash, name] of listed) expect(sha256(fs.readFileSync(path.join(DL, name)))).toBe(hash);
   });
 
+  it("the VALIDATION.md copy equals docs/VALIDATION.md, and both quote the published headline and the recall range", () => {
+    const docs = fs.readFileSync(path.join(process.cwd(), "docs", "VALIDATION.md"), "utf8");
+    expect(read("VALIDATION.md")).toBe(docs);
+    const dollars = Number(index.totals.confirmed.cents).toLocaleString("en-US", { minimumFractionDigits: 2 });
+    expect(docs).toContain(`$${dollars}`);
+    expect(docs).toContain("two blind AI reviewers");
+    expect(docs).toMatch(/not a person/i);
+    expect(docs).toMatch(/3\.5% to 23\.5%/);
+  });
+
+  it("the doc files hold no email or phone number, and CITATION.cff names only the author", () => {
+    for (const n of ["CODEBOOK.md", "VALIDATION.md", "REPRODUCE.md", "CITATION.cff"]) {
+      const t = read(n);
+      expect(t, n).not.toMatch(/[^\s@]+@[^\s@]+\.[a-z]{2,}/i);
+      expect(t, n).not.toMatch(/\(?\b[0-9]{3}\)?[ .-][0-9]{3}[ .-][0-9]{4}\b/);
+    }
+    const cff = read("CITATION.cff");
+    expect(cff).toContain("family-names: Mellamputi");
+    expect(cff).toContain("given-names: Vedhanth");
+    expect(cff.match(/family-names:/g)).toHaveLength(1);
+  });
+
   it("ships the codebook, validation, reproduce and citation files", () => {
     for (const n of ["CODEBOOK.md", "VALIDATION.md", "REPRODUCE.md", "CITATION.cff"]) expect(fs.existsSync(path.join(DL, n)), n).toBe(true);
   });
