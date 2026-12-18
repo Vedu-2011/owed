@@ -51,7 +51,7 @@ Both checks used two blind Claude reviewers (AI, **not a person**). Each saw onl
 
 The first check found two wrong Confirmed pairs (a university matched to an honor society that lists the university's name). A rule was added afterward, and the fresh check was drawn after the fix. I changed no rule after seeing the fresh result. In the newest check both reviewers said "same" to every pair, so it cannot show they would have caught a wrong one. **Limits of these checks:** the reviewers are AI and may share blind spots; they read three fields only; "right" means the names, city and ZIP point to the same group, not that the group owns the money; a sample of 150 of {{freshConfirmedTotal}} Confirmed pairs at the time is not all of them.
 
-**Recall is not measured.** In the first check about two in three "same" pairs had been left as Can't tell. Owed therefore under-counts. {{GAP_VALIDATION}}
+**Recall is low, and its range is wide.** In the first check about two in three "same" pairs had been left as Can't tell. A later recall study ({{GAP_VALIDATION}}) found Confirmed holds about {{recall.pct}} of the real matches I could find (95% range {{recall.lo}} to {{recall.hi}}). Owed therefore under-counts, and the headline is a floor. Matches with no word in common with the State's name are invisible to that study, and I cannot count them. Three blind checks found 0 wrong in {{blind.pairs}} decided Confirmed pairs.
 
 ## 5. Findings
 
@@ -61,7 +61,7 @@ All dollars are Confirmed only, State file {{fileDate}}. Likely is never added i
 2. **Most groups are owed small amounts, but a few hold most of the dollars.** {{groupsSmall}} of {{totals.confirmed.orgsWithCash}} groups are owed under $2,000 and hold {{smallCash}} ({{smallShare}} of the dollars); the {{bigGroups}} groups owed $10,000 or more hold {{bigCash}} ({{bigShare}}).
 3. **The holder list is short and uneven.** The largest holder in this file is {{topHolder.name}} ({{topHolder.groups}} groups, {{topHolder.cash}}). By the kinds I could label by rule, banks hold {{bank.cash}} and insurers {{ins.cash}}; {{holderOther.share}} of the dollars sit with holders my rules label "other". The rules are crude, so I show that share and do not hide it.
 4. **New State rows joined Confirmed.** Since the {{newSince.prev}} file, {{newSince.groups}} more groups and {{newSince.cash}} joined Confirmed. Some properties also left Confirmed over the same period (claimed or removed), so this is not net growth.
-5. **Who is left behind: a gap.** The question "which nonprofits, among all California nonprofits, are least likely to find their money" needs the full IRS list as a denominator and a size or revenue field. {{GAP_LEFTBEHIND}}
+5. **Who is left behind** ({{GAP_LEFTBEHIND}}). Of {{lb.orgs}} California organizations in the IRS file, {{lb.confirmed}} have Confirmed money. Groups with 50 million dollars or more in income: {{lb.bigRate}}, against {{lb.zeroRate}} for those with no income reported (adjusted odds ratio {{lb.bigOdds}}); partly mechanical, because my file only holds payments of about 500 dollars and up. Ruled exempt before 1950: {{lb.oldRate}} (adjusted odds ratio {{lb.oldOdds}}); ruled 2020 or later: {{lb.newRate}} ({{lb.newOdds}}); the middle decades are not clearly different. Health care: {{lb.healthRate}} (adjusted odds ratio {{lb.healthOdds}}), but one organization holds most of its dollars. These are associations, not causes. Detection check: groups whose IRS address changed are not under-counted. Read the whole report, with its limits, in `analysis/REPORT.md`.
 6. **Not a Confirmed result:** {{lookingOrgs}} properties worth {{lookingDollars}} have owner names that merely look like organizations. Confirmed money is {{provenShare}}% of that. The rest is unmatched, not proven to belong to a nonprofit, and should not be quoted as money owed.
 
 ## 6. Finder-fee rules
@@ -87,7 +87,7 @@ California limits what a paid finder (an "investigator") may take: "not in exces
 
 ## 9. Reproducibility
 
-Public data, deterministic code, and the same run twice gives the same rows. The matching rules (docs/MATCHING-SPEC.md), data notes (docs/DATA-NOTES.md), sources (docs/SOURCES.md) and the checks (bench/) are in the project repository. Every number in this paper is filled from the data files by `node docs/gf/paper.ts` and a test (`tests/docs/gf-paper.test.ts`) checks it. A downloadable dataset, codebook and validation report are being added on the Research page: {{GAP_DATASET}}
+Public data, deterministic code, and the same run twice gives the same rows. The matching rules (docs/MATCHING-SPEC.md), data notes (docs/DATA-NOTES.md), sources (docs/SOURCES.md) and the checks (bench/) are in the project repository. Every number in this paper is filled from the data files by `node docs/gf/paper.ts` and a test (`tests/docs/gf-paper.test.ts`) checks it. The dataset, codebook, reproduce steps and validation report are on the Research page ({{GAP_DATASET}}).
 
 ## 10. Disclosure
 

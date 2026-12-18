@@ -57,6 +57,14 @@ export function buildValues(): Record<string, string> {
   // The group page only gets this sentence if a group-page file really uses the SavingsLine.
   const groupFiles = [...walk("app/org"), ...walk("components").filter((f) => /components\/(org|group)/i.test(f))];
   const savingsSentence = groupFiles.some((f) => /SavingsLine/.test(read(f))) ? "Each group page also shows the most a finder could take from that group." : "";
+  const lb = json("public-data/live/research/left-behind.json");
+  const validation = read("public-data/live/download/VALIDATION.md");
+  const rec = must(validation.match(/about \*\*(\d+)% of the real matches I can find\*\* \(95% range \*\*([\d.]+)% to ([\d.]+)%\*\*/), "recall estimate in VALIDATION.md");
+  const blind = must(validation.match(/\*\*0 wrong matches in (\d+) decided Confirmed pairs\*\*/)?.[1], "287-pair line in VALIDATION.md");
+  const cell = (pid: string, cid: string) => must(lb.partitions.find((p: any) => p.id === pid)?.cells.find((c: any) => c.id === cid), `left-behind cell ${pid}/${cid}`);
+  const term = (name: string) => must(lb.models[0].terms.find((t: any) => t.name === name), `left-behind term ${name}`);
+  const pct2 = (n: number) => `${(n * 100).toFixed(2)}%`;
+  const or = (name: string, d = 1) => `${term(name).oddsRatio.toFixed(d)} (range ${term(name).oddsLo.toFixed(d)} to ${term(name).oddsHi.toFixed(d)})`;
   const old = bench.previous;
   const fresh = bench.fresh.confirmed;
   return {
@@ -98,6 +106,21 @@ export function buildValues(): Record<string, string> {
     "fresh.unsure": String(fresh.cantTell),
     "fresh.low": `${fresh.rangeLow}%`,
     "fresh.high": `${fresh.rangeHigh}%`,
+    "recall.pct": `${rec[1]}%`,
+    "recall.lo": `${rec[2]}%`,
+    "recall.hi": `${rec[3]}%`,
+    "blind.pairs": blind,
+    "lb.orgs": int(lb.headline.orgs),
+    "lb.confirmed": int(lb.headline.confirmedOrgs),
+    "lb.bigRate": pct1(cell("size-income", "9").rate),
+    "lb.zeroRate": pct2(cell("size-income", "0").rate),
+    "lb.bigOdds": or("income:9", 0),
+    "lb.oldRate": pct2(cell("age", "pre1950").rate),
+    "lb.newRate": pct2(cell("age", "2020s").rate),
+    "lb.oldOdds": or("age:pre1950", 2),
+    "lb.newOdds": or("age:2020s", 2),
+    "lb.healthRate": pct2(cell("field", "E").rate),
+    "lb.healthOdds": or("field:E", 1),
   };
 }
 

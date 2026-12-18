@@ -21,6 +21,8 @@ Claiming is free on the State Controller's site. But the State's own brochure sa
 3. **Fresh data.** The State published a newer file on {{fileDate}} and the IRS list is dated {{irsDate}}. I re-ran the whole match on both with the same rules. {{newSince.groups}} groups and {{newSince.cash}} are new since the {{newSince.prev}} file. I ran the match from scratch twice and the two outputs were identical.
 4. **A new accuracy check** on {{acc.pairs}} newly matched pairs. Two AI reviewers (not a person), each alone and blind, saw only names, city and ZIP. They called {{acc.right}} of {{acc.pairs}} right and {{acc.wrong}} wrong (95% range {{acc.low}}–100%). That is a small sample, and both reviewers said "same" for every pair, so it shows no wrong match was visible from those fields. It is not a statewide rate.
 
+5. **Who is left behind, a research page with the data.** I compared the {{lb.confirmed}} groups with Confirmed money to all {{lb.orgs}} California groups in the IRS file, by size, age and field (`/research`). Groups with 50 million dollars or more in income are far more likely to have Confirmed money ({{lb.bigRate}}) than groups reporting no income ({{lb.zeroRate}}); adjusted odds ratio {{lb.bigOdds}}, partly because my file only holds payments of about 500 dollars and up. Groups ruled exempt before 1950 are more likely ({{lb.oldRate}}; adjusted odds ratio {{lb.oldOdds}}) and groups ruled in 2020 or later rarely are ({{lb.newRate}}; {{lb.newOdds}}). Health care stands out ({{lb.healthRate}}; {{lb.healthOdds}}). These are associations, not causes, and one organization holds most of the health care dollars. Everything is on a download pack (the Confirmed and Likely files, a codebook, how to reproduce, and a validation report). That report says the Confirmed list holds only about {{recall.pct}} of the real matches I can find (95% range {{recall.lo}} to {{recall.hi}}), so the big number is a floor. AI reviewers, not a person, did all the labeling, and no person has checked the statistics.
+
 ## What it does (the old parts, still in the app)
 Search for a group or a town. A group page lists each amount with its State ID and a plain sentence on why I think it is that group. Every match is Confirmed or Likely, and only Confirmed is added into the big number. A three-step claim page, a "tell this group" notice, a county and town map, a "this is not us" button, and a page where you type two names and watch the computer decide.
 
@@ -45,7 +47,7 @@ Two public files: the State Controller's unclaimed-property download (dated {{fi
 - Owed is not the State. Claiming is free on the State Controller's site. Never pay anyone to claim.
 - A match can be wrong. No result does not mean nothing is owed.
 - "Up to {{feeCeiling}} in fees" is a ceiling: it assumes every group paid a finder the full 10%. It is not money anyone saved.
-- Accuracy numbers come from two AI reviewers, not a person, on small samples. A person has not checked them.
+- Accuracy numbers come from two AI reviewers, not a person, on small samples. A person has not checked them. Recall is low: Confirmed holds only about {{recall.pct}} of the real matches I can find ({{recall.lo}} to {{recall.hi}}), so the total is probably too low.
 - Only California. The Spanish pages have not been read by a native speaker.
 - Real people are not shown. Rows that look like a person are removed.
 

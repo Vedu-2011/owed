@@ -12,11 +12,11 @@ const usd = (n: number) => `$${n.toLocaleString("en-US", { minimumFractionDigits
 const int = (n: number) => n.toLocaleString("en-US");
 const pct1 = (n: number) => `${(n * 100).toFixed(1)}%`;
 
-// Gap markers stay in the file on purpose: they say what is missing and where it will come from.
+// Names of the files each section draws on (no gaps left: validation, left-behind analysis and the download pack are on gf).
 export const GAPS = {
-  validation: "[GAP: the validation report (recall estimate, sensitivity) from the data lane is not on branch gf yet; replace this sentence with its numbers.]",
-  leftBehind: "[GAP: analysis/REPORT.md (left-behind analysis against all California nonprofits) is not on branch gf yet. No left-behind number is claimed here.]",
-  dataset: "[GAP: the downloadable dataset and codebook are not on branch gf yet; link them when they are.]",
+  validation: "download pack validation report, public-data/live/download/VALIDATION.md",
+  leftBehind: "analysis/REPORT.md, public-data/live/research/left-behind.json",
+  dataset: "public-data/live/download/ and the /research page",
 };
 
 export function buildPaperValues(): Record<string, string> {
