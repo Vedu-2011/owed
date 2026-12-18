@@ -1,0 +1,205 @@
+// "Is this offer fair?" — pure rules, no AI. Money is worked out in whole cents.
+// Every finding names the source it rests on (lib/check/sources.ts). Words live in lib/check/words.ts.
+import type { SourceId } from "./sources";
+
+/** California's cap on a finder's fee: 10% of the recovered property (CCP §1582). */
+export const CAP_PCT = 10;
+/** Biggest amount the form takes (well above any one Owed group). Bigger = an input mistake. */
+export const MAX_AMOUNT = 100_000_000;
+/** Biggest fee percent the form takes. Over 100% is allowed (it gets its own finding), past this is a typo. */
+export const MAX_FEE_PCT = 1000;
+
+export type FeeUnit = "pct" | "usd";
+export type Severity = "stop" | "warn" | "info";
+export type Verdict = "stop" | "careful" | "ok" | "unknown";
+
+export const FLAG_KEYS = ["upfront", "bank", "ssn", "rush", "onlyThem", "signFirst", "saysState"] as const;
+export type FlagKey = (typeof FLAG_KEYS)[number];
+export type Flags = Readonly<Partial<Record<FlagKey, boolean>>>;
+
+export interface OfferInput {
+  /** Money the State holds for you, in dollars. Text like "$1,234.50" is fine. */
+  amount?: number | string | null;
+  /** The finder's fee, as a percent ("15", "15%") or dollars ("$500"), per feeUnit. */
+  fee?: number | string | null;
+  feeUnit?: FeeUnit;
+  flags?: Flags;
+}
+
+export type FindingId =
+  | "fee_over_cap"
+  | "fee_over_amount"
+  | "fee_at_cap"
+  | "fee_under_cap"
+  | "fee_zero"
+  | "fee_unknown"
+  | FlagKey;
+
+export interface Finding {
+  id: FindingId;
+  severity: Severity;
+  sources: readonly SourceId[];
+  /** Numbers the sentence needs (cents or percent). */
+  values: Readonly<{ feePct?: number; feeCents?: number; capCents?: number; overCents?: number; amountCents?: number }>;
+}
+
+export type InputError = "amount_bad" | "amount_negative" | "amount_too_big" | "fee_bad" | "fee_negative" | "fee_too_big";
+
+export interface Keep {
+  /** Claim it yourself: you keep all of it. */
+  yourselfCents: number;
+  /** The most a finder may legally charge (10%, rounded down to the cent so it never goes over). */
+  capCents: number;
+  /** What you keep if the finder charges the full 10%. */
+  atCapCents: number;
+  /** What you keep with this finder's fee (never below 0). Null when no fee was given. */
+  withFinderCents: number | null;
+}
+
+export interface CheckResult {
+  errors: readonly InputError[];
+  amountCents: number | null;
+  feeCents: number | null;
+  /** Fee as a percent of the amount, one decimal. Null when it can't be worked out. */
+  feePct: number | null;
+  keep: Keep | null;
+  findings: readonly Finding[];
+  verdict: Verdict;
+}
+
+/** "$1,234.50" / " 1234.5 " / 1234.5 → 1234.5. Empty → null. Anything else → NaN. */
+export function parseNumber(raw: number | string | null | undefined): number | null {
+  if (raw === null || raw === undefined) return null;
+  if (typeof raw === "number") return Number.isFinite(raw) ? raw : Number.NaN;
+  const cleaned = raw.trim().replace(/^\$/, "").replace(/%$/, "").replace(/,/g, "").trim();
+  if (cleaned === "") return null;
+  if (!/^-?(\d+\.?\d*|\.\d+)$/.test(cleaned)) return Number.NaN;
+  return Number(cleaned);
+}
+
+const toCents = (dollars: number) => Math.round(dollars * 100);
+
+/** The most a finder may charge on this amount: 10%, rounded down so it is never over the cap. */
+export function capCents(amountCents: number): number {
+  return Math.floor((amountCents * CAP_PCT) / 100);
+}
+
+/** Dollars version for pages: the most a finder could charge on `dollars`. */
+export function maxFinderFee(dollars: number): number {
+  if (!Number.isFinite(dollars) || dollars <= 0) return 0;
+  return capCents(toCents(dollars)) / 100;
+}
+
+function readAmount(raw: OfferInput["amount"]): { cents: number | null; error?: InputError } {
+  const n = parseNumber(raw);
+  if (n === null) return { cents: null };
+  if (Number.isNaN(n)) return { cents: null, error: "amount_bad" };
+  if (n < 0) return { cents: null, error: "amount_negative" };
+  if (n > MAX_AMOUNT) return { cents: null, error: "amount_too_big" };
+  return { cents: toCents(n) };
+}
+
+interface FeeRead { value: number | null; error?: InputError }
+
+function readFee(raw: OfferInput["fee"], unit: FeeUnit): FeeRead {
+  const n = parseNumber(raw);
+  if (n === null) return { value: null };
+  if (Number.isNaN(n)) return { value: null, error: "fee_bad" };
+  if (n < 0) return { value: null, error: "fee_negative" };
+  if (unit === "pct" && n > MAX_FEE_PCT) return { value: null, error: "fee_too_big" };
+  if (unit === "usd" && n > MAX_AMOUNT) return { value: null, error: "fee_too_big" };
+  return { value: n };
+}
+
+const round1 = (n: number) => Math.round(n * 10) / 10;
+
+interface FeeFacts { feeCents: number | null; feePct: number | null; overCap: boolean | null; atCap: boolean }
+
+/** Works out the fee in cents and percent. "Over the cap" is decided exactly, never from a rounded number. */
+function feeFacts(amountCents: number | null, fee: number, unit: FeeUnit): FeeFacts {
+  if (unit === "pct") {
+    const feeCents = amountCents === null ? null : Math.round((amountCents * fee) / 100);
+    return { feeCents, feePct: round1(fee), overCap: fee > CAP_PCT, atCap: fee === CAP_PCT };
+  }
+  const feeCents = toCents(fee);
+  if (amountCents === null || amountCents === 0) return { feeCents, feePct: null, overCap: null, atCap: false };
+  // fee ≤ 10% of amount  ⇔  fee × 100 ≤ amount × 10, all in whole cents.
+  const over = feeCents * 100 > amountCents * CAP_PCT;
+  return { feeCents, feePct: round1((feeCents / amountCents) * 100), overCap: over, atCap: feeCents * 100 === amountCents * CAP_PCT };
+}
+
+function feeFindings(amountCents: number | null, fee: number | null, unit: FeeUnit): Finding[] {
+  if (fee === null) return [{ id: "fee_unknown", severity: "info", sources: ["ccp1582_cap"], values: {} }];
+  const f = feeFacts(amountCents, fee, unit);
+  const cap = amountCents === null ? undefined : capCents(amountCents);
+  const values = { feePct: f.feePct ?? undefined, feeCents: f.feeCents ?? undefined, capCents: cap, amountCents: amountCents ?? undefined };
+  const out: Finding[] = [];
+  if (f.feeCents !== null && amountCents !== null && amountCents > 0 && f.feeCents > amountCents) {
+    out.push({ id: "fee_over_amount", severity: "stop", sources: ["ccp1582_cap"], values });
+  }
+  if (fee === 0) {
+    out.push({ id: "fee_zero", severity: "info", sources: ["sco_free"], values });
+  } else if (f.overCap === true) {
+    const overCents = f.feeCents !== null && cap !== undefined ? Math.max(0, f.feeCents - cap) : undefined;
+    out.push({ id: "fee_over_cap", severity: "stop", sources: ["ccp1582_cap"], values: { ...values, overCents } });
+  } else if (f.atCap) {
+    out.push({ id: "fee_at_cap", severity: "info", sources: ["ccp1582_cap", "sco_free"], values });
+  } else if (f.overCap === false) {
+    out.push({ id: "fee_under_cap", severity: "info", sources: ["ccp1582_cap", "sco_free"], values });
+  } else {
+    // A dollar fee with no amount: we can't tell the percent yet.
+    out.push({ id: "fee_unknown", severity: "info", sources: ["ccp1582_cap"], values });
+  }
+  return out;
+}
+
+const FLAG_RULES: Readonly<Record<FlagKey, { severity: Severity; sources: readonly SourceId[] }>> = {
+  upfront: { severity: "stop", sources: ["ccp1582_upfront", "ftc_upfront"] },
+  bank: { severity: "stop", sources: ["ftc_personal"] },
+  ssn: { severity: "warn", sources: ["ftc_personal"] },
+  rush: { severity: "warn", sources: ["sco_no_deadline", "ftc_pressure"] },
+  onlyThem: { severity: "stop", sources: ["sco_free", "naupa_free"] },
+  signFirst: { severity: "stop", sources: ["ccp1582_disclose"] },
+  saysState: { severity: "stop", sources: ["sco_not_state", "ftc_fake_gov"] },
+};
+
+const SEVERITY_ORDER: Readonly<Record<Severity, number>> = { stop: 0, warn: 1, info: 2 };
+
+function verdictOf(findings: readonly Finding[], hasAnything: boolean): Verdict {
+  if (findings.some((f) => f.severity === "stop")) return "stop";
+  if (findings.some((f) => f.severity === "warn")) return "careful";
+  return hasAnything ? "ok" : "unknown";
+}
+
+/** Checks one finder's offer. Pure: same input, same answer. */
+export function checkOffer(input: OfferInput): CheckResult {
+  const unit: FeeUnit = input.feeUnit === "usd" ? "usd" : "pct";
+  const amount = readAmount(input.amount);
+  const fee = readFee(input.fee, unit);
+  const errors = [amount.error, fee.error].filter((e): e is InputError => e !== undefined);
+  const flags = input.flags ?? {};
+  const flagFindings: Finding[] = FLAG_KEYS.filter((k) => flags[k] === true).map((k) => ({
+    id: k, severity: FLAG_RULES[k].severity, sources: FLAG_RULES[k].sources, values: {},
+  }));
+  const feeKnown = fee.value !== null;
+  const findings = [...(fee.error ? [] : feeFindings(amount.cents, fee.value, unit)), ...flagFindings]
+    .map((f, i) => ({ f, i }))
+    .sort((a, b) => SEVERITY_ORDER[a.f.severity] - SEVERITY_ORDER[b.f.severity] || a.i - b.i)
+    .map(({ f }) => f);
+  const facts = fee.value === null ? null : feeFacts(amount.cents, fee.value, unit);
+  const keep: Keep | null = amount.cents === null ? null : {
+    yourselfCents: amount.cents,
+    capCents: capCents(amount.cents),
+    atCapCents: amount.cents - capCents(amount.cents),
+    withFinderCents: facts?.feeCents == null ? null : Math.max(0, amount.cents - facts.feeCents),
+  };
+  return {
+    errors,
+    amountCents: amount.cents,
+    feeCents: facts?.feeCents ?? null,
+    feePct: facts?.feePct ?? null,
+    keep,
+    findings,
+    verdict: verdictOf(findings, feeKnown || flagFindings.length > 0),
+  };
+}

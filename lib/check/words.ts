@@ -1,0 +1,253 @@
+// Every word the /check page and SavingsLine show, in English and Spanish. Plain, 6th-grade words.
+import type { Finding, FindingId, FlagKey, InputError, Verdict } from "./rules";
+
+export type Lang = "en" | "es";
+
+/** Cents → "$1,234.50" (always with cents so nothing hides in rounding). */
+export function money(cents: number): string {
+  return (cents / 100).toLocaleString("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+const pct = (n: number | undefined, lang: Lang) =>
+  n === undefined ? "?" : `${n.toLocaleString(lang === "es" ? "es-US" : "en-US", { maximumFractionDigits: 1 })}%`;
+
+type Sentence = (v: Finding["values"]) => string;
+
+const EN: Readonly<Record<FindingId, Sentence>> = {
+  fee_over_cap: (v) =>
+    `They want ${pct(v.feePct, "en")}. In California a finder may charge no more than 10%. ` +
+    (v.overCents ? `That is ${money(v.overCents)} more than the law allows. ` : "") +
+    "A deal like this is not valid.",
+  fee_over_amount: () => "The fee is bigger than the money itself. You would end up with nothing.",
+  fee_at_cap: (v) =>
+    `They want 10%, the most the law allows.` +
+    (v.feeCents !== undefined ? ` That is ${money(v.feeCents)} you would keep if you claim it yourself for free.` : " Claiming it yourself is free."),
+  fee_under_cap: (v) =>
+    `They want ${pct(v.feePct, "en")}, which is under California's 10% limit.` +
+    (v.feeCents !== undefined ? ` You would still give up ${money(v.feeCents)} that is free to claim yourself.` : " Claiming it yourself is still free."),
+  fee_zero: () => "No fee. That's fine, and claiming it yourself is free too.",
+  fee_unknown: () => "Ask them for their fee in writing, as a percent of the money. In California it can't be more than 10%.",
+  upfront: () =>
+    "They want money before the State pays you. California law says a deal that makes you pay before your claim is approved is not valid. The FTC calls an upfront fee a scam.",
+  bank: () =>
+    "They asked for your bank login or password. Never give it to them. The FTC says a caller asking for personal information is a scam sign.",
+  ssn: () =>
+    "They asked for a Social Security number. A group's claim asks for proof of its tax ID (EIN). Give private numbers only on the State's own claim form, never to a caller. The FTC says a caller asking for personal information is a scam sign.",
+  rush: () =>
+    "They said you have to hurry. You don't: the State Controller says there is no time limit to claim. The FTC says \"time is running out\" is a scam sign.",
+  onlyThem: () =>
+    "They said only they can get the money. Not true: you can claim it yourself from the State Controller, for free.",
+  signFirst: () =>
+    "They want you to sign before saying what the money is and who holds it. In California they must tell you first, and you sign only after.",
+  saysState: () =>
+    "They said they are from the State. Finders are not allowed to pretend to be the State Controller, and scammers often use a real-sounding agency name.",
+};
+
+const ES: Readonly<Record<FindingId, Sentence>> = {
+  fee_over_cap: (v) =>
+    `Piden ${pct(v.feePct, "es")}. En California un buscador no puede cobrar más del 10%. ` +
+    (v.overCents ? `Eso es ${money(v.overCents)} más de lo que permite la ley. ` : "") +
+    "Un acuerdo así no es válido.",
+  fee_over_amount: () => "La tarifa es más grande que el dinero mismo. Usted se quedaría sin nada.",
+  fee_at_cap: (v) =>
+    "Piden 10%, lo máximo que permite la ley." +
+    (v.feeCents !== undefined ? ` Son ${money(v.feeCents)} que usted guardaría si lo reclama usted mismo, gratis.` : " Reclamarlo usted mismo es gratis."),
+  fee_under_cap: (v) =>
+    `Piden ${pct(v.feePct, "es")}, menos del límite de 10% de California.` +
+    (v.feeCents !== undefined ? ` Aun así perdería ${money(v.feeCents)} que puede reclamar gratis usted mismo.` : " Reclamarlo usted mismo sigue siendo gratis."),
+  fee_zero: () => "Sin tarifa. Está bien, y reclamarlo usted mismo también es gratis.",
+  fee_unknown: () => "Pida su tarifa por escrito, como porcentaje del dinero. En California no puede pasar del 10%.",
+  upfront: () =>
+    "Quieren dinero antes de que el Estado le pague. La ley de California dice que un acuerdo que le hace pagar antes de aprobar su reclamo no es válido. La FTC dice que una tarifa por adelantado es una estafa.",
+  bank: () =>
+    "Le pidieron su usuario o contraseña del banco. Nunca se los dé. La FTC dice que pedir información personal es señal de estafa.",
+  ssn: () =>
+    "Le pidieron un número de Seguro Social. El reclamo de un grupo pide prueba de su número de impuestos (EIN). Dé números privados solo en el formulario del Estado, nunca a quien le llama. La FTC dice que pedir información personal es señal de estafa.",
+  rush: () =>
+    "Le dijeron que tiene que apurarse. No es así: el Contralor del Estado dice que no hay fecha límite para reclamar. La FTC dice que \"se acaba el tiempo\" es señal de estafa.",
+  onlyThem: () =>
+    "Le dijeron que solo ellos pueden sacar el dinero. No es cierto: usted puede reclamarlo gratis al Contralor del Estado.",
+  signFirst: () =>
+    "Quieren que firme antes de decirle qué dinero es y quién lo tiene. En California primero deben decírselo, y usted firma después.",
+  saysState: () =>
+    "Dijeron que son del Estado. Los buscadores no pueden hacerse pasar por el Contralor del Estado, y los estafadores suelen usar un nombre de agencia que suena real.",
+};
+
+export function findingText(f: Finding, lang: Lang): string {
+  return (lang === "es" ? ES : EN)[f.id](f.values);
+}
+
+export interface CheckWords {
+  title: string;
+  description: string;
+  h1: string;
+  intro: string;
+  amountLabel: string;
+  amountHint: string;
+  feeLabel: string;
+  feeHint: string;
+  unitLabel: string;
+  unitPct: string;
+  unitUsd: string;
+  flagsLegend: string;
+  flagsHint: string;
+  flags: Readonly<Record<FlagKey, string>>;
+  submit: string;
+  resultHeading: string;
+  verdict: Readonly<Record<Verdict, string>>;
+  verdictLead: Readonly<Record<Verdict, string>>;
+  severity: Readonly<Record<"stop" | "warn" | "info", string>>;
+  sourceWord: string;
+  keepHeading: string;
+  keepYourself: string;
+  keepWithFinder: string;
+  keepAtCap: string;
+  keepNoAmount: string;
+  freeHeading: string;
+  freeBody: string;
+  freeButton: string;
+  claimHref: string;
+  errors: Readonly<Record<InputError, string>>;
+  errorsHeading: string;
+  safety: string;
+  notAdvice: string;
+  howHeading: string;
+  howBody: string;
+  savings: (capMoney: string) => string;
+  savingsLink: string;
+  checkHref: string;
+}
+
+export const WORDS_EN: CheckWords = {
+  title: "Is this offer fair?",
+  description: "Someone offered to get your group's unclaimed money for a fee? Check the offer against California's rules, for free.",
+  h1: "Is this offer fair?",
+  intro: "Someone called or wrote to say they can get your group's money back for a fee? Tell me about the offer. I'll check it against California's rules.",
+  amountLabel: "How much money is it?",
+  amountHint: "In dollars, like 2500. Leave it empty if you don't know.",
+  feeLabel: "What fee do they want?",
+  feeHint: "A number, like 20 for 20%, or 500 for $500.",
+  unitLabel: "The fee is a",
+  unitPct: "percent (%)",
+  unitUsd: "dollar amount ($)",
+  flagsLegend: "Did they do any of these?",
+  flagsHint: "Tick every one that happened.",
+  flags: {
+    upfront: "Asked for money up front, before you get paid",
+    bank: "Asked for your bank login or password",
+    ssn: "Asked for a Social Security number",
+    rush: "Said you must hurry or there is a deadline",
+    onlyThem: "Said only they can claim the money",
+    signFirst: "Wanted you to sign before saying what the money is or who holds it",
+    saysState: "Said they are from the State",
+  },
+  submit: "Check this offer",
+  resultHeading: "What I found",
+  verdict: {
+    stop: "Stop. This offer breaks the rules.",
+    careful: "Be careful with this offer.",
+    ok: "This offer stays inside the rules.",
+    unknown: "Tell me a little more.",
+  },
+  verdictLead: {
+    stop: "Don't sign or pay anything. Here's why:",
+    careful: "It may not be a scam, but these are warning signs:",
+    ok: "Still, you don't need a finder at all:",
+    unknown: "Add the fee or tick what they did, then check again.",
+  },
+  severity: { stop: "Stop", warn: "Warning", info: "Good to know" },
+  sourceWord: "Source",
+  keepHeading: "What you keep",
+  keepYourself: "Claim it yourself (free)",
+  keepWithFinder: "With this finder",
+  keepAtCap: "With a finder at the 10% limit",
+  keepNoAmount: "Add the amount to see what you keep.",
+  freeHeading: "Claim it yourself for free",
+  freeBody: "The State Controller pays claims for free. My step-by-step guide shows what to bring.",
+  freeButton: "How to claim it yourself",
+  claimHref: "/claim",
+  errors: {
+    amount_bad: "The amount should be a number, like 2500.",
+    amount_negative: "The amount can't be below zero.",
+    amount_too_big: "That amount looks too big. Check for an extra zero.",
+    fee_bad: "The fee should be a number, like 20.",
+    fee_negative: "The fee can't be below zero.",
+    fee_too_big: "That fee looks too big. Check for an extra zero.",
+  },
+  errorsHeading: "Please fix this:",
+  safety: "Owed is not the State. Claiming is free on the State Controller's site. Never pay anyone to claim.",
+  notAdvice: "For learning and checking only. Not financial or legal advice.",
+  howHeading: "How this check works",
+  howBody: "Simple rules written in code, no AI. Each finding links to the law or official page it comes from. The 10% limit doesn't cover every case (for example, county estates), so ask the State Controller if you're unsure.",
+  savings: (capMoney) => `A finder could charge up to ${capMoney} (10%). Claiming yourself is free.`,
+  savingsLink: "Check an offer",
+  checkHref: "/check",
+};
+
+export const WORDS_ES: CheckWords = {
+  title: "¿Es justa esta oferta?",
+  description: "¿Alguien ofreció recuperar el dinero no reclamado de su grupo a cambio de una tarifa? Revise la oferta con las reglas de California, gratis.",
+  h1: "¿Es justa esta oferta?",
+  intro: "¿Alguien le llamó o escribió para decir que puede recuperar el dinero de su grupo a cambio de una tarifa? Cuénteme de la oferta. La reviso con las reglas de California.",
+  amountLabel: "¿Cuánto dinero es?",
+  amountHint: "En dólares, por ejemplo 2500. Déjelo vacío si no sabe.",
+  feeLabel: "¿Qué tarifa piden?",
+  feeHint: "Un número, por ejemplo 20 para 20%, o 500 para $500.",
+  unitLabel: "La tarifa es un",
+  unitPct: "porcentaje (%)",
+  unitUsd: "monto en dólares ($)",
+  flagsLegend: "¿Hicieron alguna de estas cosas?",
+  flagsHint: "Marque todas las que pasaron.",
+  flags: {
+    upfront: "Pidieron dinero por adelantado, antes de que le paguen",
+    bank: "Pidieron su usuario o contraseña del banco",
+    ssn: "Pidieron un número de Seguro Social",
+    rush: "Dijeron que debe apurarse o que hay fecha límite",
+    onlyThem: "Dijeron que solo ellos pueden reclamar el dinero",
+    signFirst: "Querían que firmara antes de decir qué dinero es o quién lo tiene",
+    saysState: "Dijeron que son del Estado",
+  },
+  submit: "Revisar esta oferta",
+  resultHeading: "Lo que encontré",
+  verdict: {
+    stop: "Alto. Esta oferta rompe las reglas.",
+    careful: "Tenga cuidado con esta oferta.",
+    ok: "Esta oferta está dentro de las reglas.",
+    unknown: "Cuénteme un poco más.",
+  },
+  verdictLead: {
+    stop: "No firme ni pague nada. Por qué:",
+    careful: "Puede que no sea una estafa, pero hay señales de alerta:",
+    ok: "Aun así, no necesita un buscador:",
+    unknown: "Agregue la tarifa o marque lo que hicieron, y revise otra vez.",
+  },
+  severity: { stop: "Alto", warn: "Cuidado", info: "Bueno saber" },
+  sourceWord: "Fuente",
+  keepHeading: "Lo que usted guarda",
+  keepYourself: "Reclamarlo usted mismo (gratis)",
+  keepWithFinder: "Con este buscador",
+  keepAtCap: "Con un buscador al límite de 10%",
+  keepNoAmount: "Agregue la cantidad para ver lo que guarda.",
+  freeHeading: "Reclámelo usted mismo, gratis",
+  freeBody: "El Contralor del Estado paga los reclamos gratis. Mi guía paso a paso le dice qué llevar.",
+  freeButton: "Cómo reclamarlo usted mismo",
+  claimHref: "/es/claim",
+  errors: {
+    amount_bad: "La cantidad debe ser un número, por ejemplo 2500.",
+    amount_negative: "La cantidad no puede ser menor que cero.",
+    amount_too_big: "Esa cantidad parece muy grande. Revise si tiene un cero de más.",
+    fee_bad: "La tarifa debe ser un número, por ejemplo 20.",
+    fee_negative: "La tarifa no puede ser menor que cero.",
+    fee_too_big: "Esa tarifa parece muy grande. Revise si tiene un cero de más.",
+  },
+  errorsHeading: "Por favor corrija esto:",
+  safety: "Owed no es el Estado. Reclamar es gratis en el sitio del Contralor del Estado. Nunca le pague a nadie para reclamar.",
+  notAdvice: "Solo para aprender y revisar. No es consejo financiero ni legal.",
+  howHeading: "Cómo funciona esta revisión",
+  howBody: "Reglas simples escritas en código, sin IA. Cada resultado enlaza a la ley o página oficial de donde viene. El límite de 10% no cubre todos los casos (por ejemplo, herencias del condado), así que pregunte al Contralor del Estado si tiene dudas.",
+  savings: (capMoney) => `Un buscador podría cobrar hasta ${capMoney} (10%). Reclamarlo usted mismo es gratis.`,
+  savingsLink: "Revisar una oferta",
+  checkHref: "/es/check",
+};
+
+export const wordsFor = (lang: Lang): CheckWords => (lang === "es" ? WORDS_ES : WORDS_EN);
