@@ -1,4 +1,5 @@
 // Reads the /check form (a plain GET form, so it works without JavaScript and links can prefill it).
+import { cleanOrgId } from "./org-id";
 import { FLAG_KEYS, unitFromText, type FeeUnit, type Flags, type FlagKey, type OfferInput } from "./rules";
 
 export type SearchParams = Readonly<Record<string, string | string[] | undefined>>;
@@ -14,6 +15,8 @@ export interface CheckForm {
   unit: FeeUnit;
   flags: Flags;
   input: OfferInput;
+  /** A group id (?org=) when the page should use that group's Confirmed cash. Null when missing or not id-shaped. */
+  org: string | null;
 }
 
 const first = (v: string | string[] | undefined): string => (Array.isArray(v) ? v[0] ?? "" : v ?? "").slice(0, MAX_FIELD);
@@ -23,11 +26,21 @@ export function readCheckForm(sp: SearchParams): CheckForm {
   const fee = first(sp.fee).trim();
   const unit: FeeUnit = unitFromText(fee, first(sp.unit) === "usd" ? "usd" : "pct");
   const flags = Object.fromEntries(FLAG_KEYS.map((k: FlagKey) => [k, first(sp[k]) === "1"])) as Flags;
-  return { submitted: first(sp.go) === "1", amount, fee, unit, flags, input: { amount, fee, feeUnit: unit, flags } };
+  return { submitted: first(sp.go) === "1", amount, fee, unit, flags, input: { amount, fee, feeUnit: unit, flags },
+    org: cleanOrgId(sp.org) };
 }
 
-/** Link to the checker with the amount filled in (two decimals, no "$"). */
-export function checkHref(base: "/check" | "/es/check", dollars: number): string {
-  if (!Number.isFinite(dollars) || dollars <= 0) return base;
-  return `${base}?amount=${(Math.round(dollars * 100) / 100).toFixed(2)}`;
+/** Link to the checker with the amount filled in (two decimals, no "$"), and the group id when known. */
+export function checkHref(base: "/check" | "/es/check", dollars: number, org?: string | null): string {
+  const q = new URLSearchParams();
+  if (Number.isFinite(dollars) && dollars > 0) q.set("amount", (Math.round(dollars * 100) / 100).toFixed(2));
+  const id = cleanOrgId(org ?? undefined);
+  if (id) q.set("org", id);
+  const s = q.toString();
+  return s ? `${base}?${s}` : base;
+}
+
+/** Link to the printable claim packet for one group. */
+export function packetHref(lang: "en" | "es", org: string): string {
+  return `${lang === "es" ? "/es" : ""}/check/packet?org=${encodeURIComponent(org)}`;
 }
