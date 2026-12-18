@@ -11,6 +11,10 @@ import { MAX_QUERY, nearYou, type NearData, type NearResult, type NearRow } from
 import { NEAR_STRINGS, type NearStrings } from "@/lib/ui/near-strings";
 import { STATE_SEARCH_URL } from "@/lib/ui/sourced";
 import type { Lang } from "@/lib/ui/strings";
+import { useHomeData } from "@/lib/ui/use-home-data";
+
+const hasNear = (d: NearData) => d.rows.length > 0;
+const pickNear = (d: { near: NearData }) => d.near;
 
 const HERE_SHOWN = 5;
 const NEARBY_SHOWN = 4;
@@ -26,8 +30,10 @@ interface Props {
   placeSlugs: readonly string[];
 }
 
-export function MoneyNearYou({ data, lang, orgBase, action, defaultQuery, placeSlugs }: Props) {
+export function MoneyNearYou({ data: givenData, lang, orgBase, action, defaultQuery, placeSlugs }: Props) {
   const w = NEAR_STRINGS[lang];
+  // Rows come from the server only for a ?near= link; otherwise they load from /api/home-data after the page shows.
+  const data = useHomeData(givenData, hasNear, pickNear);
   const ids = { input: useId(), hint: useId(), title: useId() };
   const [query, setQuery] = useState(defaultQuery);
   const [asked, setAsked] = useState(defaultQuery);

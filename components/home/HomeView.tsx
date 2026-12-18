@@ -15,7 +15,8 @@ import { SampleNote } from "@/components/sample-note";
 import { DATA_SOURCE, readAllOrgs, readIndex } from "@/lib/ui/data";
 import { biggestStandsOut, countyTotals, findPool, groupRows, kindTotals, shareFacts, topGroups } from "@/lib/ui/home-data";
 import { homeLines } from "@/lib/ui/home-lines";
-import { nearRows, type NearData } from "@/lib/ui/near-you";
+import { type NearData } from "@/lib/ui/near-you";
+import { nearData } from "@/lib/ui/home-rows";
 import { HOME_STRINGS, type HomeStrings } from "@/lib/ui/home-strings";
 import { formatDate, formatDollars, homeFacts } from "@/lib/ui/money";
 import {
@@ -49,7 +50,6 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
   const share = shareFacts(results);
   const stats = readStats();
   const fileDate = formatDate(index.fileDate, lang);
-  const rows = groupRows(results);
   const topLists: TopLists = {
     biggest: topGroups(results, TOP_GROUPS),
     records: mostRecords(results, TOP_GROUPS),
@@ -67,13 +67,8 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
   const { counties, noCounty } = countyTotals(results);
   const places = readPlaces().places;
   const countyHrefs = new Set(places.filter((p) => p.kind === "county").map((p) => p.slug));
-  const near: NearData = {
-    rows: nearRows(results),
-    towns: places.filter((p) => p.kind === "town").map((p) => ({ name: p.name, county: p.county })),
-    counties: places.filter((p) => p.kind === "county").map((p) => p.name),
-  };
   const placeSlugs = places.map((p) => p.slug);
-  const nearProps = { data: near, lang, orgBase: t.orgBase, action: t.home, placeSlugs };
+  const nearProps = { lang, orgBase: t.orgBase, action: t.home, placeSlugs };
   const searchProps = {
     lang, orgBase: t.orgBase, action: t.home, label: h.findTitle, placeholder: t.searchPlaceholder, button: t.searchButton,
   };
@@ -121,10 +116,17 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
           </div>
           <div className="min-w-0 space-y-8">
             <Suspense fallback={<HeroSearch rows={[]} defaultQuery="" {...searchProps} />}>
-              {searchParams.then((sp) => <HeroSearch rows={rows} defaultQuery={firstString(sp.q)} {...searchProps} />)}
+              {searchParams.then((sp) => {
+                // Only a ?q= link gets the rows in the HTML (so it works without JavaScript); others fetch them once.
+                const q = firstString(sp.q);
+                return <HeroSearch rows={q.trim() ? groupRows(results) : []} defaultQuery={q} {...searchProps} />;
+              })}
             </Suspense>
             <Suspense fallback={<MoneyNearYou {...nearProps} data={NO_NEAR_DATA} defaultQuery="" />}>
-              {searchParams.then((sp) => <MoneyNearYou {...nearProps} defaultQuery={firstString(sp.near)} />)}
+              {searchParams.then((sp) => {
+                const q = firstString(sp.near);
+                return <MoneyNearYou {...nearProps} data={q.trim() ? nearData(results, places) : NO_NEAR_DATA} defaultQuery={q} />;
+              })}
             </Suspense>
           </div>
         </div>

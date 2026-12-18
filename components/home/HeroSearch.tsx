@@ -12,6 +12,10 @@ import type { Lang } from "@/lib/ui/strings";
 
 const SHOWN = 8;
 import { STATE_SEARCH_URL as STATE_SEARCH } from "@/lib/ui/sourced";
+import { useHomeData } from "@/lib/ui/use-home-data";
+
+const hasRows = (r: readonly GroupRow[]) => r.length > 0;
+const pickRows = (d: { rows: GroupRow[] }) => d.rows;
 
 interface HeroSearchProps {
   rows: readonly GroupRow[];
@@ -24,8 +28,10 @@ interface HeroSearchProps {
   button: string;
 }
 
-export function HeroSearch({ rows, defaultQuery, lang, orgBase, action, label, placeholder, button }: HeroSearchProps) {
+export function HeroSearch({ rows: givenRows, defaultQuery, lang, orgBase, action, label, placeholder, button }: HeroSearchProps) {
   const router = useRouter();
+  // Rows come from the server only for a ?q= link; otherwise they load from /api/home-data after the page shows.
+  const rows = useHomeData(givenRows, hasRows, pickRows);
   const h = HOME_STRINGS[lang];
   const [query, setQuery] = useState(defaultQuery);
   const [typed, setTyped] = useState(false);
@@ -92,9 +98,9 @@ export function HeroSearch({ rows, defaultQuery, lang, orgBase, action, label, p
         <p id={ids.hint} className="text-[15px] text-paper/85">{h.findHint}</p>
       </form>
 
-      <p aria-live="polite" className="sr-only">{typed && query.trim() ? (found.length ? h.resultsCount(found.length) : h.noResults(query.trim())) : ""}</p>
+      <p aria-live="polite" className="sr-only">{typed && query.trim() && rows.length > 0 ? (found.length ? h.resultsCount(found.length) : h.noResults(query.trim())) : ""}</p>
 
-      {query.trim() ? (
+      {query.trim() && rows.length > 0 ? (
         <div className="rounded-2xl bg-white p-2 text-ink shadow-[0_8px_30px_rgb(0_0_0/.18)]" data-testid="search-results">
           {found.length > 0 ? (
             <>
