@@ -21,21 +21,23 @@ export const CONTROLLER_ZIP_URL = "https://claimit.ca.gov/upd-property-records/0
 export const IRS_URL = "https://www.irs.gov/pub/irs-soi/eo_ca.csv";
 export const IRS_LIST_URL = "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf";
 
+// Dec 16 State file + Dec 7 IRS list (Global FinTech round 2). The `check` texts are in the "Method page facts" section
+// of docs/DATA-NOTES.md, copied there from ~/Hackathons/_data/owed/gf/gf2/run-dec16/ (controller-summary.json, raw headers).
 export const CONTROLLER_FACTS = {
-  snapshot: { value: "December 2, 2026", check: "2026-12-02", file: NOTES.controller },
-  downloaded: { value: "December 5, 2026", check: "Dec 5, 2026", file: NOTES.controller },
-  bytes: { value: "167,609,055", check: "167,609,055", file: NOTES.controller },
-  ownerRows: { value: "3,898,892", check: "3,898,892", file: NOTES.controller },
-  properties: { value: "3,364,790", check: "3,364,790", file: NOTES.controller },
-  orgRows: { value: "284,440", check: "284,440", file: NOTES.controller },
-  orgProperties: { value: "283,143", check: "283,143", file: NOTES.controller },
+  snapshot: { value: "December 16, 2026", check: "State file date: December 16, 2026", file: NOTES.controller },
+  downloaded: { value: "December 17, 2026", check: "State file downloaded: December 17, 2026", file: NOTES.controller },
+  bytes: { value: "168,938,775", check: "State ZIP bytes: 168,938,775", file: NOTES.controller },
+  ownerRows: { value: "3,938,391", check: "Owner rows: 3,938,391", file: NOTES.controller },
+  properties: { value: "3,397,770", check: "Unique properties: 3,397,770", file: NOTES.controller },
+  orgRows: { value: "287,207", check: "Organization-looking rows: 287,207", file: NOTES.controller },
+  orgProperties: { value: "285,891", check: "Properties with an organization-looking row: 285,891", file: NOTES.controller },
 } satisfies Record<string, Fact>;
 
 export const IRS_FACTS = {
-  posted: { value: "November 10, 2026", check: "November 10, 2026", file: NOTES.irs },
-  downloaded: { value: "December 5, 2026", check: "December 5, 2026", file: NOTES.irs },
-  bytes: { value: "35,463,724", check: "35,463,724", file: NOTES.irs },
-  rows: { value: "204,755", check: "204,755", file: NOTES.irs },
+  posted: { value: "December 7, 2026", check: "IRS list posted: December 7, 2026", file: NOTES.controller },
+  downloaded: { value: "December 17, 2026", check: "IRS list downloaded: December 17, 2026", file: NOTES.controller },
+  bytes: { value: "35,547,799", check: "IRS file bytes: 35,547,799", file: NOTES.controller },
+  rows: { value: "205,183", check: "IRS rows: 205,183", file: NOTES.controller },
 } satisfies Record<string, Fact>;
 
 export const PLAN_FACTS = {
