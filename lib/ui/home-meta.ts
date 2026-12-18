@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import type { OrgResult } from "@/lib/schema";
 import { HOME_STRINGS } from "@/lib/ui/home-strings";
 import { formatDollars, headline } from "@/lib/ui/money";
+import { readInsights } from "@/lib/ui/insights";
 import { halfBelow, namedKinds, otherKindCount } from "@/lib/ui/small-groups";
 import type { Lang } from "@/lib/ui/strings";
 
@@ -27,7 +28,7 @@ const WORDS: Record<Lang, {
 };
 
 /** Plain text pieces, so they can be tested without Next. */
-export function homeMetaText(results: readonly OrgResult[], lang: Lang): { title: string; description: string } {
+export function homeMetaText(results: readonly OrgResult[], lang: Lang, median: number | null = null): { title: string; description: string } {
   const w = WORDS[lang];
   const h = HOME_STRINGS[lang];
   const top = headline([...results]);
@@ -36,7 +37,7 @@ export function homeMetaText(results: readonly OrgResult[], lang: Lang): { title
   const namedList = namedKinds(results);
   const kinds = namedList.map((k) => h.kindNouns[k]);
   const otherKinds = otherKindCount(results, namedList);
-  const half = halfBelow(results);
+  const half = median ?? halfBelow(results);
   const parts = [
     w.lead(formatDollars(top.dollars), n),
     kinds.length > 0 ? h.heroKinds(kinds, otherKinds) : null,
@@ -47,7 +48,7 @@ export function homeMetaText(results: readonly OrgResult[], lang: Lang): { title
 }
 
 export function homeMetadata(results: readonly OrgResult[], lang: Lang): Metadata {
-  const { title, description } = homeMetaText(results, lang);
+  const { title, description } = homeMetaText(results, lang, readInsights()?.stats?.medianGroupCash ?? null);
   return {
     title: { absolute: title },
     description,

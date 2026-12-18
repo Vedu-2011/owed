@@ -56,7 +56,7 @@ export const INSIGHTS_EN: InsightsStrings = {
   holderTitle: "Who was holding it",
   holderSub: "We sorted each company by words in its name. \"Other\" means the name didn't tell us.",
   holderKinds: {
-    bank: "Banks", insurance: "Insurance companies", health_plan: "Health plans",
+    bank: "Banks", insurance: "Insurance companies", health_plan: "Health plans and health care",
     payments: "Payment companies", payroll_vendor: "Payroll and vendors",
     government: "Government offices", other: "Other",
   },
@@ -104,7 +104,7 @@ export const INSIGHTS_ES: InsightsStrings = {
   holderTitle: "Quién lo tenía",
   holderSub: "Clasificamos cada empresa por las palabras de su nombre. \"Otros\" quiere decir que el nombre no nos lo dijo.",
   holderKinds: {
-    bank: "Bancos", insurance: "Compañías de seguros", health_plan: "Planes de salud",
+    bank: "Bancos", insurance: "Compañías de seguros", health_plan: "Planes de salud y atención médica",
     payments: "Compañías de pagos", payroll_vendor: "Nómina y proveedores",
     government: "Oficinas de gobierno", other: "Otros",
   },
