@@ -87,5 +87,49 @@
     "freshConfirmedShown": 150,
     "freshConfirmedRight": 147,
     "freshConfirmedDifferent": 0
+  },
+  "fresh2": {
+    "date": "December 17, 2026",
+    "state": "CA",
+    "set": "fresh (excluded the 596 pairs from earlier checks)",
+    "pairs": 100,
+    "seed": 20261217,
+    "displaySeed": 20261218,
+    "poolConfirmedProperties": 806,
+    "reviewers": 2,
+    "agreementPercent": "100.0",
+    "afterFix": true,
+    "confirmed": {
+      "shown": 100,
+      "right": 100,
+      "different": 0,
+      "cantTell": 0,
+      "percent": "100.0",
+      "rangeLow": "96.3",
+      "rangeHigh": "100.0"
+    },
+    "note": "Dec 16 State file + Dec 7 IRS list. Labels by two blind Claude reviewers, not a person. Both said same for every pair. Scored once. Source: docs/DATA-NOTES.md, 'Fresh accuracy check: 100 new random Confirmed pairs'."
+  },
+  "oklahoma": {
+    "date": "December 17, 2026",
+    "state": "OK",
+    "set": "fresh",
+    "pairs": 100,
+    "seed": 20261217,
+    "displaySeed": null,
+    "poolConfirmedProperties": 339,
+    "reviewers": 2,
+    "agreementPercent": "99.0",
+    "afterFix": true,
+    "confirmed": {
+      "shown": 100,
+      "right": 99,
+      "different": 0,
+      "cantTell": 1,
+      "percent": "100.0",
+      "rangeLow": "96.3",
+      "rangeHigh": "100.0"
+    },
+    "note": "Oklahoma State file Oct 29, 2026 + Dec 7 IRS list. Labels by two blind Claude reviewers, not a person. The one can't-tell is reviewer A's alone. Source: docs/DATA-NOTES.md, Oklahoma section."
   }
 }

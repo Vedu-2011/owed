@@ -45,3 +45,4 @@ next-env.d.ts
 
 .env*
 node_modules
+_video/gf/clips/

@@ -73,7 +73,7 @@ test.describe("/es/check (Spanish)", () => {
     await page.getByLabel("Pidieron su usuario o contraseña del banco").check();
     await page.getByRole("button", { name: "Revisar esta oferta" }).click();
     await expect(page).toHaveURL(/\/es\/check\?go=1/);
-    await expect(page.getByTestId("verdict")).toHaveText("Alto. Esta oferta rompe las reglas.");
+    await expect(page.getByTestId("verdict")).toHaveText("Alto. Esta oferta parece romper el límite de 10%.");
     await expect(page.locator('[data-testid=finding][data-id=fee_over_cap]')).toContainText("Piden 20%");
     await expect(page.locator('[data-testid=finding][data-id=bank]')).toContainText("Nunca se los dé");
     await expect(page.getByTestId("keep-finder")).toHaveText("$400.00");
@@ -89,4 +89,24 @@ test("desktop 1440: no sideways scroll and axe clean on a result", async ({ page
   await expect(page.getByTestId("verdict")).toHaveAttribute("data-verdict", "careful");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1440);
   await noSeriousAxe(page);
+});
+
+test.describe("verdict is in the first HTML (no JavaScript, no button)", () => {
+  test.use({ javaScriptEnabled: false });
+  test("EN: link with amount + fee shows the verdict, caveat and cap wording", async ({ page }) => {
+    await page.goto("/check?amount=2000&fee=15");
+    await expect(page.getByTestId("verdict")).toHaveText("Stop. This offer appears to break the 10% cap.");
+    await expect(page.getByTestId("verdict-caveat")).toContainText("probate");
+    await expect(page.getByTestId("check-finder-note")).toContainText("up to 10%");
+    await expect(page.getByLabel("What fee do they want?")).toHaveValue("15");
+  });
+  test("EN: org= is kept in the form on resubmit", async ({ page }) => {
+    await page.goto("/check?amount=2000&fee=5&org=954651698");
+    await expect(page.locator("input[name=org]")).toHaveValue("954651698");
+  });
+  test("ES: verdict in first HTML and the safety line appears once", async ({ page }) => {
+    await page.goto("/es/check?amount=500&fee=10&bank=1");
+    await expect(page.getByTestId("verdict")).toBeVisible();
+    await expect(page.getByText("Nunca le pague a nadie para reclamar.")).toHaveCount(1);
+  });
 });

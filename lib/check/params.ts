@@ -8,7 +8,7 @@ export type SearchParams = Readonly<Record<string, string | string[] | undefined
 const MAX_FIELD = 30;
 
 export interface CheckForm {
-  /** True once the person pressed "Check this offer" (go=1). A bare ?amount= link only prefills. */
+  /** True when the link has go=1 or a fee or a ticked box (a bare ?amount= link only prefills), so a shared link shows its verdict at once. */
   submitted: boolean;
   amount: string;
   fee: string;
@@ -26,7 +26,8 @@ export function readCheckForm(sp: SearchParams): CheckForm {
   const fee = first(sp.fee).trim();
   const unit: FeeUnit = unitFromText(fee, first(sp.unit) === "usd" ? "usd" : "pct");
   const flags = Object.fromEntries(FLAG_KEYS.map((k: FlagKey) => [k, first(sp[k]) === "1"])) as Flags;
-  return { submitted: first(sp.go) === "1", amount, fee, unit, flags, input: { amount, fee, feeUnit: unit, flags },
+  const submitted = first(sp.go) === "1" || fee !== "" || FLAG_KEYS.some((k) => flags[k] === true);
+  return { submitted, amount, fee, unit, flags, input: { amount, fee, feeUnit: unit, flags },
     org: cleanOrgId(sp.org) };
 }
 

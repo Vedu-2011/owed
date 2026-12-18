@@ -20,7 +20,7 @@ const EN: Readonly<Record<FindingId, Sentence>> = {
   fee_over_cap: (v) =>
     `They want ${overPct(v.feePct, "en")}. In California a finder may charge no more than 10%. ` +
     (v.overCents ? `That is ${money(v.overCents)} more than the law allows. ` : "") +
-    "A deal like this is not valid.",
+    "A deal like this appears not to be valid.",
   fee_over_amount: () => "The fee is bigger than the money itself. You would end up with nothing.",
   fee_at_cap: (v) =>
     `They want 10%, the most the law allows.` +
@@ -43,14 +43,14 @@ const EN: Readonly<Record<FindingId, Sentence>> = {
   signFirst: () =>
     "They want you to sign before saying what the money is and who holds it. In California they must tell you first, and you sign only after.",
   saysState: () =>
-    "They said they are from the State. Finders are not allowed to pretend to be the State Controller, and scammers often use a real-sounding agency name.",
+    "They said they are from the State. A finder is not the State. The State Controller says even the investigators it hires may not pose as its staff, and scammers often use a real-sounding agency name.",
 };
 
 const ES: Readonly<Record<FindingId, Sentence>> = {
   fee_over_cap: (v) =>
     `Piden ${overPct(v.feePct, "es")}. En California un buscador no puede cobrar más del 10%. ` +
     (v.overCents ? `Eso es ${money(v.overCents)} más de lo que permite la ley. ` : "") +
-    "Un acuerdo así no es válido.",
+    "Un acuerdo así parece no ser válido.",
   fee_over_amount: () => "La tarifa es más grande que el dinero mismo. Usted se quedaría sin nada.",
   fee_at_cap: (v) =>
     "Piden 10%, lo máximo que permite la ley." +
@@ -73,7 +73,7 @@ const ES: Readonly<Record<FindingId, Sentence>> = {
   signFirst: () =>
     "Quieren que firme antes de decirle qué dinero es y quién lo tiene. En California primero deben decírselo, y usted firma después.",
   saysState: () =>
-    "Dijeron que son del Estado. Los buscadores no pueden hacerse pasar por el Contralor del Estado, y los estafadores suelen usar un nombre de agencia que suena real.",
+    "Dijeron que son del Estado. Un buscador no es el Estado. El Contralor dice que ni los investigadores que contrata pueden hacerse pasar por su personal, y los estafadores suelen usar un nombre de agencia que suena real.",
 };
 
 export function findingText(f: Finding, lang: Lang): string {
@@ -113,6 +113,12 @@ export interface CheckWords {
   errors: Readonly<Record<InputError, string>>;
   errorsHeading: string;
   safety: string;
+  /** What the law allows, in one line, next to the safety line. */
+  finderNote: string;
+  /** Shown next to the verdict: the 10% cap does not cover every kind of money. */
+  caveat: string;
+  /** Stop verdict when the fee is over the 10% cap. */
+  verdictCap: string;
   notAdvice: string;
   howHeading: string;
   howBody: string;
@@ -147,9 +153,9 @@ export const WORDS_EN: CheckWords = {
   submit: "Check this offer",
   resultHeading: "What I found",
   verdict: {
-    stop: "Stop. This offer breaks the rules.",
+    stop: "Stop. This offer appears to break the rules.",
     careful: "Be careful with this offer.",
-    ok: "Nothing you told me breaks the rules.",
+    ok: "Nothing you told me appears to break the rules.",
     unknown: "Tell me a little more.",
   },
   verdictLead: {
@@ -179,6 +185,9 @@ export const WORDS_EN: CheckWords = {
   },
   errorsHeading: "Please fix this:",
   safety: "Owed is not the State. Claiming is free on the State Controller's site. Never pay anyone to claim.",
+  finderNote: "The law lets a finder charge up to 10% of the money, but you never have to hire one. Claiming it yourself is free.",
+  caveat: "This 10% rule is for regular unclaimed property. Money held by a county for an estate (probate) can follow other rules, so ask the State Controller if that might be your case.",
+  verdictCap: "Stop. This offer appears to break the 10% cap.",
   notAdvice: "For learning and checking only. Not financial or legal advice.",
   howHeading: "How this check works",
   howBody: "Simple rules written in code, no AI. Each finding links to the law or official page it comes from. The 10% limit doesn't cover every case (for example, county estates), so ask the State Controller if you're unsure.",
@@ -213,9 +222,9 @@ export const WORDS_ES: CheckWords = {
   submit: "Revisar esta oferta",
   resultHeading: "Lo que encontré",
   verdict: {
-    stop: "Alto. Esta oferta rompe las reglas.",
+    stop: "Alto. Esta oferta parece romper las reglas.",
     careful: "Tenga cuidado con esta oferta.",
-    ok: "Nada de lo que me contó rompe las reglas.",
+    ok: "Nada de lo que me contó parece romper las reglas.",
     unknown: "Cuénteme un poco más.",
   },
   verdictLead: {
@@ -245,6 +254,9 @@ export const WORDS_ES: CheckWords = {
   },
   errorsHeading: "Por favor corrija esto:",
   safety: "Owed no es el Estado. Reclamar es gratis en el sitio del Contralor del Estado. Nunca le pague a nadie para reclamar.",
+  finderNote: "La ley permite que un buscador cobre hasta 10% del dinero, pero usted nunca tiene que contratar uno. Reclamarlo usted mismo es gratis.",
+  caveat: "Esta regla del 10% es para propiedad no reclamada común. El dinero que un condado tiene por una herencia (sucesión) puede seguir otras reglas, así que pregunte al Contralor del Estado si podría ser su caso.",
+  verdictCap: "Alto. Esta oferta parece romper el límite de 10%.",
   notAdvice: "Solo para aprender y revisar. No es consejo financiero ni legal.",
   howHeading: "Cómo funciona esta revisión",
   howBody: "Reglas simples escritas en código, sin IA. Cada resultado enlaza a la ley o página oficial de donde viene. El límite de 10% no cubre todos los casos (por ejemplo, herencias que maneja el condado), así que pregunte al Contralor del Estado si tiene dudas.",

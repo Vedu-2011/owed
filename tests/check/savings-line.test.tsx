@@ -35,6 +35,11 @@ describe("params", () => {
     expect(f.flags.bank).toBe(true);
     expect(f.flags.rush).toBe(false);
   });
+  it("a link with a fee or a ticked box runs the check without go=1", () => {
+    expect(readCheckForm({ amount: "2000", fee: "15" }).submitted).toBe(true);
+    expect(readCheckForm({ rush: "1" }).submitted).toBe(true);
+    expect(readCheckForm({ org: "954651698" }).submitted).toBe(false);
+  });
   it("a bare ?amount= link only prefills", () => {
     const f = readCheckForm({ amount: "99" });
     expect(f.submitted).toBe(false);
