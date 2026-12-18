@@ -3,9 +3,9 @@
 Limit: 2:30 spoken. Voice: AI voiceover is allowed by the rules (no rule against it). **Vedhanth must OK the AI voice first** (he
 re-recorded his own for DSH because the AI voice sounded bad). The video must say "voiceover is AI" if one is used.
 "I", not "we". Numbers are `{{placeholders}}` filled from the data files (see DEVPOST.md map). Pace: about 150 words a minute, so
-the spoken part is **about 330 words**. `[IF SHIPS]` lines are cut if the part is not built.
+the spoken part is **295 words (about 2:00), leaving room for pauses and demo moments**. `[IF SHIPS]` lines are cut if the part is not built.
 
-## Spoken script (≈330 words, ≈2:15 at 150 wpm, plus pauses)
+## Spoken script (295 words, ≈2:00 at 150 wpm, plus pauses)
 
 **[0:00] Hook (home page, the one dollar figure)**
 California is holding {{totals.confirmed.dollarsRounded}} for small nonprofits. Most of them don't know. And some of the people who say they'll help get it back take a cut.
@@ -14,7 +14,7 @@ California is holding {{totals.confirmed.dollarsRounded}} for small nonprofits. 
 I'm a high school student. I built Owed. It finds the money, shows the proof, and checks if a finder's offer is fair.
 
 **[0:22] Before / new (title card, 6 seconds)**
-Owed started in a earlier hackathon, BUILD 4 ALL. This video is about what I built new for this one.
+Owed started in an earlier hackathon, BUILD 4 ALL. This video is about what I built new for this one.
 
 **[0:30] Part 1 — where money gets lost (/insights)**
 First: where does nonprofit money get lost? I grouped every confirmed dollar by kind of property and by who holds it. {{insights.topPropertyType.label}} is the biggest, and it is {{insights.topPropertyType.share}} of the dollars, so I show counts next to dollars. Banks and payroll and vendor checks matter too. At the bottom, a short list for treasurers: how to stop this happening.
@@ -52,6 +52,6 @@ Check the group. Check the offer. Keep what's yours.
 - Say "up to" for finder fees. Never say "saved" or "will save".
 - Do not say "first". A similar GitHub data project exists (docs/gf/JUDGES.md).
 - Do not show any private person's name. Keep the Spanish page as a 3-second cutaway only if it ships `[IF SHIPS]`.
-- Count the words after filling placeholders: stay at or under 360 spoken words.
+- Count the words after filling placeholders: stay at or under 360 spoken words (now 295).
 - Captions on (accessibility criterion of the old event, still good manners).
 - Recording is Vedhanth's call: AI voice or his own. Ask first.
