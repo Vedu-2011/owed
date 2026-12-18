@@ -49,8 +49,8 @@ for c in check how method; do BASE_URL=http://localhost:3031 npx playwright test
 node scripts/live-headline-check.mjs http://localhost:3031
 node scripts/video/script-check.mjs
 ```
-Dec 18 results at gf 4da4536: tsc clean · vitest 901 pass · build OK · Playwright 134 pass / 1 skipped on purpose · check 16/16 · method 9/9 ·
-how+label+place 8 pass / 4 skipped (the /label tests need the labelling key on purpose) · headline check ALL PASS · script-check ALL PASS.
+Dec 18 results at gf 4da4536: tsc clean · vitest 901 pass · build OK · Playwright 135 pass / 1 skipped on purpose · check 16/16 · method 9/9 ·
+how+label+place 9 pass / 4 skipped (the /label tests need the labelling key on purpose) · headline check ALL PASS · script-check ALL PASS.
 Any new failure: stop. Fix it on a gf lane first (GF LOCK), never edit main by hand.
 
 ## 4. Production data switch (only if step 6 shows the Dec 2 numbers or "sample" data)
