@@ -1,5 +1,7 @@
 # Street fold (job KK, Dec 11, 2026)
 
+> **Written for BUILD 4 ALL (Dec 11, 2026), measured on the Dec 2 State file. Numbers below are that day's and stay as history.** Refreshed Dec 17, 2026 on the Dec 16 file (same code, same rules): Confirmed **782 properties / 493 groups ($3,977,248.02 across 487 with cash)**; Likely 53 properties / 44 groups / $228,480.99 (public-data/live/index.json).
+
 Counts and dollars only. The changed pairs themselves are in `DATA_DIR/bench-private/street-fold-pairs.md` (not in git).
 These are the final numbers (v3). Earlier versions are in "How it got here" below.
 

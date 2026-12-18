@@ -1,5 +1,7 @@
 # Owed
 
+> Written for BUILD 4 ALL (Dec 12, 2026). Numbers refreshed Dec 17, 2026 from the Dec 16 State file and the Dec 7 IRS list (public-data/live).
+
 California is holding unclaimed money for nonprofits. Most of those nonprofits are small, and nobody tells them.
 Owed reads the State's whole unclaimed-property list, checks it against every California nonprofit the IRS lists,
 and shows each group what the State is holding, with the proof, in plain words. Claiming is free.
@@ -13,9 +15,9 @@ and shows each group what the State is holding, with the proof, in plain words. 
 These come from `public-data/live/` (State file dated 2026-12-02, IRS list dated 2026-11-10). They are the numbers
 on the home page, and only the surest matches ("Confirmed") are counted, with each State property counted once.
 
-- 3,364,790 State properties read, checked against 204,755 IRS rows for California.
-- $3,674,775.50 waiting for 469 groups. Half of those groups are owed less than $1,402.
-- 60,528,273 name pairs compared (a short list per name, not every pair).
+- 3,397,770 State properties read (file dated Dec 16, 2026), checked against 205,183 IRS organizations (dated Dec 7, 2026).
+- $3,977,248.02 waiting for 487 groups. Half of those groups are owed less than $1,450.
+- 61,369,488 name pairs compared (a short list per name, not every pair).
 - 0 private people published.
 
 Full write-up and where each number comes from: [docs/DEVPOST.md](docs/DEVPOST.md), [docs/DATA-NOTES.md](docs/DATA-NOTES.md).
