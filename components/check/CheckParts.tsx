@@ -76,20 +76,20 @@ export function WorkedExamples({ c }: { c: CenterWords }) {
   return (
     <section aria-labelledby="ex-h" className="flex flex-col gap-3" data-testid="examples">
       <h2 id="ex-h" className="text-xl font-semibold">{c.examplesHeading}</h2>
-      <table className="w-full border-separate border-spacing-y-2 text-left tabular-nums">
+      <table className="w-full border-separate border-spacing-y-2 text-left text-[15px] tabular-nums sm:text-[17px]">
         <thead className="text-quiet">
           <tr>
-            <th scope="col" className="pr-3 font-medium">{c.exampleCols.amount}</th>
-            <th scope="col" className="pr-3 font-medium">{c.exampleCols.cap}</th>
-            <th scope="col" className="font-medium">{c.exampleCols.keep}</th>
+            <th scope="col" className="pr-2 align-bottom font-medium">{c.exampleCols.amount}</th>
+            <th scope="col" className="pr-2 align-bottom font-medium">{c.exampleCols.cap}</th>
+            <th scope="col" className="align-bottom font-medium">{c.exampleCols.keep}</th>
           </tr>
         </thead>
         <tbody>
           {workedExamples().map((e) => (
             <tr key={e.amountCents} className="bg-paper" data-testid="example-row">
-              <td className="rounded-l-xl p-3 font-semibold">{money(e.amountCents)}</td>
-              <td className="p-3">{money(e.capCents)}</td>
-              <td className="rounded-r-xl p-3">{money(e.keepCents)}</td>
+              <td className="rounded-l-xl px-2 py-3 font-semibold sm:p-3">{money(e.amountCents)}</td>
+              <td className="px-2 py-3 sm:p-3">{money(e.capCents)}</td>
+              <td className="rounded-r-xl px-2 py-3 sm:p-3">{money(e.keepCents)}</td>
             </tr>
           ))}
         </tbody>
