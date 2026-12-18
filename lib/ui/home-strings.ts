@@ -86,6 +86,8 @@ export interface HomeStrings {
   steps: { title: string; body: string }[];
   howLink: string;
   methodLink: string;
+  insightsLink: string;
+  insightsHref: string;
   claimTitle: string;
   claimBody: string;
   claimButton: string;
@@ -190,6 +192,8 @@ export const HOME_EN: HomeStrings = {
   ],
   howLink: "See how it decides",
   methodLink: "Read the method",
+  insightsLink: "See where nonprofit money gets lost",
+  insightsHref: "/insights",
   claimTitle: "Is one of these your group?",
   claimBody: "You claim on the State's own site, and it is free. We show you the 3 steps and what papers to have ready.",
   claimButton: "See the 3 steps to claim",
@@ -291,6 +295,8 @@ export const HOME_ES: HomeStrings = {
   ],
   howLink: "Vea cómo decide",
   methodLink: "Lea el método",
+  insightsLink: "Vea dónde se pierde el dinero de las organizaciones",
+  insightsHref: "/es/insights",
   claimTitle: "¿Es uno de estos su grupo?",
   claimBody: "Usted reclama en el sitio del Estado, y es gratis. Le mostramos los 3 pasos y qué papeles tener listos.",
   claimButton: "Vea los 3 pasos para reclamar",

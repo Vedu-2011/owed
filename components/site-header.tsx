@@ -5,11 +5,12 @@ import { usePathname } from "next/navigation";
 interface NavItem { label: string; href: string }
 
 // Pages that have a Spanish version. Everything else stays English when you switch.
-const HAS_SPANISH = [/^\/$/, /^\/org\/[^/]+$/, /^\/claim$/, /^\/method$/];
+const HAS_SPANISH = [/^\/$/, /^\/org\/[^/]+$/, /^\/claim$/, /^\/method$/, /^\/insights$/];
 
 const NAV_EN: NavItem[] = [
   { label: "Find a group", href: "/#find" },
   { label: "Map", href: "/places" },
+  { label: "Where money gets lost", href: "/insights" },
   { label: "How it decides", href: "/how" },
   { label: "Method", href: "/method" },
   { label: "Claim help", href: "/claim" },
@@ -17,6 +18,7 @@ const NAV_EN: NavItem[] = [
 const NAV_ES: NavItem[] = [
   { label: "Buscar un grupo", href: "/es#find" },
   { label: "Mapa", href: "/places" },
+  { label: "Dónde se pierde", href: "/es/insights" },
   { label: "Cómo decide", href: "/how" },
   { label: "Método", href: "/es/method" },
   { label: "Ayuda para reclamar", href: "/es/claim" },
