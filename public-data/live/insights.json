@@ -1,0 +1,645 @@
+{
+  "fileDate": "2026-12-02",
+  "irsDate": "2026-11-10",
+  "generatedAt": "2026-12-18T01:47:01.785Z",
+  "basis": "confirmed",
+  "totals": {
+    "groups": 469,
+    "properties": 729,
+    "cash": 3674775.5
+  },
+  "byPropertyType": [
+    {
+      "code": "MS02",
+      "label": "Commissions",
+      "labelEs": "Comisiones",
+      "properties": 1,
+      "groups": 1,
+      "cash": 1528861.15
+    },
+    {
+      "code": "MS08",
+      "label": "Accounts Payable",
+      "labelEs": "Cuentas por pagar",
+      "properties": 140,
+      "groups": 99,
+      "cash": 450653.07
+    },
+    {
+      "code": "MS17",
+      "label": "Misc. Intangible Property",
+      "labelEs": "Propiedad intangible diversa",
+      "properties": 87,
+      "groups": 85,
+      "cash": 317090.91
+    },
+    {
+      "code": "AC01",
+      "label": "Checking Accounts",
+      "labelEs": "Cuentas de cheques",
+      "properties": 28,
+      "groups": 27,
+      "cash": 220245.41
+    },
+    {
+      "code": "CK01",
+      "label": "Cashier's Checks",
+      "labelEs": "Cheques de caja",
+      "properties": 51,
+      "groups": 35,
+      "cash": 209156.91
+    },
+    {
+      "code": "MS09",
+      "label": "Credit Balance – Accounts Receivable",
+      "labelEs": "Saldo a favor – cuentas por cobrar",
+      "properties": 70,
+      "groups": 58,
+      "cash": 133957.56
+    },
+    {
+      "code": "CK13",
+      "label": "Vendor Checks",
+      "labelEs": "Cheques a proveedores",
+      "properties": 72,
+      "groups": 52,
+      "cash": 132269.02
+    },
+    {
+      "code": "IN02",
+      "label": "Group Policy Benefits or Claim Payments",
+      "labelEs": "Beneficios o pagos de reclamos de pólizas de grupo",
+      "properties": 26,
+      "groups": 17,
+      "cash": 129645.39
+    },
+    {
+      "code": "SC01",
+      "label": "Dividends",
+      "labelEs": "Dividendos",
+      "properties": 25,
+      "groups": 13,
+      "cash": 76626.93
+    },
+    {
+      "code": "IN05",
+      "label": "Premium Refunds",
+      "labelEs": "Reembolsos de primas",
+      "properties": 31,
+      "groups": 29,
+      "cash": 72767.93
+    },
+    {
+      "code": "IN01",
+      "label": "Individual Policy Benefits or Claim Payments",
+      "labelEs": "Beneficios o pagos de reclamos de pólizas individuales",
+      "properties": 32,
+      "groups": 20,
+      "cash": 67650.95
+    },
+    {
+      "code": "AC02",
+      "label": "Savings Accounts",
+      "labelEs": "Cuentas de ahorro",
+      "properties": 11,
+      "groups": 10,
+      "cash": 57874.2
+    },
+    {
+      "code": "MS11",
+      "label": "Refunds Due",
+      "labelEs": "Reembolsos pendientes",
+      "properties": 33,
+      "groups": 20,
+      "cash": 54642.44
+    },
+    {
+      "code": "MS16",
+      "label": "Misc. Outstanding Checks",
+      "labelEs": "Cheques pendientes diversos",
+      "properties": 16,
+      "groups": 15,
+      "cash": 53577.09
+    },
+    {
+      "code": "AC03",
+      "label": "Mature CD or Save Cert",
+      "labelEs": "Certificados de depósito vencidos",
+      "properties": 3,
+      "groups": 3,
+      "cash": 18051.62
+    },
+    {
+      "code": "CK15",
+      "label": "Other Outstanding Official Checks",
+      "labelEs": "Otros cheques oficiales pendientes",
+      "properties": 8,
+      "groups": 8,
+      "cash": 17150.17
+    },
+    {
+      "code": "TR04",
+      "label": "Escrow Accounts",
+      "labelEs": "Cuentas de depósito en garantía",
+      "properties": 5,
+      "groups": 5,
+      "cash": 15972.08
+    },
+    {
+      "code": "CK10",
+      "label": "Expense Checks",
+      "labelEs": "Cheques de gastos",
+      "properties": 7,
+      "groups": 7,
+      "cash": 12901.8
+    },
+    {
+      "code": "CK05",
+      "label": "Drafts",
+      "labelEs": "Giros",
+      "properties": 2,
+      "groups": 2,
+      "cash": 8855.47
+    },
+    {
+      "code": "CK12",
+      "label": "Credit Checks or Memos",
+      "labelEs": "Cheques o notas de crédito",
+      "properties": 5,
+      "groups": 5,
+      "cash": 7413.63
+    },
+    {
+      "code": "MI02",
+      "label": "Royalties",
+      "labelEs": "Regalías",
+      "properties": 3,
+      "groups": 1,
+      "cash": 7110.65
+    },
+    {
+      "code": "MS05",
+      "label": "Customer Overpayments",
+      "labelEs": "Pagos en exceso de clientes",
+      "properties": 7,
+      "groups": 7,
+      "cash": 6719.49
+    },
+    {
+      "code": "SC14",
+      "label": "Debentures",
+      "labelEs": "Bonos y obligaciones",
+      "properties": 1,
+      "groups": 1,
+      "cash": 6364.54
+    },
+    {
+      "code": "MS06",
+      "label": "Unidentified Remittances",
+      "labelEs": "Pagos sin identificar",
+      "properties": 3,
+      "groups": 3,
+      "cash": 6180.03
+    },
+    {
+      "code": "85",
+      "label": "Vendor payments",
+      "labelEs": "Pagos a proveedores",
+      "properties": 6,
+      "groups": 5,
+      "cash": 5665.19
+    },
+    {
+      "code": "AC06",
+      "label": "Security Deposit",
+      "labelEs": "Depósito de seguridad",
+      "properties": 3,
+      "groups": 3,
+      "cash": 5114.47
+    },
+    {
+      "code": "82",
+      "label": "Savings accts/crdt union shrs",
+      "labelEs": "Cuentas de ahorro o acciones de cooperativa de crédito",
+      "properties": 4,
+      "groups": 4,
+      "cash": 4164.68
+    },
+    {
+      "code": "MS03",
+      "label": "Worker's Compensation Benefits",
+      "labelEs": "Beneficios de compensación laboral",
+      "properties": 1,
+      "groups": 1,
+      "cash": 3900
+    },
+    {
+      "code": "MS01",
+      "label": "Wages, Payroll, Salary",
+      "labelEs": "Sueldos, nómina, salarios",
+      "properties": 3,
+      "groups": 3,
+      "cash": 3827.58
+    },
+    {
+      "code": "61",
+      "label": "Credit balances",
+      "labelEs": "Saldos a favor",
+      "properties": 1,
+      "groups": 1,
+      "cash": 3414.27
+    },
+    {
+      "code": "MS04",
+      "label": "Payment for Goods & Services",
+      "labelEs": "Pago por bienes y servicios",
+      "properties": 2,
+      "groups": 2,
+      "cash": 3145
+    },
+    {
+      "code": "76",
+      "label": "Other",
+      "labelEs": "Otros",
+      "properties": 2,
+      "groups": 2,
+      "cash": 3104.14
+    },
+    {
+      "code": "CT01",
+      "label": "Escrow Funds",
+      "labelEs": "Fondos en depósito en garantía",
+      "properties": 2,
+      "groups": 2,
+      "cash": 2611.82
+    },
+    {
+      "code": "IR05",
+      "label": "Roth IRA Cash",
+      "labelEs": "Efectivo en cuenta Roth IRA",
+      "properties": 1,
+      "groups": 1,
+      "cash": 2577.22
+    },
+    {
+      "code": "SC02",
+      "label": "Interest (Bond Coupons)",
+      "labelEs": "Intereses (cupones de bonos)",
+      "properties": 1,
+      "groups": 1,
+      "cash": 2500
+    },
+    {
+      "code": "56",
+      "label": "Checking accounts, dmnd depsit",
+      "labelEs": "Cuentas de cheques, depósitos a la vista",
+      "properties": 2,
+      "groups": 2,
+      "cash": 2490.21
+    },
+    {
+      "code": "CK06",
+      "label": "Warrants",
+      "labelEs": "Órdenes de pago del gobierno",
+      "properties": 2,
+      "groups": 2,
+      "cash": 2385.19
+    },
+    {
+      "code": "MS14",
+      "label": "Pension & Profit Sharing",
+      "labelEs": "Pensiones y participación en ganancias",
+      "properties": 1,
+      "groups": 1,
+      "cash": 2069.29
+    },
+    {
+      "code": "IN07",
+      "label": "Other Amounts Due Under Policy Terms",
+      "labelEs": "Otras cantidades debidas según la póliza",
+      "properties": 1,
+      "groups": 1,
+      "cash": 2038
+    },
+    {
+      "code": "UT03",
+      "label": "Refunds or Rebates",
+      "labelEs": "Reembolsos o descuentos",
+      "properties": 3,
+      "groups": 3,
+      "cash": 1979.81
+    },
+    {
+      "code": "SC03",
+      "label": "Principal Payments",
+      "labelEs": "Pagos de capital",
+      "properties": 2,
+      "groups": 2,
+      "cash": 1898.56
+    },
+    {
+      "code": "HS01",
+      "label": "Health Savings Account",
+      "labelEs": "Cuenta de ahorros para la salud",
+      "properties": 1,
+      "groups": 1,
+      "cash": 1692.16
+    },
+    {
+      "code": "81",
+      "label": "Salaries/wages",
+      "labelEs": "Salarios y sueldos",
+      "properties": 2,
+      "groups": 1,
+      "cash": 1530
+    },
+    {
+      "code": "79",
+      "label": "Refunds",
+      "labelEs": "Reembolsos",
+      "properties": 2,
+      "groups": 2,
+      "cash": 1400.12
+    },
+    {
+      "code": "CT05",
+      "label": "Other Court Deposits",
+      "labelEs": "Otros depósitos judiciales",
+      "properties": 1,
+      "groups": 1,
+      "cash": 770.32
+    },
+    {
+      "code": "60",
+      "label": "Court settlements",
+      "labelEs": "Acuerdos judiciales",
+      "properties": 1,
+      "groups": 1,
+      "cash": 710.87
+    },
+    {
+      "code": "70",
+      "label": "Interest checks",
+      "labelEs": "Cheques de intereses",
+      "properties": 1,
+      "groups": 1,
+      "cash": 686.11
+    },
+    {
+      "code": "MS15",
+      "label": "Dissolution or Liquidation",
+      "labelEs": "Disolución o liquidación",
+      "properties": 1,
+      "groups": 1,
+      "cash": 637.91
+    },
+    {
+      "code": "TR03",
+      "label": "Funds held in Fiduciary Capacity",
+      "labelEs": "Fondos en custodia fiduciaria",
+      "properties": 1,
+      "groups": 1,
+      "cash": 575
+    },
+    {
+      "code": "CK04",
+      "label": "Treasurer's Checks",
+      "labelEs": "Cheques del tesorero",
+      "properties": 1,
+      "groups": 1,
+      "cash": 550
+    },
+    {
+      "code": "CK07",
+      "label": "Money Orders/Electronic Transfers with a Written Instrument",
+      "labelEs": "Giros postales o transferencias electrónicas con instrumento escrito",
+      "properties": 1,
+      "groups": 1,
+      "cash": 520
+    },
+    {
+      "code": "SC20",
+      "label": "Credit Balances",
+      "labelEs": "Saldos a favor",
+      "properties": 1,
+      "groups": 1,
+      "cash": 507.22
+    },
+    {
+      "code": "IN03",
+      "label": "Proceeds Due Beneficiaries",
+      "labelEs": "Ingresos adeudados a beneficiarios",
+      "properties": 1,
+      "groups": 1,
+      "cash": 500
+    },
+    {
+      "code": "11",
+      "label": "Securities",
+      "labelEs": "Valores",
+      "properties": 1,
+      "groups": 1,
+      "cash": 71.92
+    },
+    {
+      "code": "SC12",
+      "label": "Underlying Shares or Other Outstanding Certificates",
+      "labelEs": "Acciones subyacentes u otros certificados pendientes",
+      "properties": 6,
+      "groups": 0,
+      "cash": 0
+    },
+    {
+      "code": "IR06",
+      "label": "Roth IRA Mutual Funds",
+      "labelEs": "Fondos mutuos en cuenta Roth IRA",
+      "properties": 3,
+      "groups": 0,
+      "cash": 0
+    },
+    {
+      "code": "SC10",
+      "label": "Un-exchanged Stock of Successor Corp.",
+      "labelEs": "Acciones sin canjear de la empresa sucesora",
+      "properties": 1,
+      "groups": 0,
+      "cash": 0
+    }
+  ],
+  "byHolderKind": [
+    {
+      "kind": "bank",
+      "properties": 105,
+      "groups": 89,
+      "cash": 471076.73
+    },
+    {
+      "kind": "insurance",
+      "properties": 63,
+      "groups": 53,
+      "cash": 146054.58
+    },
+    {
+      "kind": "payroll_vendor",
+      "properties": 0,
+      "groups": 0,
+      "cash": 0
+    },
+    {
+      "kind": "government",
+      "properties": 2,
+      "groups": 2,
+      "cash": 4342.87
+    },
+    {
+      "kind": "other",
+      "properties": 559,
+      "groups": 350,
+      "cash": 3053301.32
+    }
+  ],
+  "topHolders": [
+    {
+      "name": "ELEVANCE HEALTH INC",
+      "kind": "other",
+      "properties": 14,
+      "groups": 11,
+      "cash": 1541115.75
+    },
+    {
+      "name": "PAYPAL",
+      "kind": "other",
+      "properties": 38,
+      "groups": 38,
+      "cash": 198311.31
+    },
+    {
+      "name": "KAISER FOUNDATION HEALTH PLAN OF SO CAL",
+      "kind": "other",
+      "properties": 11,
+      "groups": 5,
+      "cash": 114388.56
+    },
+    {
+      "name": "BANK OF AMERICA - NA (CALIFORNIA FOREIGN)",
+      "kind": "bank",
+      "properties": 2,
+      "groups": 2,
+      "cash": 87184.84
+    },
+    {
+      "name": "US BANK NA",
+      "kind": "bank",
+      "properties": 8,
+      "groups": 6,
+      "cash": 73620.19
+    },
+    {
+      "name": "AETNA INC",
+      "kind": "other",
+      "properties": 4,
+      "groups": 3,
+      "cash": 68982.45
+    },
+    {
+      "name": "FARMERS & MERCHANTS BANK OF LB - 01",
+      "kind": "bank",
+      "properties": 1,
+      "groups": 1,
+      "cash": 64376
+    },
+    {
+      "name": "STRIPE INC",
+      "kind": "other",
+      "properties": 7,
+      "groups": 7,
+      "cash": 55069.22
+    },
+    {
+      "name": "PAYPAL INC",
+      "kind": "other",
+      "properties": 37,
+      "groups": 37,
+      "cash": 54972.15
+    },
+    {
+      "name": "TRI COUNTIES BANK",
+      "kind": "bank",
+      "properties": 1,
+      "groups": 1,
+      "cash": 50305.09
+    },
+    {
+      "name": "STANCORP FINANCIAL GROUP INC",
+      "kind": "other",
+      "properties": 3,
+      "groups": 1,
+      "cash": 46138.4
+    },
+    {
+      "name": "UNION BANK N.A.",
+      "kind": "bank",
+      "properties": 17,
+      "groups": 9,
+      "cash": 40176.37
+    },
+    {
+      "name": "STATE COMPENSATION INSURANCE FUND",
+      "kind": "insurance",
+      "properties": 17,
+      "groups": 15,
+      "cash": 39572.56
+    },
+    {
+      "name": "AUTOMATIC DATA PROCESSING INC",
+      "kind": "other",
+      "properties": 3,
+      "groups": 3,
+      "cash": 31824.78
+    },
+    {
+      "name": "BLUE SHEILD OF CALIFORNIA PROMISE HEALTH PLAN",
+      "kind": "other",
+      "properties": 4,
+      "groups": 4,
+      "cash": 31408.4
+    }
+  ],
+  "bySize": [
+    {
+      "bucket": "<100",
+      "groups": 1,
+      "cash": 71.92
+    },
+    {
+      "bucket": "100-499",
+      "groups": 0,
+      "cash": 0
+    },
+    {
+      "bucket": "500-1999",
+      "groups": 291,
+      "cash": 289274.8
+    },
+    {
+      "bucket": "2000-9999",
+      "groups": 130,
+      "cash": 543418.67
+    },
+    {
+      "bucket": "10000-49999",
+      "groups": 41,
+      "cash": 903233.97
+    },
+    {
+      "bucket": "50000+",
+      "groups": 6,
+      "cash": 1938776.14
+    }
+  ],
+  "finderFee": {
+    "capPct": 10,
+    "maxFeesAvoided": 367477.55
+  },
+  "newSince": null
+}

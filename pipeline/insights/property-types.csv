@@ -1,0 +1,201 @@
+# Property type labels for Owed insights. Opened Dec 17, 2026.
+# Official list: State Controller "Standard NAUPA II Electronic File Format Codes & Dormancy Periods"
+#   https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf  (quote: "the National Association of Unclaimed
+#   Property Administrators (NAUPA) standard codes used by California."). When the PDF has the code, its label is used.
+# Codes that are only 2 digits (e.g. 85) are not in that PDF: their label is the State file's own text
+#   https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (see the source_url column).
+# Built by gf1 research (~/Hackathons/_data/owed/gf/_scripts/build_types.py). Columns: code,label,source_url,state_file_label,rows_in_dec16_500plus_file
+code,label,source_url,state_file_label,rows_in_dec16_500plus_file
+01,Non Standard NAUPA Code for - Cash in lieu of fract shares,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Cash in lieu of fract shares,1310
+02,Non Standard NAUPA Code for - Units,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Units,323
+03,Non Standard NAUPA Code for - Debentures or Bonds,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Debentures or Bonds,245
+04,Non Standard NAUPA Code for - Dividends,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Dividends,27209
+05,Non Standard NAUPA Code for - IRA's-Securities,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - IRA's-Securities,112
+06,Non Standard NAUPA Code for - Liquidating fund- securities,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Liquidating fund- securities,94
+07,Non Standard NAUPA Code for - Municipal bonds,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Municipal bonds,1
+08,Non Standard NAUPA Code for - Mutual/Money market funds,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Mutual/Money market funds,17660
+09,Non Standard NAUPA Code for - Mutual/Money fund earnings,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Mutual/Money fund earnings,1895
+10,Non Standard NAUPA Code for - Shares exchanged for shares,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Shares exchanged for shares,14538
+11,Non Standard NAUPA Code for - Securities,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Securities,179625
+12,Non Standard NAUPA Code for - Securities exchanged for cash,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Securities exchanged for cash,55341
+13,Non Standard NAUPA Code for - Warrants,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Warrants,43
+14,Non Standard NAUPA Code for - Rights,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Rights,280
+15,Non Standard NAUPA Code for - Liquidating fund earnings,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Liquidating fund earnings,5360
+16,Non Standard NAUPA Code for - Municipal bond earnings,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Municipal bond earnings,755
+17,Non Standard NAUPA Code for - Bond interest,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Bond interest,5219
+25,Non Standard NAUPA Code for - Aggregate accounts,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Aggregate accounts,15
+26,Non Standard NAUPA Code for - Money orders,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Money orders,479
+28,Non Standard NAUPA Code for - Cashier's/certified checks,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Cashier's/certified checks,590
+41,Non Standard NAUPA Code for - Safe-deposit box contents,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Safe-deposit box contents,3136
+42,Non Standard NAUPA Code for - Safekeeping items,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Safekeeping items,26
+43,Non Standard NAUPA Code for - Savings bonds,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Savings bonds,1
+50,Non Standard NAUPA Code for - 50 - Legacy Type,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - 50 - Legacy Type,1
+51,Non Standard NAUPA Code for - 51 - Legacy Type,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - 51 - Legacy Type,44
+52,Non Standard NAUPA Code for - 52 - Legacy Type,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - 52 - Legacy Type,1
+53,Non Standard NAUPA Code for - 53 - Legacy Type,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - 53 - Legacy Type,1
+54,Non Standard NAUPA Code for - 54 - Legacy Type,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - 54 - Legacy Type,2
+55,Non Standard NAUPA Code for - Annuities,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Annuities,4585
+56,"Non Standard NAUPA Code for - Checking accounts, dmnd depsit",https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),"Non Standard NAUPA Code for - Checking accounts, dmnd depsit",73996
+57,Non Standard NAUPA Code for - Christmas Club accounts,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Christmas Club accounts,111
+58,Non Standard NAUPA Code for - Collections,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Collections,1519
+59,Non Standard NAUPA Code for - Commissions,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Commissions,2736
+60,Non Standard NAUPA Code for - Court settlements,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Court settlements,16186
+61,Non Standard NAUPA Code for - Credit balances,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Credit balances,14085
+62,Non Standard NAUPA Code for - Death benefits,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Death benefits,15744
+63,Non Standard NAUPA Code for - Endowments,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Endowments,7661
+64,Non Standard NAUPA Code for - Escrow check/deposit/Disputed,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Escrow check/deposit/Disputed,43123
+65,Non Standard NAUPA Code for - Garnishments,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Garnishments,32
+66,Non Standard NAUPA Code for - Gift certificates,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Gift certificates,136
+67,Non Standard NAUPA Code for - Inmates trust funds,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Inmates trust funds,163
+68,Non Standard NAUPA Code for - Insurance claim checks,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Insurance claim checks,49326
+69,Non Standard NAUPA Code for - Insurance premiums,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Insurance premiums,6606
+70,Non Standard NAUPA Code for - Interest checks,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Interest checks,1685
+71,Non Standard NAUPA Code for - IRAs,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - IRAs,881
+72,Non Standard NAUPA Code for - Layaways deposits,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Layaways deposits,88
+73,Non Standard NAUPA Code for - Liquidating funds,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Liquidating funds,3799
+74,Non Standard NAUPA Code for - Matured/terminated policies,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Matured/terminated policies,19636
+75,Non Standard NAUPA Code for - Mineral proceeds,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Mineral proceeds,3427
+76,Non Standard NAUPA Code for - Other,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Other,108102
+77,Non Standard NAUPA Code for - Patient trust funds,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Patient trust funds,218
+78,"Non Standard NAUPA Code for - Pensions, retirement funds",https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),"Non Standard NAUPA Code for - Pensions, retirement funds",9418
+79,Non Standard NAUPA Code for - Refunds,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Refunds,42491
+8,Non Standard NAUPA Code for - 8 - Legacy Type,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - 8 - Legacy Type,1
+80,Non Standard NAUPA Code for - Royalties/residuals,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Royalties/residuals,8668
+81,Non Standard NAUPA Code for - Salaries/wages,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Salaries/wages,15487
+82,Non Standard NAUPA Code for - Savings accts/crdt union shrs,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Savings accts/crdt union shrs,96506
+83,"Non Standard NAUPA Code for - Time deposits, CD accounts",https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),"Non Standard NAUPA Code for - Time deposits, CD accounts",10014
+84,Non Standard NAUPA Code for - Trusts,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Trusts,2107
+85,Non Standard NAUPA Code for - Vendor payments,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Vendor payments,32112
+86,Non Standard NAUPA Code for - money orders/Travelers checks,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - money orders/Travelers checks,4
+87,Non Standard NAUPA Code for - Drafts,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Drafts,3268
+88,Non Standard NAUPA Code for - 88 - Legacy Type,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - 88 - Legacy Type,1
+90,Non Standard NAUPA Code for - Earthquake Insurance Refund,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Earthquake Insurance Refund,1
+AC01,Checking Accounts,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,CHECKING ACCOUNTS,214551
+AC02,Savings Accounts,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,SAVINGS ACCOUNTS,122968
+AC03,Mature CD or Save Cert,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,MATURED CD OR SAVE CERT,23647
+AC04,Christmas Club Funds,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,CHRISTMAS CLUB FUNDS,357
+AC05,Money on Deposit to Secure Fund,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,MONEY ON DEPOSI TO SECURE FUND,746
+AC06,Security Deposit,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,SECURITY DEPOSIT,9914
+AC07,Unidentified Deposit,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,UNIDENTIFIED DEPOSIT,6603
+AC08,Suspense Accounts,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,SUSPENSE ACCOUNTS,924
+AC55,Formerly AC51-53 accounts,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Formerly AC51-53 accounts,210
+AC99,Aggregate Account Balances,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,AGGREGATE ACCOUNT BALANCES,1739
+CK01,Cashier's Checks,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,CASHIER'S CHECKS,225887
+CK02,Certified Checks,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,CERTIFIED CHECKS,1294
+CK03,Registered Checks,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,REGISTERED CHECKS,213
+CK04,Treasurer's Checks,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,TREASURER'S CHECKS,1183
+CK05,Drafts,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,DRAFTS,6688
+CK06,Warrants,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,WARRANTS,5911
+CK07,Money Orders/Electronic Transfers with a Written Instrument,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,MONEY ORDERS,19584
+CK08,Traveler's Checks,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,TRAVELER'S CHECKS,3
+CK09,Foreign Exchange Checks,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,FOREIGN EXCHANGE CHECKS,7
+CK10,Expense Checks,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,EXPENSE CHECKS,5985
+CK11,Pension Checks,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,PENSION CHECKS,3778
+CK12,Credit Checks or Memos,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,CREDIT CHECKS OR MEMOS,9059
+CK13,Vendor Checks,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,VENDOR CHECKS,60769
+CK14,Checks Written off to Income,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,CHECKS WRITTEN OFF TO INCOME,153
+CK15,Other Outstanding Official Checks,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,OUTSTANDING OFFICIAL CHECKS,70677
+CK16,CD Interest Checks,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,CD INTEREST CHECKS,1462
+CK99,Aggregate Uncashed Checks,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,AGGREGATE UNCASHED CHECKS,5292
+CS01,Educational Savings Accounts Cash,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,EDUCATION SAV ACCT-CASH,214
+CS02,Educational Savings Accounts Mutual Funds,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,EDUCATION SAV ACCT-MUTUAL FUND,412
+CS03,Educational Savings Accounts Securities,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,EDUCATION SAV ACCT-SECURITIES,17
+CT01,Escrow Funds,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,ESCROW FUNDS,32981
+CT02,Condemnation Awards,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,CONDEMNATION AWARDS,118
+CT03,Missing Heirs' Funds,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,MISSING HEIRS' FUNDS,133
+CT04,Suspense Accounts,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,SUSPENSE ACCOUNTS,65
+CT05,Other Court Deposits,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,OTHER COURT DEPOSITS,5693
+CT99,Aggregate Court Deposit,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,AGGREGATE COURT DEPOSITS,9
+ED01,Non Standard NAUPA Code for - Cnty Probated Estates - Cash,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Cnty Probated Estates - Cash,52
+HS01,Health Savings Account,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,HEALTH SAVINGS ACCOUNT,5112
+HS02,Health Savings Account Investment,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,HEALTH SAVINGS ACCOUNT INVESTM,1
+IN01,Individual Policy Benefits or Claim Payments,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,INDIVIDUAL POLICY BENEFIT/CLM,185573
+IN02,Group Policy Benefits or Claim Payments,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,GROUP POLICY BENEFIT/CLM PMTS,83616
+IN03,Proceeds Due Beneficiaries,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,PROCEEDS DUE BENEFICIARIES,178418
+IN04,"Proceeds from Matured Policies, Endowments, or Annuities",https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,"PROCEEDS-POLICY ENDOW, ANNUITY",47206
+IN05,Premium Refunds,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,PREMIUM REFUNDS,146289
+IN06,Unidentified Remittances,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,UNIDENTIFIED REMITTANCES,3717
+IN07,Other Amounts Due Under Policy Terms,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,OTHER AMTS DUE UNDER POLICY,20201
+IN08,Agent Credit Balances,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,AGENT CREDIT BALANCES,2917
+IN11,Non Standard NAUPA Code for - Demut Shares,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Demut Shares,10
+IN99,Aggregate Insurance Property,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,AGGREGATE INSURANCE PROPERTY,5
+IR01,"IRA (Traditional, SEP, SARSEP, and SIMPLE) Cash",https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,TRADITIONAL IRA - CASH,12828
+IR02,"IRA (Traditional, SEP, SARSEP, and SIMPLE) Mutual Funds",https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,TRADITIONAL IRA - MUTUAL FUNDS,7683
+IR03,"IRA (Traditional, SEP, SARSEP, and SIMPLE) Securities",https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,TRADITIONAL IRA - SECURITIES,1699
+IR05,Roth IRA Cash,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,ROTH IRA - CASH,603
+IR06,Roth IRA Mutual Funds,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,ROTH IRA - MUTUAL FUNDS,1167
+IR07,Roth IRA Securities,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,ROTH IRA - SECURITIES,314
+MI01,Net Revenue Interest,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,NET REVENUE INTEREST,2887
+MI02,Royalties,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,ROYALTIES,45953
+MI03,Overriding Royalties,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,OVERRIDING ROYALTIES,955
+MI04,Production Payments,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,PRODUCTION PAYMENTS,1546
+MI05,Working Interest,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,WORKING INTEREST,823
+MI06,Bonuses,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,BONUSES,307
+MI07,Delay Rentals,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,DELAY RENTALS,58
+MI08,Shut-in Royalties,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,SHUT-IN ROYALTIES,214
+MI09,Minimum Royalties,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,MINIMUM ROYALTIES,875
+MI99,Aggregate Mineral Proceeds,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,AGGREGATE MINERAL PROCEEDS,13
+MS01,"Wages, Payroll, Salary",https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,"WAGES, PAYROLL, SALARIES",97925
+MS02,Commissions,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,COMMISSIONS,13495
+MS03,Worker's Compensation Benefits,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,WORKER'S COMPENSATION BENEFITS,7305
+MS04,Payment for Goods & Services,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,PAYMENTS FOR GOODS & SERVICES,9869
+MS05,Customer Overpayments,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,CUSTOMER OVERPAYMENTS,47495
+MS06,Unidentified Remittances,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,UNIDENTIFIED REMITTANCES,8769
+MS07,Un-refunded Overcharges,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,UNREFUNDED OVERCHARGES,197
+MS08,Accounts Payable,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,ACCOUNTS PAYABLE,128692
+MS09,Credit Balance – Accounts Receivable,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,CREDIT BAL -  ACCTS RECEIVABLE,89364
+MS10,Discounts Due,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,DISCOUNTS DUE,152
+MS11,Refunds Due,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,REFUNDS DUE,128554
+MS12,Unredeemed Gift Certificates,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,UNREDEEMED GIFT CERTIFICATE,8683
+MS13,Unclaimed Loan Collateral,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,UNCLAIMED LOAN COLLATERAL,650
+MS14,Pension & Profit Sharing,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,PENSION & PROFIT SHARING,27525
+MS15,Dissolution or Liquidation,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,DISSOLUTION OR LIQUIDATION,5880
+MS16,Misc. Outstanding Checks,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,MISC OUTSTANDING CHECKS,132189
+MS17,Misc. Intangible Property,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,MISC INTANGIBLE PROP,134160
+MS18,Suspense Liabilities,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,SUSPENSE LIABILITES,116
+MS20,Non Standard NAUPA Code for - Misc./Unclassified,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Non Standard NAUPA Code for - Misc./Unclassified,76
+MS99,Aggregate Misc. Property,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,AGGREGATE MISC PROPERTY,455
+O,Stale Warrants,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),Stale Warrants,17
+SC01,Dividends,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,DIVIDENDS,67196
+SC02,Interest (Bond Coupons),https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,INTEREST (BOND COUPONS),2593
+SC03,Principal Payments,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,PRINCIPAL PAYMENTS,3199
+SC04,Equity Payments,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,EQUITY PAYMENTS,239
+SC05,Profits,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,PROFITS,44
+SC06,Funds Paid to Purchase Shares,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,FUNDS PAID TO PURCHASE SHARES,1404
+SC07,Funds for Stocks and Bonds,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,FUNDS FOR STOCKS & BONDS,739
+SC08,Shares of Stock (Returned by Post Office),https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,SHARES OF STOCK (RTRNED BY PO),57774
+SC09,Cash for Fraction Shares,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,CASH FOR FRACTIONAL SHARES,1090
+SC10,Un-exchanged Stock of Successor Corp.,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,UNEXCH STOCK OF SUCCESSOR CO,7490
+SC11,Other Certificate of Ownership,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,OTHER CERT OF OWNERSHIP,1935
+SC12,Underlying Shares or Other Outstanding Certificates,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,UNDERLYING SHARES/OUTSTAND CER,153635
+SC13,Funds for Liquidation/Redemption of Un-surrendered Stock or Bonds,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,FUNDS FOR LIQUIDATION,25241
+SC14,Debentures,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,DEBENTURES,120
+SC15,U.S. Government Securities/Bonds,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,U S GOVERNMENT SECURITIES,31
+SC16,Mutual Funds Shares,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,MUTUAL FUND SHARES,40411
+SC17,Warrant (Rights),https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,WARRANTS (RIGHTS),52
+SC18,Mature Bond Principal,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,MATURED BOND PRINCIPAL,620
+SC19,Dividend Reinvestment Plans,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,DIVIDEND REINVESTMENT PLAN,32216
+SC20,Credit Balances,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,CREDIT BALANCES,26705
+SC21,COMMON STOCK,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),COMMON STOCK,2
+SC50,Municipal Bonds,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,Non Standard NAUPA Code for - Municipal Bonds,5
+SC52,Municipal Bond Earnings,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,,0
+SC54,Shares Exchanged for Shares,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,,0
+SC56,Units,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,Non Standard NAUPA Code for - Units,23
+SC99,AGGR SECURITY RELATED CASH,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),AGGR SECURITY RELATED CASH,2
+SD01,Safe Deposit Box Contents,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,SAFE DEPOSIT BOX CONTENTS,3121
+SD02,Other Safekeeping,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,OTHER SAFEKEEPING,37
+SD03,Other Tangible Property,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,OTHER TANGIBLE PROPERTY,84
+TR01,Paying Agent Account,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,PAYING AGENT ACCOUNTS,507
+TR02,Undelivered or Un-cashed Dividends,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,UNDELIVERED/UNCASHED DIVIDENDS,251
+TR03,Funds held in Fiduciary Capacity,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,FUNDS HELD IN FIDUCIARY CAPACI,16847
+TR04,Escrow Accounts,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,ESCROW ACCOUNTS,127781
+TR05,Trust Vouchers,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,TRUST VOUCHERS,653
+TR06,Preneed Funeral Trusts,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,PRE-NEED FUNERAL PLANS,3217
+TR89,Interest on Lawyers' Trust Account (IOLTA),https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,"Non Standard NAUPA Code for - IOLTA, Interest on Lwyrs Trust",1611
+TR99,Aggregate Trust Property,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,AGGREGATE TRUST PROPERTY,92
+UT01,Utility Deposits,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,UTILITY DEPOSIT,6508
+UT02,Membership Fees,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,MEMBERSHIP FEES,2
+UT03,Refunds or Rebates,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,REFUNDS OR REBATES,12604
+UT04,Capital Credit Distributions,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,CAPITAL CREDIT DISTRIBUTIONS,296
+UT99,Aggregate Utilities,https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf,AGGREGATE UTILITIES,26
+ZZZZ,PROPERTIES NOT IDENTIFIED ABOV,https://claimit.ca.gov/upd-property-records/04_From_500_To_Beyond.zip (label text inside the State file itself),PROPERTIES NOT IDENTIFIED ABOV,1903

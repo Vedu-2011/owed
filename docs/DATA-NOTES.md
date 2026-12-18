@@ -205,3 +205,31 @@ Plain sentence for the site: "Owed has proven $3,234,207.61 of the $858,473,524.
   was tightened on Dec 10 (trustee/representative owners left out, disputed cash withheld), so these numbers come from the
   current parquet instead. A test fixture with made-up names covers the math (`tests/publish/scale.test.ts`).
 - Re-run after any republish: `node scripts/site-stats/build.mjs` (the publisher does it by itself).
+
+## Insights: "where nonprofit money gets lost" (gf2, Dec 17–18 2026)
+
+Code: `pipeline/insights/` (`build.ts` pure, `run.ts` CLI, `kinds.ts`, `labels-es.ts`, `property-types.csv`). Output: `public-data/live/insights.json`.
+Run: `npx --offline tsx pipeline/insights/run.ts [--live <folder>] [--out <file>] [--prev-ids <file> --prev-date YYYY-MM-DD]`. Tests: `tests/pipeline/insights/`.
+
+- Same rows as the site headline. It reads the published org files, so it inherits the publisher's rules: Confirmed only (Likely is never added in), each State
+  property once (a repeat stops the run), paid-out claims never counted, and groups the people check held back are already missing. Money is added in whole cents and
+  turned into dollars once at the end. The run stops (exit 1) unless `totals.cash` equals the Confirmed headline in `index.json` AND `stats.json` to the cent, and the
+  property and group counts match `index.json`.
+- Counting: `properties` = every Confirmed unpaid property (including the ones with no readable amount, which add $0). `groups` = distinct groups with cash above $0 in that
+  row, so the group counts in the property-type, holder-kind and holder lists do NOT add up to the total (one group can hold several types). The size list does add up
+  (each group sits in exactly one size row). Size rows are by a group's total Confirmed cash. Edges: under $100 · $100–499 · $500–1,999 · $2,000–9,999 · $10,000–49,999 · $50,000+.
+  The State's "500 to beyond" file only holds properties of about $500 and up, so the two smallest rows are nearly empty.
+- Property labels: the Controller's NAUPA II code list (URL in the header of `property-types.csv`). Two-digit codes use the State file's own text. The boilerplate
+  "Non Standard NAUPA Code for - " is cut off the front. The PDF's non-breaking spaces become plain spaces. Spanish names are written by hand in `labels-es.ts` (all 57 codes).
+- Holder kind = keyword rules on the holder name, whole words only, first rule that matches wins:
+  1. bank: BANK, BANKS, CREDIT UNION(S) · 2. insurance: INSURANCE, LIFE, MUTUAL, ASSURANCE · 3. payroll_vendor: PAYROLL, ADP, VENDOR(S) ·
+  4. government: STATE OF, COUNTY OF, CITY OF, DISTRICT · 5. other: everything else.
+  Share that lands in "other" (Dec 2 file): **83.1% of the Confirmed cash ($3,053,301.32) and 76.7% of the properties (559 of 729)**. Most of the cash is one health-plan
+  holder (a single $1.5M property), and big payment and health-plan companies (PayPal, Stripe, Kaiser, Aetna, ADP's full name "Automatic Data Processing") do not match a
+  keyword. payroll_vendor is empty on this file. The rules were set before looking and are shown honestly; nothing was tuned.
+- topHolders: top 15 holder names by Confirmed cash (names exactly as the State writes them, spaces tidied; upper/lower case variants merged). A holder that no keyword rule
+  placed (kind "other") also has to pass the people check; one that looks like a person is left out of the list (it still counts in every total). A holder a keyword rule
+  placed as a bank, insurer, payroll/vendor or government office is a company, so it only gets the email/phone check (the people check alone would drop "WELLS FARGO"). On the Dec 2 file, 48 holder names were kept out.
+- Concentration to show honestly: one property (code MS02 Commissions) is $1,528,861.15 = 41.6% of the headline. Show property counts next to dollars.
+- finderFee: `maxFeesAvoided` = 10% of `totals.cash` (CCP §1582 cap), by code.
+- newSince is filled only when a run is given an older State file's property ids (`--prev-ids`); otherwise null.
