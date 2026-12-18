@@ -71,3 +71,41 @@ export function confirmedAddsUp(p: PipelineStats): boolean {
 export function pairsOneIn(p: PipelineStats): number {
   return p.pairsScored === 0 ? 0 : Math.round(p.pairsIfAll / p.pairsScored);
 }
+
+/** The numbers whySameNumbers needs. Both the full pipeline.json and the lighter /research copy fit. */
+export interface CountsForReconcile {
+  groupRows?: number;
+  ownerRowsMatched?: number;
+  tiers: { confirmed: number; likely: number };
+  heldBack?: { groups: number; confirmed: number };
+  published?: { confirmedProperties: number; confirmedGroups: number; groupsWithCash: number; likelyProperties: number };
+}
+
+/** One plain sentence per pair of numbers that look alike but differ. Each is read from the data files; none is typed by hand. */
+export function whySameNumbers(p: CountsForReconcile, lang: "en" | "es", fmt: (n: number) => string): string[] {
+  const out: string[] = [];
+  const en = lang === "en";
+  const pub = p.published;
+  if (pub && p.heldBack && p.tiers.confirmed - p.heldBack.confirmed === pub.confirmedProperties) {
+    out.push(en
+      ? `${fmt(p.tiers.confirmed)} Confirmed records are found, ${fmt(p.heldBack.confirmed)} (in ${fmt(p.heldBack.groups)} groups) are held back to protect privacy, and ${fmt(pub.confirmedProperties)} are published. The numbers differ because one group can lose several records, not just one.`
+      : `Se encuentran ${fmt(p.tiers.confirmed)} registros Confirmados, ${fmt(p.heldBack.confirmed)} (de ${fmt(p.heldBack.groups)} grupos) se retienen por privacidad, y se publican ${fmt(pub.confirmedProperties)}. Los números difieren porque un grupo puede perder varios registros, no solo uno.`);
+  }
+  if (pub && pub.confirmedGroups > pub.groupsWithCash) {
+    const gap = pub.confirmedGroups - pub.groupsWithCash;
+    out.push(en
+      ? `${fmt(pub.confirmedGroups)} groups have a Confirmed record but only ${fmt(pub.groupsWithCash)} are owed cash, because ${fmt(gap)} of the records have no dollar amount in the State file.`
+      : `${fmt(pub.confirmedGroups)} grupos tienen un registro Confirmado pero solo ${fmt(pub.groupsWithCash)} tienen dinero en efectivo, porque ${fmt(gap)} de los registros no tienen monto en dólares en el archivo del Estado.`);
+  }
+  if (pub && p.tiers.likely > pub.likelyProperties) {
+    out.push(en
+      ? `${fmt(p.tiers.likely)} Likely records are found and ${fmt(pub.likelyProperties)} are published; the other ${fmt(p.tiers.likely - pub.likelyProperties)} are not published.`
+      : `Se encuentran ${fmt(p.tiers.likely)} registros Probables y se publican ${fmt(pub.likelyProperties)}; los otros ${fmt(p.tiers.likely - pub.likelyProperties)} no se publican.`);
+  }
+  if (p.groupRows !== undefined && p.ownerRowsMatched !== undefined && p.groupRows > p.ownerRowsMatched) {
+    out.push(en
+      ? `${fmt(p.groupRows)} rows in the State file look like a group, and ${fmt(p.ownerRowsMatched)} of them go into the matcher, ${fmt(p.groupRows - p.ownerRowsMatched)} fewer.`
+      : `${fmt(p.groupRows)} filas del archivo del Estado parecen un grupo, y ${fmt(p.ownerRowsMatched)} entran al comparador, ${fmt(p.groupRows - p.ownerRowsMatched)} menos.`);
+  }
+  return out;
+}

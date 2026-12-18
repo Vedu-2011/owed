@@ -1,3 +1,4 @@
+import { whySameNumbers } from "@/lib/ui/pipeline";
 import Link from "next/link";
 import { confirmedAccuracy, type BenchResults, type FreshResults, type StreetFoldResults } from "./bench";
 import { METHOD_EN, type MethodStrings } from "./content";
@@ -80,6 +81,11 @@ function Pipeline({ lang, stats }: { lang: "en" | "es"; stats: PipelineStats | n
         </figcaption>
       </figure>
       {p.reconcile ? <p className="max-w-prose" data-testid="pipeline-reconcile">{p.reconcile}</p> : null}
+      {stats ? (
+        <ul className="max-w-prose list-disc space-y-2 pl-6" data-testid="pipeline-why-same">
+          {whySameNumbers(stats, lang, (x) => x.toLocaleString(lang === "es" ? "es-US" : "en-US")).map((line) => <li key={line}>{line}</li>)}
+        </ul>
+      ) : null}
       {p.facts.length > 0 ? (
         <>
           <h3 className="mt-2 text-xl font-semibold">{p.factsHeading}</h3>

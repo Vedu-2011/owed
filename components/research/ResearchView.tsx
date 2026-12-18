@@ -1,6 +1,7 @@
 // /research and /es/research: Owed as a research dataset, for a professor. Server component.
 // Every number comes from a data file (insights.json, pipeline.json, bench/results.json, docs/DATA-NOTES.md check,
 // research/left-behind.json, the download folder). Parts whose file is not there yet show a plain "coming soon".
+import { whySameNumbers } from "@/lib/ui/pipeline";
 import Link from "next/link";
 import { SampleNote } from "@/components/sample-note";
 import type { AccuracyCheck, DownloadFile, LeftBehind, ResearchFacts } from "@/lib/ui/research";
@@ -160,6 +161,11 @@ export function ResearchView({ facts, checks, downloads, leftBehind, t = RESEARC
             </li>
           ))}
         </ol>
+        {p ? (
+          <ul className="max-w-3xl list-disc space-y-2 pl-6 text-lg" data-testid="why-same-numbers">
+            {whySameNumbers(p, lang, (x) => int(x, lang)).map((line) => <li key={line}>{line}</li>)}
+          </ul>
+        ) : null}
         <Link href={t.methodLink.href} className={LINK}>{t.methodLink.label}</Link>
       </Section>
 
