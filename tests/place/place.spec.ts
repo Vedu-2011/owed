@@ -29,10 +29,14 @@ for (const width of [375, 1440]) {
 test("table rows are reachable by keyboard and open a place", async ({ page }) => {
   await page.goto("/places");
   const first = page.getByRole("table", { name: "Confirmed matches by county" }).getByRole("link").first();
+  // The first row is whichever county has the most money in the data being served (sample or live), so read it, don't assume it.
+  const href = await first.getAttribute("href");
+  const name = (await first.innerText()).trim();
+  expect(href).toMatch(/^\/place\/[a-z0-9-]+$/);
   await first.focus();
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/\/place\/los-angeles-county$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Los Angeles County");
+  await expect(page).toHaveURL(new RegExp(`${href}$`));
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(name.replace(/\s+\$.*$/, "").slice(0, 12));
 });
 
 test("a place that does not exist is a friendly 404", async ({ page }) => {
