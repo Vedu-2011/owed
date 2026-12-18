@@ -128,7 +128,7 @@ function Spread({ d, lang }: { d: Insights; lang: Lang }) {
     <ul className="max-w-3xl space-y-2 rounded-2xl bg-green-tint p-5 text-lg text-green-ink" data-testid="spread-lines">
       <li>{s.middle}</li>
       <li>{s.under500}</li>
-      <li>{s.biggest}</li>
+      {s.biggest ? <li>{s.biggest}</li> : null}
     </ul>
   );
 }

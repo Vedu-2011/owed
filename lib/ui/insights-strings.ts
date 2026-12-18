@@ -50,7 +50,7 @@ export const INSIGHTS_EN: InsightsStrings = {
   switchLink: { href: "/es/insights", label: "Ver en español" },
   missing: "These numbers aren't ready yet. Check back soon.",
   totalsLine: (cash, groups, properties) =>
-    `Owed found ${cash} for ${plural(groups, "group", "groups")}, in ${plural(properties, "payment", "payments")}. Only groups I matched by name and town count.`,
+    `Owed found ${cash} for ${plural(groups, "group", "groups")}, in ${plural(properties, "payment", "payments")}. Only groups I matched by name plus ZIP code or street count.`,
   typeTitle: "What kind of money it was",
   typeSub: "The State's own name for each kind of payment, biggest first.",
   holderTitle: "Who was holding it",
@@ -98,7 +98,7 @@ export const INSIGHTS_ES: InsightsStrings = {
   switchLink: { href: "/insights", label: "View in English" },
   missing: "Estos números todavía no están listos. Vuelva pronto.",
   totalsLine: (cash, groups, properties) =>
-    `Owed encontró ${cash} para ${pluralEs(groups, "grupo", "grupos")}, en ${pluralEs(properties, "pago", "pagos")}. Solo cuentan los grupos que comprobé por nombre y ciudad.`,
+    `Owed encontró ${cash} para ${pluralEs(groups, "grupo", "grupos")}, en ${pluralEs(properties, "pago", "pagos")}. Solo cuentan los grupos que comprobé por nombre y código postal o calle.`,
   typeTitle: "Qué tipo de dinero era",
   typeSub: "El nombre que el Estado le da a cada tipo de pago, del más grande al más chico.",
   holderTitle: "Quién lo tenía",

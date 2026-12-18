@@ -100,6 +100,8 @@ export function HeroSearch({ rows: givenRows, defaultQuery, lang, orgBase, actio
 
       <p aria-live="polite" className="sr-only">{typed && query.trim() && rows.length > 0 ? (found.length ? h.resultsCount(found.length) : h.noResults(query.trim())) : ""}</p>
 
+      {query.trim() && rows.length === 0 ? <p className="text-[15px] text-paper/85" data-testid="search-loading">{h.findLoading}</p> : null}
+
       {query.trim() && rows.length > 0 ? (
         <div className="rounded-2xl bg-white p-2 text-ink shadow-[0_8px_30px_rgb(0_0_0/.18)]" data-testid="search-results">
           {found.length > 0 ? (

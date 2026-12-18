@@ -108,7 +108,7 @@ export function otherHolderNote(d: Insights, lang: Lang = "en"): string | null {
     : `${share} of the money (${amount}, ${n}) comes from holders whose name doesn't say what they are. That's why they show as "Other". We don't guess.`;
 }
 
-export interface SpreadLines { middle: string; under500: string; biggest: string }
+export interface SpreadLines { middle: string; under500: string; /** Null when the biggest payment's share is 0 (nothing to say). */ biggest: string | null }
 
 /**
  * Median vs average, small groups, and the biggest single payment, from the optional stats block.
@@ -130,13 +130,13 @@ export function spreadLines(d: Insights, lang: Lang = "en"): SpreadLines | null 
     return {
       middle: `El grupo del medio tiene ${median}. El promedio es ${mean}${pulled ? ", más alto porque unas pocas cantidades grandes lo suben" : ""}.`,
       under500: `${small} de ${of} tienen menos de $500.`,
-      biggest: `El pago más grande es el ${share} de todo el dinero (${label}).`,
+      biggest: st.topPropertyShare > 0 ? `El pago más grande es el ${share} de todo el dinero (${label}).` : null,
     };
   }
   return {
     middle: `The middle group is owed ${median}. The average is ${mean}${pulled ? ", higher because a few big amounts pull it up" : ""}.`,
     under500: `${small} of ${of} are owed under $500.`,
-    biggest: `The biggest single payment is ${share} of all the money (${label}).`,
+    biggest: st.topPropertyShare > 0 ? `The biggest single payment is ${share} of all the money (${label}).` : null,
   };
 }
 

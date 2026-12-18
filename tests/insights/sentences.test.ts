@@ -125,6 +125,12 @@ describe("spreadLines", () => {
     expect(s.biggest).toBe("The biggest single payment is 26% of all the money (accounts payable).");
     expect(spreadLines(sample(), "es")!.under500).toBe("13 grupos de 30 tienen menos de $500.");
   });
+  it("leaves out the biggest-payment line when its share is 0", () => {
+    const d = sample();
+    const zero = { ...d, stats: { ...d.stats!, topPropertyShare: 0 } };
+    expect(spreadLines(zero)!.biggest).toBeNull();
+    expect(spreadLines(zero, "es")!.biggest).toBeNull();
+  });
   it("is null for older files without stats", () => {
     const { stats: _s, ...old } = sample();
     void _s;
