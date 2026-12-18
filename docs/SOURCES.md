@@ -84,3 +84,17 @@ Nothing goes in the UI, the video or the Devpost page unless it is listed here w
 
 ## The event
 - BUILD 4 ALL rules, dates, judging: https://build4all.devpost.com (live page, Nov 24, logged-in browser)
+
+## Added for Global FinTech 2026 (gf4, Dec 17, 2026). Quotes are 15 words or fewer. Read by gf1's research or its helper unless noted.
+- Global FinTech Innovation Challenge 2026, [overview](https://global-fintech-2026.devpost.com/) and [rules](https://global-fintech-2026.devpost.com/rules). Opened Dec 17, 2026 (normal browser tab; a plain fetch gets a 403). Quote: “Technical complexity alone does not determine project quality.” Also: “AI-assisted development is permitted. Participants must disclose significant AI assistance”.
+- Global FinTech, [dates](https://global-fintech-2026.devpost.com/details/dates). Opened Dec 17, 2026. Quote: “Winners Announced December 30 at 12:00PM PST”.
+- State Controller, [Unclaimed Property Law and Regulations PDF, Feb 2026](https://www.sco.ca.gov/files-upd/guide_upd_updlaw.pdf), CCP §1582. Opened Dec 17, 2026. Quote: “not in excess of 10 percent of the recovered property”. Also: “requires the owner to pay a fee or compensation prior to approval of the claim”. (leginfo.legislature.ca.gov blocks robots, so it was not used.)
+- State Controller, [Unclaimed Property brochure](https://www.sco.ca.gov/Files-EO/ucp_brochure.pdf). Opened Dec 17, 2026. Quote: “you may directly claim your property free of charge.”
+- State Controller, [Investigator Handbook](https://www.sco.ca.gov/Files-UPD/guide_investigator_handbook.pdf). Opened Dec 17, 2026. Quote: “Investigators may not represent themselves as employees or representatives of the SCO.” The 10% cap does not apply to county probated estates.
+- State Controller, [NAUPA II codes and dormancy periods PDF](https://www.sco.ca.gov/Files-UPD/upd_naupa_II_codes_dormancy_periods.pdf). Opened Dec 17, 2026. Quote: “the National Association of Unclaimed Property Administrators (NAUPA) standard codes used by California.”
+- FTC, [How to handle unexpected calls about unclaimed funds](https://consumer.ftc.gov/consumer-alerts/2026/03/how-handle-unexpected-calls-about-unclaimed-funds), Mar 30, 2026. Opened Dec 17, 2026 (fetch tool). Quote: “an upfront "processing" fee to release the funds, that's a scam.”
+- Nonprofit Finance Fund, [2025 survey executive summary](https://nff.org/wp-content/uploads/NFF-2025-Survey-Executive-Summary-1.pdf). Opened Dec 17, 2026. Quote: “Over half (52%) of respondents reported having 3 months or less of cash on hand”.
+- NAUPA, [FY2025 report](https://unclaimed.org/wp-content/uploads/NAUPA-FY-25-Report.pdf). Opened Dec 17, 2026. Quote: “4,252,648,747 (July 1, 2024 - June 30, 2025)” (states returned, FY2025).
+- Candid, [very small nonprofits](https://candid.org/blogs/data-insights-very-small-nonprofits-make-up-majority-us-nonprofits/). Opened Dec 17, 2026 (fetch tool). Quote: “nearly 60% of U.S. nonprofits are very small.”
+- Look-alike, [zaydmulani09/ca-unclaimed-nonprofits](https://github.com/zaydmulani09/ca-unclaimed-nonprofits), created Nov 16, 2026, checked with `gh api` Dec 17, 2026. Data and write-up only, no app. Never claim Owed is first.
+- NOT VERIFIED (do not use until opened in a browser): the Controller's fraud-alert page and press releases (403); the National Council of Nonprofits "92% under $1M" and Urban Institute "57%" figures; Oklahoma's finder-fee rule; Texas §74.507.
