@@ -64,4 +64,4 @@ not finance professionals. So the project has to be understood in 3 minutes by a
 
 ## Open items for judging day
 - Re-open the Devpost overview and rules in a browser and compare each quote above (needs a person or a browser tab).
-- Ask the organizer's email (globalinnovationleague@gmail.com is the public contact on the page) NOTHING. We do not contact anyone.
+- Do not contact the organizer. The public contact on the Devpost page is for Vedhanth only.
