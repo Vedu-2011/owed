@@ -258,3 +258,20 @@ Old → new headline (Confirmed, the only tier added into money):
 - Labels: two fresh blind Claude Sonnet reviewers (subagents, no paid API), each given ONLY names, city and ZIP, "same / different / cant_tell, never guess". **Labels are by two blind Claude reviewers, not by a person.**
 - Result: right 100, wrong 0, unsure 0. The two reviewers agreed on 100 of 100 pairs. 95% lower bound on precision 96.3%.
 - Read it plainly: neither reviewer found a wrong match in 100 random Confirmed pairs. Both are AI, they read only names, city and ZIP, and both said "same" for every pair, so this shows no wrong matches were visible from those fields. It cannot show whether they would have caught one. No rule was changed after seeing the result. The file was scored once (`gf-scored.json` marker).
+
+## Insights round 2 — stats block and two new holder kinds (Dec 17, 2026, gf2)
+
+- Schema: `lib/schema/insights.ts` (gf1, commit 929b672) gained an optional `stats` block and the holder kinds `health_plan` and `payments`. Old files still parse.
+- `stats` (pipeline/insights/build.ts), from the same Confirmed, unpaid rows as everything else. A "group" is a nonprofit with cash above $0, the same groups `bySize` counts:
+  `medianGroupCash` (even count: the middle two averaged, to the cent) · `meanGroupCash` = totals.cash / totals.groups to the cent (the schema check recomputes it) ·
+  `groupsUnder500` = the "<100" and "100-499" size rows · `topPropertyShare` = biggest single property / totals.cash (0–1) · `topPropertyTypeLabel` = that property's type, official label.
+  It is left out when no group has readable cash. On the Dec 16 file: median $1,450.00 · mean $8,166.83 · 1 group under $500 · the top property is 38.4% of the headline (Commissions).
+- New keyword rules, whole words only, first match wins. Order is now: bank · insurance · **health_plan** (HEALTH, HEALTHCARE, MEDICAL, DENTAL, HMO, PPO) · payroll_vendor ·
+  **payments** (PAYMENT(S), MERCHANT(S)) · government · other. The words were written down before I looked at the "other" list, they are general words (no company names),
+  and nothing was tuned to land on a number. A name with LIFE and HEALTH is insurance (insurance rule is first); one with PAYROLL and PAYMENTS is payroll_vendor.
+- Before / after on the Dec 16 file (Confirmed $3,977,248.02, 782 properties): "other" holders were **84.7% of the cash and 77.6% of the properties**; now they are **36.7% of the cash ($1,458,560.48) and 65.5% of the properties (512 of 782)**.
+  New rows: health_plan 85 properties / 51 groups / $1,876,680.72 (the one $1.5M property is a health-plan holder, which is most of that) · payments 10 / 8 / $34,266.97. payroll_vendor is still empty.
+- Still in "other", because no general word matches: PayPal, Ford Motor Company, and most retailers and utilities. I did not add their names.
+- Concentration: the health_plan row is 83% one holder and one property. Show property counts next to dollars.
+- `public-data/live/insights.json` was regenerated with `--prev-ids run-dec16/prev-ids.txt --prev-date 2026-12-02`, so `newSince` is unchanged (34 properties / 33 groups / $168,848.71). Only the new kinds, the by-kind rows, topHolders kinds and `stats` differ.
+- Tests: `tests/pipeline/insights/insights.test.ts` (kind rules incl. the order cases and whole-word misses; stats on the invented sample, the under-$500 edge, even-count median, no-cash case), plus the live-data check that the file on disk equals a fresh build.

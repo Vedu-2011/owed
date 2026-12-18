@@ -89,7 +89,7 @@ export async function adaptOklahoma(inputs: readonly string[], output: string, r
   for (const input of inputs) {
     const lines = createInterface({ input: createReadStream(input), crlfDelay: Infinity });
     let header = true;
-    let expected = oklahomaColumns.length;
+    let expected: number = oklahomaColumns.length;
     for await (const line of lines) {
       if (header) {
         header = false;
