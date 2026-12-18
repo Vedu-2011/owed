@@ -30,6 +30,9 @@ export function SiteFooter({ fileDate, irsDate, sample }: FooterProps) {
           <p className="text-[15px] text-paper/85" lang={es ? "es" : undefined}>
             {es ? "Owed es un proyecto estudiantil gratuito. Sin registro, sin costo." : "Owed is a free student project. No sign-up, no fees."}
           </p>
+          <p className="text-[15px] text-paper/85" lang={es ? "es" : undefined} data-testid="learning-footer">
+            {es ? "Solo para aprender y revisar. No es consejo financiero ni legal." : "For learning and checking only. Not financial or legal advice."}
+          </p>
         </div>
         <div className="space-y-2 text-[15px] text-paper/85" lang={es ? "es" : undefined}>
           <h2 className="font-sans text-base font-semibold text-paper">{es ? "De dónde vienen los datos" : "Where the data comes from"}</h2>
@@ -43,6 +46,11 @@ export function SiteFooter({ fileDate, irsDate, sample }: FooterProps) {
           <p>
             <a className={A} href={IRS_FILE}>{es ? "Lista de organizaciones exentas del IRS" : "IRS list of tax-exempt groups"}</a>
             {irs ? (es ? `, archivo del ${irs}.` : `, file of ${irs}.`) : "."}
+          </p>
+          <p>
+            <a className={A} href={es ? "/es/research" : "/research"} data-testid="footer-research">
+              {es ? "Para investigadores: datos, método y descargas" : "For researchers: data, method and downloads"}
+            </a>
           </p>
         </div>
       </div>

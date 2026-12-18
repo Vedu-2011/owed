@@ -253,6 +253,7 @@ export function MethodPage({
       <Bench t={t} bench={bench} fresh={fresh} streetFold={streetFold} />
       <List id="limits" title={t.limitsHeading} items={t.limits} />
       <CreditsList t={t} credits={credits} />
+      <Link href={t.researchLink.href} className={LINK} data-testid="research-link">{t.researchLink.label}</Link>
       <Link href={t.claimLink.href} className={LINK}>{t.claimLink.label}</Link>
       {lang === "es" ? <p className="font-semibold" data-testid="safety-line-es">{t.safetyLine}</p> : null}
     </div>

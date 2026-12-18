@@ -297,3 +297,21 @@ Caveat that stays: both reviewers are Claude and read only names, city and ZIP; 
 - **Not done / for the next round:** no Oklahoma pages or map (gf1: `/ok`), no Oklahoma sentence in the Devpost docs (gf4), and the next State file will need a new draw (this check covers the Oct 29 file only).
 - Tests: `tests/pipeline/oklahoma/` (adapter, state parameter, and the live-file checks: sums, people on every row, Confirmed totals agree across index / insights / org files to the cent, California files unchanged).
 
+
+### Method page facts for the Dec 16 run (gf1, Dec 17 2026)
+
+`components/method/facts.ts` now shows the Dec 16 State file and the Dec 7 IRS list. Each line below is copied from
+`~/Hackathons/_data/owed/gf/gf2/run-dec16/` (`codex-b/controller-summary.json` for row counts; the saved HTTP headers
+for dates; `stat` for bytes; `wc -l` minus the header for IRS rows). tests/method checks that the page's numbers appear here.
+
+- State file date: December 16, 2026 (ZIP `last-modified: Wed, 16 Dec 2026 10:09:54 GMT`)
+- State file downloaded: December 17, 2026 (response `date: Thu, 17 Dec 2026 18:00:01 GMT`)
+- State ZIP bytes: 168,938,775 (SHA-256 `32ae4a930e87fdcc57ff230a527eecd5dba864ecd828212bc580be2986b9fac1`)
+- Owner rows: 3,938,391 (`rows`)
+- Unique properties: 3,397,770 (`uniqueProperties`)
+- Organization-looking rows: 287,207 (`organizationRows`)
+- Properties with an organization-looking row: 285,891 (`propertiesWithOrganization`)
+- IRS list posted: December 7, 2026 (`last-modified: Mon, 07 Dec 2026 05:12:07 GMT`)
+- IRS list downloaded: December 17, 2026 (response `date: Fri, 18 Dec 2026 01:48:18 GMT`, which is Dec 17, 5:48 PM Pacific)
+- IRS file bytes: 35,547,799
+- IRS rows: 205,183

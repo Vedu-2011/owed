@@ -36,6 +36,8 @@ export interface HomeStrings {
   heroSub: { live: (date: string) => string; practice: (date: string) => string };
   findTitle: string;
   findHint: string;
+  /** Shown under a typed name while the list is still loading (or failed to load). */
+  findLoading: string;
   resultsCount: (n: number) => string;
   noResults: (q: string) => string;
   noResultsHelp: string;
@@ -88,6 +90,8 @@ export interface HomeStrings {
   methodLink: string;
   insightsLink: string;
   insightsHref: string;
+  researchLink: string;
+  researchHref: string;
   claimTitle: string;
   claimBody: string;
   claimButton: string;
@@ -135,6 +139,7 @@ export const HOME_EN: HomeStrings = {
   },
   findTitle: "Find your group",
   findHint: "Type a group name or a town. Pick a result to see the proof.",
+  findLoading: "Loading the list… or press Search to look it up.",
   resultsCount: (n) => `${groupsEn(n)} found`,
   noResults: (q) => `No group named “${q}” is on our list.`,
   noResultsHelp: "We only list matches we are sure about. Search the State's own list too.",
@@ -194,6 +199,8 @@ export const HOME_EN: HomeStrings = {
   methodLink: "Read the method",
   insightsLink: "See where nonprofit money gets lost",
   insightsHref: "/insights",
+  researchLink: "For researchers: get the data and the accuracy checks",
+  researchHref: "/research",
   claimTitle: "Is one of these your group?",
   claimBody: "You claim on the State's own site, and it is free. We show you the 3 steps and what papers to have ready.",
   claimButton: "See the 3 steps to claim",
@@ -238,6 +245,7 @@ export const HOME_ES: HomeStrings = {
   },
   findTitle: "Busque su grupo",
   findHint: "Escriba el nombre de un grupo o una ciudad. Elija un resultado para ver la prueba.",
+  findLoading: "Cargando la lista… o pulse Buscar para buscarlo.",
   resultsCount: (n) => `${groupsEs(n)} encontrados`,
   noResults: (q) => `Ningún grupo llamado “${q}” está en nuestra lista.`,
   noResultsHelp: "Solo mostramos coincidencias de las que estamos seguros. Busque también en la lista del Estado.",
@@ -297,6 +305,8 @@ export const HOME_ES: HomeStrings = {
   methodLink: "Lea el método",
   insightsLink: "Vea dónde se pierde el dinero de las organizaciones",
   insightsHref: "/es/insights",
+  researchLink: "Para investigadores: los datos y las revisiones de precisión",
+  researchHref: "/es/research",
   claimTitle: "¿Es uno de estos su grupo?",
   claimBody: "Usted reclama en el sitio del Estado, y es gratis. Le mostramos los 3 pasos y qué papeles tener listos.",
   claimButton: "Vea los 3 pasos para reclamar",

@@ -1,0 +1,3 @@
+- Chen, X., Kuenzi, K., Evans, L., and Stewart, A. (2025). True Grit: Exploring Nonprofit Sector Resilience Following Economic Recessions. *Nonprofit Policy Forum* 16(4), 573–601.
+- Matveyev, E., and Zeume, S. (2026). Financing Nonprofits. MIT Sloan Working Paper 7409-25.
+- Wilson and Slagle (2018). Hidden treasure: a study of unclaimed property management by state government. *Journal of Public Budgeting, Accounting & Financial Management* 30(1), 3–15.

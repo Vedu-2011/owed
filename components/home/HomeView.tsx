@@ -1,5 +1,6 @@
 // The home page, English and Spanish. Every number is added up by code from the published files.
 import { Suspense } from "react";
+import { HeroSafetyLine, SafetyBand, StartHere } from "@/components/home/FrontDoor";
 import { HeroSearch } from "@/components/home/HeroSearch";
 import { HomeMap, type MapCounty } from "@/components/home/HomeMap";
 import { MoneyNearYou } from "@/components/home/MoneyNearYou";
@@ -14,7 +15,8 @@ import { SampleNote } from "@/components/sample-note";
 import { DATA_SOURCE, readAllOrgs, readIndex } from "@/lib/ui/data";
 import { biggestStandsOut, countyTotals, findPool, groupRows, kindTotals, shareFacts, topGroups } from "@/lib/ui/home-data";
 import { homeLines } from "@/lib/ui/home-lines";
-import { nearRows, type NearData } from "@/lib/ui/near-you";
+import { type NearData } from "@/lib/ui/near-you";
+import { nearData } from "@/lib/ui/home-rows";
 import { HOME_STRINGS, type HomeStrings } from "@/lib/ui/home-strings";
 import { formatDate, formatDollars, homeFacts } from "@/lib/ui/money";
 import {
@@ -22,6 +24,8 @@ import {
   smallFirstPicks, smallGroupPicks,
 } from "@/lib/ui/small-groups";
 import { readStats } from "@/lib/ui/stats";
+import { FRONT_DOOR } from "@/lib/ui/front-door-strings";
+import { maxFinderFee } from "@/lib/check/rules";
 import { UI_STRINGS, type Lang } from "@/lib/ui/strings";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
@@ -38,6 +42,7 @@ const LINK = "font-semibold text-money underline underline-offset-4 focus-visibl
 export function HomeView({ searchParams, lang }: { searchParams: SearchParams; lang: Lang }) {
   const t = UI_STRINGS[lang];
   const h = HOME_STRINGS[lang];
+  const f = FRONT_DOOR[lang];
   const index = readIndex();
   const results = readAllOrgs();
   const facts = homeFacts(results);
@@ -45,7 +50,6 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
   const share = shareFacts(results);
   const stats = readStats();
   const fileDate = formatDate(index.fileDate, lang);
-  const rows = groupRows(results);
   const topLists: TopLists = {
     biggest: topGroups(results, TOP_GROUPS),
     records: mostRecords(results, TOP_GROUPS),
@@ -63,13 +67,8 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
   const { counties, noCounty } = countyTotals(results);
   const places = readPlaces().places;
   const countyHrefs = new Set(places.filter((p) => p.kind === "county").map((p) => p.slug));
-  const near: NearData = {
-    rows: nearRows(results),
-    towns: places.filter((p) => p.kind === "town").map((p) => ({ name: p.name, county: p.county })),
-    counties: places.filter((p) => p.kind === "county").map((p) => p.name),
-  };
   const placeSlugs = places.map((p) => p.slug);
-  const nearProps = { data: near, lang, orgBase: t.orgBase, action: t.home, placeSlugs };
+  const nearProps = { lang, orgBase: t.orgBase, action: t.home, placeSlugs };
   const searchProps = {
     lang, orgBase: t.orgBase, action: t.home, label: h.findTitle, placeholder: t.searchPlaceholder, button: t.searchButton,
   };
@@ -89,6 +88,7 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
                 {h.heroLead(facts.headline.orgCount.toLocaleString("en-US"))}
               </span>
             </h1>
+            <HeroSafetyLine f={f} checkHref={f.cards[0].href} />
             {kindWords.length > 0 || half !== null ? (
               <p className="max-w-xl text-xl text-paper" data-testid="hero-kinds">
                 {kindWords.length > 0 ? h.heroKinds(kindWords, otherKinds) : null} {half !== null ? <span data-testid="half-line">{h.halfBelow(formatDollars(half))}</span> : null}
@@ -109,20 +109,40 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
             </div>
             {stats?.scale ? <ScaleLine scale={stats.scale} lang={lang} /> : null}
             <nav aria-label={h.helpLabel} className="flex flex-wrap gap-x-6 gap-y-1" data-testid="help-links">
+              <a href="#start-here" className={HERO_LINK}>{f.cards[2].title}</a>
               <a href="#near-you" className={HERO_LINK}>{h.helpNear}</a>
               {firstSmall.length > 0 ? <a href="#small-first" className={HERO_LINK}>{h.helpTell}</a> : null}
             </nav>
           </div>
           <div className="min-w-0 space-y-8">
             <Suspense fallback={<HeroSearch rows={[]} defaultQuery="" {...searchProps} />}>
-              {searchParams.then((sp) => <HeroSearch rows={rows} defaultQuery={firstString(sp.q)} {...searchProps} />)}
+              {searchParams.then((sp) => {
+                // Only a ?q= link gets the rows in the HTML (so it works without JavaScript); others fetch them once.
+                const q = firstString(sp.q);
+                return <HeroSearch rows={q.trim() ? groupRows(results) : []} defaultQuery={q} {...searchProps} />;
+              })}
             </Suspense>
             <Suspense fallback={<MoneyNearYou {...nearProps} data={NO_NEAR_DATA} defaultQuery="" />}>
-              {searchParams.then((sp) => <MoneyNearYou {...nearProps} defaultQuery={firstString(sp.near)} />)}
+              {searchParams.then((sp) => {
+                const q = firstString(sp.near);
+                return <MoneyNearYou {...nearProps} data={q.trim() ? nearData(results, places) : NO_NEAR_DATA} defaultQuery={q} />;
+              })}
             </Suspense>
           </div>
         </div>
       </section>
+
+      <div className="bleed bg-amber-tint/60 py-14">
+        <SafetyBand
+          f={f}
+          total={formatDollars(facts.headline.dollars)}
+          groups={h.kindGroups(facts.headline.orgCount)}
+          fee={formatDollars(maxFinderFee(facts.headline.dollars))}
+          safety={t.safetyLine}
+        />
+      </div>
+
+      <div className="bleed bg-white py-14"><StartHere f={f} /></div>
 
       {stats ? (
         <div className="bleed bg-paper py-14">
@@ -163,7 +183,10 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
       <section aria-labelledby="kind-title" className="bleed space-y-8 bg-green-tint py-14">
         <SectionTitle id="kind-title" title={h.kindTitle} sub={h.kindSub} />
         <div className="max-w-3xl"><KindBars kinds={kindTotals(results)} h={h} /></div>
-        <a href={h.insightsHref} className={`inline-flex min-h-12 items-center text-lg ${LINK}`} data-testid="insights-link">{h.insightsLink}</a>
+        <p className="flex flex-wrap gap-x-8">
+          <a href={h.insightsHref} className={`inline-flex min-h-12 items-center text-lg ${LINK}`} data-testid="insights-link">{h.insightsLink}</a>
+          <a href={h.researchHref} className={`inline-flex min-h-12 items-center text-lg ${LINK}`} data-testid="research-link">{h.researchLink}</a>
+        </p>
       </section>
 
       <div className="bleed bg-paper py-14"><HowSteps h={h} /></div>

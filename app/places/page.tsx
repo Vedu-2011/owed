@@ -22,9 +22,9 @@ export default function PlacesPage() {
           California counties, from the State Controller&apos;s file dated {formatDate(fileDate)}. Darker counties hold more.
         </p>
         {leftOut.groups > 0 ? (
-          <p className="max-w-prose text-lg">
-            Left out: {leftOut.groups} {leftOut.groups === 1 ? "group" : "groups"} with {formatDollars(leftOut.dollars)} have no county on file, so they are
-            not on the map or in the table. They are still counted on the home page.
+          <p className="max-w-prose text-lg" data-testid="places-no-county">
+            Why this is less than the home page total: {leftOut.groups} {leftOut.groups === 1 ? "group" : "groups"} with {formatDollars(leftOut.dollars)} have
+            no county on their IRS record, so they are not on the map or in the table. They are still counted on the home page.
           </p>
         ) : null}
         <p className="max-w-prose text-lg">Owed is not the State. Claiming is free on the State Controller&apos;s site. Never pay anyone to claim.</p>
