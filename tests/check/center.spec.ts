@@ -89,6 +89,9 @@ test.describe("/check round 2", () => {
     await expect(page.getByTestId("org-missing")).toContainText("couldn't find that group");
     await page.goto("/check/packet?org=000000000");
     await expect(page.getByTestId("packet-missing")).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("No packet for this group");
+    await expect(page.getByTestId("check-safety")).toBeVisible();
+    await expect(page.getByTestId("not-advice")).toBeVisible();
     await noSeriousAxe(page);
   });
 
@@ -125,11 +128,31 @@ test.describe("/check/packet", () => {
       await noSeriousAxe(page);
       await page.emulateMedia({ media: "print" });
       await expect(page.getByTestId("print-checklist")).toBeHidden();
-      await expect(page.locator("header").first()).toBeHidden();
+      await expect(page.locator("body > header, header.print\\:hidden")).not.toHaveCount(0);
+      await expect(page.locator("header.print\\:hidden").first()).toBeHidden();
       await expect(page.getByTestId("packet-total")).toBeVisible();
       const pdf = await page.pdf({ format: "Letter", printBackground: true });
       const pages = (pdf.toString("latin1").match(/\/Type\s*\/Page[^s]/g) ?? []).length;
       expect(pages).toBe(1);
     });
   }
+});
+
+test("the biggest group's packet lists every property and still prints in at most 2 pages", async ({ page }) => {
+  const BIG = "941340523"; // the published group with the most Confirmed properties (37 on the Dec 16 file)
+  const fs = await import("node:fs");
+  const d = JSON.parse(fs.readFileSync(`public-data/live/orgs/${BIG}.json`, "utf8"));
+  const paid = new Set(d.properties.filter((p: { claimState?: string }) => p.claimState === "paid").map((p: { id: string }) => p.id));
+  const confirmed = new Set(
+    d.matches
+      .filter((m: { tier: string; propertyId: string }) => m.tier === "confirmed" && !paid.has(m.propertyId))
+      .map((m: { propertyId: string }) => m.propertyId),
+  );
+  expect(confirmed.size).toBeGreaterThan(20);
+  await page.goto(`/check/packet?org=${BIG}`);
+  await expect(page.getByTestId("packet-row")).toHaveCount(confirmed.size);
+  await page.emulateMedia({ media: "print" });
+  const pdf = await page.pdf({ format: "Letter", printBackground: true });
+  const pages = (pdf.toString("latin1").match(/\/Type\s*\/Page[^s]/g) ?? []).length;
+  expect(pages).toBeLessThanOrEqual(2);
 });

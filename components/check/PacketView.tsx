@@ -88,7 +88,7 @@ function Papers({ p, lang }: { p: PacketWords; lang: Lang }) {
 function Missing({ p, lang, title, body }: { p: PacketWords; lang: Lang; title: string; body: string }) {
   return (
     <section className={`${CARD} flex flex-col gap-3`} data-testid="packet-missing">
-      <h2 className="text-2xl font-semibold">{title}</h2>
+      <h1 className="font-heading text-[30px] leading-tight sm:text-4xl">{title}</h1>
       <p>{body}</p>
       <a href={lang === "es" ? "/es" : "/"} className={`${LINK} self-start`}>{p.missingLink}</a>
     </section>
@@ -100,7 +100,7 @@ async function Packet({ searchParams, lang }: { searchParams: Promise<SearchPara
   const id = cleanOrgId((await searchParams).org);
   const o = orgCash(id);
   if (!id || !o) return <Missing p={p} lang={lang} title={p.missingHeading} body={p.missingBody} />;
-  if (o.confirmedCents <= 0 && o.rows.length === 0) return <Missing p={p} lang={lang} title={o.name} body={p.noMoneyBody} />;
+  if (o.confirmedCents <= 0) return <Missing p={p} lang={lang} title={o.name} body={p.noMoneyBody} />;
   const w = wordsFor(lang);
   return (
     <article className="flex flex-col gap-6 print:gap-2" data-testid="packet" data-org={id}>
@@ -113,10 +113,6 @@ async function Packet({ searchParams, lang }: { searchParams: Promise<SearchPara
       <MoneyTable o={o} p={p} lang={lang} />
       <Steps p={p} lang={lang} />
       <Papers p={p} lang={lang} />
-      <section className="flex flex-col gap-1 print:text-[10pt]">
-        <p className="font-semibold" data-testid="check-safety">{w.safety}</p>
-        <p className="font-semibold" data-testid="not-advice">{w.notAdvice}</p>
-      </section>
       <div className="flex flex-col gap-3 print:hidden">
         <PrintButton label={p.printLabel} hint={p.printHint} />
         <a href={`${w.checkHref}?org=${encodeURIComponent(id)}`} className={`${LINK} self-start ${FOCUS}`}>{p.backToCheck}</a>
@@ -133,6 +129,11 @@ export function PacketView({ searchParams, lang }: { searchParams: Promise<Searc
       <Suspense fallback={<p className="text-quiet">…</p>}>
         <Packet searchParams={searchParams} lang={lang} />
       </Suspense>
+      {/* Shown on every state of this page (packet, unknown group, no money, loading). */}
+      <section className="flex flex-col gap-1 print:text-[10pt]">
+        <p className="font-semibold" data-testid="check-safety">{wordsFor(lang).safety}</p>
+        <p className="font-semibold" data-testid="not-advice">{wordsFor(lang).notAdvice}</p>
+      </section>
     </div>
   );
 }
