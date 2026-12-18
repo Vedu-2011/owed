@@ -99,4 +99,6 @@ Owed was built Dec 5–12, 2026 for BUILD 4 ALL and improved for the Global FinT
 - California State Controller. Download Unclaimed Property Records; Unclaimed Property Law and Regulations (Feb 2026), CCP §1582; Investigator Handbook. https://www.sco.ca.gov
 - Internal Revenue Service. Exempt Organizations Business Master File Extract. https://www.irs.gov
 - Patch. "CA Has $15B In Unclaimed Property: How To Get What You're Owed." Mar 2026.
-- (more references are added after the research-hooks step)
+- Chen, X., Kuenzi, K., Evans, L., and Stewart, A. (2025). True Grit: Exploring Nonprofit Sector Resilience Following Economic Recessions. *Nonprofit Policy Forum* 16(4), 573–601.
+- Matveyev, E., and Zeume, S. (2026). Financing Nonprofits. MIT Sloan Working Paper 7409-25.
+- Wilson and Slagle (2018). Hidden treasure: a study of unclaimed property management by state government. *Journal of Public Budgeting, Accounting & Financial Management* 30(1), 3–15.
