@@ -1,0 +1,145 @@
+// Fills docs/gf/DEVPOST.template.md from the data files and writes docs/gf/DEVPOST.md + docs/gf/DEVPOST-PASTE.md.
+// Run: node docs/gf/fill.ts          (Node 22+ strips the types itself)
+// Every {{name}} in the template must have a value; a missing one stops the run. No number is typed in the template.
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const read = (p: string) => readFileSync(path.join(ROOT, p), "utf8");
+const json = (p: string) => JSON.parse(read(p));
+
+const usd = (n: number) => `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+const int = (n: number) => n.toLocaleString("en-US");
+const pct1 = (n: number) => `${(n * 100).toFixed(1)}%`;
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const day = (iso: string) => {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${MONTHS[m - 1]} ${d}, ${y}`;
+};
+function walk(dir: string): string[] {
+  const full = path.join(ROOT, dir);
+  if (!existsSync(full)) return [];
+  return readdirSync(full, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : /\.tsx?$/.test(e.name) ? [path.join(dir, e.name)] : []));
+}
+const must = <T>(v: T | null | undefined, what: string): T => {
+  if (v === null || v === undefined || Number.isNaN(v)) throw new Error(`Cannot find ${what}`);
+  return v;
+};
+
+export function buildValues(): Record<string, string> {
+  const index = json("public-data/live/index.json");
+  const ins = json("public-data/live/insights.json");
+  const pipe = json("public-data/live/pipeline.json");
+  const bench = json("bench/results.json");
+  const facts = json("docs/gf/run-facts.json");
+  const notes = read("docs/DATA-NOTES.md");
+  const sources = read("docs/SOURCES.md");
+
+  // Money in cents from here on, so the 10% cap never rounds up.
+  const cents = (d: number) => Math.round(d * 100);
+  const amounts: number[] = index.orgs.filter((o: any) => o.totalConfirmed > 0).map((o: any) => o.totalConfirmed).sort((a: number, b: number) => a - b);
+  const median = amounts.length % 2 ? amounts[(amounts.length - 1) / 2] : (amounts[amounts.length / 2 - 1] + amounts[amounts.length / 2]) / 2;
+
+  const total: number = ins.totals.cash;
+  const topType = ins.byPropertyType.reduce((a: any, b: any) => (b.cash > a.cash ? b : a));
+  if (topType.properties !== 1) throw new Error("Top payment type is no longer one single payment; reword the template.");
+  const other = ins.byHolderKind.find((k: any) => k.kind === "other");
+
+  const example = json("public-data/live/orgs/770039617.json");
+  const exCents = cents(example.totalConfirmed);
+  const capCents = Math.floor(exCents / 10);
+
+  const acc = must(notes.match(/Result: right (\d+), wrong (\d+), unsure (\d+)\./), "fresh accuracy result in DATA-NOTES.md");
+  const low = must(notes.match(/95% lower bound on precision (\d+\.\d)%/)?.[1], "95% lower bound in DATA-NOTES.md");
+  const nff = must(sources.match(/Over half \((\d+%)\) of respondents/)?.[1], "NFF 52% quote in SOURCES.md");
+
+  // The group page only gets this sentence if a group-page file really uses the SavingsLine.
+  const groupFiles = [...walk("app/org"), ...walk("components").filter((f) => /components\/(org|group)/i.test(f))];
+  const savingsSentence = groupFiles.some((f) => /SavingsLine/.test(read(f))) ? "Each group page also shows the most a finder could take from that group." : "";
+  const old = bench.previous;
+  const fresh = bench.fresh.confirmed;
+  return {
+    "totals.confirmed.cents": usd(index.totals.confirmed.dollars).slice(1),
+    "totals.confirmed.orgsWithCash": int(index.totals.confirmed.orgsWithCash),
+    "totals.confirmed.properties": int(index.totals.confirmed.properties),
+    fileDate: day(ins.fileDate),
+    irsDate: day(ins.irsDate),
+    halfBelow: usd(median).replace(".00", ""),
+    "nff.share": nff,
+    "topType.label": topType.label,
+    "topType.share": pct1(topType.cash / total),
+    "topProperty.dollars": usd(topType.cash),
+    "topProperty.share": pct1(topType.cash / total),
+    "holderOther.share": pct1(other.cash / total),
+    "example.cash": usd(exCents / 100),
+    "example.cap": usd(capCents / 100),
+    "example.keep": usd((exCents - capCents) / 100),
+    savingsSentence,
+    "newSince.groups": int(ins.newSince.newGroups),
+    "newSince.cash": usd(ins.newSince.newCash),
+    "newSince.prev": day(ins.newSince.prevFileDate).replace(/, \d+$/, ""),
+    "acc.pairs": String(Number(acc[1]) + Number(acc[2]) + Number(acc[3])),
+    "acc.right": acc[1],
+    "acc.wrong": acc[2],
+    "acc.low": `${low}%`,
+    stateRows: int(pipe.stateRows),
+    irsOrgs: int(pipe.irsGroups),
+    pairs: int(pipe.pairsScored),
+    heldBack: int(pipe.heldBack.groups),
+    tests: int(facts.testsPassed),
+    feeCeiling: usd(ins.finderFee.maxFeesAvoided),
+    "old.right": String(old.confirmedRight),
+    "old.shown": String(old.confirmedShown),
+    "old.low": `${old.context.rangeLow}%`,
+    "old.high": `${old.context.rangeHigh}%`,
+    "fresh.right": String(fresh.right),
+    "fresh.wrong": String(fresh.different),
+    "fresh.unsure": String(fresh.cantTell),
+    "fresh.low": `${fresh.rangeLow}%`,
+    "fresh.high": `${fresh.rangeHigh}%`,
+  };
+}
+
+export function render(template: string, values: Record<string, string>): string {
+  const out = template.replace(/\{\{([^}]+)\}\}/g, (_m, key: string) => {
+    const v = values[key.trim()];
+    if (v === undefined) throw new Error(`No value for {{${key}}}`);
+    return v;
+  });
+  if (out.includes("{{")) throw new Error("A placeholder is left over");
+  return out;
+}
+
+const STAMP = "Filled from public-data/live/*.json, bench/results.json, docs/DATA-NOTES.md and docs/SOURCES.md by `node docs/gf/fill.ts`. Do not edit by hand: edit docs/gf/DEVPOST.template.md and re-run. `npx vitest run tests/docs` checks it.";
+
+export function buildDevpost(): string {
+  const body = render(read("docs/gf/DEVPOST.template.md"), buildValues());
+  return `# DEVPOST — Owed for Global FinTech Innovation Challenge 2026 (filled)\n\n${STAMP}\n\n${body}`;
+}
+
+export function buildPaste(): string {
+  const body = render(read("docs/gf/DEVPOST.template.md"), buildValues());
+  const field = (name: string) => {
+    const m = body.match(new RegExp(`## ${name}[^\\n]*\\n([\\s\\S]*?)(?=\\n## |$)`));
+    return must(m?.[1], `section ${name}`).trim();
+  };
+  const about = must(body.match(/-----\n([\s\S]*?)\n-----/)?.[1], "about text");
+  const tagline = field("Tagline").split("\n")[0];
+  const links = field("Try-it links");
+  return `# DEVPOST-PASTE — Owed for Global FinTech: paste each block into its Devpost field\n\n${STAMP}\n<ANGLE BRACKETS> are filled in at submit.\n\n` +
+    `## Field: Project name\n${field("Project name")}\n\n` +
+    `## Field: Tagline (60 characters or less)\n${tagline}\n\n` +
+    `## Field: About the project (paste everything between the two lines; ${about.length} characters)\n-----\n${about}\n-----\n\n` +
+    `## Field: Built with (tags, comma separated)\n${field("Built with")}\n\n` +
+    `## Field: Try-it links\n${links}\n\n` +
+    `## Field: Prize picks\n${field("Prize picks")}\n\n` +
+    `## Field: Image gallery\nFiles and captions: docs/gf/GALLERY-GF.md (files in docs/gf/gallery/).\n\n` +
+    `## Field: AI disclosure (if the form has a box)\nClaude Code (Anthropic) wrote the code from my plans; Claude chat helped me plan; two blind Claude reviewers labeled name pairs in the accuracy checks (not a person). No AI in the matcher, the money math or the offer checker; the site makes no AI call.\n`;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  writeFileSync(path.join(ROOT, "docs/gf/DEVPOST.md"), buildDevpost());
+  writeFileSync(path.join(ROOT, "docs/gf/DEVPOST-PASTE.md"), buildPaste());
+  console.log("wrote docs/gf/DEVPOST.md and docs/gf/DEVPOST-PASTE.md");
+}

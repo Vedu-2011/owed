@@ -1,5 +1,7 @@
 # GALLERY — 11 screenshots for the Devpost page
 
+> **Written for BUILD 4 ALL. Screenshots and the numbers in these captions are from the Dec 2 file (taken Dec 11) and were NOT retaken.** Dec 16 numbers: $3,977,248.02 for 487 groups, half under $1,450 (public-data/live/index.json, Dec 17). The Global FinTech shots are in docs/gf/gallery/ with captions in docs/gf/GALLERY-GF.md.
+
 Written Dec 10, 2026. Retaken Dec 10 on the final data (see the bottom); saved to docs/gallery/devpost/.
 Phone shots at 375 px wide, desktop shots at 1440 px. PNG. No real person's name, email or phone in any shot; if a
 group page shows one, pick another group. Use the same demo group in shots 2–4 and 8.

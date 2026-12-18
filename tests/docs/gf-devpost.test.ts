@@ -1,0 +1,72 @@
+// Checks the Global FinTech Devpost text: filled from the data files, no placeholder left, every dollar figure traced,
+// AI disclosure on the first screen, "not a person" next to the accuracy figures, paste file under the limit.
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { buildDevpost, buildPaste, buildValues } from "../../docs/gf/fill";
+
+const ROOT = process.cwd();
+const read = (p: string) => readFileSync(path.join(ROOT, p), "utf8");
+const body = (t: string) => t.slice(t.indexOf("-----\n") + 6, t.lastIndexOf("\n-----"));
+
+describe("docs/gf/DEVPOST.md", () => {
+  const filled = buildDevpost();
+  const text = body(filled);
+  it("is exactly what the fill script makes from the template and the data files (re-run: node docs/gf/fill.ts)", () => {
+    expect(read("docs/gf/DEVPOST.md")).toBe(filled);
+    expect(read("docs/gf/DEVPOST-PASTE.md")).toBe(buildPaste());
+  });
+  it("has no placeholder or typed-in marker left", () => {
+    expect(filled).not.toMatch(/\{\{|\}\}|\[IF |\[PAGE/);
+  });
+  it("headline numbers equal the live index to the cent", () => {
+    const idx = JSON.parse(read("public-data/live/index.json"));
+    expect(text).toContain(`$${Number(idx.totals.confirmed.cents).toLocaleString("en-US", { minimumFractionDigits: 2 })}`);
+    expect(text).toContain(`**${idx.totals.confirmed.orgsWithCash}**`);
+  });
+  it("every dollar figure is one the fill script computed from a data file", () => {
+    const vals = buildValues();
+    const known = new Set([...(Object.values(vals).join(" ").match(/\$[\d,]+(?:\.\d+)?/g) ?? []), `$${vals["totals.confirmed.cents"]}`]);
+    const stray = (text.match(/\$[\d,]+(?:\.\d+)?/g) ?? []).filter((d) => !known.has(d));
+    expect(stray).toEqual([]);
+  });
+  it("puts Before / Built for this competition and the AI line on the first screen", () => {
+    const first = text.slice(0, 900);
+    expect(first).toContain("**Before this competition:**");
+    expect(first).toContain("**Built for this competition");
+    expect(first).toMatch(/\*\*AI:\*\*/);
+  });
+  it("says 'two AI reviewers, not a person' with a range next to every accuracy figure", () => {
+    expect(text).toMatch(/Two AI reviewers \(not a person\)/);
+    expect(text).toMatch(/95% range \d+\.\d%–100%/);
+    expect(text).toMatch(/range \d+\.\d%–\d+\.\d%/);
+  });
+  it("mentions the public look-alike honestly and never claims 'first'", () => {
+    expect(text).toContain("Owed is not the first");
+    expect(text).not.toMatch(/the first (tool|app|checker)/i);
+  });
+  it("keeps the safety lines and the finder-ceiling wording", () => {
+    expect(text).toContain("Not financial or legal advice");
+    expect(text).toContain("Never pay anyone to claim");
+    expect(text).toMatch(/Up to \$[\d,.]+ in fees" is a ceiling/);
+  });
+  it("has no email or phone number", () => {
+    expect(text).not.toMatch(/@|\b\d{3}[-. ]\d{3}[-. ]\d{4}\b/);
+  });
+});
+
+describe("docs/gf/DEVPOST-PASTE.md", () => {
+  const paste = read("docs/gf/DEVPOST-PASTE.md");
+  it("has the Devpost fields and a tagline of 60 characters or fewer", () => {
+    for (const f of ["Project name", "Tagline", "About the project", "Built with", "Try-it links", "Prize picks", "Image gallery"]) {
+      expect(paste).toContain(`## Field: ${f}`);
+    }
+    const tag = paste.match(/## Field: Tagline[^\n]*\n(.+)\n/)?.[1] ?? "";
+    expect(tag.length).toBeGreaterThan(0);
+    expect(tag.length).toBeLessThanOrEqual(60);
+  });
+  it("keeps the About text under 13,000 characters and free of html comments", () => {
+    expect(body(paste).length).toBeLessThan(13000);
+    expect(paste).not.toContain("<!--");
+  });
+});

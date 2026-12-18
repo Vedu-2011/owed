@@ -23,22 +23,47 @@ https://devpost.com/software/owed-j7934s. The main branch at the start of this e
 
 ## Built for this competition (from Dec 17, 2026)
 Everything in the git history of the `gf` branch after Thu Dec 17, 2026, 5:30 PM PT counts as new work for this event.
-How to list it (the final job re-runs this and replaces the list below):
+What really shipped, from `git log gf --since="2026-12-17 17:30 -0800" --no-merges` (refreshed Dec 17, 2026, by the story lane):
 
-```
-cd ~/Hackathons/_worktrees/owed-gf--d
-git log gf --since="2026-12-17 17:30 -0800" --no-merges --pretty='- %h %s'
-git diff --stat d6a5eed..gf
-```
+- **Where nonprofit money gets lost** page (`/insights`, `/es/insights`): Confirmed dollars by kind of property, by kind of holder, the biggest holders, claim sizes, tips for treasurers.
+- **Is this offer fair?** checker (`/check`, `/es/check`): fee percent or dollars, up-front fee, bank-login request and other signs, checked against California's 10% cap (Code of Civil Procedure section 1582), with sources and a "what you keep" box. Plain rules, no AI.
+- **SavingsLine** component (the most a finder could take, with a link to `/check`). Not on the group page yet on `gf` at the time of writing.
+- **Fresh data**: the State's Dec 16 file (Confirmed $3,977,248.02 for 487 groups) with a "new since Dec 2" count done by code (33 groups).
+- **A new accuracy check**: 100 newly matched pairs, labeled by two AI reviewers (not a person).
+- **Tests** for all of the above, including Playwright and axe checks on the new pages.
+- **Story files**: this disclosure, the Devpost text filled from the data files by `docs/gf/fill.ts`, the 2:30 video script, the gallery, two rounds of mock judges.
+- Not built: a second state. Only California.
 
-Planned list (placeholder, from docs/gf plan; the final job replaces it with what really shipped):
-- [ ] **Where nonprofit money gets lost** page: Confirmed dollars by kind of property, by kind of holder, the biggest holders, claim sizes, and a "how to stop this" list for treasurers.
-- [ ] **Is this offer fair?** checker: fee percent, upfront fee, bank-login request and other signs checked against California's 10% cap (Code of Civil Procedure §1582), plus a "what you keep" calculator. Plain rules, no AI.
-- [ ] **Fresh data**: the State's Dec 16 file and the newer IRS file, with a "new since Dec 2" count done by code.
-- [ ] A new accuracy check on newly matched pairs.
-- [ ] Spanish for the new pages.
-- [ ] (Only if it ships) a second state.
-- [ ] Story files: this disclosure, the Devpost text, a 2:30 video script.
+Every commit (newest first):
+
+- 929b672 feat: insights schema round 2 — optional stats, health_plan + payments holder kinds, sample + contract tests
+- a9c166c feat: pipeline.json for the Dec 16 run (from-scratch second run: 0 rows differ)
+- b3dd873 test: holder merge test now checks topHolders; DATA-NOTES wording
+- c475c50 docs: DATA-NOTES for the Dec 16 file run and the fresh 100-pair check
+- 6cda5c9 feat: publish Dec 16 State file (Confirmed $3,977,248.02, 487 groups) with insights.json and newSince
+- 2d85c6f feat: fresh-file support: env dates, OWED_PUBLISH_REPO, fresh accuracy scripts
+- 6f24d85 fix: review findings — Spanish decimal comma, $/% read from the fee text, exact-10% cents match the cap, 'a bit more than 10%', honest ok verdict, drop unsourced SSN sentence
+- 4eeeb77 test: Playwright + axe for /check and /es/check (phone, keyboard, prefill, errors, 1440)
+- 55aaf43 fix: review findings — plural 'other kinds', es number format, bad insights file shows friendly message, keep acronyms
+- 535c8cf feat: SavingsLine (10% a finder could take, link to /check?amount=)
+- 1bae721 feat: /check + /es/check 'Is this offer fair?' page (GET form, ?amount= prefill, cited findings, what you keep)
+- 9bc8ae0 test: Playwright + axe for /insights and /es/insights; neutral size subtitle; screenshots
+- 13b109d docs: SOURCES append for Global FinTech (gf4)
+- 73f1631 docs: gf EXPERTS list (outreach drafts live in _coord, not sent)
+- 9c9abf5 docs: gf SCRIPT word count
+- d5e7f2c test: big-sentence, tips, finder line unit tests; fix doubled page title
+- a0bc175 docs: gf SCRIPT draft
+- 0a1c590 feat: /insights + /es/insights 'Where nonprofit money gets lost' page, nav + home links
+- 1ab9d43 feat: offer-checker rules (CCP §1582 cap, scam signs) with cited sources + 37-case table
+- 3f63726 feat: insights pipeline (by property type, holder kind, top holders, size) + insights.json on the Dec 2 file
+- 083f6a7 docs: gf DEVPOST draft with placeholders
+- 9fe38e2 docs: gf MOCK-JUDGES-1 with ranked fix list
+- 83e2630 feat: insights.json contract (zod) + made-up sample + sum test
+- b7a9086 docs: gf DISCLOSURE.md
+- 9d365c5 docs: gf JUDGES wording
+- cc0feb3 chore: turn off Vercel git deploys on gf (storage nearly full)
+- c6bafaf docs: gf JUDGES.md (criteria, judges, what wins)
+
 Not new, so I will not call it new: the matcher, the privacy rules, search, group pages, the claim steps, the map, and the first Spanish pages.
 
 ## AI help (disclosed)
