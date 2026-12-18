@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 interface NavItem { label: string; href: string }
 
 // Pages that have a Spanish version. Everything else stays English when you switch.
-const HAS_SPANISH = [/^\/$/, /^\/org\/[^/]+$/, /^\/claim$/, /^\/method$/, /^\/insights$/, /^\/check$/];
+const HAS_SPANISH = [/^\/$/, /^\/org\/[^/]+$/, /^\/claim$/, /^\/method$/, /^\/insights$/, /^\/check$/, /^\/research$/];
 
 const NAV_EN: NavItem[] = [
   { label: "Find a group", href: "/#find" },

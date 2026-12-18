@@ -9,7 +9,13 @@ const nextConfig: NextConfig = {
   // Empty by default; no effect on production builds.
   allowedDevOrigins: process.env.DEV_ORIGIN ? process.env.DEV_ORIGIN.split(",").map((h) => h.trim()).filter(Boolean) : [],
   // The site reads its JSON from public-data at request time too (search, unknown org IDs).
-  outputFileTracingIncludes: { "/**": ["./public-data/sample/**/*.json", "./public-data/live/**/*.json"] },
+  outputFileTracingIncludes: {
+    "/**": ["./public-data/sample/**/*.json", "./public-data/live/**/*.json"],
+    // /research download buttons: the research pack (CSV, codebook, reports) and the root/docs copies it may use.
+    "/research/download/*": ["./public-data/live/download/**", "./docs/VALIDATION.md", "./docs/REPRODUCE.md", "./REPRODUCE.md", "./CITATION.cff", "./bench/results.json"],
+    "/research": ["./public-data/live/download/**", "./docs/VALIDATION.md", "./docs/REPRODUCE.md", "./REPRODUCE.md", "./CITATION.cff", "./bench/results.json"],
+    "/es/research": ["./public-data/live/download/**", "./docs/VALIDATION.md", "./docs/REPRODUCE.md", "./REPRODUCE.md", "./CITATION.cff", "./bench/results.json"],
+  },
   // Search lives on the home page (/?q=). Old or guessed /search links keep their query and land there.
   async redirects() {
     return [
