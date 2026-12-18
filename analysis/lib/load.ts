@@ -111,7 +111,8 @@ export function loadRows(inp: Inputs): { rows: OrgRow[]; facts: InputFacts } {
         and ein not in (select ein from ${m} where tier = 'confirmed')`);
   }
 
-  const rows: OrgRow[] = base.map((r) => ({
+  // DuckDB does not promise a row order. Sort by EIN so the bootstrap and the model see the same order every run.
+  const rows: OrgRow[] = [...base].sort((a, b) => (a.ein < b.ein ? -1 : a.ein > b.ein ? 1 : 0)).map((r) => ({
     ...r,
     addressChanged: changed && oldEins ? (oldEins.has(r.ein) ? changed.has(r.ein) : null) : null,
     confirmedDollars: confirmed.get(r.ein) ?? null,

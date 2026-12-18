@@ -38,78 +38,78 @@ Overall: **487 of 205,183** California organizations in the IRS file have Confir
 Code 0 means $0 on the latest return. The IRS doc does not say what the code is for an organization with no return on file, so code 0 mixes the two. See the filing table.
 | Group | Orgs | With Confirmed money | Share with Confirmed money (95% range) | Dollars per org (95% range) | Median per Confirmed org |
 |---|---:|---:|---|---|---:|
-| 0: $0 | 124,621 | 135 | 0.11% (0.09% to 0.13%) | $17.03 ($3.13 to $43.60) | $1,237 |
-| 1: $1 to $9,999 | 6,395 | 8 | 0.13% (0.06% to 0.25%) | $4.42 ($0.73 to $10.11) | $1,467 |
-| 2: $10,000 to $24,999 | 3,809 | 5 | 0.13% (0.06% to 0.31%) | $1.77 ($0.17 to $4.34) | $651 |
-| 3: $25,000 to $99,999 | 17,650 | 31 | 0.18% (0.12% to 0.25%) | $6.36 ($2.62 to $11.39) | $1,306 |
-| 4: $100,000 to $499,999 | 26,657 | 62 | 0.23% (0.18% to 0.30%) | $6.62 ($2.90 to $12.28) | $1,102 |
-| 5: $500,000 to $999,999 | 7,616 | 21 | 0.28% (0.18% to 0.42%) | $7.89 ($3.30 to $14.57) | $1,751 |
-| 6: $1 million to $4.99 million | 11,079 | 52 | 0.47% (0.36% to 0.61%) | $13.49 ($5.44 to $27.28) | $1,015 |
-| 7: $5 million to $9.99 million | 2,692 | 27 | 1.00% (0.69% to 1.46%) | $21.40 ($12.42 to $31.94) | $1,500 |
-| 8: $10 million to $49.99 million | 3,330 | 65 | 1.95% (1.53% to 2.48%) | $91.63 ($52.40 to $137.75) | $1,964 |
-| 9: $50 million or more | 1,334 | 81 | 6.07% (4.91% to 7.48%) | $718.63 ($409.30 to $1,100.56) | $3,122 |
+| 0: $0 | 124,621 | 135 | 0.11% (0.09% to 0.13%) | $17.03 ($3.14 to $43.49) | $1,237 |
+| 1: $1 to $9,999 | 6,395 | 8 | 0.13% (0.06% to 0.25%) | $4.42 ($0.69 to $10.18) | $1,467 |
+| 2: $10,000 to $24,999 | 3,809 | 5 | 0.13% (0.06% to 0.31%) | $1.77 ($0.14 to $4.30) | $651 |
+| 3: $25,000 to $99,999 | 17,650 | 31 | 0.18% (0.12% to 0.25%) | $6.36 ($2.62 to $11.42) | $1,306 |
+| 4: $100,000 to $499,999 | 26,657 | 62 | 0.23% (0.18% to 0.30%) | $6.62 ($2.94 to $12.35) | $1,102 |
+| 5: $500,000 to $999,999 | 7,616 | 21 | 0.28% (0.18% to 0.42%) | $7.89 ($3.18 to $14.40) | $1,751 |
+| 6: $1 million to $4.99 million | 11,079 | 52 | 0.47% (0.36% to 0.61%) | $13.49 ($5.58 to $27.20) | $1,015 |
+| 7: $5 million to $9.99 million | 2,692 | 27 | 1.00% (0.69% to 1.46%) | $21.40 ($12.41 to $31.52) | $1,500 |
+| 8: $10 million to $49.99 million | 3,330 | 65 | 1.95% (1.53% to 2.48%) | $91.63 ($51.97 to $137.75) | $1,964 |
+| 9: $50 million or more | 1,334 | 81 | 6.07% (4.91% to 7.48%) | $718.63 ($409.50 to $1,136.72) | $3,122 |
 
 ### By asset band (IRS ASSET_CD, latest return)
 Same caveat for code 0.
 | Group | Orgs | With Confirmed money | Share with Confirmed money (95% range) | Dollars per org (95% range) | Median per Confirmed org |
 |---|---:|---:|---|---|---:|
-| 0: $0 | 123,001 | 130 | 0.11% (0.09% to 0.13%) | $17.18 ($3.12 to $43.59) | $1,172 |
-| 1: $1 to $9,999 | 10,852 | 7 | 0.06% (0.03% to 0.13%) | $3.60 ($0.41 to $8.35) | $1,965 |
-| 2: $10,000 to $24,999 | 5,761 | 11 | 0.19% (0.11% to 0.34%) | $4.29 ($1.40 to $8.21) | $1,125 |
-| 3: $25,000 to $99,999 | 15,585 | 29 | 0.19% (0.13% to 0.27%) | $5.11 ($2.21 to $8.71) | $1,033 |
-| 4: $100,000 to $499,999 | 20,067 | 50 | 0.25% (0.19% to 0.33%) | $4.23 ($2.82 to $5.83) | $1,158 |
-| 5: $500,000 to $999,999 | 7,254 | 26 | 0.36% (0.24% to 0.52%) | $10.65 ($3.77 to $21.48) | $1,357 |
-| 6: $1 million to $4.99 million | 12,383 | 48 | 0.39% (0.29% to 0.51%) | $12.27 ($4.99 to $24.52) | $1,059 |
-| 7: $5 million to $9.99 million | 3,463 | 32 | 0.92% (0.66% to 1.30%) | $45.41 ($16.12 to $93.30) | $1,508 |
-| 8: $10 million to $49.99 million | 4,519 | 60 | 1.33% (1.03% to 1.71%) | $56.35 ($32.91 to $87.08) | $1,909 |
-| 9: $50 million or more | 2,298 | 94 | 4.09% (3.35% to 4.98%) | $433.04 ($251.22 to $664.05) | $2,872 |
+| 0: $0 | 123,001 | 130 | 0.11% (0.09% to 0.13%) | $17.18 ($3.13 to $43.66) | $1,172 |
+| 1: $1 to $9,999 | 10,852 | 7 | 0.06% (0.03% to 0.13%) | $3.60 ($0.39 to $8.16) | $1,965 |
+| 2: $10,000 to $24,999 | 5,761 | 11 | 0.19% (0.11% to 0.34%) | $4.29 ($1.37 to $7.78) | $1,125 |
+| 3: $25,000 to $99,999 | 15,585 | 29 | 0.19% (0.13% to 0.27%) | $5.11 ($2.14 to $8.46) | $1,033 |
+| 4: $100,000 to $499,999 | 20,067 | 50 | 0.25% (0.19% to 0.33%) | $4.23 ($2.80 to $5.86) | $1,158 |
+| 5: $500,000 to $999,999 | 7,254 | 26 | 0.36% (0.24% to 0.52%) | $10.65 ($3.85 to $21.59) | $1,357 |
+| 6: $1 million to $4.99 million | 12,383 | 48 | 0.39% (0.29% to 0.51%) | $12.27 ($4.99 to $25.92) | $1,059 |
+| 7: $5 million to $9.99 million | 3,463 | 32 | 0.92% (0.66% to 1.30%) | $45.41 ($15.90 to $90.72) | $1,508 |
+| 8: $10 million to $49.99 million | 4,519 | 60 | 1.33% (1.03% to 1.71%) | $56.35 ($33.92 to $85.57) | $1,909 |
+| 9: $50 million or more | 2,298 | 94 | 4.09% (3.35% to 4.98%) | $433.04 ($248.75 to $674.41) | $2,872 |
 
 ### By ruling year (IRS RULING, the year the IRS recognized the exemption)
 This is when the IRS ruled, not when the group was founded. Older rulings are not the same as older organizations that kept operating.
 | Group | Orgs | With Confirmed money | Share with Confirmed money (95% range) | Dollars per org (95% range) | Median per Confirmed org |
 |---|---:|---:|---|---|---:|
-| Ruled exempt before 1950 | 10,598 | 62 | 0.59% (0.46% to 0.75%) | $36.07 ($16.40 to $66.00) | $1,773 |
+| Ruled exempt before 1950 | 10,598 | 62 | 0.59% (0.46% to 0.75%) | $36.07 ($15.35 to $68.20) | $1,773 |
 | 1950s | 3,456 | hidden | hidden | hidden | hidden |
-| 1960s | 9,652 | 33 | 0.34% (0.24% to 0.48%) | $15.55 ($7.09 to $25.78) | $2,002 |
-| 1970s | 10,462 | 57 | 0.54% (0.42% to 0.71%) | $30.78 ($15.17 to $50.13) | $1,510 |
-| 1980s | 11,884 | 59 | 0.50% (0.39% to 0.64%) | $31.61 ($10.56 to $67.79) | $1,380 |
-| 1990s | 18,690 | 70 | 0.37% (0.30% to 0.47%) | $96.79 ($7.89 to $271.15) | $1,213 |
-| 2000s | 26,538 | 80 | 0.30% (0.24% to 0.37%) | $14.05 ($7.40 to $23.15) | $1,432 |
-| 2010s | 45,902 | 79 | 0.17% (0.14% to 0.21%) | $5.29 ($3.13 to $8.38) | $1,125 |
-| 2020 to 2026 | 67,632 | 27 | 0.04% (0.03% to 0.06%) | $1.89 ($0.52 to $4.28) | $1,046 |
+| 1960s | 9,652 | 33 | 0.34% (0.24% to 0.48%) | $15.55 ($6.87 to $25.66) | $2,002 |
+| 1970s | 10,462 | 57 | 0.54% (0.42% to 0.71%) | $30.78 ($15.52 to $51.26) | $1,510 |
+| 1980s | 11,884 | 59 | 0.50% (0.39% to 0.64%) | $31.61 ($10.44 to $69.88) | $1,380 |
+| 1990s | 18,690 | 70 | 0.37% (0.30% to 0.47%) | $96.79 ($7.79 to $270.06) | $1,213 |
+| 2000s | 26,538 | 80 | 0.30% (0.24% to 0.37%) | $14.05 ($7.19 to $23.00) | $1,432 |
+| 2010s | 45,902 | 79 | 0.17% (0.14% to 0.21%) | $5.29 ($3.08 to $8.28) | $1,125 |
+| 2020 to 2026 | 67,632 | 27 | 0.04% (0.03% to 0.06%) | $1.89 ($0.56 to $4.35) | $1,046 |
 | No usable ruling date | 369 | hidden | hidden | hidden | hidden |
 
 ### By field (IRS NTEE code, first letter; our 14 groups)
 NTEE is the IRS's own classification of the main activity. A large share of organizations have no NTEE code.
 | Group | Orgs | With Confirmed money | Share with Confirmed money (95% range) | Dollars per org (95% range) | Median per Confirmed org |
 |---|---:|---:|---|---|---:|
-| Arts, culture, humanities (A) | 14,955 | 25 | 0.17% (0.11% to 0.25%) | $4.60 ($1.65 to $8.60) | $1,038 |
-| Education (B) | 20,474 | 68 | 0.33% (0.26% to 0.42%) | $21.29 ($10.02 to $37.57) | $1,721 |
-| Environment and animals (C, D) | 8,469 | 10 | 0.12% (0.06% to 0.22%) | $2.30 ($0.87 to $4.05) | $1,570 |
-| Health care (E) | 4,558 | 58 | 1.27% (0.99% to 1.64%) | $477.85 ($78.82 to $1,250.69) | $3,023 |
-| Mental health, health groups, medical research (F, G, H) | 5,650 | 12 | 0.21% (0.12% to 0.37%) | $21.14 ($2.44 to $52.98) | $1,683 |
-| Crime and legal, employment (I, J) | 3,608 | 15 | 0.42% (0.25% to 0.68%) | $9.86 ($3.61 to $18.45) | $1,532 |
-| Food, housing, public safety and disaster relief (K, L, M) | 7,182 | 14 | 0.19% (0.12% to 0.33%) | $6.63 ($1.57 to $14.95) | $1,481 |
-| Recreation and sports (N) | 11,784 | 19 | 0.16% (0.10% to 0.25%) | $4.11 ($1.43 to $8.21) | $1,128 |
-| Youth development and human services (O, P) | 22,774 | 40 | 0.18% (0.13% to 0.24%) | $4.42 ($2.32 to $7.00) | $1,506 |
-| Community improvement (S) | 7,031 | 16 | 0.23% (0.14% to 0.37%) | $8.72 ($2.30 to $18.49) | $1,331 |
-| Philanthropy and grantmaking (T) | 11,088 | 17 | 0.15% (0.10% to 0.25%) | $3.50 ($1.12 to $7.05) | $970 |
-| Religion-related (X) | 25,438 | 32 | 0.13% (0.09% to 0.18%) | $4.27 ($1.72 to $8.33) | $1,208 |
-| Other letters (Q, R, U, V, W, Y, Z) | 12,486 | 16 | 0.13% (0.08% to 0.21%) | $7.98 ($1.46 to $19.18) | $1,593 |
-| No NTEE code in the IRS file | 49,686 | 145 | 0.29% (0.25% to 0.34%) | $12.38 ($7.93 to $17.85) | $1,226 |
+| Arts, culture, humanities (A) | 14,955 | 25 | 0.17% (0.11% to 0.25%) | $4.60 ($1.68 to $9.06) | $1,038 |
+| Education (B) | 20,474 | 68 | 0.33% (0.26% to 0.42%) | $21.29 ($9.93 to $36.84) | $1,721 |
+| Environment and animals (C, D) | 8,469 | 10 | 0.12% (0.06% to 0.22%) | $2.30 ($0.83 to $4.07) | $1,570 |
+| Health care (E) | 4,558 | 58 | 1.27% (0.99% to 1.64%) | $477.85 ($76.68 to $1,211.03) | $3,023 |
+| Mental health, health groups, medical research (F, G, H) | 5,650 | 12 | 0.21% (0.12% to 0.37%) | $21.14 ($2.45 to $52.69) | $1,683 |
+| Crime and legal, employment (I, J) | 3,608 | 15 | 0.42% (0.25% to 0.68%) | $9.86 ($3.66 to $18.02) | $1,532 |
+| Food, housing, public safety and disaster relief (K, L, M) | 7,182 | 14 | 0.19% (0.12% to 0.33%) | $6.63 ($1.65 to $15.34) | $1,481 |
+| Recreation and sports (N) | 11,784 | 19 | 0.16% (0.10% to 0.25%) | $4.11 ($1.45 to $8.12) | $1,128 |
+| Youth development and human services (O, P) | 22,774 | 40 | 0.18% (0.13% to 0.24%) | $4.42 ($2.42 to $6.99) | $1,506 |
+| Community improvement (S) | 7,031 | 16 | 0.23% (0.14% to 0.37%) | $8.72 ($2.34 to $18.89) | $1,331 |
+| Philanthropy and grantmaking (T) | 11,088 | 17 | 0.15% (0.10% to 0.25%) | $3.50 ($1.12 to $7.10) | $970 |
+| Religion-related (X) | 25,438 | 32 | 0.13% (0.09% to 0.18%) | $4.27 ($1.71 to $8.35) | $1,208 |
+| Other letters (Q, R, U, V, W, Y, Z) | 12,486 | 16 | 0.13% (0.08% to 0.21%) | $7.98 ($1.44 to $19.81) | $1,593 |
+| No NTEE code in the IRS file | 49,686 | 145 | 0.29% (0.25% to 0.34%) | $12.38 ($8.12 to $17.48) | $1,226 |
 
 ### By tax-exempt type (IRS SUBSECTION)
 | Group | Orgs | With Confirmed money | Share with Confirmed money (95% range) | Dollars per org (95% range) | Median per Confirmed org |
 |---|---:|---:|---|---|---:|
 | 501(c)(10) Domestic fraternal society | 745 | 0 | 0.00% (0.00% to 0.51%) | $0 | - |
-| 501(c)(12) Benevolent life insurance, mutual ditch | 758 | 5 | 0.66% (0.28% to 1.53%) | $10.60 ($1.43 to $22.44) | $1,744 |
+| 501(c)(12) Benevolent life insurance, mutual ditch | 758 | 5 | 0.66% (0.28% to 1.53%) | $10.60 ($1.43 to $22.98) | $1,744 |
 | 501(c)(1) Government instrumentality | 39 | 0 | 0.00% (0.00% to 8.97%) | $0 | - |
 | 501(c)(2) Title-holding corporation | 474 | hidden | hidden | hidden | hidden |
-| 501(c)(3) Charitable, educational, religious and similar | 179,787 | 424 | 0.24% (0.21% to 0.26%) | $20.94 ($9.82 to $40.24) | $1,491 |
+| 501(c)(3) Charitable, educational, religious and similar | 179,787 | 424 | 0.24% (0.21% to 0.26%) | $20.94 ($9.86 to $39.74) | $1,491 |
 | 501(c)(4) Civic league, social welfare | 5,609 | 13 | 0.23% (0.14% to 0.40%) | $3.89 ($1.61 to $6.84) | $1,472 |
-| 501(c)(5) Labor, agricultural | 4,150 | 12 | 0.29% (0.17% to 0.50%) | $20.70 ($3.68 to $48.42) | $1,739 |
-| 501(c)(6) Business league, chamber of commerce | 5,339 | 24 | 0.45% (0.30% to 0.67%) | $15.77 ($4.91 to $30.44) | $1,000 |
-| 501(c)(7) Social and recreational club | 4,027 | 5 | 0.12% (0.05% to 0.29%) | $2.20 ($0.31 to $4.80) | $1,293 |
+| 501(c)(5) Labor, agricultural | 4,150 | 12 | 0.29% (0.17% to 0.50%) | $20.70 ($3.29 to $46.86) | $1,739 |
+| 501(c)(6) Business league, chamber of commerce | 5,339 | 24 | 0.45% (0.30% to 0.67%) | $15.77 ($5.17 to $32.15) | $1,000 |
+| 501(c)(7) Social and recreational club | 4,027 | 5 | 0.12% (0.05% to 0.29%) | $2.20 ($0.31 to $4.84) | $1,293 |
 | 501(c)(8) Fraternal beneficiary society | 2,141 | hidden | hidden | hidden | hidden |
 | 501(c)(9) Voluntary employees' beneficiary association | 491 | 0 | 0.00% (0.00% to 0.78%) | $0 | - |
 | Other subsection codes | 1,623 | 0 | 0.00% (0.00% to 0.24%) | $0 | - |
@@ -117,10 +117,10 @@ NTEE is the IRS's own classification of the main activity. A large share of orga
 ### By filing requirement (IRS FILING_REQ_CD; our 4 groups)
 | Group | Orgs | With Confirmed money | Share with Confirmed money (95% range) | Dollars per org (95% range) | Median per Confirmed org |
 |---|---:|---:|---|---|---:|
-| Files a full return (990, 990-EZ, group) | 56,351 | 306 | 0.54% (0.49% to 0.61%) | $29.07 ($20.43 to $40.06) | $1,500 |
-| Small: files Form 990-N | 100,000 | 85 | 0.08% (0.07% to 0.11%) | $3.69 ($1.80 to $6.21) | $1,044 |
-| Church, religious or government: not required to file | 34,394 | 74 | 0.22% (0.17% to 0.27%) | $55.12 ($6.60 to $148.95) | $1,784 |
-| Other: not required to file | 14,438 | 22 | 0.15% (0.10% to 0.23%) | $5.18 ($2.02 to $9.04) | $1,955 |
+| Files a full return (990, 990-EZ, group) | 56,351 | 306 | 0.54% (0.49% to 0.61%) | $29.07 ($20.48 to $39.86) | $1,500 |
+| Small: files Form 990-N | 100,000 | 85 | 0.08% (0.07% to 0.11%) | $3.69 ($1.83 to $6.21) | $1,044 |
+| Church, religious or government: not required to file | 34,394 | 74 | 0.22% (0.17% to 0.27%) | $55.12 ($6.81 to $147.52) | $1,784 |
+| Other: not required to file | 14,438 | 22 | 0.15% (0.10% to 0.23%) | $5.18 ($2.14 to $9.15) | $1,955 |
 
 Per-letter NTEE results (all 26 letters) are in left-behind.json under "field-letter". The income-band table above has 10 rows.
 
