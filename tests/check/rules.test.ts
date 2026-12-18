@@ -29,7 +29,7 @@ const T: Row[] = [
   { name: "$123.45 on $1,234.56 is under (cap $123.45)", input: { amount: "1234.56", fee: "123.45", feeUnit: "usd" }, verdict: "ok", ids: ["fee_under_cap"] },
   { name: "$123.46 on $1,234.56 is over", input: { amount: "1234.56", fee: "123.46", feeUnit: "usd" }, verdict: "stop", ids: ["fee_over_cap"] },
   { name: "$3,000 fee on $2,000 is more than the money", input: { amount: 2000, fee: 3000, feeUnit: "usd" }, verdict: "stop", ids: ["fee_over_amount", "fee_over_cap"], withFinderCents: 0 },
-  { name: "dollar fee with no amount: can't tell the percent", input: { fee: 500, feeUnit: "usd" }, verdict: "ok", ids: ["fee_unknown"] },
+  { name: "dollar fee with no amount: can't tell the percent", input: { fee: 500, feeUnit: "usd" }, verdict: "unknown", ids: ["fee_unknown"] },
   { name: "percent fee with no amount still checks the cap", input: { fee: 25 }, verdict: "stop", ids: ["fee_over_cap"] },
   { name: "empty form", input: {}, verdict: "unknown", ids: ["fee_unknown"] },
   { name: "empty strings", input: { amount: "", fee: "  " }, verdict: "unknown", ids: ["fee_unknown"] },
@@ -50,7 +50,15 @@ const T: Row[] = [
   { name: "says they are the State is a stop", input: { amount: 1000, fee: 0, flags: { saysState: true } }, verdict: "stop", ids: ["saysState", "fee_zero"] },
   { name: "false flags are ignored", input: { amount: 1000, fee: 10, flags: { upfront: false, bank: false } }, verdict: "ok", ids: ["fee_at_cap"] },
   { name: "every flag at once", input: { amount: 1000, fee: 30, flags: Object.fromEntries(FLAG_KEYS.map((k) => [k, true])) }, verdict: "stop", ids: ["fee_over_cap", "upfront", "bank", "onlyThem", "signFirst", "saysState", "ssn", "rush"] },
-  { name: "amount 0 with a dollar fee", input: { amount: 0, fee: 10, feeUnit: "usd" }, verdict: "ok", ids: ["fee_unknown"] },
+  { name: "amount 0 with a dollar fee", input: { amount: 0, fee: 10, feeUnit: "usd" }, verdict: "unknown", ids: ["fee_unknown"] },
+  { name: "Spanish decimal comma 12,5 is 12.5%", input: { amount: "1000", fee: "12,5" }, verdict: "stop", ids: ["fee_over_cap"], feePct: 12.5, withFinderCents: 87500 },
+  { name: "2,500 is two thousand five hundred", input: { amount: "2,500", fee: 10 }, verdict: "ok", ids: ["fee_at_cap"], withFinderCents: 225000 },
+  { name: "a comma in an odd place is an error", input: { amount: "12,34,5", fee: 10 }, verdict: "ok", ids: ["fee_at_cap"], errors: ["amount_bad"] },
+  { name: "$500 means dollars even when percent is picked", input: { amount: 10000, fee: "$500", feeUnit: "pct" }, verdict: "ok", ids: ["fee_under_cap"], feePct: 5, withFinderCents: 950000 },
+  { name: "15% means percent even when dollars is picked", input: { amount: 1000, fee: "15%", feeUnit: "usd" }, verdict: "stop", ids: ["fee_over_cap"], withFinderCents: 85000 },
+  { name: "exactly 10% on $10.05 keeps the same as the cap row", input: { amount: "10.05", fee: 10 }, verdict: "ok", ids: ["fee_at_cap"], withFinderCents: 905 },
+  { name: "10.004% is over even though it rounds to 10%", input: { amount: 1000, fee: "10.004" }, verdict: "stop", ids: ["fee_over_cap"], feePct: 10 },
+  { name: "1.005 dollars is 101 cents", input: { amount: "1.005", fee: 0 }, verdict: "ok", ids: ["fee_zero"], withFinderCents: 101 },
   { name: "one cent at 10%", input: { amount: 0.01, fee: 10 }, verdict: "ok", ids: ["fee_at_cap"] },
 ];
 
@@ -91,6 +99,11 @@ describe("what you keep", () => {
   it("no amount = no keep numbers", () => expect(checkOffer({ fee: 5 }).keep).toBeNull());
   it("no fee = keep shows yourself and cap only", () => {
     expect(checkOffer({ amount: 100 }).keep).toEqual({ yourselfCents: 10000, capCents: 1000, atCapCents: 9000, withFinderCents: null });
+  });
+  it("a fee just over 10% never reads as plain 10%", () => {
+    const f = checkOffer({ amount: 1000, fee: "10.004" }).findings[0];
+    expect(findingText(f, "en")).toContain("a bit more than 10%");
+    expect(findingText(f, "es")).toContain("un poco más de 10%");
   });
   it("over-cap finding says how much over", () => {
     const f = checkOffer({ amount: 2000, fee: 15 }).findings[0];

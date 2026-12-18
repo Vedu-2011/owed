@@ -1,5 +1,5 @@
 // Reads the /check form (a plain GET form, so it works without JavaScript and links can prefill it).
-import { FLAG_KEYS, type FeeUnit, type Flags, type FlagKey, type OfferInput } from "./rules";
+import { FLAG_KEYS, unitFromText, type FeeUnit, type Flags, type FlagKey, type OfferInput } from "./rules";
 
 export type SearchParams = Readonly<Record<string, string | string[] | undefined>>;
 
@@ -21,7 +21,7 @@ const first = (v: string | string[] | undefined): string => (Array.isArray(v) ? 
 export function readCheckForm(sp: SearchParams): CheckForm {
   const amount = first(sp.amount).trim();
   const fee = first(sp.fee).trim();
-  const unit: FeeUnit = first(sp.unit) === "usd" ? "usd" : "pct";
+  const unit: FeeUnit = unitFromText(fee, first(sp.unit) === "usd" ? "usd" : "pct");
   const flags = Object.fromEntries(FLAG_KEYS.map((k: FlagKey) => [k, first(sp[k]) === "1"])) as Flags;
   return { submitted: first(sp.go) === "1", amount, fee, unit, flags, input: { amount, fee, feeUnit: unit, flags } };
 }

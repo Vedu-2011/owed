@@ -121,7 +121,7 @@ function Result({ r, w, lang }: { r: CheckResult; w: CheckWords; lang: Lang }) {
         <p className="font-heading text-2xl leading-snug sm:text-3xl" data-testid="verdict" data-verdict={r.verdict}>{w.verdict[r.verdict]}</p>
         <p className="mt-1 text-lg">{w.verdictLead[r.verdict]}</p>
       </div>
-      {r.findings.length > 0 && r.verdict !== "unknown" ? (
+      {r.findings.length > 0 ? (
         <ul role="list" className="flex flex-col gap-3">
           {r.findings.map((f) => <FindingItem key={f.id} f={f} w={w} lang={lang} />)}
         </ul>

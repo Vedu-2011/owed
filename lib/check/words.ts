@@ -9,13 +9,16 @@ export function money(cents: number): string {
 }
 
 const pct = (n: number | undefined, lang: Lang) =>
-  n === undefined ? "?" : `${n.toLocaleString(lang === "es" ? "es-US" : "en-US", { maximumFractionDigits: 1 })}%`;
+  n === undefined ? "?" : `${n.toLocaleString(lang === "es" ? "es-US" : "en-US", { maximumFractionDigits: 2 })}%`;
+/** An over-cap fee that rounds to 10% still reads as "over". */
+const overPct = (n: number | undefined, lang: Lang) =>
+  n !== undefined && n <= 10 ? (lang === "es" ? "un poco más de 10%" : "a bit more than 10%") : pct(n, lang);
 
 type Sentence = (v: Finding["values"]) => string;
 
 const EN: Readonly<Record<FindingId, Sentence>> = {
   fee_over_cap: (v) =>
-    `They want ${pct(v.feePct, "en")}. In California a finder may charge no more than 10%. ` +
+    `They want ${overPct(v.feePct, "en")}. In California a finder may charge no more than 10%. ` +
     (v.overCents ? `That is ${money(v.overCents)} more than the law allows. ` : "") +
     "A deal like this is not valid.",
   fee_over_amount: () => "The fee is bigger than the money itself. You would end up with nothing.",
@@ -32,7 +35,7 @@ const EN: Readonly<Record<FindingId, Sentence>> = {
   bank: () =>
     "They asked for your bank login or password. Never give it to them. The FTC says a caller asking for personal information is a scam sign.",
   ssn: () =>
-    "They asked for a Social Security number. A group's claim asks for proof of its tax ID (EIN). Give private numbers only on the State's own claim form, never to a caller. The FTC says a caller asking for personal information is a scam sign.",
+    "They asked for a Social Security number. The FTC says a caller asking for personal information is a scam sign.",
   rush: () =>
     "They said you have to hurry. You don't: the State Controller says there is no time limit to claim. The FTC says \"time is running out\" is a scam sign.",
   onlyThem: () =>
@@ -45,7 +48,7 @@ const EN: Readonly<Record<FindingId, Sentence>> = {
 
 const ES: Readonly<Record<FindingId, Sentence>> = {
   fee_over_cap: (v) =>
-    `Piden ${pct(v.feePct, "es")}. En California un buscador no puede cobrar más del 10%. ` +
+    `Piden ${overPct(v.feePct, "es")}. En California un buscador no puede cobrar más del 10%. ` +
     (v.overCents ? `Eso es ${money(v.overCents)} más de lo que permite la ley. ` : "") +
     "Un acuerdo así no es válido.",
   fee_over_amount: () => "La tarifa es más grande que el dinero mismo. Usted se quedaría sin nada.",
@@ -62,7 +65,7 @@ const ES: Readonly<Record<FindingId, Sentence>> = {
   bank: () =>
     "Le pidieron su usuario o contraseña del banco. Nunca se los dé. La FTC dice que pedir información personal es señal de estafa.",
   ssn: () =>
-    "Le pidieron un número de Seguro Social. El reclamo de un grupo pide prueba de su número de impuestos (EIN). Dé números privados solo en el formulario del Estado, nunca a quien le llama. La FTC dice que pedir información personal es señal de estafa.",
+    "Le pidieron un número de Seguro Social. La FTC dice que pedir información personal es señal de estafa.",
   rush: () =>
     "Le dijeron que tiene que apurarse. No es así: el Contralor del Estado dice que no hay fecha límite para reclamar. La FTC dice que \"se acaba el tiempo\" es señal de estafa.",
   onlyThem: () =>
@@ -126,7 +129,7 @@ export const WORDS_EN: CheckWords = {
   amountLabel: "How much money is it?",
   amountHint: "In dollars, like 2500. Leave it empty if you don't know.",
   feeLabel: "What fee do they want?",
-  feeHint: "A number, like 20 for 20%, or 500 for $500.",
+  feeHint: "A number, like 20%, or $500.",
   unitLabel: "The fee is a",
   unitPct: "percent (%)",
   unitUsd: "dollar amount ($)",
@@ -146,14 +149,14 @@ export const WORDS_EN: CheckWords = {
   verdict: {
     stop: "Stop. This offer breaks the rules.",
     careful: "Be careful with this offer.",
-    ok: "This offer stays inside the rules.",
+    ok: "Nothing you told me breaks the rules.",
     unknown: "Tell me a little more.",
   },
   verdictLead: {
     stop: "Don't sign or pay anything. Here's why:",
     careful: "It may not be a scam, but these are warning signs:",
-    ok: "Still, you don't need a finder at all:",
-    unknown: "Add the fee or tick what they did, then check again.",
+    ok: "I only know what you told me here. And you don't need a finder at all:",
+    unknown: "Add the amount and the fee, or tick what they did, then check again.",
   },
   severity: { stop: "Stop", warn: "Warning", info: "Good to know" },
   sourceWord: "Source",
@@ -192,7 +195,7 @@ export const WORDS_ES: CheckWords = {
   amountLabel: "¿Cuánto dinero es?",
   amountHint: "En dólares, por ejemplo 2500. Déjelo vacío si no sabe.",
   feeLabel: "¿Qué tarifa piden?",
-  feeHint: "Un número, por ejemplo 20 para 20%, o 500 para $500.",
+  feeHint: "Un número, por ejemplo 20%, o $500.",
   unitLabel: "La tarifa es un",
   unitPct: "porcentaje (%)",
   unitUsd: "monto en dólares ($)",
@@ -212,14 +215,14 @@ export const WORDS_ES: CheckWords = {
   verdict: {
     stop: "Alto. Esta oferta rompe las reglas.",
     careful: "Tenga cuidado con esta oferta.",
-    ok: "Esta oferta está dentro de las reglas.",
+    ok: "Nada de lo que me contó rompe las reglas.",
     unknown: "Cuénteme un poco más.",
   },
   verdictLead: {
     stop: "No firme ni pague nada. Por qué:",
     careful: "Puede que no sea una estafa, pero hay señales de alerta:",
-    ok: "Aun así, no necesita un buscador:",
-    unknown: "Agregue la tarifa o marque lo que hicieron, y revise otra vez.",
+    ok: "Solo sé lo que me contó aquí. Y no necesita un buscador:",
+    unknown: "Agregue la cantidad y la tarifa, o marque lo que hicieron, y revise otra vez.",
   },
   severity: { stop: "Alto", warn: "Cuidado", info: "Bueno saber" },
   sourceWord: "Fuente",
@@ -244,7 +247,7 @@ export const WORDS_ES: CheckWords = {
   safety: "Owed no es el Estado. Reclamar es gratis en el sitio del Contralor del Estado. Nunca le pague a nadie para reclamar.",
   notAdvice: "Solo para aprender y revisar. No es consejo financiero ni legal.",
   howHeading: "Cómo funciona esta revisión",
-  howBody: "Reglas simples escritas en código, sin IA. Cada resultado enlaza a la ley o página oficial de donde viene. El límite de 10% no cubre todos los casos (por ejemplo, herencias del condado), así que pregunte al Contralor del Estado si tiene dudas.",
+  howBody: "Reglas simples escritas en código, sin IA. Cada resultado enlaza a la ley o página oficial de donde viene. El límite de 10% no cubre todos los casos (por ejemplo, herencias que maneja el condado), así que pregunte al Contralor del Estado si tiene dudas.",
   savings: (capMoney) => `Un buscador podría cobrar hasta ${capMoney} (10%). Reclamarlo usted mismo es gratis.`,
   savingsLink: "Revisar una oferta",
   checkHref: "/es/check",

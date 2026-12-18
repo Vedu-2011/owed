@@ -60,24 +60,39 @@ export interface CheckResult {
   errors: readonly InputError[];
   amountCents: number | null;
   feeCents: number | null;
-  /** Fee as a percent of the amount, one decimal. Null when it can't be worked out. */
+  /** Fee as a percent of the amount, two decimals. Null when it can't be worked out. */
   feePct: number | null;
   keep: Keep | null;
   findings: readonly Finding[];
   verdict: Verdict;
 }
 
-/** "$1,234.50" / " 1234.5 " / 1234.5 → 1234.5. Empty → null. Anything else → NaN. */
+/**
+ * "$1,234.50" / " 1234.5 " / 1234.5 → 1234.5. Empty → null. Anything else → NaN.
+ * Commas: "2,500" and "1,234.56" are thousands; "12,5" or "2,50" (Spanish style) is a decimal comma.
+ */
 export function parseNumber(raw: number | string | null | undefined): number | null {
   if (raw === null || raw === undefined) return null;
   if (typeof raw === "number") return Number.isFinite(raw) ? raw : Number.NaN;
-  const cleaned = raw.trim().replace(/^\$/, "").replace(/%$/, "").replace(/,/g, "").trim();
+  let cleaned = raw.trim().replace(/^\$/, "").replace(/%$/, "").trim();
+  if (/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(cleaned)) cleaned = cleaned.replace(/,/g, "");
+  else if (/^-?\d+,\d{1,2}$/.test(cleaned)) cleaned = cleaned.replace(",", ".");
   if (cleaned === "") return null;
   if (!/^-?(\d+\.?\d*|\.\d+)$/.test(cleaned)) return Number.NaN;
   return Number(cleaned);
 }
 
-const toCents = (dollars: number) => Math.round(dollars * 100);
+// toFixed first so 1.005 → 101 cents, not 100 (1.005 * 100 = 100.49999…).
+const toCents = (dollars: number) => Math.round(Number((dollars * 100).toFixed(6)));
+
+/** "$500" means dollars and "15%" means percent, whatever the unit buttons say. */
+export function unitFromText(raw: OfferInput["fee"], picked: FeeUnit): FeeUnit {
+  if (typeof raw !== "string") return picked;
+  const t = raw.trim();
+  if (t.startsWith("$")) return "usd";
+  if (t.endsWith("%")) return "pct";
+  return picked;
+}
 
 /** The most a finder may charge on this amount: 10%, rounded down so it is never over the cap. */
 export function capCents(amountCents: number): number {
@@ -111,21 +126,21 @@ function readFee(raw: OfferInput["fee"], unit: FeeUnit): FeeRead {
   return { value: n };
 }
 
-const round1 = (n: number) => Math.round(n * 10) / 10;
+const round2 = (n: number) => Math.round(n * 100) / 100;
 
 interface FeeFacts { feeCents: number | null; feePct: number | null; overCap: boolean | null; atCap: boolean }
 
 /** Works out the fee in cents and percent. "Over the cap" is decided exactly, never from a rounded number. */
 function feeFacts(amountCents: number | null, fee: number, unit: FeeUnit): FeeFacts {
   if (unit === "pct") {
-    const feeCents = amountCents === null ? null : Math.round((amountCents * fee) / 100);
-    return { feeCents, feePct: round1(fee), overCap: fee > CAP_PCT, atCap: fee === CAP_PCT };
+    const feeCents = amountCents === null ? null : Math.floor(Number(((amountCents * fee) / 100).toFixed(6)));
+    return { feeCents, feePct: round2(fee), overCap: fee > CAP_PCT, atCap: fee === CAP_PCT };
   }
   const feeCents = toCents(fee);
   if (amountCents === null || amountCents === 0) return { feeCents, feePct: null, overCap: null, atCap: false };
   // fee ≤ 10% of amount  ⇔  fee × 100 ≤ amount × 10, all in whole cents.
   const over = feeCents * 100 > amountCents * CAP_PCT;
-  return { feeCents, feePct: round1((feeCents / amountCents) * 100), overCap: over, atCap: feeCents * 100 === amountCents * CAP_PCT };
+  return { feeCents, feePct: round2((feeCents / amountCents) * 100), overCap: over, atCap: feeCents * 100 === amountCents * CAP_PCT };
 }
 
 function feeFindings(amountCents: number | null, fee: number | null, unit: FeeUnit): Finding[] {
@@ -165,15 +180,18 @@ const FLAG_RULES: Readonly<Record<FlagKey, { severity: Severity; sources: readon
 
 const SEVERITY_ORDER: Readonly<Record<Severity, number>> = { stop: 0, warn: 1, info: 2 };
 
-function verdictOf(findings: readonly Finding[], hasAnything: boolean): Verdict {
+/** Fee findings that tell us where the fee stands against the cap. */
+const KNOWN_FEE: ReadonlySet<FindingId> = new Set(["fee_zero", "fee_under_cap", "fee_at_cap"]);
+
+function verdictOf(findings: readonly Finding[]): Verdict {
   if (findings.some((f) => f.severity === "stop")) return "stop";
   if (findings.some((f) => f.severity === "warn")) return "careful";
-  return hasAnything ? "ok" : "unknown";
+  return findings.some((f) => KNOWN_FEE.has(f.id)) ? "ok" : "unknown";
 }
 
 /** Checks one finder's offer. Pure: same input, same answer. */
 export function checkOffer(input: OfferInput): CheckResult {
-  const unit: FeeUnit = input.feeUnit === "usd" ? "usd" : "pct";
+  const unit = unitFromText(input.fee, input.feeUnit === "usd" ? "usd" : "pct");
   const amount = readAmount(input.amount);
   const fee = readFee(input.fee, unit);
   const errors = [amount.error, fee.error].filter((e): e is InputError => e !== undefined);
@@ -181,7 +199,6 @@ export function checkOffer(input: OfferInput): CheckResult {
   const flagFindings: Finding[] = FLAG_KEYS.filter((k) => flags[k] === true).map((k) => ({
     id: k, severity: FLAG_RULES[k].severity, sources: FLAG_RULES[k].sources, values: {},
   }));
-  const feeKnown = fee.value !== null;
   const findings = [...(fee.error ? [] : feeFindings(amount.cents, fee.value, unit)), ...flagFindings]
     .map((f, i) => ({ f, i }))
     .sort((a, b) => SEVERITY_ORDER[a.f.severity] - SEVERITY_ORDER[b.f.severity] || a.i - b.i)
@@ -200,6 +217,6 @@ export function checkOffer(input: OfferInput): CheckResult {
     feePct: facts?.feePct ?? null,
     keep,
     findings,
-    verdict: verdictOf(findings, feeKnown || flagFindings.length > 0),
+    verdict: verdictOf(findings),
   };
 }
