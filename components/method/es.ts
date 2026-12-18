@@ -35,8 +35,8 @@ export const METHOD_ES: MethodStrings = {
       title: "Contralor del Estado: propiedad sin reclamar, de $500 en adelante",
       who: "Oficina del Contralor del Estado de California",
       rows: [
-        { label: "Fecha del archivo", value: "2 de diciembre de 2026" },
-        { label: "Descargado", value: "5 de diciembre de 2026" },
+        { label: "Fecha del archivo", value: esDateText(C.snapshot.value) },
+        { label: "Descargado", value: esDateText(C.downloaded.value) },
         { label: "Tamaño del archivo ZIP", value: `${C.bytes.value} bytes` },
         { label: "Filas de dueños", value: C.ownerRows.value },
         { label: "Propiedades distintas", value: C.properties.value },
@@ -52,8 +52,8 @@ export const METHOD_ES: MethodStrings = {
       title: "Lista del IRS de grupos de California exentos de impuestos",
       who: "Servicio de Impuestos Internos (IRS)",
       rows: [
-        { label: "El IRS la publicó", value: "10 de noviembre de 2026" },
-        { label: "Descargado", value: "5 de diciembre de 2026" },
+        { label: "El IRS la publicó", value: esDateText(I.posted.value) },
+        { label: "Descargado", value: esDateText(I.downloaded.value) },
         { label: "Tamaño del archivo", value: `${I.bytes.value} bytes` },
         { label: "Grupos (filas)", value: I.rows.value },
       ],
