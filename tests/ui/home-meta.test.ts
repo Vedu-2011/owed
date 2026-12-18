@@ -2,6 +2,7 @@
 import { describe, expect, it } from "vitest";
 import type { OrgKind, OrgResult } from "@/lib/schema";
 import { readAllOrgs } from "@/lib/ui/data";
+import { readInsights } from "@/lib/ui/insights";
 import { homeMetaText, homeMetadata } from "@/lib/ui/home-meta";
 import { formatDollars, headline } from "@/lib/ui/money";
 
@@ -39,7 +40,7 @@ describe("homeMetaText", () => {
   it("puts the same text on the share card", () => {
     const m = homeMetadata(rs, "en");
     expect(m.openGraph?.title).toBe(homeMetaText(rs, "en").title);
-    expect(m.openGraph?.description).toBe(homeMetaText(rs, "en").description);
+    expect(m.openGraph?.description).toBe(homeMetaText(rs, "en", readInsights()?.stats?.medianGroupCash ?? null).description);
   });
   it("matches the published data's headline", () => {
     const results = readAllOrgs();

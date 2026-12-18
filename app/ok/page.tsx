@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { okCounties, okGroupRows, OK_BLIND_CHECK, OK_CLAIM_URL, readOkIndex } from "@/lib/ui/ok-data";
 import { formatDate, formatDollars } from "@/lib/ui/money";
 import { searchOrgs } from "@/lib/ui/search";
@@ -11,14 +12,8 @@ const SEARCH_SHOWN = 25;
 const LINK = "font-semibold text-money underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus";
 const CARD = "rounded-2xl bg-white shadow-[0_1px_2px_rgb(28_36_32/.06),0_4px_16px_rgb(28_36_32/.06)]";
 
-export default async function OklahomaPage({ searchParams }: PageProps<"/ok">) {
-  const sp = await searchParams;
-  const q = (Array.isArray(sp.q) ? sp.q[0] : sp.q)?.slice(0, 100).trim() ?? "";
+export default function OklahomaPage({ searchParams }: PageProps<"/ok">) {
   const index = readOkIndex();
-  const rows = okGroupRows();
-  const withMoney = rows.filter((r) => r.dollars > 0);
-  const found = q ? searchOrgs(rows, q) : [];
-  const list = q ? found.slice(0, SEARCH_SHOWN) : withMoney.slice(0, TOP);
   const counties = okCounties();
   const c = index.totals.confirmed;
 
@@ -49,7 +44,35 @@ export default async function OklahomaPage({ searchParams }: PageProps<"/ok">) {
         </p>
       </section>
 
-      <section aria-labelledby="ok-find" className="space-y-4">
+      <Suspense fallback={<FindSection q="" />}>
+        {searchParams.then((sp) => <FindSection q={(Array.isArray(sp.q) ? sp.q[0] : sp.q)?.slice(0, 100).trim() ?? ""} />)}
+      </Suspense>
+
+      <section aria-labelledby="ok-counties" className="space-y-4">
+        <h2 id="ok-counties" className="font-heading text-3xl">By county</h2>
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Oklahoma counties, confirmed money">
+          <table className={`w-full text-left text-lg ${CARD}`}>
+            <caption className="sr-only">Confirmed matches by Oklahoma county</caption>
+            <thead><tr className="bg-field text-base"><th scope="col" className="px-4 py-3">County</th><th scope="col" className="px-4 py-3">Groups</th><th scope="col" className="px-4 py-3">Confirmed</th></tr></thead>
+            <tbody>
+              {counties.map((k) => (
+                <tr key={k.name}><th scope="row" className="px-4 py-2 font-normal">{k.name}</th><td className="px-4 py-2 tabular-nums">{k.groups}</td><td className="px-4 py-2 tabular-nums">{formatDollars(k.dollars, { cents: true })}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-base text-quiet">Groups with no county on file are in the total but not in this table.</p>
+      </section>
+    </div>
+  );
+}
+
+function FindSection({ q }: { q: string }) {
+  const rows = okGroupRows();
+  const found = q ? searchOrgs(rows, q) : [];
+  const list = q ? found.slice(0, SEARCH_SHOWN) : rows.filter((r) => r.dollars > 0).slice(0, TOP);
+  return (
+    <section aria-labelledby="ok-find" className="space-y-4">
         <h2 id="ok-find" className="font-heading text-3xl">Find your group</h2>
         <form action="/ok" method="get" role="search" className="flex flex-col gap-3 sm:flex-row">
           <label htmlFor="ok-q" className="sr-only">Group name or city</label>
@@ -71,22 +94,5 @@ export default async function OklahomaPage({ searchParams }: PageProps<"/ok">) {
           ))}
         </ul>
       </section>
-
-      <section aria-labelledby="ok-counties" className="space-y-4">
-        <h2 id="ok-counties" className="font-heading text-3xl">By county</h2>
-        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Oklahoma counties, confirmed money">
-          <table className={`w-full text-left text-lg ${CARD}`}>
-            <caption className="sr-only">Confirmed matches by Oklahoma county</caption>
-            <thead><tr className="bg-field text-base"><th scope="col" className="px-4 py-3">County</th><th scope="col" className="px-4 py-3">Groups</th><th scope="col" className="px-4 py-3">Confirmed</th></tr></thead>
-            <tbody>
-              {counties.map((k) => (
-                <tr key={k.name}><th scope="row" className="px-4 py-2 font-normal">{k.name}</th><td className="px-4 py-2 tabular-nums">{k.groups}</td><td className="px-4 py-2 tabular-nums">{formatDollars(k.dollars, { cents: true })}</td></tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="text-base text-quiet">Groups with no county on file are in the total but not in this table.</p>
-      </section>
-    </div>
   );
 }
