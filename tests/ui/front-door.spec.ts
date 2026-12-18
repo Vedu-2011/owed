@@ -67,7 +67,10 @@ for (const lang of ["en", "es"] as const) {
       await page.goto(href!);
       const line = page.getByTestId("savings-line");
       await expect(line).toBeVisible();
-      await expect(line.locator("a")).toHaveAttribute("href", new RegExp(`^${lang === "es" ? "/es" : ""}/check\\?amount=`));
+      const ein = href!.split("/org/")[1];
+      const pre = lang === "es" ? "/es" : "";
+      await expect(line.locator("a")).toHaveAttribute("href", new RegExp(`^${pre}/check\\?amount=[\\d.]+&org=${ein}$`));
+      await expect(page.getByTestId("packet-link")).toHaveAttribute("href", `${pre}/check/packet?org=${ein}`);
       await noSidewaysAndAxe(page);
       if (SHOT_DIR) await page.getByTestId("org-totals").locator("..").screenshot({ path: `${SHOT_DIR}/${lang}-org-savings-${width}.png` });
     });

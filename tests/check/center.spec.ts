@@ -49,6 +49,8 @@ test.describe("/check round 2", () => {
     const cases = [["fair", "ok", "8"], ["overCap", "stop", "25"], ["upfrontBank", "stop", "10"]] as const;
     for (const [id, verdict, fee] of cases) {
       await page.goto("/check");
+      // After a /check?go=1 page the streamed part can sit next to the shell for a moment; wait for one copy.
+      await expect(page.getByTestId(`sample-${id}`)).toHaveCount(1);
       await page.getByTestId(`sample-${id}`).click();
       await expect(page.getByTestId("verdict")).toHaveAttribute("data-verdict", verdict);
       await expect(page.getByLabel("What fee do they want?")).toHaveValue(fee);
@@ -77,6 +79,9 @@ test.describe("/check round 2", () => {
     await expect(page.getByTestId("verdict")).toHaveAttribute("data-verdict", "stop");
     await expect(page.getByTestId("keep-cap")).toHaveText(usd(cents - cap));
     await expect(page.getByTestId("packet-link").first()).toHaveAttribute("href", `/check/packet?org=${ONE}`);
+    // Wait until the streamed form (amount prefilled, org kept) has replaced the empty shell form before typing.
+    await expect(page.getByLabel("What fee do they want?")).toHaveCount(1);
+    await expect(page.getByLabel("How much money is it?")).toHaveValue((cents / 100).toFixed(2));
     await page.getByLabel("What fee do they want?").fill("5");
     await page.getByRole("button", { name: "Check this offer" }).click();
     await expect(page).toHaveURL(new RegExp(`org=${ONE}`));

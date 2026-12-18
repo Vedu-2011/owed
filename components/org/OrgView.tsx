@@ -11,6 +11,8 @@ import { ShareButton } from "@/components/org/ShareButton";
 import { TellGroup } from "@/components/org/TellGroup";
 import { SampleNote } from "@/components/sample-note";
 import { SavingsLine } from "@/components/check/SavingsLine";
+import { PacketLink } from "@/components/check/CheckParts";
+import { CENTER_EN, CENTER_ES } from "@/lib/check/words-center";
 import type { Match, OrgResult, Property, Tier } from "@/lib/schema";
 import { DATA_SOURCE, readAllOrgs, readOrg } from "@/lib/ui/data";
 import { groupRows, kindGroupOf, plainType } from "@/lib/ui/home-data";
@@ -99,7 +101,8 @@ export function OrgView({ ein, lang }: { ein: string; lang: Lang }) {
                 {DATA_SOURCE === "sample" ? t.fileDated.practice : t.fileDated.live} {formatDate(fileDate, lang)}.
               </p>
             </div>
-            <SavingsLine confirmedDollars={sure} lang={lang} className="text-base" />
+            <SavingsLine confirmedDollars={sure} lang={lang} orgId={org.ein} className="text-base" />
+            {sure > 0 ? <PacketLink c={lang === "es" ? CENTER_ES : CENTER_EN} lang={lang} org={org.ein} /> : null}
             <ShareButton lang={lang} />
           </div>
         </div>
