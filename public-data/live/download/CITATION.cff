@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this data, please cite it like this."
+title: "Owed research download: California nonprofits with money listed by the State Controller (Confirmed, Likely and group totals)"
+type: dataset
+version: "2026-12-16"
+date-released: "2026-12-18"
+authors:
+  - family-names: Mellamputi
+    given-names: Vedhanth
+abstract: >-
+  Organizations only. California nonprofits (IRS list of 2026-12-07) matched by name and place to unclaimed-property
+  records in the California State Controller's "$500 and up" file of 2026-12-16. Confirmed (the headline) and Likely
+  (never added in) properties, group totals, a validation report with ranges and a recall estimate, and the steps to
+  rebuild it. Matches were checked by AI reviewers, not by a person. Not financial or legal advice.
+keywords:
+  - unclaimed property
+  - nonprofits
+  - California
+  - record linkage
