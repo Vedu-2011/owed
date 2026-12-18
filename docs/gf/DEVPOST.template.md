@@ -1,0 +1,78 @@
+## Project name
+Owed
+
+## Tagline (60 characters or less)
+Find nonprofit money the State holds, and spot a bad finder
+
+## About the project (paste between the lines)
+-----
+**Before this competition:** Owed already existed. I built it Dec 5–12, 2026 for BUILD 4 ALL: it matched the State's unclaimed-property file to the IRS list of California nonprofits and let people search, see the proof and learn to claim for free. **Built for this competition (from Dec 17, 2026):** a page on where nonprofit money gets lost, an "Is this offer fair?" checker for finder fees, a re-run of the whole match on the State's newer file, a new accuracy check, and Spanish for the new pages. **AI:** Claude Code wrote the code from my plans; there is no AI in the matcher, the money math or the offer checker. Full disclosure is near the end.
+
+**In short:** California is holding **${{totals.confirmed.cents}}** that the State's own file ties to **{{totals.confirmed.orgsWithCash}}** nonprofits ({{totals.confirmed.properties}} payments, State file dated {{fileDate}}). Small groups lose money this way when an account closes or a check is never cashed. Then someone offers to "recover" it for a cut. Owed finds the money, shows the proof, and checks whether a finder's offer is fair, so a treasurer keeps more of what is theirs.
+
+## The problem
+A small nonprofit often has about three months of cash or less. In the Nonprofit Finance Fund's 2025 survey, {{nff.share}} of groups said so. When the State is holding a few hundred or a few thousand dollars for them, it matters. Half of the groups Owed found are owed less than {{halfBelow}}.
+
+Claiming is free on the State Controller's site. But the State's own brochure says a "finder" may charge up to 10 percent, and the FTC warns that an upfront "processing" fee is a scam. A busy treasurer has no quick way to tell a fair offer from a bad one.
+
+## What's new for this competition
+1. **Where nonprofit money gets lost** (`/insights`, also in Spanish). The Confirmed dollars grouped by kind of payment, by who was holding it (banks, insurers, government offices, other) and by size, plus the biggest holders by name, as the State's file spells them. It ends with a short "how a treasurer can stop this" list. One payment type, {{topType.label}}, is {{topType.share}} of the dollars, because a single {{topProperty.dollars}} payment sits in it, so the page shows payment counts next to dollars. Most holders ({{holderOther.share}} of the dollars) are "Other": the name did not tell my keyword rules what kind of company it was, and the page says so.
+2. **Is this offer fair?** (`/check`, also in Spanish). A treasurer types the amount and the finder's fee, and ticks anything that happened (money up front, a bank login, a Social Security number, a rush, "only we can claim it"). Owed checks it against California's 10 percent cap and says "Stop", "Be careful" or "Nothing you told me breaks the rules", with the law quoted and what the group keeps. Example: on {{example.cash}} (a real group page) the most a finder may charge is {{example.cap}}, so the group keeps at least {{example.keep}}. Plain rules in code, no AI, nothing stored. {{savingsSentence}}
+3. **Fresh data.** The State published a newer file on {{fileDate}} and the IRS list is dated {{irsDate}}. I re-ran the whole match on both with the same rules. {{newSince.groups}} groups and {{newSince.cash}} are new since the {{newSince.prev}} file. I ran the match from scratch twice and the two outputs were identical.
+4. **A new accuracy check** on {{acc.pairs}} newly matched pairs. Two AI reviewers (not a person), each alone and blind, saw only names, city and ZIP. They called {{acc.right}} of {{acc.pairs}} right and {{acc.wrong}} wrong (95% range {{acc.low}}–100%). That is a small sample, and both reviewers said "same" for every pair, so it shows no wrong match was visible from those fields. It is not a statewide rate.
+
+## What it does (the old parts, still in the app)
+Search for a group or a town. A group page lists each amount with its State ID and a plain sentence on why I think it is that group. Every match is Confirmed or Likely, and only Confirmed is added into the big number. A three-step claim page, a "tell this group" notice, a county and town map, a "this is not us" button, and a page where you type two names and watch the computer decide.
+
+## The law in plain words (what the checker uses)
+California Code of Civil Procedure §1582, read in the State Controller's law book (Feb 2026):
+- The fee may be "not in excess of 10 percent of the recovered property."
+- An agreement is invalid if it "requires the owner to pay a fee or compensation prior to approval of the claim".
+- The finder must tell the owner what the property is, that the Controller holds it, and where to claim it directly.
+The cap does not apply to county probated estates. The checker covers cash property claims by a finder and cannot know your whole situation.
+
+## How I built it
+Two public files: the State Controller's unclaimed-property download (dated {{fileDate}}, {{stateRows}} owner rows) and the IRS list of tax-exempt groups (dated {{irsDate}}, {{irsOrgs}} organizations). Plain code cleans names, scores {{pairs}} pairs and sets a tier. Money is added by code only. A privacy filter drops rows that look like a person before anything is saved, and {{heldBack}} more groups were held back after matching. The pages are made from small data files built ahead of time, so they load on a slow phone. The offer checker is a short list of rules with a test for each one. {{tests}} automated tests pass.
+
+## Challenges
+- One payment is {{topProperty.share}} of all the dollars, so a chart of dollars alone would be one bar. I show counts too.
+- Being strict makes the number small. I chose a smaller true number over a bigger guess.
+- My first accuracy test (Dec 10, 300 pairs, two AI reviewers) found a real bug in my rules: a university matched to a student honor-society chapter. {{old.right}} of {{old.shown}} Confirmed pairs were right (range {{old.low}}–{{old.high}}). I fixed it without touching other rules. A later test of 150 fresh Confirmed pairs found {{fresh.right}} right, {{fresh.wrong}} wrong, {{fresh.unsure}} unsure (range {{fresh.low}}–{{fresh.high}}). The reviewers are AI, not a person.
+- A public GitHub project from Nov 16, 2026 also matches the State's file to the IRS list (a data file and write-up, no app or checker as far as I could see on Dec 17). Owed is not the first to try this match. What I add is the proof on each match, the privacy rules, the claim steps and the offer checker.
+
+## Limits (please read)
+- **For learning and checking only. Not financial or legal advice.** The checker is a classroom tool and can be wrong.
+- Owed is not the State. Claiming is free on the State Controller's site. Never pay anyone to claim.
+- A match can be wrong. No result does not mean nothing is owed.
+- "Up to {{feeCeiling}} in fees" is a ceiling: it assumes every group paid a finder the full 10%. It is not money anyone saved.
+- Accuracy numbers come from two AI reviewers, not a person, on small samples. A person has not checked them.
+- Only California. The Spanish pages have not been read by a native speaker.
+- Real people are not shown. Rows that look like a person are removed.
+
+## Disclosure
+**Pre-existing work.** Owed (BUILD 4 ALL, Dec 5–12, 2026): the matcher, privacy rules, search, group pages, claim steps, map, "how it decides", Method page and first Spanish pages. https://devpost.com/software/owed-j7934s
+**New for this event (from Dec 17, 2026):** the four items above, from the git history after Dec 17, 5:30 PM PT. The full commit list is in docs/gf/DISCLOSURE.md.
+**AI help.** Claude Code (Anthropic) wrote the code from my plans. Claude chat helped me plan. Blind Claude reviewers (not a person) labeled name pairs in the accuracy checks. There is no AI in the matcher or the money math, and the site makes no AI call.
+**What I made myself.** The idea, the rules and tiers, what to show and what to hold back, the safety wording, and the choice of what is new.
+**Third party.** Public State and IRS files; Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Zod, DuckDB, Parquet, Vitest, Playwright, axe-core, Vercel, Upstash Redis. Licenses: Method page credits.
+
+## Sources
+- State Controller, Download Unclaimed Property Records: https://sco.ca.gov/upd_download_property_records.html (file dated {{fileDate}})
+- IRS, Exempt Organizations Business Master File: https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf (dated {{irsDate}})
+- State Controller, Unclaimed Property Law and Regulations (CCP §1582, Feb 2026): https://www.sco.ca.gov/files-upd/guide_upd_updlaw.pdf
+- State Controller brochure ("you may directly claim your property free of charge."): https://www.sco.ca.gov/Files-EO/ucp_brochure.pdf
+- FTC, "How to handle unexpected calls about unclaimed funds" (Mar 30, 2026): https://consumer.ftc.gov/consumer-alerts/2026/03/how-handle-unexpected-calls-about-unclaimed-funds
+- Nonprofit Finance Fund, 2025 State of the Nonprofit Sector Survey: https://nff.org/wp-content/uploads/NFF-2025-Survey-Executive-Summary-1.pdf
+- Full list with dates and quotes: docs/SOURCES.md
+-----
+
+## Built with
+Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Zod, DuckDB, Parquet, Vitest, Playwright, axe-core, Vercel, Upstash Redis
+
+## Try-it links
+- Live site: <LIVE URL, https://owed-ashen.vercel.app unless a new one is set>
+- Code repo: <REPO URL or none>
+- Video (2:30 or less): <VIDEO URL>
+
+## Prize picks
+Best Practical Impact and Best Innovation. (Prizes are 1st, 2nd, 3rd, Best Innovation, Best Practical Impact.)

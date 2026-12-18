@@ -7,7 +7,10 @@ const count = z.number().int().min(0);
 const money = z.number().min(0);
 const nonEmpty = z.string().trim().min(1);
 
-export const HOLDER_KINDS = ["bank", "insurance", "payroll_vendor", "government", "other"] as const;
+// Round 2 (Dec 17): "health_plan" and "payments" added. Old files without them still parse.
+export const HOLDER_KINDS = [
+  "bank", "insurance", "health_plan", "payroll_vendor", "payments", "government", "other",
+] as const;
 export const SIZE_BUCKETS = ["<100", "100-499", "500-1999", "2000-9999", "10000-49999", "50000+"] as const;
 export type HolderKind = (typeof HOLDER_KINDS)[number];
 export type SizeBucket = (typeof SIZE_BUCKETS)[number];
@@ -27,6 +30,17 @@ export const InsightsSchema = z.object({
   bySize: z.array(z.object({ bucket: z.enum(SIZE_BUCKETS), groups: count, cash: money })),
   /** maxFeesAvoided = capPct% of totals.cash, computed by code. */
   finderFee: z.object({ capPct: z.number().min(0).max(100), maxFeesAvoided: money }),
+  /** Round 2, OPTIONAL: per-group spread so the page can show median vs mean honestly. */
+  stats: z
+    .object({
+      medianGroupCash: money,
+      meanGroupCash: money,
+      groupsUnder500: count,
+      /** Biggest single property's share of totals.cash, 0–1. */
+      topPropertyShare: z.number().min(0).max(1),
+      topPropertyTypeLabel: nonEmpty,
+    })
+    .optional(),
   newSince: z
     .object({ prevFileDate: isoDate, newProperties: count, newGroups: count, newCash: money })
     .nullable(),
@@ -54,6 +68,13 @@ export function insightsSumProblems(d: Insights): string[] {
   check("bySize cash (cents)", sumCents(d.bySize), total);
   check("bySize groups", sumOf(d.bySize, (x) => x.groups), d.totals.groups);
   check("finderFee (cents)", cents(d.finderFee.maxFeesAvoided), Math.round((total * d.finderFee.capPct) / 100));
+  if (d.stats) {
+    const under500 = sumOf(d.bySize.filter((x) => x.bucket === "<100" || x.bucket === "100-499"), (x) => x.groups);
+    check("stats.groupsUnder500", d.stats.groupsUnder500, under500);
+    if (d.totals.groups > 0) {
+      check("stats.meanGroupCash (cents)", cents(d.stats.meanGroupCash), Math.round(total / d.totals.groups));
+    }
+  }
   if (new Set(d.byHolderKind.map((x) => x.kind)).size !== d.byHolderKind.length) out.push("byHolderKind: repeated kind");
   if (new Set(d.bySize.map((x) => x.bucket)).size !== d.bySize.length) out.push("bySize: repeated bucket");
   return out;
