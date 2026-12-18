@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { buildInsights, propertyTypeCode, sizeBucket, SIZE_BUCKETS, type Insights, type OrgFileLike } from "../../../pipeline/insights/build";
+import { buildInsights, medianCents, propertyTypeCode, sizeBucket, SIZE_BUCKETS, type Insights, type OrgFileLike } from "../../../pipeline/insights/build";
 import { holderKind } from "../../../pipeline/insights/kinds";
 import { loadLabels, parseCsv } from "../../../pipeline/insights/run";
 import { problemWithName } from "../../../pipeline/audit/people.mjs";
@@ -85,6 +85,16 @@ describe("topHolders", () => {
     expect(problemWithName("Pretend Bank NA")).not.toBeNull();
     expect(insights.topHolders.map((h) => h.name)).toContain("Pretend Bank NA");
   });
+  it("the broad round-2 kinds also get the people check (a one-person business with MEDICAL in its name)", () => {
+    const names = ["Jane Doe Medical", "Sam Roe Merchant"];
+    const r = run([file("Q", names.map((holder, i) => ({ id: `q${i}`, amount: 900, type: "MS08: X", holder })))]);
+    for (const name of names) {
+      expect(problemWithName(name), name).not.toBeNull();
+      expect(r.insights.topHolders.map((h) => h.name)).not.toContain(name);
+    }
+    expect(r.notes.holdersKeptOutOfTopList).toBe(2);
+    expect(r.insights.byHolderKind.find((k) => k.kind === "health_plan")?.properties).toBe(1); // still counted in the totals
+  });
   it("is sorted by cash and capped at 15", () => {
     const many = file("Z", Array.from({ length: 20 }, (_, i) => ({ id: `z${i}`, amount: 100 + i, type: "MS08: X", holder: `Holder ${i} LLC` })));
     const top = run([many]).insights.topHolders;
@@ -112,7 +122,41 @@ describe("holderKind", () => {
     ["ADP Inc", "payroll_vendor"], ["Acme Payroll Services", "payroll_vendor"],
     ["State of Nowhere", "government"], ["Fake Unified School District", "government"],
     ["Cobalt Widgets Inc", "other"], ["Mutual Bank", "bank"],
+    // Round 2
+    ["Pretend Health Plan Inc", "health_plan"], ["Made Up Dental Group", "health_plan"], ["Imaginary Medical Center", "health_plan"],
+    ["Pretend Life and Health Co", "insurance"], // insurance rule comes first: its word LIFE matches before HEALTH
+    ["Example Payments LLC", "payments"], ["Made Up Merchant Services", "payments"],
+    ["Pretend Payroll Payments", "payroll_vendor"], // payroll rule comes first
+    ["State of Nowhere Department of Health", "government"], ["Fake Unified School District Medical Fund", "government"], // old rules keep their answers
+    ["Healthy Foods Inc", "other"], ["Repayments Ltd", "other"], // whole words only
   ])("%s → %s", (name, kind) => expect(holderKind(name)).toBe(kind));
+});
+
+describe("stats (round 2)", () => {
+  const { insights } = run(sample);
+  it("fills median, mean, under-500 groups, top property share and label from the same Confirmed rows", () => {
+    // Groups with cash: A 600.30, B 2,500.00, C 60,000.00
+    expect(insights.stats).toEqual({
+      medianGroupCash: 2500,
+      meanGroupCash: 21033.43, // 63,100.30 / 3 = 21,033.4333 → to the cent
+      groupsUnder500: 0,
+      topPropertyShare: 6_000_000 / 6_310_030, // in cents
+      topPropertyTypeLabel: "Accounts Payable",
+    });
+  });
+  it("groupsUnder500 is the two smallest size buckets", () => {
+    const small = run([file("S", [{ id: "a", amount: 50, type: "AC01: X", holder: "H" }]), file("T", [{ id: "b", amount: 499.99, type: "AC01: X", holder: "H" }]), file("U", [{ id: "c", amount: 500, type: "AC01: X", holder: "H" }])]);
+    expect(small.insights.stats?.groupsUnder500).toBe(2);
+    expect(small.insights.stats?.groupsUnder500).toBe(small.insights.bySize[0].groups + small.insights.bySize[1].groups);
+  });
+  it("an even number of groups averages the middle two to the cent", () => {
+    expect(medianCents([100, 201])).toBe(151); // 150.5 rounds up
+    expect(medianCents([100, 300, 500, 900])).toBe(400);
+    expect(medianCents([7])).toBe(7);
+  });
+  it("is left out when no group has readable cash", () => {
+    expect(run([file("Z", [{ id: "n", amount: null, type: "AC01: X", holder: "H" }])]).insights.stats).toBeUndefined();
+  });
 });
 
 describe("newSince", () => {
@@ -164,7 +208,7 @@ describe.skipIf(!existsSync(path.join(live, "orgs")))("live data", () => {
     expect(insights.topHolders.length).toBeLessThanOrEqual(15);
     for (const h of insights.topHolders) {
       const problem = problemWithName(h.name);
-      if (h.kind === "other") expect(problem, h.kind).toBeNull();
+      if (h.kind === "other" || h.kind === "health_plan" || h.kind === "payments") expect(problem, h.kind).toBeNull();
       else expect(["email", "phone"]).not.toContain(problem);
     }
   });

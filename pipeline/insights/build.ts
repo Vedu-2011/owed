@@ -37,6 +37,11 @@ export interface Insights {
   topHolders: { name: string; kind: HolderKind; properties: number; groups: number; cash: number }[];
   bySize: { bucket: SizeBucket; groups: number; cash: number }[];
   finderFee: { capPct: number; maxFeesAvoided: number };
+  /** Round 2. Same Confirmed rows as everything above. Null only when there are no groups with cash. */
+  stats?: {
+    medianGroupCash: number; meanGroupCash: number; groupsUnder500: number;
+    topPropertyShare: number; topPropertyTypeLabel: string;
+  };
   newSince: null | { prevFileDate: string; newProperties: number; newGroups: number; newCash: number };
 }
 
@@ -80,6 +85,36 @@ function add(b: Bucket, ein: string, cents: number) {
 }
 const toCents = (amount: number | null) => (amount === null ? 0 : Math.round(amount * 100));
 
+/** Median of whole cents; an even count averages the middle two and rounds to the cent. */
+export function medianCents(sorted: number[]): number {
+  const n = sorted.length;
+  const mid = n >> 1;
+  return n % 2 === 1 ? sorted[mid] : Math.round((sorted[mid - 1] + sorted[mid]) / 2);
+}
+
+/**
+ * Groups = those with cash above zero (the same groups bySize counts). Mean is totals.cash / totals.groups to the cent,
+ * which is what the schema check recomputes, so the group count here must equal totals.groups.
+ */
+function buildStats(
+  sizes: Map<SizeBucket, { groups: number; cents: number }>,
+  groupCents: Map<string, number>,
+  topProperty: { cents: number; code: string },
+  totalCents: number,
+  byPropertyType: { code: string; label: string }[],
+): Insights["stats"] | undefined {
+  const withCash = [...groupCents.values()].filter((c) => c > 0).sort((a, b) => a - b);
+  if (withCash.length === 0 || totalCents <= 0) return undefined;
+  const topLabel = byPropertyType.find((t) => t.code === topProperty.code)?.label ?? titleish(topProperty.code);
+  return {
+    medianGroupCash: toDollars(medianCents(withCash)),
+    meanGroupCash: toDollars(Math.round(totalCents / withCash.length)),
+    groupsUnder500: sizes.get("<100")!.groups + sizes.get("100-499")!.groups,
+    topPropertyShare: topProperty.cents / totalCents,
+    topPropertyTypeLabel: topLabel,
+  };
+}
+
 export function buildInsights(input: InsightsInput): { insights: Insights; notes: InsightsNotes } {
   const byType = new Map<string, Bucket>();
   const byKind = new Map<HolderKind, Bucket>(HOLDER_KINDS.map((k) => [k, bucket()]));
@@ -88,6 +123,7 @@ export function buildInsights(input: InsightsInput): { insights: Insights; notes
   const total = bucket();
   const newIds = { properties: 0, cents: 0, eins: new Set<string>() };
   const seen = new Set<string>();
+  let topProperty = { cents: 0, code: "" };
 
   for (const file of input.orgs) {
     const ein = file.org.ein;
@@ -101,6 +137,7 @@ export function buildInsights(input: InsightsInput): { insights: Insights; notes
       const holder = cleanHolder(p.holder);
       const kind = holderKind(holder);
       add(total, ein, cents);
+      if (cents > topProperty.cents) topProperty = { cents, code: propertyTypeCode(p.type) };
       groupCents.set(ein, (groupCents.get(ein) ?? 0) + cents);
       const code = propertyTypeCode(p.type);
       add(byType.get(code) ?? byType.set(code, bucket()).get(code)!, ein, cents);
@@ -134,11 +171,12 @@ export function buildInsights(input: InsightsInput): { insights: Insights; notes
   });
 
   // The people check was written for group names, so it would flag "WELLS FARGO" (no group word). A holder a keyword rule
-  // already placed as a bank, insurer, payroll/vendor or government office is a company; only "other" holders get the check.
+  // already placed as a bank, insurer, payroll/vendor or government office is a company; "other" holders and the two broad
+  // round-2 kinds (health_plan, payments: "JOHN SMITH MEDICAL" is possible) get the check.
   let keptOut = 0;
   const contactText = (name: string) => /^(?:email|phone)$/.test(input.nameProblem(name) ?? "");
   const eligible = [...byHolder.values()].filter((h) => {
-    const ok = h.kind === "other" ? input.nameProblem(h.display) === null : !contactText(h.display);
+    const ok = h.kind === "other" || h.kind === "health_plan" || h.kind === "payments" ? input.nameProblem(h.display) === null : !contactText(h.display);
     if (!ok) keptOut += 1;
     return ok;
   });
@@ -155,12 +193,14 @@ export function buildInsights(input: InsightsInput): { insights: Insights; notes
     s.cents += cents;
   }
 
+  const stats = buildStats(sizes, groupCents, topProperty, total.cents, byPropertyType);
   const insights: Insights = {
     fileDate: input.fileDate, irsDate: input.irsDate, generatedAt: input.generatedAt, basis: "confirmed",
     totals: { groups: total.eins.size, properties: total.properties, cash: toDollars(total.cents) },
     byPropertyType, byHolderKind, topHolders,
     bySize: SIZE_BUCKETS.map((bk) => ({ bucket: bk, groups: sizes.get(bk)!.groups, cash: toDollars(sizes.get(bk)!.cents) })),
     finderFee: { capPct: FINDER_FEE_CAP_PCT, maxFeesAvoided: Math.round((total.cents * FINDER_FEE_CAP_PCT) / 100) / 100 },
+    ...(stats ? { stats } : {}),
     newSince: input.prev
       ? { prevFileDate: input.prev.fileDate, newProperties: newIds.properties, newGroups: newIds.eins.size, newCash: toDollars(newIds.cents) }
       : null,

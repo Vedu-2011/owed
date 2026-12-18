@@ -1,7 +1,7 @@
 {
   "fileDate": "2026-12-16",
   "irsDate": "2026-12-07",
-  "generatedAt": "2026-12-18T02:19:54.888Z",
+  "generatedAt": "2026-12-18T03:22:15.530Z",
   "basis": "confirmed",
   "totals": {
     "groups": 487,
@@ -496,10 +496,22 @@
       "cash": 150004.05
     },
     {
+      "kind": "health_plan",
+      "properties": 85,
+      "groups": 51,
+      "cash": 1876680.72
+    },
+    {
       "kind": "payroll_vendor",
       "properties": 0,
       "groups": 0,
       "cash": 0
+    },
+    {
+      "kind": "payments",
+      "properties": 10,
+      "groups": 8,
+      "cash": 34266.97
     },
     {
       "kind": "government",
@@ -509,15 +521,15 @@
     },
     {
       "kind": "other",
-      "properties": 607,
-      "groups": 369,
-      "cash": 3369508.17
+      "properties": 512,
+      "groups": 327,
+      "cash": 1458560.48
     }
   ],
   "topHolders": [
     {
       "name": "ELEVANCE HEALTH INC",
-      "kind": "other",
+      "kind": "health_plan",
       "properties": 16,
       "groups": 13,
       "cash": 1557908.65
@@ -531,7 +543,7 @@
     },
     {
       "name": "KAISER FOUNDATION HEALTH PLAN OF SO CAL",
-      "kind": "other",
+      "kind": "health_plan",
       "properties": 13,
       "groups": 7,
       "cash": 119423.28
@@ -615,7 +627,7 @@
     },
     {
       "name": "HEALTH NET COMMUNITY SOLUTIONS INC",
-      "kind": "other",
+      "kind": "health_plan",
       "properties": 5,
       "groups": 3,
       "cash": 35683.66
@@ -656,6 +668,13 @@
   "finderFee": {
     "capPct": 10,
     "maxFeesAvoided": 397724.8
+  },
+  "stats": {
+    "medianGroupCash": 1450,
+    "meanGroupCash": 8166.83,
+    "groupsUnder500": 1,
+    "topPropertyShare": 0.384401762804825,
+    "topPropertyTypeLabel": "Commissions"
   },
   "newSince": {
     "prevFileDate": "2026-12-02",

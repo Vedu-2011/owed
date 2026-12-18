@@ -13,7 +13,8 @@ export type SourceId =
   | "ftc_personal"
   | "ftc_pressure"
   | "ftc_fake_gov"
-  | "naupa_free";
+  | "naupa_free"
+  | "claimit_papers";
 
 export interface Source {
   id: SourceId;
@@ -30,6 +31,9 @@ const BROCHURE = "https://www.sco.ca.gov/Files-EO/ucp_brochure.pdf";
 const HANDBOOK = "https://www.sco.ca.gov/Files-UPD/guide_investigator_handbook.pdf";
 const FTC = "https://consumer.ftc.gov/consumer-alerts/2026/03/how-handle-unexpected-calls-about-unclaimed-funds";
 const NAUPA = "https://unclaimed.org/can-i-really-search-for-free/";
+/** ClaimIt "Submit documentation". Opened in a real browser Dec 17, 2026. The State's older business-claim page
+ * (sco.ca.gov/upd_claim_filinginstr_business.html) now says "The page you requested is not found", so it is not used. */
+export const CLAIMIT_PAPERS_URL = "https://claimit.ca.gov/app/claim/how-to-complete";
 
 const LAW_NAME = {
   en: "California Code of Civil Procedure §1582 (State Controller's law book, Feb 2026)",
@@ -88,5 +92,10 @@ export const SOURCES: Readonly<Record<SourceId, Source>> = {
     id: "naupa_free", url: NAUPA, opened: "2026-12-17",
     name: { en: "National Association of Unclaimed Property Administrators", es: "Asociación Nacional de Administradores de Propiedad No Reclamada (NAUPA)" },
     quote: "It is free to search for and claim your missing money!",
+  },
+  claimit_papers: {
+    id: "claimit_papers", url: CLAIMIT_PAPERS_URL, opened: "2026-12-17",
+    name: { en: "ClaimIt, the State Controller's claim site: send your papers", es: "ClaimIt, el sitio de reclamos del Contralor: enviar documentos" },
+    quote: "The items required will be listed on the claim form attachment.",
   },
 };
