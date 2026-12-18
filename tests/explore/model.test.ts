@@ -5,6 +5,7 @@ import { describe, expect, test } from "vitest";
 import {
   DEFAULT_VIEW, VIEW_IDS, csvCell, defaultSort, exploreHref, loadTable, nextSort, parseSort, parseView, sortRows, tableToCsv, type ExploreRow,
 } from "@/components/explore/model";
+import { localize } from "@/components/explore/localize";
 import { EXPLORE_EN, EXPLORE_ES } from "@/components/explore/strings";
 import { DATA_DIR } from "@/lib/ui/data";
 
@@ -38,6 +39,8 @@ function fakeDir(): string {
     fileDate: "2026-12-16",
     places: [
       { slug: "x-county", name: "X County", kind: "county", confirmedDollars: 500, confirmedOrgCount: 6 },
+      { slug: "small-county", name: "Small County", kind: "county", confirmedDollars: 77, confirmedOrgCount: 3 },
+      { slug: "empty-county", name: "Empty County", kind: "county", confirmedDollars: 0, confirmedOrgCount: 0 },
       { slug: "y-town", name: "Y Town", kind: "town", confirmedDollars: 90, confirmedOrgCount: 5 },
     ],
   }));
@@ -111,9 +114,27 @@ describe("loadTable", () => {
   });
   test("county view lists counties only and has no range", () => {
     const t = loadTable(dir, "county")!;
-    expect(t.rows.map((r) => r.id)).toEqual(["x-county"]);
+    expect(t.rows.map((r) => r.id)).toEqual(["x-county", "small-county", "empty-county"]);
     expect(t.unit).toBeNull();
     expect(t.rows[0]).toMatchObject({ measure: null, lo: null, hi: null, count: 6, dollars: 500 });
+  });
+  test("a county with 1 to 4 organizations is hidden; one with none is shown", () => {
+    const t = loadTable(dir, "county")!;
+    expect(t.rows.find((r) => r.id === "small-county")).toMatchObject({ hidden: true, count: null, dollars: null });
+    expect(t.rows.find((r) => r.id === "empty-county")).toMatchObject({ hidden: false, count: 0 });
+  });
+  test("only a column the view really has can be sorted", () => {
+    expect(parseSort("county", "measure", "asc")).toEqual(defaultSort("county"));
+    expect(parseSort("county", "base", "asc")).toEqual(defaultSort("county"));
+    expect(parseSort("holder", "base", "asc")).toEqual(defaultSort("holder"));
+    expect(parseSort("size", "base", "asc")).toEqual({ key: "base", dir: "asc" });
+  });
+  test("Spanish labels are sorted as Spanish words, the same on the page and in the CSV", () => {
+    const es = localize(loadTable(dir, "size")!, EXPLORE_ES);
+    const raw = loadTable(dir, "size")!;
+    expect(es.rows.map((r) => r.id)).toEqual(raw.rows.map((r) => r.id));
+    const sorted = sortRows(es.rows, { key: "label", dir: "asc" }).map((r) => r.label);
+    expect(sorted).toEqual([...sorted].sort((a, b) => a.localeCompare(b)));
   });
   test("a missing or broken file gives null, not a crash", () => {
     expect(loadTable(path.join(os.tmpdir(), "no-such-explore-dir"), "size")).toBeNull();

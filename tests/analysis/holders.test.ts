@@ -205,3 +205,9 @@ describe("published holders.json agrees with the rest of the site's numbers", ()
     }
   });
 });
+
+describe("edge cases", () => {
+  test("no cash properties is a clear error, not a crash deep inside", () => {
+    expect(() => analyzeHolders([], allOk, 10, 1)).toThrow(/no Confirmed cash/);
+  });
+});

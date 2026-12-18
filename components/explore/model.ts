@@ -11,6 +11,17 @@ export const DEFAULT_VIEW: ViewId = "size";
 export const SORT_KEYS = ["label", "base", "count", "dollars", "measure"] as const;
 export type SortKey = (typeof SORT_KEYS)[number];
 export type SortDir = "asc" | "desc";
+/** Which columns each view has (the address may only sort by one of these). */
+export const VIEW_COLUMNS: Record<ViewId, readonly SortKey[]> = {
+  size: ["label", "base", "count", "dollars", "measure"],
+  age: ["label", "base", "count", "dollars", "measure"],
+  field: ["label", "base", "count", "dollars", "measure"],
+  county: ["label", "count", "dollars"],
+  type: ["label", "count", "dollars", "measure"],
+  holder: ["label", "count", "dollars", "measure"],
+};
+/** Counts of 1 to 4 groups are hidden, the same rule as the published research files. */
+export const SUPPRESS_BELOW = 5;
 export interface Sort { key: SortKey | null; dir: SortDir }
 
 /** "per1000" = Confirmed groups per 1,000 on the IRS list (Wilson range). "percent" = share of all Confirmed dollars (bootstrap range). */
@@ -95,7 +106,7 @@ function fromLeftBehind(dir: string, partition: string, view: ViewId): ExploreTa
       hidden: false, oneProperty: null,
     };
   });
-  return { view, unit: "per1000", columns: ["label", "base", "count", "dollars", "measure"], rows, hiddenLeftOut: 0, fileDate: parsed.data.dataDates.controllerFile, resamples: null };
+  return { view, unit: "per1000", columns: VIEW_COLUMNS[view], rows, hiddenLeftOut: 0, fileDate: parsed.data.dataDates.controllerFile, resamples: null };
 }
 
 function fromHolders(dir: string, which: "byKind" | "byType", view: ViewId): ExploreTable | null {
@@ -112,7 +123,7 @@ function fromHolders(dir: string, which: "byKind" | "byType", view: ViewId): Exp
   const hiddenRows = all.filter((g) => g.suppressed);
   const keepHidden = which === "byKind" ? hiddenRows.map((g) => hiddenRow(g.id, g.label, null)) : [];
   return {
-    view, unit: "percent", columns: ["label", "count", "dollars", "measure"], rows: [...rows, ...keepHidden],
+    view, unit: "percent", columns: VIEW_COLUMNS[view], rows: [...rows, ...keepHidden],
     hiddenLeftOut: which === "byKind" ? 0 : hiddenRows.length, fileDate: parsed.data.dataDates.controllerFile, resamples: parsed.data.reproduce.bootstrapResamples,
   };
 }
@@ -120,10 +131,12 @@ function fromHolders(dir: string, which: "byKind" | "byType", view: ViewId): Exp
 function fromPlaces(dir: string): ExploreTable | null {
   const parsed = PlacesZ.safeParse(readJson(path.join(dir, "places", "index.json")));
   if (!parsed.success) return null;
-  const rows = parsed.data.places.filter((p) => p.kind === "county").map((p): ExploreRow => ({
-    id: p.slug, label: p.name, base: null, count: p.confirmedOrgCount, dollars: p.confirmedDollars, measure: null, lo: null, hi: null, hidden: false, oneProperty: null,
-  }));
-  return { view: "county", unit: null, columns: ["label", "count", "dollars"], rows, hiddenLeftOut: 0, fileDate: parsed.data.fileDate, resamples: null };
+  const rows = parsed.data.places.filter((p) => p.kind === "county").map((p): ExploreRow =>
+    p.confirmedOrgCount > 0 && p.confirmedOrgCount < SUPPRESS_BELOW
+      ? hiddenRow(p.slug, p.name, null)
+      : { id: p.slug, label: p.name, base: null, count: p.confirmedOrgCount, dollars: p.confirmedDollars, measure: null, lo: null, hi: null, hidden: false, oneProperty: null },
+  );
+  return { view: "county", unit: null, columns: VIEW_COLUMNS.county, rows, hiddenLeftOut: 0, fileDate: parsed.data.fileDate, resamples: null };
 }
 
 /** One view's table, or null when its data file is missing or not the shape we expect. */
@@ -152,7 +165,7 @@ export function defaultSort(view: ViewId): Sort {
 export function parseSort(view: ViewId, key: unknown, dir: unknown): Sort {
   const k = Array.isArray(key) ? key[0] : key;
   const d = Array.isArray(dir) ? dir[0] : dir;
-  if (!(SORT_KEYS as readonly string[]).includes(k as string)) return defaultSort(view);
+  if (!(VIEW_COLUMNS[view] as readonly string[]).includes(k as string)) return defaultSort(view);
   return { key: k as SortKey, dir: d === "asc" ? "asc" : "desc" };
 }
 
@@ -161,7 +174,7 @@ export function sortRows(rows: readonly ExploreRow[], sort: Sort): ExploreRow[] 
   if (!sort.key) return [...rows];
   const key = sort.key;
   const sign = sort.dir === "asc" ? 1 : -1;
-  const value = (r: ExploreRow): number | string | null => (key === "label" ? r.label : r.hidden ? null : r[key]);
+  const value = (r: ExploreRow): number | string | null => (key === "label" ? r.label : r.hidden && key !== "base" ? null : r[key]);
   return rows
     .map((r, i) => ({ r, i, v: value(r) }))
     .sort((a, b) => {

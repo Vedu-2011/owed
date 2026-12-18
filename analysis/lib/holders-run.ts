@@ -23,7 +23,7 @@ export function runHolders(root: string): HoldersOut {
     title: "Which companies hold the Confirmed nonprofit money at the State?",
     dataDates: { controllerFile: stats.fileDate, irsFile: stats.irsDate },
     disclosure:
-      "Aggregates only. Holder names are companies, copied from the State Controller's file; a name that could look like a person is withheld (null). No organization, address or person appears here. Groups with 1 to 4 organizations are hidden (null). For learning and checking only. Not financial or legal advice.",
+      "Aggregates only. Holder names are companies, copied from the State Controller's file; a name that could look like a person is withheld (null). No organization, address or person appears here. Kinds of holder and kinds of property with 1 to 4 organizations are hidden (null); single-holder rows are not hidden (they carry a company name and counts, no organization). For learning and checking only. Not financial or legal advice.",
     reproduce: {
       command: "npx tsx analysis/holders.ts",
       seed: HOLDER_SEED,

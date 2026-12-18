@@ -2,6 +2,7 @@
 // No client JavaScript: the view picker and the sort headers are plain links, so every view works without JS.
 import { SampleNote } from "@/components/sample-note";
 import { formatDate, formatDollars } from "@/lib/ui/money";
+import { localize } from "./localize";
 import {
   VIEW_IDS, exploreHref, nextSort, sortRows, type ExploreRow, type ExploreTable, type MeasureUnit, type Sort, type SortKey, type ViewId,
 } from "./model";
@@ -27,8 +28,8 @@ function rangeText(r: ExploreRow, unit: Exclude<MeasureUnit, null>, t: ExploreSt
   return `${measureText(r.lo, unit, lang)} ${t.rangeWord} ${measureText(r.hi, unit, lang)}`;
 }
 
-function labelOf(table: ExploreTable, r: ExploreRow, t: ExploreStrings): string {
-  return table.view === "holder" ? t.holderKind(r.id, r.label) : t.labelFor(table.view, r.id, r.label);
+function labelOf(_table: ExploreTable, r: ExploreRow, _t: ExploreStrings): string {
+  return r.label; // already in the page's language (see localize)
 }
 
 function ViewPicker({ view, t }: { view: ViewId; t: ExploreStrings }) {
@@ -133,7 +134,7 @@ function HeaderCell({ col, table, sort, t }: { col: SortKey; table: ExploreTable
 }
 
 function DataTable({ table, rows, sort, t, lang }: { table: ExploreTable; rows: ExploreRow[]; sort: Sort; t: ExploreStrings; lang: Lang }) {
-  const caption = t.tableCaption(t.views[table.view].title, rows.length);
+  const caption = t.tableCaption(t.views[table.view].title, t.rowsWord(rows.length));
   return (
     <div role="region" aria-label={caption} tabIndex={0} className={`${CARD} overflow-x-auto px-0 sm:px-0 ${FOCUS}`}>
       <table className="w-full min-w-[34rem] text-left text-base sm:min-w-0 sm:text-lg" data-testid="explore-table">
@@ -154,11 +155,12 @@ function DataTable({ table, rows, sort, t, lang }: { table: ExploreTable; rows: 
   );
 }
 
-export function ExploreView({ view, sort, table, t, lang = "en", csvHref }: {
+export function ExploreView({ view, sort, table: rawTable, t, lang = "en", csvHref }: {
   view: ViewId; sort: Sort; table: ExploreTable | null; t: ExploreStrings; lang?: Lang; csvHref: string;
 }) {
   const other: Lang = lang === "es" ? "en" : "es";
   const vt = t.views[view];
+  const table = rawTable ? localize(rawTable, t) : null;
   const rows = table ? sortRows(table.rows, sort) : [];
   return (
     <div lang={lang} className="space-y-10 text-[17px] leading-relaxed text-ink xl:text-[19px]">

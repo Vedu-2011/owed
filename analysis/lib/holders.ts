@@ -302,6 +302,7 @@ function largest(props: readonly Prop[]): Largest {
 }
 
 export function analyzeHolders(props: readonly Prop[], nameOk: NameCheck, resamples: number = HOLDER_RESAMPLES, seed: number = HOLDER_SEED): HolderResults {
+  if (!props.some((p) => p.cents > 0)) throw new Error("analyzeHolders: no Confirmed cash properties to analyze");
   const keyAsWritten = (p: Prop) => p.holder;
   const ix = buildIndex(props, keyAsWritten);
   const ixMerged = buildIndex(props, (p) => companyKey(p.holder));

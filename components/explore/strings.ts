@@ -28,7 +28,7 @@ export interface ExploreStrings {
   measureCol: { per1000: string; percent: string };
   sortBy: (col: string) => string;
   sortedNow: (col: string, dir: "asc" | "desc") => string;
-  tableCaption: (view: string, rows: number) => string;
+  tableCaption: (view: string, rows: string) => string;
   chartTitle: string;
   chartAbout: { per1000: string; percent: string; dollars: string };
   chartTable: string;
@@ -116,14 +116,14 @@ export const EXPLORE_EN: ExploreStrings = {
     holder: {
       tab: "Kind of company", title: "By kind of company that sent the money",
       about: "Each row is a kind of company (bank, insurance, health plan and so on) that sent the money to the State. No company names are shown here.",
-      care: "The kind is a guess made from the company's name. The company is not at fault: sending old money to the State is the law.",
+      care: "The kind is a guess made from the company's name. \"Health plans\" also takes in hospitals, clinics and dental offices (any name with health, medical or dental). A company showing up here does not mean it did something wrong: the law makes companies send old money to the State.",
     },
   },
   columns: { label: "Group", base: "Groups on the IRS list", count: "Groups with Confirmed money", dollars: "Confirmed dollars", measure: "" },
   measureCol: { per1000: "Per 1,000 groups (95% range)", percent: "Share of all Confirmed dollars (95% range)" },
   sortBy: (col) => `Sort by ${col}`,
   sortedNow: (col, dir) => `Sorted by ${col}, ${dir === "asc" ? "smallest first" : "biggest first"}`,
-  tableCaption: (view, rows) => `${view}: ${rows} rows. Use the column titles to sort.`,
+  tableCaption: (view, rows) => `${view}: ${rows}. Use the column titles to sort.`,
   chartTitle: "Bar chart",
   chartAbout: {
     per1000: "Bars show how many groups out of every 1,000 have Confirmed money. The thin line is the 95% range.",
@@ -140,7 +140,7 @@ export const EXPLORE_EN: ExploreStrings = {
   chartFirst: (n) => `The chart shows the first ${n} rows of the table.`,
   per1000Unit: "per 1,000",
   hiddenCell: "Hidden: fewer than 5 groups",
-  hiddenLeftOut: (n) => `${n} more kinds are left out because each one has fewer than 5 groups.`,
+  hiddenLeftOut: (n) => `${n} more ${n === 1 ? "kind is" : "kinds are"} left out because ${n === 1 ? "it has" : "each has"} fewer than 5 groups.`,
   oneProperty: (percent, dollars) => `One payment of ${dollars} is ${percent} of this row.`,
   csvButton: "Download this table as CSV",
   csvNote: "Opens in Excel, Numbers or Sheets. The columns are named in English so other tools can read them.",
@@ -192,14 +192,14 @@ export const EXPLORE_ES: ExploreStrings = {
     holder: {
       tab: "Tipo de compañía", title: "Por tipo de compañía que mandó el dinero",
       about: "Cada fila es un tipo de compañía (banco, seguro, plan de salud y otros) que mandó el dinero al Estado. Aquí no se muestran nombres de compañías.",
-      care: "El tipo es una suposición hecha con el nombre de la compañía. La compañía no tiene la culpa: mandar dinero viejo al Estado es la ley.",
+      care: "El tipo es una suposición hecha con el nombre de la compañía. \"Planes de salud\" también incluye hospitales, clínicas y consultorios dentales (cualquier nombre con salud, médico o dental). Que una compañía aparezca aquí no quiere decir que hizo algo mal: la ley obliga a las compañías a mandar el dinero viejo al Estado.",
     },
   },
   columns: { label: "Grupo", base: "Grupos en la lista del IRS", count: "Grupos con dinero Confirmado", dollars: "Dólares Confirmados", measure: "" },
   measureCol: { per1000: "Por cada 1,000 grupos (rango de 95%)", percent: "Parte de todos los dólares Confirmados (rango de 95%)" },
   sortBy: (col) => `Ordenar por ${col}`,
   sortedNow: (col, dir) => `Ordenado por ${col}, ${dir === "asc" ? "de menor a mayor" : "de mayor a menor"}`,
-  tableCaption: (view, rows) => `${view}: ${rows} filas. Use los títulos de las columnas para ordenar.`,
+  tableCaption: (view, rows) => `${view}: ${rows}. Use los títulos de las columnas para ordenar.`,
   chartTitle: "Gráfica de barras",
   chartAbout: {
     per1000: "Las barras muestran cuántos grupos de cada 1,000 tienen dinero Confirmado. La línea delgada es el rango de 95%.",
@@ -216,7 +216,7 @@ export const EXPLORE_ES: ExploreStrings = {
   chartFirst: (n) => `La gráfica muestra las primeras ${n} filas de la tabla.`,
   per1000Unit: "por 1,000",
   hiddenCell: "Oculto: menos de 5 grupos",
-  hiddenLeftOut: (n) => `Se dejan fuera ${n} tipos más porque cada uno tiene menos de 5 grupos.`,
+  hiddenLeftOut: (n) => `Se ${n === 1 ? "deja fuera 1 tipo más porque tiene" : `dejan fuera ${n} tipos más porque cada uno tiene`} menos de 5 grupos.`,
   oneProperty: (percent, dollars) => `Un solo pago de ${dollars} es ${percent} de esta fila.`,
   csvButton: "Descargar esta tabla como CSV",
   csvNote: "Se abre en Excel, Numbers o Sheets. Las columnas tienen nombres en inglés para que otras herramientas las lean.",

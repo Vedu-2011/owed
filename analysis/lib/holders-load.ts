@@ -11,7 +11,7 @@ import type { NameCheck, Prop } from "./holders";
 type OrgFile = {
   org: { ein: string };
   properties: { id: string; amount: number | null; type: string; holder: string; claimState: string }[];
-  matches: { propertyId: string; tier: string }[];
+  matches?: { propertyId: string; tier: string }[];
 };
 
 export function readConfirmedProps(orgsDir: string, typeLabels: ReadonlyMap<string, string>): Prop[] {
@@ -20,7 +20,7 @@ export function readConfirmedProps(orgsDir: string, typeLabels: ReadonlyMap<stri
   for (const f of readdirSync(orgsDir).sort()) {
     if (!f.endsWith(".json") || f === "index.json") continue;
     const file = JSON.parse(readFileSync(join(orgsDir, f), "utf8")) as OrgFile;
-    const tier = new Map(file.matches.map((m) => [m.propertyId, m.tier]));
+    const tier = new Map((file.matches ?? []).map((m) => [m.propertyId, m.tier]));
     for (const p of file.properties) {
       if (tier.get(p.id) !== "confirmed" || p.claimState === "paid") continue;
       if (seen.has(p.id)) throw new Error(`property ${p.id} appears twice; each property must be counted once`);
