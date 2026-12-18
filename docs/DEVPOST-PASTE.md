@@ -88,7 +88,7 @@ Money is added up by code only, and when the code cannot tell, it says so. I wro
 
 **Same answer twice.** I ran the whole match from scratch two times and the two output files were identical, row for row.
 
-**Tests.** 708 automated tests (2 skipped on purpose) pass, including tests that read the real data files and check that
+**Tests.** 732 automated tests (2 skipped on purpose) pass, including tests that read the real data files and check that
 the totals add up and that no private person's name, email or phone number is in them.
 
 ## Challenges
