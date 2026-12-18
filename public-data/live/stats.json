@@ -1,31 +1,31 @@
 {
   "by": "scripts/site-stats",
   "source": "live",
-  "fileDate": "2026-12-02",
-  "irsDate": "2026-11-10",
-  "propertiesScanned": 3364790,
-  "nonprofitsChecked": 204755,
-  "pairsCompared": 60528273,
+  "fileDate": "2026-12-16",
+  "irsDate": "2026-12-07",
+  "propertiesScanned": 3397770,
+  "nonprofitsChecked": 205183,
+  "pairsCompared": 61369488,
   "peoplePublished": 0,
   "scale": {
     "orgLooking": {
-      "properties": 282353,
-      "propertiesWithCash": 275438,
-      "dollars": 858473524.94,
-      "cents": "858473524.94"
+      "properties": 285891,
+      "propertiesWithCash": 278989,
+      "dollars": 873114715.36,
+      "cents": "873114715.36"
     },
     "kinds": {
       "school": {
-        "properties": 4369,
-        "propertiesWithCash": 4303,
-        "dollars": 12234715.34,
-        "cents": "12234715.34"
+        "properties": 4440,
+        "propertiesWithCash": 4374,
+        "dollars": 12652476.62,
+        "cents": "12652476.62"
       },
       "church": {
-        "properties": 1501,
-        "propertiesWithCash": 1424,
-        "dollars": 3779126.19,
-        "cents": "3779126.19"
+        "properties": 1536,
+        "propertiesWithCash": 1459,
+        "dollars": 3828063.13,
+        "cents": "3828063.13"
       },
       "foodBank": {
         "properties": 31,
@@ -34,23 +34,23 @@
         "cents": "107753.39"
       },
       "other": {
-        "properties": 276452,
-        "propertiesWithCash": 269680,
-        "dollars": 842351930.02,
-        "cents": "842351930.02"
+        "properties": 279884,
+        "propertiesWithCash": 273125,
+        "dollars": 856526422.22,
+        "cents": "856526422.22"
       }
     },
     "endsLikeCompany": {
-      "properties": 260186,
-      "propertiesWithCash": 253731,
-      "dollars": 792402612.74,
-      "cents": "792402612.74"
+      "properties": 263450,
+      "propertiesWithCash": 257004,
+      "dollars": 806045714.08,
+      "cents": "806045714.08"
     },
     "proven": {
-      "properties": 729,
-      "dollars": 3674775.5,
-      "cents": "3674775.50",
-      "shareOfDollarsPercent": "0.43"
+      "properties": 782,
+      "dollars": 3977248.02,
+      "cents": "3977248.02",
+      "shareOfDollarsPercent": "0.46"
     }
   }
 }

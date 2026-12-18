@@ -58,4 +58,6 @@ export const LABELS_ES: Record<string, string> = {
   SC12: "Acciones subyacentes u otros certificados pendientes",
   SC10: "Acciones sin canjear de la empresa sucesora",
   IR06: "Fondos mutuos en cuenta Roth IRA",
+  TR89: "Intereses de cuentas fiduciarias de abogados (IOLTA)",
+  "68": "Cheques de reclamos de seguros",
 };
