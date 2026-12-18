@@ -8,7 +8,11 @@ import { normalizeOrganization, normalizeOwner } from "../../engine/inputs";
 import type { OrganizationInput, OwnerInput } from "../../engine/inputs";
 
 export const shardCount = 16;
-export const sourceDates = { fileDate: "2026-12-02", irsDate: "2026-11-10" };
+// A fresh State/IRS file sets OWED_FILE_DATE / OWED_IRS_DATE (YYYY-MM-DD); with none set the Dec 2 / Nov 10 run is unchanged.
+export const sourceDates = {
+  fileDate: process.env.OWED_FILE_DATE ?? "2026-12-02",
+  irsDate: process.env.OWED_IRS_DATE ?? "2026-11-10",
+};
 
 async function writeKeys<Row>(
   path: string,

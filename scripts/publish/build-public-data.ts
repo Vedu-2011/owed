@@ -119,7 +119,9 @@ async function main() {
   const contacts = contactHits(data);
   if (contacts > 0) throw new Error(`${contacts} published strings look like an email or phone number. Nothing written.`);
 
-  const bytes = await swapIn(process.cwd(), root, data);
+  // OWED_PUBLISH_REPO: write into <that folder>/public-data/live instead of this repo (a trial run on a fresh State file).
+  const repo = process.env.OWED_PUBLISH_REPO ?? process.cwd();
+  const bytes = await swapIn(repo, root, data);
   const t = data.index.totals;
   const report = {
     fileDate: stats.fileDate, irsDate: stats.irsDate,
@@ -132,7 +134,7 @@ async function main() {
   // Private report (counts and cents only) so tests can reconcile published + withheld with stats.json exactly.
   await writeFile(join(root, "publish", "report.json"), JSON.stringify(report, null, 2) + "\n", { mode: 0o600 });
   // The strip's numbers read publish/report.json, so this runs after it is written.
-  writeSiteStats(process.cwd(), root);
+  writeSiteStats(repo, root);
   console.log(JSON.stringify(report, null, 2));
 }
 
