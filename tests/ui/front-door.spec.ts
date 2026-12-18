@@ -73,3 +73,26 @@ for (const lang of ["en", "es"] as const) {
     });
   }
 }
+
+// Every page this round touched: the site-wide learning line in the footer, no sideways scroll, axe clean.
+const MONEY_PAGES = [
+  { path: "/places", learning: "For learning and checking only." },
+  { path: "/method", learning: "For learning and checking only." },
+  { path: "/es/method", learning: "Solo para aprender y revisar." },
+  { path: "/check", learning: "For learning and checking only." },
+  { path: "/es/check", learning: "Solo para aprender y revisar." },
+  { path: "/insights", learning: "For learning and checking only." },
+  { path: "/es/insights", learning: "Solo para aprender y revisar." },
+];
+for (const c of MONEY_PAGES) {
+  for (const width of [375, 1440]) {
+    test(`${c.path} learning footer + axe @${width}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      const res = await page.goto(c.path);
+      expect(res?.status()).toBe(200);
+      await expect(page.getByTestId("learning-footer")).toContainText(c.learning);
+      if (c.path === "/places") await expect(page.getByTestId("places-no-county")).toContainText("Why this is less than the home page total");
+      await noSidewaysAndAxe(page);
+    });
+  }
+}
