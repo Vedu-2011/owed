@@ -1,19 +1,19 @@
 {
   "by": "scripts/pipeline-stats",
   "source": "live",
-  "fileDate": "2026-12-02",
-  "irsDate": "2026-11-10",
-  "stateRows": 3898892,
-  "stateProperties": 3364790,
-  "groupRows": 284440,
-  "ownerRowsMatched": 283484,
-  "irsGroups": 204755,
-  "pairsScored": 60528273,
-  "pairsIfAll": 58044766420,
+  "fileDate": "2026-12-16",
+  "irsDate": "2026-12-07",
+  "stateRows": 3938391,
+  "stateProperties": 3397770,
+  "groupRows": 287207,
+  "ownerRowsMatched": 287063,
+  "irsGroups": 205183,
+  "pairsScored": 61369488,
+  "pairsIfAll": 58900447529,
   "tiers": {
-    "confirmed": 753,
-    "likely": 55,
-    "cantTell": 250283
+    "confirmed": 806,
+    "likely": 56,
+    "cantTell": 253574
   },
   "heldBack": {
     "groups": 21,
@@ -21,30 +21,30 @@
     "properties": 27
   },
   "published": {
-    "confirmedProperties": 729,
-    "confirmedGroups": 475,
-    "groupsWithCash": 469,
-    "likelyProperties": 52,
-    "groupFiles": 511,
-    "placeFiles": 286,
-    "megabytes": 0.76,
+    "confirmedProperties": 782,
+    "confirmedGroups": 493,
+    "groupsWithCash": 487,
+    "likelyProperties": 53,
+    "groupFiles": 529,
+    "placeFiles": 290,
+    "megabytes": 0.8,
     "people": 0
   },
-  "runKey": "a33c28e15fbf",
+  "runKey": "e3eea5f42495",
   "run": {
-    "seconds": 322.4,
-    "peakMiB": 882
+    "seconds": 1686.5,
+    "peakMiB": 553
   },
   "twice": {
-    "rows": 251091,
-    "secondRows": 251091,
+    "rows": 254436,
+    "secondRows": 254436,
     "onlyInFirst": 0,
     "onlyInSecond": 0,
-    "seconds": 6359.3,
-    "peakMiB": 648
+    "seconds": 814.6,
+    "peakMiB": 839
   },
   "tests": {
-    "passed": 581,
+    "passed": 638,
     "regressionFile": "tests/engine/decide.test.ts",
     "regressionTest": "a campus name in SORT_NAME of a different student group is not a match"
   }
