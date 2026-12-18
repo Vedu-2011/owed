@@ -79,6 +79,9 @@ function allowed(): Set<string> {
   for (const c of [cap, exCents - cap, ask, ask - cap]) set.add(usd(c / 100));
   set.add(`$${Math.floor(ins.totals.cash).toLocaleString("en-US")}`); // "$3,977,248" without cents
 
+  // Oklahoma Confirmed total (video script v3 clip 07), from its own data file.
+  dollarsIn(json("public-data/live/ok/index.json").totals.confirmed, set);
+
   // Matcher total before the people check held 24 Confirmed properties back (published + held back); checked below.
   set.add(MATCHER_TOTAL);
   set.add(HELD_BACK);
