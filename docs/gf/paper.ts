@@ -63,6 +63,7 @@ export function buildPaperValues(): Record<string, string> {
     stateProperties: int(pipe.stateProperties),
     pairsIfAll: int(pipe.pairsIfAll),
     tierConfirmed: int(pipe.tiers.confirmed),
+    heldBackPairs: int(pipe.heldBack.confirmed),
     tierLikely: int(pipe.tiers.likely),
     tierCantTell: int(pipe.tiers.cantTell),
     rerunDiff: String(pipe.twice.onlyInFirst + pipe.twice.onlyInSecond),

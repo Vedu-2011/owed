@@ -12,7 +12,7 @@ describe("docs/gf/PAPER.md", () => {
     expect(read("docs/gf/PAPER.md")).toBe(built);
   });
   it("has no placeholder left", () => {
-    expect(built).not.toMatch(/\{\{|\}\}|undefined|NaN|\$\$/);
+    expect(built).not.toMatch(/\{\{|\}\}|undefined|NaN|\$\$|%%/);
   });
   it("headline equals the live index to the cent", () => {
     const idx = JSON.parse(read("public-data/live/index.json"));

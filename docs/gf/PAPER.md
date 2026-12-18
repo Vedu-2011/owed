@@ -6,7 +6,7 @@ Live tool: https://owed-ashen.vercel.app · Research page: https://owed-ashen.ve
 
 ## Abstract
 
-California's State Controller publishes a file of unclaimed property. The IRS publishes a list of exempt organizations. I matched the two with plain, deterministic rules (no AI in the matcher) and kept only the most certain tier, called Confirmed, for any dollar total. On the State file dated Dec 16, 2026 and the IRS list dated Dec 7, 2026, Confirmed matches are **$3,977,248.02** across **782** properties held for **487** nonprofit groups. Half of those groups are owed $1,450 or less, and 297 of 487 are owed under $2,000. Two AI reviewers (not a person) read 150 random Confirmed pairs: 147 were the same group, none were different, 3 could not be called (95% range 97.5%–100.0%). The same engine misses real matches, and I do not yet have a recall estimate. I describe the data, the method, the checks, three findings, the legal cap on finder fees, the limits, and five studies I would like to run with a researcher who has better tools than I do.
+California's State Controller publishes a file of unclaimed property. The IRS publishes a list of exempt organizations. I matched the two with plain, deterministic rules (no AI in the matcher) and kept only the most certain tier, called Confirmed, for any dollar total. On the State file dated Dec 16, 2026 and the IRS list dated Dec 7, 2026, Confirmed matches are **$3,977,248.02** across **782** properties held for **487** nonprofit groups. Half of those groups are owed $1,450 or less, and 297 of 487 are owed under $2,000. Two AI reviewers (not a person) read 150 random Confirmed pairs: 147 were the same group, none were different, 3 could not be called (95% range 97.5%–100.0%). The same engine misses real matches, and I do not yet have a recall estimate. I describe the data, the method, the checks, the findings (one is a marked gap), the legal cap on finder fees, the limits, and five studies I would like to run with a researcher who has better tools than I do.
 
 ## 1. Motivation
 
@@ -34,7 +34,7 @@ The rules are in code and in docs/MATCHING-SPEC.md. In short:
 1. **Clean names** the same way on both sides: case, accents, punctuation, "and", legal endings, a short list of low-risk abbreviations (for example PTA). No words are dropped from the middle of a name.
 2. **Score** each candidate pair: name score = 100 × (0.6 × token overlap + 0.4 × character similarity). The score is a way to find candidates; it never decides alone.
 3. **Gates decide the tier, in code.** *Confirmed* needs an exact name after cleanup (or a name the IRS itself lists as an alternate), an exact ZIP, no conflict in city, no chapter or local-number clash, and a unique best candidate with a clear lead. *Likely* is weaker and is never added into any total. Everything else is *Can't tell*.
-4. **Scale.** 61,369,488 name pairs were scored, out of about 58,900,447,529 if every property were compared to every organization. Tiers: 806 Confirmed pairs, 56 Likely, 253,574 Can't tell. The whole run is repeated from scratch and gives the same rows (0 rows differ).
+4. **Scale.** 61,369,488 name pairs were scored, out of about 58,900,447,529 if every property were compared to every organization. Tiers: 806 Confirmed pairs (24 of them held back by the people check; 782 properties are published), 56 Likely, 253,574 Can't tell. The whole run is repeated from scratch and gives the same rows (0 rows differ).
 5. **Money is added by code only**, each property once, Confirmed only, paid claims at $0.
 
 I did not use AI in the matcher, the money math, or the offer checker.
@@ -46,10 +46,10 @@ Both checks used two blind Claude reviewers (AI, **not a person**). Each saw onl
 | Check | Pairs | Confirmed result | Likely result |
 |---|---|---|---|
 | First check (December 10, 2026), before a fix | 200 | 11 of 13 right; range 57.8%–95.7% | see data notes |
-| Fresh random check (December 10, 2026), after the fix | 176 | 147 right, 0 different, 3 can't tell of 150; precision 100.0%, range 97.5%–100.0%% | 16 right, 2 different, 8 can't tell; range 67.2–96.9% |
+| Fresh random check (December 10, 2026), after the fix | 176 | 147 right, 0 different, 3 can't tell of 150; precision 100.0%, range 97.5%–100.0% | 16 right, 2 different, 8 can't tell; range 67.2–96.9 |
 | Newest file, new pairs (Dec 16, 2026) | 100 | 100 right, 0 wrong; 95% lower bound 96.3% | none |
 
-The first check found two wrong Confirmed pairs (a university matched to an honor society that lists the university's name). A rule was added afterward, and the fresh check was drawn after the fix. I changed no rule after seeing the fresh result. **Limits of these checks:** the reviewers are AI and may share blind spots; they read three fields only; "right" means the names, city and ZIP point to the same group, not that the group owns the money; a sample of 150 of 608 Confirmed pairs at the time is not all of them.
+The first check found two wrong Confirmed pairs (a university matched to an honor society that lists the university's name). A rule was added afterward, and the fresh check was drawn after the fix. I changed no rule after seeing the fresh result. In the newest check both reviewers said "same" to every pair, so it cannot show they would have caught a wrong one. **Limits of these checks:** the reviewers are AI and may share blind spots; they read three fields only; "right" means the names, city and ZIP point to the same group, not that the group owns the money; a sample of 150 of 608 Confirmed pairs at the time is not all of them.
 
 **Recall is not measured.** In the first check about two in three "same" pairs had been left as Can't tell. Owed therefore under-counts. [GAP: the validation report (recall estimate, sensitivity) from the data lane is not on branch gf yet; replace this sentence with its numbers.]
 
@@ -60,7 +60,7 @@ All dollars are Confirmed only, State file Dec 16, 2026. Likely is never added i
 1. **One payment is 38.4% of the money.** The largest property type, "Commissions", is a single payment of $1,528,861.15. Without it the total is lower by that share. Medians and counts are more honest than the total here: the middle group is owed $1,450.
 2. **Most groups are owed small amounts, but a few hold most of the dollars.** 297 of 487 groups are owed under $2,000 and hold $295,019.18 (7.4% of the dollars); the 50 groups owed $10,000 or more hold $3,097,875.57 (77.9%).
 3. **The holder list is short and uneven.** The largest holder in this file is ELEVANCE HEALTH INC (13 groups, $1,557,908.65). By the kinds I could label by rule, banks hold $453,392.93 and insurers $150,004.05; 84.7% of the dollars sit with holders my rules label "other". The rules are crude, so I show that share and do not hide it.
-4. **New money appears quickly.** Since the Dec 2 file, 33 more groups and $168,848.71 appeared in Confirmed.
+4. **New State rows joined Confirmed.** Since the Dec 2 file, 33 more groups and $168,848.71 joined Confirmed. Some properties also left Confirmed over the same period (claimed or removed), so this is not net growth.
 5. **Who is left behind: a gap.** The question "which nonprofits, among all California nonprofits, are least likely to find their money" needs the full IRS list as a denominator and a size or revenue field. [GAP: analysis/REPORT.md (left-behind analysis against all California nonprofits) is not on branch gf yet. No left-behind number is claimed here.]
 6. **Not a Confirmed result:** 285,891 properties worth $873,114,715.36 have owner names that merely look like organizations. Confirmed money is 0.46% of that. The rest is unmatched, not proven to belong to a nonprofit, and should not be quoted as money owed.
 
