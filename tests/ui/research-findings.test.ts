@@ -72,6 +72,8 @@ describe("words in both languages", () => {
     const f = makeFmt("en");
     const body = LAB_EN.findings(n, f)[0].body;
     expect(body).toContain("6.07%");
+    expect(body).toContain("about 26 times the rate of all");
+    expect(LAB_EN.oneSentence(n, f)).toContain("about 26 times as likely");
     expect(body).toContain("21.75 (12.74 to 37.15)");
   });
 });

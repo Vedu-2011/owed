@@ -10,7 +10,7 @@ export function makeFmt(lang: Lang): Fmt {
     pct: (x) => pct(x, lang, 2),
     int: (n) => int(n, lang),
     odds: (r) => `${num2(r.value, lang)} (${num2(r.lo, lang)} ${lang === "es" ? "a" : "to"} ${num2(r.hi, lang)})`,
-    times: (x) => (x >= 10 ? int(Math.round(x), lang) : one(x)),
+    times: (x) => `${x >= 10 ? int(Math.round(x), lang) : one(x)} ${lang === "es" ? "veces" : "times"}`,
   };
 }
 

@@ -5,8 +5,8 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 const CASES = [
-  { path: "/research", lang: "en", h1: "Owed as a research dataset", safety: "Owed is not the State.", learning: "For learning and checking only." },
-  { path: "/es/research", lang: "es", h1: "Owed como conjunto de datos", safety: "Owed no es el Estado.", learning: "Solo para aprender y revisar." },
+  { path: "/research", lang: "en", h1: "Owed as a research dataset", safety: "Owed is not the State.", learning: "For learning and checking only.", dataNeeded: "Data needed:" },
+  { path: "/es/research", lang: "es", h1: "Owed como conjunto de datos", safety: "Owed no es el Estado.", learning: "Solo para aprender y revisar.", dataNeeded: "Datos necesarios:" },
 ];
 const SHOT_DIR = process.env.SHOT_DIR;
 
@@ -18,8 +18,22 @@ for (const c of CASES) {
       expect(res?.status()).toBe(200);
       await expect(page.locator("html")).toHaveAttribute("lang", c.lang);
       await expect(page.getByRole("heading", { level: 1 })).toContainText(c.h1);
+      // Lab-style first screen: finding sentence, author line, data line, links.
+      await expect(page.getByTestId("one-sentence")).toContainText(/487/);
+      await expect(page.getByTestId("author-line")).toContainText("Vedhanth Mellamputi, Irvington High School, Fremont, CA");
+      await expect(page.getByTestId("data-line")).toContainText("2026");
+      await expect(page.getByTestId("header-links").locator("a")).toHaveCount(4);
+      // Findings, chart (values written as text), detection note, cite box.
+      await expect(page.getByTestId("findings").locator("li")).toHaveCount(3);
+      await expect(page.getByTestId("left-soon")).toHaveCount(0);
+      await expect(page.getByTestId("band-9")).toContainText(/6[.,]07%/);
+      expect(await page.getByTestId("size-chart").locator("li").count()).toBe(10);
+      await expect(page.getByTestId("detection-note")).toBeVisible();
+      for (const li of await page.getByTestId("open-questions").locator("li").all()) await expect(li).toContainText(c.dataNeeded);
+      await expect(page.getByTestId("citation-apa")).toContainText("Mellamputi, V. (2026)");
+      await expect(page.getByTestId("citation-bibtex")).toContainText("@dataset");
       expect(await page.getByTestId("method-steps").locator("li").count()).toBe(5);
-      expect(await page.getByTestId("open-questions").locator("li").count()).toBeGreaterThanOrEqual(2);
+      expect(await page.getByTestId("open-questions").locator("li").count()).toBe(5);
       expect(await page.getByTestId("limits").locator("li").count()).toBeGreaterThanOrEqual(2);
       await expect(page.getByTestId("work-with-me").locator("a")).toHaveAttribute("href", /^https:\/\/github\.com\//);
       await expect(page.getByTestId("research-safety")).toContainText(c.safety);
@@ -45,6 +59,16 @@ for (const c of CASES) {
     });
   }
 }
+
+test("paper and report download; the cite file downloads", async ({ request }) => {
+  const paper = await request.get("/research/download/PAPER.pdf");
+  expect(paper.status()).toBe(200);
+  expect(paper.headers()["content-type"]).toContain("application/pdf");
+  const report = await request.get("/research/download/REPORT.md");
+  expect(report.status()).toBe(200);
+  expect(await report.text()).toContain("Who is left behind?");
+  expect((await request.get("/research/download/CITATION.cff")).status()).toBe(200);
+});
 
 test("footer, home and /method link to /research; unknown download is a plain 404", async ({ page, request }) => {
   await page.setViewportSize({ width: 375, height: 900 });
