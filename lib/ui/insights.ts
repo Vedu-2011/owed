@@ -55,30 +55,89 @@ export function bigSentence(d: Insights, lang: Lang = "en"): BigSentence | null 
   if (!top || d.totals.cash <= 0) return null;
   const label = (t: (typeof types)[number]) => softLower(lang === "es" ? t.labelEs : t.label);
   const share = pct(top.cash, d.totals.cash, lang);
-  const amount = formatDollars(top.cash);
+  const n0 = top.properties;
+  const amount = lang === "es"
+    ? `${formatDollars(top.cash)} en ${n0 === 1 ? "un pago" : `${n0.toLocaleString("en-US")} pagos`}`
+    : `${formatDollars(top.cash)} in ${n0 === 1 ? "one payment" : `${n0.toLocaleString("en-US")} payments`}`;
   const total = formatDollars(d.totals.cash);
   const most = top.cash * 2 > d.totals.cash;
   const lead = lang === "es"
-    ? `${most ? "La mayor parte" : "La parte más grande"} del dinero que pierden las organizaciones sin fines de lucro es ${label(top)}: ${amount} de ${total} (${share}).`
-    : `${most ? "Most" : "The biggest share"} of the money nonprofits lose is ${label(top)}: ${amount} of ${total} (${share}).`;
+    ? `${most ? "La mayor parte" : "La parte más grande"} del dinero que pierden las organizaciones sin fines de lucro es ${label(top)}: ${amount}, de ${total} (${share}).`
+    : `${most ? "Most" : "The biggest share"} of the money nonprofits lose is ${label(top)}: ${amount}, out of ${total} (${share}).`;
 
   const byCount = [...d.byPropertyType].sort((a, b) => b.properties - a.properties || b.cash - a.cash)[0];
   const fewPayments = top.properties <= 3;
   if (!fewPayments || !byCount || byCount.code === top.code) return { lead, count: null };
-  const n = top.properties;
+  // The lead already says how many payments the top type is; this line gives the most common kind by count.
   const count = lang === "es"
-    ? `Eso viene de solo ${n === 1 ? "un pago" : `${n} pagos`}. Lo que más se repite es ${label(byCount)}: ${byCount.properties} de ${d.totals.properties} pagos.`
-    : `That is just ${n === 1 ? "one payment" : `${n} payments`}. The most common kind is ${label(byCount)}: ${byCount.properties} of ${d.totals.properties} payments.`;
+    ? `Lo que más se repite es ${label(byCount)}: ${byCount.properties} de ${d.totals.properties} pagos.`
+    : `The most common kind is ${label(byCount)}: ${byCount.properties} of ${d.totals.properties} payments.`;
   return { lead, count };
 }
 
-/** "Paying a finder up to 10% would cost these groups up to $X", from finderFee (worked out by the pipeline). */
+/**
+ * The finder line. maxFeesAvoided is a CEILING (planner, Round 2): always "up to", always with the assumption beside it,
+ * never called savings.
+ */
 export function finderLine(d: Insights, lang: Lang = "en"): string {
   const fee = formatDollars(d.finderFee.maxFeesAvoided);
   const cap = `${d.finderFee.capPct}%`;
   return lang === "es"
-    ? `Pagarle a un buscador hasta el ${cap} les costaría a estos grupos hasta ${fee}. Reclamar directamente con el Estado es gratis.`
-    : `Paying a finder up to ${cap} would cost these groups up to ${fee}. Claiming straight from the State is free.`;
+    ? `Si cada grupo usara un buscador al límite de ${cap}, los buscadores podrían quedarse con hasta ${fee}. Reclamar directamente con el Estado es gratis.`
+    : `If every group used a finder at the ${cap} cap, finders could take up to ${fee}. Claiming straight from the State is free.`;
+}
+
+const countWord = (n: number, lang: Lang, en: [string, string], es: [string, string]) => {
+  const [one, many] = lang === "es" ? es : en;
+  return `${n.toLocaleString("en-US")} ${n === 1 ? one : many}`;
+};
+
+/**
+ * Honest note on the "other" holder kind: how much money comes from holders whose name doesn't say what they are.
+ * Null when there is no "other" money.
+ */
+export function otherHolderNote(d: Insights, lang: Lang = "en"): string | null {
+  const other = d.byHolderKind.find((k) => k.kind === "other");
+  if (!other || other.cash <= 0 || d.totals.cash <= 0) return null;
+  const raw = pct(other.cash, d.totals.cash, lang);
+  const share = raw.charAt(0).toUpperCase() + raw.slice(1);
+  const amount = formatDollars(other.cash);
+  const n = countWord(other.properties, lang, ["payment", "payments"], ["pago", "pagos"]);
+  return lang === "es"
+    ? `${share} del dinero (${amount}, ${n}) viene de quienes tienen un nombre que no dice qué son. Por eso salen como «Otros». No adivinamos.`
+    : `${share} of the money (${amount}, ${n}) comes from holders whose name doesn't say what they are. That's why they show as "Other". We don't guess.`;
+}
+
+export interface SpreadLines { middle: string; under500: string; biggest: string }
+
+/**
+ * Median vs average, small groups, and the biggest single payment, from the optional stats block.
+ * Null when the file has no stats yet (older files).
+ */
+export function spreadLines(d: Insights, lang: Lang = "en"): SpreadLines | null {
+  const st = d.stats;
+  if (!st) return null;
+  const median = formatDollars(st.medianGroupCash);
+  const mean = formatDollars(st.meanGroupCash);
+  const pulled = st.meanGroupCash > st.medianGroupCash;
+  const small = countWord(st.groupsUnder500, lang, ["group", "groups"], ["grupo", "grupos"]);
+  const of = d.totals.groups.toLocaleString("en-US");
+  const share = st.topPropertyShare > 0 && st.topPropertyShare < 0.01
+    ? (lang === "es" ? "menos del 1%" : "less than 1%")
+    : `${Math.round(st.topPropertyShare * 100)}%`;
+  const label = softLower(st.topPropertyTypeLabel);
+  if (lang === "es") {
+    return {
+      middle: `El grupo del medio tiene ${median}. El promedio es ${mean}${pulled ? ", más alto porque unas pocas cantidades grandes lo suben" : ""}.`,
+      under500: `${small} de ${of} tienen menos de $500.`,
+      biggest: `El pago más grande es el ${share} de todo el dinero (${label}).`,
+    };
+  }
+  return {
+    middle: `The middle group is owed ${median}. The average is ${mean}${pulled ? ", higher because a few big amounts pull it up" : ""}.`,
+    under500: `${small} of ${of} are owed under $500.`,
+    biggest: `The biggest single payment is ${share} of all the money (${label}).`,
+  };
 }
 
 // ---------- "How a treasurer can stop this" ----------

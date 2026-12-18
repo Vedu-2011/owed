@@ -3,7 +3,7 @@
 import Link from "next/link";
 import type { Insights } from "@/lib/schema/insights";
 import { SIZE_BUCKETS } from "@/lib/schema/insights";
-import { bigSentence, finderLine, pct, treasurerTips } from "@/lib/ui/insights";
+import { bigSentence, finderLine, otherHolderNote, pct, spreadLines, treasurerTips } from "@/lib/ui/insights";
 import { INSIGHTS_EN, type InsightsStrings } from "@/lib/ui/insights-strings";
 import { formatDate, formatDollars } from "@/lib/ui/money";
 import { SampleNote } from "@/components/sample-note";
@@ -116,6 +116,23 @@ function SizeList({ d, t }: { d: Insights; t: InsightsStrings }) {
   );
 }
 
+function OtherNote({ d, lang }: { d: Insights; lang: Lang }) {
+  const note = otherHolderNote(d, lang);
+  return note ? <p className="max-w-3xl rounded-xl bg-gray-tint p-4 text-lg text-gray-ink" data-testid="other-note">{note}</p> : null;
+}
+
+function Spread({ d, lang }: { d: Insights; lang: Lang }) {
+  const s = spreadLines(d, lang);
+  if (!s) return null;
+  return (
+    <ul className="max-w-3xl space-y-2 rounded-2xl bg-green-tint p-5 text-lg text-green-ink" data-testid="spread-lines">
+      <li>{s.middle}</li>
+      <li>{s.under500}</li>
+      <li>{s.biggest}</li>
+    </ul>
+  );
+}
+
 export function InsightsView({ data, t = INSIGHTS_EN, lang = "en", showCheckLink = false }: {
   data: Insights | null; t?: InsightsStrings; lang?: Lang; showCheckLink?: boolean;
 }) {
@@ -152,13 +169,17 @@ export function InsightsView({ data, t = INSIGHTS_EN, lang = "en", showCheckLink
               }))}
               total={data.totals.cash} t={t} lang={lang} testId="holder-bars"
             />
+            <OtherNote d={data} lang={lang} />
           </Section>
 
           {data.topHolders.length > 0 ? (
             <Section id="top-holders-title" title={t.topTitle} sub={t.topSub}><TopHolders d={data} t={t} lang={lang} /></Section>
           ) : null}
 
-          <Section id="by-size" title={t.sizeTitle} sub={t.sizeSub}><SizeList d={data} t={t} /></Section>
+          <Section id="by-size" title={t.sizeTitle} sub={t.sizeSub}>
+            <Spread d={data} lang={lang} />
+            <SizeList d={data} t={t} />
+          </Section>
 
           <Section id="tips" title={t.tipsTitle} sub={t.tipsSub}>
             <ol className="grid gap-4 md:grid-cols-2" data-testid="tips">
