@@ -180,6 +180,8 @@ export const RESEARCH_EN: ResearchStrings = {
   downloadsTitle: "Download the data",
   downloadsSub: "Plain CSV and text files. Organizations only. Free to use; please cite.",
   downloadNames: {
+    paper: { name: "Working paper (PDF)", what: "The short paper: question, data, rules, accuracy with ranges, limits and open studies." },
+    report: { name: "Who is left behind? report", what: "Every table and model behind the three findings, and how to rebuild them." },
     confirmed: { name: "Confirmed properties (CSV)", what: "One row per Confirmed property: State property ID, the name as the State lists it, EIN, city, county, property type, holder, cash, claim status." },
     groups: { name: "Groups (CSV)", what: "One row per nonprofit group, with its Confirmed total." },
     likely: { name: "Likely matches (CSV)", what: "Weaker matches, clearly labelled. Never added into any total." },
@@ -303,6 +305,8 @@ export const RESEARCH_ES: ResearchStrings = {
   downloadsTitle: "Descargar los datos",
   downloadsSub: "Archivos CSV y de texto simples. Solo organizaciones. Libres de usar; por favor cite.",
   downloadNames: {
+    paper: { name: "Documento de trabajo (PDF, en inglés)", what: "El documento corto: pregunta, datos, reglas, precisión con rangos, límites y estudios abiertos." },
+    report: { name: "Informe ¿Quién se queda atrás? (en inglés)", what: "Cada tabla y modelo detrás de los tres hallazgos, y cómo rehacerlos." },
     confirmed: { name: "Propiedades confirmadas (CSV)", what: "Una fila por propiedad Confirmada: ID de propiedad del Estado, el nombre como lo lista el Estado, EIN, ciudad, condado, tipo de propiedad, entidad que lo entregó, dinero y estado del reclamo." },
     groups: { name: "Grupos (CSV)", what: "Una fila por organización, con su total Confirmado." },
     likely: { name: "Coincidencias probables (CSV)", what: "Coincidencias más débiles, bien marcadas. Nunca se suman a ningún total." },

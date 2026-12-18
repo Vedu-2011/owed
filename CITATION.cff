@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use these data or this method, please cite it as below."
+title: "Owed: California unclaimed property matched to nonprofits"
+type: dataset
+authors:
+  - family-names: Mellamputi
+    given-names: Vedhanth
+    affiliation: "Irvington High School, Fremont, California"
+date-released: "2026-12-18"
+version: "1.0.0"
+url: "https://owed-ashen.vercel.app/research"
+repository-code: "https://github.com/Vedu-2011/owed"
+abstract: >-
+  Owed matches the California State Controller's unclaimed property file to the IRS list of exempt organizations
+  with rules a person can read. Only the most certain tier (Confirmed) is used for any dollar total. The data set
+  lists organizations only, with stated error ranges. Student work, not peer reviewed.
+keywords:
+  - unclaimed property
+  - nonprofit organizations
+  - record linkage
+  - California
