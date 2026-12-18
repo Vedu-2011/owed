@@ -34,6 +34,7 @@ export interface InsightsStrings {
   newSince: (prev: string, properties: number, groups: number, cash: string) => string;
   groupsWord: (n: number) => string;
   paymentsWord: (n: number) => string;
+  restLabel: (n: number) => string;
   ofTotal: (share: string) => string;
   safetyLine: string;
   learningLine: string;
@@ -80,6 +81,7 @@ export const INSIGHTS_EN: InsightsStrings = {
     `New since the ${prev} file: ${plural(properties, "payment", "payments")} for ${plural(groups, "group", "groups")}, ${cash}.`,
   groupsWord: (n) => plural(n, "group", "groups"),
   paymentsWord: (n) => plural(n, "payment", "payments"),
+  restLabel: (n) => (n === 1 ? "1 other kind" : `${n} other kinds`),
   ofTotal: (share) => `${share} of the total`,
   safetyLine: "Owed is not the State. Claiming is free on the State Controller's site. Never pay anyone to claim.",
   learningLine: "For learning and checking only. Not financial or legal advice.",
@@ -126,6 +128,7 @@ export const INSIGHTS_ES: InsightsStrings = {
     `Nuevo desde el archivo del ${prev}: ${pluralEs(properties, "pago", "pagos")} para ${pluralEs(groups, "grupo", "grupos")}, ${cash}.`,
   groupsWord: (n) => pluralEs(n, "grupo", "grupos"),
   paymentsWord: (n) => pluralEs(n, "pago", "pagos"),
+  restLabel: (n) => (n === 1 ? "Otro tipo" : `Otros ${n} tipos`),
   ofTotal: (share) => `${share} del total`,
   safetyLine: "Owed no es el Estado. Reclamar es gratis en el sitio del Contralor del Estado. Nunca le pague a nadie para reclamar.",
   learningLine: "Solo para aprender y revisar. No es consejo financiero ni legal.",

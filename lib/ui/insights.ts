@@ -13,7 +13,16 @@ let cached: Insights | null | undefined;
 export function readInsights(dir: string = DATA_DIR): Insights | null {
   if (dir === DATA_DIR && cached !== undefined) return cached;
   const file = path.join(dir, "insights.json");
-  const out = fs.existsSync(file) ? InsightsSchema.parse(JSON.parse(fs.readFileSync(file, "utf8"))) : null;
+  let out: Insights | null = null;
+  if (fs.existsSync(file)) {
+    try {
+      const parsed = InsightsSchema.safeParse(JSON.parse(fs.readFileSync(file, "utf8")));
+      if (parsed.success) out = parsed.data;
+      else console.error(`insights.json does not match the contract: ${parsed.error.message}`);
+    } catch (err) {
+      console.error("insights.json could not be read", err);
+    }
+  }
   if (dir === DATA_DIR) cached = out;
   return out;
 }
@@ -24,6 +33,11 @@ export function pct(part: number, whole: number, lang: Lang = "en"): string {
   const p = (part / whole) * 100;
   if (p < 1) return lang === "es" ? "menos del 1%" : "less than 1%";
   return `${Math.round(p)}%`;
+}
+
+/** Lowercase a State label for use inside a sentence, but keep short all-caps words like "IRA" or "CD". */
+export function softLower(label: string): string {
+  return label.split(" ").map((w) => (/^[A-Z0-9.&/-]{2,}$/.test(w) ? w : w.toLowerCase())).join(" ");
 }
 
 const byCashDesc = <T extends { cash: number }>(xs: readonly T[]) => [...xs].sort((a, b) => b.cash - a.cash);
@@ -39,7 +53,7 @@ export function bigSentence(d: Insights, lang: Lang = "en"): BigSentence | null 
   const types = byCashDesc(d.byPropertyType).filter((t) => t.cash > 0);
   const top = types[0];
   if (!top || d.totals.cash <= 0) return null;
-  const label = (t: (typeof types)[number]) => (lang === "es" ? t.labelEs : t.label).toLowerCase();
+  const label = (t: (typeof types)[number]) => softLower(lang === "es" ? t.labelEs : t.label);
   const share = pct(top.cash, d.totals.cash, lang);
   const amount = formatDollars(top.cash);
   const total = formatDollars(d.totals.cash);

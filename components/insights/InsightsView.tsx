@@ -62,11 +62,10 @@ function typeRows(d: Insights, t: InsightsStrings, lang: Lang): BarRow[] {
   if (rest.length === 0) return shown;
   const cents = rest.reduce((s, x) => s + Math.round(x.cash * 100), 0);
   const props = rest.reduce((s, x) => s + x.properties, 0);
-  const label = lang === "es" ? `Otros ${rest.length} tipos` : `${rest.length} other kinds`;
-  return [...shown, { key: "rest", label, cash: cents / 100, detail: t.paymentsWord(props) }];
+  return [...shown, { key: "rest", label: t.restLabel(rest.length), cash: cents / 100, detail: t.paymentsWord(props) }];
 }
 
-function TopHolders({ d, t }: { d: Insights; t: InsightsStrings }) {
+function TopHolders({ d, t, lang }: { d: Insights; t: InsightsStrings; lang: Lang }) {
   const kindLabel = (k: string) => (k in t.holderKinds ? t.holderKinds[k as keyof typeof t.holderKinds] : t.holderKinds.other);
   return (
     <div className={`${CARD} px-0 sm:px-0`}>
@@ -86,7 +85,7 @@ function TopHolders({ d, t }: { d: Insights; t: InsightsStrings }) {
                 <span className="block break-words font-semibold">{h.name}</span>
                 <span className="block text-sm text-quiet">{kindLabel(h.kind)}</span>
               </th>
-              <td className="px-2 py-3 text-right align-top tabular-nums">{h.groups.toLocaleString("en-US")}</td>
+              <td className="px-2 py-3 text-right align-top tabular-nums">{h.groups.toLocaleString(lang === "es" ? "es-US" : "en-US")}</td>
               <td className="px-4 py-3 text-right align-top font-semibold tabular-nums text-money sm:px-6">{formatDollars(h.cash)}</td>
             </tr>
           ))}
@@ -156,7 +155,7 @@ export function InsightsView({ data, t = INSIGHTS_EN, lang = "en", showCheckLink
           </Section>
 
           {data.topHolders.length > 0 ? (
-            <Section id="top-holders-title" title={t.topTitle} sub={t.topSub}><TopHolders d={data} t={t} /></Section>
+            <Section id="top-holders-title" title={t.topTitle} sub={t.topSub}><TopHolders d={data} t={t} lang={lang} /></Section>
           ) : null}
 
           <Section id="by-size" title={t.sizeTitle} sub={t.sizeSub}><SizeList d={data} t={t} /></Section>

@@ -1,3 +1,4 @@
+import os from "node:os";
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -84,5 +85,21 @@ describe("treasurer tips", () => {
 describe("readInsights", () => {
   it("returns null for a folder with no insights file", () => {
     expect(readInsights(path.join(process.cwd(), "tests", "insights"))).toBeNull();
+  });
+});
+
+describe("softLower + bad files", () => {
+  it("keeps acronyms when lowercasing a label", async () => {
+    const { softLower } = await import("@/lib/ui/insights");
+    expect(softLower("IRA Accounts")).toBe("IRA accounts");
+    expect(softLower("Misc. Intangible Property")).toBe("misc. intangible property");
+  });
+
+  it("returns null (no crash) when insights.json breaks the contract", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "insights-"));
+    fs.writeFileSync(path.join(dir, "insights.json"), JSON.stringify({ ...sample(), basis: "likely" }));
+    expect(readInsights(dir)).toBeNull();
+    fs.writeFileSync(path.join(dir, "insights.json"), "{not json");
+    expect(readInsights(dir)).toBeNull();
   });
 });
