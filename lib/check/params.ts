@@ -1,0 +1,33 @@
+// Reads the /check form (a plain GET form, so it works without JavaScript and links can prefill it).
+import { FLAG_KEYS, type FeeUnit, type Flags, type FlagKey, type OfferInput } from "./rules";
+
+export type SearchParams = Readonly<Record<string, string | string[] | undefined>>;
+
+/** Longest text we read from any one field. Anything past it is cut off. */
+const MAX_FIELD = 30;
+
+export interface CheckForm {
+  /** True once the person pressed "Check this offer" (go=1). A bare ?amount= link only prefills. */
+  submitted: boolean;
+  amount: string;
+  fee: string;
+  unit: FeeUnit;
+  flags: Flags;
+  input: OfferInput;
+}
+
+const first = (v: string | string[] | undefined): string => (Array.isArray(v) ? v[0] ?? "" : v ?? "").slice(0, MAX_FIELD);
+
+export function readCheckForm(sp: SearchParams): CheckForm {
+  const amount = first(sp.amount).trim();
+  const fee = first(sp.fee).trim();
+  const unit: FeeUnit = first(sp.unit) === "usd" ? "usd" : "pct";
+  const flags = Object.fromEntries(FLAG_KEYS.map((k: FlagKey) => [k, first(sp[k]) === "1"])) as Flags;
+  return { submitted: first(sp.go) === "1", amount, fee, unit, flags, input: { amount, fee, feeUnit: unit, flags } };
+}
+
+/** Link to the checker with the amount filled in (two decimals, no "$"). */
+export function checkHref(base: "/check" | "/es/check", dollars: number): string {
+  if (!Number.isFinite(dollars) || dollars <= 0) return base;
+  return `${base}?amount=${(Math.round(dollars * 100) / 100).toFixed(2)}`;
+}

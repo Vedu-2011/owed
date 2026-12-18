@@ -1,0 +1,181 @@
+// "Is this offer fair?" — the whole page, server-rendered from the GET form (works without JavaScript).
+import { checkOffer, FLAG_KEYS, type CheckResult, type Finding, type Severity } from "@/lib/check/rules";
+import { SOURCES } from "@/lib/check/sources";
+import { findingText, money, wordsFor, type CheckWords, type Lang } from "@/lib/check/words";
+import { Suspense } from "react";
+import { readCheckForm, type CheckForm, type SearchParams } from "@/lib/check/params";
+
+const CARD = "rounded-2xl bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgb(28_36_32/0.06),0_4px_16px_rgb(28_36_32/0.06)]";
+const FOCUS = "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus";
+const FIELD =
+  `min-h-12 w-full rounded-xl bg-field px-4 text-lg text-ink shadow-[inset_0_1px_2px_rgb(28_36_32/.12)] placeholder:text-quiet ${FOCUS}`;
+const LINK = `underline decoration-2 underline-offset-4 text-money hover:text-money-dark rounded ${FOCUS}`;
+
+const TONE: Readonly<Record<Severity, string>> = {
+  stop: "bg-rose-tint text-rose-ink",
+  warn: "bg-amber-tint text-amber-ink",
+  info: "bg-green-tint text-green-ink",
+};
+const VERDICT_TONE = { stop: TONE.stop, careful: TONE.warn, ok: TONE.info, unknown: "bg-gray-tint text-gray-ink" } as const;
+
+function Form({ w, form, action }: { w: CheckWords; form: CheckForm; action: string }) {
+  return (
+    <form method="get" action={`${action}#result`} className={`${CARD} flex flex-col gap-6`} data-testid="check-form">
+      <input type="hidden" name="go" value="1" />
+      <div className="flex flex-col gap-2">
+        <label htmlFor="amount" className="text-lg font-semibold">{w.amountLabel}</label>
+        <p id="amount-hint" className="text-quiet">{w.amountHint}</p>
+        <div className="flex items-center gap-2">
+          <span aria-hidden className="text-xl font-semibold">$</span>
+          <input id="amount" name="amount" inputMode="decimal" autoComplete="off" maxLength={20}
+            defaultValue={form.amount} aria-describedby="amount-hint" className={FIELD} />
+        </div>
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <label htmlFor="fee" className="text-lg font-semibold">{w.feeLabel}</label>
+        <p id="fee-hint" className="text-quiet">{w.feeHint}</p>
+        <input id="fee" name="fee" inputMode="decimal" autoComplete="off" maxLength={20}
+          defaultValue={form.fee} aria-describedby="fee-hint" className={FIELD} />
+        <fieldset className="mt-1 flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-4">
+          <legend className="mb-1 font-medium sm:float-left sm:mb-0 sm:mr-2">{w.unitLabel}</legend>
+          {(["pct", "usd"] as const).map((u) => (
+            <label key={u} className="flex min-h-11 cursor-pointer items-center gap-2">
+              <input type="radio" name="unit" value={u} defaultChecked={form.unit === u} className={`size-5 accent-money ${FOCUS}`} />
+              {u === "pct" ? w.unitPct : w.unitUsd}
+            </label>
+          ))}
+        </fieldset>
+      </div>
+
+      <fieldset className="flex flex-col gap-1">
+        <legend className="text-lg font-semibold">{w.flagsLegend}</legend>
+        <p className="mb-2 text-quiet">{w.flagsHint}</p>
+        {FLAG_KEYS.map((k) => (
+          <label key={k} className="flex min-h-11 cursor-pointer items-start gap-3 rounded-xl px-2 py-2 hover:bg-paper">
+            <input type="checkbox" name={k} value="1" defaultChecked={form.flags[k] === true}
+              className={`mt-1 size-5 shrink-0 accent-money ${FOCUS}`} />
+            <span>{w.flags[k]}</span>
+          </label>
+        ))}
+      </fieldset>
+
+      <button type="submit" className={`min-h-12 rounded-xl bg-money px-6 py-3 text-lg font-semibold text-white hover:bg-money-dark sm:self-start ${FOCUS}`}>
+        {w.submit}
+      </button>
+    </form>
+  );
+}
+
+function FindingItem({ f, w, lang }: { f: Finding; w: CheckWords; lang: Lang }) {
+  return (
+    <li className={`rounded-xl p-4 ${TONE[f.severity]}`} data-testid="finding" data-severity={f.severity} data-id={f.id}>
+      <p><strong>{w.severity[f.severity]}: </strong>{findingText(f, lang)}</p>
+      <ul role="list" className="mt-2 flex flex-col gap-1 text-[15px]">
+        {f.sources.map((id) => (
+          <li key={id}>
+            {w.sourceWord}:{" "}
+            <a href={SOURCES[id].url} className={LINK}>{SOURCES[id].name[lang]}</a>{" "}
+            <span className="italic">“{SOURCES[id].quote}”</span>
+          </li>
+        ))}
+      </ul>
+    </li>
+  );
+}
+
+function KeepRows({ r, w }: { r: CheckResult; w: CheckWords }) {
+  if (!r.keep) return <p className="text-quiet">{w.keepNoAmount}</p>;
+  const rows: [string, number, string][] = [
+    [w.keepYourself, r.keep.yourselfCents, "keep-yourself"],
+    ...(r.keep.withFinderCents === null ? [] : [[w.keepWithFinder, r.keep.withFinderCents, "keep-finder"] as [string, number, string]]),
+    [w.keepAtCap, r.keep.atCapCents, "keep-cap"],
+  ];
+  return (
+    <dl className="flex flex-col gap-2">
+      {rows.map(([label, cents, id], i) => (
+        <div key={id} className={`flex flex-wrap items-baseline justify-between gap-x-4 rounded-xl p-3 ${i === 0 ? "bg-green-tint text-green-ink" : "bg-paper"}`}>
+          <dt>{label}</dt>
+          <dd className="text-xl font-semibold tabular-nums" data-testid={id}>{money(cents)}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function Result({ r, w, lang }: { r: CheckResult; w: CheckWords; lang: Lang }) {
+  if (r.errors.length > 0) {
+    return (
+      <section id="result" tabIndex={-1} aria-labelledby="result-h" className={`${CARD} flex flex-col gap-3 ${FOCUS}`} data-testid="check-errors">
+        <h2 id="result-h" className="text-2xl font-semibold">{w.errorsHeading}</h2>
+        <ul role="list" className="flex flex-col gap-2">
+          {r.errors.map((e) => <li key={e} className={`rounded-xl p-4 ${TONE.warn}`}>{w.errors[e]}</li>)}
+        </ul>
+      </section>
+    );
+  }
+  return (
+    <section id="result" tabIndex={-1} aria-labelledby="result-h" className={`flex flex-col gap-6 ${FOCUS}`} data-testid="check-result">
+      <div className={`rounded-2xl p-5 sm:p-6 ${VERDICT_TONE[r.verdict]}`}>
+        <h2 id="result-h" className="sr-only">{w.resultHeading}</h2>
+        <p className="font-heading text-2xl leading-snug sm:text-3xl" data-testid="verdict" data-verdict={r.verdict}>{w.verdict[r.verdict]}</p>
+        <p className="mt-1 text-lg">{w.verdictLead[r.verdict]}</p>
+      </div>
+      {r.findings.length > 0 && r.verdict !== "unknown" ? (
+        <ul role="list" className="flex flex-col gap-3">
+          {r.findings.map((f) => <FindingItem key={f.id} f={f} w={w} lang={lang} />)}
+        </ul>
+      ) : null}
+      <div className={`${CARD} flex flex-col gap-3`}>
+        <h3 className="text-xl font-semibold">{w.keepHeading}</h3>
+        <KeepRows r={r} w={w} />
+      </div>
+    </section>
+  );
+}
+
+/** The part that reads the address bar. Inside <Suspense> so the rest of the page stays static. */
+async function FormAndResult({ searchParams, w, lang }: { searchParams: Promise<SearchParams>; w: CheckWords; lang: Lang }) {
+  const form = readCheckForm(await searchParams);
+  const result = form.submitted ? checkOffer(form.input) : null;
+  return (
+    <>
+      {result ? <Result r={result} w={w} lang={lang} /> : null}
+      <Form w={w} form={form} action={w.checkHref} />
+    </>
+  );
+}
+
+const BLANK_FORM: CheckForm = readCheckForm({});
+
+export function CheckView({ searchParams, lang }: { searchParams: Promise<SearchParams>; lang: Lang }) {
+  const w = wordsFor(lang);
+  return (
+    <div lang={lang} className="mx-auto flex w-full max-w-3xl flex-col gap-8 py-4 text-[17px] leading-relaxed xl:text-[19px]">
+      <header className="flex flex-col gap-3">
+        <h1 className="font-heading text-[32px] leading-tight sm:text-5xl">{w.h1}</h1>
+        <p className="max-w-prose text-lg xl:text-xl">{w.intro}</p>
+        <p className="font-semibold" data-testid="check-safety">{w.safety}</p>
+      </header>
+
+      <Suspense fallback={<Form w={w} form={BLANK_FORM} action={w.checkHref} />}>
+        <FormAndResult searchParams={searchParams} w={w} lang={lang} />
+      </Suspense>
+
+      <section aria-labelledby="free-h" className={`${CARD} flex flex-col gap-3 bg-green-tint`}>
+        <h2 id="free-h" className="text-2xl font-semibold text-green-ink">{w.freeHeading}</h2>
+        <p>{w.freeBody}</p>
+        <a href={w.claimHref} data-testid="claim-link"
+          className={`flex min-h-12 items-center justify-center rounded-xl bg-money px-6 py-3 text-lg font-semibold text-white hover:bg-money-dark sm:self-start ${FOCUS}`}>
+          {w.freeButton}
+        </a>
+      </section>
+
+      <section aria-labelledby="how-h" className="flex flex-col gap-2">
+        <h2 id="how-h" className="text-xl font-semibold">{w.howHeading}</h2>
+        <p className="text-quiet">{w.howBody}</p>
+        <p className="font-semibold" data-testid="not-advice">{w.notAdvice}</p>
+      </section>
+    </div>
+  );
+}
