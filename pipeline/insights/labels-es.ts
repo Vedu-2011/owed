@@ -2,6 +2,12 @@
 // Written by hand for Owed (Dec 2026). A code that is not here falls back to the English label, and the run prints how many did.
 export const LABELS_ES: Record<string, string> = {
   MS02: "Comisiones",
+  IN08: "Saldos a favor de agentes",
+  MI01: "Participación neta en regalías",
+  CK11: "Cheques de pensión",
+  UT01: "Depósitos de servicios públicos",
+  CK16: "Cheques de intereses de certificados de depósito",
+  MS10: "Descuentos pendientes",
   MS08: "Cuentas por pagar",
   MS17: "Propiedad intangible diversa",
   AC01: "Cuentas de cheques",

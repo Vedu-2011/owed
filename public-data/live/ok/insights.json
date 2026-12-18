@@ -1,0 +1,472 @@
+{
+  "fileDate": "2026-10-29",
+  "irsDate": "2026-12-07",
+  "generatedAt": "2026-12-18T03:34:49.798Z",
+  "basis": "confirmed",
+  "totals": {
+    "groups": 165,
+    "properties": 336,
+    "cash": 387614.27
+  },
+  "byPropertyType": [
+    {
+      "code": "IN02",
+      "label": "Group Policy Benefits or Claim Payments",
+      "labelEs": "Beneficios o pagos de reclamos de pólizas de grupo",
+      "properties": 77,
+      "groups": 8,
+      "cash": 184315.75
+    },
+    {
+      "code": "IN08",
+      "label": "Agent Credit Balances",
+      "labelEs": "Saldos a favor de agentes",
+      "properties": 20,
+      "groups": 2,
+      "cash": 60013.1
+    },
+    {
+      "code": "MS17",
+      "label": "Misc. Intangible Property",
+      "labelEs": "Propiedad intangible diversa",
+      "properties": 44,
+      "groups": 44,
+      "cash": 24307.47
+    },
+    {
+      "code": "MS09",
+      "label": "Credit Balance – Accounts Receivable",
+      "labelEs": "Saldo a favor – cuentas por cobrar",
+      "properties": 31,
+      "groups": 23,
+      "cash": 23599.07
+    },
+    {
+      "code": "CK13",
+      "label": "Vendor Checks",
+      "labelEs": "Cheques a proveedores",
+      "properties": 16,
+      "groups": 13,
+      "cash": 23188.64
+    },
+    {
+      "code": "MS08",
+      "label": "Accounts Payable",
+      "labelEs": "Cuentas por pagar",
+      "properties": 41,
+      "groups": 27,
+      "cash": 15840.05
+    },
+    {
+      "code": "IN01",
+      "label": "Individual Policy Benefits or Claim Payments",
+      "labelEs": "Beneficios o pagos de reclamos de pólizas individuales",
+      "properties": 11,
+      "groups": 6,
+      "cash": 14395.42
+    },
+    {
+      "code": "MI02",
+      "label": "Royalties",
+      "labelEs": "Regalías",
+      "properties": 14,
+      "groups": 7,
+      "cash": 8530.46
+    },
+    {
+      "code": "MS11",
+      "label": "Refunds Due",
+      "labelEs": "Reembolsos pendientes",
+      "properties": 10,
+      "groups": 8,
+      "cash": 3763.46
+    },
+    {
+      "code": "SC12",
+      "label": "Underlying Shares or Other Outstanding Certificates",
+      "labelEs": "Acciones subyacentes u otros certificados pendientes",
+      "properties": 4,
+      "groups": 2,
+      "cash": 3306.86
+    },
+    {
+      "code": "CK01",
+      "label": "Cashier's Checks",
+      "labelEs": "Cheques de caja",
+      "properties": 5,
+      "groups": 4,
+      "cash": 3226.82
+    },
+    {
+      "code": "IN07",
+      "label": "Other Amounts Due Under Policy Terms",
+      "labelEs": "Otras cantidades debidas según la póliza",
+      "properties": 4,
+      "groups": 3,
+      "cash": 3145.85
+    },
+    {
+      "code": "CK15",
+      "label": "Other Outstanding Official Checks",
+      "labelEs": "Otros cheques oficiales pendientes",
+      "properties": 4,
+      "groups": 2,
+      "cash": 3124.71
+    },
+    {
+      "code": "IN05",
+      "label": "Premium Refunds",
+      "labelEs": "Reembolsos de primas",
+      "properties": 4,
+      "groups": 4,
+      "cash": 2661.98
+    },
+    {
+      "code": "CK04",
+      "label": "Treasurer's Checks",
+      "labelEs": "Cheques del tesorero",
+      "properties": 1,
+      "groups": 1,
+      "cash": 2643
+    },
+    {
+      "code": "AC02",
+      "label": "Savings Accounts",
+      "labelEs": "Cuentas de ahorro",
+      "properties": 2,
+      "groups": 1,
+      "cash": 1772.67
+    },
+    {
+      "code": "MI01",
+      "label": "Net Revenue Interest",
+      "labelEs": "Participación neta en regalías",
+      "properties": 4,
+      "groups": 1,
+      "cash": 1688.91
+    },
+    {
+      "code": "SC01",
+      "label": "Dividends",
+      "labelEs": "Dividendos",
+      "properties": 4,
+      "groups": 3,
+      "cash": 1387.1
+    },
+    {
+      "code": "AC01",
+      "label": "Checking Accounts",
+      "labelEs": "Cuentas de cheques",
+      "properties": 5,
+      "groups": 4,
+      "cash": 943.91
+    },
+    {
+      "code": "CK10",
+      "label": "Expense Checks",
+      "labelEs": "Cheques de gastos",
+      "properties": 5,
+      "groups": 5,
+      "cash": 875.63
+    },
+    {
+      "code": "MS04",
+      "label": "Payment for Goods & Services",
+      "labelEs": "Pago por bienes y servicios",
+      "properties": 5,
+      "groups": 4,
+      "cash": 691.12
+    },
+    {
+      "code": "MS01",
+      "label": "Wages, Payroll, Salary",
+      "labelEs": "Sueldos, nómina, salarios",
+      "properties": 1,
+      "groups": 1,
+      "cash": 685.44
+    },
+    {
+      "code": "CT05",
+      "label": "Other Court Deposits",
+      "labelEs": "Otros depósitos judiciales",
+      "properties": 10,
+      "groups": 10,
+      "cash": 655
+    },
+    {
+      "code": "MS05",
+      "label": "Customer Overpayments",
+      "labelEs": "Pagos en exceso de clientes",
+      "properties": 3,
+      "groups": 3,
+      "cash": 618.11
+    },
+    {
+      "code": "AC06",
+      "label": "Security Deposit",
+      "labelEs": "Depósito de seguridad",
+      "properties": 1,
+      "groups": 1,
+      "cash": 461.22
+    },
+    {
+      "code": "CK11",
+      "label": "Pension Checks",
+      "labelEs": "Cheques de pensión",
+      "properties": 1,
+      "groups": 1,
+      "cash": 424.5
+    },
+    {
+      "code": "UT01",
+      "label": "Utility Deposits",
+      "labelEs": "Depósitos de servicios públicos",
+      "properties": 1,
+      "groups": 1,
+      "cash": 400
+    },
+    {
+      "code": "MS16",
+      "label": "Misc. Outstanding Checks",
+      "labelEs": "Cheques pendientes diversos",
+      "properties": 3,
+      "groups": 3,
+      "cash": 370
+    },
+    {
+      "code": "CK16",
+      "label": "CD Interest Checks",
+      "labelEs": "Cheques de intereses de certificados de depósito",
+      "properties": 1,
+      "groups": 1,
+      "cash": 217.1
+    },
+    {
+      "code": "SC10",
+      "label": "Un-exchanged Stock of Successor Corp.",
+      "labelEs": "Acciones sin canjear de la empresa sucesora",
+      "properties": 1,
+      "groups": 1,
+      "cash": 125.24
+    },
+    {
+      "code": "CK05",
+      "label": "Drafts",
+      "labelEs": "Giros",
+      "properties": 1,
+      "groups": 1,
+      "cash": 102.72
+    },
+    {
+      "code": "MS10",
+      "label": "Discounts Due",
+      "labelEs": "Descuentos pendientes",
+      "properties": 1,
+      "groups": 1,
+      "cash": 79.99
+    },
+    {
+      "code": "UT03",
+      "label": "Refunds or Rebates",
+      "labelEs": "Reembolsos o descuentos",
+      "properties": 1,
+      "groups": 1,
+      "cash": 52.97
+    }
+  ],
+  "byHolderKind": [
+    {
+      "kind": "bank",
+      "properties": 15,
+      "groups": 13,
+      "cash": 5850.41
+    },
+    {
+      "kind": "insurance",
+      "properties": 76,
+      "groups": 14,
+      "cash": 171223.6
+    },
+    {
+      "kind": "health_plan",
+      "properties": 20,
+      "groups": 11,
+      "cash": 27942.44
+    },
+    {
+      "kind": "payroll_vendor",
+      "properties": 0,
+      "groups": 0,
+      "cash": 0
+    },
+    {
+      "kind": "payments",
+      "properties": 2,
+      "groups": 2,
+      "cash": 1146.66
+    },
+    {
+      "kind": "government",
+      "properties": 8,
+      "groups": 2,
+      "cash": 16123.24
+    },
+    {
+      "kind": "other",
+      "properties": 215,
+      "groups": 138,
+      "cash": 165327.92
+    }
+  ],
+  "topHolders": [
+    {
+      "name": "CIGNA HEALTH & LIFE INSURANCE COMPANY",
+      "kind": "insurance",
+      "properties": 51,
+      "groups": 2,
+      "cash": 135600.93
+    },
+    {
+      "name": "HUMANA INC AND SUBSIDIARIES",
+      "kind": "other",
+      "properties": 20,
+      "groups": 2,
+      "cash": 60013.1
+    },
+    {
+      "name": "PAYPAL INC",
+      "kind": "other",
+      "properties": 43,
+      "groups": 43,
+      "cash": 24102.76
+    },
+    {
+      "name": "UNITEDHEALTHCARE INSURANCE CO",
+      "kind": "insurance",
+      "properties": 6,
+      "groups": 1,
+      "cash": 20630.65
+    },
+    {
+      "name": "STATE OF ARKANSAS",
+      "kind": "government",
+      "properties": 4,
+      "groups": 1,
+      "cash": 10821.5
+    },
+    {
+      "name": "CIGNA BEHAVORIAL HEALTH INC.",
+      "kind": "health_plan",
+      "properties": 2,
+      "groups": 1,
+      "cash": 7718.34
+    },
+    {
+      "name": "FISERV SOLUTIONS INC.",
+      "kind": "other",
+      "properties": 1,
+      "groups": 1,
+      "cash": 6250
+    },
+    {
+      "name": "W W GRAINGER INC & SUBSIDIARIES",
+      "kind": "other",
+      "properties": 4,
+      "groups": 4,
+      "cash": 5995.02
+    },
+    {
+      "name": "OGE ENERGY CORP",
+      "kind": "other",
+      "properties": 2,
+      "groups": 2,
+      "cash": 5400
+    },
+    {
+      "name": "TUFTS ASSOCIATED HEALTH PLANS INC",
+      "kind": "health_plan",
+      "properties": 1,
+      "groups": 1,
+      "cash": 5177.5
+    },
+    {
+      "name": "GOVERNMENT EMPLOYEES INSURANCE COMPANY",
+      "kind": "insurance",
+      "properties": 1,
+      "groups": 1,
+      "cash": 4697
+    },
+    {
+      "name": "PACIFICARE OF OKLAHOMA INC",
+      "kind": "other",
+      "properties": 1,
+      "groups": 1,
+      "cash": 4464.91
+    },
+    {
+      "name": "COMPASS GROUP PLC STOCK BONUS PLAN",
+      "kind": "other",
+      "properties": 7,
+      "groups": 2,
+      "cash": 4270.17
+    },
+    {
+      "name": "INDEPENDENCE HEALTH GROUP INC",
+      "kind": "health_plan",
+      "properties": 1,
+      "groups": 1,
+      "cash": 4207.5
+    },
+    {
+      "name": "GE HEALTHCARE TECHNOLOGIES INC.",
+      "kind": "health_plan",
+      "properties": 1,
+      "groups": 1,
+      "cash": 3201.68
+    }
+  ],
+  "bySize": [
+    {
+      "bucket": "<100",
+      "groups": 40,
+      "cash": 2697.64
+    },
+    {
+      "bucket": "100-499",
+      "groups": 69,
+      "cash": 17715.77
+    },
+    {
+      "bucket": "500-1999",
+      "groups": 41,
+      "cash": 38921.56
+    },
+    {
+      "bucket": "2000-9999",
+      "groups": 14,
+      "cash": 56484.84
+    },
+    {
+      "bucket": "10000-49999",
+      "groups": 0,
+      "cash": 0
+    },
+    {
+      "bucket": "50000+",
+      "groups": 1,
+      "cash": 271794.46
+    }
+  ],
+  "finderFee": {
+    "capPct": 10,
+    "maxFeesAvoided": 38761.43
+  },
+  "stats": {
+    "medianGroupCash": 289.3,
+    "meanGroupCash": 2349.18,
+    "groupsUnder500": 109,
+    "topPropertyShare": 0.03812594412481254,
+    "topPropertyTypeLabel": "Agent Credit Balances"
+  },
+  "newSince": null
+}
