@@ -63,7 +63,7 @@ export const INSIGHTS_EN: InsightsStrings = {
   topCaption: "Top holders by dollars",
   colHolder: "Holder", colGroups: "Groups", colCash: "Amount",
   sizeTitle: "How big each group's money is",
-  sizeSub: "Most groups are owed a small amount. Small amounts still pay for a field trip.",
+  sizeSub: "How many groups are owed each amount, counting all of a group's money together.",
   sizeBuckets: {
     "<100": "Under $100", "100-499": "$100 to $499", "500-1999": "$500 to $1,999",
     "2000-9999": "$2,000 to $9,999", "10000-49999": "$10,000 to $49,999", "50000+": "$50,000 or more",
@@ -109,7 +109,7 @@ export const INSIGHTS_ES: InsightsStrings = {
   topCaption: "Los que más guardan, por dólares",
   colHolder: "Quién lo tiene", colGroups: "Grupos", colCash: "Cantidad",
   sizeTitle: "De qué tamaño es el dinero de cada grupo",
-  sizeSub: "A la mayoría de los grupos se les debe poco. Poco dinero igual paga una excursión.",
+  sizeSub: "Cuántos grupos tienen cada cantidad, sumando todo el dinero de cada grupo.",
   sizeBuckets: {
     "<100": "Menos de $100", "100-499": "$100 a $499", "500-1999": "$500 a $1,999",
     "2000-9999": "$2,000 a $9,999", "10000-49999": "$10,000 a $49,999", "50000+": "$50,000 o más",
