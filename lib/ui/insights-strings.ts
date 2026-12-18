@@ -42,7 +42,7 @@ export interface InsightsStrings {
 const plural = (n: number, one: string, many: string) => `${n.toLocaleString("en-US")} ${n === 1 ? one : many}`;
 
 export const INSIGHTS_EN: InsightsStrings = {
-  title: "Where nonprofit money gets lost · Owed",
+  title: "Where nonprofit money gets lost",
   description: "Which kinds of payments California nonprofits lose, who was holding them, and how a treasurer can stop it.",
   h1: "Where nonprofit money gets lost",
   kicker: "From the money California is holding for charities and PTAs",
@@ -88,7 +88,7 @@ export const INSIGHTS_EN: InsightsStrings = {
 const pluralEs = (n: number, one: string, many: string) => `${n.toLocaleString("es-US")} ${n === 1 ? one : many}`;
 
 export const INSIGHTS_ES: InsightsStrings = {
-  title: "Dónde se pierde el dinero de las organizaciones · Owed",
+  title: "Dónde se pierde el dinero de las organizaciones",
   description: "Qué tipos de pagos pierden las organizaciones sin fines de lucro de California, quién los tenía y cómo un tesorero puede evitarlo.",
   h1: "Dónde se pierde el dinero de las organizaciones sin fines de lucro",
   kicker: "Del dinero que California guarda para organizaciones benéficas y PTAs",
