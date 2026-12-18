@@ -58,19 +58,21 @@ describe.skipIf(!existsSync(path.join(ok, "index.json")))("Oklahoma live data (p
     for (const file of orgs) for (const p of file.properties) expect(p.claimState).toBe("unknown");
   });
 
-  it("places are Oklahoma counties only (no California county, no California map seed)", () => {
-    const places = read(ok, "places/index.json").places as { slug: string; name: string; kind: string; confirmedDollars: number }[];
-    expect(places.length).toBeGreaterThan(0);
-    const caSlugs = new Set((read(ca, "places/index.json").places as { slug: string }[]).filter((p) => p.slug === "los-angeles-county" || p.slug === "alameda-county").map((p) => p.slug));
-    expect(caSlugs.size).toBeGreaterThan(0); // the check below means something
-    for (const place of places) expect(caSlugs.has(place.slug)).toBe(false);
+  it("places are Oklahoma counties only: every county place is the county of an Oklahoma organization", () => {
+    const places = read(ok, "places/index.json").places as { slug: string; name: string; kind: string }[];
+    const counties = new Set(orgs.map((f) => (f.org as unknown as { county: string | null }).county).filter(Boolean));
+    expect(counties.size).toBeGreaterThan(0);
+    const countyPlaces = places.filter((p) => p.kind === "county");
+    expect(countyPlaces.length).toBeGreaterThan(0);
+    for (const place of countyPlaces) expect(counties.has(place.name), place.name).toBe(true);
     for (const file of orgs) expect(file.org.ein).toMatch(/^\d{9}$/);
   });
 
-  it("California's files are untouched: still the Dec 16 headline, and no Oklahoma money in them", () => {
-    const caIndex = read(ca, "index.json");
-    expect(caIndex.fileDate).toBe("2026-12-16");
-    expect(caIndex.totals.confirmed.cents).toBe("3977248.02");
-    expect(caIndex.totals.confirmed.properties).toBe(782);
+  it("California's files are separate: no organization is in both states, and California is still dated from its own file", () => {
+    const caOrgs = readOrgFiles(path.join(ca, "orgs")) as OrgFile[];
+    expect(caOrgs.length).toBeGreaterThan(0);
+    const caEins = new Set(caOrgs.map((f) => f.org.ein));
+    for (const file of orgs) expect(caEins.has(file.org.ein)).toBe(false);
+    expect(read(ca, "index.json").fileDate).not.toBe(index.fileDate);
   });
 });

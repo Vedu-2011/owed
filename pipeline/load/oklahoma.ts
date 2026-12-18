@@ -23,7 +23,7 @@ export const oklahomaColumns = [
 type OkColumn = (typeof oklahomaColumns)[number];
 
 const US_STATES = new Set(("AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD " +
-  "TN TX UT VT VA WA WV WI WY PR GU VI AS MP").split(" "));
+  "TN TX UT VT VA WA WV WI WY PR GU VI AS MP AA AE AP MH FM PW").split(" "));
 
 /** Quote marks inside a value are noise (the State did not escape them); whitespace is tidied. */
 const clean = (value: string) => value.replace(/"/g, "").replace(/\s+/g, " ").trim();

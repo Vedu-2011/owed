@@ -85,6 +85,16 @@ describe("topHolders", () => {
     expect(problemWithName("Pretend Bank NA")).not.toBeNull();
     expect(insights.topHolders.map((h) => h.name)).toContain("Pretend Bank NA");
   });
+  it("the broad round-2 kinds also get the people check (a one-person business with MEDICAL in its name)", () => {
+    const names = ["Jane Doe Medical", "Sam Roe Merchant"];
+    const r = run([file("Q", names.map((holder, i) => ({ id: `q${i}`, amount: 900, type: "MS08: X", holder })))]);
+    for (const name of names) {
+      expect(problemWithName(name), name).not.toBeNull();
+      expect(r.insights.topHolders.map((h) => h.name)).not.toContain(name);
+    }
+    expect(r.notes.holdersKeptOutOfTopList).toBe(2);
+    expect(r.insights.byHolderKind.find((k) => k.kind === "health_plan")?.properties).toBe(1); // still counted in the totals
+  });
   it("is sorted by cash and capped at 15", () => {
     const many = file("Z", Array.from({ length: 20 }, (_, i) => ({ id: `z${i}`, amount: 100 + i, type: "MS08: X", holder: `Holder ${i} LLC` })));
     const top = run([many]).insights.topHolders;
@@ -117,6 +127,7 @@ describe("holderKind", () => {
     ["Pretend Life and Health Co", "insurance"], // insurance rule comes first: its word LIFE matches before HEALTH
     ["Example Payments LLC", "payments"], ["Made Up Merchant Services", "payments"],
     ["Pretend Payroll Payments", "payroll_vendor"], // payroll rule comes first
+    ["State of Nowhere Department of Health", "government"], ["Fake Unified School District Medical Fund", "government"], // old rules keep their answers
     ["Healthy Foods Inc", "other"], ["Repayments Ltd", "other"], // whole words only
   ])("%s → %s", (name, kind) => expect(holderKind(name)).toBe(kind));
 });
@@ -197,7 +208,7 @@ describe.skipIf(!existsSync(path.join(live, "orgs")))("live data", () => {
     expect(insights.topHolders.length).toBeLessThanOrEqual(15);
     for (const h of insights.topHolders) {
       const problem = problemWithName(h.name);
-      if (h.kind === "other") expect(problem, h.kind).toBeNull();
+      if (h.kind === "other" || h.kind === "health_plan" || h.kind === "payments") expect(problem, h.kind).toBeNull();
       else expect(["email", "phone"]).not.toContain(problem);
     }
   });

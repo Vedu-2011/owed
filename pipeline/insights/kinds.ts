@@ -6,11 +6,13 @@ export type HolderKind = (typeof HOLDER_KINDS)[number];
 const RULES: { kind: Exclude<HolderKind, "other">; words: RegExp }[] = [
   { kind: "bank", words: /\b(?:BANK|BANKS|CREDIT UNION|CREDIT UNIONS)\b/i },
   { kind: "insurance", words: /\b(?:INSURANCE|LIFE|MUTUAL|ASSURANCE)\b/i },
-  // Round 2 (Dec 17). General words only, chosen before looking at the "other" list; never a single company's name.
-  { kind: "health_plan", words: /\b(?:HEALTH|HEALTHCARE|MEDICAL|DENTAL|HMO|PPO)\b/i },
   { kind: "payroll_vendor", words: /\b(?:PAYROLL|ADP|VENDOR|VENDORS)\b/i },
-  { kind: "payments", words: /\b(?:PAYMENT|PAYMENTS|MERCHANT|MERCHANTS)\b/i },
   { kind: "government", words: /\b(?:STATE OF|COUNTY OF|CITY OF|DISTRICT)\b/i },
+  // Round 2 (Dec 17). Added LAST on purpose: they only reclassify holders that used to be "other", so no earlier answer changes.
+  // General words only, chosen before looking at the "other" list; never a single company's name. health_plan is broad: it also
+  // takes hospitals, clinics and dental offices (any HEALTH / MEDICAL / DENTAL name), not only insurers and plans.
+  { kind: "health_plan", words: /\b(?:HEALTH|HEALTHCARE|MEDICAL|DENTAL|HMO|PPO)\b/i },
+  { kind: "payments", words: /\b(?:PAYMENT|PAYMENTS|MERCHANT|MERCHANTS)\b/i },
 ];
 
 export function holderKind(holderName: string): HolderKind {

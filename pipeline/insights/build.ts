@@ -171,11 +171,12 @@ export function buildInsights(input: InsightsInput): { insights: Insights; notes
   });
 
   // The people check was written for group names, so it would flag "WELLS FARGO" (no group word). A holder a keyword rule
-  // already placed as a bank, insurer, payroll/vendor or government office is a company; only "other" holders get the check.
+  // already placed as a bank, insurer, payroll/vendor or government office is a company; "other" holders and the two broad
+  // round-2 kinds (health_plan, payments: "JOHN SMITH MEDICAL" is possible) get the check.
   let keptOut = 0;
   const contactText = (name: string) => /^(?:email|phone)$/.test(input.nameProblem(name) ?? "");
   const eligible = [...byHolder.values()].filter((h) => {
-    const ok = h.kind === "other" ? input.nameProblem(h.display) === null : !contactText(h.display);
+    const ok = h.kind === "other" || h.kind === "health_plan" || h.kind === "payments" ? input.nameProblem(h.display) === null : !contactText(h.display);
     if (!ok) keptOut += 1;
     return ok;
   });
