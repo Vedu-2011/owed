@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { buildDevpost, buildPaste, buildValues } from "../../docs/gf/fill";
+import { buildDevpost, buildDevpostLong, buildPaste, buildValues } from "../../docs/gf/fill";
 
 const ROOT = process.cwd();
 const read = (p: string) => readFileSync(path.join(ROOT, p), "utf8");
@@ -15,6 +15,7 @@ describe("docs/gf/DEVPOST.md", () => {
   it("is exactly what the fill script makes from the template and the data files (re-run: node docs/gf/fill.ts)", () => {
     expect(read("docs/gf/DEVPOST.md")).toBe(filled);
     expect(read("docs/gf/DEVPOST-PASTE.md")).toBe(buildPaste());
+    expect(read("docs/gf/DEVPOST-LONG.md")).toBe(buildDevpostLong());
   });
   it("has no placeholder or typed-in marker left", () => {
     expect(filled).not.toMatch(/\{\{|\}\}|\[IF |\[PAGE/);
@@ -49,6 +50,14 @@ describe("docs/gf/DEVPOST.md", () => {
     expect(text).toContain("Not financial or legal advice");
     expect(text).toContain("Never pay anyone to claim");
     expect(text).toMatch(/Up to \$[\d,.]+ in fees" is a ceiling/);
+  });
+  it("is 600–750 words, with the offer checker first and the /research link and recall floor stated", () => {
+    const words = text.trim().split(/\s+/).length;
+    expect(words).toBeGreaterThanOrEqual(600);
+    expect(words).toBeLessThanOrEqual(750);
+    expect(text.indexOf("## The offer checker")).toBeLessThan(text.indexOf("## The finder"));
+    expect(text).toContain("/research");
+    expect(text).toMatch(/holds only about \d+% of the real matches/);
   });
   it("has no email or phone number", () => {
     expect(text).not.toMatch(/@|\b\d{3}[-. ]\d{3}[-. ]\d{4}\b/);
