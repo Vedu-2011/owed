@@ -15,6 +15,8 @@ export type OrgRow = {
   asset: string | null;
   income: string | null;
   filing: string | null;
+  /** IRS TAX_PERIOD: month and year (YYYYMM) of the latest return filed, or null when there is none. */
+  taxPeriod: string | null;
   /** How many IRS organizations share this exact (letters and digits only) name, itself included. */
   sameNameCount: number;
   /** true/false when the Nov and Dec IRS files could be compared, null otherwise. */
@@ -79,7 +81,7 @@ export function loadRows(inp: Inputs): { rows: OrgRow[]; facts: InputFacts } {
 
   const base = duckdb(`
     select ein, NTEE_CD ntee, SUBSECTION subsection, STATUS status, RULING ruling, ASSET_CD asset,
-           INCOME_CD income, FILING_REQ_CD filing,
+           INCOME_CD income, FILING_REQ_CD filing, TAX_PERIOD taxPeriod,
            count(*) over (partition by regexp_replace(upper(name), '[^A-Z0-9]', '', 'g')) sameNameCount
     from ${q(inp.irsParquet)}`) as Omit<OrgRow, "addressChanged" | "confirmedDollars" | "inConfirmedTier" | "nearMiss">[];
 
