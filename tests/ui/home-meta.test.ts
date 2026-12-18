@@ -2,6 +2,7 @@
 import { describe, expect, it } from "vitest";
 import type { OrgKind, OrgResult } from "@/lib/schema";
 import { readAllOrgs } from "@/lib/ui/data";
+import { readInsights } from "@/lib/ui/insights";
 import { homeMetaText, homeMetadata } from "@/lib/ui/home-meta";
 import { formatDollars, headline } from "@/lib/ui/money";
 
@@ -24,7 +25,7 @@ describe("homeMetaText", () => {
     const en = homeMetaText(rs, "en");
     expect(en.title).toBe("Owed — money the State is holding for 3 California nonprofits");
     expect(en.description).toBe(
-      "$2,400 for 3 California nonprofits. School groups and health groups. Half of these groups are owed less than $301. Find your group and claim it for free on the State's site.",
+      "$2,400 for 3 California nonprofits. School groups and health groups. The middle group is owed $301. Half are owed less. Find your group and claim it for free on the State's site.",
     );
     expect(homeMetaText(rs, "es").title).toContain("3 organizaciones sin fines de lucro de California");
   });
@@ -39,7 +40,7 @@ describe("homeMetaText", () => {
   it("puts the same text on the share card", () => {
     const m = homeMetadata(rs, "en");
     expect(m.openGraph?.title).toBe(homeMetaText(rs, "en").title);
-    expect(m.openGraph?.description).toBe(homeMetaText(rs, "en").description);
+    expect(m.openGraph?.description).toBe(homeMetaText(rs, "en", readInsights()?.stats?.medianGroupCash ?? null).description);
   });
   it("matches the published data's headline", () => {
     const results = readAllOrgs();

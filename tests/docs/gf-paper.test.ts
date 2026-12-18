@@ -35,8 +35,8 @@ describe("docs/gf/PAPER.md", () => {
     expect(built).toMatch(/AI, \*\*not a person\*\*/);
     expect(built).toMatch(/95% range \d+\.\d%–\d+\.\d%/);
   });
-  it("says recall is not measured, calls the fee number a ceiling, quotes the 10% rule", () => {
-    expect(built).toContain("Recall is not measured");
+  it("says recall is low, calls the fee number a ceiling, quotes the 10% rule", () => {
+    expect(built).toContain("Recall is low");
     expect(built).toMatch(/up to \$[\d,.]+\*\*\. That number is a ceiling/);
     expect(built).toContain("10 percent");
   });

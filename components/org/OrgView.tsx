@@ -15,6 +15,7 @@ import { PacketLink } from "@/components/check/CheckParts";
 import { CENTER_EN, CENTER_ES } from "@/lib/check/words-center";
 import type { Match, OrgResult, Property, Tier } from "@/lib/schema";
 import { DATA_SOURCE, readAllOrgs, readOrg } from "@/lib/ui/data";
+import { OK_CLAIM_URL, readAllOkOrgs, readOkOrg } from "@/lib/ui/ok-data";
 import { groupRows, kindGroupOf, plainType } from "@/lib/ui/home-data";
 import { HOME_STRINGS } from "@/lib/ui/home-strings";
 import { formatDate, formatDollars, tierTotal } from "@/lib/ui/money";
@@ -36,16 +37,17 @@ const RELATED_MAX = 6;
 const RECORDS_FIRST = 6;
 const CARD = "rounded-2xl bg-white shadow-[0_1px_2px_rgb(28_36_32/.06),0_4px_16px_rgb(28_36_32/.06)]";
 
-function sameTown(result: OrgResult) {
+function sameTown(result: OrgResult, ok: boolean) {
   const town = result.org.city.trim().toLowerCase();
-  return groupRows(readAllOrgs()).filter((g) => g.ein !== result.org.ein && g.city.trim().toLowerCase() === town).slice(0, RELATED_MAX);
+  return groupRows(ok ? readAllOkOrgs() : readAllOrgs()).filter((g) => g.ein !== result.org.ein && g.city.trim().toLowerCase() === town).slice(0, RELATED_MAX);
 }
 
-export function OrgView({ ein, lang }: { ein: string; lang: Lang }) {
+export function OrgView({ ein, lang, state = "ca" }: { ein: string; lang: Lang; state?: "ca" | "ok" }) {
+  const ok = state === "ok";
   const t = UI_STRINGS[lang];
   const h = HOME_STRINGS[lang];
   const o = ORG_STRINGS[lang];
-  const result = readOrg(ein);
+  const result = ok ? readOkOrg(ein) : readOrg(ein);
   if (!result) notFound();
 
   const { org, properties, matches, fileDate } = result;
@@ -63,7 +65,7 @@ export function OrgView({ ein, lang }: { ein: string; lang: Lang }) {
   return (
     <div lang={lang} className="-mt-6">
       <section aria-labelledby="org-title" className="bleed space-y-6 bg-white pt-6 pb-12">
-        <Link href={`${t.home}#find`} className="inline-flex min-h-12 items-center text-lg text-money underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-focus">
+        <Link href={ok ? "/ok" : `${t.home}#find`} className="inline-flex min-h-12 items-center text-lg text-money underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-focus">
           {t.back}
         </Link>
         <SampleNote lang={lang} />
@@ -101,8 +103,9 @@ export function OrgView({ ein, lang }: { ein: string; lang: Lang }) {
                 {DATA_SOURCE === "sample" ? t.fileDated.practice : t.fileDated.live} {formatDate(fileDate, lang)}.
               </p>
             </div>
-            <SavingsLine confirmedDollars={sure} lang={lang} orgId={org.ein} className="text-base" />
-            {sure > 0 ? <PacketLink c={lang === "es" ? CENTER_ES : CENTER_EN} lang={lang} org={org.ein} /> : null}
+            {ok ? null : <SavingsLine confirmedDollars={sure} lang={lang} orgId={org.ein} className="text-base" />}
+            {sure > 0 && !ok ? <PacketLink c={lang === "es" ? CENTER_ES : CENTER_EN} lang={lang} org={org.ein} /> : null}
+            {ok ? <p className="rounded-xl bg-amber-tint px-4 py-3 text-base text-amber-ink" data-testid="ok-note">Oklahoma&apos;s file, dated {formatDate(fileDate, lang)}. It does not say whether someone has already claimed this, so we say &ldquo;reported&rdquo;, not &ldquo;unclaimed right now&rdquo;. Check on <a href={OK_CLAIM_URL} className="font-semibold underline underline-offset-4">Oklahoma&apos;s official site</a>.</p> : null}
             <ShareButton lang={lang} />
           </div>
         </div>
@@ -142,11 +145,15 @@ export function OrgView({ ein, lang }: { ein: string; lang: Lang }) {
         <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-start">
           <div className="space-y-4">
             <h2 id="how-title" className="font-heading text-3xl sm:text-4xl">{t.howTitle}</h2>
-            <p className="max-w-xl text-lg">{t.howBody}</p>
-            <Link href={t.claimHref} className="inline-flex min-h-14 items-center rounded-xl bg-money px-7 text-lg font-semibold text-white hover:bg-money-dark focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus">
-              {t.howButton}
-            </Link>
-            <p className="rounded-2xl bg-rose-tint p-5 text-lg font-semibold text-rose-ink" data-testid={lang === "es" ? "safety-line-es" : undefined}>{t.safetyLine}</p>
+            <p className="max-w-xl text-lg">{ok ? "Claiming is free. You do it on Oklahoma's own unclaimed property site. Keep the property IDs shown above handy." : t.howBody}</p>
+            {ok ? (
+              <a href={OK_CLAIM_URL} className="inline-flex min-h-14 items-center rounded-xl bg-money px-7 text-lg font-semibold text-white hover:bg-money-dark focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus">Claim on Oklahoma&apos;s site (free)</a>
+            ) : (
+              <Link href={t.claimHref} className="inline-flex min-h-14 items-center rounded-xl bg-money px-7 text-lg font-semibold text-white hover:bg-money-dark focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus">
+                {t.howButton}
+              </Link>
+            )}
+            <p className="rounded-2xl bg-rose-tint p-5 text-lg font-semibold text-rose-ink" data-testid={lang === "es" ? "safety-line-es" : undefined}>{ok ? "Owed is not the State. Claiming is free on Oklahoma's official site. Never pay anyone to claim." : t.safetyLine}</p>
           </div>
           <div aria-labelledby="not-us-title" role="group" className={`space-y-3 p-5 ${CARD} bg-paper`}>
             <h2 id="not-us-title" className="text-2xl font-semibold">{t.notUsTitle}</h2>
@@ -157,12 +164,12 @@ export function OrgView({ ein, lang }: { ein: string; lang: Lang }) {
         </div>
       </section>
 
-      <div className="bleed bg-green-tint py-12"><TellGroup result={result} lang={lang} /></div>
+      {ok ? null : <div className="bleed bg-green-tint py-12"><TellGroup result={result} lang={lang} /></div>}
 
-      <div className="bleed bg-paper py-12"><RelatedGroups rows={sameTown(result)} town={org.city} lang={lang} orgBase={t.orgBase} /></div>
+      <div className="bleed bg-paper py-12"><RelatedGroups rows={sameTown(result, ok)} town={org.city} lang={lang} orgBase={ok ? "/ok/org" : t.orgBase} /></div>
 
       {/* Phones: the way to claim stays in reach while reading the records. It stops at the end of the group page. */}
-      {sure > 0 ? <div className="sticky bottom-0 z-30 -mx-4 bg-paper/95 px-4 py-3 shadow-[0_-4px_16px_rgb(28_36_32/.10)] md:hidden" data-testid="sticky-claim">
+      {sure > 0 && !ok ? <div className="sticky bottom-0 z-30 -mx-4 bg-paper/95 px-4 py-3 shadow-[0_-4px_16px_rgb(28_36_32/.10)] md:hidden" data-testid="sticky-claim">
         <Link href={t.claimHref} className="flex min-h-14 w-full items-center justify-center rounded-xl bg-money px-5 text-lg font-semibold text-white hover:bg-money-dark focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus">
           {o.stickyClaim}
         </Link>

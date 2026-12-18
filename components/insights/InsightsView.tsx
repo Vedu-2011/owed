@@ -52,6 +52,13 @@ function Bars({ rows, total, t, lang, testId }: { rows: BarRow[]; total: number;
   );
 }
 
+/** The calendar day (Pacific time) a timestamp from the file falls on, as YYYY-MM-DD. */
+function pacificDay(stamp: string): string {
+  const d = new Date(stamp);
+  if (Number.isNaN(d.getTime())) return stamp;
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+}
+
 function typeRows(d: Insights, t: InsightsStrings, lang: Lang): BarRow[] {
   const sorted = [...d.byPropertyType].sort((a, b) => b.cash - a.cash);
   const shown = sorted.slice(0, TYPES_SHOWN).map((x) => ({
@@ -163,7 +170,7 @@ export function InsightsView({ data, t = INSIGHTS_EN, lang = "en", showCheckLink
 
           <Section id="by-holder" title={t.holderTitle} sub={t.holderSub}>
             <Bars
-              rows={[...data.byHolderKind].sort((a, b) => b.cash - a.cash).map((k) => ({
+              rows={[...data.byHolderKind].filter((k) => k.cash > 0 || k.properties > 0).sort((a, b) => b.cash - a.cash).map((k) => ({
                 key: k.kind, label: t.holderKinds[k.kind], cash: k.cash,
                 detail: `${t.paymentsWord(k.properties)} · ${t.groupsWord(k.groups)}`,
               }))}
@@ -211,7 +218,7 @@ export function InsightsView({ data, t = INSIGHTS_EN, lang = "en", showCheckLink
                   {t.newSince(formatDate(data.newSince.prevFileDate, lang), data.newSince.newProperties, data.newSince.newGroups, formatDollars(data.newSince.newCash, { cents: true }))}
                 </p>
               ) : null}
-              <p className="text-quiet">{t.countedOn(formatDate(data.generatedAt, lang))}</p>
+              <p className="text-quiet">{t.countedOn(formatDate(pacificDay(data.generatedAt), lang))}</p>
             </div>
           </Section>
         </>

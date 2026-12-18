@@ -122,10 +122,12 @@ export function readResearchFacts(dir = DATA_DIR): ResearchFacts | null {
 }
 
 // ---------- Downloads ----------
-export type DownloadId = "confirmed" | "groups" | "likely" | "codebook" | "validation" | "reproduce" | "citation" | "sums";
+export type DownloadId = "paper" | "report" | "confirmed" | "groups" | "likely" | "codebook" | "validation" | "reproduce" | "citation" | "sums";
 
 /** The files the page offers, and where each may be found (first one that exists wins). Nothing else can be served. */
 export const DOWNLOADS: ReadonlyArray<{ id: DownloadId; file: string; type: string; places: (dir: string) => string[] }> = [
+  { id: "paper", file: "PAPER.pdf", type: "application/pdf", places: () => [path.join(ROOT, "docs", "gf", "PAPER.pdf")] },
+  { id: "report", file: "REPORT.md", type: "text/markdown; charset=utf-8", places: () => [path.join(ROOT, "analysis", "REPORT.md")] },
   { id: "confirmed", file: "confirmed.csv", type: "text/csv; charset=utf-8", places: (d) => [path.join(d, "download", "confirmed.csv")] },
   { id: "groups", file: "groups.csv", type: "text/csv; charset=utf-8", places: (d) => [path.join(d, "download", "groups.csv")] },
   { id: "likely", file: "likely.csv", type: "text/csv; charset=utf-8", places: (d) => [path.join(d, "download", "likely.csv")] },
@@ -177,6 +179,7 @@ const CellZ = z.object({
   confirmed: z.number().int().nonnegative().nullable(),
   rate: num.nullable(), rateLo: num.nullable(), rateHi: num.nullable(),
   suppressed: z.boolean(),
+  topOrgShare: num.nullable().optional(),
 });
 const PartitionZ = z.object({ id: z.string(), title: z.string(), note: z.string().optional(), cells: z.array(CellZ) });
 const TermZ = z.object({ label: z.string(), reference: z.string(), oddsRatio: num, oddsLo: num, oddsHi: num, plain: z.string().optional() });
@@ -189,6 +192,7 @@ export const LeftBehindZ = z.object({
   headline: z.object({ orgs: z.number().int().positive(), confirmedOrgs: z.number().int().nonnegative(), rate: num, rateLo: num, rateHi: num }),
   partitions: z.array(PartitionZ),
   models: z.array(ModelZ).optional(),
+  sensitivity: z.array(z.object({ id: z.string(), hits: z.number().int().nonnegative() })).optional(),
 });
 export type LeftBehind = z.infer<typeof LeftBehindZ>;
 

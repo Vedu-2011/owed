@@ -1,26 +1,29 @@
-// npm run script:check — checks docs/gf/SCRIPT.md (the Global FinTech video script) against the data files.
-// Every number is computed from public-data/live/*.json each run; nothing is typed in from memory (no Dec 2 values).
-// Prints PASS/FAIL per claim. Exit code 1 if anything fails.
-import { readFileSync } from "node:fs";
+// npm run script:check — checks docs/gf/SCRIPT.md (the Global FinTech video script, v3 table) against the data files.
+// Every number is computed from public-data/live/*.json and bench/results.json each run; nothing is typed in from memory.
+// Narration = the "Words to read" column of the clip table. Prints PASS/FAIL per claim. Exit code 1 if anything fails.
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 const ROOT = process.cwd();
-const json = (f) => JSON.parse(readFileSync(path.join(ROOT, f), "utf8"));
-const script = readFileSync(path.join(ROOT, "docs/gf/SCRIPT.md"), "utf8");
+const read = (f) => readFileSync(path.join(ROOT, f), "utf8");
+const json = (f) => JSON.parse(read(f));
+const script = read("docs/gf/SCRIPT.md");
+const voiceover = read("docs/gf/VOICEOVER.txt");
 
 const index = json("public-data/live/index.json");
 const ins = json("public-data/live/insights.json");
+const ok = json("public-data/live/ok/index.json");
+const bench = json("bench/results.json");
 const church = json("public-data/live/orgs/770039617.json");
+const churchRow = index.orgs.find((o) => o.ein === "770039617");
 
-const squash = (t) => t.toLowerCase().replace(/\s+/g, " ");
-const between = (a, b) => script.split(a)[1]?.split(b)[0] ?? "";
-// Narration = the lines under "## Spoken script" (bold time markers removed); everything else is "notes".
-const spokenBlock = between("## Spoken script", "## Shot list");
-const narration = spokenBlock.split("\n").filter((l) => l.trim() && !l.startsWith("**[")).join("\n");
-const said = squash(narration);
-const wholeDoc = squash(script);
+// Clip table: | # | slug | on screen | words to read |
+const rows = script.split("\n").filter((l) => /^\| \d+ \| /.test(l)).map((l) => l.split(" | ").map((c) => c.replace(/^\| |\s*\|$/g, "").trim()));
+const clips = rows.map((r) => ({ n: r[0], slug: r[1], shot: r[2], say: r[3] }));
+const narration = clips.map((c) => c.say).join("\n");
+const said = narration.toLowerCase().replace(/\s+/g, " ");
 const usd = (n) => `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-const usd0 = (n) => `$${Math.floor(n).toLocaleString("en-US")}`;
+const usd0 = (n) => usd(n).replace(/\.00$/, "");
 
 // Money in cents, so the 10% cap rounds down like the checker does.
 const cents = (d) => Math.round(d * 100);
@@ -28,70 +31,89 @@ const fromCents = (c) => c / 100;
 const exCents = cents(church.totalConfirmed);
 const capCents = Math.floor(exCents / 10);
 const keepCents = exCents - capCents;
-const askCents = Math.floor(exCents / 4);
-const overCents = askCents - capCents;
 const top = ins.byPropertyType.reduce((a, b) => (b.cash > a.cash ? b : a));
-const topShare = top.cash / ins.totals.cash;
+const topShare = ((top.cash / ins.totals.cash) * 100).toFixed(1);
 const maxFees = Math.floor(cents(ins.totals.cash) / 10) / 100;
+const amounts = index.orgs.filter((o) => o.totalConfirmed > 0).map((o) => o.totalConfirmed).sort((a, b) => a - b);
+const median = amounts.length % 2 ? amounts[(amounts.length - 1) / 2] : (amounts[amounts.length / 2 - 1] + amounts[amounts.length / 2]) / 2;
+const newest = bench.fresh2.confirmed; // the 100-pair check on the Dec 16 file
+const okC = ok.totals.confirmed;
+const okCheck = bench.oklahoma.confirmed;
+const lb = json("public-data/live/research/left-behind.json");
+// Recall as written in the validation report (the one place the estimate lives): "about **17% of the real matches I can find**".
+const recall = read("public-data/live/download/VALIDATION.md").match(/about \*\*(\d+)% of the real matches I can find\*\*/);
+const pct = (v) => `${v}%`;
 
 const claims = [
-  { say: "almost four million dollars", data: usd(ins.totals.cash), ok: ins.totals.cash > 3.9e6 && ins.totals.cash < 4e6 },
-  { say: "487 small nonprofits", data: `${ins.totals.groups} groups (index: ${index.totals.confirmed.orgsWithCash})`, ok: ins.totals.groups === 487 && index.totals.confirmed.orgsWithCash === ins.totals.groups },
-  { say: "one commission payment", data: `${top.label}, ${top.properties} property`, ok: top.code === "MS02" && top.properties === 1 },
-  { say: "thirty-eight percent", data: `${(topShare * 100).toFixed(1)}%`, ok: Math.round(topShare * 100) === 38 },
-  { say: "three hundred ninety-eight thousand", data: usd(maxFees), ok: Math.round(maxFees / 1000) === 398 },
-  { say: "twenty-five percent of thirteen hundred fourteen dollars", data: usd(church.totalConfirmed), ok: Math.round(church.totalConfirmed) === 1314 },
-  { say: "ten percent at most", data: "California finder cap 10%", ok: capCents * 10 <= exCents },
-  { say: "eleven hundred eighty-three dollars", data: usd(fromCents(keepCents)), ok: Math.round(fromCents(keepCents)) === 1183 },
-  // Notes section: exact figures the editor will read off the screen.
-  { note: "$3,977,248", data: usd(ins.totals.cash), ok: usd0(ins.totals.cash) === "$3,977,248" },
-  { note: "$1,314.20", data: usd(church.totalConfirmed), ok: usd(church.totalConfirmed) === "$1,314.20" },
-  { note: "$1,528,861.15", data: usd(top.cash), ok: usd(top.cash) === "$1,528,861.15" },
-  { note: "38.4%", data: `${(topShare * 100).toFixed(1)}%`, ok: (topShare * 100).toFixed(1) === "38.4" },
-  { note: "$397,724.80", data: usd(maxFees), ok: usd(maxFees) === "$397,724.80" },
-  { note: "$131.42", data: usd(fromCents(capCents)), ok: usd(fromCents(capCents)) === "$131.42" },
-  { note: "$1,182.78", data: usd(fromCents(keepCents)), ok: usd(fromCents(keepCents)) === "$1,182.78" },
-  { note: "$328.55", data: usd(fromCents(askCents)), ok: usd(fromCents(askCents)) === "$328.55" },
-  { note: "$197.13", data: usd(fromCents(overCents)), ok: usd(fromCents(overCents)) === "$197.13" },
-  { note: "770039617", data: church.org.ein, ok: church.org.ein === "770039617" },
-  { note: "somis christian community church", data: church.org.name, ok: church.org.name.toLowerCase() === "somis christian community church" },
+  { clip: 1, say: usd(church.totalConfirmed), data: usd(church.totalConfirmed), ok: church.totalConfirmed === churchRow.totalConfirmed },
+  { clip: 1, say: `a church in ${churchRow.city.toLowerCase()}, california`, data: `${churchRow.city} (${church.org.name})`, ok: church.org.ein === "770039617" && /church/i.test(church.org.name) },
+  { clip: 2, say: `${index.totals.confirmed.orgsWithCash} nonprofits`, data: `${ins.totals.groups} groups in insights, ${index.totals.confirmed.orgsWithCash} in index`, ok: ins.totals.groups === index.totals.confirmed.orgsWithCash },
+  { clip: 2, say: usd(index.totals.confirmed.dollars), data: `index ${usd(index.totals.confirmed.dollars)} / insights ${usd(ins.totals.cash)}`, ok: cents(index.totals.confirmed.dollars) === cents(ins.totals.cash) },
+  { clip: 2, say: `half are owed ${usd0(median)} or less`, data: `median ${usd(median)} over ${amounts.length} groups`, ok: true },
+  { clip: 3, say: "one commission payment", data: `${top.label}, ${top.properties} property`, ok: top.properties === 1 && /commission/i.test(top.label) },
+  { clip: 3, say: `${topShare}%`, data: `${topShare}% of ${usd(ins.totals.cash)}`, ok: true },
+  { clip: 3, say: usd(maxFees), data: `10% of ${usd(ins.totals.cash)} rounded down`, ok: maxFees === ins.finderFee.maxFeesAvoided },
+  { clip: 4, say: `twenty-five percent of ${usd(church.totalConfirmed)}`, data: usd(church.totalConfirmed), ok: true },
+  { clip: 4, say: "ten at most", data: `10% cap = ${usd(fromCents(capCents))} of ${usd(church.totalConfirmed)}`, ok: capCents * 10 <= exCents },
+  { clip: 4, say: `the group keeps ${usd(fromCents(keepCents))}`, data: usd(fromCents(keepCents)), ok: keepCents + capCents === exCents },
+  { clip: 6, say: "read 100 random matches", data: `${newest.shown} pairs`, ok: newest.shown === 100 },
+  { clip: 6, say: `${newest.right} were the same group, ${newest.different} were different`, data: `right ${newest.right}, different ${newest.different}, cant-tell ${newest.cantTell}`, ok: newest.right + newest.different + newest.cantTell === newest.shown },
+  { clip: 6, say: `about ${recall?.[1]}% of the real matches`, data: `VALIDATION.md recall ${recall?.[1]}%`, ok: Boolean(recall) },
+  { clip: 6, say: `all ${lb.headline.orgs.toLocaleString("en-US")} california nonprofits`, data: `left-behind.json orgs ${lb.headline.orgs}; IRS groups ${json("public-data/live/pipeline.json").irsGroups}`, ok: lb.headline.orgs === json("public-data/live/pipeline.json").irsGroups },
+  { clip: 7, say: `${usd(okC.dollars)} for ${okC.orgs} groups`, data: `${usd(okC.dollars)}, ${okC.orgs} groups`, ok: okC.orgs === okC.orgsWithCash },
+  { clip: 7, say: `${okCheck.right} of ${okCheck.shown} checked pairs right, none wrong`, data: `right ${okCheck.right}, different ${okCheck.different}`, ok: okCheck.different === 0 },
 ];
 
 let fails = 0;
-function line(ok, kind, want, data, extra = "") {
-  if (!ok) fails += 1;
-  console.log(`${ok ? "PASS" : "FAIL"}  ${kind.padEnd(6)} ${want.padEnd(58)} data: ${data}${extra}`);
+function line(good, kind, want, data, extra = "") {
+  if (!good) fails += 1;
+  console.log(`${good ? "PASS" : "FAIL"}  ${kind.padEnd(6)} ${want.padEnd(62)} data: ${data}${extra}`);
 }
+line(clips.length === 9, "table", "9 clips found in SCRIPT.md", `${clips.length}`);
 for (const c of claims) {
-  if (c.say) {
-    const found = said.includes(c.say);
-    line(c.ok && found, "aloud", `"${c.say}"`, c.data, found ? "" : "  (phrase not in narration)");
-  } else {
-    const found = wholeDoc.includes(c.note.toLowerCase());
-    line(c.ok && found, "notes", `"${c.note}"`, c.data, found ? "" : "  (text not in SCRIPT)");
-  }
+  const found = said.includes(c.say.toLowerCase());
+  line(c.ok && found, `clip ${c.clip}`, `"${c.say}"`, c.data, found ? "" : "  (phrase not in that narration)");
 }
 
-// Guard 1: every digit-number in the narration must be one of the checked ones.
-const known = new Set(["487", "4"]); // 4 = the hackathon name "BUILD 4 ALL"
-const loose = (narration.match(/\d[\d,.]*/g) ?? []).map((n) => n.replace(/[,.]+$/, "")).filter((n) => !known.has(n));
-line(loose.length === 0, "guard", "no unchecked digits in the narration", loose.length ? `unchecked: ${loose.join(", ")}` : "none");
+// Guard 1: every number in the narration is one of the checked values.
+const known = new Set([
+  usd(church.totalConfirmed), usd(index.totals.confirmed.dollars), usd0(median), usd(maxFees), usd(fromCents(keepCents)), usd(okC.dollars),
+  String(index.totals.confirmed.orgsWithCash), `${topShare}%`, `${recall?.[1]}%`, lb.headline.orgs.toLocaleString("en-US"), String(newest.shown), String(newest.right), String(newest.different),
+  String(okC.orgs), String(okCheck.right), String(okCheck.shown),
+]);
+const loose = (narration.match(/\$?\d[\d,]*(?:\.\d+)?%?/g) ?? []).map((n) => n.replace(/[,.]+$/, "")).filter((n) => !known.has(n));
+line(loose.length === 0, "guard", "every number in the narration is a checked value", loose.length ? `unchecked: ${loose.join(", ")}` : "none");
 
-// Guard 2: every dollar figure anywhere in the script is one of the computed ones.
-const allowed = new Set([usd(ins.totals.cash), usd0(ins.totals.cash), usd(church.totalConfirmed), usd(top.cash), usd(maxFees), usd(fromCents(capCents)), usd(fromCents(keepCents)), usd(fromCents(askCents)), usd(fromCents(overCents))]);
+// Guard 2: every dollar figure anywhere in the script is computed.
+const allowed = new Set([...known, usd(top.cash), usd(fromCents(capCents)), usd(church.totalConfirmed)]);
 const loneDollars = (script.match(/\$\d{1,3}(?:,\d{3})*(?:\.\d{2})?/g) ?? []).filter((d) => !allowed.has(d));
 line(loneDollars.length === 0, "guard", "every $ figure in the script is computed from the data", loneDollars.length ? `unchecked: ${loneDollars.join(", ")}` : "none");
 
-// Guard 3: no Dec 2 / Nov 10 leftovers.
-const stale = ["3,674,775", "3.7 million", "three point seven", "469", "729 properties", "november 10"].filter((s) => wholeDoc.includes(s));
+// Guard 3: the voiceover file is exactly the narration, clip by clip.
+line(voiceover.trim() === clips.map((c) => c.say).join("\n"), "guard", "VOICEOVER.txt equals the narration column", "line for line");
+
+// Guard 4: no Dec 2 / Nov 10 leftovers.
+const stale = ["3,674,775", "3.7 million", "three point seven", "729 properties", "november 10"].filter((s) => script.toLowerCase().includes(s));
 line(stale.length === 0, "guard", "no Dec 2 / Nov 10 values", stale.length ? `found: ${stale.join(", ")}` : "none");
 
-// Guard 4: the dates the script cites match the data files.
-const datesOk = ins.fileDate === "2026-12-16" && ins.irsDate === "2026-12-07" && wholeDoc.includes("dec 16 state file") && wholeDoc.includes("dec 7 irs");
-line(datesOk, "guard", "script cites Dec 16 State file + Dec 7 IRS", `${ins.fileDate} / ${ins.irsDate}`);
+// Guard 5: the data files carry the dates the Devpost cites.
+line(ins.fileDate === "2026-12-16" && ins.irsDate === "2026-12-07", "guard", "data is the Dec 16 State file + Dec 7 IRS list", `${ins.fileDate} / ${ins.irsDate}`);
 
-const words = narration.replace(/\*\*/g, " ").split(/\s+/).filter(Boolean).length;
-const secs = Math.round(words / 2.5);
-console.log(`\nnarration: ${words} words, about ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")} spoken at 2.5 words a second (cap 2:30)`);
-console.log(fails === 0 ? "ALL PASS" : `${fails} FAIL`);
+// Guard 6: the script does not say Oklahoma is missing from the site while /ok exists.
+const okPage = existsSync(path.join(ROOT, "app/ok/page.tsx"));
+const saysNotOnSite = /not on the site|no site page|only in my data/i.test(script);
+line(!(okPage && saysNotOnSite), "guard", "script does not call Oklahoma 'not on the site' while app/ok exists", `app/ok page: ${okPage}`);
+
+// Guard 7: every clip shot that names a route points at a route that exists.
+const missingRoutes = clips.flatMap((c) => (c.shot.match(/\/(?:es\/)?[a-z]+(?:\/\d{9})?/g) ?? []).filter((r) => /^\/(?:es\/)?(?:check|ok|method|insights|org|research)/.test(r))).filter((r) => {
+  const seg = r.replace(/^\/es/, "").split("/")[1];
+  return !existsSync(path.join(ROOT, "app", seg)) && !existsSync(path.join(ROOT, "app", "es", seg));
+});
+line(missingRoutes.length === 0, "guard", "every route named in the shot column exists", missingRoutes.length ? `missing: ${missingRoutes.join(", ")}` : "all exist");
+
+const words = narration.split(/\s+/).filter(Boolean).length;
+const spokenSecs = Math.round((words / 150) * 60);
+const capOk = words <= 375;
+line(capOk, "length", "narration fits 2:30 at 150 words a minute (375 words)", `${words} words, about ${Math.floor(spokenSecs / 60)}:${String(spokenSecs % 60).padStart(2, "0")}`);
+console.log(fails === 0 ? "\nALL PASS" : `\n${fails} FAIL`);
 process.exit(fails === 0 ? 0 : 1);

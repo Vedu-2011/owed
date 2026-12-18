@@ -4,6 +4,7 @@ import { METHOD_EN, type MethodStrings } from "./content";
 import type { Credits } from "./credits";
 import type { PipelineStats } from "@/lib/ui/pipeline";
 import { PipelineDiagram } from "./PipelineDiagram";
+import { withPipelineFacts } from "./pipeline-facts";
 import { pipelineStrings } from "./pipeline-strings";
 
 // Colors and spacing follow docs/design/PLAN.md (hex values until the lead adds shared tokens).
@@ -222,7 +223,7 @@ function CreditsList({ t, credits }: { t: MethodStrings; credits: Credits }) {
 }
 
 export function MethodPage({
-  t = METHOD_EN,
+  t: textIn = METHOD_EN,
   lang = "en",
   bench,
   fresh = null,
@@ -238,6 +239,7 @@ export function MethodPage({
   credits: Credits;
   pipeline?: PipelineStats | null;
 }) {
+  const t = withPipelineFacts(textIn, pipeline, lang === "es" ? "es" : "en");
   return (
     <div lang={lang} className="flex flex-col gap-10 font-sans text-[17px] leading-relaxed text-[#1C2420] xl:text-[19px]">
       <header className="flex flex-col gap-4">

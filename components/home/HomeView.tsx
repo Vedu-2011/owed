@@ -23,6 +23,7 @@ import {
   amountBuckets, claimStarted, halfBelow, hasRecordDates, mostRecords, namedKinds, newestRecords, otherKindCount, SMALL_FIRST_UNDER,
   smallFirstPicks, smallGroupPicks,
 } from "@/lib/ui/small-groups";
+import { readInsights } from "@/lib/ui/insights";
 import { readStats } from "@/lib/ui/stats";
 import { FRONT_DOOR } from "@/lib/ui/front-door-strings";
 import { maxFinderFee } from "@/lib/check/rules";
@@ -59,7 +60,8 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
   const firstSmallEins = new Set(firstSmall.map((g) => g.ein));
   // The later "small ones" cards skip the groups already shown up top.
   const smallPicks = smallGroupPicks(results.filter((r) => !firstSmallEins.has(r.org.ein)), SMALL_PICKS);
-  const half = halfBelow(results);
+  // One median for the whole site: the number /insights prints, read from insights.json (computed here only without it).
+  const half = readInsights()?.stats?.medianGroupCash ?? halfBelow(results);
   const started = claimStarted(results);
   const namedKindList = namedKinds(results);
   const kindWords = namedKindList.map((k) => h.kindNouns[k]);
@@ -88,6 +90,11 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
                 {h.heroLead(facts.headline.orgCount.toLocaleString("en-US"))}
               </span>
             </h1>
+            <p>
+              <a href={f.cards[0].href} data-testid="hero-check-button" className="inline-flex min-h-14 items-center rounded-xl bg-paper px-7 text-lg font-semibold text-money-dark hover:bg-green-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-paper">
+                {f.cards[0].title}
+              </a>
+            </p>
             <HeroSafetyLine f={f} checkHref={f.cards[0].href} />
             {kindWords.length > 0 || half !== null ? (
               <p className="max-w-xl text-xl text-paper" data-testid="hero-kinds">
@@ -112,6 +119,7 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
               <a href="#start-here" className={HERO_LINK}>{f.cards[2].title}</a>
               <a href="#near-you" className={HERO_LINK}>{h.helpNear}</a>
               {firstSmall.length > 0 ? <a href="#small-first" className={HERO_LINK}>{h.helpTell}</a> : null}
+              <a href="/ok" lang="en" className={HERO_LINK} data-testid="ok-link">{lang === "es" ? "También: Oklahoma" : "Also: Oklahoma"}</a>
             </nav>
           </div>
           <div className="min-w-0 space-y-8">

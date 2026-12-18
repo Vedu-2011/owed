@@ -9,7 +9,7 @@ Owed
 ## Field: Tagline (60 characters or less)
 Find nonprofit money the State holds, and spot a bad finder
 
-## Field: About the project (paste everything between the two lines; 8805 characters)
+## Field: About the project (paste everything between the two lines; 10126 characters)
 -----
 **Before this competition:** Owed already existed. I built it Dec 5–12, 2026 for BUILD 4 ALL: it matched the State's unclaimed-property file to the IRS list of California nonprofits and let people search, see the proof and learn to claim for free. **Built for this competition (from Dec 17, 2026):** a page on where nonprofit money gets lost, an "Is this offer fair?" checker for finder fees, a re-run of the whole match on the State's newer file, a new accuracy check, and Spanish for the new pages. **AI:** Claude Code wrote the code from my plans; there is no AI in the matcher, the money math or the offer checker. Full disclosure is near the end.
 
@@ -26,6 +26,8 @@ Claiming is free on the State Controller's site. But the State's own brochure sa
 3. **Fresh data.** The State published a newer file on Dec 16, 2026 and the IRS list is dated Dec 7, 2026. I re-ran the whole match on both with the same rules. 33 groups and $168,848.71 are new since the Dec 2 file. I ran the match from scratch twice and the two outputs were identical.
 4. **A new accuracy check** on 100 newly matched pairs. Two AI reviewers (not a person), each alone and blind, saw only names, city and ZIP. They called 100 of 100 right and 0 wrong (95% range 96.3%–100%). That is a small sample, and both reviewers said "same" for every pair, so it shows no wrong match was visible from those fields. It is not a statewide rate.
 
+5. **Who is left behind, a research page with the data.** I compared the 487 groups with Confirmed money to all 205,183 California groups in the IRS file, by size, age and field (`/research`). Groups with 50 million dollars or more in income are far more likely to have Confirmed money (6.1%) than groups reporting no income (0.11%); adjusted odds ratio 22 (range 13 to 37), partly because my file only holds payments of about 500 dollars and up. Groups ruled exempt before 1950 are more likely (0.59%; adjusted odds ratio 1.97 (range 1.36 to 2.85)) and groups ruled in 2020 or later rarely are (0.04%; 0.18 (range 0.11 to 0.29)). Health care stands out (1.27%; 3.0 (range 1.9 to 4.6)). These are associations, not causes, and one organization holds most of the health care dollars. Everything is on a download pack (the Confirmed and Likely files, a codebook, how to reproduce, and a validation report). That report says the Confirmed list holds only about 17% of the real matches I can find (95% range 3.5% to 23.5%), so the big number is a floor. AI reviewers, not a person, did all the labeling, and no person has checked the statistics.
+
 ## What it does (the old parts, still in the app)
 Search for a group or a town. A group page lists each amount with its State ID and a plain sentence on why I think it is that group. Every match is Confirmed or Likely, and only Confirmed is added into the big number. A three-step claim page, a "tell this group" notice, a county and town map, a "this is not us" button, and a page where you type two names and watch the computer decide.
 
@@ -37,7 +39,7 @@ California Code of Civil Procedure §1582, read in the State Controller's law bo
 The cap does not apply to county probated estates. The checker covers cash property claims by a finder and cannot know your whole situation.
 
 ## How I built it
-Two public files: the State Controller's unclaimed-property download (dated Dec 16, 2026, 3,938,391 owner rows) and the IRS list of tax-exempt groups (dated Dec 7, 2026, 205,183 organizations). Plain code cleans names, scores 61,369,488 pairs and sets a tier. Money is added by code only. A privacy filter drops rows that look like a person before anything is saved, and 21 more groups were held back after matching. The pages are made from small data files built ahead of time, so they load on a slow phone. The offer checker is a short list of rules with a test for each one. 730 automated tests pass.
+Two public files: the State Controller's unclaimed-property download (dated Dec 16, 2026, 3,938,391 owner rows) and the IRS list of tax-exempt groups (dated Dec 7, 2026, 205,183 organizations). Plain code cleans names, scores 61,369,488 pairs and sets a tier. Money is added by code only. A privacy filter drops rows that look like a person before anything is saved, and 21 more groups were held back after matching. The pages are made from small data files built ahead of time, so they load on a slow phone. The offer checker is a short list of rules with a test for each one. 888 automated tests pass.
 
 ## Challenges
 - One payment is 38.4% of all the dollars, so a chart of dollars alone would be one bar. I show counts too.
@@ -50,14 +52,14 @@ Two public files: the State Controller's unclaimed-property download (dated Dec 
 - Owed is not the State. Claiming is free on the State Controller's site. Never pay anyone to claim.
 - A match can be wrong. No result does not mean nothing is owed.
 - "Up to $397,724.80 in fees" is a ceiling: it assumes every group paid a finder the full 10%. It is not money anyone saved.
-- Accuracy numbers come from two AI reviewers, not a person, on small samples. A person has not checked them.
+- Accuracy numbers come from two AI reviewers, not a person, on small samples. A person has not checked them. Recall is low: Confirmed holds only about 17% of the real matches I can find (3.5% to 23.5%), so the total is probably too low.
 - Only California. The Spanish pages have not been read by a native speaker.
 - Real people are not shown. Rows that look like a person are removed.
 
 ## Disclosure
 **Pre-existing work.** Owed (BUILD 4 ALL, Dec 5–12, 2026): the matcher, privacy rules, search, group pages, claim steps, map, "how it decides", Method page and first Spanish pages. https://devpost.com/software/owed-j7934s
 **New for this event (from Dec 17, 2026):** the four items above, from the git history after Dec 17, 5:30 PM PT. The full commit list is in docs/gf/DISCLOSURE.md.
-**AI help.** Claude Code (Anthropic) wrote the code from my plans. Claude chat helped me plan. Blind Claude reviewers (not a person) labeled name pairs in the accuracy checks. There is no AI in the matcher or the money math, and the site makes no AI call.
+**AI help.** Claude Code (Anthropic) wrote the code from my plans. Claude chat helped me plan. Blind Claude reviewers (not a person) labeled name pairs in the accuracy checks. The video voiceover is AI (macOS text-to-speech). There is no AI in the matcher or the money math, and the site makes no AI call.
 **What I made myself.** The idea, the rules and tiers, what to show and what to hold back, the safety wording, and the choice of what is new.
 **Third party.** Public State and IRS files; Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Zod, DuckDB, Parquet, Vitest, Playwright, axe-core, Vercel, Upstash Redis. Licenses: Method page credits.
 
@@ -77,7 +79,7 @@ Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Zod, DuckDB, Parquet, Vites
 ## Field: Try-it links
 - Live site: <LIVE URL, https://owed-ashen.vercel.app unless a new one is set>
 - Code repo: <REPO URL or none>
-- Video (2:30 or less): <VIDEO URL>
+- Video (2:30 or less): <VIDEO URL> (AI voiceover, macOS text-to-speech)
 
 ## Field: Prize picks
 Best Practical Impact and Best Innovation. (Prizes are 1st, 2nd, 3rd, Best Innovation, Best Practical Impact.)

@@ -109,7 +109,7 @@ export const HOME_EN: HomeStrings = {
     if (other > 0) return `${words.join(", ")} and ${other} ${other === 1 ? "other kind" : "other kinds"} of groups.`;
     return words.length > 1 ? `${words.slice(0, -1).join(", ")} and ${words[words.length - 1]}.` : `${words.join(", ")}.`;
   },
-  halfBelow: (d) => `Half of these groups are owed less than ${d}.`,
+  halfBelow: (d) => `The middle group is owed ${d}. Half are owed less.`,
   claimStartedLine: (d, o) => `${d} of this already has a claim started, says the State's file. ${o} has no claim yet.`,
   sortLabel: "Sort by",
   sorts: { biggest: "Biggest", records: "Most records", newest: "Newest file date" },
@@ -215,7 +215,7 @@ export const HOME_ES: HomeStrings = {
     if (other > 0) return `${words.join(", ")} y ${other} ${other === 1 ? "otro tipo" : "otros tipos"} de grupos.`;
     return words.length > 1 ? `${words.slice(0, -1).join(", ")} y ${words[words.length - 1]}.` : `${words.join(", ")}.`;
   },
-  halfBelow: (d) => `A la mitad de estos grupos les deben menos de ${d}.`,
+  halfBelow: (d) => `Al grupo del medio le deben ${d}. A la mitad le deben menos.`,
   claimStartedLine: (d, o) => `${d} de esto ya tiene un reclamo iniciado, según el archivo del Estado. ${o} todavía no tiene reclamo.`,
   sortLabel: "Ordenar por",
   sorts: { biggest: "Más grandes", records: "Más registros", newest: "Archivo más nuevo" },
