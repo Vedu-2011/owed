@@ -1,8 +1,8 @@
 // The group tables we publish. One spec = one way of cutting all California organizations into groups.
 
 import {
-  AGE_GROUPS, AGE_UNKNOWN, BAND_CODES, BAND_LABELS, FILING_GROUPS, NTEE_LETTERS, NTEE_NONE, NTEE_ROLLUP, SUBSECTION_LABELS,
-  ageGroup, filingGroup, nteeLetter, nteeRollup,
+  AGE_GROUPS, BAND_CODES, BAND_LABELS, FILING_GROUPS, NTEE_ROLLUP, SUBSECTION_LABELS,
+  ageGroup, filingGroup, nteeRollup,
 } from "./codes";
 import type { Spec } from "./tables";
 
@@ -33,7 +33,7 @@ export const SPECS: Spec[] = [
     id: "age",
     title: "By ruling year (IRS RULING, the year the IRS recognized the exemption)",
     note: "This is when the IRS ruled, not when the group was founded. Older rulings are not the same as older organizations that kept operating.",
-    groups: [...AGE_GROUPS.map((g) => ({ id: g.id as string, label: g.label as string })), { id: AGE_UNKNOWN.id as string, label: AGE_UNKNOWN.label as string }],
+    groups: AGE_GROUPS.map((g) => ({ id: g.id as string, label: g.label as string })),
     keyOf: (r) => ageGroup(r.ruling),
   },
   {
@@ -42,15 +42,6 @@ export const SPECS: Spec[] = [
     note: "NTEE is the IRS's own classification of the main activity. A large share of organizations have no NTEE code.",
     groups: NTEE_ROLLUP.map((g) => ({ id: g.id, label: g.label })),
     keyOf: (r) => nteeRollup(r.ntee),
-  },
-  {
-    id: "field-letter",
-    title: "By NTEE first letter (all 26 plus none)",
-    groups: [
-      ...Object.entries(NTEE_LETTERS).map(([l, name]) => ({ id: l, label: `${l}: ${name}` })),
-      { id: NTEE_NONE, label: "No NTEE code in the IRS file" },
-    ],
-    keyOf: (r) => nteeLetter(r.ntee),
   },
   {
     id: "subsection",

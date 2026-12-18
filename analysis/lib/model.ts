@@ -2,7 +2,7 @@
 
 import { fitLogistic, type Fit, type Pattern } from "./logistic";
 import {
-  AGE_GROUPS, AGE_REFERENCE, AGE_UNKNOWN, FILING_GROUPS, INCOME_MODEL_LEVELS, NTEE_REFERENCE, NTEE_ROLLUP,
+  AGE_GROUPS, AGE_REFERENCE, FILING_GROUPS, INCOME_MODEL_LEVELS, NTEE_REFERENCE, NTEE_ROLLUP,
   ageGroup, ageLabel, filingGroup, incomeModelLevel, nteeRollup, subsectionGroup, BAND_LABELS,
 } from "./codes";
 import type { OrgRow } from "./load";
@@ -17,6 +17,8 @@ export type ModelResult = {
   fit: Fit;
   terms: Term[];
   patterns: number;
+  /** Confirmed organizations in each term's level (used to keep small levels out of the published output). */
+  termEvents: Record<string, number>;
   /** Levels left out because no organization in them has money (their rows are left out too). */
   excluded: { name: string; label: string; orgs: number }[];
 };
@@ -26,7 +28,7 @@ function sizeLevel(r: OrgRow, by: SizeBy): string {
 }
 
 function sizeLabel(level: string): string {
-  return level === "1-2" ? `${BAND_LABELS["1"]} up to $24,999` : (BAND_LABELS[level] ?? level);
+  return level === "1-2" ? "$1 to $24,999" : (BAND_LABELS[level] ?? level);
 }
 
 /** Every non-reference level, in a fixed order, with the plain-word label of the group it stands for. */
@@ -40,7 +42,6 @@ export function buildTerms(opts: { size: SizeBy; withMoved: boolean; withDup?: b
     if (g.id === AGE_REFERENCE) continue;
     terms.push({ name: `age:${g.id}`, block: "age", level: g.id, label: g.label, reference: ageLabel(AGE_REFERENCE) });
   }
-  terms.push({ name: `age:${AGE_UNKNOWN.id}`, block: "age", level: AGE_UNKNOWN.id, label: AGE_UNKNOWN.label, reference: ageLabel(AGE_REFERENCE) });
   const refField = NTEE_ROLLUP.find((g) => g.id === NTEE_REFERENCE)!.label;
   for (const g of NTEE_ROLLUP) {
     if (g.id === NTEE_REFERENCE) continue;
@@ -97,8 +98,9 @@ export function fitModel(
   let used = rows.filter((r) => !(withMoved && r.addressChanged === null));
   let terms = allTerms;
   const excluded: { name: string; label: string; orgs: number }[] = [];
+  let tally = new Map<string, { n: number; k: number }>();
   for (;;) {
-    const tally = new Map<string, { n: number; k: number }>();
+    tally = new Map<string, { n: number; k: number }>();
     for (const r of used) {
       const v = rowVector(r, terms, opts.size);
       terms.forEach((t, i) => {
@@ -131,13 +133,13 @@ export function fitModel(
   }
   const patterns: Pattern[] = [...bins.values()];
   const fit = fitLogistic(patterns, ["(intercept)", ...terms.map((t) => t.name)]);
-  return { id: opts.id, title: opts.title, fit, terms, patterns: patterns.length, excluded };
+  return { id: opts.id, title: opts.title, fit, terms, patterns: patterns.length, termEvents: Object.fromEntries(terms.map((t) => [t.name, tally.get(t.name)?.k ?? 0])), excluded };
 }
 
 /** Plain-word meaning of one odds ratio, e.g. "about 3.1 times the odds". */
 export function plainOdds(or: number, lo: number, hi: number): string {
-  const fmt = (x: number) => (x >= 10 ? x.toFixed(0) : x.toFixed(1));
+  const fmt = (x: number) => (x >= 10 ? x.toFixed(0) : x >= 2 ? x.toFixed(1) : x.toFixed(2));
   if (lo > 1) return `higher odds: about ${fmt(or)} times (range ${fmt(lo)} to ${fmt(hi)})`;
-  if (hi < 1) return `lower odds: about ${fmt(1 / or)} times lower (range ${fmt(1 / hi)} to ${fmt(1 / lo)} times lower)`;
+  if (hi < 1) return `lower odds: about 1/${fmt(1 / or)} of the odds (range 1/${fmt(1 / hi)} to 1/${fmt(1 / lo)})`;
   return `no clear difference (about ${fmt(or)} times, range ${fmt(lo)} to ${fmt(hi)}, includes 1)`;
 }

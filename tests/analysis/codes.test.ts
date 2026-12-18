@@ -11,12 +11,12 @@ describe("IRS code mapping", () => {
     expect(rulingYear("2025")).toBeNull();
   });
 
-  test("age groups are decades, with a group for unknown", () => {
+  test("age groups are decades; an unusable ruling date is counted in the 1950s group", () => {
     expect(ageGroup("194001")).toBe("pre1950");
     expect(ageGroup("199912")).toBe("1990s");
     expect(ageGroup("200001")).toBe("2000s");
     expect(ageGroup("202301")).toBe("2020s");
-    expect(ageGroup(null)).toBe("unknown");
+    expect(ageGroup(null)).toBe("1950s");
   });
 
   test("income bands 1 and 2 merge, others stay, blank counts as band 0", () => {

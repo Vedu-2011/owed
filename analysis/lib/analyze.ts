@@ -1,7 +1,7 @@
 // The whole analysis, from rows to one results object. No file reading here: easy to test.
 
 import { mulberry32, rateRatio, wilson, cents } from "./stats";
-import { buildPartition, type Cell, type Partition } from "./tables";
+import { buildPartition, SUPPRESS_BELOW, type Cell, type Partition } from "./tables";
 import { SPECS, MOVED_SPEC, SHARED_NAME_SPEC } from "./specs";
 import { fitModel, plainOdds, type ModelResult, type SizeBy } from "./model";
 import type { OrgRow } from "./load";
@@ -18,6 +18,8 @@ export type ModelOut = {
   logLik: number;
   nullLogLik: number;
   excluded: { name: string; label: string; orgs: number }[];
+  /** Terms left out of the output because fewer than 5 Confirmed organizations are in their level. */
+  omittedSmallTerms: number;
   terms: {
     name: string;
     block: string;
@@ -72,7 +74,8 @@ function toModelOut(m: ModelResult): ModelOut {
     logLik: round(m.fit.logLik, 3),
     nullLogLik: round(m.fit.nullLogLik, 3),
     excluded: m.excluded,
-    terms: m.terms.map((t) => {
+    omittedSmallTerms: m.terms.filter((t) => (m.termEvents[t.name] ?? 0) < SUPPRESS_BELOW).map((t) => t.name).length,
+    terms: m.terms.filter((t) => (m.termEvents[t.name] ?? 0) >= SUPPRESS_BELOW).map((t) => {
       const c = byName.get(t.name)!;
       return {
         name: t.name,

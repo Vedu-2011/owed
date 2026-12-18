@@ -22,6 +22,9 @@ const pct = (x: number, digits = 2): string => `${(x * 100).toFixed(digits)}%`;
 const usd = (x: number): string => `$${Math.round(x).toLocaleString("en-US")}`;
 const usd2 = (x: number): string => `$${x.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 const num1 = (x: number): string => (x >= 10 ? x.toFixed(0) : x.toFixed(1));
+/** Odds ratios under 2 get two decimals, so "1.0 to 2.3" and "0.5 to 1.0" cannot hide which side of 1 they are on. */
+const orText = (x: number): string => (x >= 10 ? x.toFixed(0) : x >= 2 ? x.toFixed(1) : x.toFixed(2));
+const UNRELIABLE_DOLLARS = (c: Cell): boolean => (c.topOrgShare ?? 0) > 0.5 || (c.confirmed ?? 0) < 20;
 
 function rateText(c: Cell): string {
   return c.rate === null ? "hidden" : `${pct(c.rate)} (${pct(c.rateLo ?? 0)} to ${pct(c.rateHi ?? 0)})`;
@@ -30,7 +33,7 @@ function rateText(c: Cell): string {
 function dollarsText(c: Cell): string {
   if (c.dollarsPerOrg === null) return "hidden";
   if (c.confirmed === 0) return "$0";
-  return `${usd2(c.dollarsPerOrg)} (${usd2(c.dollarsPerOrgLo ?? 0)} to ${usd2(c.dollarsPerOrgHi ?? 0)})`;
+  return `${usd2(c.dollarsPerOrg)} (${usd2(c.dollarsPerOrgLo ?? 0)} to ${usd2(c.dollarsPerOrgHi ?? 0)})${UNRELIABLE_DOLLARS(c) ? " †" : ""}`;
 }
 
 function table(p: Partition): string {
@@ -58,12 +61,13 @@ function cell(p: Partition, id: string): Cell {
 function modelTable(m: ModelOut): string {
   const head = "| Compared with the reference | Odds ratio (95% range) | In plain words |\n|---|---|---|";
   const rows = m.terms.map(
-    (t) => `| ${t.block}: ${t.label} (vs ${t.reference}) | ${num1(t.oddsRatio)} (${num1(t.oddsLo)} to ${num1(t.oddsHi)}) | ${t.plain} |`,
+    (t) => `| ${t.block}: ${t.label} (vs ${t.reference}) | ${orText(t.oddsRatio)} (${orText(t.oddsLo)} to ${orText(t.oddsHi)}) | ${t.plain} |`,
   );
   const dropped = m.excluded.length
     ? `\nLeft out because no organization in it had Confirmed money: ${m.excluded.map((e) => `${e.label} (${int(e.orgs)} orgs)`).join(", ")}.\n`
     : "";
-  return [`**${m.title}.** n = ${int(m.n)} organizations, ${int(m.events)} with Confirmed money, converged in ${m.iterations} steps.`, "", head, ...rows, dropped].join("\n");
+  const omitted = m.omittedSmallTerms > 0 ? `\n${m.omittedSmallTerms} group(s) with fewer than 5 Confirmed organizations are not shown (they are still in the model).\n` : "";
+  return [`**${m.title}.** n = ${int(m.n)} organizations, ${int(m.events)} with Confirmed money, converged in ${m.iterations} steps.`, "", head, ...rows, dropped, omitted].join("\n");
 }
 
 function topFindings(r: ReportInput): string[] {
@@ -79,10 +83,12 @@ function topFindings(r: ReportInput): string[] {
   const sm = r.models.find((m) => m.id === "primary");
   const bigOr = sm?.terms.find((t) => t.name === "income:9");
   const healthOr = sm?.terms.find((t) => t.name === "field:E");
+  const ageTerm = (id: string) => sm?.terms.find((t) => t.name === `age:${id}`);
+  const crude = (big.rate ?? 0) / (zero.rate ?? 1);
   return [
-    `1. **Big organizations are far more likely to have money at the State.** ${pct(big.rate ?? 0, 1)} of California organizations with $50 million or more in income have Confirmed money, against ${pct(zero.rate ?? 0)} of those reporting $0. Compared with every California organization (${pct(all.rate)}), the biggest band is about ${num1((big.rate ?? 0) / all.rate)} times as likely. After adjusting for age, field, type and filing, the odds are ${num1(bigOr?.oddsRatio ?? 0)} times higher (range ${num1(bigOr?.oddsLo ?? 0)} to ${num1(bigOr?.oddsHi ?? 0)}).`,
-    `2. **Older organizations are more likely, and brand-new ones are rarely on the list.** Ruled exempt before 1950: ${pct(oldest.rate ?? 0)}; ruled exempt 2020 to 2026: ${pct(newest.rate ?? 0)}. This holds after adjusting (2020s odds ${num1(sm?.terms.find((t) => t.name === "age:2020s")?.oddsRatio ?? 0)} times those of the 1990s). Time is the likely reason: money has to be sent, go unclaimed and be reported to the State first. It is an association, not proof.`,
-    `3. **Health care stands out among fields.** ${pct(health.rate ?? 0)} of health care organizations (NTEE letter E) have Confirmed money, the highest of any field, and the odds stay ${num1(healthOr?.oddsRatio ?? 0)} times higher (range ${num1(healthOr?.oddsLo ?? 0)} to ${num1(healthOr?.oddsHi ?? 0)}) after adjusting for size and age. Dollars per organization in health care are dominated by a single property (${pct(health.topOrgShare ?? 0, 0)} of its Confirmed dollars sit with one organization), so read the dollar column for it as very uncertain.`,
+    `1. **Big organizations are far more likely to have money at the State.** ${pct(big.rate ?? 0, 1)} of California organizations with $50 million or more in income have Confirmed money, against ${pct(zero.rate ?? 0)} of those in income band 0 (no income reported on the latest return: mostly small Form 990-N filers and churches, not only true $0 filers). Compared with every California organization (${pct(all.rate)}), the biggest band is about ${num1((big.rate ?? 0) / all.rate)} times as likely, and about ${num1(crude)} times as likely as band 0. After adjusting for age, field, type and filing, the odds are ${orText(bigOr?.oddsRatio ?? 0)} times those of band 0 (range ${orText(bigOr?.oddsLo ?? 0)} to ${orText(bigOr?.oddsHi ?? 0)}). Part of this is mechanical: our data holds only properties of about $500 and up, and larger organizations receive more payments that can clear $500.`,
+    `2. **Very old organizations are more likely, and brand-new ones are rarely on the list.** Ruled exempt before 1950: ${pct(oldest.rate ?? 0)}; ruled exempt 2020 to 2026: ${pct(newest.rate ?? 0)}. After adjusting, only the two ends clearly differ from the 1990s: before 1950 about ${orText(ageTerm("pre1950")?.oddsRatio ?? 0)} times the odds, the 2020s about ${orText(ageTerm("2020s")?.oddsRatio ?? 0)} times, and the 2010s about ${orText(ageTerm("2010s")?.oddsRatio ?? 0)} times. The 1950s to 1980s and the 2000s show no clear difference. Time is a likely reason for the new ones: money has to be sent, go unclaimed and be reported to the State first. It is an association, not proof.`,
+    `3. **Health care stands out among our 14 field groups.** ${pct(health.rate ?? 0)} of health care organizations (NTEE letter E) have Confirmed money, the highest of the 14 groups, and the odds stay ${orText(healthOr?.oddsRatio ?? 0)} times higher (range ${orText(healthOr?.oddsLo ?? 0)} to ${orText(healthOr?.oddsHi ?? 0)}) after adjusting for size and age. Dollars per organization in health care are dominated by a single organization (${pct(health.topOrgShare ?? 0, 0)} of its Confirmed dollars), so read the dollar column for it as very uncertain.`,
   ];
 }
 
@@ -116,7 +122,7 @@ function detectionText(r: ReportInput): string {
     `| Did not change | ${int(same.orgs)} | ${same.confirmed} | ${rateText(same)} |`,
     `| Not in the older file (cannot tell) | ${int(unk.orgs)} | ${unk.confirmed} | ${rateText(unk)} |`,
     "",
-    `If moving hid organizations from us, the "changed" group would have a LOWER rate. It has a higher one: rate ratio ${mvRr ? `${mvRr.rr.toFixed(2)} (${mvRr.lo.toFixed(2)} to ${mvRr.hi.toFixed(2)})` : "n/a"}. After adjusting for size, age and field the odds ratio is ${movedModel ? `${movedModel.oddsRatio.toFixed(2)} (${movedModel.oddsLo.toFixed(2)} to ${movedModel.oddsHi.toFixed(2)})` : "n/a"}, which is no clear difference. **So this test found no sign that moves hide matches.** It is a weak test: only ${int(changed.orgs)} organizations changed address, an address change in the IRS file is not the same as a move since the Controller's record was written, and the ${int(unk.orgs)} newest organizations cannot be tested.`,
+    `If moving hid organizations from us, the "changed" group would have a LOWER rate. It has a higher one: rate ratio ${mvRr ? `${mvRr.rr.toFixed(2)} (${mvRr.lo.toFixed(2)} to ${mvRr.hi.toFixed(2)})` : "n/a"}. After adjusting for size, age and field the odds ratio is ${movedModel ? `${movedModel.oddsRatio.toFixed(2)} (${movedModel.oddsLo.toFixed(2)} to ${movedModel.oddsHi.toFixed(2)})` : "n/a"}, which is no clear difference. **So this test did not find that moves hide matches, but it cannot rule out a moderate effect** (the adjusted range is wide, and the raw "higher rate" is partly because changed addresses are more common among bigger organizations). It is a weak test: only ${int(changed.orgs)} organizations changed address, an address change in the IRS file is not the same as a move since the Controller's record was written, and the ${int(unk.orgs)} newest organizations cannot be tested.`,
     "",
     "**Test 2: does another organization share the exact name?**",
     "",
@@ -125,9 +131,9 @@ function detectionText(r: ReportInput): string {
     `| Unique in the IRS file | ${int(unique.orgs)} | ${unique.confirmed} | ${rateText(unique)} |`,
     `| Shared with at least one other org | ${int(shared.orgs)} | ${shared.confirmed} | ${rateText(shared)} |`,
     "",
-    `Organizations that share a name are about half as likely to be Confirmed: rate ratio ${shRr ? `${shRr.rr.toFixed(2)} (${shRr.lo.toFixed(2)} to ${shRr.hi.toFixed(2)})` : "n/a"}; adjusted odds ratio ${dupModel ? `${dupModel.oddsRatio.toFixed(2)} (${dupModel.oddsLo.toFixed(2)} to ${dupModel.oddsHi.toFixed(2)})` : "n/a"}. They are ${pct(sh.shareOfAllOrgs, 1)} of all organizations. **This is a real detection effect, by design:** the match refuses to guess between look-alike names. Their true rate is probably higher than we can see.`,
+    `Organizations that share a name are less likely to be Confirmed: rate ratio ${shRr ? `${shRr.rr.toFixed(2)} (${shRr.lo.toFixed(2)} to ${shRr.hi.toFixed(2)})` : "n/a"}; adjusted odds ratio ${dupModel ? `${dupModel.oddsRatio.toFixed(2)} (${dupModel.oddsLo.toFixed(2)} to ${dupModel.oddsHi.toFixed(2)})` : "n/a"}. They are ${pct(sh.shareOfAllOrgs, 1)} of all organizations. This fits the match refusing to guess between look-alike names, but a different mix of organizations (chapters, PTAs, churches) could also explain part of it. Their true rate may be higher than we can see.`,
     "",
-    "**Test 3: an upper bound.** Add every organization with an exact name match whose address conflicts (street, ZIP or city) and nothing else is wrong. That is " + int(r.detection.nearMissOrgs) + " more organizations (never verified). " + (ub ? `The count would go from ${int(r.headline.confirmedOrgs)} to ${int(ub.hits)} (${pct(ub.rate)} of all organizations), and the size pattern would stay: see the "upper bound" model below.` : ""),
+    "**Test 3: an upper bound.** Add every organization with an exact name match whose address conflicts (street, ZIP or city) and nothing else is wrong. That is " + int(r.detection.nearMissOrgs) + " more organizations on top of the " + int(r.sensitivity.find((s) => s.id === "tier513")?.hits ?? 0) + " in the match output's Confirmed tier (which includes the people-check organizations the site withholds), never verified. " + (ub ? `The count would go from ${int(r.headline.confirmedOrgs)} to ${int(ub.hits)} (${pct(ub.rate)} of all organizations), and the size pattern would stay: see the "upper bound" model below.` : ""),
   ].join("\n");
 }
 
@@ -190,15 +196,17 @@ export function renderReport(r: ReportInput): string {
   lines.push(`- **Dollars per organization:** Confirmed dollars divided by ALL organizations in the group (zeros included), with a bootstrap 95% range (${int(r.reproduce.bootstrapResamples)} resamples, seed ${r.reproduce.seed}). Also the median per Confirmed organization.`);
   lines.push("- **Model:** logistic regression of \"has Confirmed money\" on income band + ruling decade + field + type (501(c)(3) or other) + filing group. Odds ratios with Wald 95% intervals. Reference group: reported $0 income, ruled exempt in the 1990s, youth and human services, 501(c)(3), files a full return. Income band was chosen as the size measure before the results were seen, because unclaimed property comes from payments an organization receives; the asset band is the check.");
   lines.push("- **Odds ratio in plain words:** 2.0 means the odds of having Confirmed money are twice the odds of the reference group, other things in the model equal. Because the rate is tiny (about 1 in 400), odds and rates are almost the same, so \"about 2 times\" is also about 2 times the rate.");
-  lines.push(`- **Small cells:** groups with 1 to ${r.reproduce.suppressBelow - 1} Confirmed organizations are hidden; if only one in a table is hidden, the next smallest is hidden too. Zero is shown.`);
+  lines.push(`- **Small cells:** groups with 1 to ${r.reproduce.suppressBelow - 1} Confirmed organizations are hidden; if only one in a table is hidden, the next smallest is hidden too. Zero is shown. Groups too small to show were merged (the few organizations with no usable ruling date are counted in the 1950s group; two tiny tax-exempt types are in "Other subsection codes"). Model terms for groups with fewer than 5 Confirmed organizations are left out. This is a courtesy, not secrecy: the Confirmed organizations themselves are public on the Owed site.`);
   lines.push(`- **Reproduce:** \`${r.reproduce.command}\` (Node ${r.reproduce.node}, DuckDB ${r.reproduce.duckdb}, seed ${r.reproduce.seed}). Same files in, same JSON and same report out. Input hashes are in left-behind.json.`);
   lines.push("");
   lines.push("## 4. Results");
   lines.push("");
   lines.push(`Overall: **${int(r.headline.confirmedOrgs)} of ${int(r.headline.orgs)}** California organizations in the IRS file have Confirmed money, ${pct(r.headline.rate)} (${pct(r.headline.rateLo)} to ${pct(r.headline.rateHi)}). About 1 in ${int(Math.round(1 / r.headline.rate))}.`);
   lines.push("");
+  lines.push("† = one organization holds more than half of that group's Confirmed dollars, or the group has fewer than 20 Confirmed organizations. Read that dollar range as unreliable.");
+  lines.push("");
   for (const id of ["size-income", "size-asset", "age", "field", "subsection", "filing"]) lines.push(table(find(r, id)));
-  lines.push(`Per-letter NTEE results (all 26 letters) are in left-behind.json under "field-letter". The income-band table above has ${inc.cells.length} rows.`);
+  lines.push(`The income-band table above has ${inc.cells.length} rows. The few organizations with no usable ruling date (369 of them) are counted in the 1950s group, because a group that small would be hidden.`);
   lines.push("");
   lines.push("### The model: what is still true after adjusting for the other things?");
   lines.push("");

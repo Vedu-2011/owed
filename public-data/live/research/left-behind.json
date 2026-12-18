@@ -463,22 +463,21 @@
         },
         {
           "id": "1950s",
-          "label": "1950s",
-          "orgs": 3456,
-          "confirmed": null,
-          "rate": null,
-          "rateLo": null,
-          "rateHi": null,
-          "dollars": null,
-          "dollarsPerOrg": null,
-          "dollarsPerOrgLo": null,
-          "dollarsPerOrgHi": null,
-          "medianPerConfirmedOrg": null,
-          "medianLo": null,
-          "medianHi": null,
-          "topOrgShare": null,
-          "suppressed": true,
-          "suppressedReason": "complement"
+          "label": "1950s, or no usable ruling date",
+          "orgs": 3825,
+          "confirmed": 20,
+          "rate": 0.00522875816993464,
+          "rateLo": 0.0033874316050449852,
+          "rateHi": 0.008062888104509544,
+          "dollars": 194768.04,
+          "dollarsPerOrg": 50.92,
+          "dollarsPerOrgLo": 18.16,
+          "dollarsPerOrgHi": 90.72,
+          "medianPerConfirmedOrg": 4191.66,
+          "medianLo": 2344.25,
+          "medianHi": 10106.45,
+          "topOrgShare": 0.24,
+          "suppressed": false
         },
         {
           "id": "1960s",
@@ -490,10 +489,10 @@
           "rateHi": 0.004797462031675023,
           "dollars": 150129.9,
           "dollarsPerOrg": 15.55,
-          "dollarsPerOrgLo": 6.87,
-          "dollarsPerOrgHi": 25.66,
+          "dollarsPerOrgLo": 6.89,
+          "dollarsPerOrgHi": 25.59,
           "medianPerConfirmedOrg": 2001.88,
-          "medianLo": 804.13,
+          "medianLo": 945,
           "medianHi": 3027.9,
           "topOrgShare": 0.205,
           "suppressed": false
@@ -508,10 +507,10 @@
           "rateHi": 0.007051725466953549,
           "dollars": 321977.14,
           "dollarsPerOrg": 30.78,
-          "dollarsPerOrgLo": 15.52,
-          "dollarsPerOrgHi": 51.26,
+          "dollarsPerOrgLo": 15.45,
+          "dollarsPerOrgHi": 51.61,
           "medianPerConfirmedOrg": 1510,
-          "medianLo": 1151.65,
+          "medianLo": 1115.4,
           "medianHi": 2696.44,
           "topOrgShare": 0.183,
           "suppressed": false
@@ -526,11 +525,11 @@
           "rateHi": 0.006398168610592778,
           "dollars": 375649.87,
           "dollarsPerOrg": 31.61,
-          "dollarsPerOrgLo": 10.44,
-          "dollarsPerOrgHi": 69.88,
+          "dollarsPerOrgLo": 10.33,
+          "dollarsPerOrgHi": 69.77,
           "medianPerConfirmedOrg": 1379.7,
           "medianLo": 1010.53,
-          "medianHi": 1689.73,
+          "medianHi": 1700,
           "topOrgShare": 0.471,
           "suppressed": false
         },
@@ -544,11 +543,11 @@
           "rateHi": 0.004728859038517923,
           "dollars": 1809079.21,
           "dollarsPerOrg": 96.79,
-          "dollarsPerOrgLo": 7.79,
-          "dollarsPerOrgHi": 270.06,
+          "dollarsPerOrgLo": 7.97,
+          "dollarsPerOrgHi": 270,
           "medianPerConfirmedOrg": 1213.21,
           "medianLo": 950,
-          "medianHi": 1574.01,
+          "medianHi": 1583.97,
           "topOrgShare": 0.858,
           "suppressed": false
         },
@@ -562,11 +561,11 @@
           "rateHi": 0.003749920801904304,
           "dollars": 372850.5,
           "dollarsPerOrg": 14.05,
-          "dollarsPerOrgLo": 7.19,
-          "dollarsPerOrgHi": 23,
+          "dollarsPerOrgLo": 7.22,
+          "dollarsPerOrgHi": 23.11,
           "medianPerConfirmedOrg": 1432.27,
-          "medianLo": 1075.2,
-          "medianHi": 1879.1,
+          "medianLo": 1089.01,
+          "medianHi": 1879,
           "topOrgShare": 0.226,
           "suppressed": false
         },
@@ -580,7 +579,7 @@
           "rateHi": 0.002144213611573797,
           "dollars": 242872.25,
           "dollarsPerOrg": 5.29,
-          "dollarsPerOrgLo": 3.08,
+          "dollarsPerOrgLo": 3.09,
           "dollarsPerOrgHi": 8.28,
           "medianPerConfirmedOrg": 1125,
           "medianLo": 970.4,
@@ -605,25 +604,6 @@
           "medianHi": 2000,
           "topOrgShare": 0.504,
           "suppressed": false
-        },
-        {
-          "id": "unknown",
-          "label": "No usable ruling date",
-          "orgs": 369,
-          "confirmed": null,
-          "rate": null,
-          "rateLo": null,
-          "rateHi": null,
-          "dollars": null,
-          "dollarsPerOrg": null,
-          "dollarsPerOrgLo": null,
-          "dollarsPerOrgHi": null,
-          "medianPerConfirmedOrg": null,
-          "medianLo": null,
-          "medianHi": null,
-          "topOrgShare": null,
-          "suppressed": true,
-          "suppressedReason": "small"
         }
       ]
     },
@@ -643,7 +623,7 @@
           "dollars": 68742.41,
           "dollarsPerOrg": 4.6,
           "dollarsPerOrgLo": 1.68,
-          "dollarsPerOrgHi": 9.06,
+          "dollarsPerOrgHi": 8.9,
           "medianPerConfirmedOrg": 1038.24,
           "medianLo": 751.31,
           "medianHi": 1700,
@@ -660,10 +640,10 @@
           "rateHi": 0.004207966079971492,
           "dollars": 435838.81,
           "dollarsPerOrg": 21.29,
-          "dollarsPerOrgLo": 9.93,
+          "dollarsPerOrgLo": 9.99,
           "dollarsPerOrgHi": 36.84,
           "medianPerConfirmedOrg": 1720.52,
-          "medianLo": 1125,
+          "medianLo": 1100.1,
           "medianHi": 2442.53,
           "topOrgShare": 0.296,
           "suppressed": false
@@ -678,8 +658,8 @@
           "rateHi": 0.0021723499313865443,
           "dollars": 19443.32,
           "dollarsPerOrg": 2.3,
-          "dollarsPerOrgLo": 0.83,
-          "dollarsPerOrgHi": 4.07,
+          "dollarsPerOrgLo": 0.84,
+          "dollarsPerOrgHi": 4.08,
           "medianPerConfirmedOrg": 1570.48,
           "medianLo": 1099,
           "medianHi": 3077.22,
@@ -697,10 +677,10 @@
           "dollars": 2178027.09,
           "dollarsPerOrg": 477.85,
           "dollarsPerOrgLo": 76.68,
-          "dollarsPerOrgHi": 1211.03,
+          "dollarsPerOrgHi": 1217.91,
           "medianPerConfirmedOrg": 3022.75,
           "medianLo": 1667.57,
-          "medianHi": 6237.7,
+          "medianHi": 6034.3,
           "topOrgShare": 0.713,
           "suppressed": false
         },
@@ -714,8 +694,8 @@
           "rateHi": 0.0037089398320719166,
           "dollars": 119444.97,
           "dollarsPerOrg": 21.14,
-          "dollarsPerOrgLo": 2.45,
-          "dollarsPerOrgHi": 52.69,
+          "dollarsPerOrgLo": 2.38,
+          "dollarsPerOrgHi": 53.26,
           "medianPerConfirmedOrg": 1683.28,
           "medianLo": 837.1,
           "medianHi": 6273.37,
@@ -733,9 +713,9 @@
           "dollars": 35562.46,
           "dollarsPerOrg": 9.86,
           "dollarsPerOrgLo": 3.66,
-          "dollarsPerOrgHi": 18.02,
+          "dollarsPerOrgHi": 17.91,
           "medianPerConfirmedOrg": 1532.14,
-          "medianLo": 696.76,
+          "medianLo": 581.49,
           "medianHi": 2696.44,
           "topOrgShare": 0.295,
           "suppressed": false
@@ -750,10 +730,10 @@
           "rateHi": 0.0032695800828231834,
           "dollars": 47647.71,
           "dollarsPerOrg": 6.63,
-          "dollarsPerOrgLo": 1.65,
-          "dollarsPerOrgHi": 15.34,
+          "dollarsPerOrgLo": 1.63,
+          "dollarsPerOrgHi": 15.3,
           "medianPerConfirmedOrg": 1481.29,
-          "medianLo": 949.7,
+          "medianLo": 948.25,
           "medianHi": 2000,
           "topOrgShare": 0.524,
           "suppressed": false
@@ -768,7 +748,7 @@
           "rateHi": 0.002517046318353809,
           "dollars": 48490.95,
           "dollarsPerOrg": 4.11,
-          "dollarsPerOrgLo": 1.45,
+          "dollarsPerOrgLo": 1.44,
           "dollarsPerOrgHi": 8.12,
           "medianPerConfirmedOrg": 1128,
           "medianLo": 894,
@@ -787,10 +767,10 @@
           "dollars": 100667.78,
           "dollarsPerOrg": 4.42,
           "dollarsPerOrgLo": 2.42,
-          "dollarsPerOrgHi": 6.99,
+          "dollarsPerOrgHi": 6.98,
           "medianPerConfirmedOrg": 1505.75,
-          "medianLo": 1066.4,
-          "medianHi": 2176.89,
+          "medianLo": 1056.07,
+          "medianHi": 2200,
           "topOrgShare": 0.155,
           "suppressed": false
         },
@@ -805,9 +785,9 @@
           "dollars": 61323.24,
           "dollarsPerOrg": 8.72,
           "dollarsPerOrgLo": 2.34,
-          "dollarsPerOrgHi": 18.89,
+          "dollarsPerOrgHi": 18.77,
           "medianPerConfirmedOrg": 1330.98,
-          "medianLo": 916.61,
+          "medianLo": 950.82,
           "medianHi": 3192.57,
           "topOrgShare": 0.476,
           "suppressed": false
@@ -823,7 +803,7 @@
           "dollars": 38848.91,
           "dollarsPerOrg": 3.5,
           "dollarsPerOrgLo": 1.12,
-          "dollarsPerOrgHi": 7.1,
+          "dollarsPerOrgHi": 7.15,
           "medianPerConfirmedOrg": 970.4,
           "medianLo": 620.13,
           "medianHi": 1552.7,
@@ -841,10 +821,10 @@
           "dollars": 108676.43,
           "dollarsPerOrg": 4.27,
           "dollarsPerOrgLo": 1.71,
-          "dollarsPerOrgHi": 8.35,
+          "dollarsPerOrgHi": 8.29,
           "medianPerConfirmedOrg": 1208.09,
-          "medianLo": 865.74,
-          "medianHi": 2190.06,
+          "medianLo": 885.93,
+          "medianHi": 2075.79,
           "topOrgShare": 0.378,
           "suppressed": false
         },
@@ -858,8 +838,8 @@
           "rateHi": 0.0020806958734558333,
           "dollars": 99655.77,
           "dollarsPerOrg": 7.98,
-          "dollarsPerOrgLo": 1.44,
-          "dollarsPerOrgHi": 19.81,
+          "dollarsPerOrgLo": 1.43,
+          "dollarsPerOrgHi": 19.73,
           "medianPerConfirmedOrg": 1593.26,
           "medianLo": 756.84,
           "medianHi": 4996.45,
@@ -877,509 +857,10 @@
           "dollars": 614878.17,
           "dollarsPerOrg": 12.38,
           "dollarsPerOrgLo": 8.12,
-          "dollarsPerOrgHi": 17.48,
+          "dollarsPerOrgHi": 17.54,
           "medianPerConfirmedOrg": 1226.13,
           "medianLo": 1010.53,
           "medianHi": 1500,
-          "topOrgShare": 0.105,
-          "suppressed": false
-        }
-      ]
-    },
-    {
-      "id": "field-letter",
-      "title": "By NTEE first letter (all 26 plus none)",
-      "cells": [
-        {
-          "id": "A",
-          "label": "A: Arts, Culture and Humanities",
-          "orgs": 14955,
-          "confirmed": 25,
-          "rate": 0.001671681711802073,
-          "rateLo": 0.001132607539753527,
-          "rateHi": 0.0024666991959259093,
-          "dollars": 68742.41,
-          "dollarsPerOrg": 4.6,
-          "dollarsPerOrgLo": 1.7,
-          "dollarsPerOrgHi": 9.02,
-          "medianPerConfirmedOrg": 1038.24,
-          "medianLo": 751.31,
-          "medianHi": 1700,
-          "topOrgShare": 0.315,
-          "suppressed": false
-        },
-        {
-          "id": "B",
-          "label": "B: Education",
-          "orgs": 20474,
-          "confirmed": 68,
-          "rate": 0.0033212855328709585,
-          "rateLo": 0.0026209499023064323,
-          "rateHi": 0.004207966079971492,
-          "dollars": 435838.81,
-          "dollarsPerOrg": 21.29,
-          "dollarsPerOrgLo": 9.74,
-          "dollarsPerOrgHi": 37.86,
-          "medianPerConfirmedOrg": 1720.52,
-          "medianLo": 1075.2,
-          "medianHi": 2442.53,
-          "topOrgShare": 0.296,
-          "suppressed": false
-        },
-        {
-          "id": "C",
-          "label": "C: Environment",
-          "orgs": 3506,
-          "confirmed": null,
-          "rate": null,
-          "rateLo": null,
-          "rateHi": null,
-          "dollars": null,
-          "dollarsPerOrg": null,
-          "dollarsPerOrgLo": null,
-          "dollarsPerOrgHi": null,
-          "medianPerConfirmedOrg": null,
-          "medianLo": null,
-          "medianHi": null,
-          "topOrgShare": null,
-          "suppressed": true,
-          "suppressedReason": "small"
-        },
-        {
-          "id": "D",
-          "label": "D: Animal-Related",
-          "orgs": 4963,
-          "confirmed": 6,
-          "rate": 0.0012089462018940156,
-          "rateLo": 0.0005541849749569029,
-          "rateHi": 0.002635258246058542,
-          "dollars": 9510.72,
-          "dollarsPerOrg": 1.92,
-          "dollarsPerOrgLo": 0.42,
-          "dollarsPerOrgHi": 3.86,
-          "medianPerConfirmedOrg": 1234.49,
-          "medianLo": 905.12,
-          "medianHi": 2615.76,
-          "topOrgShare": 0.363,
-          "suppressed": false
-        },
-        {
-          "id": "E",
-          "label": "E: Health Care",
-          "orgs": 4558,
-          "confirmed": 58,
-          "rate": 0.012724879333040808,
-          "rateLo": 0.009856876499891679,
-          "rateHi": 0.016413536424908864,
-          "dollars": 2178027.09,
-          "dollarsPerOrg": 477.85,
-          "dollarsPerOrgLo": 77.8,
-          "dollarsPerOrgHi": 1283.25,
-          "medianPerConfirmedOrg": 3022.75,
-          "medianLo": 1734.84,
-          "medianHi": 6323.17,
-          "topOrgShare": 0.713,
-          "suppressed": false
-        },
-        {
-          "id": "F",
-          "label": "F: Mental Health & Crisis Intervention",
-          "orgs": 3360,
-          "confirmed": 7,
-          "rate": 0.0020833333333333333,
-          "rateLo": 0.0010095397011599101,
-          "rateHi": 0.004294354385141363,
-          "dollars": 31987.11,
-          "dollarsPerOrg": 9.52,
-          "dollarsPerOrgLo": 1.64,
-          "dollarsPerOrgHi": 20.8,
-          "medianPerConfirmedOrg": 2427.46,
-          "medianLo": 1401.86,
-          "medianHi": 9518.83,
-          "topOrgShare": 0.404,
-          "suppressed": false
-        },
-        {
-          "id": "G",
-          "label": "G: Voluntary Health Associations & Medical Disciplines",
-          "orgs": 1500,
-          "confirmed": 5,
-          "rate": 0.0033333333333333335,
-          "rateLo": 0.0014246155236142537,
-          "rateHi": 0.00777945232509936,
-          "dollars": 87457.86,
-          "dollarsPerOrg": 58.31,
-          "dollarsPerOrgLo": 0.67,
-          "dollarsPerOrgHi": 172.03,
-          "medianPerConfirmedOrg": 954.19,
-          "medianLo": 500,
-          "medianHi": 84284.84,
-          "topOrgShare": 0.964,
-          "suppressed": false
-        },
-        {
-          "id": "H",
-          "label": "H: Medical Research",
-          "orgs": 790,
-          "confirmed": 0,
-          "rate": 0,
-          "rateLo": 0,
-          "rateHi": 0.00483907558368251,
-          "dollars": 0,
-          "dollarsPerOrg": 0,
-          "dollarsPerOrgLo": null,
-          "dollarsPerOrgHi": null,
-          "medianPerConfirmedOrg": null,
-          "medianLo": null,
-          "medianHi": null,
-          "topOrgShare": null,
-          "suppressed": false
-        },
-        {
-          "id": "I",
-          "label": "I: Crime & Legal-Related",
-          "orgs": 1828,
-          "confirmed": 8,
-          "rate": 0.00437636761487965,
-          "rateLo": 0.0022192271046278054,
-          "rateHi": 0.008612200869203342,
-          "dollars": 13583.78,
-          "dollarsPerOrg": 7.43,
-          "dollarsPerOrgLo": 2.13,
-          "dollarsPerOrgHi": 13.91,
-          "medianPerConfirmedOrg": 1728.18,
-          "medianLo": 575,
-          "medianHi": 2696.44,
-          "topOrgShare": 0.24,
-          "suppressed": false
-        },
-        {
-          "id": "J",
-          "label": "J: Employment",
-          "orgs": 1780,
-          "confirmed": 7,
-          "rate": 0.003932584269662922,
-          "rateLo": 0.0019062420831123207,
-          "rateHi": 0.008095464476891728,
-          "dollars": 21978.68,
-          "dollarsPerOrg": 12.35,
-          "dollarsPerOrgLo": 1.76,
-          "dollarsPerOrgHi": 27.47,
-          "medianPerConfirmedOrg": 1532.14,
-          "medianLo": 696.76,
-          "medianHi": 5500,
-          "topOrgShare": 0.478,
-          "suppressed": false
-        },
-        {
-          "id": "K",
-          "label": "K: Food, Agriculture and Nutrition",
-          "orgs": 1843,
-          "confirmed": null,
-          "rate": null,
-          "rateLo": null,
-          "rateHi": null,
-          "dollars": null,
-          "dollarsPerOrg": null,
-          "dollarsPerOrgLo": null,
-          "dollarsPerOrgHi": null,
-          "medianPerConfirmedOrg": null,
-          "medianLo": null,
-          "medianHi": null,
-          "topOrgShare": null,
-          "suppressed": true,
-          "suppressedReason": "small"
-        },
-        {
-          "id": "L",
-          "label": "L: Housing & Shelter",
-          "orgs": 3770,
-          "confirmed": 8,
-          "rate": 0.002122015915119363,
-          "rateLo": 0.0010756570985128637,
-          "rateHi": 0.004181972040707647,
-          "dollars": 35298.8,
-          "dollarsPerOrg": 9.36,
-          "dollarsPerOrgLo": 1.2,
-          "dollarsPerOrgHi": 24.66,
-          "medianPerConfirmedOrg": 1481.29,
-          "medianLo": 740,
-          "medianHi": 3350,
-          "topOrgShare": 0.707,
-          "suppressed": false
-        },
-        {
-          "id": "M",
-          "label": "M: Public Safety, Disaster Preparedness and Relief",
-          "orgs": 1569,
-          "confirmed": null,
-          "rate": null,
-          "rateLo": null,
-          "rateHi": null,
-          "dollars": null,
-          "dollarsPerOrg": null,
-          "dollarsPerOrgLo": null,
-          "dollarsPerOrgHi": null,
-          "medianPerConfirmedOrg": null,
-          "medianLo": null,
-          "medianHi": null,
-          "topOrgShare": null,
-          "suppressed": true,
-          "suppressedReason": "small"
-        },
-        {
-          "id": "N",
-          "label": "N: Recreation & Sports",
-          "orgs": 11784,
-          "confirmed": 19,
-          "rate": 0.0016123557365919892,
-          "rateLo": 0.0010324974184585565,
-          "rateHi": 0.002517046318353809,
-          "dollars": 48490.95,
-          "dollarsPerOrg": 4.11,
-          "dollarsPerOrgLo": 1.33,
-          "dollarsPerOrgHi": 8.23,
-          "medianPerConfirmedOrg": 1128,
-          "medianLo": 894,
-          "medianHi": 1706.43,
-          "topOrgShare": 0.39,
-          "suppressed": false
-        },
-        {
-          "id": "O",
-          "label": "O: Youth Development",
-          "orgs": 5803,
-          "confirmed": 6,
-          "rate": 0.001033947957952783,
-          "rateLo": 0.0004739510662015367,
-          "rateHi": 0.0022541170122941604,
-          "dollars": 18247.38,
-          "dollarsPerOrg": 3.14,
-          "dollarsPerOrgLo": 0.39,
-          "dollarsPerOrgHi": 7.81,
-          "medianPerConfirmedOrg": 1368.53,
-          "medianLo": 763.53,
-          "medianHi": 6991.64,
-          "topOrgShare": 0.629,
-          "suppressed": false
-        },
-        {
-          "id": "P",
-          "label": "P: Human Services",
-          "orgs": 16971,
-          "confirmed": 34,
-          "rate": 0.0020034175947204053,
-          "rateLo": 0.001434080468759339,
-          "rateHi": 0.0027981510366113876,
-          "dollars": 82420.4,
-          "dollarsPerOrg": 4.86,
-          "dollarsPerOrgLo": 2.59,
-          "dollarsPerOrgHi": 7.73,
-          "medianPerConfirmedOrg": 1505.75,
-          "medianLo": 1045.74,
-          "medianHi": 2353.77,
-          "topOrgShare": 0.189,
-          "suppressed": false
-        },
-        {
-          "id": "Q",
-          "label": "Q: International, Foreign Affairs and National Security",
-          "orgs": 2894,
-          "confirmed": 6,
-          "rate": 0.002073255010366275,
-          "rateLo": 0.000950527006173985,
-          "rateHi": 0.004516113956006524,
-          "dollars": 80358.05,
-          "dollarsPerOrg": 27.77,
-          "dollarsPerOrgLo": 1.29,
-          "dollarsPerOrgHi": 77.3,
-          "medianPerConfirmedOrg": 3748.23,
-          "medianLo": 904.14,
-          "medianHi": 35526.66,
-          "topOrgShare": 0.8,
-          "suppressed": false
-        },
-        {
-          "id": "R",
-          "label": "R: Civil Rights, Social Action & Advocacy",
-          "orgs": 1384,
-          "confirmed": 0,
-          "rate": 0,
-          "rateLo": 0,
-          "rateHi": 0.0027679377902129904,
-          "dollars": 0,
-          "dollarsPerOrg": 0,
-          "dollarsPerOrgLo": null,
-          "dollarsPerOrgHi": null,
-          "medianPerConfirmedOrg": null,
-          "medianLo": null,
-          "medianHi": null,
-          "topOrgShare": null,
-          "suppressed": false
-        },
-        {
-          "id": "S",
-          "label": "S: Community Improvement & Capacity Building",
-          "orgs": 7031,
-          "confirmed": 16,
-          "rate": 0.002275636467074385,
-          "rateLo": 0.0014012662156615613,
-          "rateHi": 0.003693583331481256,
-          "dollars": 61323.24,
-          "dollarsPerOrg": 8.72,
-          "dollarsPerOrgLo": 2.41,
-          "dollarsPerOrgHi": 18.48,
-          "medianPerConfirmedOrg": 1330.98,
-          "medianLo": 952.97,
-          "medianHi": 3192.57,
-          "topOrgShare": 0.476,
-          "suppressed": false
-        },
-        {
-          "id": "T",
-          "label": "T: Philanthropy, Voluntarism and Grantmaking Foundations",
-          "orgs": 11088,
-          "confirmed": 17,
-          "rate": 0.0015331890331890332,
-          "rateLo": 0.0009575051996461649,
-          "rateHi": 0.0024541428085933527,
-          "dollars": 38848.91,
-          "dollarsPerOrg": 3.5,
-          "dollarsPerOrgLo": 1.14,
-          "dollarsPerOrgHi": 6.92,
-          "medianPerConfirmedOrg": 970.4,
-          "medianLo": 620.13,
-          "medianHi": 1552.7,
-          "topOrgShare": 0.386,
-          "suppressed": false
-        },
-        {
-          "id": "U",
-          "label": "U: Science & Technology",
-          "orgs": 1177,
-          "confirmed": null,
-          "rate": null,
-          "rateLo": null,
-          "rateHi": null,
-          "dollars": null,
-          "dollarsPerOrg": null,
-          "dollarsPerOrgLo": null,
-          "dollarsPerOrgHi": null,
-          "medianPerConfirmedOrg": null,
-          "medianLo": null,
-          "medianHi": null,
-          "topOrgShare": null,
-          "suppressed": true,
-          "suppressedReason": "small"
-        },
-        {
-          "id": "V",
-          "label": "V: Social Science",
-          "orgs": 257,
-          "confirmed": null,
-          "rate": null,
-          "rateLo": null,
-          "rateHi": null,
-          "dollars": null,
-          "dollarsPerOrg": null,
-          "dollarsPerOrgLo": null,
-          "dollarsPerOrgHi": null,
-          "medianPerConfirmedOrg": null,
-          "medianLo": null,
-          "medianHi": null,
-          "topOrgShare": null,
-          "suppressed": true,
-          "suppressedReason": "small"
-        },
-        {
-          "id": "W",
-          "label": "W: Public & Societal Benefit",
-          "orgs": 4152,
-          "confirmed": null,
-          "rate": null,
-          "rateLo": null,
-          "rateHi": null,
-          "dollars": null,
-          "dollarsPerOrg": null,
-          "dollarsPerOrgLo": null,
-          "dollarsPerOrgHi": null,
-          "medianPerConfirmedOrg": null,
-          "medianLo": null,
-          "medianHi": null,
-          "topOrgShare": null,
-          "suppressed": true,
-          "suppressedReason": "small"
-        },
-        {
-          "id": "X",
-          "label": "X: Religion-Related",
-          "orgs": 25438,
-          "confirmed": 32,
-          "rate": 0.0012579605314883245,
-          "rateLo": 0.0008912574386174693,
-          "rateHi": 0.0017752735564168338,
-          "dollars": 108676.43,
-          "dollarsPerOrg": 4.27,
-          "dollarsPerOrgLo": 1.66,
-          "dollarsPerOrgHi": 8.45,
-          "medianPerConfirmedOrg": 1208.09,
-          "medianLo": 892.65,
-          "medianHi": 2038.47,
-          "topOrgShare": 0.378,
-          "suppressed": false
-        },
-        {
-          "id": "Y",
-          "label": "Y: Mutual & Membership Benefit",
-          "orgs": 1199,
-          "confirmed": 0,
-          "rate": 0,
-          "rateLo": 0,
-          "rateHi": 0.0031936534881832385,
-          "dollars": 0,
-          "dollarsPerOrg": 0,
-          "dollarsPerOrgLo": null,
-          "dollarsPerOrgHi": null,
-          "medianPerConfirmedOrg": null,
-          "medianLo": null,
-          "medianHi": null,
-          "topOrgShare": null,
-          "suppressed": false
-        },
-        {
-          "id": "Z",
-          "label": "Z: Unknown",
-          "orgs": 1423,
-          "confirmed": null,
-          "rate": null,
-          "rateLo": null,
-          "rateHi": null,
-          "dollars": null,
-          "dollarsPerOrg": null,
-          "dollarsPerOrgLo": null,
-          "dollarsPerOrgHi": null,
-          "medianPerConfirmedOrg": null,
-          "medianLo": null,
-          "medianHi": null,
-          "topOrgShare": null,
-          "suppressed": true,
-          "suppressedReason": "small"
-        },
-        {
-          "id": "-",
-          "label": "No NTEE code in the IRS file",
-          "orgs": 49686,
-          "confirmed": 145,
-          "rate": 0.00291832709415127,
-          "rateLo": 0.0024809086714587944,
-          "rateHi": 0.0034326030281953187,
-          "dollars": 614878.17,
-          "dollarsPerOrg": 12.38,
-          "dollarsPerOrgLo": 7.89,
-          "dollarsPerOrgHi": 17.47,
-          "medianPerConfirmedOrg": 1226.13,
-          "medianLo": 1036.5,
-          "medianHi": 1515.08,
           "topOrgShare": 0.105,
           "suppressed": false
         }
@@ -1411,19 +892,20 @@
           "id": "12",
           "label": "501(c)(12) Benevolent life insurance, mutual ditch",
           "orgs": 758,
-          "confirmed": 5,
-          "rate": 0.006596306068601583,
-          "rateLo": 0.0028207422889763387,
-          "rateHi": 0.015347681942123206,
-          "dollars": 8035.1,
-          "dollarsPerOrg": 10.6,
-          "dollarsPerOrgLo": 1.43,
-          "dollarsPerOrgHi": 22.98,
-          "medianPerConfirmedOrg": 1744,
-          "medianLo": 500,
-          "medianHi": 2820,
-          "topOrgShare": 0.351,
-          "suppressed": false
+          "confirmed": null,
+          "rate": null,
+          "rateLo": null,
+          "rateHi": null,
+          "dollars": null,
+          "dollarsPerOrg": null,
+          "dollarsPerOrgLo": null,
+          "dollarsPerOrgHi": null,
+          "medianPerConfirmedOrg": null,
+          "medianLo": null,
+          "medianHi": null,
+          "topOrgShare": null,
+          "suppressed": true,
+          "suppressedReason": "complement"
         },
         {
           "id": "01",
@@ -1444,25 +926,6 @@
           "suppressed": false
         },
         {
-          "id": "02",
-          "label": "501(c)(2) Title-holding corporation",
-          "orgs": 474,
-          "confirmed": null,
-          "rate": null,
-          "rateLo": null,
-          "rateHi": null,
-          "dollars": null,
-          "dollarsPerOrg": null,
-          "dollarsPerOrgLo": null,
-          "dollarsPerOrgHi": null,
-          "medianPerConfirmedOrg": null,
-          "medianLo": null,
-          "medianHi": null,
-          "topOrgShare": null,
-          "suppressed": true,
-          "suppressedReason": "small"
-        },
-        {
           "id": "03",
           "label": "501(c)(3) Charitable, educational, religious and similar",
           "orgs": 179787,
@@ -1472,11 +935,11 @@
           "rateHi": 0.002593441193753992,
           "dollars": 3765302.36,
           "dollarsPerOrg": 20.94,
-          "dollarsPerOrgLo": 9.86,
-          "dollarsPerOrgHi": 39.74,
+          "dollarsPerOrgLo": 9.92,
+          "dollarsPerOrgHi": 40.61,
           "medianPerConfirmedOrg": 1491.06,
-          "medianLo": 1288.13,
-          "medianHi": 1685.32,
+          "medianLo": 1300,
+          "medianHi": 1685.21,
           "topOrgShare": 0.412,
           "suppressed": false
         },
@@ -1491,7 +954,7 @@
           "dollars": 21828.75,
           "dollarsPerOrg": 3.89,
           "dollarsPerOrgLo": 1.61,
-          "dollarsPerOrgHi": 6.84,
+          "dollarsPerOrgHi": 6.64,
           "medianPerConfirmedOrg": 1472.08,
           "medianLo": 978.3,
           "medianHi": 1864,
@@ -1508,8 +971,8 @@
           "rateHi": 0.005047676333737101,
           "dollars": 85907.14,
           "dollarsPerOrg": 20.7,
-          "dollarsPerOrgLo": 3.29,
-          "dollarsPerOrgHi": 46.86,
+          "dollarsPerOrgLo": 3.87,
+          "dollarsPerOrgHi": 47.48,
           "medianPerConfirmedOrg": 1739.05,
           "medianLo": 1274.94,
           "medianHi": 6923.22,
@@ -1526,11 +989,11 @@
           "rateHi": 0.0066802642955164195,
           "dollars": 84172.3,
           "dollarsPerOrg": 15.77,
-          "dollarsPerOrgLo": 5.17,
-          "dollarsPerOrgHi": 32.15,
+          "dollarsPerOrgLo": 4.71,
+          "dollarsPerOrgHi": 32.13,
           "medianPerConfirmedOrg": 1000,
           "medianLo": 612.96,
-          "medianHi": 2063.57,
+          "medianHi": 2088.09,
           "topOrgShare": 0.347,
           "suppressed": false
         },
@@ -1545,31 +1008,12 @@
           "dollars": 8860.16,
           "dollarsPerOrg": 2.2,
           "dollarsPerOrgLo": 0.31,
-          "dollarsPerOrgHi": 4.84,
+          "dollarsPerOrgHi": 5.06,
           "medianPerConfirmedOrg": 1293.08,
           "medianLo": 500.41,
           "medianHi": 3600.74,
           "topOrgShare": 0.406,
           "suppressed": false
-        },
-        {
-          "id": "08",
-          "label": "501(c)(8) Fraternal beneficiary society",
-          "orgs": 2141,
-          "confirmed": null,
-          "rate": null,
-          "rateLo": null,
-          "rateHi": null,
-          "dollars": null,
-          "dollarsPerOrg": null,
-          "dollarsPerOrgLo": null,
-          "dollarsPerOrgHi": null,
-          "medianPerConfirmedOrg": null,
-          "medianLo": null,
-          "medianHi": null,
-          "topOrgShare": null,
-          "suppressed": true,
-          "suppressedReason": "small"
         },
         {
           "id": "09",
@@ -1592,20 +1036,21 @@
         {
           "id": "other",
           "label": "Other subsection codes",
-          "orgs": 1623,
-          "confirmed": 0,
-          "rate": 0,
-          "rateLo": 2.168404344971009e-19,
-          "rateHi": 0.0023612988222459115,
-          "dollars": 0,
-          "dollarsPerOrg": 0,
+          "orgs": 4238,
+          "confirmed": null,
+          "rate": null,
+          "rateLo": null,
+          "rateHi": null,
+          "dollars": null,
+          "dollarsPerOrg": null,
           "dollarsPerOrgLo": null,
           "dollarsPerOrgHi": null,
           "medianPerConfirmedOrg": null,
           "medianLo": null,
           "medianHi": null,
           "topOrgShare": null,
-          "suppressed": false
+          "suppressed": true,
+          "suppressedReason": "small"
         }
       ]
     },
@@ -1623,11 +1068,11 @@
           "rateHi": 0.006071648459885656,
           "dollars": 1637842.04,
           "dollarsPerOrg": 29.07,
-          "dollarsPerOrgLo": 20.48,
-          "dollarsPerOrgHi": 39.86,
+          "dollarsPerOrgLo": 20.46,
+          "dollarsPerOrgHi": 39.78,
           "medianPerConfirmedOrg": 1500,
-          "medianLo": 1330.98,
-          "medianHi": 1706.48,
+          "medianLo": 1321.74,
+          "medianHi": 1729.24,
           "topOrgShare": 0.108,
           "suppressed": false
         },
@@ -1641,11 +1086,11 @@
           "rateHi": 0.0010508082379694496,
           "dollars": 368968.69,
           "dollarsPerOrg": 3.69,
-          "dollarsPerOrgLo": 1.83,
-          "dollarsPerOrgHi": 6.21,
+          "dollarsPerOrgLo": 1.78,
+          "dollarsPerOrgHi": 6.26,
           "medianPerConfirmedOrg": 1043.69,
           "medianLo": 988.21,
-          "medianHi": 1236.52,
+          "medianHi": 1271.3,
           "topOrgShare": 0.228,
           "suppressed": false
         },
@@ -1659,10 +1104,10 @@
           "rateHi": 0.0026999368293634195,
           "dollars": 1895707.81,
           "dollarsPerOrg": 55.12,
-          "dollarsPerOrgLo": 6.81,
-          "dollarsPerOrgHi": 147.52,
+          "dollarsPerOrgLo": 6.61,
+          "dollarsPerOrgHi": 147.64,
           "medianPerConfirmedOrg": 1783.78,
-          "medianLo": 1178.36,
+          "medianLo": 1158.66,
           "medianHi": 3103.79,
           "topOrgShare": 0.819,
           "suppressed": false
@@ -1677,8 +1122,8 @@
           "rateHi": 0.0023061758113901644,
           "dollars": 74729.48,
           "dollarsPerOrg": 5.18,
-          "dollarsPerOrgLo": 2.14,
-          "dollarsPerOrgHi": 9.15,
+          "dollarsPerOrgLo": 2.12,
+          "dollarsPerOrgHi": 9.08,
           "medianPerConfirmedOrg": 1954.85,
           "medianLo": 1011.63,
           "medianHi": 3005.59,
@@ -1705,8 +1150,8 @@
             "rateHi": 0.006661786158252272,
             "dollars": 294037.1,
             "dollarsPerOrg": 53.14,
-            "dollarsPerOrgLo": 11.6,
-            "dollarsPerOrgHi": 125.39,
+            "dollarsPerOrgLo": 12.55,
+            "dollarsPerOrgHi": 127.31,
             "medianPerConfirmedOrg": 2918.74,
             "medianLo": 1190,
             "medianHi": 6002.51,
@@ -1723,11 +1168,11 @@
             "rateHi": 0.002550944882595072,
             "dollars": 3683210.92,
             "dollarsPerOrg": 18.57,
-            "dollarsPerOrgLo": 9.02,
-            "dollarsPerOrgHi": 35.36,
+            "dollarsPerOrgLo": 8.97,
+            "dollarsPerOrgHi": 35.58,
             "medianPerConfirmedOrg": 1415.04,
-            "medianLo": 1236.47,
-            "medianHi": 1542.26,
+            "medianLo": 1249.83,
+            "medianHi": 1542.02,
             "topOrgShare": 0.421,
             "suppressed": false
           },
@@ -1774,11 +1219,11 @@
             "rateHi": 0.0027561277825392974,
             "dollars": 3930125.29,
             "dollarsPerOrg": 21.45,
-            "dollarsPerOrgLo": 10.49,
-            "dollarsPerOrgHi": 41.02,
+            "dollarsPerOrgLo": 10.61,
+            "dollarsPerOrgHi": 41.67,
             "medianPerConfirmedOrg": 1472.08,
             "medianLo": 1293.08,
-            "medianHi": 1668.55,
+            "medianHi": 1615.96,
             "topOrgShare": 0.395,
             "suppressed": false
           },
@@ -1792,11 +1237,11 @@
             "rateHi": 0.0017342129199432739,
             "dollars": 47122.73,
             "dollarsPerOrg": 2.15,
-            "dollarsPerOrgLo": 1.11,
-            "dollarsPerOrgHi": 3.37,
+            "dollarsPerOrgLo": 1.17,
+            "dollarsPerOrgHi": 3.27,
             "medianPerConfirmedOrg": 1138.23,
-            "medianLo": 940.7,
-            "medianHi": 2001.88,
+            "medianLo": 920,
+            "medianHi": 2051.99,
             "topOrgShare": 0.153,
             "suppressed": false
           }
@@ -2294,12 +1739,12 @@
             },
             {
               "id": "1950s",
-              "label": "1950s",
-              "orgs": 3456,
-              "confirmed": null,
-              "rate": null,
-              "rateLo": null,
-              "rateHi": null,
+              "label": "1950s, or no usable ruling date",
+              "orgs": 3825,
+              "confirmed": 20,
+              "rate": 0.00522875816993464,
+              "rateLo": 0.0033874316050449852,
+              "rateHi": 0.008062888104509544,
               "dollars": null,
               "dollarsPerOrg": null,
               "dollarsPerOrgLo": null,
@@ -2308,8 +1753,7 @@
               "medianLo": null,
               "medianHi": null,
               "topOrgShare": null,
-              "suppressed": true,
-              "suppressedReason": "complement"
+              "suppressed": false
             },
             {
               "id": "1960s",
@@ -2436,25 +1880,6 @@
               "medianHi": null,
               "topOrgShare": null,
               "suppressed": false
-            },
-            {
-              "id": "unknown",
-              "label": "No usable ruling date",
-              "orgs": 369,
-              "confirmed": null,
-              "rate": null,
-              "rateLo": null,
-              "rateHi": null,
-              "dollars": null,
-              "dollarsPerOrg": null,
-              "dollarsPerOrgLo": null,
-              "dollarsPerOrgHi": null,
-              "medianPerConfirmedOrg": null,
-              "medianLo": null,
-              "medianHi": null,
-              "topOrgShare": null,
-              "suppressed": true,
-              "suppressedReason": "small"
             }
           ]
         }
@@ -2941,12 +2366,12 @@
             },
             {
               "id": "1950s",
-              "label": "1950s",
-              "orgs": 3456,
-              "confirmed": null,
-              "rate": null,
-              "rateLo": null,
-              "rateHi": null,
+              "label": "1950s, or no usable ruling date",
+              "orgs": 3825,
+              "confirmed": 23,
+              "rate": 0.006013071895424837,
+              "rateLo": 0.004010238185804629,
+              "rateHi": 0.009007135178107278,
               "dollars": null,
               "dollarsPerOrg": null,
               "dollarsPerOrgLo": null,
@@ -2955,8 +2380,7 @@
               "medianLo": null,
               "medianHi": null,
               "topOrgShare": null,
-              "suppressed": true,
-              "suppressedReason": "complement"
+              "suppressed": false
             },
             {
               "id": "1960s",
@@ -3083,25 +2507,6 @@
               "medianHi": null,
               "topOrgShare": null,
               "suppressed": false
-            },
-            {
-              "id": "unknown",
-              "label": "No usable ruling date",
-              "orgs": 369,
-              "confirmed": null,
-              "rate": null,
-              "rateLo": null,
-              "rateHi": null,
-              "dollars": null,
-              "dollarsPerOrg": null,
-              "dollarsPerOrgLo": null,
-              "dollarsPerOrgHi": null,
-              "medianPerConfirmedOrg": null,
-              "medianLo": null,
-              "medianHi": null,
-              "topOrgShare": null,
-              "suppressed": true,
-              "suppressedReason": "small"
             }
           ]
         }
@@ -3588,12 +2993,12 @@
             },
             {
               "id": "1950s",
-              "label": "1950s",
-              "orgs": 3456,
-              "confirmed": null,
-              "rate": null,
-              "rateLo": null,
-              "rateHi": null,
+              "label": "1950s, or no usable ruling date",
+              "orgs": 3825,
+              "confirmed": 32,
+              "rate": 0.008366013071895426,
+              "rateLo": 0.005932381314736335,
+              "rateHi": 0.011786153012247707,
               "dollars": null,
               "dollarsPerOrg": null,
               "dollarsPerOrgLo": null,
@@ -3602,8 +3007,7 @@
               "medianLo": null,
               "medianHi": null,
               "topOrgShare": null,
-              "suppressed": true,
-              "suppressedReason": "complement"
+              "suppressed": false
             },
             {
               "id": "1960s",
@@ -3730,25 +3134,6 @@
               "medianHi": null,
               "topOrgShare": null,
               "suppressed": false
-            },
-            {
-              "id": "unknown",
-              "label": "No usable ruling date",
-              "orgs": 369,
-              "confirmed": null,
-              "rate": null,
-              "rateLo": null,
-              "rateHi": null,
-              "dollars": null,
-              "dollarsPerOrg": null,
-              "dollarsPerOrgLo": null,
-              "dollarsPerOrgHi": null,
-              "medianPerConfirmedOrg": null,
-              "medianLo": null,
-              "medianHi": null,
-              "topOrgShare": null,
-              "suppressed": true,
-              "suppressedReason": "small"
             }
           ]
         }
@@ -4235,12 +3620,12 @@
             },
             {
               "id": "1950s",
-              "label": "1950s",
-              "orgs": 1898,
+              "label": "1950s, or no usable ruling date",
+              "orgs": 2079,
               "confirmed": 14,
-              "rate": 0.007376185458377239,
-              "rateLo": 0.004398929539898435,
-              "rateHi": 0.01234350641500949,
+              "rate": 0.006734006734006734,
+              "rateLo": 0.0040155630186932655,
+              "rateHi": 0.011271946592682906,
               "dollars": null,
               "dollarsPerOrg": null,
               "dollarsPerOrgLo": null,
@@ -4376,24 +3761,6 @@
               "medianHi": null,
               "topOrgShare": null,
               "suppressed": false
-            },
-            {
-              "id": "unknown",
-              "label": "No usable ruling date",
-              "orgs": 181,
-              "confirmed": 0,
-              "rate": 0,
-              "rateLo": 0,
-              "rateHi": 0.02078245240652716,
-              "dollars": null,
-              "dollarsPerOrg": null,
-              "dollarsPerOrgLo": null,
-              "dollarsPerOrgHi": null,
-              "medianPerConfirmedOrg": null,
-              "medianLo": null,
-              "medianHi": null,
-              "topOrgShare": null,
-              "suppressed": false
             }
           ]
         }
@@ -4408,21 +3775,22 @@
       "events": 487,
       "converged": true,
       "iterations": 12,
-      "logLik": -2954.091,
+      "logLik": -2954.092,
       "nullLogLik": -3429.554,
       "excluded": [],
+      "omittedSmallTerms": 0,
       "terms": [
         {
           "name": "income:1-2",
           "block": "size",
-          "label": "$1 to $9,999 up to $24,999",
+          "label": "$1 to $24,999",
           "reference": "$0 (code 0)",
-          "oddsRatio": 1.5631,
+          "oddsRatio": 1.5632,
           "oddsLo": 0.8614,
-          "oddsHi": 2.8364,
+          "oddsHi": 2.8365,
           "beta": 0.4467,
           "se": 0.304,
-          "plain": "no clear difference (about 1.6 times, range 0.9 to 2.8, includes 1)"
+          "plain": "no clear difference (about 1.56 times, range 0.86 to 2.8, includes 1)"
         },
         {
           "name": "income:3",
@@ -4430,23 +3798,23 @@
           "label": "$25,000 to $99,999",
           "reference": "$0 (code 0)",
           "oddsRatio": 1.2092,
-          "oddsLo": 0.7284,
+          "oddsLo": 0.7283,
           "oddsHi": 2.0074,
           "beta": 0.1899,
           "se": 0.2586,
-          "plain": "no clear difference (about 1.2 times, range 0.7 to 2.0, includes 1)"
+          "plain": "no clear difference (about 1.21 times, range 0.73 to 2.0, includes 1)"
         },
         {
           "name": "income:4",
           "block": "size",
           "label": "$100,000 to $499,999",
           "reference": "$0 (code 0)",
-          "oddsRatio": 1.39,
+          "oddsRatio": 1.3899,
           "oddsLo": 0.8372,
-          "oddsHi": 2.3076,
-          "beta": 0.3293,
+          "oddsHi": 2.3075,
+          "beta": 0.3292,
           "se": 0.2586,
-          "plain": "no clear difference (about 1.4 times, range 0.8 to 2.3, includes 1)"
+          "plain": "no clear difference (about 1.39 times, range 0.84 to 2.3, includes 1)"
         },
         {
           "name": "income:5",
@@ -4454,33 +3822,33 @@
           "label": "$500,000 to $999,999",
           "reference": "$0 (code 0)",
           "oddsRatio": 1.5822,
-          "oddsLo": 0.8538,
-          "oddsHi": 2.9324,
+          "oddsLo": 0.8537,
+          "oddsHi": 2.9323,
           "beta": 0.4588,
           "se": 0.3148,
-          "plain": "no clear difference (about 1.6 times, range 0.9 to 2.9, includes 1)"
+          "plain": "no clear difference (about 1.58 times, range 0.85 to 2.9, includes 1)"
         },
         {
           "name": "income:6",
           "block": "size",
           "label": "$1 million to $4.99 million",
           "reference": "$0 (code 0)",
-          "oddsRatio": 2.4968,
-          "oddsLo": 1.4634,
-          "oddsHi": 4.26,
+          "oddsRatio": 2.4967,
+          "oddsLo": 1.4633,
+          "oddsHi": 4.2598,
           "beta": 0.915,
           "se": 0.2726,
-          "plain": "higher odds: about 2.5 times (range 1.5 to 4.3)"
+          "plain": "higher odds: about 2.5 times (range 1.46 to 4.3)"
         },
         {
           "name": "income:7",
           "block": "size",
           "label": "$5 million to $9.99 million",
           "reference": "$0 (code 0)",
-          "oddsRatio": 4.7805,
-          "oddsLo": 2.6305,
-          "oddsHi": 8.6879,
-          "beta": 1.5645,
+          "oddsRatio": 4.7807,
+          "oddsLo": 2.6306,
+          "oddsHi": 8.6883,
+          "beta": 1.5646,
           "se": 0.3048,
           "plain": "higher odds: about 4.8 times (range 2.6 to 8.7)"
         },
@@ -4489,11 +3857,11 @@
           "block": "size",
           "label": "$10 million to $49.99 million",
           "reference": "$0 (code 0)",
-          "oddsRatio": 8.5008,
-          "oddsLo": 5.0012,
-          "oddsHi": 14.4493,
-          "beta": 2.1402,
-          "se": 0.2707,
+          "oddsRatio": 8.5,
+          "oddsLo": 5.0009,
+          "oddsHi": 14.4475,
+          "beta": 2.1401,
+          "se": 0.2706,
           "plain": "higher odds: about 8.5 times (range 5.0 to 14)"
         },
         {
@@ -4501,10 +3869,10 @@
           "block": "size",
           "label": "$50 million or more",
           "reference": "$0 (code 0)",
-          "oddsRatio": 21.7519,
-          "oddsLo": 12.7359,
-          "oddsHi": 37.1508,
-          "beta": 3.0797,
+          "oddsRatio": 21.7501,
+          "oddsLo": 12.7351,
+          "oddsHi": 37.1467,
+          "beta": 3.0796,
           "se": 0.2731,
           "plain": "higher odds: about 22 times (range 13 to 37)"
         },
@@ -4513,36 +3881,36 @@
           "block": "age",
           "label": "Ruled exempt before 1950",
           "reference": "1990s",
-          "oddsRatio": 1.9656,
-          "oddsLo": 1.3567,
-          "oddsHi": 2.8477,
-          "beta": 0.6758,
-          "se": 0.1892,
-          "plain": "higher odds: about 2.0 times (range 1.4 to 2.8)"
+          "oddsRatio": 1.9655,
+          "oddsLo": 1.3566,
+          "oddsHi": 2.8476,
+          "beta": 0.6757,
+          "se": 0.1891,
+          "plain": "higher odds: about 1.97 times (range 1.36 to 2.8)"
         },
         {
           "name": "age:1950s",
           "block": "age",
-          "label": "1950s",
+          "label": "1950s, or no usable ruling date",
           "reference": "1990s",
-          "oddsRatio": 1.1817,
-          "oddsLo": 0.6974,
-          "oddsHi": 2.0023,
-          "beta": 0.1669,
-          "se": 0.2691,
-          "plain": "no clear difference (about 1.2 times, range 0.7 to 2.0, includes 1)"
+          "oddsRatio": 1.1835,
+          "oddsLo": 0.7055,
+          "oddsHi": 1.9852,
+          "beta": 0.1685,
+          "se": 0.2639,
+          "plain": "no clear difference (about 1.18 times, range 0.71 to 1.99, includes 1)"
         },
         {
           "name": "age:1960s",
           "block": "age",
           "label": "1960s",
           "reference": "1990s",
-          "oddsRatio": 0.9652,
+          "oddsRatio": 0.9651,
           "oddsLo": 0.6259,
-          "oddsHi": 1.4883,
+          "oddsHi": 1.4882,
           "beta": -0.0355,
           "se": 0.221,
-          "plain": "no clear difference (about 1.0 times, range 0.6 to 1.5, includes 1)"
+          "plain": "no clear difference (about 0.97 times, range 0.63 to 1.49, includes 1)"
         },
         {
           "name": "age:1970s",
@@ -4554,19 +3922,19 @@
           "oddsHi": 1.8828,
           "beta": 0.2666,
           "se": 0.1868,
-          "plain": "no clear difference (about 1.3 times, range 0.9 to 1.9, includes 1)"
+          "plain": "no clear difference (about 1.31 times, range 0.91 to 1.88, includes 1)"
         },
         {
           "name": "age:1980s",
           "block": "age",
           "label": "1980s",
           "reference": "1990s",
-          "oddsRatio": 1.2838,
+          "oddsRatio": 1.2837,
           "oddsLo": 0.8959,
           "oddsHi": 1.8395,
           "beta": 0.2498,
           "se": 0.1835,
-          "plain": "no clear difference (about 1.3 times, range 0.9 to 1.8, includes 1)"
+          "plain": "no clear difference (about 1.28 times, range 0.90 to 1.84, includes 1)"
         },
         {
           "name": "age:2000s",
@@ -4575,10 +3943,10 @@
           "reference": "1990s",
           "oddsRatio": 0.9057,
           "oddsLo": 0.6484,
-          "oddsHi": 1.2652,
+          "oddsHi": 1.2653,
           "beta": -0.099,
           "se": 0.1706,
-          "plain": "no clear difference (about 0.9 times, range 0.6 to 1.3, includes 1)"
+          "plain": "no clear difference (about 0.91 times, range 0.65 to 1.27, includes 1)"
         },
         {
           "name": "age:2010s",
@@ -4590,7 +3958,7 @@
           "oddsHi": 0.852,
           "beta": -0.4991,
           "se": 0.1729,
-          "plain": "lower odds: about 1.6 times lower (range 1.2 to 2.3 times lower)"
+          "plain": "lower odds: about 1/1.65 of the odds (range 1/1.17 to 1/2.3)"
         },
         {
           "name": "age:2020s",
@@ -4602,19 +3970,7 @@
           "oddsHi": 0.2936,
           "beta": -1.6964,
           "se": 0.2403,
-          "plain": "lower odds: about 5.5 times lower (range 3.4 to 8.7 times lower)"
-        },
-        {
-          "name": "age:unknown",
-          "block": "age",
-          "label": "No usable ruling date",
-          "reference": "1990s",
-          "oddsRatio": 1.218,
-          "oddsLo": 0.1666,
-          "oddsHi": 8.9054,
-          "beta": 0.1972,
-          "se": 1.015,
-          "plain": "no clear difference (about 1.2 times, range 0.2 to 8.9, includes 1)"
+          "plain": "lower odds: about 1/5.5 of the odds (range 1/3.4 to 1/8.7)"
         },
         {
           "name": "field:A",
@@ -4626,7 +3982,7 @@
           "oddsHi": 1.8303,
           "beta": 0.0988,
           "se": 0.258,
-          "plain": "no clear difference (about 1.1 times, range 0.7 to 1.8, includes 1)"
+          "plain": "no clear difference (about 1.10 times, range 0.67 to 1.83, includes 1)"
         },
         {
           "name": "field:B",
@@ -4638,7 +3994,7 @@
           "oddsHi": 2.2506,
           "beta": 0.4145,
           "se": 0.2024,
-          "plain": "higher odds: about 1.5 times (range 1.0 to 2.3)"
+          "plain": "higher odds: about 1.51 times (range 1.02 to 2.3)"
         },
         {
           "name": "field:CD",
@@ -4650,7 +4006,7 @@
           "oddsHi": 1.4686,
           "beta": -0.3129,
           "se": 0.3557,
-          "plain": "no clear difference (about 0.7 times, range 0.4 to 1.5, includes 1)"
+          "plain": "no clear difference (about 0.73 times, range 0.36 to 1.47, includes 1)"
         },
         {
           "name": "field:E",
@@ -4659,10 +4015,10 @@
           "reference": "Youth development and human services (O, P)",
           "oddsRatio": 2.976,
           "oddsLo": 1.945,
-          "oddsHi": 4.5536,
+          "oddsHi": 4.5535,
           "beta": 1.0906,
           "se": 0.217,
-          "plain": "higher odds: about 3.0 times (range 1.9 to 4.6)"
+          "plain": "higher odds: about 3.0 times (range 1.94 to 4.6)"
         },
         {
           "name": "field:FGH",
@@ -4670,23 +4026,23 @@
           "label": "Mental health, health groups, medical research (F, G, H)",
           "reference": "Youth development and human services (O, P)",
           "oddsRatio": 1.1026,
-          "oddsLo": 0.575,
-          "oddsHi": 2.1145,
-          "beta": 0.0977,
+          "oddsLo": 0.5749,
+          "oddsHi": 2.1144,
+          "beta": 0.0976,
           "se": 0.3322,
-          "plain": "no clear difference (about 1.1 times, range 0.6 to 2.1, includes 1)"
+          "plain": "no clear difference (about 1.10 times, range 0.57 to 2.1, includes 1)"
         },
         {
           "name": "field:IJ",
           "block": "field",
           "label": "Crime and legal, employment (I, J)",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 1.939,
+          "oddsRatio": 1.9389,
           "oddsLo": 1.0605,
-          "oddsHi": 3.5452,
-          "beta": 0.6622,
+          "oddsHi": 3.5451,
+          "beta": 0.6621,
           "se": 0.3079,
-          "plain": "higher odds: about 1.9 times (range 1.1 to 3.5)"
+          "plain": "higher odds: about 1.94 times (range 1.06 to 3.5)"
         },
         {
           "name": "field:KLM",
@@ -4695,22 +4051,22 @@
           "reference": "Youth development and human services (O, P)",
           "oddsRatio": 0.913,
           "oddsLo": 0.4937,
-          "oddsHi": 1.6884,
-          "beta": -0.0911,
+          "oddsHi": 1.6885,
+          "beta": -0.091,
           "se": 0.3137,
-          "plain": "no clear difference (about 0.9 times, range 0.5 to 1.7, includes 1)"
+          "plain": "no clear difference (about 0.91 times, range 0.49 to 1.69, includes 1)"
         },
         {
           "name": "field:N",
           "block": "field",
           "label": "Recreation and sports (N)",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 1.5415,
-          "oddsLo": 0.8834,
+          "oddsRatio": 1.5416,
+          "oddsLo": 0.8835,
           "oddsHi": 2.6899,
           "beta": 0.4328,
           "se": 0.284,
-          "plain": "no clear difference (about 1.5 times, range 0.9 to 2.7, includes 1)"
+          "plain": "no clear difference (about 1.54 times, range 0.88 to 2.7, includes 1)"
         },
         {
           "name": "field:S",
@@ -4719,22 +4075,22 @@
           "reference": "Youth development and human services (O, P)",
           "oddsRatio": 1.6382,
           "oddsLo": 0.8992,
-          "oddsHi": 2.9845,
+          "oddsHi": 2.9844,
           "beta": 0.4936,
           "se": 0.306,
-          "plain": "no clear difference (about 1.6 times, range 0.9 to 3.0, includes 1)"
+          "plain": "no clear difference (about 1.64 times, range 0.90 to 3.0, includes 1)"
         },
         {
           "name": "field:T",
           "block": "field",
           "label": "Philanthropy and grantmaking (T)",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 0.7669,
+          "oddsRatio": 0.7668,
           "oddsLo": 0.4083,
-          "oddsHi": 1.4403,
-          "beta": -0.2654,
-          "se": 0.3216,
-          "plain": "no clear difference (about 0.8 times, range 0.4 to 1.4, includes 1)"
+          "oddsHi": 1.4401,
+          "beta": -0.2655,
+          "se": 0.3215,
+          "plain": "no clear difference (about 0.77 times, range 0.41 to 1.44, includes 1)"
         },
         {
           "name": "field:X",
@@ -4746,7 +4102,7 @@
           "oddsHi": 1.4141,
           "beta": -0.1902,
           "se": 0.2738,
-          "plain": "no clear difference (about 0.8 times, range 0.5 to 1.4, includes 1)"
+          "plain": "no clear difference (about 0.83 times, range 0.48 to 1.41, includes 1)"
         },
         {
           "name": "field:OTHER",
@@ -4754,35 +4110,35 @@
           "label": "Other letters (Q, R, U, V, W, Y, Z)",
           "reference": "Youth development and human services (O, P)",
           "oddsRatio": 0.7743,
-          "oddsLo": 0.4301,
-          "oddsHi": 1.3937,
-          "beta": -0.2559,
+          "oddsLo": 0.4302,
+          "oddsHi": 1.3938,
+          "beta": -0.2558,
           "se": 0.2999,
-          "plain": "no clear difference (about 0.8 times, range 0.4 to 1.4, includes 1)"
+          "plain": "no clear difference (about 0.77 times, range 0.43 to 1.39, includes 1)"
         },
         {
           "name": "field:NONE",
           "block": "field",
           "label": "No NTEE code in the IRS file",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 0.8981,
+          "oddsRatio": 0.8982,
           "oddsLo": 0.5902,
           "oddsHi": 1.3667,
-          "beta": -0.1075,
+          "beta": -0.1074,
           "se": 0.2142,
-          "plain": "no clear difference (about 0.9 times, range 0.6 to 1.4, includes 1)"
+          "plain": "no clear difference (about 0.90 times, range 0.59 to 1.37, includes 1)"
         },
         {
           "name": "type:other",
           "block": "type",
           "label": "Not a 501(c)(3)",
           "reference": "501(c)(3)",
-          "oddsRatio": 0.7521,
-          "oddsLo": 0.5468,
-          "oddsHi": 1.0346,
-          "beta": -0.2848,
+          "oddsRatio": 0.7522,
+          "oddsLo": 0.5469,
+          "oddsHi": 1.0347,
+          "beta": -0.2847,
           "se": 0.1627,
-          "plain": "no clear difference (about 0.8 times, range 0.5 to 1.0, includes 1)"
+          "plain": "no clear difference (about 0.75 times, range 0.55 to 1.03, includes 1)"
         },
         {
           "name": "filing:Small: files Form 990-N",
@@ -4794,7 +4150,7 @@
           "oddsHi": 1.0272,
           "beta": -0.4603,
           "se": 0.2485,
-          "plain": "no clear difference (about 0.6 times, range 0.4 to 1.0, includes 1)"
+          "plain": "no clear difference (about 0.63 times, range 0.39 to 1.03, includes 1)"
         },
         {
           "name": "filing:Church, religious or government: not required to file",
@@ -4803,22 +4159,22 @@
           "reference": "Files a full return (990, 990-EZ, group)",
           "oddsRatio": 1.073,
           "oddsLo": 0.6511,
-          "oddsHi": 1.7683,
-          "beta": 0.0704,
+          "oddsHi": 1.7684,
+          "beta": 0.0705,
           "se": 0.2549,
-          "plain": "no clear difference (about 1.1 times, range 0.7 to 1.8, includes 1)"
+          "plain": "no clear difference (about 1.07 times, range 0.65 to 1.77, includes 1)"
         },
         {
           "name": "filing:Other: not required to file",
           "block": "filing",
           "label": "Other: not required to file",
           "reference": "Files a full return (990, 990-EZ, group)",
-          "oddsRatio": 0.506,
-          "oddsLo": 0.3032,
+          "oddsRatio": 0.5061,
+          "oddsLo": 0.3034,
           "oddsHi": 0.8444,
-          "beta": -0.6812,
-          "se": 0.2613,
-          "plain": "lower odds: about 2.0 times lower (range 1.2 to 3.3 times lower)"
+          "beta": -0.681,
+          "se": 0.2612,
+          "plain": "lower odds: about 1/1.98 of the odds (range 1/1.18 to 1/3.3)"
         }
       ]
     },
@@ -4832,18 +4188,19 @@
       "logLik": -2969.14,
       "nullLogLik": -3429.554,
       "excluded": [],
+      "omittedSmallTerms": 0,
       "terms": [
         {
           "name": "assets:1-2",
           "block": "size",
-          "label": "$1 to $9,999 up to $24,999",
+          "label": "$1 to $24,999",
           "reference": "$0 (code 0)",
           "oddsRatio": 1.1768,
           "oddsLo": 0.6911,
           "oddsHi": 2.0036,
           "beta": 0.1628,
           "se": 0.2715,
-          "plain": "no clear difference (about 1.2 times, range 0.7 to 2.0, includes 1)"
+          "plain": "no clear difference (about 1.18 times, range 0.69 to 2.0, includes 1)"
         },
         {
           "name": "assets:3",
@@ -4855,7 +4212,7 @@
           "oddsHi": 2.324,
           "beta": 0.3451,
           "se": 0.2542,
-          "plain": "no clear difference (about 1.4 times, range 0.9 to 2.3, includes 1)"
+          "plain": "no clear difference (about 1.41 times, range 0.86 to 2.3, includes 1)"
         },
         {
           "name": "assets:4",
@@ -4867,7 +4224,7 @@
           "oddsHi": 2.7489,
           "beta": 0.5483,
           "se": 0.2361,
-          "plain": "higher odds: about 1.7 times (range 1.1 to 2.7)"
+          "plain": "higher odds: about 1.73 times (range 1.09 to 2.7)"
         },
         {
           "name": "assets:5",
@@ -4879,7 +4236,7 @@
           "oddsHi": 4.0417,
           "beta": 0.8589,
           "se": 0.2744,
-          "plain": "higher odds: about 2.4 times (range 1.4 to 4.0)"
+          "plain": "higher odds: about 2.4 times (range 1.38 to 4.0)"
         },
         {
           "name": "assets:6",
@@ -4891,17 +4248,17 @@
           "oddsHi": 3.9993,
           "beta": 0.9008,
           "se": 0.2476,
-          "plain": "higher odds: about 2.5 times (range 1.5 to 4.0)"
+          "plain": "higher odds: about 2.5 times (range 1.52 to 4.0)"
         },
         {
           "name": "assets:7",
           "block": "size",
           "label": "$5 million to $9.99 million",
           "reference": "$0 (code 0)",
-          "oddsRatio": 5.4138,
+          "oddsRatio": 5.4137,
           "oddsLo": 3.1895,
-          "oddsHi": 9.1893,
-          "beta": 1.689,
+          "oddsHi": 9.189,
+          "beta": 1.6889,
           "se": 0.2699,
           "plain": "higher odds: about 5.4 times (range 3.2 to 9.2)"
         },
@@ -4922,9 +4279,9 @@
           "block": "size",
           "label": "$50 million or more",
           "reference": "$0 (code 0)",
-          "oddsRatio": 18.5985,
-          "oddsLo": 11.6154,
-          "oddsHi": 29.7796,
+          "oddsRatio": 18.5988,
+          "oddsLo": 11.616,
+          "oddsHi": 29.7795,
           "beta": 2.9231,
           "se": 0.2402,
           "plain": "higher odds: about 19 times (range 12 to 30)"
@@ -4935,23 +4292,23 @@
           "label": "Ruled exempt before 1950",
           "reference": "1990s",
           "oddsRatio": 2.1086,
-          "oddsLo": 1.4559,
+          "oddsLo": 1.456,
           "oddsHi": 3.0538,
           "beta": 0.746,
           "se": 0.189,
-          "plain": "higher odds: about 2.1 times (range 1.5 to 3.1)"
+          "plain": "higher odds: about 2.1 times (range 1.46 to 3.1)"
         },
         {
           "name": "age:1950s",
           "block": "age",
-          "label": "1950s",
+          "label": "1950s, or no usable ruling date",
           "reference": "1990s",
-          "oddsRatio": 1.2526,
-          "oddsLo": 0.7408,
-          "oddsHi": 2.118,
-          "beta": 0.2252,
-          "se": 0.268,
-          "plain": "no clear difference (about 1.3 times, range 0.7 to 2.1, includes 1)"
+          "oddsRatio": 1.252,
+          "oddsLo": 0.7479,
+          "oddsHi": 2.096,
+          "beta": 0.2248,
+          "se": 0.2629,
+          "plain": "no clear difference (about 1.25 times, range 0.75 to 2.1, includes 1)"
         },
         {
           "name": "age:1960s",
@@ -4963,7 +4320,7 @@
           "oddsHi": 1.5355,
           "beta": -0.0037,
           "se": 0.2207,
-          "plain": "no clear difference (about 1.0 times, range 0.6 to 1.5, includes 1)"
+          "plain": "no clear difference (about 1.00 times, range 0.65 to 1.54, includes 1)"
         },
         {
           "name": "age:1970s",
@@ -4975,19 +4332,19 @@
           "oddsHi": 1.9834,
           "beta": 0.3196,
           "se": 0.1863,
-          "plain": "no clear difference (about 1.4 times, range 1.0 to 2.0, includes 1)"
+          "plain": "no clear difference (about 1.38 times, range 0.96 to 1.98, includes 1)"
         },
         {
           "name": "age:1980s",
           "block": "age",
           "label": "1980s",
           "reference": "1990s",
-          "oddsRatio": 1.3055,
+          "oddsRatio": 1.3056,
           "oddsLo": 0.9115,
           "oddsHi": 1.8699,
           "beta": 0.2666,
           "se": 0.1833,
-          "plain": "no clear difference (about 1.3 times, range 0.9 to 1.9, includes 1)"
+          "plain": "no clear difference (about 1.31 times, range 0.91 to 1.87, includes 1)"
         },
         {
           "name": "age:2000s",
@@ -4999,7 +4356,7 @@
           "oddsHi": 1.2807,
           "beta": -0.0863,
           "se": 0.1703,
-          "plain": "no clear difference (about 0.9 times, range 0.7 to 1.3, includes 1)"
+          "plain": "no clear difference (about 0.92 times, range 0.66 to 1.28, includes 1)"
         },
         {
           "name": "age:2010s",
@@ -5011,7 +4368,7 @@
           "oddsHi": 0.9013,
           "beta": -0.4445,
           "se": 0.1738,
-          "plain": "lower odds: about 1.6 times lower (range 1.1 to 2.2 times lower)"
+          "plain": "lower odds: about 1/1.56 of the odds (range 1/1.11 to 1/2.2)"
         },
         {
           "name": "age:2020s",
@@ -5023,19 +4380,7 @@
           "oddsHi": 0.3139,
           "beta": -1.6321,
           "se": 0.2416,
-          "plain": "lower odds: about 5.1 times lower (range 3.2 to 8.2 times lower)"
-        },
-        {
-          "name": "age:unknown",
-          "block": "age",
-          "label": "No usable ruling date",
-          "reference": "1990s",
-          "oddsRatio": 1.2414,
-          "oddsLo": 0.17,
-          "oddsHi": 9.0669,
-          "beta": 0.2162,
-          "se": 1.0145,
-          "plain": "no clear difference (about 1.2 times, range 0.2 to 9.1, includes 1)"
+          "plain": "lower odds: about 1/5.1 of the odds (range 1/3.2 to 1/8.2)"
         },
         {
           "name": "field:A",
@@ -5047,7 +4392,7 @@
           "oddsHi": 1.6172,
           "beta": -0.0234,
           "se": 0.2572,
-          "plain": "no clear difference (about 1.0 times, range 0.6 to 1.6, includes 1)"
+          "plain": "no clear difference (about 0.98 times, range 0.59 to 1.62, includes 1)"
         },
         {
           "name": "field:B",
@@ -5059,7 +4404,7 @@
           "oddsHi": 2.1421,
           "beta": 0.3657,
           "se": 0.2021,
-          "plain": "no clear difference (about 1.4 times, range 1.0 to 2.1, includes 1)"
+          "plain": "no clear difference (about 1.44 times, range 0.97 to 2.1, includes 1)"
         },
         {
           "name": "field:CD",
@@ -5071,7 +4416,7 @@
           "oddsHi": 1.3162,
           "beta": -0.4218,
           "se": 0.3554,
-          "plain": "no clear difference (about 0.7 times, range 0.3 to 1.3, includes 1)"
+          "plain": "no clear difference (about 0.66 times, range 0.33 to 1.32, includes 1)"
         },
         {
           "name": "field:E",
@@ -5095,19 +4440,19 @@
           "oddsHi": 2.1743,
           "beta": 0.1267,
           "se": 0.3316,
-          "plain": "no clear difference (about 1.1 times, range 0.6 to 2.2, includes 1)"
+          "plain": "no clear difference (about 1.14 times, range 0.59 to 2.2, includes 1)"
         },
         {
           "name": "field:IJ",
           "block": "field",
           "label": "Crime and legal, employment (I, J)",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 1.9699,
+          "oddsRatio": 1.97,
           "oddsLo": 1.0784,
           "oddsHi": 3.5987,
           "beta": 0.678,
           "se": 0.3074,
-          "plain": "higher odds: about 2.0 times (range 1.1 to 3.6)"
+          "plain": "higher odds: about 1.97 times (range 1.08 to 3.6)"
         },
         {
           "name": "field:KLM",
@@ -5119,19 +4464,19 @@
           "oddsHi": 1.2927,
           "beta": -0.3587,
           "se": 0.314,
-          "plain": "no clear difference (about 0.7 times, range 0.4 to 1.3, includes 1)"
+          "plain": "no clear difference (about 0.70 times, range 0.38 to 1.29, includes 1)"
         },
         {
           "name": "field:N",
           "block": "field",
           "label": "Recreation and sports (N)",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 1.4843,
+          "oddsRatio": 1.4842,
           "oddsLo": 0.8512,
           "oddsHi": 2.5881,
           "beta": 0.3949,
           "se": 0.2837,
-          "plain": "no clear difference (about 1.5 times, range 0.9 to 2.6, includes 1)"
+          "plain": "no clear difference (about 1.48 times, range 0.85 to 2.6, includes 1)"
         },
         {
           "name": "field:S",
@@ -5143,19 +4488,19 @@
           "oddsHi": 2.5771,
           "beta": 0.3465,
           "se": 0.3062,
-          "plain": "no clear difference (about 1.4 times, range 0.8 to 2.6, includes 1)"
+          "plain": "no clear difference (about 1.41 times, range 0.78 to 2.6, includes 1)"
         },
         {
           "name": "field:T",
           "block": "field",
           "label": "Philanthropy and grantmaking (T)",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 0.7065,
+          "oddsRatio": 0.7066,
           "oddsLo": 0.3764,
           "oddsHi": 1.3262,
-          "beta": -0.3474,
+          "beta": -0.3473,
           "se": 0.3213,
-          "plain": "no clear difference (about 0.7 times, range 0.4 to 1.3, includes 1)"
+          "plain": "no clear difference (about 0.71 times, range 0.38 to 1.33, includes 1)"
         },
         {
           "name": "field:X",
@@ -5167,7 +4512,7 @@
           "oddsHi": 1.304,
           "beta": -0.2659,
           "se": 0.2711,
-          "plain": "no clear difference (about 0.8 times, range 0.5 to 1.3, includes 1)"
+          "plain": "no clear difference (about 0.77 times, range 0.45 to 1.30, includes 1)"
         },
         {
           "name": "field:OTHER",
@@ -5179,7 +4524,7 @@
           "oddsHi": 1.3208,
           "beta": -0.3087,
           "se": 0.2995,
-          "plain": "no clear difference (about 0.7 times, range 0.4 to 1.3, includes 1)"
+          "plain": "no clear difference (about 0.73 times, range 0.41 to 1.32, includes 1)"
         },
         {
           "name": "field:NONE",
@@ -5188,10 +4533,10 @@
           "reference": "Youth development and human services (O, P)",
           "oddsRatio": 0.8292,
           "oddsLo": 0.5461,
-          "oddsHi": 1.2591,
+          "oddsHi": 1.259,
           "beta": -0.1873,
           "se": 0.2131,
-          "plain": "no clear difference (about 0.8 times, range 0.5 to 1.3, includes 1)"
+          "plain": "no clear difference (about 0.83 times, range 0.55 to 1.26, includes 1)"
         },
         {
           "name": "type:other",
@@ -5200,10 +4545,10 @@
           "reference": "501(c)(3)",
           "oddsRatio": 0.7283,
           "oddsLo": 0.53,
-          "oddsHi": 1.0009,
-          "beta": -0.317,
+          "oddsHi": 1.0008,
+          "beta": -0.3171,
           "se": 0.1622,
-          "plain": "no clear difference (about 0.7 times, range 0.5 to 1.0, includes 1)"
+          "plain": "no clear difference (about 0.73 times, range 0.53 to 1.00, includes 1)"
         },
         {
           "name": "filing:Small: files Form 990-N",
@@ -5215,19 +4560,19 @@
           "oddsHi": 1.0754,
           "beta": -0.3408,
           "se": 0.211,
-          "plain": "no clear difference (about 0.7 times, range 0.5 to 1.1, includes 1)"
+          "plain": "no clear difference (about 0.71 times, range 0.47 to 1.08, includes 1)"
         },
         {
           "name": "filing:Church, religious or government: not required to file",
           "block": "filing",
           "label": "Church, religious or government: not required to file",
           "reference": "Files a full return (990, 990-EZ, group)",
-          "oddsRatio": 1.1845,
+          "oddsRatio": 1.1844,
           "oddsLo": 0.7583,
-          "oddsHi": 1.8501,
+          "oddsHi": 1.85,
           "beta": 0.1693,
           "se": 0.2275,
-          "plain": "no clear difference (about 1.2 times, range 0.8 to 1.9, includes 1)"
+          "plain": "no clear difference (about 1.18 times, range 0.76 to 1.85, includes 1)"
         },
         {
           "name": "filing:Other: not required to file",
@@ -5235,11 +4580,11 @@
           "label": "Other: not required to file",
           "reference": "Files a full return (990, 990-EZ, group)",
           "oddsRatio": 0.4355,
-          "oddsLo": 0.2646,
-          "oddsHi": 0.7168,
-          "beta": -0.8312,
-          "se": 0.2542,
-          "plain": "lower odds: about 2.3 times lower (range 1.4 to 3.8 times lower)"
+          "oddsLo": 0.2647,
+          "oddsHi": 0.7166,
+          "beta": -0.8313,
+          "se": 0.2541,
+          "plain": "lower odds: about 1/2.3 of the odds (range 1/1.40 to 1/3.8)"
         }
       ]
     },
@@ -5253,18 +4598,19 @@
       "logLik": -2951.818,
       "nullLogLik": -3426.505,
       "excluded": [],
+      "omittedSmallTerms": 0,
       "terms": [
         {
           "name": "income:1-2",
           "block": "size",
-          "label": "$1 to $9,999 up to $24,999",
+          "label": "$1 to $24,999",
           "reference": "$0 (code 0)",
           "oddsRatio": 1.5603,
           "oddsLo": 0.8597,
-          "oddsHi": 2.8319,
+          "oddsHi": 2.832,
           "beta": 0.4449,
           "se": 0.3041,
-          "plain": "no clear difference (about 1.6 times, range 0.9 to 2.8, includes 1)"
+          "plain": "no clear difference (about 1.56 times, range 0.86 to 2.8, includes 1)"
         },
         {
           "name": "income:3",
@@ -5273,22 +4619,22 @@
           "reference": "$0 (code 0)",
           "oddsRatio": 1.2033,
           "oddsLo": 0.7242,
-          "oddsHi": 1.9992,
-          "beta": 0.1851,
+          "oddsHi": 1.9991,
+          "beta": 0.185,
           "se": 0.259,
-          "plain": "no clear difference (about 1.2 times, range 0.7 to 2.0, includes 1)"
+          "plain": "no clear difference (about 1.20 times, range 0.72 to 2.00, includes 1)"
         },
         {
           "name": "income:4",
           "block": "size",
           "label": "$100,000 to $499,999",
           "reference": "$0 (code 0)",
-          "oddsRatio": 1.3842,
+          "oddsRatio": 1.3841,
           "oddsLo": 0.8329,
-          "oddsHi": 2.3002,
+          "oddsHi": 2.3001,
           "beta": 0.3251,
           "se": 0.2591,
-          "plain": "no clear difference (about 1.4 times, range 0.8 to 2.3, includes 1)"
+          "plain": "no clear difference (about 1.38 times, range 0.83 to 2.3, includes 1)"
         },
         {
           "name": "income:5",
@@ -5297,32 +4643,32 @@
           "reference": "$0 (code 0)",
           "oddsRatio": 1.5788,
           "oddsLo": 0.8511,
-          "oddsHi": 2.9288,
+          "oddsHi": 2.9287,
           "beta": 0.4567,
           "se": 0.3153,
-          "plain": "no clear difference (about 1.6 times, range 0.9 to 2.9, includes 1)"
+          "plain": "no clear difference (about 1.58 times, range 0.85 to 2.9, includes 1)"
         },
         {
           "name": "income:6",
           "block": "size",
           "label": "$1 million to $4.99 million",
           "reference": "$0 (code 0)",
-          "oddsRatio": 2.4943,
-          "oddsLo": 1.4599,
-          "oddsHi": 4.2618,
+          "oddsRatio": 2.4942,
+          "oddsLo": 1.4598,
+          "oddsHi": 4.2616,
           "beta": 0.914,
           "se": 0.2733,
-          "plain": "higher odds: about 2.5 times (range 1.5 to 4.3)"
+          "plain": "higher odds: about 2.5 times (range 1.46 to 4.3)"
         },
         {
           "name": "income:7",
           "block": "size",
           "label": "$5 million to $9.99 million",
           "reference": "$0 (code 0)",
-          "oddsRatio": 4.7685,
-          "oddsLo": 2.621,
-          "oddsHi": 8.6755,
-          "beta": 1.562,
+          "oddsRatio": 4.7687,
+          "oddsLo": 2.6211,
+          "oddsHi": 8.6759,
+          "beta": 1.5621,
           "se": 0.3053,
           "plain": "higher odds: about 4.8 times (range 2.6 to 8.7)"
         },
@@ -5331,10 +4677,10 @@
           "block": "size",
           "label": "$10 million to $49.99 million",
           "reference": "$0 (code 0)",
-          "oddsRatio": 8.4788,
-          "oddsLo": 4.9818,
-          "oddsHi": 14.4307,
-          "beta": 2.1376,
+          "oddsRatio": 8.4781,
+          "oddsLo": 4.9815,
+          "oddsHi": 14.429,
+          "beta": 2.1375,
           "se": 0.2713,
           "plain": "higher odds: about 8.5 times (range 5.0 to 14)"
         },
@@ -5343,10 +4689,10 @@
           "block": "size",
           "label": "$50 million or more",
           "reference": "$0 (code 0)",
-          "oddsRatio": 21.9881,
-          "oddsLo": 12.8509,
-          "oddsHi": 37.6222,
-          "beta": 3.0905,
+          "oddsRatio": 21.9864,
+          "oddsLo": 12.8502,
+          "oddsHi": 37.6183,
+          "beta": 3.0904,
           "se": 0.274,
           "plain": "higher odds: about 22 times (range 13 to 38)"
         },
@@ -5357,34 +4703,34 @@
           "reference": "1990s",
           "oddsRatio": 1.9602,
           "oddsLo": 1.353,
-          "oddsHi": 2.84,
-          "beta": 0.6731,
+          "oddsHi": 2.8399,
+          "beta": 0.673,
           "se": 0.1891,
-          "plain": "higher odds: about 2.0 times (range 1.4 to 2.8)"
+          "plain": "higher odds: about 1.96 times (range 1.35 to 2.8)"
         },
         {
           "name": "age:1950s",
           "block": "age",
-          "label": "1950s",
+          "label": "1950s, or no usable ruling date",
           "reference": "1990s",
-          "oddsRatio": 1.1775,
-          "oddsLo": 0.6948,
-          "oddsHi": 1.9956,
-          "beta": 0.1634,
-          "se": 0.2692,
-          "plain": "no clear difference (about 1.2 times, range 0.7 to 2.0, includes 1)"
+          "oddsRatio": 1.1792,
+          "oddsLo": 0.7028,
+          "oddsHi": 1.9784,
+          "beta": 0.1648,
+          "se": 0.264,
+          "plain": "no clear difference (about 1.18 times, range 0.70 to 1.98, includes 1)"
         },
         {
           "name": "age:1960s",
           "block": "age",
           "label": "1960s",
           "reference": "1990s",
-          "oddsRatio": 0.9651,
+          "oddsRatio": 0.965,
           "oddsLo": 0.6258,
           "oddsHi": 1.4883,
           "beta": -0.0356,
           "se": 0.221,
-          "plain": "no clear difference (about 1.0 times, range 0.6 to 1.5, includes 1)"
+          "plain": "no clear difference (about 0.97 times, range 0.63 to 1.49, includes 1)"
         },
         {
           "name": "age:1970s",
@@ -5394,9 +4740,9 @@
           "oddsRatio": 1.3043,
           "oddsLo": 0.9041,
           "oddsHi": 1.8816,
-          "beta": 0.2657,
+          "beta": 0.2656,
           "se": 0.187,
-          "plain": "no clear difference (about 1.3 times, range 0.9 to 1.9, includes 1)"
+          "plain": "no clear difference (about 1.30 times, range 0.90 to 1.88, includes 1)"
         },
         {
           "name": "age:1980s",
@@ -5404,11 +4750,11 @@
           "label": "1980s",
           "reference": "1990s",
           "oddsRatio": 1.2961,
-          "oddsLo": 0.9046,
-          "oddsHi": 1.8572,
+          "oddsLo": 0.9045,
+          "oddsHi": 1.8571,
           "beta": 0.2594,
           "se": 0.1835,
-          "plain": "no clear difference (about 1.3 times, range 0.9 to 1.9, includes 1)"
+          "plain": "no clear difference (about 1.30 times, range 0.90 to 1.86, includes 1)"
         },
         {
           "name": "age:2000s",
@@ -5416,11 +4762,11 @@
           "label": "2000s",
           "reference": "1990s",
           "oddsRatio": 0.9068,
-          "oddsLo": 0.6491,
+          "oddsLo": 0.6492,
           "oddsHi": 1.2668,
           "beta": -0.0978,
           "se": 0.1706,
-          "plain": "no clear difference (about 0.9 times, range 0.6 to 1.3, includes 1)"
+          "plain": "no clear difference (about 0.91 times, range 0.65 to 1.27, includes 1)"
         },
         {
           "name": "age:2010s",
@@ -5432,7 +4778,7 @@
           "oddsHi": 0.8535,
           "beta": -0.4974,
           "se": 0.173,
-          "plain": "lower odds: about 1.6 times lower (range 1.2 to 2.3 times lower)"
+          "plain": "lower odds: about 1/1.64 of the odds (range 1/1.17 to 1/2.3)"
         },
         {
           "name": "age:2020s",
@@ -5444,19 +4790,7 @@
           "oddsHi": 0.2981,
           "beta": -1.6812,
           "se": 0.2403,
-          "plain": "lower odds: about 5.4 times lower (range 3.4 to 8.6 times lower)"
-        },
-        {
-          "name": "age:unknown",
-          "block": "age",
-          "label": "No usable ruling date",
-          "reference": "1990s",
-          "oddsRatio": 1.2117,
-          "oddsLo": 0.1657,
-          "oddsHi": 8.8611,
-          "beta": 0.192,
-          "se": 1.0152,
-          "plain": "no clear difference (about 1.2 times, range 0.2 to 8.9, includes 1)"
+          "plain": "lower odds: about 1/5.4 of the odds (range 1/3.4 to 1/8.6)"
         },
         {
           "name": "field:A",
@@ -5468,7 +4802,7 @@
           "oddsHi": 1.8286,
           "beta": 0.0979,
           "se": 0.258,
-          "plain": "no clear difference (about 1.1 times, range 0.7 to 1.8, includes 1)"
+          "plain": "no clear difference (about 1.10 times, range 0.67 to 1.83, includes 1)"
         },
         {
           "name": "field:B",
@@ -5480,31 +4814,31 @@
           "oddsHi": 2.2441,
           "beta": 0.4113,
           "se": 0.2026,
-          "plain": "higher odds: about 1.5 times (range 1.0 to 2.2)"
+          "plain": "higher odds: about 1.51 times (range 1.01 to 2.2)"
         },
         {
           "name": "field:CD",
           "block": "field",
           "label": "Environment and animals (C, D)",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 0.7308,
+          "oddsRatio": 0.7307,
           "oddsLo": 0.3639,
           "oddsHi": 1.4675,
           "beta": -0.3137,
           "se": 0.3558,
-          "plain": "no clear difference (about 0.7 times, range 0.4 to 1.5, includes 1)"
+          "plain": "no clear difference (about 0.73 times, range 0.36 to 1.47, includes 1)"
         },
         {
           "name": "field:E",
           "block": "field",
           "label": "Health care (E)",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 3.022,
-          "oddsLo": 1.9748,
+          "oddsRatio": 3.0219,
+          "oddsLo": 1.9747,
           "oddsHi": 4.6245,
           "beta": 1.1059,
           "se": 0.2171,
-          "plain": "higher odds: about 3.0 times (range 2.0 to 4.6)"
+          "plain": "higher odds: about 3.0 times (range 1.97 to 4.6)"
         },
         {
           "name": "field:FGH",
@@ -5513,22 +4847,22 @@
           "reference": "Youth development and human services (O, P)",
           "oddsRatio": 1.1053,
           "oddsLo": 0.5763,
-          "oddsHi": 2.1199,
+          "oddsHi": 2.1198,
           "beta": 0.1001,
           "se": 0.3323,
-          "plain": "no clear difference (about 1.1 times, range 0.6 to 2.1, includes 1)"
+          "plain": "no clear difference (about 1.11 times, range 0.58 to 2.1, includes 1)"
         },
         {
           "name": "field:IJ",
           "block": "field",
           "label": "Crime and legal, employment (I, J)",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 1.9548,
+          "oddsRatio": 1.9547,
           "oddsLo": 1.069,
-          "oddsHi": 3.5744,
-          "beta": 0.6703,
+          "oddsHi": 3.5743,
+          "beta": 0.6702,
           "se": 0.3079,
-          "plain": "higher odds: about 2.0 times (range 1.1 to 3.6)"
+          "plain": "higher odds: about 1.95 times (range 1.07 to 3.6)"
         },
         {
           "name": "field:KLM",
@@ -5536,11 +4870,11 @@
           "label": "Food, housing, public safety and disaster relief (K, L, M)",
           "reference": "Youth development and human services (O, P)",
           "oddsRatio": 0.9111,
-          "oddsLo": 0.4926,
-          "oddsHi": 1.685,
+          "oddsLo": 0.4927,
+          "oddsHi": 1.6851,
           "beta": -0.0931,
           "se": 0.3137,
-          "plain": "no clear difference (about 0.9 times, range 0.5 to 1.7, includes 1)"
+          "plain": "no clear difference (about 0.91 times, range 0.49 to 1.69, includes 1)"
         },
         {
           "name": "field:N",
@@ -5552,7 +4886,7 @@
           "oddsHi": 2.691,
           "beta": 0.4331,
           "se": 0.2841,
-          "plain": "no clear difference (about 1.5 times, range 0.9 to 2.7, includes 1)"
+          "plain": "no clear difference (about 1.54 times, range 0.88 to 2.7, includes 1)"
         },
         {
           "name": "field:S",
@@ -5561,70 +4895,70 @@
           "reference": "Youth development and human services (O, P)",
           "oddsRatio": 1.6374,
           "oddsLo": 0.8987,
-          "oddsHi": 2.9835,
+          "oddsHi": 2.9834,
           "beta": 0.4931,
           "se": 0.3061,
-          "plain": "no clear difference (about 1.6 times, range 0.9 to 3.0, includes 1)"
+          "plain": "no clear difference (about 1.64 times, range 0.90 to 3.0, includes 1)"
         },
         {
           "name": "field:T",
           "block": "field",
           "label": "Philanthropy and grantmaking (T)",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 0.7668,
+          "oddsRatio": 0.7667,
           "oddsLo": 0.4083,
-          "oddsHi": 1.4398,
-          "beta": -0.2656,
+          "oddsHi": 1.4396,
+          "beta": -0.2657,
           "se": 0.3215,
-          "plain": "no clear difference (about 0.8 times, range 0.4 to 1.4, includes 1)"
+          "plain": "no clear difference (about 0.77 times, range 0.41 to 1.44, includes 1)"
         },
         {
           "name": "field:X",
           "block": "field",
           "label": "Religion-related (X)",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 0.8276,
+          "oddsRatio": 0.8275,
           "oddsLo": 0.4838,
-          "oddsHi": 1.4157,
+          "oddsHi": 1.4156,
           "beta": -0.1893,
           "se": 0.2739,
-          "plain": "no clear difference (about 0.8 times, range 0.5 to 1.4, includes 1)"
+          "plain": "no clear difference (about 0.83 times, range 0.48 to 1.42, includes 1)"
         },
         {
           "name": "field:OTHER",
           "block": "field",
           "label": "Other letters (Q, R, U, V, W, Y, Z)",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 0.7765,
+          "oddsRatio": 0.7766,
           "oddsLo": 0.4314,
           "oddsHi": 1.398,
-          "beta": -0.2529,
+          "beta": -0.2528,
           "se": 0.3,
-          "plain": "no clear difference (about 0.8 times, range 0.4 to 1.4, includes 1)"
+          "plain": "no clear difference (about 0.78 times, range 0.43 to 1.40, includes 1)"
         },
         {
           "name": "field:NONE",
           "block": "field",
           "label": "No NTEE code in the IRS file",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 0.8988,
+          "oddsRatio": 0.8989,
           "oddsLo": 0.5908,
           "oddsHi": 1.3675,
-          "beta": -0.1067,
+          "beta": -0.1066,
           "se": 0.2141,
-          "plain": "no clear difference (about 0.9 times, range 0.6 to 1.4, includes 1)"
+          "plain": "no clear difference (about 0.90 times, range 0.59 to 1.37, includes 1)"
         },
         {
           "name": "type:other",
           "block": "type",
           "label": "Not a 501(c)(3)",
           "reference": "501(c)(3)",
-          "oddsRatio": 0.7556,
-          "oddsLo": 0.5494,
-          "oddsHi": 1.0393,
-          "beta": -0.2802,
+          "oddsRatio": 0.7557,
+          "oddsLo": 0.5495,
+          "oddsHi": 1.0394,
+          "beta": -0.2801,
           "se": 0.1626,
-          "plain": "no clear difference (about 0.8 times, range 0.5 to 1.0, includes 1)"
+          "plain": "no clear difference (about 0.76 times, range 0.55 to 1.04, includes 1)"
         },
         {
           "name": "filing:Small: files Form 990-N",
@@ -5636,7 +4970,7 @@
           "oddsHi": 1.0226,
           "beta": -0.4658,
           "se": 0.2491,
-          "plain": "no clear difference (about 0.6 times, range 0.4 to 1.0, includes 1)"
+          "plain": "no clear difference (about 0.63 times, range 0.39 to 1.02, includes 1)"
         },
         {
           "name": "filing:Church, religious or government: not required to file",
@@ -5644,23 +4978,23 @@
           "label": "Church, religious or government: not required to file",
           "reference": "Files a full return (990, 990-EZ, group)",
           "oddsRatio": 1.0668,
-          "oddsLo": 0.6468,
+          "oddsLo": 0.6469,
           "oddsHi": 1.7595,
           "beta": 0.0647,
           "se": 0.2553,
-          "plain": "no clear difference (about 1.1 times, range 0.6 to 1.8, includes 1)"
+          "plain": "no clear difference (about 1.07 times, range 0.65 to 1.76, includes 1)"
         },
         {
           "name": "filing:Other: not required to file",
           "block": "filing",
           "label": "Other: not required to file",
           "reference": "Files a full return (990, 990-EZ, group)",
-          "oddsRatio": 0.5068,
-          "oddsLo": 0.3037,
+          "oddsRatio": 0.5069,
+          "oddsLo": 0.3039,
           "oddsHi": 0.8456,
-          "beta": -0.6797,
-          "se": 0.2612,
-          "plain": "lower odds: about 2.0 times lower (range 1.2 to 3.3 times lower)"
+          "beta": -0.6795,
+          "se": 0.2611,
+          "plain": "lower odds: about 1/1.97 of the odds (range 1/1.18 to 1/3.3)"
         },
         {
           "name": "moved:yes",
@@ -5672,7 +5006,7 @@
           "oddsHi": 1.4174,
           "beta": -0.0714,
           "se": 0.2144,
-          "plain": "no clear difference (about 0.9 times, range 0.6 to 1.4, includes 1)"
+          "plain": "no clear difference (about 0.93 times, range 0.61 to 1.42, includes 1)"
         }
       ]
     },
@@ -5686,18 +5020,19 @@
       "logLik": -2941.164,
       "nullLogLik": -3429.554,
       "excluded": [],
+      "omittedSmallTerms": 0,
       "terms": [
         {
           "name": "income:1-2",
           "block": "size",
-          "label": "$1 to $9,999 up to $24,999",
+          "label": "$1 to $24,999",
           "reference": "$0 (code 0)",
           "oddsRatio": 1.419,
           "oddsLo": 0.7811,
           "oddsHi": 2.5777,
           "beta": 0.3499,
           "se": 0.3046,
-          "plain": "no clear difference (about 1.4 times, range 0.8 to 2.6, includes 1)"
+          "plain": "no clear difference (about 1.42 times, range 0.78 to 2.6, includes 1)"
         },
         {
           "name": "income:3",
@@ -5709,7 +5044,7 @@
           "oddsHi": 1.949,
           "beta": 0.1585,
           "se": 0.2596,
-          "plain": "no clear difference (about 1.2 times, range 0.7 to 1.9, includes 1)"
+          "plain": "no clear difference (about 1.17 times, range 0.70 to 1.95, includes 1)"
         },
         {
           "name": "income:4",
@@ -5721,7 +5056,7 @@
           "oddsHi": 2.168,
           "beta": 0.2591,
           "se": 0.2626,
-          "plain": "no clear difference (about 1.3 times, range 0.8 to 2.2, includes 1)"
+          "plain": "no clear difference (about 1.30 times, range 0.77 to 2.2, includes 1)"
         },
         {
           "name": "income:5",
@@ -5729,32 +5064,32 @@
           "label": "$500,000 to $999,999",
           "reference": "$0 (code 0)",
           "oddsRatio": 1.4099,
-          "oddsLo": 0.7552,
-          "oddsHi": 2.632,
+          "oddsLo": 0.7553,
+          "oddsHi": 2.6321,
           "beta": 0.3435,
           "se": 0.3185,
-          "plain": "no clear difference (about 1.4 times, range 0.8 to 2.6, includes 1)"
+          "plain": "no clear difference (about 1.41 times, range 0.76 to 2.6, includes 1)"
         },
         {
           "name": "income:6",
           "block": "size",
           "label": "$1 million to $4.99 million",
           "reference": "$0 (code 0)",
-          "oddsRatio": 2.1873,
-          "oddsLo": 1.2712,
+          "oddsRatio": 2.1874,
+          "oddsLo": 1.2713,
           "oddsHi": 3.7636,
           "beta": 0.7827,
           "se": 0.2769,
-          "plain": "higher odds: about 2.2 times (range 1.3 to 3.8)"
+          "plain": "higher odds: about 2.2 times (range 1.27 to 3.8)"
         },
         {
           "name": "income:7",
           "block": "size",
           "label": "$5 million to $9.99 million",
           "reference": "$0 (code 0)",
-          "oddsRatio": 4.1537,
-          "oddsLo": 2.2673,
-          "oddsHi": 7.6096,
+          "oddsRatio": 4.1536,
+          "oddsLo": 2.2672,
+          "oddsHi": 7.6094,
           "beta": 1.424,
           "se": 0.3089,
           "plain": "higher odds: about 4.2 times (range 2.3 to 7.6)"
@@ -5764,10 +5099,10 @@
           "block": "size",
           "label": "$10 million to $49.99 million",
           "reference": "$0 (code 0)",
-          "oddsRatio": 7.2112,
-          "oddsLo": 4.2015,
-          "oddsHi": 12.3766,
-          "beta": 1.9756,
+          "oddsRatio": 7.2117,
+          "oddsLo": 4.2021,
+          "oddsHi": 12.3767,
+          "beta": 1.9757,
           "se": 0.2756,
           "plain": "higher odds: about 7.2 times (range 4.2 to 12)"
         },
@@ -5776,10 +5111,10 @@
           "block": "size",
           "label": "$50 million or more",
           "reference": "$0 (code 0)",
-          "oddsRatio": 17.8609,
-          "oddsLo": 10.3356,
-          "oddsHi": 30.8654,
-          "beta": 2.8826,
+          "oddsRatio": 17.8623,
+          "oddsLo": 10.3371,
+          "oddsHi": 30.8656,
+          "beta": 2.8827,
           "se": 0.2791,
           "plain": "higher odds: about 18 times (range 10 to 31)"
         },
@@ -5793,19 +5128,19 @@
           "oddsHi": 3.6552,
           "beta": 0.9168,
           "se": 0.1935,
-          "plain": "higher odds: about 2.5 times (range 1.7 to 3.7)"
+          "plain": "higher odds: about 2.5 times (range 1.71 to 3.7)"
         },
         {
           "name": "age:1950s",
           "block": "age",
-          "label": "1950s",
+          "label": "1950s, or no usable ruling date",
           "reference": "1990s",
-          "oddsRatio": 1.3047,
-          "oddsLo": 0.769,
-          "oddsHi": 2.2137,
-          "beta": 0.266,
-          "se": 0.2697,
-          "plain": "no clear difference (about 1.3 times, range 0.8 to 2.2, includes 1)"
+          "oddsRatio": 1.3035,
+          "oddsLo": 0.7762,
+          "oddsHi": 2.189,
+          "beta": 0.265,
+          "se": 0.2645,
+          "plain": "no clear difference (about 1.30 times, range 0.78 to 2.2, includes 1)"
         },
         {
           "name": "age:1960s",
@@ -5813,11 +5148,11 @@
           "label": "1960s",
           "reference": "1990s",
           "oddsRatio": 1.0957,
-          "oddsLo": 0.7092,
+          "oddsLo": 0.7093,
           "oddsHi": 1.6927,
           "beta": 0.0914,
           "se": 0.2219,
-          "plain": "no clear difference (about 1.1 times, range 0.7 to 1.7, includes 1)"
+          "plain": "no clear difference (about 1.10 times, range 0.71 to 1.69, includes 1)"
         },
         {
           "name": "age:1970s",
@@ -5829,7 +5164,7 @@
           "oddsHi": 1.9525,
           "beta": 0.303,
           "se": 0.1868,
-          "plain": "no clear difference (about 1.4 times, range 0.9 to 2.0, includes 1)"
+          "plain": "no clear difference (about 1.35 times, range 0.94 to 1.95, includes 1)"
         },
         {
           "name": "age:1980s",
@@ -5841,19 +5176,19 @@
           "oddsHi": 1.8469,
           "beta": 0.2539,
           "se": 0.1835,
-          "plain": "no clear difference (about 1.3 times, range 0.9 to 1.8, includes 1)"
+          "plain": "no clear difference (about 1.29 times, range 0.90 to 1.85, includes 1)"
         },
         {
           "name": "age:2000s",
           "block": "age",
           "label": "2000s",
           "reference": "1990s",
-          "oddsRatio": 0.922,
+          "oddsRatio": 0.9219,
           "oddsLo": 0.6597,
           "oddsHi": 1.2885,
           "beta": -0.0813,
           "se": 0.1708,
-          "plain": "no clear difference (about 0.9 times, range 0.7 to 1.3, includes 1)"
+          "plain": "no clear difference (about 0.92 times, range 0.66 to 1.29, includes 1)"
         },
         {
           "name": "age:2010s",
@@ -5865,7 +5200,7 @@
           "oddsHi": 0.826,
           "beta": -0.5316,
           "se": 0.1737,
-          "plain": "lower odds: about 1.7 times lower (range 1.2 to 2.4 times lower)"
+          "plain": "lower odds: about 1/1.70 of the odds (range 1/1.21 to 1/2.4)"
         },
         {
           "name": "age:2020s",
@@ -5877,19 +5212,7 @@
           "oddsHi": 0.2707,
           "beta": -1.7801,
           "se": 0.2416,
-          "plain": "lower odds: about 5.9 times lower (range 3.7 to 9.5 times lower)"
-        },
-        {
-          "name": "age:unknown",
-          "block": "age",
-          "label": "No usable ruling date",
-          "reference": "1990s",
-          "oddsRatio": 1.2811,
-          "oddsLo": 0.1752,
-          "oddsHi": 9.3671,
-          "beta": 0.2477,
-          "se": 1.0151,
-          "plain": "no clear difference (about 1.3 times, range 0.2 to 9.4, includes 1)"
+          "plain": "lower odds: about 1/5.9 of the odds (range 1/3.7 to 1/9.5)"
         },
         {
           "name": "field:A",
@@ -5898,10 +5221,10 @@
           "reference": "Youth development and human services (O, P)",
           "oddsRatio": 1.083,
           "oddsLo": 0.6531,
-          "oddsHi": 1.7957,
+          "oddsHi": 1.7958,
           "beta": 0.0797,
           "se": 0.258,
-          "plain": "no clear difference (about 1.1 times, range 0.7 to 1.8, includes 1)"
+          "plain": "no clear difference (about 1.08 times, range 0.65 to 1.80, includes 1)"
         },
         {
           "name": "field:B",
@@ -5913,7 +5236,7 @@
           "oddsHi": 2.2976,
           "beta": 0.4351,
           "se": 0.2024,
-          "plain": "higher odds: about 1.5 times (range 1.0 to 2.3)"
+          "plain": "higher odds: about 1.55 times (range 1.04 to 2.3)"
         },
         {
           "name": "field:CD",
@@ -5925,7 +5248,7 @@
           "oddsHi": 1.4655,
           "beta": -0.3151,
           "se": 0.3558,
-          "plain": "no clear difference (about 0.7 times, range 0.4 to 1.5, includes 1)"
+          "plain": "no clear difference (about 0.73 times, range 0.36 to 1.47, includes 1)"
         },
         {
           "name": "field:E",
@@ -5933,7 +5256,7 @@
           "label": "Health care (E)",
           "reference": "Youth development and human services (O, P)",
           "oddsRatio": 3.0782,
-          "oddsLo": 2.0113,
+          "oddsLo": 2.0114,
           "oddsHi": 4.7108,
           "beta": 1.1243,
           "se": 0.2171,
@@ -5944,24 +5267,24 @@
           "block": "field",
           "label": "Mental health, health groups, medical research (F, G, H)",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 1.1126,
-          "oddsLo": 0.5802,
-          "oddsHi": 2.1335,
-          "beta": 0.1067,
+          "oddsRatio": 1.1127,
+          "oddsLo": 0.5803,
+          "oddsHi": 2.1336,
+          "beta": 0.1068,
           "se": 0.3322,
-          "plain": "no clear difference (about 1.1 times, range 0.6 to 2.1, includes 1)"
+          "plain": "no clear difference (about 1.11 times, range 0.58 to 2.1, includes 1)"
         },
         {
           "name": "field:IJ",
           "block": "field",
           "label": "Crime and legal, employment (I, J)",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 2.0253,
+          "oddsRatio": 2.0254,
           "oddsLo": 1.1072,
-          "oddsHi": 3.7048,
-          "beta": 0.7057,
+          "oddsHi": 3.7049,
+          "beta": 0.7058,
           "se": 0.3081,
-          "plain": "higher odds: about 2.0 times (range 1.1 to 3.7)"
+          "plain": "higher odds: about 2.0 times (range 1.11 to 3.7)"
         },
         {
           "name": "field:KLM",
@@ -5970,10 +5293,10 @@
           "reference": "Youth development and human services (O, P)",
           "oddsRatio": 0.9399,
           "oddsLo": 0.5083,
-          "oddsHi": 1.7383,
-          "beta": -0.0619,
+          "oddsHi": 1.7382,
+          "beta": -0.062,
           "se": 0.3137,
-          "plain": "no clear difference (about 0.9 times, range 0.5 to 1.7, includes 1)"
+          "plain": "no clear difference (about 0.94 times, range 0.51 to 1.74, includes 1)"
         },
         {
           "name": "field:N",
@@ -5985,31 +5308,31 @@
           "oddsHi": 2.6832,
           "beta": 0.4301,
           "se": 0.2842,
-          "plain": "no clear difference (about 1.5 times, range 0.9 to 2.7, includes 1)"
+          "plain": "no clear difference (about 1.54 times, range 0.88 to 2.7, includes 1)"
         },
         {
           "name": "field:S",
           "block": "field",
           "label": "Community improvement (S)",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 1.6297,
+          "oddsRatio": 1.6298,
           "oddsLo": 0.8942,
-          "oddsHi": 2.9704,
+          "oddsHi": 2.9705,
           "beta": 0.4884,
           "se": 0.3063,
-          "plain": "no clear difference (about 1.6 times, range 0.9 to 3.0, includes 1)"
+          "plain": "no clear difference (about 1.63 times, range 0.89 to 3.0, includes 1)"
         },
         {
           "name": "field:T",
           "block": "field",
           "label": "Philanthropy and grantmaking (T)",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 0.8119,
+          "oddsRatio": 0.812,
           "oddsLo": 0.4339,
           "oddsHi": 1.5193,
-          "beta": -0.2084,
+          "beta": -0.2083,
           "se": 0.3197,
-          "plain": "no clear difference (about 0.8 times, range 0.4 to 1.5, includes 1)"
+          "plain": "no clear difference (about 0.81 times, range 0.43 to 1.52, includes 1)"
         },
         {
           "name": "field:X",
@@ -6017,11 +5340,11 @@
           "label": "Religion-related (X)",
           "reference": "Youth development and human services (O, P)",
           "oddsRatio": 0.8991,
-          "oddsLo": 0.5275,
+          "oddsLo": 0.5276,
           "oddsHi": 1.5323,
-          "beta": -0.1064,
+          "beta": -0.1063,
           "se": 0.272,
-          "plain": "no clear difference (about 0.9 times, range 0.5 to 1.5, includes 1)"
+          "plain": "no clear difference (about 0.90 times, range 0.53 to 1.53, includes 1)"
         },
         {
           "name": "field:OTHER",
@@ -6029,11 +5352,11 @@
           "label": "Other letters (Q, R, U, V, W, Y, Z)",
           "reference": "Youth development and human services (O, P)",
           "oddsRatio": 0.7931,
-          "oddsLo": 0.4407,
-          "oddsHi": 1.4274,
-          "beta": -0.2318,
+          "oddsLo": 0.4406,
+          "oddsHi": 1.4273,
+          "beta": -0.2319,
           "se": 0.2998,
-          "plain": "no clear difference (about 0.8 times, range 0.4 to 1.4, includes 1)"
+          "plain": "no clear difference (about 0.79 times, range 0.44 to 1.43, includes 1)"
         },
         {
           "name": "field:NONE",
@@ -6042,10 +5365,10 @@
           "reference": "Youth development and human services (O, P)",
           "oddsRatio": 1.0372,
           "oddsLo": 0.6807,
-          "oddsHi": 1.5805,
+          "oddsHi": 1.5804,
           "beta": 0.0365,
           "se": 0.2149,
-          "plain": "no clear difference (about 1.0 times, range 0.7 to 1.6, includes 1)"
+          "plain": "no clear difference (about 1.04 times, range 0.68 to 1.58, includes 1)"
         },
         {
           "name": "type:other",
@@ -6053,11 +5376,11 @@
           "label": "Not a 501(c)(3)",
           "reference": "501(c)(3)",
           "oddsRatio": 0.8032,
-          "oddsLo": 0.5827,
-          "oddsHi": 1.1071,
-          "beta": -0.2191,
+          "oddsLo": 0.5828,
+          "oddsHi": 1.1069,
+          "beta": -0.2192,
           "se": 0.1637,
-          "plain": "no clear difference (about 0.8 times, range 0.6 to 1.1, includes 1)"
+          "plain": "no clear difference (about 0.80 times, range 0.58 to 1.11, includes 1)"
         },
         {
           "name": "filing:Small: files Form 990-N",
@@ -6069,7 +5392,7 @@
           "oddsHi": 1.0808,
           "beta": -0.4163,
           "se": 0.252,
-          "plain": "no clear difference (about 0.7 times, range 0.4 to 1.1, includes 1)"
+          "plain": "no clear difference (about 0.66 times, range 0.40 to 1.08, includes 1)"
         },
         {
           "name": "filing:Church, religious or government: not required to file",
@@ -6077,11 +5400,11 @@
           "label": "Church, religious or government: not required to file",
           "reference": "Files a full return (990, 990-EZ, group)",
           "oddsRatio": 0.91,
-          "oddsLo": 0.5454,
-          "oddsHi": 1.5184,
-          "beta": -0.0943,
+          "oddsLo": 0.5453,
+          "oddsHi": 1.5183,
+          "beta": -0.0944,
           "se": 0.2612,
-          "plain": "no clear difference (about 0.9 times, range 0.5 to 1.5, includes 1)"
+          "plain": "no clear difference (about 0.91 times, range 0.55 to 1.52, includes 1)"
         },
         {
           "name": "filing:Other: not required to file",
@@ -6089,11 +5412,11 @@
           "label": "Other: not required to file",
           "reference": "Files a full return (990, 990-EZ, group)",
           "oddsRatio": 0.485,
-          "oddsLo": 0.2916,
-          "oddsHi": 0.8068,
-          "beta": -0.7235,
-          "se": 0.2596,
-          "plain": "lower odds: about 2.1 times lower (range 1.2 to 3.4 times lower)"
+          "oddsLo": 0.2917,
+          "oddsHi": 0.8064,
+          "beta": -0.7237,
+          "se": 0.2594,
+          "plain": "lower odds: about 1/2.1 of the odds (range 1/1.24 to 1/3.4)"
         },
         {
           "name": "dup:yes",
@@ -6105,7 +5428,7 @@
           "oddsHi": 0.5472,
           "beta": -1.0463,
           "se": 0.2262,
-          "plain": "lower odds: about 2.8 times lower (range 1.8 to 4.4 times lower)"
+          "plain": "lower odds: about 1/2.8 of the odds (range 1/1.83 to 1/4.4)"
         }
       ]
     },
@@ -6116,91 +5439,92 @@
       "events": 758,
       "converged": true,
       "iterations": 12,
-      "logLik": -4314.702,
+      "logLik": -4314.836,
       "nullLogLik": -5002.137,
       "excluded": [],
+      "omittedSmallTerms": 0,
       "terms": [
         {
           "name": "income:1-2",
           "block": "size",
-          "label": "$1 to $9,999 up to $24,999",
+          "label": "$1 to $24,999",
           "reference": "$0 (code 0)",
-          "oddsRatio": 2.2382,
-          "oddsLo": 1.4723,
-          "oddsHi": 3.4027,
-          "beta": 0.8057,
+          "oddsRatio": 2.2373,
+          "oddsLo": 1.4717,
+          "oddsHi": 3.4012,
+          "beta": 0.8053,
           "se": 0.2137,
-          "plain": "higher odds: about 2.2 times (range 1.5 to 3.4)"
+          "plain": "higher odds: about 2.2 times (range 1.47 to 3.4)"
         },
         {
           "name": "income:3",
           "block": "size",
           "label": "$25,000 to $99,999",
           "reference": "$0 (code 0)",
-          "oddsRatio": 1.4605,
-          "oddsLo": 0.9858,
-          "oddsHi": 2.1639,
-          "beta": 0.3788,
+          "oddsRatio": 1.4607,
+          "oddsLo": 0.9859,
+          "oddsHi": 2.164,
+          "beta": 0.3789,
           "se": 0.2006,
-          "plain": "no clear difference (about 1.5 times, range 1.0 to 2.2, includes 1)"
+          "plain": "no clear difference (about 1.46 times, range 0.99 to 2.2, includes 1)"
         },
         {
           "name": "income:4",
           "block": "size",
           "label": "$100,000 to $499,999",
           "reference": "$0 (code 0)",
-          "oddsRatio": 1.7007,
-          "oddsLo": 1.1463,
-          "oddsHi": 2.5231,
-          "beta": 0.531,
-          "se": 0.2013,
-          "plain": "higher odds: about 1.7 times (range 1.1 to 2.5)"
+          "oddsRatio": 1.701,
+          "oddsLo": 1.1466,
+          "oddsHi": 2.5235,
+          "beta": 0.5312,
+          "se": 0.2012,
+          "plain": "higher odds: about 1.70 times (range 1.15 to 2.5)"
         },
         {
           "name": "income:5",
           "block": "size",
           "label": "$500,000 to $999,999",
           "reference": "$0 (code 0)",
-          "oddsRatio": 2.5275,
-          "oddsLo": 1.6075,
-          "oddsHi": 3.9739,
-          "beta": 0.9272,
+          "oddsRatio": 2.5284,
+          "oddsLo": 1.6082,
+          "oddsHi": 3.9751,
+          "beta": 0.9276,
           "se": 0.2309,
-          "plain": "higher odds: about 2.5 times (range 1.6 to 4.0)"
+          "plain": "higher odds: about 2.5 times (range 1.61 to 4.0)"
         },
         {
           "name": "income:6",
           "block": "size",
           "label": "$1 million to $4.99 million",
           "reference": "$0 (code 0)",
-          "oddsRatio": 3.0031,
-          "oddsLo": 1.9795,
-          "oddsHi": 4.5559,
-          "beta": 1.0996,
+          "oddsRatio": 3.0045,
+          "oddsLo": 1.9806,
+          "oddsHi": 4.5578,
+          "beta": 1.1001,
           "se": 0.2126,
-          "plain": "higher odds: about 3.0 times (range 2.0 to 4.6)"
+          "plain": "higher odds: about 3.0 times (range 1.98 to 4.6)"
         },
         {
           "name": "income:7",
           "block": "size",
           "label": "$5 million to $9.99 million",
           "reference": "$0 (code 0)",
-          "oddsRatio": 5.9288,
-          "oddsLo": 3.7176,
-          "oddsHi": 9.4551,
-          "beta": 1.7798,
+          "oddsRatio": 5.9244,
+          "oddsLo": 3.7152,
+          "oddsHi": 9.4474,
+          "beta": 1.7791,
           "se": 0.2381,
-          "plain": "higher odds: about 5.9 times (range 3.7 to 9.5)"
+          "plain": "higher odds: about 5.9 times (range 3.7 to 9.4)"
         },
         {
           "name": "income:8",
           "block": "size",
           "label": "$10 million to $49.99 million",
           "reference": "$0 (code 0)",
-          "oddsRatio": 10.1848,
-          "oddsLo": 6.7153,
-          "oddsHi": 15.4469,
-          "beta": 2.3209,
+          "oddsRatio": 10.1966,
+          "oddsLo": 6.7236,
+          "oddsHi": 15.4635,
+          "beta": 2.3221,
           "se": 0.2125,
           "plain": "higher odds: about 10 times (range 6.7 to 15)"
         },
@@ -6209,10 +5533,10 @@
           "block": "size",
           "label": "$50 million or more",
           "reference": "$0 (code 0)",
-          "oddsRatio": 26.0919,
-          "oddsLo": 17.0954,
-          "oddsHi": 39.8229,
-          "beta": 3.2616,
+          "oddsRatio": 26.1193,
+          "oddsLo": 17.1146,
+          "oddsHi": 39.8616,
+          "beta": 3.2627,
           "se": 0.2157,
           "plain": "higher odds: about 26 times (range 17 to 40)"
         },
@@ -6221,414 +5545,397 @@
           "block": "age",
           "label": "Ruled exempt before 1950",
           "reference": "1990s",
-          "oddsRatio": 1.4861,
-          "oddsLo": 1.0789,
-          "oddsHi": 2.047,
-          "beta": 0.3962,
+          "oddsRatio": 1.4869,
+          "oddsLo": 1.0795,
+          "oddsHi": 2.0482,
+          "beta": 0.3967,
           "se": 0.1634,
-          "plain": "higher odds: about 1.5 times (range 1.1 to 2.0)"
+          "plain": "higher odds: about 1.49 times (range 1.08 to 2.0)"
         },
         {
           "name": "age:1950s",
           "block": "age",
-          "label": "1950s",
+          "label": "1950s, or no usable ruling date",
           "reference": "1990s",
-          "oddsRatio": 1.2612,
-          "oddsLo": 0.8318,
-          "oddsHi": 1.9124,
-          "beta": 0.2321,
-          "se": 0.2124,
-          "plain": "no clear difference (about 1.3 times, range 0.8 to 1.9, includes 1)"
+          "oddsRatio": 1.2363,
+          "oddsLo": 0.8195,
+          "oddsHi": 1.8649,
+          "beta": 0.2121,
+          "se": 0.2098,
+          "plain": "no clear difference (about 1.24 times, range 0.82 to 1.86, includes 1)"
         },
         {
           "name": "age:1960s",
           "block": "age",
           "label": "1960s",
           "reference": "1990s",
-          "oddsRatio": 0.9764,
-          "oddsLo": 0.6902,
-          "oddsHi": 1.3813,
-          "beta": -0.0239,
+          "oddsRatio": 0.9768,
+          "oddsLo": 0.6905,
+          "oddsHi": 1.3819,
+          "beta": -0.0235,
           "se": 0.177,
-          "plain": "no clear difference (about 1.0 times, range 0.7 to 1.4, includes 1)"
+          "plain": "no clear difference (about 0.98 times, range 0.69 to 1.38, includes 1)"
         },
         {
           "name": "age:1970s",
           "block": "age",
           "label": "1970s",
           "reference": "1990s",
-          "oddsRatio": 1.2698,
-          "oddsLo": 0.9462,
-          "oddsHi": 1.7042,
-          "beta": 0.2389,
+          "oddsRatio": 1.27,
+          "oddsLo": 0.9463,
+          "oddsHi": 1.7044,
+          "beta": 0.239,
           "se": 0.1501,
-          "plain": "no clear difference (about 1.3 times, range 0.9 to 1.7, includes 1)"
+          "plain": "no clear difference (about 1.27 times, range 0.95 to 1.70, includes 1)"
         },
         {
           "name": "age:1980s",
           "block": "age",
           "label": "1980s",
           "reference": "1990s",
-          "oddsRatio": 1.3695,
-          "oddsLo": 1.0343,
-          "oddsHi": 1.8133,
-          "beta": 0.3145,
+          "oddsRatio": 1.3698,
+          "oddsLo": 1.0346,
+          "oddsHi": 1.8137,
+          "beta": 0.3147,
           "se": 0.1432,
-          "plain": "higher odds: about 1.4 times (range 1.0 to 1.8)"
+          "plain": "higher odds: about 1.37 times (range 1.03 to 1.81)"
         },
         {
           "name": "age:2000s",
           "block": "age",
           "label": "2000s",
           "reference": "1990s",
-          "oddsRatio": 0.851,
-          "oddsLo": 0.6546,
-          "oddsHi": 1.1063,
-          "beta": -0.1614,
+          "oddsRatio": 0.8508,
+          "oddsLo": 0.6544,
+          "oddsHi": 1.1061,
+          "beta": -0.1616,
           "se": 0.1339,
-          "plain": "no clear difference (about 0.9 times, range 0.7 to 1.1, includes 1)"
+          "plain": "no clear difference (about 0.85 times, range 0.65 to 1.11, includes 1)"
         },
         {
           "name": "age:2010s",
           "block": "age",
           "label": "2010s",
           "reference": "1990s",
-          "oddsRatio": 0.6076,
-          "oddsLo": 0.4672,
-          "oddsHi": 0.7903,
-          "beta": -0.4982,
+          "oddsRatio": 0.6075,
+          "oddsLo": 0.4671,
+          "oddsHi": 0.7901,
+          "beta": -0.4983,
           "se": 0.1341,
-          "plain": "lower odds: about 1.6 times lower (range 1.3 to 2.1 times lower)"
+          "plain": "lower odds: about 1/1.65 of the odds (range 1/1.27 to 1/2.1)"
         },
         {
           "name": "age:2020s",
           "block": "age",
           "label": "2020 to 2026",
           "reference": "1990s",
-          "oddsRatio": 0.1749,
+          "oddsRatio": 0.1748,
           "oddsLo": 0.1207,
-          "oddsHi": 0.2534,
-          "beta": -1.7437,
+          "oddsHi": 0.2533,
+          "beta": -1.7438,
           "se": 0.1892,
-          "plain": "lower odds: about 5.7 times lower (range 3.9 to 8.3 times lower)"
-        },
-        {
-          "name": "age:unknown",
-          "block": "age",
-          "label": "No usable ruling date",
-          "reference": "1990s",
-          "oddsRatio": 0.7729,
-          "oddsLo": 0.1065,
-          "oddsHi": 5.6073,
-          "beta": -0.2576,
-          "se": 1.0111,
-          "plain": "no clear difference (about 0.8 times, range 0.1 to 5.6, includes 1)"
+          "plain": "lower odds: about 1/5.7 of the odds (range 1/3.9 to 1/8.3)"
         },
         {
           "name": "field:A",
           "block": "field",
           "label": "Arts, culture, humanities (A)",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 1.0303,
-          "oddsLo": 0.702,
-          "oddsHi": 1.5122,
-          "beta": 0.0298,
+          "oddsRatio": 1.0304,
+          "oddsLo": 0.7021,
+          "oddsHi": 1.5124,
+          "beta": 0.03,
           "se": 0.1958,
-          "plain": "no clear difference (about 1.0 times, range 0.7 to 1.5, includes 1)"
+          "plain": "no clear difference (about 1.03 times, range 0.70 to 1.51, includes 1)"
         },
         {
           "name": "field:B",
           "block": "field",
           "label": "Education (B)",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 1.2166,
+          "oddsRatio": 1.2167,
           "oddsLo": 0.892,
-          "oddsHi": 1.6594,
+          "oddsHi": 1.6595,
           "beta": 0.1961,
           "se": 0.1584,
-          "plain": "no clear difference (about 1.2 times, range 0.9 to 1.7, includes 1)"
+          "plain": "no clear difference (about 1.22 times, range 0.89 to 1.66, includes 1)"
         },
         {
           "name": "field:CD",
           "block": "field",
           "label": "Environment and animals (C, D)",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 0.7987,
-          "oddsLo": 0.4843,
-          "oddsHi": 1.3173,
-          "beta": -0.2247,
+          "oddsRatio": 0.7988,
+          "oddsLo": 0.4844,
+          "oddsHi": 1.3175,
+          "beta": -0.2246,
           "se": 0.2553,
-          "plain": "no clear difference (about 0.8 times, range 0.5 to 1.3, includes 1)"
+          "plain": "no clear difference (about 0.80 times, range 0.48 to 1.32, includes 1)"
         },
         {
           "name": "field:E",
           "block": "field",
           "label": "Health care (E)",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 2.2161,
-          "oddsLo": 1.5711,
-          "oddsHi": 3.126,
-          "beta": 0.7958,
+          "oddsRatio": 2.2165,
+          "oddsLo": 1.5714,
+          "oddsHi": 3.1265,
+          "beta": 0.7959,
           "se": 0.1755,
-          "plain": "higher odds: about 2.2 times (range 1.6 to 3.1)"
+          "plain": "higher odds: about 2.2 times (range 1.57 to 3.1)"
         },
         {
           "name": "field:FGH",
           "block": "field",
           "label": "Mental health, health groups, medical research (F, G, H)",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 1.205,
-          "oddsLo": 0.7535,
-          "oddsHi": 1.927,
-          "beta": 0.1865,
+          "oddsRatio": 1.2058,
+          "oddsLo": 0.754,
+          "oddsHi": 1.9283,
+          "beta": 0.1871,
           "se": 0.2395,
-          "plain": "no clear difference (about 1.2 times, range 0.8 to 1.9, includes 1)"
+          "plain": "no clear difference (about 1.21 times, range 0.75 to 1.93, includes 1)"
         },
         {
           "name": "field:IJ",
           "block": "field",
           "label": "Crime and legal, employment (I, J)",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 1.3525,
-          "oddsLo": 0.8079,
-          "oddsHi": 2.2644,
-          "beta": 0.302,
+          "oddsRatio": 1.353,
+          "oddsLo": 0.8082,
+          "oddsHi": 2.2652,
+          "beta": 0.3023,
           "se": 0.2629,
-          "plain": "no clear difference (about 1.4 times, range 0.8 to 2.3, includes 1)"
+          "plain": "no clear difference (about 1.35 times, range 0.81 to 2.3, includes 1)"
         },
         {
           "name": "field:KLM",
           "block": "field",
           "label": "Food, housing, public safety and disaster relief (K, L, M)",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 0.9779,
-          "oddsLo": 0.6276,
-          "oddsHi": 1.5237,
-          "beta": -0.0224,
+          "oddsRatio": 0.9773,
+          "oddsLo": 0.6272,
+          "oddsHi": 1.5228,
+          "beta": -0.023,
           "se": 0.2263,
-          "plain": "no clear difference (about 1.0 times, range 0.6 to 1.5, includes 1)"
+          "plain": "no clear difference (about 0.98 times, range 0.63 to 1.52, includes 1)"
         },
         {
           "name": "field:N",
           "block": "field",
           "label": "Recreation and sports (N)",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 1.3324,
-          "oddsLo": 0.8624,
-          "oddsHi": 2.0584,
-          "beta": 0.287,
+          "oddsRatio": 1.3318,
+          "oddsLo": 0.862,
+          "oddsHi": 2.0575,
+          "beta": 0.2865,
           "se": 0.2219,
-          "plain": "no clear difference (about 1.3 times, range 0.9 to 2.1, includes 1)"
+          "plain": "no clear difference (about 1.33 times, range 0.86 to 2.1, includes 1)"
         },
         {
           "name": "field:S",
           "block": "field",
           "label": "Community improvement (S)",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 1.4029,
-          "oddsLo": 0.8745,
-          "oddsHi": 2.2505,
-          "beta": 0.3385,
+          "oddsRatio": 1.4033,
+          "oddsLo": 0.8748,
+          "oddsHi": 2.2512,
+          "beta": 0.3388,
           "se": 0.2411,
-          "plain": "no clear difference (about 1.4 times, range 0.9 to 2.3, includes 1)"
+          "plain": "no clear difference (about 1.40 times, range 0.87 to 2.3, includes 1)"
         },
         {
           "name": "field:T",
           "block": "field",
           "label": "Philanthropy and grantmaking (T)",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 0.7806,
-          "oddsLo": 0.4921,
-          "oddsHi": 1.2382,
-          "beta": -0.2477,
-          "se": 0.2354,
-          "plain": "no clear difference (about 0.8 times, range 0.5 to 1.2, includes 1)"
+          "oddsRatio": 0.7817,
+          "oddsLo": 0.4928,
+          "oddsHi": 1.2398,
+          "beta": -0.2463,
+          "se": 0.2353,
+          "plain": "no clear difference (about 0.78 times, range 0.49 to 1.24, includes 1)"
         },
         {
           "name": "field:X",
           "block": "field",
           "label": "Religion-related (X)",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 0.7481,
-          "oddsLo": 0.4919,
-          "oddsHi": 1.1379,
-          "beta": -0.2902,
-          "se": 0.214,
-          "plain": "no clear difference (about 0.7 times, range 0.5 to 1.1, includes 1)"
+          "oddsRatio": 0.7486,
+          "oddsLo": 0.4922,
+          "oddsHi": 1.1385,
+          "beta": -0.2896,
+          "se": 0.2139,
+          "plain": "no clear difference (about 0.75 times, range 0.49 to 1.14, includes 1)"
         },
         {
           "name": "field:OTHER",
           "block": "field",
           "label": "Other letters (Q, R, U, V, W, Y, Z)",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 0.7942,
-          "oddsLo": 0.5147,
-          "oddsHi": 1.2254,
-          "beta": -0.2305,
+          "oddsRatio": 0.7936,
+          "oddsLo": 0.5143,
+          "oddsHi": 1.2246,
+          "beta": -0.2311,
           "se": 0.2213,
-          "plain": "no clear difference (about 0.8 times, range 0.5 to 1.2, includes 1)"
+          "plain": "no clear difference (about 0.79 times, range 0.51 to 1.22, includes 1)"
         },
         {
           "name": "field:NONE",
           "block": "field",
           "label": "No NTEE code in the IRS file",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 0.7517,
-          "oddsLo": 0.5426,
-          "oddsHi": 1.0415,
-          "beta": -0.2854,
+          "oddsRatio": 0.751,
+          "oddsLo": 0.5421,
+          "oddsHi": 1.0404,
+          "beta": -0.2863,
           "se": 0.1663,
-          "plain": "no clear difference (about 0.8 times, range 0.5 to 1.0, includes 1)"
+          "plain": "no clear difference (about 0.75 times, range 0.54 to 1.04, includes 1)"
         },
         {
           "name": "type:other",
           "block": "type",
           "label": "Not a 501(c)(3)",
           "reference": "501(c)(3)",
-          "oddsRatio": 0.7276,
-          "oddsLo": 0.5591,
-          "oddsHi": 0.947,
-          "beta": -0.3179,
+          "oddsRatio": 0.7267,
+          "oddsLo": 0.5584,
+          "oddsHi": 0.9457,
+          "beta": -0.3192,
           "se": 0.1344,
-          "plain": "lower odds: about 1.4 times lower (range 1.1 to 1.8 times lower)"
+          "plain": "lower odds: about 1/1.38 of the odds (range 1/1.06 to 1/1.79)"
         },
         {
           "name": "filing:Small: files Form 990-N",
           "block": "filing",
           "label": "Small: files Form 990-N",
           "reference": "Files a full return (990, 990-EZ, group)",
-          "oddsRatio": 0.7191,
+          "oddsRatio": 0.7192,
           "oddsLo": 0.493,
           "oddsHi": 1.049,
           "beta": -0.3297,
           "se": 0.1926,
-          "plain": "no clear difference (about 0.7 times, range 0.5 to 1.0, includes 1)"
+          "plain": "no clear difference (about 0.72 times, range 0.49 to 1.05, includes 1)"
         },
         {
           "name": "filing:Church, religious or government: not required to file",
           "block": "filing",
           "label": "Church, religious or government: not required to file",
           "reference": "Files a full return (990, 990-EZ, group)",
-          "oddsRatio": 1.1853,
-          "oddsLo": 0.8017,
-          "oddsHi": 1.7524,
-          "beta": 0.17,
-          "se": 0.1995,
-          "plain": "no clear difference (about 1.2 times, range 0.8 to 1.8, includes 1)"
+          "oddsRatio": 1.1842,
+          "oddsLo": 0.801,
+          "oddsHi": 1.7506,
+          "beta": 0.1691,
+          "se": 0.1994,
+          "plain": "no clear difference (about 1.18 times, range 0.80 to 1.75, includes 1)"
         },
         {
           "name": "filing:Other: not required to file",
           "block": "filing",
           "label": "Other: not required to file",
           "reference": "Files a full return (990, 990-EZ, group)",
-          "oddsRatio": 0.5646,
-          "oddsLo": 0.3862,
-          "oddsHi": 0.8254,
-          "beta": -0.5716,
-          "se": 0.1938,
-          "plain": "lower odds: about 1.8 times lower (range 1.2 to 2.6 times lower)"
+          "oddsRatio": 0.563,
+          "oddsLo": 0.3852,
+          "oddsHi": 0.8228,
+          "beta": -0.5745,
+          "se": 0.1936,
+          "plain": "lower odds: about 1/1.78 of the odds (range 1/1.22 to 1/2.6)"
         }
       ]
     },
     {
       "id": "c3-active",
       "title": "Primary, only active 501(c)(3) charities (type term dropped)",
-      "n": 179418,
+      "n": 179599,
       "events": 424,
       "converged": true,
       "iterations": 12,
-      "logLik": -2544.068,
-      "nullLogLik": -2987.74,
-      "excluded": [
-        {
-          "name": "age:unknown",
-          "label": "No usable ruling date",
-          "orgs": 181
-        }
-      ],
+      "logLik": -2544.555,
+      "nullLogLik": -2988.168,
+      "excluded": [],
+      "omittedSmallTerms": 0,
       "terms": [
         {
           "name": "income:1-2",
           "block": "size",
-          "label": "$1 to $9,999 up to $24,999",
+          "label": "$1 to $24,999",
           "reference": "$0 (code 0)",
-          "oddsRatio": 1.6448,
-          "oddsLo": 0.8971,
-          "oddsHi": 3.0157,
-          "beta": 0.4976,
-          "se": 0.3093,
-          "plain": "no clear difference (about 1.6 times, range 0.9 to 3.0, includes 1)"
+          "oddsRatio": 1.645,
+          "oddsLo": 0.8973,
+          "oddsHi": 3.0158,
+          "beta": 0.4978,
+          "se": 0.3092,
+          "plain": "no clear difference (about 1.65 times, range 0.90 to 3.0, includes 1)"
         },
         {
           "name": "income:3",
           "block": "size",
           "label": "$25,000 to $99,999",
           "reference": "$0 (code 0)",
-          "oddsRatio": 1.1502,
-          "oddsLo": 0.6694,
-          "oddsHi": 1.9762,
-          "beta": 0.1399,
-          "se": 0.2762,
-          "plain": "no clear difference (about 1.2 times, range 0.7 to 2.0, includes 1)"
+          "oddsRatio": 1.1495,
+          "oddsLo": 0.6691,
+          "oddsHi": 1.9749,
+          "beta": 0.1393,
+          "se": 0.2761,
+          "plain": "no clear difference (about 1.15 times, range 0.67 to 1.97, includes 1)"
         },
         {
           "name": "income:4",
           "block": "size",
           "label": "$100,000 to $499,999",
           "reference": "$0 (code 0)",
-          "oddsRatio": 1.2064,
-          "oddsLo": 0.6987,
-          "oddsHi": 2.0832,
-          "beta": 0.1877,
-          "se": 0.2787,
-          "plain": "no clear difference (about 1.2 times, range 0.7 to 2.1, includes 1)"
+          "oddsRatio": 1.2059,
+          "oddsLo": 0.6985,
+          "oddsHi": 2.0821,
+          "beta": 0.1873,
+          "se": 0.2786,
+          "plain": "no clear difference (about 1.21 times, range 0.70 to 2.1, includes 1)"
         },
         {
           "name": "income:5",
           "block": "size",
           "label": "$500,000 to $999,999",
           "reference": "$0 (code 0)",
-          "oddsRatio": 1.4849,
-          "oddsLo": 0.7667,
-          "oddsHi": 2.8759,
-          "beta": 0.3953,
-          "se": 0.3373,
-          "plain": "no clear difference (about 1.5 times, range 0.8 to 2.9, includes 1)"
+          "oddsRatio": 1.4843,
+          "oddsLo": 0.7665,
+          "oddsHi": 2.8743,
+          "beta": 0.3949,
+          "se": 0.3372,
+          "plain": "no clear difference (about 1.48 times, range 0.77 to 2.9, includes 1)"
         },
         {
           "name": "income:6",
           "block": "size",
           "label": "$1 million to $4.99 million",
           "reference": "$0 (code 0)",
-          "oddsRatio": 1.9853,
-          "oddsLo": 1.1073,
-          "oddsHi": 3.5593,
-          "beta": 0.6858,
-          "se": 0.2979,
-          "plain": "higher odds: about 2.0 times (range 1.1 to 3.6)"
+          "oddsRatio": 1.9848,
+          "oddsLo": 1.1072,
+          "oddsHi": 3.5578,
+          "beta": 0.6855,
+          "se": 0.2978,
+          "plain": "higher odds: about 1.98 times (range 1.11 to 3.6)"
         },
         {
           "name": "income:7",
           "block": "size",
           "label": "$5 million to $9.99 million",
           "reference": "$0 (code 0)",
-          "oddsRatio": 3.6715,
-          "oddsLo": 1.8903,
-          "oddsHi": 7.1309,
-          "beta": 1.3006,
-          "se": 0.3387,
-          "plain": "higher odds: about 3.7 times (range 1.9 to 7.1)"
+          "oddsRatio": 3.6657,
+          "oddsLo": 1.8878,
+          "oddsHi": 7.1178,
+          "beta": 1.299,
+          "se": 0.3386,
+          "plain": "higher odds: about 3.7 times (range 1.89 to 7.1)"
         },
         {
           "name": "income:8",
           "block": "size",
           "label": "$10 million to $49.99 million",
           "reference": "$0 (code 0)",
-          "oddsRatio": 7.4569,
-          "oddsLo": 4.212,
-          "oddsHi": 13.2015,
-          "beta": 2.0091,
-          "se": 0.2914,
+          "oddsRatio": 7.4654,
+          "oddsLo": 4.2177,
+          "oddsHi": 13.2141,
+          "beta": 2.0103,
+          "se": 0.2913,
           "plain": "higher odds: about 7.5 times (range 4.2 to 13)"
         },
         {
@@ -6636,11 +5943,11 @@
           "block": "size",
           "label": "$50 million or more",
           "reference": "$0 (code 0)",
-          "oddsRatio": 20.0818,
-          "oddsLo": 11.3068,
-          "oddsHi": 35.6669,
-          "beta": 2.9998,
-          "se": 0.2931,
+          "oddsRatio": 20.1043,
+          "oddsLo": 11.3216,
+          "oddsHi": 35.7,
+          "beta": 3.0009,
+          "se": 0.293,
           "plain": "higher odds: about 20 times (range 11 to 36)"
         },
         {
@@ -6648,84 +5955,84 @@
           "block": "age",
           "label": "Ruled exempt before 1950",
           "reference": "1990s",
-          "oddsRatio": 2.5151,
-          "oddsLo": 1.6753,
-          "oddsHi": 3.776,
-          "beta": 0.9223,
+          "oddsRatio": 2.518,
+          "oddsLo": 1.6771,
+          "oddsHi": 3.7804,
+          "beta": 0.9235,
           "se": 0.2073,
-          "plain": "higher odds: about 2.5 times (range 1.7 to 3.8)"
+          "plain": "higher odds: about 2.5 times (range 1.68 to 3.8)"
         },
         {
           "name": "age:1950s",
           "block": "age",
-          "label": "1950s",
+          "label": "1950s, or no usable ruling date",
           "reference": "1990s",
-          "oddsRatio": 1.289,
-          "oddsLo": 0.7029,
-          "oddsHi": 2.3637,
-          "beta": 0.2539,
-          "se": 0.3094,
-          "plain": "no clear difference (about 1.3 times, range 0.7 to 2.4, includes 1)"
+          "oddsRatio": 1.243,
+          "oddsLo": 0.6782,
+          "oddsHi": 2.2779,
+          "beta": 0.2175,
+          "se": 0.3091,
+          "plain": "no clear difference (about 1.24 times, range 0.68 to 2.3, includes 1)"
         },
         {
           "name": "age:1960s",
           "block": "age",
           "label": "1960s",
           "reference": "1990s",
-          "oddsRatio": 1.2037,
-          "oddsLo": 0.762,
-          "oddsHi": 1.9015,
-          "beta": 0.1854,
+          "oddsRatio": 1.2051,
+          "oddsLo": 0.7629,
+          "oddsHi": 1.9037,
+          "beta": 0.1866,
           "se": 0.2333,
-          "plain": "no clear difference (about 1.2 times, range 0.8 to 1.9, includes 1)"
+          "plain": "no clear difference (about 1.21 times, range 0.76 to 1.90, includes 1)"
         },
         {
           "name": "age:1970s",
           "block": "age",
           "label": "1970s",
           "reference": "1990s",
-          "oddsRatio": 1.2932,
-          "oddsLo": 0.8585,
-          "oddsHi": 1.9481,
-          "beta": 0.2572,
+          "oddsRatio": 1.2938,
+          "oddsLo": 0.8589,
+          "oddsHi": 1.949,
+          "beta": 0.2576,
           "se": 0.209,
-          "plain": "no clear difference (about 1.3 times, range 0.9 to 1.9, includes 1)"
+          "plain": "no clear difference (about 1.29 times, range 0.86 to 1.95, includes 1)"
         },
         {
           "name": "age:1980s",
           "block": "age",
           "label": "1980s",
           "reference": "1990s",
-          "oddsRatio": 1.384,
-          "oddsLo": 0.9371,
-          "oddsHi": 2.0441,
-          "beta": 0.325,
+          "oddsRatio": 1.385,
+          "oddsLo": 0.9378,
+          "oddsHi": 2.0456,
+          "beta": 0.3257,
           "se": 0.199,
-          "plain": "no clear difference (about 1.4 times, range 0.9 to 2.0, includes 1)"
+          "plain": "no clear difference (about 1.39 times, range 0.94 to 2.0, includes 1)"
         },
         {
           "name": "age:2000s",
           "block": "age",
           "label": "2000s",
           "reference": "1990s",
-          "oddsRatio": 0.9585,
-          "oddsLo": 0.6749,
-          "oddsHi": 1.3614,
-          "beta": -0.0424,
+          "oddsRatio": 0.958,
+          "oddsLo": 0.6745,
+          "oddsHi": 1.3607,
+          "beta": -0.0429,
           "se": 0.179,
-          "plain": "no clear difference (about 1.0 times, range 0.7 to 1.4, includes 1)"
+          "plain": "no clear difference (about 0.96 times, range 0.67 to 1.36, includes 1)"
         },
         {
           "name": "age:2010s",
           "block": "age",
           "label": "2010s",
           "reference": "1990s",
-          "oddsRatio": 0.5889,
-          "oddsLo": 0.4102,
-          "oddsHi": 0.8455,
-          "beta": -0.5295,
+          "oddsRatio": 0.5886,
+          "oddsLo": 0.41,
+          "oddsHi": 0.8451,
+          "beta": -0.5299,
           "se": 0.1845,
-          "plain": "lower odds: about 1.7 times lower (range 1.2 to 2.4 times lower)"
+          "plain": "lower odds: about 1/1.70 of the odds (range 1/1.18 to 1/2.4)"
         },
         {
           "name": "age:2020s",
@@ -6734,106 +6041,106 @@
           "reference": "1990s",
           "oddsRatio": 0.1733,
           "oddsLo": 0.1054,
-          "oddsHi": 0.285,
-          "beta": -1.7525,
+          "oddsHi": 0.2849,
+          "beta": -1.7528,
           "se": 0.2537,
-          "plain": "lower odds: about 5.8 times lower (range 3.5 to 9.5 times lower)"
+          "plain": "lower odds: about 1/5.8 of the odds (range 1/3.5 to 1/9.5)"
         },
         {
           "name": "field:A",
           "block": "field",
           "label": "Arts, culture, humanities (A)",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 1.0997,
-          "oddsLo": 0.6624,
-          "oddsHi": 1.8257,
-          "beta": 0.095,
+          "oddsRatio": 1.0999,
+          "oddsLo": 0.6625,
+          "oddsHi": 1.8261,
+          "beta": 0.0952,
           "se": 0.2587,
-          "plain": "no clear difference (about 1.1 times, range 0.7 to 1.8, includes 1)"
+          "plain": "no clear difference (about 1.10 times, range 0.66 to 1.83, includes 1)"
         },
         {
           "name": "field:B",
           "block": "field",
           "label": "Education (B)",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 1.5092,
-          "oddsLo": 1.0139,
-          "oddsHi": 2.2464,
-          "beta": 0.4116,
+          "oddsRatio": 1.5093,
+          "oddsLo": 1.014,
+          "oddsHi": 2.2466,
+          "beta": 0.4117,
           "se": 0.2029,
-          "plain": "higher odds: about 1.5 times (range 1.0 to 2.2)"
+          "plain": "higher odds: about 1.51 times (range 1.01 to 2.2)"
         },
         {
           "name": "field:CD",
           "block": "field",
           "label": "Environment and animals (C, D)",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 0.6722,
-          "oddsLo": 0.3246,
-          "oddsHi": 1.392,
-          "beta": -0.3972,
+          "oddsRatio": 0.6724,
+          "oddsLo": 0.3247,
+          "oddsHi": 1.3925,
+          "beta": -0.3969,
           "se": 0.3714,
-          "plain": "no clear difference (about 0.7 times, range 0.3 to 1.4, includes 1)"
+          "plain": "no clear difference (about 0.67 times, range 0.32 to 1.39, includes 1)"
         },
         {
           "name": "field:E",
           "block": "field",
           "label": "Health care (E)",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 2.8027,
-          "oddsLo": 1.8205,
-          "oddsHi": 4.3149,
-          "beta": 1.0306,
+          "oddsRatio": 2.8033,
+          "oddsLo": 1.8208,
+          "oddsHi": 4.316,
+          "beta": 1.0308,
           "se": 0.2202,
-          "plain": "higher odds: about 2.8 times (range 1.8 to 4.3)"
+          "plain": "higher odds: about 2.8 times (range 1.82 to 4.3)"
         },
         {
           "name": "field:FGH",
           "block": "field",
           "label": "Mental health, health groups, medical research (F, G, H)",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 1.0239,
-          "oddsLo": 0.5218,
-          "oddsHi": 2.009,
-          "beta": 0.0236,
+          "oddsRatio": 1.0253,
+          "oddsLo": 0.5225,
+          "oddsHi": 2.0117,
+          "beta": 0.025,
           "se": 0.3439,
-          "plain": "no clear difference (about 1.0 times, range 0.5 to 2.0, includes 1)"
+          "plain": "no clear difference (about 1.03 times, range 0.52 to 2.0, includes 1)"
         },
         {
           "name": "field:IJ",
           "block": "field",
           "label": "Crime and legal, employment (I, J)",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 1.6951,
-          "oddsLo": 0.8604,
-          "oddsHi": 3.3396,
-          "beta": 0.5277,
+          "oddsRatio": 1.6957,
+          "oddsLo": 0.8607,
+          "oddsHi": 3.3407,
+          "beta": 0.5281,
           "se": 0.346,
-          "plain": "no clear difference (about 1.7 times, range 0.9 to 3.3, includes 1)"
+          "plain": "no clear difference (about 1.70 times, range 0.86 to 3.3, includes 1)"
         },
         {
           "name": "field:KLM",
           "block": "field",
           "label": "Food, housing, public safety and disaster relief (K, L, M)",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 0.8335,
-          "oddsLo": 0.4342,
-          "oddsHi": 1.6,
-          "beta": -0.1821,
+          "oddsRatio": 0.8325,
+          "oddsLo": 0.4337,
+          "oddsHi": 1.598,
+          "beta": -0.1833,
           "se": 0.3327,
-          "plain": "no clear difference (about 0.8 times, range 0.4 to 1.6, includes 1)"
+          "plain": "no clear difference (about 0.83 times, range 0.43 to 1.60, includes 1)"
         },
         {
           "name": "field:N",
           "block": "field",
           "label": "Recreation and sports (N)",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 1.7951,
-          "oddsLo": 1.0278,
-          "oddsHi": 3.135,
-          "beta": 0.5851,
+          "oddsRatio": 1.7953,
+          "oddsLo": 1.028,
+          "oddsHi": 3.1355,
+          "beta": 0.5852,
           "se": 0.2845,
-          "plain": "higher odds: about 1.8 times (range 1.0 to 3.1)"
+          "plain": "higher odds: about 1.80 times (range 1.03 to 3.1)"
         },
         {
           "name": "field:S",
@@ -6845,91 +6152,91 @@
           "oddsHi": 3.459,
           "beta": 0.5405,
           "se": 0.3574,
-          "plain": "no clear difference (about 1.7 times, range 0.9 to 3.5, includes 1)"
+          "plain": "no clear difference (about 1.72 times, range 0.85 to 3.5, includes 1)"
         },
         {
           "name": "field:T",
           "block": "field",
           "label": "Philanthropy and grantmaking (T)",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 0.7778,
-          "oddsLo": 0.4129,
-          "oddsHi": 1.4652,
-          "beta": -0.2513,
-          "se": 0.3231,
-          "plain": "no clear difference (about 0.8 times, range 0.4 to 1.5, includes 1)"
+          "oddsRatio": 0.779,
+          "oddsLo": 0.4136,
+          "oddsHi": 1.4673,
+          "beta": -0.2497,
+          "se": 0.323,
+          "plain": "no clear difference (about 0.78 times, range 0.41 to 1.47, includes 1)"
         },
         {
           "name": "field:X",
           "block": "field",
           "label": "Religion-related (X)",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 0.8155,
-          "oddsLo": 0.4725,
-          "oddsHi": 1.4074,
-          "beta": -0.204,
+          "oddsRatio": 0.8162,
+          "oddsLo": 0.4729,
+          "oddsHi": 1.4086,
+          "beta": -0.2031,
           "se": 0.2784,
-          "plain": "no clear difference (about 0.8 times, range 0.5 to 1.4, includes 1)"
+          "plain": "no clear difference (about 0.82 times, range 0.47 to 1.41, includes 1)"
         },
         {
           "name": "field:OTHER",
           "block": "field",
           "label": "Other letters (Q, R, U, V, W, Y, Z)",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 0.9525,
-          "oddsLo": 0.5294,
-          "oddsHi": 1.7138,
-          "beta": -0.0487,
+          "oddsRatio": 0.9523,
+          "oddsLo": 0.5292,
+          "oddsHi": 1.7135,
+          "beta": -0.0489,
           "se": 0.2997,
-          "plain": "no clear difference (about 1.0 times, range 0.5 to 1.7, includes 1)"
+          "plain": "no clear difference (about 0.95 times, range 0.53 to 1.71, includes 1)"
         },
         {
           "name": "field:NONE",
           "block": "field",
           "label": "No NTEE code in the IRS file",
           "reference": "Youth development and human services (O, P)",
-          "oddsRatio": 0.8021,
-          "oddsLo": 0.5165,
-          "oddsHi": 1.2456,
-          "beta": -0.2206,
+          "oddsRatio": 0.7993,
+          "oddsLo": 0.5147,
+          "oddsHi": 1.2414,
+          "beta": -0.224,
           "se": 0.2246,
-          "plain": "no clear difference (about 0.8 times, range 0.5 to 1.2, includes 1)"
+          "plain": "no clear difference (about 0.80 times, range 0.51 to 1.24, includes 1)"
         },
         {
           "name": "filing:Small: files Form 990-N",
           "block": "filing",
           "label": "Small: files Form 990-N",
           "reference": "Files a full return (990, 990-EZ, group)",
-          "oddsRatio": 0.6055,
-          "oddsLo": 0.3593,
-          "oddsHi": 1.0205,
-          "beta": -0.5017,
+          "oddsRatio": 0.6051,
+          "oddsLo": 0.3591,
+          "oddsHi": 1.0197,
+          "beta": -0.5023,
           "se": 0.2663,
-          "plain": "no clear difference (about 0.6 times, range 0.4 to 1.0, includes 1)"
+          "plain": "no clear difference (about 0.61 times, range 0.36 to 1.02, includes 1)"
         },
         {
           "name": "filing:Church, religious or government: not required to file",
           "block": "filing",
           "label": "Church, religious or government: not required to file",
           "reference": "Files a full return (990, 990-EZ, group)",
-          "oddsRatio": 1.0083,
-          "oddsLo": 0.59,
-          "oddsHi": 1.7232,
-          "beta": 0.0083,
+          "oddsRatio": 1.0066,
+          "oddsLo": 0.5891,
+          "oddsHi": 1.7201,
+          "beta": 0.0066,
           "se": 0.2734,
-          "plain": "no clear difference (about 1.0 times, range 0.6 to 1.7, includes 1)"
+          "plain": "no clear difference (about 1.01 times, range 0.59 to 1.72, includes 1)"
         },
         {
           "name": "filing:Other: not required to file",
           "block": "filing",
           "label": "Other: not required to file",
           "reference": "Files a full return (990, 990-EZ, group)",
-          "oddsRatio": 0.4979,
-          "oddsLo": 0.2924,
-          "oddsHi": 0.8478,
-          "beta": -0.6973,
-          "se": 0.2715,
-          "plain": "lower odds: about 2.0 times lower (range 1.2 to 3.4 times lower)"
+          "oddsRatio": 0.4961,
+          "oddsLo": 0.2915,
+          "oddsHi": 0.8445,
+          "beta": -0.701,
+          "se": 0.2714,
+          "plain": "lower odds: about 1/2.0 of the odds (range 1/1.18 to 1/3.4)"
         }
       ]
     }

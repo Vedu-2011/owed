@@ -132,7 +132,7 @@ export const NTEE_REFERENCE = "OP";
 /** Ruling date is YYYYMM per the IRS doc. Our age groups are by ruling year. */
 export const AGE_GROUPS = [
   { id: "pre1950", label: "Ruled exempt before 1950", test: (y: number) => y < 1950 },
-  { id: "1950s", label: "1950s", test: (y: number) => y >= 1950 && y < 1960 },
+  { id: "1950s", label: "1950s, or no usable ruling date", test: (y: number) => y >= 1950 && y < 1960 },
   { id: "1960s", label: "1960s", test: (y: number) => y >= 1960 && y < 1970 },
   { id: "1970s", label: "1970s", test: (y: number) => y >= 1970 && y < 1980 },
   { id: "1980s", label: "1980s", test: (y: number) => y >= 1980 && y < 1990 },
@@ -142,7 +142,12 @@ export const AGE_GROUPS = [
   { id: "2020s", label: "2020 to 2026", test: (y: number) => y >= 2020 },
 ] as const;
 
-export const AGE_UNKNOWN = { id: "unknown", label: "No usable ruling date" } as const;
+/**
+ * Only 369 organizations have no usable ruling date and very few of them have Confirmed money. A group that
+ * small would be hidden, and a hidden group can be worked out from the totals. So they are counted inside the
+ * 1950s group, and its label says so.
+ */
+export const AGE_FOLDED_UNKNOWN = "1950s";
 export const AGE_REFERENCE = "1990s";
 
 /** Ruling year from the IRS RULING field (YYYYMM), or null when it is blank, 0000 or not a plausible year. */
@@ -155,13 +160,13 @@ export function rulingYear(ruling: string | null): number | null {
 
 export function ageGroup(ruling: string | null): string {
   const y = rulingYear(ruling);
-  if (y === null) return AGE_UNKNOWN.id;
+  if (y === null) return AGE_FOLDED_UNKNOWN;
   const hit = AGE_GROUPS.find((g) => g.test(y));
-  return hit ? hit.id : AGE_UNKNOWN.id;
+  return hit ? hit.id : AGE_FOLDED_UNKNOWN;
 }
 
 export function ageLabel(id: string): string {
-  return id === AGE_UNKNOWN.id ? AGE_UNKNOWN.label : (AGE_GROUPS.find((g) => g.id === id)?.label ?? id);
+  return AGE_GROUPS.find((g) => g.id === id)?.label ?? id;
 }
 
 /** IRS subsection codes we name; everything else is "other". Table: "TABLE OF EO SUBSECTION AND CLASSIFICATION CODES". */
@@ -171,13 +176,11 @@ export function subsectionGroup(code: string | null): "501(c)(3)" | "Other subse
 
 export const SUBSECTION_LABELS: Readonly<Record<string, string>> = {
   "01": "501(c)(1) Government instrumentality",
-  "02": "501(c)(2) Title-holding corporation",
   "03": "501(c)(3) Charitable, educational, religious and similar",
   "04": "501(c)(4) Civic league, social welfare",
   "05": "501(c)(5) Labor, agricultural",
   "06": "501(c)(6) Business league, chamber of commerce",
   "07": "501(c)(7) Social and recreational club",
-  "08": "501(c)(8) Fraternal beneficiary society",
   "09": "501(c)(9) Voluntary employees' beneficiary association",
   "10": "501(c)(10) Domestic fraternal society",
   "12": "501(c)(12) Benevolent life insurance, mutual ditch",
