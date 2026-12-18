@@ -1,0 +1,17 @@
+variant,properties,cash_usd
+today,782,3977248.02
+stricter: IRS NAME matches only (drop SORT_NAME matches),758,3889316.19
+"stricter: also no short-form expansions (ASSOC, PTA ...)",733,3829960.73
+stricter: same street required,349,2427287.38
+stricter: all three above,333,2345349.33
+stricter: without the largest 1 property,781,2448386.87
+stricter: without the largest 5 properties,777,2149791.47
+stricter: without the largest 10 properties,772,1933682.58
+looser: add the Likely tier (published),835,4205729.01
+variant,properties,cash_usd
+"looser (not applied): Can't-tell with name score >= 95, all reasons",532,2061462.20
+looser: ... held back ONLY by street conflict (plus weak_name),154,314968.75
+looser: ... held back ONLY by zip conflict and/or no anchor (plus weak_name),91,934459.25
+"looser: ... held back ONLY by ""ambiguous"" (another org looks as good)",107,258715.32
+"looser: Can't-tell with name score 90 to under 95",0,NULL
+"looser: Can't-tell with name score 85-90",4,6693.24

@@ -90,6 +90,8 @@ export interface HomeStrings {
   methodLink: string;
   insightsLink: string;
   insightsHref: string;
+  researchLink: string;
+  researchHref: string;
   claimTitle: string;
   claimBody: string;
   claimButton: string;
@@ -197,6 +199,8 @@ export const HOME_EN: HomeStrings = {
   methodLink: "Read the method",
   insightsLink: "See where nonprofit money gets lost",
   insightsHref: "/insights",
+  researchLink: "For researchers: get the data and the accuracy checks",
+  researchHref: "/research",
   claimTitle: "Is one of these your group?",
   claimBody: "You claim on the State's own site, and it is free. We show you the 3 steps and what papers to have ready.",
   claimButton: "See the 3 steps to claim",
@@ -301,6 +305,8 @@ export const HOME_ES: HomeStrings = {
   methodLink: "Lea el método",
   insightsLink: "Vea dónde se pierde el dinero de las organizaciones",
   insightsHref: "/es/insights",
+  researchLink: "Para investigadores: los datos y las revisiones de precisión",
+  researchHref: "/es/research",
   claimTitle: "¿Es uno de estos su grupo?",
   claimBody: "Usted reclama en el sitio del Estado, y es gratis. Le mostramos los 3 pasos y qué papeles tener listos.",
   claimButton: "Vea los 3 pasos para reclamar",
