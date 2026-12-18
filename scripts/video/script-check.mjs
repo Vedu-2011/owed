@@ -39,6 +39,9 @@ const median = amounts.length % 2 ? amounts[(amounts.length - 1) / 2] : (amounts
 const newest = bench.fresh2.confirmed; // the 100-pair check on the Dec 16 file
 const okC = ok.totals.confirmed;
 const okCheck = bench.oklahoma.confirmed;
+const lb = json("public-data/live/research/left-behind.json");
+// Recall as written in the validation report (the one place the estimate lives): "about **17% of the real matches I can find**".
+const recall = read("public-data/live/download/VALIDATION.md").match(/about \*\*(\d+)% of the real matches I can find\*\*/);
 const pct = (v) => `${v}%`;
 
 const claims = [
@@ -55,7 +58,8 @@ const claims = [
   { clip: 4, say: `the group keeps ${usd(fromCents(keepCents))}`, data: usd(fromCents(keepCents)), ok: keepCents + capCents === exCents },
   { clip: 6, say: "read 100 random matches", data: `${newest.shown} pairs`, ok: newest.shown === 100 },
   { clip: 6, say: `${newest.right} were the same group, ${newest.different} were different`, data: `right ${newest.right}, different ${newest.different}, cant-tell ${newest.cantTell}`, ok: newest.right + newest.different + newest.cantTell === newest.shown },
-  { clip: 6, say: `the range is ${pct(newest.rangeLow)} to 100%`, data: `${pct(newest.rangeLow)}–${pct(newest.rangeHigh)}`, ok: newest.rangeHigh === "100.0" },
+  { clip: 6, say: `about ${recall?.[1]}% of the real matches`, data: `VALIDATION.md recall ${recall?.[1]}%`, ok: Boolean(recall) },
+  { clip: 6, say: `all ${lb.headline.orgs.toLocaleString("en-US")} california nonprofits`, data: `left-behind.json orgs ${lb.headline.orgs}; IRS groups ${json("public-data/live/pipeline.json").irsGroups}`, ok: lb.headline.orgs === json("public-data/live/pipeline.json").irsGroups },
   { clip: 7, say: `${usd(okC.dollars)} for ${okC.orgs} groups`, data: `${usd(okC.dollars)}, ${okC.orgs} groups`, ok: okC.orgs === okC.orgsWithCash },
   { clip: 7, say: `${okCheck.right} of ${okCheck.shown} checked pairs right, none wrong`, data: `right ${okCheck.right}, different ${okCheck.different}`, ok: okCheck.different === 0 },
 ];
@@ -74,7 +78,7 @@ for (const c of claims) {
 // Guard 1: every number in the narration is one of the checked values.
 const known = new Set([
   usd(church.totalConfirmed), usd(index.totals.confirmed.dollars), usd0(median), usd(maxFees), usd(fromCents(keepCents)), usd(okC.dollars),
-  String(index.totals.confirmed.orgsWithCash), `${topShare}%`, pct(newest.rangeLow), "100%", String(newest.shown), String(newest.right), String(newest.different),
+  String(index.totals.confirmed.orgsWithCash), `${topShare}%`, `${recall?.[1]}%`, lb.headline.orgs.toLocaleString("en-US"), String(newest.shown), String(newest.right), String(newest.different),
   String(okC.orgs), String(okCheck.right), String(okCheck.shown),
 ]);
 const loose = (narration.match(/\$?\d[\d,]*(?:\.\d+)?%?/g) ?? []).map((n) => n.replace(/[,.]+$/, "")).filter((n) => !known.has(n));
