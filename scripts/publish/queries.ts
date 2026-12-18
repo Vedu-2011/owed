@@ -1,6 +1,7 @@
 // DuckDB queries for the publisher (read-only; nothing is written by them).
 import { join } from "node:path";
 import { sqlText } from "../match/duck";
+import { irsParquetName } from "../match/prepare";
 
 export function rowsQuery(root: string, blocks: string): string {
   const p = (f: string) => sqlText(join(root, f));
@@ -26,7 +27,7 @@ export function rowsQuery(root: string, blocks: string): string {
     FROM m
     JOIN b.owners o ON o.row_id = m.ownerRow
     JOIN props ON props.id = m.propertyId
-    JOIN read_parquet(${p("parquet/irs_ca_orgs.parquet")}) g ON g.ein = m.ein
+    JOIN read_parquet(${p(`parquet/${irsParquetName}`)}) g ON g.ein = m.ein
     ORDER BY m.propertyId;`;
 }
 

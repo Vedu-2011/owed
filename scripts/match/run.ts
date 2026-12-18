@@ -4,13 +4,13 @@ import { mkdir, mkdtemp, readdir, readFile, rename, writeFile } from "node:fs/pr
 import { basename, isAbsolute, join } from "node:path";
 import { performance } from "node:perf_hooks";
 import { duckRows, runDuck, sqlText } from "./duck";
-import { prepare, shardCount, sourceDates } from "./prepare";
+import { irsParquetName, prepare, shardCount, sourceDates } from "./prepare";
 import { pairReservoir, safeLabelField } from "./reservoir";
 import { loadOrganizations, scoreShard } from "./shard";
 import type { SamplePair } from "./reservoir";
 import type { selectMatch } from "./shard";
 
-const sources = ["controller_orgs.parquet", "irs_ca_orgs.parquet"];
+const sources = ["controller_orgs.parquet", irsParquetName];
 type Checkpoint = {
   ownerRows: number;
   pairs: number;

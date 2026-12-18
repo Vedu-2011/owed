@@ -7,6 +7,7 @@ import { mkdir, mkdtemp, readFile, rename, writeFile } from "node:fs/promises";
 import { isAbsolute, join } from "node:path";
 import { duckRows } from "../match/duck";
 import { cantTellQuery, rowsQuery } from "./queries";
+import { runState } from "../match/prepare";
 import { buildPublicData, centsText, toCents, type JoinedRow, type PublicData } from "./build";
 import { writeSiteStats } from "./site-stats";
 import { auditResults, problemWithName } from "../../pipeline/audit/people.mjs";
@@ -106,7 +107,7 @@ async function main() {
   const rows = await all<JoinedRow>(rowsQuery(root, blocks));
   const [cantTell] = await all<{ properties: number; orgs: number }>(cantTellQuery(root));
   const data = buildPublicData({
-    rows, cantTell, fileDate: stats.fileDate, irsDate: stats.irsDate, nameProblem: problemWithName,
+    rows, cantTell, fileDate: stats.fileDate, irsDate: stats.irsDate, nameProblem: problemWithName, state: runState,
   });
 
   // Reconcile with the match job before anything is written: published + withheld by the people check, per tier.

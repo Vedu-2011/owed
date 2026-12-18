@@ -75,7 +75,14 @@ export function classifyOrg(name: string, altName: string | null, ntee: string |
   return "other";
 }
 
-export function parseHudCounties(text: string): ReadonlyMap<string, string> {
+/** Two-letter state this run covers (OWED_STATE, default CA). California's file names and output stay exactly as before. */
+export function runState(env: Record<string, string | undefined> = process.env): string {
+  const state = (env.OWED_STATE ?? "CA").trim().toUpperCase();
+  if (!/^[A-Z]{2}$/.test(state)) throw new Error("OWED_STATE must be a two-letter state code.");
+  return state;
+}
+
+export function parseHudCounties(text: string, state = "CA"): ReadonlyMap<string, string> {
   const rowsByZip = new Map<string, Set<string>>();
   for (const record of text.trimEnd().split(/\r?\n/)) {
     const line = record.trimEnd();
@@ -94,16 +101,16 @@ export function parseHudCounties(text: string): ReadonlyMap<string, string> {
   const result = new Map<string, string>();
   for (const [zip, counties] of rowsByZip) {
     const [county] = counties;
-    if (counties.size === 1 && county.startsWith("CA")) result.set(zip, county.slice(5));
+    if (counties.size === 1 && county.startsWith(state)) result.set(zip, county.slice(5));
   }
   return result;
 }
 
-export function mapOrg(row: IrsRow, counties: ReadonlyMap<string, string>): ParquetOrg {
+export function mapOrg(row: IrsRow, counties: ReadonlyMap<string, string>, state = "CA"): ParquetOrg {
   const ein = row.EIN?.trim() ?? "";
   const name = beforeContact(row.NAME, nameContact);
-  if (row.STATE !== "CA" || !/^\d{9}$/.test(ein) || !name) {
-    throw new Error("Expected a California IRS row with a nine-digit EIN and a primary name.");
+  if (row.STATE !== state || !/^\d{9}$/.test(ein) || !name) {
+    throw new Error(`Expected a ${state === "CA" ? "California" : state} IRS row with a nine-digit EIN and a primary name.`);
   }
 
   const codes = Object.fromEntries(rawCodes.map((code) => [code, row[code] ?? null])) as
@@ -154,10 +161,10 @@ async function verifySnapshot(csv: string, expectedHash: string) {
   }
 }
 
-async function load(dataDir: string, bin: string, output: string, expectedHash: string) {
-  const csv = join(dataDir, "raw", "eo_ca.csv");
+async function load(dataDir: string, bin: string, output: string, expectedHash: string, state: string) {
+  const csv = join(dataDir, "raw", `eo_${state.toLowerCase()}.csv`);
   await verifySnapshot(csv, expectedHash);
-  const counties = parseHudCounties(await readFile(join(dataDir, "raw", "hud-fha-zip.txt"), "latin1"));
+  const counties = parseHudCounties(await readFile(join(dataDir, "raw", "hud-fha-zip.txt"), "latin1"), state);
   const source = `read_csv(${sqlString(csv)}, header = true, delim = ',', quote = '"', escape = '"',
     all_varchar = true, strict_mode = true)`;
   const columns = query<{ column_name: string }[]>(bin, `DESCRIBE SELECT * FROM ${source}`, "header validation");
@@ -166,10 +173,10 @@ async function load(dataDir: string, bin: string, output: string, expectedHash: 
   }
   const [input] = query<{ rows: number; unique_eins: number; other_states: number }[]>(bin, `
     SELECT count(*) AS rows, count(DISTINCT trim(EIN)) AS unique_eins,
-      count(*) FILTER (WHERE STATE IS DISTINCT FROM 'CA') AS other_states
+      count(*) FILTER (WHERE STATE IS DISTINCT FROM ${sqlString(state)}) AS other_states
     FROM ${source}`, "row validation");
   if (!input.rows || input.rows !== input.unique_eins || input.other_states !== 0) {
-    throw new Error("IRS CSV is empty, has missing or duplicate EINs, or contains rows outside California.");
+    throw new Error(`IRS CSV is empty, has missing or duplicate EINs, or contains rows outside ${state}.`);
   }
 
   await mkdir(dirname(output), { recursive: true });
@@ -197,7 +204,7 @@ async function load(dataDir: string, bin: string, output: string, expectedHash: 
         throw new Error("DuckDB returned an invalid projected IRS record.");
       }
       mapped += 1;
-      yield JSON.stringify(mapOrg(row, counties)) + "\n";
+      yield JSON.stringify(mapOrg(row, counties, state)) + "\n";
     }
   }
 
@@ -255,9 +262,10 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   } else {
     process.umask(0o077);
     const base = resolve(dataDir);
-    const output = join(base, "parquet", "irs_ca_orgs.parquet");
+    const state = runState();
+    const output = join(base, "parquet", `irs_${state.toLowerCase()}_orgs.parquet`);
     const hash = process.env.IRS_EXPECTED_SHA256 ?? novemberSnapshotHash;
-    await load(base, process.env.DUCKDB_BIN || "duckdb", output, hash).catch((error: unknown) => {
+    await load(base, process.env.DUCKDB_BIN || "duckdb", output, hash, state).catch((error: unknown) => {
       const message = error instanceof Error ? error.message : "Unknown pipeline failure.";
       console.error(message);
       process.exitCode = 1;
