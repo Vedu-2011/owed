@@ -2,7 +2,6 @@
 import { checkOffer, FLAG_KEYS, type CheckResult, type Finding, type Severity } from "@/lib/check/rules";
 import { SOURCES } from "@/lib/check/sources";
 import { findingText, money, wordsFor, type CheckWords, type Lang } from "@/lib/check/words";
-import { Suspense } from "react";
 import { readCheckForm, type CheckForm, type SearchParams } from "@/lib/check/params";
 import { orgCash, type OrgCash } from "@/lib/check/org";
 import { SAMPLE_AMOUNT_CENTS } from "@/lib/check/samples";
@@ -131,9 +130,12 @@ function Result({ r, w, lang, org }: { r: CheckResult; w: CheckWords; lang: Lang
     <section id="result" tabIndex={-1} aria-labelledby="result-h" className={`flex flex-col gap-6 ${FOCUS}`} data-testid="check-result">
       <div className={`rounded-2xl p-5 sm:p-6 ${VERDICT_TONE[r.verdict]}`}>
         <h2 id="result-h" className="sr-only">{w.resultHeading}</h2>
-        <p className="font-heading text-2xl leading-snug sm:text-3xl" data-testid="verdict" data-verdict={r.verdict}>{w.verdict[r.verdict]}</p>
+        <p className="font-heading text-2xl leading-snug sm:text-3xl" data-testid="verdict" data-verdict={r.verdict}>
+          {r.verdict === "stop" && r.findings.some((f) => f.id === "fee_over_cap") ? w.verdictCap : w.verdict[r.verdict]}
+        </p>
         {keepLine ? <p className="mt-3 text-xl font-semibold sm:text-2xl" data-testid="keep-line">{keepLine}</p> : null}
         <p className="mt-2 text-lg">{w.verdictLead[r.verdict]}</p>
+        {r.verdict !== "unknown" ? <p className="mt-2 text-[15px]" data-testid="verdict-caveat">{w.caveat}</p> : null}
       </div>
       {r.findings.length > 0 ? (
         <ul role="list" className="flex flex-col gap-3">
@@ -155,7 +157,7 @@ function prefillAmount(form: CheckForm, org: OrgCash | null): string | undefined
   return (org.confirmedCents / 100).toFixed(2);
 }
 
-/** The part that reads the address bar. Inside <Suspense> so the rest of the page stays static. */
+/** Reads the address bar and runs the check on the server, so the verdict is in the first HTML. */
 async function FormAndResult({ searchParams, w, lang }: { searchParams: Promise<SearchParams>; w: CheckWords; lang: Lang }) {
   const form = readCheckForm(await searchParams);
   const org = orgCash(form.org);
@@ -172,8 +174,6 @@ async function FormAndResult({ searchParams, w, lang }: { searchParams: Promise<
   );
 }
 
-const BLANK_FORM: CheckForm = readCheckForm({});
-
 export function CheckView({ searchParams, lang }: { searchParams: Promise<SearchParams>; lang: Lang }) {
   const w = wordsFor(lang);
   return (
@@ -181,15 +181,11 @@ export function CheckView({ searchParams, lang }: { searchParams: Promise<Search
       <header className="flex flex-col gap-3">
         <h1 className="font-heading text-[32px] leading-tight sm:text-5xl">{w.h1}</h1>
         <p className="max-w-prose text-lg xl:text-xl">{w.intro}</p>
-        <p className="font-semibold" data-testid="check-safety">{w.safety}</p>
+        {lang === "en" ? <p className="font-semibold" data-testid="check-safety">{w.safety}</p> : null}
+        <p className="font-semibold" data-testid="check-finder-note">{w.finderNote}</p>
       </header>
 
-      <Suspense fallback={<>
-        <SamplePicker c={centerFor(lang)} base={w.checkHref} amountCents={SAMPLE_AMOUNT_CENTS} org={null} />
-        <Form w={w} form={BLANK_FORM} action={w.checkHref} />
-      </>}>
-        <FormAndResult searchParams={searchParams} w={w} lang={lang} />
-      </Suspense>
+      <FormAndResult searchParams={searchParams} w={w} lang={lang} />
 
       <LawBox c={centerFor(lang)} />
       <WorkedExamples c={centerFor(lang)} />

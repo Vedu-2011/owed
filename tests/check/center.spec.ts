@@ -79,8 +79,6 @@ test.describe("/check round 2", () => {
     await expect(page.getByTestId("verdict")).toHaveAttribute("data-verdict", "stop");
     await expect(page.getByTestId("keep-cap")).toHaveText(usd(cents - cap));
     await expect(page.getByTestId("packet-link").first()).toHaveAttribute("href", `/check/packet?org=${ONE}`);
-    // Wait until the streamed form (amount prefilled, org kept) has replaced the empty shell form before typing.
-    await expect(page.getByLabel("What fee do they want?")).toHaveCount(1);
     await expect(page.getByLabel("How much money is it?")).toHaveValue((cents / 100).toFixed(2));
     await page.getByLabel("What fee do they want?").fill("5");
     await page.getByRole("button", { name: "Check this offer" }).click();
@@ -105,7 +103,7 @@ test.describe("/check round 2", () => {
     await expect(page.getByTestId("org-line")).toContainText("lo máximo que puede cobrar un buscador es");
     await page.getByTestId("sample-upfrontBank").click();
     await expect(page).toHaveURL(/\/es\/check\?go=1/);
-    await expect(page.getByTestId("verdict")).toHaveText("Alto. Esta oferta rompe las reglas.");
+    await expect(page.getByTestId("verdict")).toHaveText("Alto. Esta oferta parece romper el límite de 10%.");
     await expect(page.getByTestId("packet-link").first()).toHaveAttribute("href", `/es/check/packet?org=${ONE}`);
     await noSeriousAxe(page);
   });
