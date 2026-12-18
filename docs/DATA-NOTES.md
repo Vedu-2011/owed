@@ -254,7 +254,7 @@ Old → new headline (Confirmed, the only tier added into money):
 
 ### Fresh accuracy check: 100 new random Confirmed pairs (Dec 17 2026)
 
-- Draw: seed 20261217, display order seed 20261218, both written in the script before any label existed. 806 Confirmed properties were available; 596 pairs used in earlier checks (by visible name, city, ZIP and EIN) were excluded; 100 were drawn.
+- Draw: seed 20261217, display order seed 20261218, both written in the script before any label existed. 806 Confirmed properties were available; the exclusion list holds 596 pairs from the earlier checks (keyed by visible name, city, ZIP and EIN); the code does not report how many of them were actually in this draw's pool. 100 were drawn.
 - Labels: two fresh blind Claude Sonnet reviewers (subagents, no paid API), each given ONLY names, city and ZIP, "same / different / cant_tell, never guess". **Labels are by two blind Claude reviewers, not by a person.**
 - Result: right 100, wrong 0, unsure 0. The two reviewers agreed on 100 of 100 pairs. 95% lower bound on precision 96.3%.
 - Read it plainly: neither reviewer found a wrong match in 100 random Confirmed pairs. Both are AI, they read only names, city and ZIP, and both said "same" for every pair, so this shows no wrong matches were visible from those fields. It cannot show whether they would have caught one. No rule was changed after seeing the result. The file was scored once (`gf-scored.json` marker).

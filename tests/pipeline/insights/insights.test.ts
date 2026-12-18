@@ -65,6 +65,10 @@ describe("buildInsights totals and sums", () => {
   it("merges holder names that differ only by case or spaces", () => {
     const bank = insights.byHolderKind.find((k) => k.kind === "bank");
     expect(bank).toMatchObject({ properties: 2, groups: 1 });
+    // The merge itself is visible in topHolders: one row, not two.
+    const rows = insights.topHolders.filter((h) => h.name.toUpperCase().replace(/\s+/g, " ") === "PRETEND BANK NA");
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatchObject({ properties: 2 });
   });
   it("refuses the same property twice", () => {
     expect(() => run([file("A", [{ id: "1", amount: 1, type: "MS08: X", holder: "H" }]), file("B", [{ id: "1", amount: 1, type: "MS08: X", holder: "H" }])])).toThrow(/twice/);
