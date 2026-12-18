@@ -7,6 +7,9 @@ import type { AccuracyCheck, DownloadFile, LeftBehind, ResearchFacts } from "@/l
 import { DOWNLOADS } from "@/lib/ui/research";
 import { REPO_URL, RESEARCH_EN, type ResearchStrings } from "@/lib/ui/research-strings";
 import { formatDate, formatDollars } from "@/lib/ui/money";
+import { findingNumbers, readCitation, sizeBands } from "@/lib/ui/research-findings";
+import { LAB_EN, LAB_ES } from "@/lib/ui/research-lab-strings";
+import { makeFmt, CiteBox, Detection, Findings, OpenQuestions, SizeChart } from "./ResearchFindings";
 import { CARD, ChecksTable, LeftBehindBlock, SourcesTable, int, type Lang } from "./ResearchTables";
 
 const LINK = "inline-flex min-h-12 items-center text-lg font-semibold text-money underline underline-offset-4 hover:no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus";
@@ -86,12 +89,33 @@ export function ResearchView({ facts, checks, downloads, leftBehind, t = RESEARC
   });
   const hasValidation = downloads.some((d) => d.id === "validation");
   const fileDate = facts ? formatDate(facts.fileDate, lang) : null;
+  const lab = lang === "es" ? LAB_ES : LAB_EN;
+  const numbers = leftBehind ? findingNumbers(leftBehind) : null;
+  const citation = readCitation();
+  const has = (id: string) => downloads.some((d) => d.id === id);
+  const headerLinks = [
+    has("paper") ? { href: "/research/download/PAPER.pdf", label: lab.headerLinks.paper } : null,
+    has("report") ? { href: "/research/download/REPORT.md", label: lab.headerLinks.report } : null,
+    { href: "#downloads-title", label: lab.headerLinks.data },
+    citation ? { href: "#cite", label: lab.headerLinks.cite } : null,
+  ].filter((x): x is { href: string; label: string } => x !== null);
   return (
     <div lang={lang} className="space-y-14 text-[17px] leading-relaxed text-ink xl:text-[19px]">
-      <header className="max-w-4xl space-y-4">
+      <header className="max-w-4xl space-y-4" data-testid="lab-header">
         <a href={t.switchLink.href} lang={other} hrefLang={other} className={LINK}>{t.switchLink.label}</a>
         <p className="text-lg font-semibold text-money">{t.kicker}</p>
         <h1 className="font-heading text-[34px] leading-tight sm:text-5xl">{t.h1}</h1>
+        {numbers && leftBehind ? (
+          <p className="font-heading text-2xl leading-snug sm:text-3xl" data-testid="one-sentence">{lab.oneSentence(numbers, makeFmt(lang))}</p>
+        ) : null}
+        <p className="text-lg" data-testid="author-line">
+          <span className="font-semibold">{lab.author}</span>, {lab.affiliation}
+        </p>
+        {leftBehind ? <p className="text-lg text-quiet" data-testid="data-line">{lab.dataLine(formatDate(leftBehind.dataDates.controllerFile, lang), formatDate(leftBehind.dataDates.irsFile, lang))}</p> : null}
+        <p className="text-lg text-quiet">{lab.statusLine}</p>
+        <nav aria-label={lab.headerLinks.paper} className="flex flex-wrap gap-x-6" data-testid="header-links">
+          {headerLinks.map((l) => <a key={l.href} href={l.href} className={LINK}>{l.label}</a>)}
+        </nav>
         <SampleNote lang={lang} />
         <p className="text-xl">{t.intro}</p>
         {facts ? (
@@ -100,7 +124,6 @@ export function ResearchView({ facts, checks, downloads, leftBehind, t = RESEARC
             {t.facts(formatDollars(facts.totals.cash, { cents: true }), int(facts.totals.properties, lang), int(facts.totals.groups, lang), formatDate(facts.fileDate, lang), formatDate(facts.irsDate, lang))}
           </p>
         ) : null}
-        <p className="text-lg text-quiet">{t.status}</p>
       </header>
 
       <Section id="question" title={t.questionTitle}>
@@ -142,7 +165,19 @@ export function ResearchView({ facts, checks, downloads, leftBehind, t = RESEARC
         </div>
       </Section>
 
-      <Section id="left-behind-title" title={t.leftTitle} sub={t.leftSub}>
+      <Section id="left-behind-title" title={t.leftTitle} sub={lab.findingsSub}>
+        {leftBehind && numbers ? (
+          <>
+            <p className="max-w-3xl text-lg text-quiet">{lab.findingsHow}</p>
+            <Findings n={numbers} lab={lab} lang={lang} />
+            <SizeChart rows={sizeBands(leftBehind)} lab={lab} lang={lang} />
+            <Detection n={numbers} lab={lab} lang={lang} />
+            <div className="flex flex-wrap gap-x-6" data-testid="read-more">
+              {has("report") ? <a href="/research/download/REPORT.md" className={LINK}>{lab.reportLink}</a> : null}
+              {has("paper") ? <a href="/research/download/PAPER.pdf" className={LINK}>{lab.paperLink}</a> : null}
+            </div>
+          </>
+        ) : null}
         {leftBehind ? <LeftBehindBlock d={leftBehind} t={t} lang={lang} /> : <Soon text={t.leftSoon} testId="left-soon" />}
       </Section>
 
@@ -158,17 +193,7 @@ export function ResearchView({ facts, checks, downloads, leftBehind, t = RESEARC
       </Section>
 
       <Section id="open" title={t.openTitle} sub={t.openSub}>
-        <ol className="grid gap-4 md:grid-cols-2" data-testid="open-questions">
-          {t.open.map((q, i) => (
-            <li key={q.title} className={`${CARD} flex gap-4`}>
-              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-money font-heading text-lg text-white" aria-hidden="true">{i + 1}</span>
-              <span className="space-y-1">
-                <span className="block text-xl font-semibold">{q.title}</span>
-                <span className="block text-lg">{q.body}</span>
-              </span>
-            </li>
-          ))}
-        </ol>
+        <OpenQuestions lab={lab} />
       </Section>
 
       <Section id="work" title={t.workTitle}>
@@ -178,7 +203,11 @@ export function ResearchView({ facts, checks, downloads, leftBehind, t = RESEARC
         </div>
       </Section>
 
-      {fileDate ? (
+      {citation ? (
+        <Section id="cite" title={t.citeTitle}>
+          <CiteBox c={citation} lab={lab} hasFile={has("citation")} />
+        </Section>
+      ) : fileDate ? (
         <Section id="cite" title={t.citeTitle}>
           <p className="max-w-3xl break-words rounded-2xl bg-field p-5 font-mono text-base" data-testid="citation">{t.cite(fileDate)}</p>
         </Section>

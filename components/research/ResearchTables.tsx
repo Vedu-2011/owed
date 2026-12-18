@@ -15,7 +15,7 @@ export const int = (n: number, lang: Lang) => n.toLocaleString(locale(lang));
 /** A 0–1 share as a percent with one decimal, in the page's language. */
 export const pct = (x: number, lang: Lang, digits = 1) =>
   new Intl.NumberFormat(locale(lang), { style: "percent", minimumFractionDigits: digits, maximumFractionDigits: digits }).format(x);
-const num2 = (x: number, lang: Lang) => new Intl.NumberFormat(locale(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(x);
+export const num2 = (x: number, lang: Lang) => new Intl.NumberFormat(locale(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(x);
 
 function TableCard({ caption, testId, children }: { caption: string; testId: string; children: React.ReactNode }) {
   return (

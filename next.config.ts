@@ -12,9 +12,9 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/**": ["./public-data/sample/**/*.json", "./public-data/live/**/*.json"],
     // /research download buttons: the research pack (CSV, codebook, reports) and the root/docs copies it may use.
-    "/research/download/*": ["./public-data/live/download/**", "./docs/VALIDATION.md", "./docs/REPRODUCE.md", "./REPRODUCE.md", "./CITATION.cff", "./bench/results.json"],
-    "/research": ["./public-data/live/download/**", "./docs/VALIDATION.md", "./docs/REPRODUCE.md", "./REPRODUCE.md", "./CITATION.cff", "./bench/results.json"],
-    "/es/research": ["./public-data/live/download/**", "./docs/VALIDATION.md", "./docs/REPRODUCE.md", "./REPRODUCE.md", "./CITATION.cff", "./bench/results.json"],
+    "/research/download/*": ["./public-data/live/download/**", "./docs/VALIDATION.md", "./docs/REPRODUCE.md", "./REPRODUCE.md", "./CITATION.cff", "./bench/results.json", "./docs/gf/PAPER.pdf", "./analysis/REPORT.md"],
+    "/research": ["./public-data/live/download/**", "./docs/VALIDATION.md", "./docs/REPRODUCE.md", "./REPRODUCE.md", "./CITATION.cff", "./bench/results.json", "./docs/gf/PAPER.pdf", "./analysis/REPORT.md"],
+    "/es/research": ["./public-data/live/download/**", "./docs/VALIDATION.md", "./docs/REPRODUCE.md", "./REPRODUCE.md", "./CITATION.cff", "./bench/results.json", "./docs/gf/PAPER.pdf", "./analysis/REPORT.md"],
   },
   // Search lives on the home page (/?q=). Old or guessed /search links keep their query and land there.
   async redirects() {
