@@ -54,5 +54,5 @@ Paper fixes: Orth 2015 confirmed · Collins IZA DP 18268 is about state-required
 | N8 | Justin Marlowe, UChicago Harris | public finance | https://harris.uchicago.edu/directory/justin-marlowe | jmarlowe@uchicago.edu | "Stories and Sentiment in State and Local Government Finance" (SLGR 2021), doi 10.1177/0160323X211049239 |
 Skipped: Mark Hager (address script-hidden, emeritus), Elizabeth Searing (only an office address), Chao Guo (no address printed).
 
-### Follow-ups for the Dec 17 three (send ~Dec 24 if no reply)
-F1 Matveyev · F2 Breyault · F3 Frayer, each ≤80 words, adds the Irvington/parents line and the /research link. Breyault is not in `_coord/experts/LEDGER.md`: check Gmail that the Dec 17 email went out.
+### Follow-ups for the Dec 17 three (if no reply; job said ~Dec 24, but the ledger holiday rule moves them to Tue Jan 5, 2027)
+F1 Matveyev · F2 Breyault · F3 Frayer, each ≤80 words, adds the Irvington/parents line and the /research link. LEDGER.md lists Breyault (johnb@nclnet.org) as out of office until Jan 3, follow up Jan 5.
