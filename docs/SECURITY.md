@@ -59,3 +59,10 @@ the browser bundle, and the response headers. What a visitor can do is small: re
 ## Not checked
 - Vercel project settings (who can see previews, deployment protection, env var visibility). Preview URLs are SSO-protected per the board; production was not re-checked here.
 - A live scan of the deployed site. Headers were checked on a local production build (see handoff for the result).
+
+## Dependencies (gf7, Fri Dec 18, 2026, npm 11.16.0, Node 26.3.0)
+- `npm audit`: **0 vulnerabilities** (0 low, 0 moderate, 0 high, 0 critical), same with `--omit=dev`. Nothing to fix, so no package was changed.
+- `npm audit signatures`: 588 packages have verified registry signatures; 158 also have verified attestations.
+- Known and left alone: `npm ls` marks eslint 10 "invalid" because three plugins inside `eslint-config-next` (import, jsx-a11y, react) still list eslint up to 9 as a peer. Dev-only lint tooling, no security effect; moving eslint back to 9 would be a major-version change for no gain.
+- Licenses: see docs/CREDITS.md, "License check of every dependency". `tests/security/licenses.test.ts` keeps it true.
+- People's data: `tests/security/people-every-file.test.ts` runs the people check over every file in `public-data/` (California, Oklahoma, research, download, sample) and every row, not a sample. Any email, phone number, person-looking org or owner name, or trustee/estate wording fails the tests. Unknown file types fail too, so a new kind of file can't slip past.
