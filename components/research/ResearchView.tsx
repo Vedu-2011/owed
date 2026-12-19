@@ -1,6 +1,7 @@
 // /research and /es/research: Owed as a research dataset, for a professor. Server component.
 // Every number comes from a data file (insights.json, pipeline.json, bench/results.json, docs/DATA-NOTES.md check,
 // research/left-behind.json, the download folder). Parts whose file is not there yet show a plain "coming soon".
+import { whySameNumbers } from "@/lib/ui/pipeline";
 import Link from "next/link";
 import { SampleNote } from "@/components/sample-note";
 import type { AccuracyCheck, DownloadFile, LeftBehind, ResearchFacts } from "@/lib/ui/research";
@@ -9,6 +10,7 @@ import { REPO_URL, RESEARCH_EN, type ResearchStrings } from "@/lib/ui/research-s
 import { formatDate, formatDollars } from "@/lib/ui/money";
 import { findingNumbers, readCitation, sizeBands } from "@/lib/ui/research-findings";
 import { LAB_EN, LAB_ES } from "@/lib/ui/research-lab-strings";
+import { RecallLead } from "./RecallLead";
 import { makeFmt, CiteBox, Detection, Findings, OpenQuestions, SizeChart } from "./ResearchFindings";
 import { CARD, ChecksTable, LeftBehindBlock, SourcesTable, int, type Lang } from "./ResearchTables";
 
@@ -105,6 +107,7 @@ export function ResearchView({ facts, checks, downloads, leftBehind, t = RESEARC
         <a href={t.switchLink.href} lang={other} hrefLang={other} className={LINK}>{t.switchLink.label}</a>
         <p className="text-lg font-semibold text-money">{t.kicker}</p>
         <h1 className="font-heading text-[34px] leading-tight sm:text-5xl">{t.h1}</h1>
+        <RecallLead lang={lang} />
         {numbers && leftBehind ? (
           <p className="font-heading text-2xl leading-snug sm:text-3xl" data-testid="one-sentence">{lab.oneSentence(numbers, makeFmt(lang))}</p>
         ) : null}
@@ -125,6 +128,19 @@ export function ResearchView({ facts, checks, downloads, leftBehind, t = RESEARC
           </p>
         ) : null}
       </header>
+
+      {leftBehind && numbers ? (
+        <Section id="left-behind-title" title={t.leftTitle} sub={lab.findingsSub}>
+          <p className="max-w-3xl text-lg text-quiet">{lab.findingsHow}</p>
+          <Findings n={numbers} lab={lab} lang={lang} />
+          <SizeChart rows={sizeBands(leftBehind)} lab={lab} lang={lang} />
+          <Detection n={numbers} lab={lab} lang={lang} />
+          <div className="flex flex-wrap gap-x-6" data-testid="read-more">
+            {has("report") ? <a href="/research/download/REPORT.md" className={LINK}>{lab.reportLink}</a> : null}
+            {has("paper") ? <a href="/research/download/PAPER.pdf" className={LINK}>{lab.paperLink}</a> : null}
+          </div>
+        </Section>
+      ) : null}
 
       <Section id="question" title={t.questionTitle}>
         <div className="max-w-3xl space-y-3">
@@ -147,6 +163,11 @@ export function ResearchView({ facts, checks, downloads, leftBehind, t = RESEARC
             </li>
           ))}
         </ol>
+        {p ? (
+          <ul className="max-w-3xl list-disc space-y-2 pl-6 text-lg" data-testid="why-same-numbers">
+            {whySameNumbers(p, lang, (x) => int(x, lang)).map((line) => <li key={line}>{line}</li>)}
+          </ul>
+        ) : null}
         <Link href={t.methodLink.href} className={LINK}>{t.methodLink.label}</Link>
       </Section>
 
@@ -165,20 +186,8 @@ export function ResearchView({ facts, checks, downloads, leftBehind, t = RESEARC
         </div>
       </Section>
 
-      <Section id="left-behind-title" title={t.leftTitle} sub={lab.findingsSub}>
-        {leftBehind && numbers ? (
-          <>
-            <p className="max-w-3xl text-lg text-quiet">{lab.findingsHow}</p>
-            <Findings n={numbers} lab={lab} lang={lang} />
-            <SizeChart rows={sizeBands(leftBehind)} lab={lab} lang={lang} />
-            <Detection n={numbers} lab={lab} lang={lang} />
-            <div className="flex flex-wrap gap-x-6" data-testid="read-more">
-              {has("report") ? <a href="/research/download/REPORT.md" className={LINK}>{lab.reportLink}</a> : null}
-              {has("paper") ? <a href="/research/download/PAPER.pdf" className={LINK}>{lab.paperLink}</a> : null}
-            </div>
-          </>
-        ) : null}
-        {leftBehind ? <LeftBehindBlock d={leftBehind} t={t} lang={lang} /> : <Soon text={t.leftSoon} testId="left-soon" />}
+      <Section id="left-tables" title={leftBehind && numbers ? lab.moreTitle : t.leftTitle}>
+        {leftBehind ? <LeftBehindBlock d={leftBehind} t={t} lang={lang} tablesLabel={lab.tablesLabel} /> : <Soon text={t.leftSoon} testId="left-soon" />}
       </Section>
 
       <Section id="downloads-title" title={t.downloadsTitle} sub={t.downloadsSub}>

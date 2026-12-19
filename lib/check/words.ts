@@ -51,17 +51,17 @@ const ES: Readonly<Record<FindingId, Sentence>> = {
     `Piden ${overPct(v.feePct, "es")}. En California un buscador no puede cobrar más del 10%. ` +
     (v.overCents ? `Eso es ${money(v.overCents)} más de lo que permite la ley. ` : "") +
     "En California un buscador no puede cobrar tanto. Yo no firmaría esta.",
-  fee_over_amount: () => "La tarifa es más grande que el dinero mismo. Usted se quedaría sin nada.",
+  fee_over_amount: () => "La comisión es más grande que el dinero mismo. Usted se quedaría sin nada.",
   fee_at_cap: (v) =>
     "Piden 10%, lo máximo que permite la ley." +
     (v.feeCents !== undefined ? ` Son ${money(v.feeCents)} que usted guardaría si lo reclama usted mismo, gratis.` : " Reclamarlo usted mismo es gratis."),
   fee_under_cap: (v) =>
     `Piden ${pct(v.feePct, "es")}, menos del límite de 10% de California.` +
     (v.feeCents !== undefined ? ` Aun así perdería ${money(v.feeCents)} que puede reclamar gratis usted mismo.` : " Reclamarlo usted mismo sigue siendo gratis."),
-  fee_zero: () => "Sin tarifa. Está bien, y reclamarlo usted mismo también es gratis.",
-  fee_unknown: () => "Pida su tarifa por escrito, como porcentaje del dinero. En California no puede pasar del 10%.",
+  fee_zero: () => "Sin comisión. Está bien, y reclamarlo usted mismo también es gratis.",
+  fee_unknown: () => "Pida la comisión por escrito, como porcentaje del dinero. En California no puede pasar del 10%.",
   upfront: () =>
-    "Quieren dinero antes de que el Estado le pague. La ley de California dice que un acuerdo que le hace pagar antes de aprobar su reclamo no es válido. La FTC dice que una tarifa por adelantado es una estafa.",
+    "Quieren dinero antes de que el Estado le pague. La ley de California dice que un acuerdo que le hace pagar antes de aprobar su reclamo no es válido. La FTC dice que cobrar por adelantado es una estafa.",
   bank: () =>
     "Le pidieron su usuario o contraseña del banco. Nunca se los dé. La FTC dice que pedir información personal es señal de estafa.",
   ssn: () =>
@@ -219,14 +219,14 @@ export const WORDS_EN: CheckWords = {
 
 export const WORDS_ES: CheckWords = {
   title: "¿Es justa esta oferta?",
-  description: "¿Alguien ofreció recuperar el dinero no reclamado de su grupo a cambio de una tarifa? Revise la oferta con las reglas de California, gratis.",
+  description: "¿Alguien ofreció recuperar el dinero no reclamado de su grupo a cambio de una comisión? Revise la oferta con las reglas de California, gratis.",
   h1: "¿Es justa esta oferta?",
-  intro: "¿Alguien le llamó o escribió para decir que puede recuperar el dinero de su grupo a cambio de una tarifa? Cuénteme de la oferta. La reviso con las reglas de California.",
+  intro: "¿Alguien le llamó o escribió para decir que puede recuperar el dinero de su grupo a cambio de una comisión? Cuénteme de la oferta. La reviso con las reglas de California.",
   amountLabel: "¿Cuánto dinero es?",
   amountHint: "En dólares, por ejemplo 2500. Déjelo vacío si no sabe.",
-  feeLabel: "¿Qué tarifa piden?",
+  feeLabel: "¿Qué comisión piden?",
   feeHint: "Un número, por ejemplo 20%, o $500.",
-  unitLabel: "La tarifa es un",
+  unitLabel: "La comisión es un",
   unitPct: "porcentaje (%)",
   unitUsd: "monto en dólares ($)",
   flagsLegend: "¿Hicieron alguna de estas cosas?",
@@ -252,7 +252,7 @@ export const WORDS_ES: CheckWords = {
     stop: "No firme ni pague nada. Por qué:",
     careful: "Puede que no sea una estafa, pero hay señales de alerta:",
     ok: "Solo sé lo que me contó aquí, y una revisión rápida no es una promesa. Igual no necesita un buscador:",
-    unknown: "Agregue la cantidad y la tarifa, o marque lo que hicieron, y revise otra vez.",
+    unknown: "Agregue la cantidad y la comisión, o marque lo que hicieron, y revise otra vez.",
   },
   severity: { stop: "Alto", warn: "Cuidado", info: "Bueno saber" },
   sourceWord: "Fuente",
@@ -269,9 +269,9 @@ export const WORDS_ES: CheckWords = {
     amount_bad: "La cantidad debe ser un número, por ejemplo 2500.",
     amount_negative: "La cantidad no puede ser menor que cero.",
     amount_too_big: "Esa cantidad parece muy grande. Revise si tiene un cero de más.",
-    fee_bad: "La tarifa debe ser un número, por ejemplo 20.",
-    fee_negative: "La tarifa no puede ser menor que cero.",
-    fee_too_big: "Esa tarifa parece muy grande. Revise si tiene un cero de más.",
+    fee_bad: "La comisión debe ser un número, por ejemplo 20.",
+    fee_negative: "La comisión no puede ser menor que cero.",
+    fee_too_big: "Esa comisión parece muy grande. Revise si tiene un cero de más.",
   },
   errorsHeading: "Por favor corrija esto:",
   safety: "Owed no es el Estado. Reclamar es gratis en el sitio del Contralor del Estado. Nunca le pague a nadie para reclamar.",

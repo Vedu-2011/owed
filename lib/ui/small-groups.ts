@@ -106,7 +106,8 @@ export const SMALL_FIRST_KINDS: readonly KindGroup[] = ["schools", "food", "yout
 export function smallFirstPicks(results: readonly OrgResult[], n = 3, under: number = SMALL_FIRST_UNDER): GroupRow[] {
   const small = results.filter((r) => {
     const c = toCents(tierTotal(r, "confirmed"));
-    return c > 0 && c < under * 100;
+    // A card shows whole dollars, so a $1,999.60 group would read "$2,000" under "less than $2,000": cut at the rounded value.
+    return c > 0 && c < under * 100 - 50;
   });
   const first = small.filter((r) => SMALL_FIRST_KINDS.includes(kindGroupOf(r.org.kind)));
   const rest = small.filter((r) => !SMALL_FIRST_KINDS.includes(kindGroupOf(r.org.kind)));

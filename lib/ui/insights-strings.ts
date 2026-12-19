@@ -121,11 +121,11 @@ export const INSIGHTS_ES: InsightsStrings = {
   tipsTitle: "Cómo un tesorero puede evitarlo",
   tipsSub: "Elegidos según los tipos de dinero que los grupos más pierden.",
   finderTitle: "No le pague a un buscador",
-  checkLink: { href: "/check", label: "¿Le ofrecieron ayuda por un pago? Revise si es justo (en inglés)" },
+  checkLink: { href: "/es/check", label: "¿Un buscador le ofreció ayuda por una comisión? Revise si es justa" },
   claimLink: { href: "/es/claim", label: "Cómo reclamar gratis" },
   datesTitle: "De dónde vienen estos números",
   datesLine: (sco, irs) => `Archivo del Contralor del Estado con fecha del ${sco}. Lista de organizaciones del IRS con fecha del ${irs}.`,
-  countedOn: (when) => `Contado por código el ${when}.`,
+  countedOn: (when) => `Contado con programa de computadora el ${when}.`,
   newSince: (prev, properties, groups, cash) =>
     `Nuevo desde el archivo del ${prev}: ${pluralEs(properties, "pago", "pagos")} para ${pluralEs(groups, "grupo", "grupos")}, ${cash}.`,
   groupsWord: (n) => pluralEs(n, "grupo", "grupos"),

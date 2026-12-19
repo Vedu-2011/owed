@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Public_Sans, Source_Serif_4 } from "next/font/google";
+import { readOkIndex } from "@/lib/ui/ok-data";
+import { SpanishNote } from "@/components/spanish-note";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { HTML_LANG_SCRIPT, HtmlLang } from "@/components/html-lang";
@@ -29,8 +31,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <HtmlLang />
         <SkipLink />
         <SiteHeader />
-        <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-4 pb-16 pt-6 md:px-8">{children}</main>
-        <SiteFooter fileDate={index.fileDate} irsDate={index.irsDate ?? null} sample={DATA_SOURCE === "sample"} />
+        <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-4 pb-16 pt-6 md:px-8"><SpanishNote />{children}</main>
+        <SiteFooter fileDate={index.fileDate} irsDate={index.irsDate ?? null} sample={DATA_SOURCE === "sample"} okFileDate={readOkIndex().fileDate} />
       </body>
     </html>
   );

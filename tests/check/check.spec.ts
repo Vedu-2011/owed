@@ -68,7 +68,7 @@ test.describe("/es/check (Spanish)", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "es");
     await expect(page.getByRole("heading", { level: 1, name: "¿Es justa esta oferta?" })).toBeVisible();
     await page.getByLabel("¿Cuánto dinero es?").fill("500");
-    await page.getByLabel("¿Qué tarifa piden?").fill("100");
+    await page.getByLabel("¿Qué comisión piden?").fill("100");
     await page.getByLabel("monto en dólares ($)").check();
     await page.getByLabel("Pidieron su usuario o contraseña del banco").check();
     await page.getByRole("button", { name: "Revisar esta oferta" }).click();
