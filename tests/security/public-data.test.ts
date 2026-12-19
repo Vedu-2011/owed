@@ -1,17 +1,11 @@
 // Every file the site publishes is scanned for people's data. Counts only: a failure never prints a name.
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { problemWithName } from "../../pipeline/audit/people.mjs";
+import { csvRows, EMAIL, ID_KEYS as ID_COLUMNS, PHONE, walk } from "./people-scan";
 
 const ROOT = path.join(process.cwd(), "public-data", "live");
-const EMAIL = /[^\s@]+@[^\s@]+\.[a-z]{2,}/i;
-const PHONE = /(^|[^0-9])(?:\+?1[ ./-]*)?(?:\([ ]*[0-9]{3}[ ]*\)|[0-9]{3})[ ./-]*[0-9]{3}[ ./-]*[0-9]{4}([^0-9]|$)/;
-const ID_COLUMNS = new Set(["state_property_id", "ein", "org_zip", "id", "propertyId"]);
-
-function walk(dir: string): string[] {
-  return readdirSync(dir).flatMap((n) => { const p = path.join(dir, n); return statSync(p).isDirectory() ? walk(p) : [p]; });
-}
 const files = walk(ROOT);
 
 function jsonStrings(v: unknown, key = "", out: string[] = []): string[] {
@@ -19,19 +13,6 @@ function jsonStrings(v: unknown, key = "", out: string[] = []): string[] {
   else if (Array.isArray(v)) v.forEach((x) => jsonStrings(x, key, out));
   else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) jsonStrings(x, k, out);
   return out;
-}
-
-function csvRows(text: string): string[][] {
-  const rows: string[][] = []; let row: string[] = []; let cur = ""; let q = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (q) { if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
-    else if (c === '"') q = true;
-    else if (c === ",") { row.push(cur); cur = ""; }
-    else if (c === "\n") { row.push(cur); rows.push(row); row = []; cur = ""; }
-    else if (c !== "\r") cur += c;
-  }
-  return rows;
 }
 
 describe("published files hold no emails, phone numbers or person-looking owner names", () => {
