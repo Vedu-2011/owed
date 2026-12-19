@@ -188,8 +188,10 @@ test.describe("404 and empty states", () => {
         expect(res?.status()).toBe(200);
         await expect(page.getByTestId("check-errors").or(page.getByTestId("check-result"))).toBeVisible();
       }
+      // An empty check asks for more instead of guessing a verdict.
       await page.goto(`${L.prefix}/check?go=1`);
-      await expect(page.getByTestId("check-errors")).toBeVisible();
+      await expect(page.getByTestId("check-result")).toBeVisible();
+      await expect(page.getByTestId("verdict")).toHaveAttribute("data-verdict", "unknown");
     });
 
     test(`${L.lang}: home search with no match shows the no-match message`, async ({ page }) => {
