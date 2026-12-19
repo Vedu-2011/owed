@@ -264,7 +264,7 @@ export const HOME_ES: HomeStrings = {
     pairs: "pares de nombres comparados por código",
     people: "personas privadas en este sitio",
   },
-  scaleNote: (sco, irs) => `Contado por código con el archivo del Contralor del Estado del ${sco} y el archivo del IRS del ${irs}.`,
+  scaleNote: (sco, irs) => `Contado con un programa de computadora, usando el archivo del Contralor del Estado del ${sco} y el archivo del IRS del ${irs}.`,
   peopleNote: "Owed solo muestra grupos. Los registros a nombre de una persona nunca se publican.",
   whyTitle: "Por qué importa",
   quoteWho: "Malia Cohen, Contralora del Estado de California, marzo de 2026",
