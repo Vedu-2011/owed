@@ -52,7 +52,7 @@ function main() {
   // Only the fields the tables read are real; the rest of OrgRow is not used here.
   const rows: (OrgRow & { county: string | null })[] = base.map((b) => ({
     ein: b.ein, county: b.county, income: b.income, ntee: null, subsection: null, status: null, ruling: null, asset: null,
-    filing: null, sameNameCount: 1, addressChanged: null, confirmedDollars: confirmed.get(b.ein) ?? null,
+    filing: null, taxPeriod: null, sameNameCount: 1, addressChanged: null, confirmedDollars: confirmed.get(b.ein) ?? null,
     inConfirmedTier: false, nearMiss: false,
   }));
   const countyOf = new Map(rows.map((r) => [r.ein, r.county]));
