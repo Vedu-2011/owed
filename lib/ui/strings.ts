@@ -127,7 +127,7 @@ export const UI_ES: UiStrings = {
   claim: { none: null, unknown: null, pending: "Alguien ya empezó un reclamo por esto.", paid: "Esto ya se pagó." },
   noAmount: "Sin cantidad en dólares",
   notCash: (t) => `Esto es ${t.toLowerCase()}, no dinero en efectivo.`,
-  kind: "Tipo", reportedBy: "Reportado por", reportedOn: "Reportado el", notGiven: "No se indica", recordName: "Nombre en el registro del Estado",
+  kind: "Tipo", reportedBy: "Informado por", reportedOn: "Informado el", notGiven: "No se indica", recordName: "Nombre en el registro del Estado",
   propertyId: { practice: "ID de propiedad (inventado)", live: "ID de propiedad del Estado" },
   whyCant: "Lo que encontramos", whyOther: "Por qué creemos que es usted",
   notUsTitle: "¿Este no es su grupo?", notUsBody: "Si estas coincidencias son de otro grupo, avísenos. Solo guardamos un conteo.",

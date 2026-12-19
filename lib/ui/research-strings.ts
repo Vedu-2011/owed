@@ -292,7 +292,7 @@ export const RESEARCH_ES: ResearchStrings = {
   colGroup: "Grupo",
   colOrgs: "Organizaciones",
   colWithMoney: "Con dinero Confirmado",
-  colRate: "Parte (rango 95%)",
+  colRate: "Porcentaje (rango 95%)",
   hidden: "oculto (menos de 5)",
   rangeCell: (pct, lo, hi) => `${pct} (${lo} a ${hi})`,
   modelTitle: (n, events) => `Modelo: probabilidad de tener dinero Confirmado, todo a la vez (${n} organizaciones, ${events} con dinero)`,

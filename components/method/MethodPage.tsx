@@ -1,3 +1,4 @@
+import { whySameNumbers } from "@/lib/ui/pipeline";
 import Link from "next/link";
 import { confirmedAccuracy, type BenchResults, type FreshResults, type StreetFoldResults } from "./bench";
 import { METHOD_EN, type MethodStrings } from "./content";
@@ -20,6 +21,37 @@ function Section({ id, title, children }: { id: string; title: string; children:
     <section aria-labelledby={id} className="flex flex-col gap-4">
       <h2 id={id} className={H2}>{title}</h2>
       {children}
+    </section>
+  );
+}
+
+const SHORT_VERSION = {
+  en: {
+    title: "The short version",
+    lines: [
+      "Code makes every match. No AI decides one.",
+      "Only Confirmed matches are added into the money total. Likely and Can't tell never are.",
+      "People, not computers, make the claim. Owed only points you to the State's free site.",
+    ],
+  },
+  es: {
+    title: "La versión corta",
+    lines: [
+      "El código hace cada coincidencia. Ninguna IA decide una.",
+      "Solo las coincidencias Confirmadas se suman al total de dinero. Las Probables y las que no se pueden saber nunca.",
+      "Las personas, no las computadoras, hacen el reclamo. Owed solo le indica el sitio gratuito del Estado.",
+    ],
+  },
+} as const;
+
+function ShortVersion({ lang }: { lang: "en" | "es" }) {
+  const w = SHORT_VERSION[lang];
+  return (
+    <section aria-labelledby="short-version" className="max-w-3xl space-y-3 rounded-2xl bg-[#FBEFD3] p-5 text-[#6B4200]" data-testid="method-short-version">
+      <h2 id="short-version" className="text-2xl font-semibold">{w.title}</h2>
+      <ol className="flex flex-col gap-2 text-lg sm:text-xl">
+        {w.lines.map((l) => <li key={l}>{l}</li>)}
+      </ol>
     </section>
   );
 }
@@ -80,6 +112,11 @@ function Pipeline({ lang, stats }: { lang: "en" | "es"; stats: PipelineStats | n
         </figcaption>
       </figure>
       {p.reconcile ? <p className="max-w-prose" data-testid="pipeline-reconcile">{p.reconcile}</p> : null}
+      {stats ? (
+        <ul className="max-w-prose list-disc space-y-2 pl-6" data-testid="pipeline-why-same">
+          {whySameNumbers(stats, lang, (x) => x.toLocaleString(lang === "es" ? "es-US" : "en-US")).map((line) => <li key={line}>{line}</li>)}
+        </ul>
+      ) : null}
       {p.facts.length > 0 ? (
         <>
           <h3 className="mt-2 text-xl font-semibold">{p.factsHeading}</h3>
@@ -245,6 +282,7 @@ export function MethodPage({
       <header className="flex flex-col gap-4">
         <a href={t.switchLink.href} lang={lang === "es" ? "en" : "es"} hrefLang={lang === "es" ? "en" : "es"} className={LINK}>{t.switchLink.label}</a>
         <h1 className="text-[30px] font-semibold leading-tight sm:text-4xl xl:text-5xl">{t.h1}</h1>
+        <ShortVersion lang={lang === "es" ? "es" : "en"} />
         <p className="max-w-prose text-lg xl:text-xl">{t.intro}</p>
       </header>
       <Files t={t} />
