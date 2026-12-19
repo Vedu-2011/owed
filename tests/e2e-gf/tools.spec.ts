@@ -62,7 +62,7 @@ for (const width of WIDTHS) {
     await page.goto("/ok");
     await basics(page, width);
     const firstName = (await page.getByTestId("ok-list").locator("a").first().innerText()).split(/\s+/)[0];
-    const box = page.getByRole("searchbox", { name: /group name or city/i });
+    const box = page.getByLabel(/group name or city/i);
     await box.focus();
     await focusIsVisible(page);
     await page.keyboard.type(firstName);
