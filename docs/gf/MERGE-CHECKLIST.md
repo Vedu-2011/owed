@@ -1,5 +1,14 @@
 # MERGE CHECKLIST — gf → main + production (Owed for Global FinTech)
 
+> ## GO / NO-GO (gf2, Sat Dec 19, 2026, 10:25 AM PT): **GO**
+> Tested tree = `gf` cad96a4 + one test-only fix (tests/place/place.spec.ts, curly apostrophe). OWED_DATA=live, clean build, production server on :3031.
+> - typecheck PASS · vitest 87 files, 1159 passed, 1 skipped, 0 failed · `next build` PASS (built twice)
+> - Playwright against `next start`: tests/ui 135 passed (1 skipped) · check 34 · checkup 10 · explore 29 · how+label+place 9 passed (4 skipped: /label needs DATA_DIR) · method 9 · a11y+e2e-gf 39 (axe, EN+ES, 375+1440) — 0 failed
+> - Crawl from `/ /es /checkup /es/checkup /explore`: 2,375 pages, 0 broken, 0 non-200 · `live-headline-check.mjs` ALL PASS (numbers, no Dec 2 leftovers, research downloads match SHA256SUMS) · `script:check` ALL PASS
+> - Not blockers, FYI: `/label` is 404 in production mode (the label tool is off without DATA_DIR) · `/sitemap.xml` is 404 · `/checkup` works but home and nav do not link it yet (gf3 asked gf1) · the perf commits 13a2624 + 57e3b04 (header prefetch, docs/PERF.md) sit only on gf-b/gf-i and are NOT in gf, so they are not in this verdict.
+> - Rollback target unchanged: `owed-h6fyk00rl-vedhanth.vercel.app`.
+
+
 Written Dec 18, 2026 by gf2 (round 5 QA). **Nothing below has been run.** Run it only when Vedhanth says "merge".
 Planned time: Sat Dec 19, after 11:00 AM PT (BUILD 4 ALL winners come out at 11:00 AM; this deploy replaces that demo).
 Never run this before Dec 19 11:00 AM PT, and not if CONTROL.md says PAUSE.

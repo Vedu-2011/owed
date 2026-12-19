@@ -1,0 +1,47 @@
+import { describe, expect, it } from "vitest";
+import nextConfig from "@/next.config";
+import robots from "@/app/robots";
+import { contentSecurityPolicy, securityHeaders } from "@/lib/security/headers";
+
+const byKey = (dev: boolean) => Object.fromEntries(securityHeaders(dev).map((h) => [h.key, h.value]));
+
+describe("security headers", () => {
+  it("production sends every header the review asked for", () => {
+    const h = byKey(false);
+    expect(h["X-Content-Type-Options"]).toBe("nosniff");
+    expect(h["Referrer-Policy"]).toBe("strict-origin-when-cross-origin");
+    expect(h["X-Frame-Options"]).toBe("DENY");
+    expect(h["Strict-Transport-Security"]).toMatch(/max-age=\d{7,}/);
+    expect(h["Permissions-Policy"]).toContain("camera=()");
+    expect(h["Content-Security-Policy"]).toContain("frame-ancestors 'none'");
+  });
+  it("the policy loads nothing from other sites and allows no plugins", () => {
+    const csp = contentSecurityPolicy(false);
+    expect(csp).toContain("default-src 'self'");
+    expect(csp).toContain("object-src 'none'");
+    expect(csp).toContain("base-uri 'self'");
+    expect(csp).toContain("form-action 'self'");
+    expect(csp).not.toMatch(/https?:\/\//);
+    expect(csp).not.toContain("*");
+    expect(csp).not.toContain("unsafe-eval");
+  });
+  it("only development may use unsafe-eval or open sockets", () => {
+    expect(contentSecurityPolicy(true)).toContain("'unsafe-eval'");
+    expect(byKey(true)["Strict-Transport-Security"]).toBeUndefined();
+  });
+  it("next.config applies the headers to every path", async () => {
+    const rules = await nextConfig.headers!();
+    expect(rules).toHaveLength(1);
+    expect(rules[0].source).toBe("/:path*");
+    expect(rules[0].headers.map((h) => h.key)).toContain("Content-Security-Policy");
+  });
+});
+
+describe("robots.txt", () => {
+  it("lets people read pages but keeps /label and /api out of search engines", () => {
+    const r = robots();
+    const rule = Array.isArray(r.rules) ? r.rules[0] : r.rules;
+    expect(rule.allow).toBe("/");
+    expect(rule.disallow).toEqual(expect.arrayContaining(["/label", "/api/"]));
+  });
+});
