@@ -1,7 +1,8 @@
-// Renders 6 Devpost gallery cards (1600x900 PNG) from the data files.
+// Renders 12 Devpost gallery cards (1600x900 PNG) and the video thumbnail (1280x720 PNG) from the data files.
 // Run: node scripts/gallery-cards/render.ts      (Node 22+ strips the types)
-// Every number comes from docs/gf/fill.ts buildValues() (which reads public-data/live, bench, VALIDATION.md)
-// or from docs/gf/DISCLOSURE.md / lib/check/words.ts. No number is typed here.
+// Every number comes from docs/gf/fill.ts buildValues() (which reads public-data/live, bench, VALIDATION.md),
+// public-data/live/ok/index.json, docs/DATA-NOTES.md, docs/gf/DISCLOSURE.md or lib/check/words.ts. No number is typed here.
+// App pictures inside cards come from docs/gf/gallery-cards/shots/ (made by scripts/gallery-cards/shots.ts).
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,15 +11,24 @@ import { buildValues } from "../../docs/gf/fill.ts";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const OUT = path.join(ROOT, "docs/gf/gallery-cards");
+const THUMB = path.join(ROOT, "docs/gf/thumbnail.png");
 const read = (p: string) => readFileSync(path.join(ROOT, p), "utf8");
 const must = <T>(v: T | null | undefined, what: string): T => {
   if (v === null || v === undefined) throw new Error(`Cannot find ${what}`);
   return v;
 };
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const usd = (c: number) => `$${(c / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+const int = (n: number) => n.toLocaleString("en-US");
 
-// The example offer on card 2: the checker's sample fee of 25%, on the real example group's amount.
+// The example offer: the checker's sample fee of 25%, on the real example group's amount.
 const EXAMPLE_FEE_PCT = 25;
+
+export interface Card {
+  file: string;
+  caption: string;
+  html: string;
+}
 
 export function cardData() {
   const v = buildValues();
@@ -29,14 +39,27 @@ export function cardData() {
   const stop = must(words.match(/stop: "([^"]+)"/)?.[1], "stop verdict in lib/check/words.ts");
   const cashCents = Math.round(Number(v["example.cash"].replace(/[$,]/g, "")) * 100);
   const askCents = Math.round((cashCents * EXAMPLE_FEE_PCT) / 100);
-  const usd = (c: number) => `$${(c / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-  return { v, then: { cash: then[1], groups: then[2], tests: oldTests }, stop, ask: usd(askCents), feePct: EXAMPLE_FEE_PCT };
+  const ok = JSON.parse(read("public-data/live/ok/index.json")).totals.confirmed;
+  const okCheck = must(read("docs/DATA-NOTES.md").match(/\*\*0 wrong, (\d+) right, (\d+) can't tell\*\*/), "Oklahoma blind check in DATA-NOTES.md");
+  return {
+    v,
+    then: { cash: then[1], groups: then[2], tests: oldTests },
+    stop,
+    ask: usd(askCents),
+    feePct: EXAMPLE_FEE_PCT,
+    ok: { cash: usd(Math.round(ok.dollars * 100)), groups: int(ok.orgsWithCash), right: okCheck[1], unsure: okCheck[2] },
+    // The whole-dollar headline the home page shows (cents dropped, never rounded up).
+    wholeDollars: `$${v["totals.confirmed.cents"].replace(/\.\d\d$/, "")}`,
+  };
 }
+
+const shot = (file: string) => `data:image/png;base64,${readFileSync(path.join(OUT, "shots", file)).toString("base64")}`;
 
 const CSS = `
 *{box-sizing:border-box;margin:0;padding:0}
-body{width:1600px;height:900px;background:#FBF8F2;color:#1C2420;font-family:"Public Sans",ui-sans-serif,system-ui,-apple-system,sans-serif;padding:80px 96px;display:flex;flex-direction:column}
+body{width:1600px;height:900px;background:#FBF8F2;color:#1C2420;font-family:"Public Sans",ui-sans-serif,system-ui,-apple-system,sans-serif;padding:72px 96px;display:flex;flex-direction:column;overflow:hidden}
 .kick{font-size:26px;font-weight:700;color:#0E5A3A;letter-spacing:.02em;text-transform:uppercase}
+.num{color:#0E5A3A;opacity:.55;margin-right:14px}
 h1{font-family:"Source Serif 4","Source Serif Pro",Georgia,serif;font-size:64px;line-height:1.1;margin-top:18px;font-weight:700}
 .big{font-family:"Source Serif 4",Georgia,serif;font-size:150px;font-weight:700;color:#0E5A3A;line-height:1;margin-top:36px}
 p{font-size:32px;line-height:1.4;color:#55605A;margin-top:22px;max-width:1300px}
@@ -49,33 +72,87 @@ p{font-size:32px;line-height:1.4;color:#55605A;margin-top:22px;max-width:1300px}
 .amber{background:#FBEFD3}.amber .n{color:#6B4200}
 .gray{background:#ECEAE4}.gray .n{color:#45484A}
 .verdict{margin-top:36px;border-radius:24px;background:#FBE4E1;color:#7A1F1F;font-size:48px;font-weight:700;padding:32px 40px}
-.foot{margin-top:auto;font-size:22px;color:#55605A;display:flex;justify-content:space-between}
+.foot{margin-top:auto;padding-top:20px;font-size:22px;color:#55605A;display:flex;justify-content:space-between}
 .brand{font-weight:700;color:#0E5A3A}
 ul{margin-top:18px;padding-left:0;list-style:none}
 li{font-size:28px;line-height:1.35;margin-top:12px}
+/* hook card */
+.hook{background:#0E5A3A;color:#FBF8F2}
+.hook .kick{color:#BFE3CD}.hook .num{color:#BFE3CD}
+.hook .mega{font-family:"Source Serif 4",Georgia,serif;font-size:250px;font-weight:700;line-height:1;margin-top:40px;letter-spacing:-.02em}
+.hook h1{font-size:68px;margin-top:22px}
+.hook p{color:#D7EBDF}
+.hook .foot{color:#BFE3CD}.hook .brand{color:#FBF8F2}
+/* picture cards: caption left, app picture right */
+.split{display:flex;gap:56px;flex:1;min-height:0;margin-top:8px}
+.say{flex:0 0 560px;display:flex;flex-direction:column}
+.say h1{font-size:56px}
+.say p{font-size:29px}
+.pic{flex:1;min-height:0;border-radius:28px;overflow:hidden;box-shadow:0 18px 48px rgba(28,36,32,.14);background:#fff}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:top}
+.phones{display:flex;gap:56px;justify-content:center;margin-top:30px}
+.phone{width:250px;height:440px;border-radius:44px;background:#1C2420;padding:12px;box-shadow:0 18px 48px rgba(28,36,32,.18)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:34px;display:block}
+.phonecard h1{font-size:52px}
+.phone-l{font-size:24px;text-align:center;margin-top:14px;color:#1C2420;font-weight:600}
+.tallphone{flex:0 0 330px;margin:0 auto;height:100%;border-radius:48px;background:#1C2420;padding:13px;box-shadow:0 18px 48px rgba(28,36,32,.18)}
+.tallphone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:36px;display:block}
+/* how it works */
+.flow{display:flex;align-items:stretch;gap:18px;margin-top:56px}
+.step{flex:1;border-radius:24px;padding:32px 30px;box-shadow:0 6px 24px rgba(28,36,32,.06)}
+.step .t{font-family:"Source Serif 4",Georgia,serif;font-size:40px;font-weight:700;line-height:1.1}
+.step .d{font-size:25px;line-height:1.35;margin-top:14px}
+.step .k{font-size:22px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.7}
+.arrow{align-self:center;font-size:56px;color:#0E5A3A;font-weight:700}
 `;
 
-function page(body: string, foot: string) {
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>${CSS}</style></head><body>${body}
+function page(body: string, foot: string, cls = "") {
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>${CSS}</style></head><body class="${cls}">${body}
 <div class="foot"><span><span class="brand">Owed</span> · For learning and checking only. Not financial or legal advice.</span><span>${esc(foot)}</span></div></body></html>`;
 }
 
-export function cards() {
-  const { v, then, stop, ask, feePct } = cardData();
+const kick = (n: number, text: string) => `<div class="kick"><span class="num">${String(n).padStart(2, "0")}</span>${esc(text)}</div>`;
+
+function pictureCard(n: number, k: string, title: string, body: string, img: string, foot: string, frame: "screen" | "phone" = "screen") {
+  const picture = frame === "phone"
+    ? `<div class="tallphone"><img alt="" src="${shot(img)}"></div>`
+    : `<div class="pic"><img alt="" src="${shot(img)}"></div>`;
+  return page(`${kick(n, k)}<div class="split"><div class="say"><h1>${title}</h1><p>${body}</p></div>${picture}</div>`, foot);
+}
+
+export function cards(): Card[] {
+  const { v, then, stop, ask, feePct, ok, wholeDollars } = cardData();
+  const total = `$${v["totals.confirmed.cents"]}`;
+  const groups = v["totals.confirmed.orgsWithCash"];
   const dated = `State file ${v.fileDate} · IRS file ${v.irsDate}`;
   return [
     {
-      file: "01-problem.png",
-      caption: `California holds ${v["totals.confirmed.cents"].replace(/^/, "$")} for ${v["totals.confirmed.orgsWithCash"]} nonprofits that never claimed it. Half of them are owed ${v.halfBelow} or less. This is a floor, not the full amount.`,
-      html: page(`<div class="kick">The problem</div>
-<h1>California is holding money that belongs to nonprofits.</h1>
-<div class="big">$${esc(v["totals.confirmed.cents"])}</div>
-<p>Confirmed for <b>${esc(v["totals.confirmed.orgsWithCash"])}</b> nonprofits, in ${esc(v["totals.confirmed.properties"])} payments. Half are owed ${esc(v.halfBelow)} or less. Claiming is free on the State Controller's site. Owed is not the State.</p>`, dated),
+      file: "01-hook.png",
+      caption: `California is holding ${total} for ${groups} nonprofits that never claimed it (Confirmed matches only). Half of them are owed ${v.halfBelow} or less. Owed finds the money, checks finder offers and shows how to claim it for free.`,
+      html: page(`${kick(1, "Owed · money the State is holding for nonprofits")}
+<div class="mega">${esc(wholeDollars)}</div>
+<h1>held for ${esc(groups)} California nonprofits.</h1>
+<p>Exactly ${esc(total)}, Confirmed matches only, so this is a floor. Half are owed ${esc(v.halfBelow)} or less. Claiming is free on the State Controller's site. Owed is not the State.</p>`, dated, "hook"),
     },
     {
-      file: "02-offer-checker.png",
+      file: "02-how-it-works.png",
+      caption: `How it works. The State's file (${v.stateRows} rows) is matched to the IRS list of ${v.irsOrgs} nonprofits. ${v.pairs} name pairs are scored by plain code, and only matches with proof are called Confirmed. Then Owed shows the free way to claim.`,
+      html: page(`${kick(2, "How it works")}
+<h1>Two public lists, matched by code, with proof.</h1>
+<div class="flow">
+<div class="step gray"><div class="k">1 · State file</div><div class="t">${esc(v.stateRows)} rows</div><div class="d">Money the State Controller is holding, dated ${esc(v.fileDate)}</div></div>
+<div class="arrow">→</div>
+<div class="step amber"><div class="k">2 · IRS list</div><div class="t">${esc(v.irsOrgs)} nonprofits</div><div class="d">Every California charity, dated ${esc(v.irsDate)}</div></div>
+<div class="arrow">→</div>
+<div class="step green"><div class="k">3 · Match + proof</div><div class="t">${esc(v.pairs)} pairs</div><div class="d">Name, city and address scored. Only sure ones are Confirmed.</div></div>
+<div class="arrow">→</div>
+<div class="step rose"><div class="k">4 · Claim free</div><div class="t">${esc(groups)} groups</div><div class="d">Steps for the State's own site. Never pay anyone to claim.</div></div>
+</div>`, "Plain code does the matching and the money math. No AI decides a match."),
+    },
+    {
+      file: "03-offer-checker.png",
       caption: `The offer checker. A finder asks for ${feePct}% of ${v["example.cash"]} plus money up front. California caps finder fees at 10%, so the most they may take is ${v["example.cap"]}. Plain rules with sources, no AI.`,
-      html: page(`<div class="kick">Is this offer fair?</div>
+      html: page(`${kick(3, "Is this offer fair?")}
 <h1>A finder wants ${feePct}% of ${esc(v["example.cash"])}, paid up front.</h1>
 <div class="verdict">${esc(stop)}</div>
 <div class="row">
@@ -85,9 +162,35 @@ export function cards() {
 </div>`, "Plain rules, each with a source link"),
     },
     {
-      file: "03-where-lost.png",
+      file: "04-reply-writer.png",
+      caption: `The reply writer (on "Is this offer fair?"). After a bad offer, Owed writes a short, polite "no thank you" that cites the 10% cap and asks for the State property ID. You copy it and send it yourself. Fixed text, no AI, nothing leaves the browser.`,
+      html: pictureCard(4, "Reply writer", "Say no politely, with the law in hand.", "After a bad offer, Owed writes a short note you can copy. It cites the 10% cap and asks for the State property ID. You send it yourself. Fixed text, no AI.", "reply.png", "Is this offer fair? · reply writer"),
+    },
+    {
+      file: "05-claim-packet.png",
+      caption: `The claim packet (/check/packet). One printable page for a group: each payment with its State ID and who sent it, the total (${v["example.cash"]} for this church), the most a finder could take (${v["example.cap"]}), and the free steps on the State's site.`,
+      html: pictureCard(5, "Claim packet", "One page to print and take to the board.", `Each payment with its State ID, the total, and the most a finder could take (${esc(v["example.cap"])} of ${esc(v["example.cash"])} here). Then the free steps on the State's own site.`, "packet.png", "Real group from the State file · /check/packet"),
+    },
+    {
+      file: "06-checkup.png",
+      caption: `The money check-up (/checkup) for treasurers. Seven yes / no / not sure questions turn into a short to-do list, each tip with a number from the State's file and a source. English and Spanish, no AI, nothing stored.`,
+      html: pictureCard(6, "Money check-up", "Seven questions, one to-do list.", "For a volunteer treasurer. Each \"no\" or \"not sure\" becomes a tip with a number from the State's file and a source. English and Spanish. Nothing is stored.", "checkup.png", "/checkup · works on a phone", "phone"),
+    },
+    {
+      file: "07-phone.png",
+      caption: `Phone first. Every page is built for a 375-pixel phone screen: the headline, a group's page with its amount, and the offer verdict. A treasurer can check an offer while the finder is still on the line.`,
+      html: page(`${kick(7, "Made for a phone")}
+<h1>Check an offer while the finder is still on the line.</h1>
+<div class="phones">
+<div><div class="phone"><img alt="" src="${shot("phone-home.png")}"></div><div class="phone-l">The headline</div></div>
+<div><div class="phone"><img alt="" src="${shot("phone-org.png")}"></div><div class="phone-l">A group's money</div></div>
+<div><div class="phone"><img alt="" src="${shot("phone-check.png")}"></div><div class="phone-l">The verdict</div></div>
+</div>`, "375-pixel screen, real pages", "phonecard"),
+    },
+    {
+      file: "08-where-lost.png",
       caption: `Where the money gets lost. ${v["topType.label"]} are ${v["topType.share"]} of Confirmed dollars, one holder kind called "other" is ${v["holderOther.share"]}, and the top 10 holders have ${v["hold.top10"]} (range ${v["hold.top10Lo"]} to ${v["hold.top10Hi"]}).`,
-      html: page(`<div class="kick">Where the money gets lost</div>
+      html: page(`${kick(8, "Where the money gets lost")}
 <h1>A few kinds of payment and a few companies hold most of it.</h1>
 <div class="row">
 <div class="box green"><div class="n">${esc(v["topType.share"])}</div><div class="l">of dollars are ${esc(v["topType.label"].toLowerCase())}. One single payment is ${esc(v["topProperty.dollars"])}.</div></div>
@@ -97,9 +200,9 @@ export function cards() {
 <p>Because one payment is so big, the page shows counts next to dollars.</p>`, dated),
     },
     {
-      file: "04-left-behind.png",
+      file: "09-left-behind.png",
       caption: `Who is left behind. Of ${v["lb.orgs"]} California nonprofits, big ones (income of 50 million dollars or more) are far more likely to have Confirmed money (${v["lb.bigRate"]}) than groups reporting no income (${v["lb.zeroRate"]}). Adjusted odds ratio ${v["lb.bigOdds"]}. Partly because the file only lists payments of about 500 dollars and up. Associations, not causes.`,
-      html: page(`<div class="kick">Who is left behind</div>
+      html: page(`${kick(9, "Who is left behind")}
 <h1>Big, old groups show up. Small, new ones mostly don't.</h1>
 <div class="row">
 <div class="box green"><div class="n">${esc(v["lb.bigRate"])}</div><div class="l">of groups with $50 million+ income have Confirmed money</div></div>
@@ -109,9 +212,9 @@ export function cards() {
 <p>Adjusted odds ratio for big groups: <b>${esc(v["lb.bigOdds"])}</b>. Partly because the file only lists payments of about $500 and up. These are links, not causes.</p>`, `${v["lb.orgs"]} groups in the IRS file`),
     },
     {
-      file: "05-accuracy-recall.png",
+      file: "10-accuracy-recall.png",
       caption: `Accuracy and recall, honestly. Two AI reviewers (not a person) called ${v["acc.right"]} of ${v["acc.pairs"]} new matches right (95% range ${v["acc.low"]} to 100%). But the Confirmed list holds only about ${v["recall.pct"]} of the real matches I can find, so the headline is a floor.`,
-      html: page(`<div class="kick">How sure am I?</div>
+      html: page(`${kick(10, "How sure am I?")}
 <h1>The matches look right. The list misses a lot.</h1>
 <div class="row">
 <div class="box green"><div class="n">${esc(v["acc.right"])} of ${esc(v["acc.pairs"])}</div><div class="l">new matches called right by two blind AI reviewers, not a person (95% range ${esc(v["acc.low"])} to 100%)</div></div>
@@ -121,23 +224,50 @@ export function cards() {
 <p>So the big number is a floor. No result does not mean nothing is owed.</p>`, "Small samples, not a statewide rate"),
     },
     {
-      file: "06-before-after.png",
-      caption: `Before and after. Owed was built Dec 5–12, 2026 for BUILD 4 ALL (${then.cash} for ${then.groups} groups, ${then.tests} tests). For this competition I added the offer checker, the "where money gets lost" page, the "who is left behind" study, fresh data (${v["totals.confirmed.cents"].replace(/^/, "$")} for ${v["totals.confirmed.orgsWithCash"]} groups) and ${v.tests} tests.`,
-      html: page(`<div class="kick">What is new for this competition</div>
+      file: "11-oklahoma.png",
+      caption: `A second state (/ok). The same code ran on Oklahoma's file: ${ok.cash} in Confirmed matches for ${ok.groups} groups. A blind check found ${ok.right} right, 0 wrong and ${ok.unsure} unsure out of 100. Oklahoma's file has no claim status, so the page says "reported", and it is never added to the California number.`,
+      html: pictureCard(11, "A second state", "The same code works on Oklahoma.", `${esc(ok.cash)} in Confirmed matches for ${esc(ok.groups)} groups. Blind check: ${esc(ok.right)} right, 0 wrong, ${esc(ok.unsure)} unsure out of 100. It is a separate list, never added to California.`, "ok.png", "/ok · Oklahoma's own file and claim site"),
+    },
+    {
+      file: "12-before-after.png",
+      caption: `Before and after. Owed was built Dec 5–12, 2026 for BUILD 4 ALL (${then.cash} for ${then.groups} groups, ${then.tests} tests). For this competition I added the offer checker, the letter scanner and reply writer, the claim packet, the money check-up, the "where money gets lost" page, the "who is left behind" study, Oklahoma, fresh data (${total} for ${groups} groups) and ${v.tests} tests.`,
+      html: page(`${kick(12, "What is new for this competition")}
 <h1>Owed existed. Here is what I built since Dec 17.</h1>
 <div class="row">
-<div class="box gray"><div class="l"><b>Before (BUILD 4 ALL, Dec 5–12)</b></div>
+<div class="box gray" style="flex:0 0 540px"><div class="l"><b>Before (BUILD 4 ALL, Dec 5–12)</b></div>
 <ul><li>${esc(then.cash)} for ${esc(then.groups)} groups</li><li>Matching, privacy filter, search, claim steps</li><li>${esc(then.tests)} automated tests</li></ul></div>
 <div class="box green"><div class="l"><b>Built for this competition</b></div>
-<ul><li>$${esc(v["totals.confirmed.cents"])} for ${esc(v["totals.confirmed.orgsWithCash"])} groups (fresh file)</li><li>"Is this offer fair?" checker</li><li>Where money gets lost · who is left behind</li><li>${esc(v.tests)} automated tests</li></ul></div>
+<ul><li>${esc(total)} for ${esc(groups)} groups (fresh file)</li><li>Offer checker · letter scanner · reply writer</li><li>Claim packet · money check-up for treasurers</li><li>Where money gets lost · who is left behind · Oklahoma</li><li>${esc(v.tests)} automated tests</li></ul></div>
 </div>`, "Full list: DISCLOSURE.md"),
     },
   ];
 }
 
+const THUMB_CSS = `
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1280px;height:720px;background:#0E5A3A;color:#FBF8F2;font-family:"Public Sans",ui-sans-serif,system-ui,-apple-system,sans-serif;padding:64px 80px;display:flex;flex-direction:column;overflow:hidden}
+.title{font-family:"Source Serif 4",Georgia,serif;font-size:150px;font-weight:700;line-height:1}
+.money{font-family:"Source Serif 4",Georgia,serif;font-size:190px;font-weight:700;line-height:1;margin-top:40px;color:#FFE7A8;letter-spacing:-.02em}
+.sub{font-size:52px;font-weight:700;line-height:1.15;margin-top:26px}
+.tag{margin-top:auto;font-size:30px;color:#BFE3CD}
+`;
+
+export function thumbnail(): { html: string; text: string } {
+  const { v, wholeDollars } = cardData();
+  const groups = v["totals.confirmed.orgsWithCash"];
+  const text = `Owed · ${wholeDollars} held for ${groups} California nonprofits`;
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>${THUMB_CSS}</style></head><body>
+<div class="title">Owed</div>
+<div class="money">${esc(wholeDollars)}</div>
+<div class="sub">held for ${esc(groups)} California nonprofits</div>
+<div class="tag">Find it. Check the offer. Claim it free.</div></body></html>`;
+  return { html, text };
+}
+
 async function main() {
   mkdirSync(OUT, { recursive: true });
   const list = cards();
+  const thumb = thumbnail();
   const browser = await chromium.launch();
   try {
     const pg = await browser.newPage({ viewport: { width: 1600, height: 900 } });
@@ -146,18 +276,28 @@ async function main() {
       await pg.screenshot({ path: path.join(OUT, c.file), clip: { x: 0, y: 0, width: 1600, height: 900 } });
       console.log("wrote", c.file);
     }
+    const tp = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+    await tp.setContent(thumb.html, { waitUntil: "load" });
+    await tp.screenshot({ path: THUMB, clip: { x: 0, y: 0, width: 1280, height: 720 } });
+    console.log("wrote thumbnail.png");
   } finally {
     await browser.close();
   }
   const md = [
     "# Gallery cards (Devpost) — Global FinTech",
     "",
-    "Made by `node scripts/gallery-cards/render.ts`. 1600×900 PNG. Every number is read from the data files at render time",
-    "(through `docs/gf/fill.ts`, plus DISCLOSURE.md for the old BUILD 4 ALL numbers). Rerun after any data change.",
+    "Made by `node scripts/gallery-cards/render.ts`. 1600×900 PNG, in judge order. Every number is read from the data files at",
+    "render time (through `docs/gf/fill.ts`, plus DISCLOSURE.md for the old BUILD 4 ALL numbers and DATA-NOTES.md for Oklahoma).",
+    "App pictures come from `docs/gf/gallery-cards/shots/` (remake with `BASE_URL=http://localhost:<port> node scripts/gallery-cards/shots.ts`",
+    "while the app runs with OWED_DATA=live). Rerun after any data change. Upload in this order; paste each caption under its image.",
     "",
     "| File | Caption |",
     "|---|---|",
     ...list.map((c) => `| gallery-cards/${c.file} | ${c.caption.replace(/\|/g, "\\|")} |`),
+    "",
+    "## Video thumbnail",
+    "",
+    `docs/gf/thumbnail.png (1280×720): "${thumb.text}". Use it as the YouTube thumbnail.`,
     "",
   ].join("\n");
   writeFileSync(path.join(ROOT, "docs/gf/GALLERY-CARDS.md"), md);
