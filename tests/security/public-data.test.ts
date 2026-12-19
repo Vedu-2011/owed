@@ -2,8 +2,7 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-// @ts-expect-error plain .mjs without types
-import { problemWithName } from "@/pipeline/audit/people.mjs";
+import { problemWithName } from "../../pipeline/audit/people.mjs";
 
 const ROOT = path.join(process.cwd(), "public-data", "live");
 const EMAIL = /[^\s@]+@[^\s@]+\.[a-z]{2,}/i;
