@@ -13,6 +13,16 @@ const int = (n: number) => n.toLocaleString("en-US");
 
 export interface Clip { slug: string; shot: string; line: string }
 
+/** The two report findings read by clip 08 and drawn on its card. */
+export function findings() {
+  const county = json("analysis/county/county-rates.json").compare.nonmetroVsMetroRateRatio;
+  const text = readFileSync(path.join(ROOT, "analysis/recall-variant/REPORT.md"), "utf8");
+  const money = text.match(/Together they point to about \*\*(\$[\d.]+ million) more\*\*/);
+  const pct = text.match(/about \*\*(\d+)% on top of the headline\*\*/);
+  if (!money || !pct) throw new Error("Cannot find the looser-rules result in analysis/recall-variant/REPORT.md");
+  return { county, looserMoney: money[1], looserPct: pct[1] };
+}
+
 export function buildClips(): Clip[] {
   const v = buildValues();
   const org = json("public-data/live/index.json").orgs.find((o: any) => o.ein === "770039617");
@@ -21,36 +31,31 @@ export function buildClips(): Clip[] {
   const okCheck = okNotes.match(/\*\*0 wrong, (\d+) right, (\d+) can't tell\*\*/);
   if (!okCheck) throw new Error("Cannot find the Oklahoma blind-check result in DATA-NOTES.md");
   const okC = ok.totals.confirmed;
-  const county = json("analysis/county/county-rates.json").compare.nonmetroVsMetroRateRatio;
-  const looserText = readFileSync(path.join(ROOT, "analysis/recall-variant/REPORT.md"), "utf8");
-  const looserMoney = looserText.match(/Together they point to about \*\*(\$[\d.]+ million) more\*\*/);
-  const looserPct = looserText.match(/about \*\*(\d+)% on top of the headline\*\*/);
-  if (!looserMoney || !looserPct) throw new Error("Cannot find the looser-rules result in analysis/recall-variant/REPORT.md");
-  return [
+    return [
     { slug: "00-title", shot: "Card (gallery 01-problem): California is holding money that belongs to nonprofits, with the headline. 4 s.",
-      line: `California is holding money that belongs to nonprofits. Most never hear about it.` },
+      line: `California is holding money that belongs to nonprofits.` },
     { slug: "01-real-group", shot: "Group page of the church (/org/770039617): name, amount, 'why I think it is this group'. Desktop.",
       line: `A church in ${org.city}, California. The State is holding ${usd(org.totalConfirmed)} for it.` },
     { slug: "02-home-headline", shot: "Home: the headline number and file dates. Desktop.",
       line: `It is one of ${v["totals.confirmed.orgsWithCash"]} nonprofits I matched, owed $${v["totals.confirmed.cents"]} together. Half are owed ${v.halfBelow} or less. And some people who offer to help take a cut.` },
     { slug: "03-insights", shot: "/insights: scroll the commission line, holders, treasurer tips. Desktop.",
-      line: `I built Owed to find this money, and the voice you hear is AI. Where does the money get lost? One commission payment is ${v["topType.share"]} of the dollars, so I show counts too. Finders could take up to ${v.feeCeiling}, if every group hired one.` },
+      line: `I built Owed to find this money, and the voice you hear is AI. Where does the money get lost? One commission payment is ${v["topType.share"]} of the dollars. Finders could take up to ${v.feeCeiling}, if every group hired one.` },
     { slug: "04-check-offer", shot: "/check: type the church's amount, a 25% fee, press the button; verdict and law quote. Desktop.",
-      line: `New here: the offer checker. A finder asks for twenty-five percent of ${v["example.cash"]}. California allows ten at most. The checker says stop and quotes the law. At ten percent the group keeps ${v["example.keep"]}.` },
+      line: `New here: the offer checker. A finder asks for twenty-five percent of ${v["example.cash"]}. California allows ten at most. At ten percent the group keeps ${v["example.keep"]}.` },
     { slug: "05-letter-reply", shot: "/check: paste the 'over the limit' sample letter, press Scan (risky words marked), then the written reply under the verdict. Desktop.",
       line: `Finders also send letters. I paste one in and Owed marks risky words, like a fee over ten percent or money up front. Then it writes a reply I can copy. Fixed rules, no AI, and nothing leaves my browser.` },
     { slug: "06-check-phone", shot: "/check on a phone (375px), same offer, verdict. Phone.",
       line: `It works on a phone.` },
     { slug: "07-research", shot: "/research: the accuracy table, recall, then 'Who is left behind?' and the download pack. Desktop.",
-      line: `How sure am I? Two AI reviewers, not a person, read ${v["acc.pairs"]} random matches: ${v["acc.right"]} same group, ${v["acc.wrong"]} different. But Confirmed holds only about ${v["recall.pct"]} of the real matches I can find, so the total is a floor. I compared these groups with all ${v["lb.orgs"]} California nonprofits: the biggest are the most likely to be on the list. The data and code are free to download.` },
+      line: `How sure am I? Two AI reviewers, not a person, read ${v["acc.pairs"]} random matches: ${v["acc.right"]} same group, ${v["acc.wrong"]} different. But Confirmed holds only about ${v["recall.pct"]} of the real matches I can find, so the total is a floor. Among all ${v["lb.orgs"]} California nonprofits, the biggest are the most likely to be on the list. The data and code are free to download.` },
     { slug: "08-findings", shot: "Card made from analysis/county and analysis/recall-variant: two findings, each with its number and its caveat. Desktop.",
-      line: `Two more checks. Rural and urban counties show no clear difference: ratio ${county.rr.toFixed(2)}, range ${county.lo.toFixed(2)} to ${county.hi.toFixed(2)}. And looser matching rules point to about ${looserMoney[1]} more, but one property is a third of it, so I do not add it.` },
+      line: `Two more checks. Rural and urban counties show no clear difference. Looser matching rules point to about a million dollars more, but one property is a third of it, so I do not add it.` },
     { slug: "09-oklahoma", shot: "/ok: Oklahoma page with its total and the blind-check line. Desktop.",
-      line: `I also ran Oklahoma: ${usd(okC.dollars)} for ${int(okC.orgs)} groups, on its own page. ${okCheck[1]} of 100 checked pairs right, none wrong. Its file has no claim status, so it says reported, not unclaimed.` },
+      line: `I also ran Oklahoma: ${usd(okC.dollars)} for ${int(okC.orgs)} groups. ${okCheck[1]} of 100 checked pairs right, none wrong. Its file has no claim status, so it says reported, not unclaimed.` },
     { slug: "10-spanish", shot: "/es/check: the same offer in Spanish. Desktop.",
       line: `It works in Spanish too.` },
     { slug: "11-close", shot: "Card (gallery 06-before-after): what existed before and what is new since Dec 17. Voice gives the AI disclosure.",
-      line: `Owed began at an earlier hackathon. The offer checker, the letter scanner, the loss page and the research checks are new here. AI helped me write the code; the matching and money math are plain code. This is not legal advice. Check the group. Check the offer. Keep what's yours.` },
+      line: `Owed began at an earlier hackathon. The checker, letter scanner, loss page and research checks are new here. AI helped me write the code; the matching and money math are plain code. This is not legal advice. Check the group. Check the offer. Keep what's yours.` },
   ];
 }
 

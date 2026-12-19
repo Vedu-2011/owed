@@ -1,12 +1,12 @@
-California is holding money that belongs to nonprofits. Most never hear about it.
+California is holding money that belongs to nonprofits.
 A church in Simi Valley, California. The State is holding $1,314.20 for it.
 It is one of 487 nonprofits I matched, owed $3,977,248.02 together. Half are owed $1,450 or less. And some people who offer to help take a cut.
-I built Owed to find this money, and the voice you hear is AI. Where does the money get lost? One commission payment is 38.4% of the dollars, so I show counts too. Finders could take up to $397,724.80, if every group hired one.
-New here: the offer checker. A finder asks for twenty-five percent of $1,314.20. California allows ten at most. The checker says stop and quotes the law. At ten percent the group keeps $1,182.78.
+I built Owed to find this money, and the voice you hear is AI. Where does the money get lost? One commission payment is 38.4% of the dollars. Finders could take up to $397,724.80, if every group hired one.
+New here: the offer checker. A finder asks for twenty-five percent of $1,314.20. California allows ten at most. At ten percent the group keeps $1,182.78.
 Finders also send letters. I paste one in and Owed marks risky words, like a fee over ten percent or money up front. Then it writes a reply I can copy. Fixed rules, no AI, and nothing leaves my browser.
 It works on a phone.
-How sure am I? Two AI reviewers, not a person, read 100 random matches: 100 same group, 0 different. But Confirmed holds only about 17% of the real matches I can find, so the total is a floor. I compared these groups with all 205,183 California nonprofits: the biggest are the most likely to be on the list. The data and code are free to download.
-Two more checks. Rural and urban counties show no clear difference: ratio 1.26, range 0.78 to 2.05. And looser matching rules point to about $1.09 million more, but one property is a third of it, so I do not add it.
-I also ran Oklahoma: $387,614.27 for 165 groups, on its own page. 99 of 100 checked pairs right, none wrong. Its file has no claim status, so it says reported, not unclaimed.
+How sure am I? Two AI reviewers, not a person, read 100 random matches: 100 same group, 0 different. But Confirmed holds only about 17% of the real matches I can find, so the total is a floor. Among all 205,183 California nonprofits, the biggest are the most likely to be on the list. The data and code are free to download.
+Two more checks. Rural and urban counties show no clear difference. Looser matching rules point to about a million dollars more, but one property is a third of it, so I do not add it.
+I also ran Oklahoma: $387,614.27 for 165 groups. 99 of 100 checked pairs right, none wrong. Its file has no claim status, so it says reported, not unclaimed.
 It works in Spanish too.
-Owed began at an earlier hackathon. The offer checker, the letter scanner, the loss page and the research checks are new here. AI helped me write the code; the matching and money math are plain code. This is not legal advice. Check the group. Check the offer. Keep what's yours.
+Owed began at an earlier hackathon. The checker, letter scanner, loss page and research checks are new here. AI helped me write the code; the matching and money math are plain code. This is not legal advice. Check the group. Check the offer. Keep what's yours.
