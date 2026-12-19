@@ -4,12 +4,12 @@ import { SOURCES } from "@/lib/check/sources";
 import { findingText, money, wordsFor, type CheckWords, type Lang } from "@/lib/check/words";
 import { readCheckForm, type CheckForm, type SearchParams } from "@/lib/check/params";
 import { orgCash, type OrgCash } from "@/lib/check/org";
-import { SAMPLE_AMOUNT_CENTS } from "@/lib/check/samples";
+import { SAMPLES, SAMPLE_AMOUNT_CENTS, sampleHref } from "@/lib/check/samples";
 import { CENTER_EN, CENTER_ES, type CenterWords } from "@/lib/check/words-center";
 import { replyKind } from "@/lib/check/reply";
 import { LetterScanner } from "./LetterScanner";
 import { ReplyWriter } from "./ReplyWriter";
-import { CARD, FOCUS, LawBox, OrgCard, PacketLink, SamplePicker, WorkedExamples } from "./CheckParts";
+import { CARD, FirstExample, FOCUS, LawBox, OrgCard, PacketLink, RuleTable, SamplePicker, WorkedExamples } from "./CheckParts";
 
 const FIELD =
   `min-h-12 w-full rounded-xl bg-field px-4 text-lg text-ink shadow-[inset_0_1px_2px_rgb(28_36_32/.12)] placeholder:text-quiet ${FOCUS}`;
@@ -138,6 +138,7 @@ function Result({ r, w, lang, org }: { r: CheckResult; w: CheckWords; lang: Lang
         </p>
         {keepLine ? <p className="mt-3 text-xl font-semibold sm:text-2xl" data-testid="keep-line">{keepLine}</p> : null}
         <p className="mt-2 text-lg">{w.verdictLead[r.verdict]}</p>
+        {r.verdict !== "unknown" ? <p className="mt-2 text-[15px] font-semibold" data-testid="verdict-estate">{w.estateLine}</p> : null}
         {r.verdict !== "unknown" ? <p className="mt-2 text-[15px]" data-testid="verdict-caveat">{w.caveat}</p> : null}
       </div>
       {r.findings.length > 0 ? (
@@ -170,7 +171,10 @@ async function FormAndResult({ searchParams, w, lang }: { searchParams: Promise<
   const c = centerFor(lang);
   return (
     <>
-      {result ? <Result r={result} w={w} lang={lang} org={known} /> : null}
+      {result ? <Result r={result} w={w} lang={lang} org={known} /> : (
+        <FirstExample lang={lang} amountCents={SAMPLE_AMOUNT_CENTS} fee={SAMPLES[1].fee}
+          href={sampleHref(w.checkHref, SAMPLES[1], SAMPLE_AMOUNT_CENTS, null)} />
+      )}
       <div className="flex flex-col gap-8 print:hidden">
         {form.org ? <OrgCard c={c} lang={lang} orgId={form.org} org={org} /> : null}
         <LetterScanner lang={lang} base={w.checkHref} org={known} />
@@ -197,6 +201,7 @@ export function CheckView({ searchParams, lang }: { searchParams: Promise<Search
       <div className="flex flex-col gap-8 print:hidden">
         <LawBox c={centerFor(lang)} />
         <WorkedExamples c={centerFor(lang)} />
+        <RuleTable lang={lang} />
       </div>
 
       <section aria-labelledby="free-h" className={`${CARD} flex flex-col gap-3 bg-green-tint print:hidden`}>

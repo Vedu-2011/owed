@@ -5,18 +5,18 @@ import { CLAIM_ES } from "@/components/claim/es";
 import { PrintButton } from "@/components/claim/PrintButton";
 import { orgCash, cleanOrgId, type OrgCash } from "@/lib/check/org";
 import type { SearchParams } from "@/lib/check/params";
-import { SOURCES } from "@/lib/check/sources";
 import { money, wordsFor, type Lang } from "@/lib/check/words";
 import { PACKET_EN, PACKET_ES, type PacketWords } from "@/lib/check/words-center";
 import { formatDate } from "@/lib/ui/money";
 import { CARD, FOCUS, LINK } from "./CheckParts";
+import { BoardNote, ClaimChecklist } from "./KitParts";
 
 const PRINT_CARD = `${CARD} print:p-0 print:shadow-none`;
 const packetWords = (lang: Lang): PacketWords => (lang === "es" ? PACKET_ES : PACKET_EN);
 
 function MoneyTable({ o, p, lang }: { o: OrgCash; p: PacketWords; lang: Lang }) {
   return (
-    <section aria-labelledby="money-h" className={`${PRINT_CARD} flex flex-col gap-3 print:gap-1`}>
+    <section aria-labelledby="money-h" className={`${PRINT_CARD} flex flex-col gap-3 print:hidden`}>
       <h2 id="money-h" className="text-xl font-semibold">{p.moneyHeading}</h2>
       {/* On a phone the four columns stack into one card per property; on paper and wide screens it is a table. */}
       <table className="w-full text-left text-[15px] print:text-[10pt]" data-testid="packet-table">
@@ -68,22 +68,6 @@ function Steps({ p, lang }: { p: PacketWords; lang: Lang }) {
   );
 }
 
-function Papers({ p, lang }: { p: PacketWords; lang: Lang }) {
-  const src = SOURCES.claimit_papers;
-  return (
-    <section aria-labelledby="papers-h" className={`${PRINT_CARD} flex flex-col gap-2`} data-testid="packet-papers">
-      <h2 id="papers-h" className="text-xl font-semibold">{p.papersHeading}</h2>
-      <p>{p.papersLead} <q lang="en" className="font-semibold">{src.quote}</q></p>
-      <p>{p.papersCheck}</p>
-      <p>
-        <a href={src.url} className={LINK}>{p.papersLink}</a>
-        <span className="hidden print:inline"> ({src.url.replace(/^https:\/\//, "")})</span>
-        {" "}· {formatDate(src.opened, lang)}
-      </p>
-    </section>
-  );
-}
-
 function Missing({ p, lang, title, body }: { p: PacketWords; lang: Lang; title: string; body: string }) {
   return (
     <section className={`${CARD} flex flex-col gap-3`} data-testid="packet-missing">
@@ -109,9 +93,10 @@ async function Packet({ searchParams, lang }: { searchParams: Promise<SearchPara
         <p>{p.intro(o.city)}</p>
         <p className="text-quiet">{p.ein}: <span className="font-mono">{o.ein}</span> · {p.fileDate(formatDate(o.fileDate, lang))}</p>
       </header>
+      <ClaimChecklist o={o} lang={lang} />
       <MoneyTable o={o} p={p} lang={lang} />
       <Steps p={p} lang={lang} />
-      <Papers p={p} lang={lang} />
+      <BoardNote o={o} lang={lang} />
       <div className="flex flex-col gap-3 print:hidden">
         <PrintButton label={p.printLabel} hint={p.printHint} />
         <a href={`${w.checkHref}?org=${encodeURIComponent(id)}`} className={`${LINK} self-start ${FOCUS}`}>{p.backToCheck}</a>

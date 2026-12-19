@@ -103,6 +103,11 @@ const PipelineLite = z.object({
   pairsScored: z.number().int(), pairsIfAll: z.number().int(),
   tiers: z.object({ confirmed: z.number().int(), likely: z.number().int(), cantTell: z.number().int() }),
   twice: z.object({ onlyInFirst: z.number().int(), onlyInSecond: z.number().int() }).optional(),
+  groupRows: z.number().int().optional(), ownerRowsMatched: z.number().int().optional(),
+  heldBack: z.object({ groups: z.number().int(), confirmed: z.number().int() }).optional(),
+  published: z.object({
+    confirmedProperties: z.number().int(), confirmedGroups: z.number().int(), groupsWithCash: z.number().int(), likelyProperties: z.number().int(),
+  }).optional(),
 });
 export type ResearchFacts = z.infer<typeof InsightsLite> & { pipeline: z.infer<typeof PipelineLite> | null };
 

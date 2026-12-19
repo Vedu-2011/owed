@@ -16,18 +16,33 @@ export function makeFmt(lang: Lang): Fmt {
 
 const LINK = "inline-flex min-h-12 items-center text-lg font-semibold text-money underline underline-offset-4 hover:no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus";
 
+/** Three plain sentences, one per finding. The longer cards and cautions sit in a fold below. */
 export function Findings({ n, lab, lang }: { n: FindingNumbers; lab: LabStrings; lang: Lang }) {
   const f = makeFmt(lang);
+  const items = lab.findings(n, f);
   return (
-    <ol className="grid gap-4 lg:grid-cols-3" data-testid="findings">
-      {lab.findings(n, f).map((x, i) => (
-        <li key={x.title} className={`${CARD} space-y-3`} data-testid={`finding-${i + 1}`}>
-          <h3 className="text-xl font-semibold leading-snug"><span className="mr-2 text-money">{i + 1}.</span>{x.title}</h3>
-          <p className="text-lg">{x.body}</p>
-          <p className="rounded-xl bg-amber-tint p-3 text-base text-amber-ink">{x.caution}</p>
-        </li>
-      ))}
-    </ol>
+    <div className="space-y-4">
+      <ol className="max-w-3xl space-y-4" data-testid="findings-plain">
+        {items.map((x, i) => (
+          <li key={x.title} className="flex gap-4" data-testid={`finding-plain-${i + 1}`}>
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-money font-heading text-lg text-white" aria-hidden="true">{i + 1}</span>
+            <span className="font-heading text-xl leading-snug sm:text-2xl">{x.plain}</span>
+          </li>
+        ))}
+      </ol>
+      <details className="group" data-testid="findings-details">
+        <summary className={`${LINK} cursor-pointer`}>{lab.detailsLabel}</summary>
+        <ol className="mt-4 grid gap-4 lg:grid-cols-3" data-testid="findings">
+          {items.map((x, i) => (
+            <li key={x.title} className={`${CARD} space-y-3`} data-testid={`finding-${i + 1}`}>
+              <h3 className="text-xl font-semibold leading-snug"><span className="mr-2 text-money">{i + 1}.</span>{x.title}</h3>
+              <p className="text-lg">{x.body}</p>
+              <p className="rounded-xl bg-amber-tint p-3 text-base text-amber-ink">{x.caution}</p>
+            </li>
+          ))}
+        </ol>
+      </details>
+    </div>
   );
 }
 

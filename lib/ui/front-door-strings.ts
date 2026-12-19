@@ -4,6 +4,8 @@ import type { Lang } from "@/lib/ui/strings";
 
 export interface FrontDoorStrings {
   heroLine: string;
+  heroCheckButton: string;
+  heroSearchButton: string;
   heroLink: string;
   kicker: string;
   title: string;
@@ -19,12 +21,14 @@ export interface FrontDoorStrings {
 }
 
 export const FRONT_DOOR_EN: FrontDoorStrings = {
+  heroCheckButton: "Check a finder's offer",
+  heroSearchButton: "Search for your group",
   heroLine: "Claiming is free. A paid finder can take up to 10%.",
   heroLink: "Got an offer? Check it",
   kicker: "Before you sign anything",
   title: "Claiming is free. A paid finder can take up to 10%.",
   body: (total, groups, fee) =>
-    `Some companies offer to get a group's money back for a cut. On the ${total} held for ${groups}, that cut could be up to ${fee} if every group used a finder at the 10% cap. Claiming it yourself on the State's site costs $0.`,
+    `Some companies offer to get a group's money back for a cut. On the ${total} held for ${groups}, that cut could be up to ${fee} in fees (a ceiling, not savings: it only happens if every group used a finder at the 10% cap). Claiming it yourself on the State's site costs $0.`,
   lawNote: "California caps a finder's fee at 10% (Code of Civil Procedure §1582).",
   cards: [
     { href: "/check", title: "Is this offer fair?", body: "Type in the fee they want. See what you keep and any warning signs.", testid: "door-check" },
@@ -44,12 +48,14 @@ export const FRONT_DOOR_EN: FrontDoorStrings = {
 };
 
 export const FRONT_DOOR_ES: FrontDoorStrings = {
+  heroCheckButton: "Revise la oferta de un buscador",
+  heroSearchButton: "Busque su grupo",
   heroLine: "Reclamar es gratis. Un buscador pagado puede cobrar hasta 10%.",
   heroLink: "¿Le hicieron una oferta? Revísela",
   kicker: "Antes de firmar algo",
   title: "Reclamar es gratis. Un buscador pagado puede cobrar hasta 10%.",
   body: (total, groups, fee) =>
-    `Algunas compañías ofrecen recuperar el dinero de un grupo a cambio de una parte. De los ${total} guardados para ${groups}, esa parte podría llegar a ${fee} si cada grupo usara un buscador al límite de 10%. Reclamarlo usted mismo en el sitio del Estado cuesta $0.`,
+    `Algunas compañías ofrecen recuperar el dinero de un grupo a cambio de una parte. De los ${total} guardados para ${groups}, esa parte podría llegar a ${fee} en comisiones (un tope, no un ahorro: solo pasaría si cada grupo usara un buscador al límite de 10%). Reclamarlo usted mismo en el sitio del Estado cuesta $0.`,
   lawNote: "California pone un límite de 10% a lo que cobra un buscador (Código de Procedimiento Civil §1582).",
   cards: [
     { href: "/es/check", title: "¿Es justa esta oferta?", body: "Escriba lo que le quieren cobrar. Vea cuánto le queda y las señales de alerta.", testid: "door-check" },

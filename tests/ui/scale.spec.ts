@@ -28,8 +28,9 @@ for (const lang of ["en", "es"] as const) {
         const line = page.getByTestId("scale-sentence");
         await expect(line).toHaveText(scaleSentence(scaleFacts(SCALE, lang), lang));
         await expect(line).toContainText(lang === "es" ? "como los de una empresa" : "end like a company's");
-        // The scale line sits in the hero, right under the headline numbers.
-        await expect(page.locator("#find").getByTestId("scale-line")).toBeVisible();
+        // The scale line sits in its own band lower on the page, not in the hero.
+        await expect(page.locator("#find").getByTestId("scale-line")).toHaveCount(0);
+        await expect(page.getByTestId("scale-band").getByTestId("scale-line")).toBeVisible();
       } else {
         await expect(page.getByTestId("scale-line")).toHaveCount(0);
       }

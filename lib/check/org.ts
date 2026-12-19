@@ -14,6 +14,8 @@ export interface PacketRow {
   typeEn: string;
   typeEs: string;
   holder: string | null;
+  /** When the holder reported it to the State (YYYY-MM-DD), or null when the file has no date. */
+  reportedOn: string | null;
 }
 
 export interface OrgCash {
@@ -61,6 +63,7 @@ export function orgCashFrom(r: OrgResult, labels: TypeLabels): OrgCash {
       typeEn: label?.en ?? rawLabel(type),
       typeEs: label?.es ?? rawLabel(type),
       holder: p.holder ?? null,
+      reportedOn: p.reportedOn ?? null,
     });
   }
   rows.sort((a, b) => b.cents - a.cents || a.id.localeCompare(b.id));

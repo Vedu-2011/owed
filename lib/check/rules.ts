@@ -168,7 +168,7 @@ function feeFindings(amountCents: number | null, fee: number | null, unit: FeeUn
   return out;
 }
 
-const FLAG_RULES: Readonly<Record<FlagKey, { severity: Severity; sources: readonly SourceId[] }>> = {
+export const FLAG_RULES: Readonly<Record<FlagKey, { severity: Severity; sources: readonly SourceId[] }>> = {
   upfront: { severity: "stop", sources: ["ccp1582_upfront", "ftc_upfront"] },
   bank: { severity: "stop", sources: ["ftc_personal"] },
   ssn: { severity: "warn", sources: ["ftc_personal"] },

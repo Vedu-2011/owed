@@ -173,7 +173,8 @@ describe("smallFirstPicks", () => {
   it("only Confirmed cash under the line; Likely-only and big groups never show", () => {
     const rows = [
       org("food", "Alpha", [{ amount: 150 }]),
-      org("health", "Beta", [{ amount: 1999.99 }]),
+      org("health", "Beta", [{ amount: 1999.49 }]),
+      org("other", "Edge", [{ amount: 1999.99 }]),
       org("youth", "Gamma", [{ amount: 2000 }]),
       org("faith", "Delta", [{ amount: 50_000 }]),
       org("other", "Eps", [{ amount: 300, tier: "likely" }]),
