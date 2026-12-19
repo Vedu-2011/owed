@@ -46,7 +46,8 @@ export function buildValues(): Record<string, string> {
   if (topType.properties !== 1) throw new Error("Top payment type is no longer one single payment; reword the template.");
   const other = ins.byHolderKind.find((k: any) => k.kind === "other");
 
-  const example = json("public-data/live/orgs/770039617.json");
+  const EXAMPLE_EIN = "770039617";
+  const example = json(`public-data/live/orgs/${EXAMPLE_EIN}.json`);
   const exCents = cents(example.totalConfirmed);
   const capCents = Math.floor(exCents / 10);
 
@@ -75,12 +76,22 @@ export function buildValues(): Record<string, string> {
   const term = (name: string) => must(lb.models[0].terms.find((t: any) => t.name === name), `left-behind term ${name}`);
   const pct2 = (n: number) => `${(n * 100).toFixed(2)}%`;
   const or = (name: string, d = 1) => `${term(name).oddsRatio.toFixed(d)} (range ${term(name).oddsLo.toFixed(d)} to ${term(name).oddsHi.toFixed(d)})`;
+  const okIdx = json("public-data/live/ok/index.json");
+  const okBlind = must(notes.match(/(\d+) new random Confirmed pairs[\s\S]*?\*\*(\d+) wrong, (\d+) right/), "Oklahoma blind check in DATA-NOTES.md");
   const old = bench.previous;
   const fresh = bench.fresh.confirmed;
   return {
     "totals.confirmed.cents": usd(index.totals.confirmed.dollars).slice(1),
     "totals.confirmed.orgsWithCash": int(index.totals.confirmed.orgsWithCash),
     "totals.confirmed.properties": int(index.totals.confirmed.properties),
+    "tagline.money": `$${(index.totals.confirmed.dollars / 1e6).toFixed(2)}M`,
+    "example.ein": EXAMPLE_EIN,
+    "example.amount": (exCents / 100).toFixed(2),
+    "ok.cash": usd(okIdx.totals.confirmed.dollars),
+    "ok.groups": int(okIdx.totals.confirmed.orgs),
+    "ok.pairs": okBlind[1],
+    "ok.wrong": okBlind[2],
+    "ok.right": okBlind[3],
     fileDate: day(ins.fileDate),
     irsDate: day(ins.irsDate),
     halfBelow: usd(median).replace(".00", ""),
@@ -144,6 +155,9 @@ export function buildValues(): Record<string, string> {
   };
 }
 
+// The shared top of both write-ups lives in DEVPOST-TOP.template.md and is dropped in as {{top}}.
+const withTop = (values: Record<string, string>) => ({ ...values, top: render(read("docs/gf/DEVPOST-TOP.template.md"), values) });
+
 export function render(template: string, values: Record<string, string>): string {
   const out = template.replace(/\{\{([^}]+)\}\}/g, (_m, key: string) => {
     const v = values[key.trim()];
@@ -157,17 +171,17 @@ export function render(template: string, values: Record<string, string>): string
 const STAMP = "Filled from public-data/live/*.json, bench/results.json, docs/DATA-NOTES.md and docs/SOURCES.md by `node docs/gf/fill.ts`. Do not edit by hand: edit docs/gf/DEVPOST.template.md and re-run. `npx vitest run tests/docs` checks it.";
 
 export function buildDevpost(): string {
-  const body = render(read("docs/gf/DEVPOST.template.md"), buildValues());
+  const body = render(read("docs/gf/DEVPOST.template.md"), withTop(buildValues()));
   return `# DEVPOST — Owed for Global FinTech Innovation Challenge 2026 (filled, short version)\n\n${STAMP}\n\n${body}`;
 }
 
 export function buildDevpostLong(): string {
-  const body = render(read("docs/gf/DEVPOST-LONG.template.md"), buildValues());
+  const body = render(read("docs/gf/DEVPOST-LONG.template.md"), withTop(buildValues()));
   return `# DEVPOST (long version) — Owed for Global FinTech Innovation Challenge 2026\n\nThe short version in DEVPOST.md is what gets pasted. This long one keeps every number, the law quotes and the challenges. ${STAMP}\n\n${body}`;
 }
 
 export function buildPaste(): string {
-  const body = render(read("docs/gf/DEVPOST.template.md"), buildValues());
+  const body = render(read("docs/gf/DEVPOST.template.md"), withTop(buildValues()));
   const field = (name: string) => {
     const m = body.match(new RegExp(`## ${name}[^\\n]*\\n([\\s\\S]*?)(?=\\n## |$)`));
     return must(m?.[1], `section ${name}`).trim();

@@ -79,6 +79,9 @@ function allowed(): Set<string> {
   for (const c of [cap, exCents - cap, ask, ask - cap]) set.add(usd(c / 100));
   set.add(`$${Math.floor(ins.totals.cash).toLocaleString("en-US")}`); // "$3,977,248" without cents
 
+  // The tagline's rounded headline ("$3.98M"): the Confirmed total in millions, 2 places.
+  set.add(`$${(index.totals.confirmed.dollars / 1e6).toFixed(2)}`);
+
   // Oklahoma Confirmed total (video script v3 clip 07), from its own data file.
   dollarsIn(json("public-data/live/ok/index.json").totals.confirmed, set);
 

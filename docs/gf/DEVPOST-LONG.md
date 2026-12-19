@@ -6,20 +6,60 @@ The short version in DEVPOST.md is what gets pasted. This long one keeps every n
 Owed
 
 ## Tagline (60 characters or less)
-Find nonprofit money the State holds, and spot a bad finder
+$3.98M the State holds for 487 nonprofits: find it free
 
 ## About the project (paste between the lines)
 -----
-**Before this competition:** Owed already existed. I built it Dec 5–12, 2026 for BUILD 4 ALL: it matched the State's unclaimed-property file to the IRS list of California nonprofits and let people search, see the proof and learn to claim for free. **Built for this competition (from Dec 17, 2026):** a page on where nonprofit money gets lost, an "Is this offer fair?" checker for finder fees, a re-run of the whole match on the State's newer file, a new accuracy check, and Spanish for the new pages. **AI:** Claude Code wrote the code from my plans; there is no AI in the matcher, the money math or the offer checker. Full disclosure is near the end.
+**Earlier projects by the same builder:** Second Look (IceHacks Best AI Hack) · Wattch (STEM2Connect Honorable Mention). Those are my earlier projects, not part of Owed.
+
+[VEDHANTH: your 1–2 sentence why — a real person + a number]
+
+**Owed finds the money California is holding for small nonprofits, shows the proof, and checks whether a finder's offer is fair.**
+
+![Owed home page: the big number and the search box](docs/gf/writeup/01-home.png)
+
+### Try it in 60 seconds
+1. **Check a finder's offer** (25% fee, money up front): https://owed-ashen.vercel.app/check?amount=1314.20&org=770039617&fee=25&upfront=1
+2. **Print a claim packet** for the same group: https://owed-ashen.vercel.app/check/packet?org=770039617
+3. **See where nonprofit money gets lost:** https://owed-ashen.vercel.app/insights
+
+### Results
+| What | Result |
+|---|---|
+| Confirmed money the State holds | **$3,977,248.02** for **487** groups (State file Dec 16, 2026) |
+| Accuracy checks (two AI reviewers, not a person) | 100 of 100 new pairs right, 0 wrong (95% range 96.3%–100%); 147 of 150 earlier pairs right (range 97.5%–100.0%) |
+| Recall floor | Confirmed holds only about 17% of the real matches I can find (95% range 3.5% to 23.5%), so the total is a floor |
+| Second state, Oklahoma | $387,614.27 for 165 groups; 99 of 100 checked pairs right, 0 wrong. "Reported", not "unclaimed" (its file has no claim status) |
+
+**Before this competition:** Owed already existed. I built it Dec 5–12, 2026 for BUILD 4 ALL: it matches the State's unclaimed-property file to the IRS nonprofit list, with proof on every match and free claim steps. **Built for this competition (from Dec 17, 2026):** an "Is this offer fair?" checker for finder fees, a claim packet, a page on where nonprofit money gets lost, fresh data, a new accuracy check, a research page, Oklahoma and Spanish pages. **AI:** Claude Code wrote the code from my plans; there is no AI in the matcher, the money math or the offer checker.
+
+### Judge's map
+- **Creativity & Innovation:** the offer checker and the "who is left behind" research (`/check`, `/research`).
+- **Execution & Functionality:** live site, 888 tests, two blind accuracy checks, a re-runnable download pack (`/method`).
+- **Practical Impact & Relevance:** check an offer, print the free claim steps (`/check/packet`).
+- **Presentation & Clarity:** the video, five pictures, plain words, Spanish pages.
+
 
 **In short:** California is holding **$3,977,248.02** that the State's own file ties to **487** nonprofits (782 payments, State file dated Dec 16, 2026). Small groups lose money this way when an account closes or a check is never cashed. Then someone offers to "recover" it for a cut. Owed finds the money, shows the proof, and checks whether a finder's offer is fair, so a treasurer keeps more of what is theirs.
 
 ## The problem
+**A treasurer has no quick way to tell a fair offer from a bad one.**
+
+![The problem and the home page](docs/gf/writeup/01-home.png)
+
 A small nonprofit often has about three months of cash or less. In the Nonprofit Finance Fund's 2025 survey, 52% of groups said so. When the State is holding a few hundred or a few thousand dollars for them, it matters. Half of the groups Owed found are owed less than $1,450.
 
 Claiming is free on the State Controller's site. But the State's own brochure says a "finder" may charge up to 10 percent, and the FTC warns that an upfront "processing" fee is a scam. A busy treasurer has no quick way to tell a fair offer from a bad one.
 
 ## What's new for this competition
+**Five new things, each with its check.**
+
+![Where nonprofit money gets lost](docs/gf/writeup/04-insights.png)
+
+![The checker's verdict on a real group](docs/gf/writeup/02-check-verdict.png)
+
+![A printable claim packet](docs/gf/writeup/03-claim-packet.png)
+
 1. **Where nonprofit money gets lost** (`/insights`, also in Spanish). The Confirmed dollars grouped by kind of payment, by who was holding it (banks, insurers, health care, payment companies, government offices, other) and by size, plus the biggest holders by name, as the State's file spells them. It ends with a short "how a treasurer can stop this" list. One payment type, Commissions, is 38.4% of the dollars, because a single $1,528,861.15 payment sits in it, so the page shows payment counts next to dollars. Holders in "Other" are 36.7% of the dollars: the name did not tell my keyword rules what kind of company it was, and the page says so.
 2. **Is this offer fair?** (`/check`, also in Spanish). A treasurer types the amount and the finder's fee, and ticks anything that happened (money up front, a bank login, a Social Security number, a rush, "only we can claim it"). Owed checks it against California's 10 percent cap and says "Stop", "Be careful" or "Nothing you told me breaks the rules", with the law quoted and what the group keeps. Example: on $1,314.20 (a real group page) the most a finder may charge is $131.42, so the group keeps at least $1,182.78. Plain rules in code, no AI, nothing stored. Each group page also shows the most a finder could take from that group.
 3. **Fresh data.** The State published a newer file on Dec 16, 2026 and the IRS list is dated Dec 7, 2026. I re-ran the whole match on both with the same rules. 33 groups and $168,848.71 are new since the Dec 2 file. I ran the match from scratch twice and the two outputs were identical.
@@ -28,6 +68,10 @@ Claiming is free on the State Controller's site. But the State's own brochure sa
 5. **Who is left behind, a research page with the data.** I compared the 487 groups with Confirmed money to all 205,183 California groups in the IRS file, by size, age and field (`/research`). Groups with 50 million dollars or more in income are far more likely to have Confirmed money (6.1%) than groups reporting no income (0.11%); adjusted odds ratio 22 (range 13 to 37), partly because my file only holds payments of about 500 dollars and up. Groups ruled exempt before 1950 are more likely (0.59%; adjusted odds ratio 1.97 (range 1.36 to 2.85)) and groups ruled in 2020 or later rarely are (0.04%; 0.18 (range 0.11 to 0.29)). Health care stands out (1.27%; 3.0 (range 1.9 to 4.6)). These are associations, not causes, and one organization holds most of the health care dollars. Everything is on a download pack (the Confirmed and Likely files, a codebook, how to reproduce, and a validation report). That report says the Confirmed list holds only about 17% of the real matches I can find (95% range 3.5% to 23.5%), so the big number is a floor. AI reviewers, not a person, did all the labeling, and no person has checked the statistics.
 
 ## What it does (the old parts, still in the app)
+**Search, proof, free claim steps.**
+
+![A match with its proof](docs/gf/writeup/05-proof.png)
+
 Search for a group or a town. A group page lists each amount with its State ID and a plain sentence on why I think it is that group. Every match is Confirmed or Likely, and only Confirmed is added into the big number. A three-step claim page, a "tell this group" notice, a county and town map, a "this is not us" button, and a page where you type two names and watch the computer decide.
 
 ## The law in plain words (what the checker uses)
@@ -39,6 +83,9 @@ The cap does not apply to county probated estates. The checker covers cash prope
 
 ## How I built it
 Two public files: the State Controller's unclaimed-property download (dated Dec 16, 2026, 3,938,391 owner rows) and the IRS list of tax-exempt groups (dated Dec 7, 2026, 205,183 organizations). Plain code cleans names, scores 61,369,488 pairs and sets a tier. Money is added by code only. A privacy filter drops rows that look like a person before anything is saved, and 21 more groups were held back after matching. The pages are made from small data files built ahead of time, so they load on a slow phone. The offer checker is a short list of rules with a test for each one. 888 automated tests pass.
+
+## What experts told me, and what I changed
+**No expert has answered yet, so nothing here is an endorsement.** I emailed people who study nonprofit cash, finder-fee scams and fee fraud, and told them it is a student project that can be wrong. When anyone replies I will ask before I quote them, and I will list what I changed because of it.
 
 ## Challenges
 - One payment is 38.4% of all the dollars, so a chart of dollars alone would be one bar. I show counts too.
