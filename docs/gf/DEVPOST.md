@@ -35,7 +35,7 @@ $3.98M the State holds for 487 nonprofits: find it free
 
 ### Judge's map
 - **Creativity & Innovation:** the offer checker and the "who is left behind" research (`/check`, `/research`).
-- **Execution & Functionality:** live site, 888 tests, two blind accuracy checks, a re-runnable download pack (`/method`).
+- **Execution & Functionality:** live site, 1,179 tests, two blind accuracy checks, a re-runnable download pack (`/method`).
 - **Practical Impact & Relevance:** check an offer, print the free claim steps (`/check/packet`).
 - **Presentation & Clarity:** the video, five pictures, plain words, Spanish pages.
 

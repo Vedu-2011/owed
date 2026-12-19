@@ -9,7 +9,7 @@ Owed
 ## Field: Tagline (60 characters or less)
 $3.98M the State holds for 487 nonprofits: find it free
 
-## Field: About the project (paste everything between the two lines; 5583 characters)
+## Field: About the project (paste everything between the two lines; 5585 characters)
 -----
 **Earlier projects by the same builder:** Second Look (IceHacks Best AI Hack) · Wattch (STEM2Connect Honorable Mention). Those are my earlier projects, not part of Owed.
 
@@ -36,7 +36,7 @@ $3.98M the State holds for 487 nonprofits: find it free
 
 ### Judge's map
 - **Creativity & Innovation:** the offer checker and the "who is left behind" research (`/check`, `/research`).
-- **Execution & Functionality:** live site, 888 tests, two blind accuracy checks, a re-runnable download pack (`/method`).
+- **Execution & Functionality:** live site, 1,179 tests, two blind accuracy checks, a re-runnable download pack (`/method`).
 - **Practical Impact & Relevance:** check an offer, print the free claim steps (`/check/packet`).
 - **Presentation & Clarity:** the video, five pictures, plain words, Spanish pages.
 
