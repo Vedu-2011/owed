@@ -2,33 +2,48 @@
 Owed
 
 ## Tagline (60 characters or less)
-Find nonprofit money the State holds, and spot a bad finder
+{{tagline.money}} the State holds for {{totals.confirmed.orgsWithCash}} nonprofits: find it free
 
 ## About the project (paste between the lines)
 -----
-**Before this competition:** Owed already existed. I built it Dec 5–12, 2026 for BUILD 4 ALL: it matched the State's unclaimed-property file to the IRS list of California nonprofits, with search, proof on every match and free claim steps. **Built for this competition (from Dec 17, 2026):** an "Is this offer fair?" checker for finder fees, a page on where nonprofit money gets lost, a re-run of the match on the State's newer file, a new accuracy check, a research page, and Spanish for the new pages. **AI:** Claude Code wrote the code from my plans; there is no AI in the matcher, the money math or the offer checker.
+{{top}}
 
 ## The offer checker
-A finder calls a small nonprofit and offers to "recover" its unclaimed money for a cut. Owed's checker (`/check`, also in Spanish) takes the amount and the fee, and asks whether anything happened: money up front, a bank login, a Social Security number, a rush, "only we can claim it". It checks the offer against California's 10 percent cap (Code of Civil Procedure §1582) and says "Stop", "Be careful" or "Nothing you told me breaks the rules", with the law quoted and what the group keeps. Example: on {{example.cash}} a finder may charge at most {{example.cap}}; the group keeps at least {{example.keep}}. Plain rules in code, a test for each: no AI, nothing stored. Claiming is free on the State Controller's site. Never pay anyone to claim.
+**A finder offers to "recover" a group's money for a cut. Fair?**
 
-## The finder, in one line
-California is holding **${{totals.confirmed.cents}}** that the State's own file ties to **{{totals.confirmed.orgsWithCash}}** nonprofits ({{totals.confirmed.properties}} payments, file dated {{fileDate}}). Owed matches the State file to the IRS list, shows the proof for each match and the steps to claim for free. Half of those groups are owed less than {{halfBelow}}; {{nff.share}} of nonprofits hold about three months of cash or less (Nonprofit Finance Fund, 2025).
+![The checker's verdict on a real group](docs/gf/writeup/02-check-verdict.png)
+
+`/check` (also in Spanish) takes the amount and the fee and asks if money was asked up front, or a bank login or Social Security number. It checks California's 10 percent cap (Code of Civil Procedure §1582) and says "Stop", "Be careful" or "Nothing you told me breaks the rules", with the law quoted. On {{example.cash}} a finder may charge at most {{example.cap}}; the group keeps at least {{example.keep}}. Plain rules in code, no AI, nothing stored. Claiming is free. Never pay anyone to claim.
+
+![A printable claim packet](docs/gf/writeup/03-claim-packet.png)
+
+## Why it matters
+**Half of the groups are owed less than {{halfBelow}}. That is real cash for them.** {{nff.share}} of nonprofits hold about three months of cash or less (Nonprofit Finance Fund, 2025).
+
+![A match with its proof](docs/gf/writeup/05-proof.png)
 
 ## What is new, and how it was checked
-- **Where the money gets lost** (`/insights`): dollars by payment type, holder kind and size, with counts because one payment is {{topProperty.share}} of the dollars.
-- **Fresh data:** I re-ran the whole match on the State file dated {{fileDate}} and the IRS list dated {{irsDate}}. {{newSince.groups}} groups and {{newSince.cash}} are new since the {{newSince.prev}} file.
-- **A new accuracy check** on {{acc.pairs}} newly matched pairs. Two AI reviewers (not a person), each alone and blind, saw only names, city and ZIP. They called {{acc.right}} right and {{acc.wrong}} wrong (95% range {{acc.low}}–100%). A small sample, not a statewide rate. Earlier: {{fresh.right}} of 150 Confirmed pairs right (range {{fresh.low}}–{{fresh.high}}).
-- **Who is left behind** (`/research`, with a download pack): size, age and field show clear gaps in who has Confirmed money. Associations, not causes; no person has checked the statistics.
+**Four things, each with its check.**
+
+![Where nonprofit money gets lost](docs/gf/writeup/04-insights.png)
+
+- **Where the money gets lost** (`/insights`): dollars by payment type, holder and size, with counts because one payment is {{topProperty.share}} of the dollars.
+- **Fresh data:** I re-ran the match on the State file of {{fileDate}} and the IRS list of {{irsDate}}: {{newSince.groups}} groups and {{newSince.cash}} are new since {{newSince.prev}}.
+- **A new accuracy check** on {{acc.pairs}} pairs. Two AI reviewers (not a person), each alone and blind, saw only names, city and ZIP. They called {{acc.right}} right and {{acc.wrong}} wrong (95% range {{acc.low}}–100%). A small sample, not a statewide rate.
+- **Who is left behind** (`/research`, with a download pack): size, age and field show gaps in who has Confirmed money. Associations, not causes.
+
+## What experts told me, and what I changed
+**No expert has answered yet, so nothing here is an endorsement.** I emailed people who study nonprofit cash and fee scams. If anyone replies I will ask before I quote them and list what I changed.
 
 ## The plain limit
-Recall is low. The validation report says the Confirmed list holds only about {{recall.pct}} of the real matches I can find (95% range {{recall.lo}} to {{recall.hi}}), so the big dollar number is a floor and is probably too low. A match can be wrong; no result does not mean nothing is owed. "Up to {{feeCeiling}} in fees" is a ceiling that assumes every group paid a finder the full 10%; it is not money anyone saved. A public GitHub project from Nov 16, 2026 also matches the State's file to the IRS list, so Owed is not the first to try this match. I add the proof on each match, the privacy rules, the claim steps and the checker. **For learning and checking only. Not financial or legal advice.** Only California. Spanish pages not read by a native speaker.
+**The big number is a floor, and a match can be wrong.**  "Up to {{feeCeiling}} in fees" is a ceiling that assumes every group paid a finder the full 10%; it is not money anyone saved. A public GitHub project from Nov 16, 2026 also tries this match, so Owed is not the first. **For learning and checking only. Not financial or legal advice.** Only California (Oklahoma is a separate page). Spanish pages not read by a native speaker.
 
 ## Disclosure
-**Pre-existing work:** Owed from BUILD 4 ALL (Dec 5–12, 2026): matcher, privacy rules, search, group pages, claim steps, map, Method page, first Spanish pages. https://devpost.com/software/owed-j7934s **New for this event:** everything listed above, from the git history after Dec 17, 5:30 PM PT (list in docs/gf/DISCLOSURE.md).
-**AI help:** Claude Code (Anthropic) wrote the code from my plans; Claude chat helped plan; blind Claude reviewers (not a person) labeled pairs; the video voiceover is AI (macOS text-to-speech). The site makes no AI call. **I made myself:** the idea, the rules, what to show and hold back, the safety wording.
-**Third party:** public State and IRS files; Next.js, React, TypeScript, Tailwind, shadcn/ui, Zod, DuckDB, Vitest, Playwright, Vercel, Upstash Redis.
+**Pre-existing work:** Owed from BUILD 4 ALL (Dec 5–12, 2026), https://devpost.com/software/owed-j7934s. **New for this event:** everything in "Built for this competition" above, from the git history after Dec 17, 5:30 PM PT (docs/gf/DISCLOSURE.md).
+**AI help:** Claude Code (Anthropic) wrote the code from my plans; blind Claude reviewers (not a person) labeled pairs; the voiceover is AI (macOS text-to-speech). The site makes no AI call. **I made myself:** the idea, the rules, the safety wording.
+**Third party:** public State and IRS files; Next.js, React, Tailwind, shadcn/ui, DuckDB, Vitest, Playwright, Vercel, Upstash Redis.
 
-Full version with every number, the law quotes and the challenges: docs/gf/DEVPOST-LONG.md in the code repo. Sources: docs/SOURCES.md.
+Full version: docs/gf/DEVPOST-LONG.md. Sources: docs/SOURCES.md.
 -----
 
 ## Built with
