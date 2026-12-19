@@ -1,0 +1,131 @@
+# Owed
+
+California's State Controller is holding unclaimed money that belongs to nonprofits: forgotten refunds, uncashed checks,
+commissions, insurance payouts. Most of these groups are small, and nobody tells them. Owed reads the State's whole
+unclaimed-property file, matches it to every California nonprofit on the IRS list with rules a person can read, and shows
+each group what the State is holding, with the proof, in plain English and Spanish. Claiming is free on the State's site.
+
+**Live site:** https://owed-ashen.vercel.app · **Research data:** https://owed-ashen.vercel.app/research
+
+> Owed is not the State. Claiming is free on the State Controller's site. Never pay anyone to claim.
+> For learning and checking only. Not financial or legal advice. Student work, not peer reviewed.
+
+![Owed home page](docs/gallery/devpost/01-home-desktop.png)
+
+## Headline numbers
+
+From `public-data/live/` (State file dated {{fileDate}}, IRS file dated {{irsDate}}). Only the surest tier
+("Confirmed") is added up, each State property counted once. "Likely" matches are never added in.
+
+| What | Number |
+|---|---:|
+| Confirmed money waiting | **${{totals.confirmed.cents}}** |
+| Groups owed it | **{{totals.confirmed.orgsWithCash}}** |
+| State properties behind it | {{totals.confirmed.properties}} |
+| Half of those groups are owed less than | {{halfBelow}} |
+| State rows read | {{stateRows}} |
+| IRS organizations checked | {{irsOrgs}} |
+| Name pairs scored (blocked, not all pairs) | {{pairs}} |
+| Groups held back because the name looked like a person's | {{heldBack}} |
+| New groups since the {{newSince.prev}} file | {{newSince.groups}} ({{newSince.cash}}) |
+| Private people published | 0 |
+
+`tests/docs/readme-numbers.test.ts` fails if any number here stops matching the data files.
+
+## What was built before, and what was built for Global FinTech
+
+Owed was first built Dec 5–12, 2026 for BUILD 4 ALL. Work on the `gf` branch after Dec 17, 2026, 5:30 PM PT is new
+for the Global FinTech Innovation Challenge: the "Where nonprofit money gets lost" page, the "Is this offer fair?" checker
+(California's 10% finder cap), the Dec 16 State file with a "new since" count, new accuracy and recall checks, the
+"Who is left behind" research page and download pack, and the paper. The full list, with every commit:
+[docs/gf/DISCLOSURE.md](docs/gf/DISCLOSURE.md).
+
+## Method in 5 steps
+
+Pipeline diagram: [docs/ARCHITECTURE-GF.md](docs/ARCHITECTURE-GF.md).
+
+1. **Load.** The State Controller's ["$500 and up" file](https://sco.ca.gov/upd_download_property_records.html) and the
+   IRS [California exempt-organizations list](https://www.irs.gov/pub/irs-soi/eo_ca.csv). A State row is kept only if
+   the owner name looks like an organization; every other row is dropped at load time and never saved.
+2. **Block.** Clean the names and build a short list of possible partners for each name, so only {{pairs}} pairs are
+   scored instead of every pair.
+3. **Score and tier.** Plain code, no AI: name and address scores set a tier, Confirmed, Likely or Can't tell.
+   Rules: [docs/MATCHING-SPEC.md](docs/MATCHING-SPEC.md).
+4. **Privacy pass.** A second check holds back any group whose name looks like a person's.
+5. **Publish.** One small JSON file per group, town and county under `public-data/live/`, checked with Zod. Money is
+   added up in code, in cents. The same input gives the same output (a second run from scratch differed in 0 rows).
+
+## Validation
+
+Labels come from two blind Claude reviewers, **not a person**. Samples are small. Ranges are 95% intervals.
+
+- **Fresh Confirmed pairs:** {{fresh.right}} right, {{fresh.wrong}} wrong, {{fresh.unsure}} unsure (range {{fresh.low}}–{{fresh.high}}).
+- **Newly matched pairs (Dec 16 file):** {{acc.right}} of {{acc.pairs}} right, {{acc.wrong}} wrong (lower bound {{acc.low}}).
+- **Blind check:** 0 wrong matches in {{blind.pairs}} decided Confirmed pairs.
+- **First test (Dec 10):** found a real bug (a university matched to a student chapter). {{old.right}} of {{old.shown}}
+  Confirmed pairs were right then (range {{old.low}}–{{old.high}}). Fixed without touching other rules.
+- **Recall floor:** Confirmed holds only about **{{recall.pct}}** of the real matches I can find (range {{recall.lo}} to
+  {{recall.hi}}). So the headline is a floor, not an estimate of all money owed.
+- **Robustness:** without the 10 largest properties, Confirmed is still {{robust.noTop10Cash}}.
+
+Full report: [public-data/live/download/VALIDATION.md](public-data/live/download/VALIDATION.md).
+
+## Findings
+
+Associations, not causes. Compared: the {{lb.confirmed}} groups with Confirmed money against all {{lb.orgs}} California groups.
+
+- **Big groups are far more likely to be owed money:** {{lb.bigRate}} of groups with $50 million+ income vs {{lb.zeroRate}}
+  of groups reporting no income (adjusted odds ratio {{lb.bigOdds}}). Partly because the file only lists payments of
+  about $500 and up.
+- **Older groups more, newer groups less:** ruled exempt before 1950, {{lb.oldRate}} (odds ratio {{lb.oldOdds}}); 2020 or later,
+  {{lb.newRate}} (odds ratio {{lb.newOdds}}).
+- **Health care stands out:** {{lb.healthRate}} (odds ratio {{lb.healthOdds}}).
+- **Where it comes from:** the biggest kind of property is {{topType.label}} ({{topType.share}} of Confirmed dollars). One holder,
+  {{hold.top1Name}}, accounts for {{hold.top1}}; the top 10 of {{hold.n}} holders account for {{hold.top10}} (range {{hold.top10Lo}} to {{hold.top10Hi}}).
+- **Finder fees:** at California's 10% cap, finders could take up to {{feeCeiling}} of this money. Claiming yourself is free.
+
+## Reproduce it
+
+Exact input files (sizes and SHA-256), commit, run key and commands:
+[public-data/live/download/REPRODUCE.md](public-data/live/download/REPRODUCE.md).
+
+```bash
+npm ci
+npm run dev                  # http://localhost:3000 with made-up sample data, no downloads
+OWED_DATA=live npm run dev   # the real published data (already in the repo)
+npm run typecheck && npm test && npx playwright test
+npm run audit                # scans published data for anything that looks like a private person
+```
+
+The "this is not us" button needs Upstash Redis (`KV_REST_API_URL`, `KV_REST_API_TOKEN`); without them it hides.
+
+## License and citation
+
+- **Code:** MIT ([LICENSE](LICENSE)).
+- **Owed's data** (everything under `public-data/` and `analysis/`): CC BY 4.0 ([DATA-LICENSE.md](DATA-LICENSE.md)).
+  The underlying records are public records of the California State Controller and the IRS; no agency endorses Owed.
+- **Cite:** Mellamputi, V. (2026). *Owed: California unclaimed property matched to nonprofits* (v1.0.0). See [CITATION.cff](CITATION.cff).
+  The write-up: [docs/gf/PAPER.pdf](docs/gf/PAPER.pdf).
+
+## Limits
+
+- Strict on purpose: a smaller number I can defend beats a bigger one I can't. The total is a floor (recall above).
+- California only, and only State payments of about $500 and up.
+- Accuracy labels are from AI reviewers on small samples; no person has checked them or the statistics.
+- A match is not a claim. Only the State decides who gets paid.
+- Spanish pages were written with AI help and have not had a native-speaker check.
+
+## Privacy
+
+Organizations only. A private person's row is never kept, shown or committed. "Care of" parts of names are cut off.
+Raw State data stays outside the repo. No emails or phone numbers anywhere.
+
+## AI disclosure
+
+Claude Code (Anthropic) wrote the code from my plans; Claude chat helped me plan; two blind Claude reviewers labeled
+name pairs in the accuracy checks (not a person). There is no AI in the matcher, the money math or the offer checker,
+and the site makes no AI calls. Third-party code, data and tools: [docs/CREDITS.md](docs/CREDITS.md).
+
+## Contact
+
+Questions, corrections, or "this is not us": open a [GitHub issue](https://github.com/Vedu-2011/owed/issues).
