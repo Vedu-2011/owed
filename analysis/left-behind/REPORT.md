@@ -1,6 +1,6 @@
 # Who is left behind? California nonprofits with money at the State (detail tables)
 
-*Every table and every model behind findings 1 to 5 of the consolidated report, [analysis/REPORT.md](../REPORT.md). Read that first. This file is generated from public-data/live/research/left-behind.json and holders.json; do not edit it by hand.*
+*Every table and every model behind findings 1 to 5 and 7 of the consolidated report, [analysis/REPORT.md](../REPORT.md). Read that first. This file is generated from public-data/live/research/left-behind.json and holders.json; do not edit it by hand.*
 
 *Owed, Global FinTech rounds 3 and 5. For learning and checking only. Not financial or legal advice. Owed is not the State. Claiming is free on the State Controller's site. Never pay anyone to claim.*
 
