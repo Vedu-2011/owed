@@ -15,6 +15,9 @@ const OUT = path.join(ROOT, "docs/gf/writeup");
 const DEFAULT_BASE = "https://owed-ashen.vercel.app";
 const WIDTH = 1600;
 const SCALE = 2;
+// A cut outside these heights means the page layout changed and the anchors found the wrong place.
+const MIN_CUT = 200;
+const MAX_CUT = 2400;
 
 // The worked offer: the checker's sample fee of 25% plus "money up front", on the real example group (EIN 770039617).
 const EXAMPLE_EIN = "770039617";
@@ -37,6 +40,7 @@ interface Cut {
   readonly full?: boolean; // use the whole width (home page hero)
   readonly pad?: number;
   readonly padBottom?: number; // space kept under the last element (default: same as pad)
+  readonly toBefore?: boolean; // stop just above the "to" element instead of under it (for "up to the next heading")
 }
 
 export interface Picture {
@@ -45,7 +49,7 @@ export interface Picture {
   readonly caption: string;
   readonly url: string;
   readonly cut: Cut;
-  /** Text that must be on the live page for the caption to be true. */
+  /** Text that must show INSIDE the cut picture for the caption to be true. */
   readonly mustShow: readonly string[];
 }
 
@@ -54,12 +58,11 @@ export function pictureData() {
   const cashCents = toCents(v["example.cash"]);
   const askCents = Math.round((cashCents * EXAMPLE_FEE_PCT) / 100);
   const keep = usd(cashCents - askCents);
-  const lost = usd(askCents);
-  return { v, keep, lost, feePct: EXAMPLE_FEE_PCT };
+  return { v, keep, feePct: EXAMPLE_FEE_PCT };
 }
 
 export function pictures(): Picture[] {
-  const { v, keep, lost, feePct } = pictureData();
+  const { v, keep, feePct } = pictureData();
   const total = `$${v["totals.confirmed.cents"]}`;
   return [
     {
@@ -73,15 +76,15 @@ export function pictures(): Picture[] {
     {
       file: "02-check-verdict.png",
       kicker: "Is this offer fair?",
-      caption: `A finder wants ${feePct}% of ${v["example.cash"]}, paid up front. Owed says Stop: the 10% cap is ${v["example.cap"]}, and paying before the claim is approved isn't allowed. Claim it yourself and keep ${v["example.cash"]}. Take the offer and keep ${keep}.`,
+      caption: `A finder wants ${feePct}% of ${v["example.cash"]}, paid up front. Owed says Stop: California caps finder fees at 10%, and paying before the claim is approved isn't allowed. Claim it yourself and keep ${v["example.cash"]}. Take the offer and keep ${keep}.`,
       url: `/check?amount=${(toCents(v["example.cash"]) / 100).toFixed(2)}&org=${EXAMPLE_EIN}&fee=${feePct}&upfront=1`,
       cut: { from: "Stop.", to: "With a finder at the 10% limit", fromTag: "h2,h3,p,div", toTag: "li,div,p,span" },
-      mustShow: ["Stop.", v["example.cash"], keep, v["example.keep"], `${feePct}%`],
+      mustShow: ["Stop.", v["example.cash"], keep, "10%", `${feePct}%`, "before your claim is approved"],
     },
     {
       file: "03-claim-packet.png",
       kicker: "The claim packet",
-      caption: `One printable page for one group: what the State holds (${v["example.cash"]}), who sent it, and the 3 free steps on the State's own site. A finder could take up to ${v["example.cap"]}. The group doesn't have to pay anyone.`,
+      caption: `One printable page for one group: what the State holds (${v["example.cash"]}), who sent it, and the free steps on the State's own site. A finder could take up to ${v["example.cap"]}. The group doesn't have to pay anyone.`,
       url: `/check/packet?org=${EXAMPLE_EIN}`,
       cut: { from: "Claim packet", to: "Step 3: Send the papers", fromTag: "p,div,span", toTag: "section,div" },
       mustShow: [v["example.cash"], v["example.cap"], "Step 1", "Step 2", "Step 3"],
@@ -91,16 +94,16 @@ export function pictures(): Picture[] {
       kicker: "Where the money gets lost",
       caption: `${v["topType.label"]} are ${v["topType.share"]} of Confirmed dollars, and that is one single payment of ${v["topProperty.dollars"]}. So the chart shows how many payments and groups sit behind each bar, not just dollars.`,
       url: "/insights",
-      cut: { from: "From the money California is holding", to: "247 payments", fromTag: "p,div,span,a", toTag: "p,div,span", padBottom: 28 },
-      mustShow: [wholeDollars(v["topProperty.dollars"]), wholePct(v["topType.share"]), "1 payment"],
+      cut: { from: "From the money California is holding", to: "Who was holding it", fromTag: "p,div,span,a", toTag: "h2", toBefore: true, padBottom: -40 },
+      mustShow: [wholeDollars(v["topProperty.dollars"]), `, ${wholePct(v["topType.share"])} of the total`, "1 payment ·"],
     },
     {
       file: "05-proof.png",
       kicker: "How sure am I?",
-      caption: `Two blind AI reviewers (not a person) called ${v["acc.right"]} of ${v["acc.pairs"]} new matches right (95% range ${v["acc.low"]} to 100%). But the Confirmed list holds only about ${v["recall.pct"]} of the real matches I can find, so the headline is a floor.`,
+      caption: `Two blind AI reviewers (not a person) called ${v["acc.right"]} of ${v["acc.pairs"]} new matches right (95% range ${v["acc.low"]} to 100%). My validation report adds the hard part: the Confirmed list holds only about ${v["recall.pct"]} of the real matches I can find, so the headline is a floor.`,
       url: "/research",
       cut: { from: "How often is Confirmed right?", to: "Newest file, new", fromTag: "h2", toTag: "tr", pad: 28, padBottom: 12 },
-      mustShow: [`${v["acc.right"]} · 0 · 0`, v["acc.low"]],
+      mustShow: [`${v["acc.right"]} · 0 · 0`, v["acc.low"], "Two blind AI reviewers"],
     },
   ];
 }
@@ -147,18 +150,32 @@ async function findBox(page: Page, cut: Cut) {
       return e;
     };
     const ra = card(a).getBoundingClientRect();
-    const rb = card(b).getBoundingClientRect();
-    const main = (a.closest("main") ?? document.body).getBoundingClientRect();
+    const rb = c.toBefore ? b.getBoundingClientRect() : card(b).getBoundingClientRect();
     const col = [...document.querySelectorAll<HTMLElement>("main *")].find((e) => e.contains(a) && e.contains(b) && e.getBoundingClientRect().width < width * 0.95);
     const rc = (col ?? a).getBoundingClientRect();
     return {
       x: c.full ? 0 : Math.max(0, rc.left),
       w: c.full ? width : Math.min(width, rc.width),
       top: Math.min(ra.top, rb.top) + scrollY,
-      bottom: Math.max(ra.bottom, rb.bottom) + scrollY,
-      mainTop: main.top + scrollY,
+      bottom: (c.toBefore ? rb.top : Math.max(ra.bottom, rb.bottom)) + scrollY,
+      aboveTo: ra.top <= rb.top,
     };
   }, { c: cut, width: WIDTH });
+}
+
+/** The text of every element that sits fully inside the box (page coordinates). */
+async function textInBox(page: Page, r: { x: number; y: number; width: number; height: number }) {
+  return page.evaluate((b) => {
+    const inside = (e: Element) => {
+      const q = e.getBoundingClientRect();
+      const top = q.top + scrollY;
+      return q.width > 0 && top >= b.y - 1 && top + q.height <= b.y + b.height + 1 && q.left >= b.x - 1 && q.right <= b.x + b.width + 1;
+    };
+    return [...document.querySelectorAll<HTMLElement>("body *")]
+      .filter((e) => inside(e) && !(e.parentElement && inside(e.parentElement)))
+      .map((e) => e.innerText)
+      .join("\n");
+  }, r);
 }
 
 async function main() {
@@ -174,9 +191,6 @@ async function main() {
     for (const p of list) {
       await page.goto(base + p.url, { waitUntil: "networkidle" });
       await page.evaluate(() => document.fonts.ready);
-      const text = await page.evaluate(() => document.body.innerText);
-      const missing = p.mustShow.filter((s) => !text.includes(s));
-      if (missing.length) throw new Error(`${p.file}: the live page does not show ${missing.join(", ")} (caption would be wrong)`);
       const box = await findBox(page, p.cut);
       if ("error" in box) throw new Error(`${p.file}: ${box.error}`);
       const pad = p.cut.pad ?? 24;
@@ -184,6 +198,10 @@ async function main() {
       const height = Math.ceil(box.bottom + (p.cut.padBottom ?? pad) - top);
       const x = Math.max(0, Math.floor(box.x - pad));
       const w = Math.min(WIDTH - x, Math.ceil(box.w + pad * 2));
+      if (!box.aboveTo || height < MIN_CUT || height > MAX_CUT) throw new Error(`${p.file}: odd cut (height ${height}, start above end: ${box.aboveTo}); the page layout changed`);
+      const seen = await textInBox(page, { x, y: top, width: w, height });
+      const missing = p.mustShow.filter((s) => !seen.includes(s));
+      if (missing.length) throw new Error(`${p.file}: the cut picture does not show ${missing.join(", ")} (caption would be wrong)`);
       const shot = await page.screenshot({ clip: { x, y: top, width: w, height }, fullPage: true });
       const comp = await ctx.newPage();
       await comp.setViewportSize({ width: WIDTH, height: 800 });

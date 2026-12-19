@@ -24,8 +24,22 @@ describe("write-up pictures", () => {
     const cash = Math.round(Number(v["example.cash"].replace(/[$,]/g, "")) * 100);
     const kept = cash - Math.round((cash * feePct) / 100);
     expect(keep).toBe(`$${(kept / 100).toLocaleString("en-US", { minimumFractionDigits: 2 })}`);
-    expect(list[1].caption).toContain(v["example.cap"]);
+    expect(list[1].caption).toContain(v["example.cash"]);
     expect(list[1].caption).toContain(keep);
+  });
+
+  it("each caption carries its own picture's data, and the shooter checks those numbers show inside the cut", () => {
+    const want: Record<string, string[]> = {
+      "01-home.png": [v["totals.confirmed.cents"], v["totals.confirmed.orgsWithCash"], v.fileDate],
+      "02-check-verdict.png": [v["example.cash"], keep, `${feePct}%`],
+      "03-claim-packet.png": [v["example.cash"], v["example.cap"]],
+      "04-insights.png": [v["topType.share"], v["topProperty.dollars"]],
+      "05-proof.png": [v["acc.right"], v["acc.low"], v["recall.pct"]],
+    };
+    for (const p of list) {
+      for (const s of want[p.file]) expect(p.caption, `${p.file}: ${s}`).toContain(s);
+      expect(p.mustShow.length, p.file).toBeGreaterThanOrEqual(2);
+    }
   });
 
   it("every dollar figure and percent in a caption comes from the data values", () => {
