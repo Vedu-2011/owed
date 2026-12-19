@@ -6,7 +6,9 @@ import { readCheckForm, type CheckForm, type SearchParams } from "@/lib/check/pa
 import { orgCash, type OrgCash } from "@/lib/check/org";
 import { SAMPLE_AMOUNT_CENTS } from "@/lib/check/samples";
 import { CENTER_EN, CENTER_ES, type CenterWords } from "@/lib/check/words-center";
+import { replyKind } from "@/lib/check/reply";
 import { LetterScanner } from "./LetterScanner";
+import { ReplyWriter } from "./ReplyWriter";
 import { CARD, FOCUS, LawBox, OrgCard, PacketLink, SamplePicker, WorkedExamples } from "./CheckParts";
 
 const FIELD =
@@ -129,7 +131,7 @@ function Result({ r, w, lang, org }: { r: CheckResult; w: CheckWords; lang: Lang
   }
   return (
     <section id="result" tabIndex={-1} aria-labelledby="result-h" className={`flex flex-col gap-6 ${FOCUS}`} data-testid="check-result">
-      <div className={`rounded-2xl p-5 sm:p-6 ${VERDICT_TONE[r.verdict]}`}>
+      <div className={`rounded-2xl p-5 sm:p-6 print:hidden ${VERDICT_TONE[r.verdict]}`}>
         <h2 id="result-h" className="sr-only">{w.resultHeading}</h2>
         <p className="font-heading text-2xl leading-snug sm:text-3xl" data-testid="verdict" data-verdict={r.verdict}>
           {r.verdict === "stop" && r.findings.some((f) => f.id === "fee_over_cap") ? w.verdictCap : w.verdict[r.verdict]}
@@ -139,15 +141,16 @@ function Result({ r, w, lang, org }: { r: CheckResult; w: CheckWords; lang: Lang
         {r.verdict !== "unknown" ? <p className="mt-2 text-[15px]" data-testid="verdict-caveat">{w.caveat}</p> : null}
       </div>
       {r.findings.length > 0 ? (
-        <ul role="list" className="flex flex-col gap-3">
+        <ul role="list" className="flex flex-col gap-3 print:hidden">
           {r.findings.map((f) => <FindingItem key={f.id} f={f} w={w} lang={lang} />)}
         </ul>
       ) : null}
-      <div className={`${CARD} flex flex-col gap-3`}>
+      <div className={`${CARD} flex flex-col gap-3 print:hidden`}>
         <h3 className="text-xl font-semibold">{w.keepHeading}</h3>
         <KeepRows r={r} w={w} />
       </div>
-      {org ? <PacketLink c={c} lang={lang} org={org} /> : null}
+      <ReplyWriter kind={replyKind(r)} lang={lang} />
+      {org ? <div className="print:hidden"><PacketLink c={c} lang={lang} org={org} /></div> : null}
     </section>
   );
 }
@@ -168,10 +171,12 @@ async function FormAndResult({ searchParams, w, lang }: { searchParams: Promise<
   return (
     <>
       {result ? <Result r={result} w={w} lang={lang} org={known} /> : null}
-      {form.org ? <OrgCard c={c} lang={lang} orgId={form.org} org={org} /> : null}
-      <LetterScanner lang={lang} base={w.checkHref} org={known} />
-      <SamplePicker c={c} base={w.checkHref} amountCents={known && org ? org.confirmedCents : SAMPLE_AMOUNT_CENTS} org={known} />
-      <Form w={w} form={form} action={w.checkHref} amount={prefillAmount(form, org)} />
+      <div className="flex flex-col gap-8 print:hidden">
+        {form.org ? <OrgCard c={c} lang={lang} orgId={form.org} org={org} /> : null}
+        <LetterScanner lang={lang} base={w.checkHref} org={known} />
+        <SamplePicker c={c} base={w.checkHref} amountCents={known && org ? org.confirmedCents : SAMPLE_AMOUNT_CENTS} org={known} />
+        <Form w={w} form={form} action={w.checkHref} amount={prefillAmount(form, org)} />
+      </div>
     </>
   );
 }
@@ -180,7 +185,7 @@ export function CheckView({ searchParams, lang }: { searchParams: Promise<Search
   const w = wordsFor(lang);
   return (
     <div lang={lang} className="mx-auto flex w-full max-w-3xl flex-col gap-8 py-4 text-[17px] leading-relaxed xl:text-[19px]">
-      <header className="flex flex-col gap-3">
+      <header className="flex flex-col gap-3 print:hidden">
         <h1 className="font-heading text-[32px] leading-tight sm:text-5xl">{w.h1}</h1>
         <p className="max-w-prose text-lg xl:text-xl">{w.intro}</p>
         {lang === "en" ? <p className="font-semibold" data-testid="check-safety">{w.safety}</p> : null}
@@ -189,10 +194,12 @@ export function CheckView({ searchParams, lang }: { searchParams: Promise<Search
 
       <FormAndResult searchParams={searchParams} w={w} lang={lang} />
 
-      <LawBox c={centerFor(lang)} />
-      <WorkedExamples c={centerFor(lang)} />
+      <div className="flex flex-col gap-8 print:hidden">
+        <LawBox c={centerFor(lang)} />
+        <WorkedExamples c={centerFor(lang)} />
+      </div>
 
-      <section aria-labelledby="free-h" className={`${CARD} flex flex-col gap-3 bg-green-tint`}>
+      <section aria-labelledby="free-h" className={`${CARD} flex flex-col gap-3 bg-green-tint print:hidden`}>
         <h2 id="free-h" className="text-2xl font-semibold text-green-ink">{w.freeHeading}</h2>
         <p>{w.freeBody}</p>
         <a href={w.claimHref} data-testid="claim-link"
@@ -201,7 +208,7 @@ export function CheckView({ searchParams, lang }: { searchParams: Promise<Search
         </a>
       </section>
 
-      <section aria-labelledby="how-h" className="flex flex-col gap-2">
+      <section aria-labelledby="how-h" className="flex flex-col gap-2 print:hidden">
         <h2 id="how-h" className="text-xl font-semibold">{w.howHeading}</h2>
         <p className="text-quiet">{w.howBody}</p>
         <p className="font-semibold" data-testid="not-advice">{w.notAdvice}</p>
