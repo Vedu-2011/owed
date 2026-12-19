@@ -1,4 +1,4 @@
-// Turns the results object into analysis/REPORT.md. Every number in the report comes from the
+// Turns the results object into analysis/left-behind/REPORT.md (the detail tables behind analysis/REPORT.md). Every number in the report comes from the
 // results, so the report cannot drift from left-behind.json.
 
 import type { Cell, Partition } from "./tables";
@@ -172,7 +172,9 @@ export function renderReport(r: ReportInput, holders?: HoldersOut): string {
   const primary = r.models.find((m) => m.id === "primary");
   const others = r.models.filter((m) => m.id !== "primary");
   const lines: string[] = [];
-  lines.push("# Who is left behind? California nonprofits with money at the State");
+  lines.push("# Who is left behind? California nonprofits with money at the State (detail tables)");
+  lines.push("");
+  lines.push("*Every table and every model behind findings 1 to 5 of the consolidated report, [analysis/REPORT.md](../REPORT.md). Read that first. This file is generated from public-data/live/research/left-behind.json and holders.json; do not edit it by hand.*");
   lines.push("");
   lines.push("*Owed, Global FinTech rounds 3 and 5. For learning and checking only. Not financial or legal advice. Owed is not the State. Claiming is free on the State Controller's site. Never pay anyone to claim.*");
   lines.push("");
@@ -188,7 +190,7 @@ export function renderReport(r: ReportInput, holders?: HoldersOut): string {
   lines.push("");
   lines.push("## 2. Data");
   lines.push("");
-  lines.push(`- **All California organizations:** the IRS Exempt Organizations Business Master File for California, file dated ${r.dataDates.irsFile}. ${int(r.headline.orgs)} organizations. Field meanings come only from the IRS's own documentation (see [SOURCES.md](SOURCES.md)).`);
+  lines.push(`- **All California organizations:** the IRS Exempt Organizations Business Master File for California, file dated ${r.dataDates.irsFile}. ${int(r.headline.orgs)} organizations. Field meanings come only from the IRS's own documentation (see [SOURCES.md](../SOURCES.md)).`);
   lines.push(`- **Organizations with money at the State ("Confirmed"):** the organizations Owed publishes with Confirmed money above $0, from the State Controller's file dated ${r.dataDates.controllerFile}: ${int(r.headline.confirmedOrgs)} organizations, ${usd2(r.headline.confirmedDollars)} in all. "Confirmed" means the name matches exactly AND an address detail agrees.`);
   lines.push("- **Group fields used:** NTEE major group (field), INCOME_CD and ASSET_CD (size bands from the latest return), RULING (year of IRS recognition, used for age), SUBSECTION (type of tax-exempt organization), FILING_REQ_CD (what return it must file).");
   lines.push("- **Unit:** one organization (one EIN). We count whether it has Confirmed money, not how many properties.");
@@ -253,7 +255,7 @@ export function renderReport(r: ReportInput, holders?: HoldersOut): string {
   lines.push("");
   lines.push("## Sources");
   lines.push("");
-  lines.push("See [SOURCES.md](SOURCES.md) (IRS field meanings, with quotes) and docs/SOURCES.md (Controller data).");
+  lines.push("See [SOURCES.md](../SOURCES.md) (IRS field meanings, with quotes) and docs/SOURCES.md (Controller data).");
   lines.push("");
   return lines.join("\n");
 }

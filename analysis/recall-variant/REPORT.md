@@ -1,4 +1,6 @@
-# How much is Owed missing? Three looser matching rules, tested
+# How much is Owed missing? Three looser matching rules, tested (detail)
+
+*The full write-up behind the consolidated report, [analysis/REPORT.md](../REPORT.md). Read that first. Its numbers are in [results.json](results.json) and are checked by tests/analysis/report-numbers.test.ts.*
 
 *Owed, Global FinTech study (gf6), Fri Dec 18, 2026. For learning and checking only. Not financial or legal advice. Owed is not the State. Claiming is free on the State Controller's site. Never pay anyone to claim.*
 

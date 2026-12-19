@@ -1,7 +1,7 @@
 // One command:  npx tsx analysis/run.ts
 // Reads the IRS file, the published Confirmed organizations and the match output, then writes
 //   public-data/live/research/left-behind.json   (aggregates only; Confirmed counts of 1 to 4 hidden)
-//   analysis/REPORT.md                           (generated from the numbers; do not edit by hand)
+//   analysis/left-behind/REPORT.md               (generated detail tables; do not edit by hand. analysis/REPORT.md is the hand-written consolidated report, checked by tests/analysis/report-numbers.test.ts)
 //   public-data/live/research/holders.json      (finding 4, round 5: which companies hold the money)
 // Paths can be set with environment variables (see DEFAULTS below). Fixed seed, no clock, no network.
 
@@ -60,5 +60,5 @@ const out = {
 mkdirSync(join(root, "public-data/live/research"), { recursive: true });
 writeFileSync(join(root, "public-data/live/research/left-behind.json"), JSON.stringify(out, null, 2) + "\n");
 const holders = runHolders(root); // finding 4: reads only the published files, no IRS data
-writeFileSync(join(root, "analysis/REPORT.md"), renderReport(out, holders));
-console.log(`wrote left-behind.json and REPORT.md: ${results.headline.orgs} orgs, ${results.headline.confirmedOrgs} Confirmed`);
+writeFileSync(join(root, "analysis/left-behind/REPORT.md"), renderReport(out, holders));
+console.log(`wrote left-behind.json and left-behind/REPORT.md: ${results.headline.orgs} orgs, ${results.headline.confirmedOrgs} Confirmed`);
