@@ -9,6 +9,7 @@ export interface KitWords {
   checklistHeading: string;
   checklistLead: string;
   propertiesHeading: string;
+  totalLine: (total: string, cap: string) => string;
   propertyLine: (id: string, amount: string, holder: string | null, reported: string | null) => string;
   papersHeading: string;
   papersItems: readonly string[];
@@ -43,6 +44,7 @@ export const KIT_EN: KitWords = {
   checklistHeading: "Your claim checklist",
   checklistLead: "Tick each box as you go. Everything below is filled in for this group.",
   propertiesHeading: "Claim every one of these on ClaimIt",
+  totalLine: (total, cap) => `Total: ${total}. A finder could take up to ${cap} (10%). Claiming it yourself is free.`,
   propertyLine: (id, amount, holder, reported) =>
     `State ID ${id} · ${amount} · from ${holder ?? "a holder the State does not list"} · ${reported ? `reported ${reported}` : "no report date in the file"}`,
   papersHeading: "Papers the State asks for",
@@ -82,6 +84,7 @@ export const KIT_ES: KitWords = {
   checklistHeading: "Su lista para reclamar",
   checklistLead: "Marque cada casilla a medida que avanza. Todo lo de abajo está llenado para este grupo.",
   propertiesHeading: "Reclame cada una de estas en ClaimIt",
+  totalLine: (total, cap) => `Total: ${total}. Un buscador podría quedarse con hasta ${cap} (10%). Reclamarlo usted mismo es gratis.`,
   propertyLine: (id, amount, holder, reported) =>
     `ID del Estado ${id} · ${amount} · de ${holder ?? "un titular que el Estado no indica"} · ${reported ? `reportado ${reported}` : "sin fecha de reporte en el archivo"}`,
   papersHeading: "Documentos que pide el Estado",

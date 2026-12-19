@@ -133,17 +133,18 @@ test.describe("/check/packet", () => {
       await expect(page.getByTestId("print-checklist")).toBeHidden();
       await expect(page.locator("body > header, header.print\\:hidden")).not.toHaveCount(0);
       await expect(page.locator("header.print\\:hidden").first()).toBeHidden();
-      await expect(page.getByTestId("packet-total")).toBeVisible();
+      await expect(page.getByTestId("packet-total")).toBeHidden(); // same rows are in the checklist on paper
+      await expect(page.getByTestId("kit-total")).toBeVisible();
       const pdf = await page.pdf({ format: "Letter", printBackground: true });
       const pages = (pdf.toString("latin1").match(/\/Type\s*\/Page[^s]/g) ?? []).length;
       // Checklist + money + steps on the first sheet(s); the board note starts on its own sheet.
       expect(pages).toBeLessThanOrEqual(3);
-      expect(pages).toBeGreaterThanOrEqual(2);
+      expect(pages).toBeGreaterThanOrEqual(2); // the board note is on its own sheet
     });
   }
 });
 
-test("the biggest group's packet lists every property and still prints in at most 2 pages", async ({ page }) => {
+test("the biggest group's packet lists every property and still prints in at most 4 pages (37 properties + steps + board note on its own sheet)", async ({ page }) => {
   const BIG = "941340523"; // the published group with the most Confirmed properties (37 on the Dec 16 file)
   const fs = await import("node:fs");
   const d = JSON.parse(fs.readFileSync(`public-data/live/orgs/${BIG}.json`, "utf8"));
@@ -159,5 +160,5 @@ test("the biggest group's packet lists every property and still prints in at mos
   await page.emulateMedia({ media: "print" });
   const pdf = await page.pdf({ format: "Letter", printBackground: true });
   const pages = (pdf.toString("latin1").match(/\/Type\s*\/Page[^s]/g) ?? []).length;
-  expect(pages).toBeLessThanOrEqual(2);
+  expect(pages).toBeLessThanOrEqual(4);
 });

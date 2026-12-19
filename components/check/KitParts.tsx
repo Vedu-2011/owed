@@ -1,6 +1,7 @@
 // The finished claim kit on /check/packet: a filled checklist (one box per property) and a "Note for your board" draft.
 import { orgCash } from "@/lib/check/org";
 import { SOURCES } from "@/lib/check/sources";
+import { money } from "@/lib/check/words";
 import { boardNote, kitProperties, kitWords } from "@/lib/check/kit";
 import type { Lang } from "@/lib/check/words";
 import { formatDate } from "@/lib/ui/money";
@@ -31,6 +32,7 @@ export function ClaimChecklist({ o, lang }: { o: Org; lang: Lang }) {
         <ul role="list" className="flex flex-col gap-2" data-testid="kit-properties">
           {props.map((p) => <Item key={p.id} testId="kit-property">{p.line}</Item>)}
         </ul>
+        <p className="font-semibold" data-testid="kit-total">{k.totalLine(money(o.confirmedCents), money(o.capCents))}</p>
       </div>
       <div className="flex flex-col gap-2" data-testid="packet-papers">
         <h3 className="font-semibold">{k.papersHeading}</h3>

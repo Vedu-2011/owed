@@ -16,7 +16,7 @@ const packetWords = (lang: Lang): PacketWords => (lang === "es" ? PACKET_ES : PA
 
 function MoneyTable({ o, p, lang }: { o: OrgCash; p: PacketWords; lang: Lang }) {
   return (
-    <section aria-labelledby="money-h" className={`${PRINT_CARD} flex flex-col gap-3 print:gap-1`}>
+    <section aria-labelledby="money-h" className={`${PRINT_CARD} flex flex-col gap-3 print:hidden`}>
       <h2 id="money-h" className="text-xl font-semibold">{p.moneyHeading}</h2>
       {/* On a phone the four columns stack into one card per property; on paper and wide screens it is a table. */}
       <table className="w-full text-left text-[15px] print:text-[10pt]" data-testid="packet-table">
