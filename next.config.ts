@@ -3,6 +3,8 @@ import { securityHeaders } from "./lib/security/headers";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  // Do not announce "Next.js" in a response header (nothing to gain for a visitor).
+  poweredByHeader: false,
   // No Next.js badge in the corner during dev, so screenshots are clean.
   devIndicators: false,
   partialPrefetching: true,

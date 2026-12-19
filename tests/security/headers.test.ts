@@ -29,6 +29,9 @@ describe("security headers", () => {
     expect(contentSecurityPolicy(true)).toContain("'unsafe-eval'");
     expect(byKey(true)["Strict-Transport-Security"]).toBeUndefined();
   });
+  it("the server does not announce its framework", () => {
+    expect(nextConfig.poweredByHeader).toBe(false);
+  });
   it("next.config applies the headers to every path", async () => {
     const rules = await nextConfig.headers!();
     expect(rules).toHaveLength(1);
