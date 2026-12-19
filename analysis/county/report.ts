@@ -94,7 +94,9 @@ export function renderCountyReport(r: CountyOut): string {
   };
   const nonmetroCounties = r.rural.counties.filter((c) => c.area === "nonmetro").length;
   return [
-    "# Where is the money? California nonprofits with Confirmed money, by county",
+    "# Where is the money? California nonprofits with Confirmed money, by county (detail tables)",
+    "",
+    "*The full county tables behind the consolidated report, [analysis/REPORT.md](../REPORT.md). Read that first. Generated from county-rates.json; do not edit by hand.*",
     "",
     "*Owed, Global FinTech. For learning and checking only. Not financial or legal advice. Owed is not the State. Claiming is free on the State Controller's site. Never pay anyone to claim.*",
     "",
