@@ -13,6 +13,8 @@ import { loadRows } from "./lib/load";
 import { BOOTSTRAP_RESAMPLES, SUPPRESS_BELOW } from "./lib/tables";
 import { renderReport } from "./lib/report";
 import { runHolders } from "./lib/holders-run";
+import { readConfirmedProps } from "./lib/holders-load";
+import { runRobustness } from "./lib/robust";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dataDir = process.env.OWED_RUN_DIR ?? `${process.env.HOME}/Hackathons/_data/owed/gf/gf2/run-dec16`;
@@ -55,6 +57,7 @@ const out = {
     inputs: facts,
   },
   ...results,
+  robustness: runRobustness(rows, readConfirmedProps(inputs.liveOrgsDir, new Map())),
 };
 
 mkdirSync(join(root, "public-data/live/research"), { recursive: true });

@@ -23,6 +23,8 @@ export type Fit = {
   converged: boolean;
   n: number;
   events: number;
+  /** Model-based covariance matrix of the coefficients (same order as `coefficients`). */
+  cov: number[][];
 };
 
 const MAX_ITER = 50;
@@ -150,5 +152,5 @@ export function fitLogistic(patterns: readonly Pattern[], names: readonly string
     };
   });
 
-  return { coefficients, logLik: logLikelihood(patterns, beta), nullLogLik, iterations, converged, n: total, events };
+  return { coefficients, logLik: logLikelihood(patterns, beta), nullLogLik, iterations, converged, n: total, events, cov };
 }

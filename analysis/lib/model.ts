@@ -21,6 +21,10 @@ export type ModelResult = {
   termEvents: Record<string, number>;
   /** Levels left out because no organization in them has money (their rows are left out too). */
   excluded: { name: string; label: string; orgs: number }[];
+  /** The grouped data the model was fitted on (used by the clustered intervals in robust.ts). */
+  design: Pattern[];
+  /** The rows the model was fitted on, after rows in left-out levels were dropped. */
+  used: readonly OrgRow[];
 };
 
 function sizeLevel(r: OrgRow, by: SizeBy): string {
@@ -32,11 +36,13 @@ function sizeLabel(level: string): string {
 }
 
 /** Every non-reference level, in a fixed order, with the plain-word label of the group it stands for. */
-export function buildTerms(opts: { size: SizeBy; withMoved: boolean; withDup?: boolean; noType?: boolean }): Term[] {
+export function buildTerms(opts: { size: SizeBy; withMoved: boolean; withDup?: boolean; noType?: boolean; sizeReference?: SizeLevel }): Term[] {
   const terms: Term[] = [];
   const sizeWord = opts.size === "income" ? "income" : "assets";
-  for (const l of INCOME_MODEL_LEVELS.slice(1)) {
-    terms.push({ name: `${sizeWord}:${l}`, block: "size", level: l, label: sizeLabel(l), reference: `${sizeLabel("0")} (code 0)` });
+  const ref = opts.sizeReference ?? "0";
+  const refText = ref === "0" ? `${sizeLabel("0")} (code 0)` : sizeLabel(ref);
+  for (const l of INCOME_MODEL_LEVELS.filter((x) => x !== ref)) {
+    terms.push({ name: `${sizeWord}:${l}`, block: "size", level: l, label: sizeLabel(l), reference: refText });
   }
   for (const g of AGE_GROUPS) {
     if (g.id === AGE_REFERENCE) continue;
@@ -60,7 +66,9 @@ export function buildTerms(opts: { size: SizeBy; withMoved: boolean; withDup?: b
   return terms;
 }
 
-function rowVector(r: OrgRow, terms: readonly Term[], size: SizeBy): number[] {
+export type SizeLevel = (typeof INCOME_MODEL_LEVELS)[number];
+
+export function rowVector(r: OrgRow, terms: readonly Term[], size: SizeBy): number[] {
   const sz = sizeLevel(r, size);
   const age = ageGroup(r.ruling);
   const field = nteeRollup(r.ntee);
@@ -89,10 +97,10 @@ function rowVector(r: OrgRow, terms: readonly Term[], size: SizeBy): number[] {
 export function fitModel(
   rows: readonly OrgRow[],
   hasMoney: (r: OrgRow) => boolean,
-  opts: { id: string; title: string; size: SizeBy; withMoved?: boolean; withDup?: boolean; noType?: boolean },
+  opts: { id: string; title: string; size: SizeBy; withMoved?: boolean; withDup?: boolean; noType?: boolean; sizeReference?: SizeLevel },
 ): ModelResult {
   const withMoved = opts.withMoved === true;
-  const allTerms = buildTerms({ size: opts.size, withMoved, withDup: opts.withDup === true, noType: opts.noType === true });
+  const allTerms = buildTerms({ size: opts.size, withMoved, withDup: opts.withDup === true, noType: opts.noType === true, sizeReference: opts.sizeReference });
   // A level nobody falls in, or one with no Confirmed organization at all, cannot be estimated
   // (the odds ratio would run to zero). Leave the level out together with its rows and say so.
   let used = rows.filter((r) => !(withMoved && r.addressChanged === null));
@@ -133,7 +141,7 @@ export function fitModel(
   }
   const patterns: Pattern[] = [...bins.values()];
   const fit = fitLogistic(patterns, ["(intercept)", ...terms.map((t) => t.name)]);
-  return { id: opts.id, title: opts.title, fit, terms, patterns: patterns.length, termEvents: Object.fromEntries(terms.map((t) => [t.name, tally.get(t.name)?.k ?? 0])), excluded };
+  return { id: opts.id, title: opts.title, fit, terms, patterns: patterns.length, termEvents: Object.fromEntries(terms.map((t) => [t.name, tally.get(t.name)?.k ?? 0])), excluded, design: patterns, used };
 }
 
 /** Plain-word meaning of one odds ratio, e.g. "about 3.1 times the odds". */
