@@ -1,6 +1,5 @@
 // /check/packet?org=<id>: a printable one-page claim packet for one group, built from its published file.
 // Steps are the same ones /claim shows. Papers: only the State's own words (lib/check/sources.ts "claimit_papers").
-import { Suspense } from "react";
 import { STEPS, CLAIMIT_HOME } from "@/components/claim/content";
 import { CLAIM_ES } from "@/components/claim/es";
 import { PrintButton } from "@/components/claim/PrintButton";
@@ -17,7 +16,7 @@ const packetWords = (lang: Lang): PacketWords => (lang === "es" ? PACKET_ES : PA
 
 function MoneyTable({ o, p, lang }: { o: OrgCash; p: PacketWords; lang: Lang }) {
   return (
-    <section aria-labelledby="money-h" className={`${PRINT_CARD} flex flex-col gap-3`}>
+    <section aria-labelledby="money-h" className={`${PRINT_CARD} flex flex-col gap-3 print:gap-1`}>
       <h2 id="money-h" className="text-xl font-semibold">{p.moneyHeading}</h2>
       {/* On a phone the four columns stack into one card per property; on paper and wide screens it is a table. */}
       <table className="w-full text-left text-[15px] print:text-[10pt]" data-testid="packet-table">
@@ -31,11 +30,11 @@ function MoneyTable({ o, p, lang }: { o: OrgCash; p: PacketWords; lang: Lang }) 
         </thead>
         <tbody>
           {o.rows.map((r, i) => (
-            <tr key={r.id} data-testid="packet-row" className={`grid grid-cols-2 gap-x-3 rounded-xl p-3 sm:table-row print:table-row ${i % 2 === 0 ? "bg-paper" : ""}`}>
-              <td className="font-mono sm:py-2 sm:pl-2 sm:pr-3 print:py-1">{r.id}</td>
-              <td className="col-span-2 row-start-2 sm:py-2 sm:pr-3 print:py-1">{lang === "es" ? r.typeEs : r.typeEn}</td>
-              <td className="col-span-2 row-start-3 text-quiet sm:py-2 sm:pr-3 print:py-1">{r.holder ?? p.noHolder}</td>
-              <td className="text-right font-semibold tabular-nums sm:py-2 sm:pr-2 print:py-1">{r.cents > 0 ? money(r.cents) : p.noCash}</td>
+            <tr key={r.id} data-testid="packet-row" className={`grid grid-cols-2 gap-x-3 rounded-xl p-3 sm:table-row print:table-row print:break-inside-avoid ${i % 2 === 0 ? "bg-paper" : ""}`}>
+              <td className="font-mono sm:py-2 sm:pl-2 sm:pr-3 print:py-0.5">{r.id}</td>
+              <td className="col-span-2 row-start-2 sm:py-2 sm:pr-3 print:py-0.5">{lang === "es" ? r.typeEs : r.typeEn}</td>
+              <td className="col-span-2 row-start-3 text-quiet sm:py-2 sm:pr-3 print:py-0.5">{r.holder ?? p.noHolder}</td>
+              <td className="text-right font-semibold tabular-nums sm:py-2 sm:pr-2 print:py-0.5">{r.cents > 0 ? money(r.cents) : p.noCash}</td>
             </tr>
           ))}
         </tbody>
@@ -54,10 +53,10 @@ function MoneyTable({ o, p, lang }: { o: OrgCash; p: PacketWords; lang: Lang }) 
 function Steps({ p, lang }: { p: PacketWords; lang: Lang }) {
   const steps = lang === "es" ? CLAIM_ES.steps : STEPS;
   return (
-    <section aria-labelledby="steps-h" className={`${PRINT_CARD} flex flex-col gap-3`} data-testid="packet-steps">
+    <section aria-labelledby="steps-h" className={`${PRINT_CARD} flex flex-col gap-3 print:gap-1`} data-testid="packet-steps">
       <h2 id="steps-h" className="text-xl font-semibold">{p.stepsHeading}</h2>
       <p><a href={CLAIMIT_HOME.href} className={LINK}>{p.claimitLink}</a></p>
-      <ol className="flex flex-col gap-3 print:grid print:grid-cols-3 print:gap-3">
+      <ol className="flex flex-col gap-3 print:grid print:grid-cols-3 print:gap-2">
         {steps.map((s, i) => (
           <li key={s.title}>
             <p className="font-semibold">{p.stepWord} {i + 1}: {s.title}</p>
@@ -126,10 +125,9 @@ export function PacketView({ searchParams, lang }: { searchParams: Promise<Searc
     <div lang={lang} className="mx-auto flex w-full max-w-3xl flex-col gap-6 py-4 text-[17px] leading-relaxed print:max-w-none print:py-0 print:text-[10pt] print:leading-snug">
       {/* Only this page renders this rule, so other pages keep the site's own print margins. */}
       <style>{"@media print { @page { size: letter; margin: 0.45in; } main#main { padding: 0 !important; } }"}</style>
-      <Suspense fallback={<p className="text-quiet">…</p>}>
-        <Packet searchParams={searchParams} lang={lang} />
-      </Suspense>
-      {/* Shown on every state of this page (packet, unknown group, no money, loading). */}
+      {/* No Suspense here: the page blocks on the address bar (instant = false), so the packet is in the first HTML and shows without JavaScript. */}
+      <Packet searchParams={searchParams} lang={lang} />
+      {/* Shown on every state of this page (packet, unknown group, no money). */}
       <section className="flex flex-col gap-1 print:text-[10pt]">
         <p className="font-semibold" data-testid="check-safety">{wordsFor(lang).safety}</p>
         <p className="font-semibold" data-testid="not-advice">{wordsFor(lang).notAdvice}</p>
