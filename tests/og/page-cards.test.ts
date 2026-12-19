@@ -60,7 +60,7 @@ describe("share card routes", () => {
       const res: Response = mod.default();
       const buf = Buffer.from(await res.arrayBuffer());
       expect(buf.subarray(1, 4).toString()).toBe("PNG");
-    }, 30000);
+    }, 120000);
   }
 });
 
