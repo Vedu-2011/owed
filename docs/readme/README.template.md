@@ -66,7 +66,8 @@ Labels come from two blind Claude reviewers, **not a person**. Samples are small
   Confirmed pairs were right then (range {{old.low}}–{{old.high}}). Fixed without touching other rules.
 - **Recall floor:** Confirmed holds only about **{{recall.pct}}** of the real matches I can find (range {{recall.lo}} to
   {{recall.hi}}). So the headline is a floor, not an estimate of all money owed.
-- **Robustness:** without the 10 largest properties, Confirmed is still {{robust.noTop10Cash}}.
+- **Robustness:** the total is not stable to its biggest property. Without the single largest one it drops from
+  ${{totals.confirmed.cents}} to {{robust.noTopCash}}; without the 10 largest, to {{robust.noTop10Cash}}.
 
 Full report: [public-data/live/download/VALIDATION.md](public-data/live/download/VALIDATION.md).
 
@@ -80,8 +81,9 @@ Associations, not causes. Compared: the {{lb.confirmed}} groups with Confirmed m
 - **Older groups more, newer groups less:** ruled exempt before 1950, {{lb.oldRate}} (odds ratio {{lb.oldOdds}}); 2020 or later,
   {{lb.newRate}} (odds ratio {{lb.newOdds}}).
 - **Health care stands out:** {{lb.healthRate}} (odds ratio {{lb.healthOdds}}).
-- **Where it comes from:** the biggest kind of property is {{topType.label}} ({{topType.share}} of Confirmed dollars). One holder,
-  {{hold.top1Name}}, accounts for {{hold.top1}}; the top 10 of {{hold.n}} holders account for {{hold.top10}} (range {{hold.top10Lo}} to {{hold.top10Hi}}).
+- **Where it comes from:** one single {{topType.label}} payment, {{topProperty.dollars}} ({{topProperty.share}} of Confirmed dollars), is the largest
+  piece, and it is most of why one holder, {{hold.top1Name}}, accounts for {{hold.top1}}. The top 10 of {{hold.n}} holders account for
+  {{hold.top10}} (range {{hold.top10Lo}} to {{hold.top10Hi}}).
 - **Finder fees:** at California's 10% cap, finders could take up to {{feeCeiling}} of this money. Claiming yourself is free.
 
 ## Reproduce it

@@ -67,7 +67,8 @@ Labels come from two blind Claude reviewers, **not a person**. Samples are small
   Confirmed pairs were right then (range 57.8%–95.7%). Fixed without touching other rules.
 - **Recall floor:** Confirmed holds only about **17%** of the real matches I can find (range 3.5% to
   23.5%). So the headline is a floor, not an estimate of all money owed.
-- **Robustness:** without the 10 largest properties, Confirmed is still $1,933,682.58.
+- **Robustness:** the total is not stable to its biggest property. Without the single largest one it drops from
+  $3,977,248.02 to $2,448,386.87; without the 10 largest, to $1,933,682.58.
 
 Full report: [public-data/live/download/VALIDATION.md](public-data/live/download/VALIDATION.md).
 
@@ -81,8 +82,9 @@ Associations, not causes. Compared: the 487 groups with Confirmed money against 
 - **Older groups more, newer groups less:** ruled exempt before 1950, 0.59% (odds ratio 1.97 (range 1.36 to 2.85)); 2020 or later,
   0.04% (odds ratio 0.18 (range 0.11 to 0.29)).
 - **Health care stands out:** 1.27% (odds ratio 3.0 (range 1.9 to 4.6)).
-- **Where it comes from:** the biggest kind of property is Commissions (38.4% of Confirmed dollars). One holder,
-  Elevance Health Inc, accounts for 39.2%; the top 10 of 362 holders account for 62.5% (range 41.4% to 83.0%).
+- **Where it comes from:** one single Commissions payment, $1,528,861.15 (38.4% of Confirmed dollars), is the largest
+  piece, and it is most of why one holder, Elevance Health Inc, accounts for 39.2%. The top 10 of 362 holders account for
+  62.5% (range 41.4% to 83.0%).
 - **Finder fees:** at California's 10% cap, finders could take up to $397,724.80 of this money. Claiming yourself is free.
 
 ## Reproduce it
