@@ -54,11 +54,11 @@ Each finding gives the **estimate**, its **95% range**, **n** (how many organiza
 
 ### Finding 5. A few companies hold most of the dollars, but that is mostly one payment.
 
-- **Estimate:** the biggest holder (the company that sent the money to the State), ELEVANCE HEALTH INC, holds 39.2% of all Confirmed dollars, and the 10 biggest hold 62.5% (HHI 0.164, the same as about 6.1 equal holders). But 98% of that top holder's dollars is ONE $1,528,861 property (commissions), 38.4% of all Confirmed dollars. Without that one property, the biggest holder (then PAYPAL) has 11.4% and the 10 biggest have 40.2%.
+- **Estimate:** the biggest holder (the company that sent the money to the State), ELEVANCE HEALTH INC, holds 39.2% of all Confirmed dollars, and the 10 biggest hold 62.5%. A standard concentration score (HHI, the sum of squared shares) is 0.164, the same as about 6.1 equal holders. But 98% of that top holder's dollars is ONE $1,528,861 property (commissions), 38.4% of all Confirmed dollars. Without that one property, the biggest holder (then PAYPAL) has 11.4% and the 10 biggest have 40.2%.
 - **95% range:** biggest holder 8.2% to 68.8%; 10 biggest 41.4% to 83.0%; HHI 0.026 to 0.477. Without the one property: 7.2% to 19.3% and 39.5% to 56.0%.
 - **n:** 362 holder names (353 when names that differ only by a legal ending are merged), 782 properties, 487 organizations.
 - **Plain meaning:** counted by organizations reached, no company dominates: the widest holder, PAYPAL, sent money to 53 of 487 organizations (10.9%), and the 10 widest account for 25.3% of organization-holder pairs (range 23.2% to 30.5%). In dollars, one big payment decides the picture.
-- **Caveat:** this says nothing about which companies are careless. The law makes companies send unclaimed money to the State, and we do not know how much each company paid out in all (the denominator). The ranges are rough (a bootstrap of a maximum), and holder kind is a keyword guess from the name.
+- **Caveat:** this says nothing about which companies are careless. The law makes companies send unclaimed money to the State, and we do not know how much each company paid out to nonprofits in all. The ranges are rough (a bootstrap of a maximum), and holder kind is a keyword guess from the name.
 
 ### Finding 6. Loosening one rule would add about a quarter more dollars, with no wrong pair found.
 
@@ -66,9 +66,9 @@ Each finding gives the **estimate**, its **95% range**, **n** (how many organiza
 - **95% range:** V1 precision 92.9% to 100%; V2 58.3% to 82.5%; V3 4.3% to 21.4%. V1 + V2 dollars $968,582.22 to $1,115,032.65 (24.4% to 28.0% of the headline).
 - **n:** 50 pairs per rule (150), plus 12 control pairs: 162 pairs in all. Rule populations: 91 (V1), 72 (V2) and 147 (V3) unpaid properties.
 - **Plain meaning:** the headline is a floor. A ZIP that does not agree, when the city does, is almost never a real conflict. V2 errs on student chapters whose IRS sort name is their host university. V3 should not be used.
-- **Caveat:** one V1 property of over $300,000 (33.1% of V1's dollars) was not in the blind sample. If it were wrong, V1 + V2 would add about $776,000 (19.5% of the headline). The reviewers are the same kind of AI and agreed on 162 of 162 pairs, which does not prove they are right. These rules reach at most about 158 of the roughly 3,951 real State rows that docs/VALIDATION.md estimates Owed misses. Production matching is unchanged; nothing here is in the headline.
+- **Caveat:** one V1 property of over $300,000 (about 30% of V1's dollars) was not in the blind sample. If it were wrong, V1 + V2 would add about $800,000 (about 20% of the headline). The one property both V1 and V2 reach ($642.52) may be counted twice. The reviewers are the same kind of AI and agreed on 162 of 162 pairs, which does not prove they are right. These rules reach about 158 (at most about 181) of the roughly 3,951 real State rows that docs/VALIDATION.md estimates Owed misses (range 2,581 to 22,360). Production matching is unchanged; nothing here is in the headline.
 
-### Finding 7. Organizations that share a name with another are found less often, so their true rate is likely higher.
+### Finding 7. Organizations that share a name with another are found less often, and part of that is likely Owed missing them.
 
 - **Estimate:** 0.12% of organizations whose exact name belongs to another California organization have Confirmed money, against 0.25% of those with a unique name: a rate ratio of 0.47. Adjusted for size, age and field, the odds ratio is 0.35.
 - **95% range:** 0.08% to 0.17% and 0.23% to 0.28%; rate ratio 0.32 to 0.70; adjusted odds ratio 0.23 to 0.55.
@@ -124,7 +124,7 @@ Each finding gives the **estimate**, its **95% range**, **n** (how many organiza
 - **Dollars are heavy-tailed.** One property of $1,528,861 is 38.4% of all Confirmed dollars; the largest single organization holds 39%. Use counts, medians and ranges, not averages.
 - **Many groups are small.** Groups with 5 to 20 Confirmed organizations have wide ranges: do not rank them.
 - **Holders:** we do not know each company's total payouts, so we cannot say which companies lose money most often. 362 holder names are probably fewer real companies.
-- **Looser rules:** 50 pairs per rule gives wide ranges for V2 and V3; one large unsampled V1 property carries a third of V1's dollars; 4 of the 150 sampled properties have no amount in the State file and count as $0.
+- **Looser rules:** 50 pairs per rule gives wide ranges for V2 and V3; one large unsampled V1 property carries about a third of V1's dollars; 4 of the 150 sampled properties have no amount in the State file and count as $0.
 - **Counties:** mailing address, not service area; 16,439 organizations have no county; one federal rural list.
 - **Association, not cause.** We did not test why larger, older or health care organizations have more money at the State.
 - **One state, one date.** California only; State file of 2026-12-16 and IRS file of 2026-12-07.

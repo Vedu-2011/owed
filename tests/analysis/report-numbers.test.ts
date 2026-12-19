@@ -48,8 +48,10 @@ const rv = (k: string): any => RV.variants[k]; // eslint-disable-line @typescrip
 function findingText(n: number): string {
   const start = REPORT.indexOf(`### Finding ${n}.`);
   if (start < 0) throw new Error(`Finding ${n} heading missing`);
-  const next = REPORT.indexOf("\n### ", start + 5);
-  return REPORT.slice(start, next < 0 ? undefined : next);
+  // a finding ends at the next heading of any level (finding 9 is followed by "## 2. Data")
+  const rest = REPORT.slice(start + 5);
+  const next = rest.search(/\n#{2,3} /);
+  return REPORT.slice(start, next < 0 ? undefined : start + 5 + next);
 }
 
 // ---- Part A: targeted, per finding ----
@@ -110,8 +112,9 @@ const EXPECTED: Record<number, string[]> = {
     range(usd2(comb.v1v2.low), usd2(comb.v1v2.high)), range(p1(comb.v1v2.shareLow), p1(comb.v1v2.shareHigh)),
     `${RV.reviewers.pairs} pairs`, `${RV.reviewers.agreement} of ${RV.reviewers.pairs}`,
     `${int(V2.population.properties)} (V2)`, `${int(V3.population.properties)} (V3)`,
-    p1(V1.population.largestPropertyShare), usd(RV.stress.v1v2WithoutLargestRounded), p1(RV.stress.v1v2WithoutLargestShare),
-    `${V1.extraProperties + V2.extraProperties + V3.extraProperties} of`],
+    `about ${pct(V1.population.largestPropertyShare, 0)} of V1`, `about ${usd(RV.stress.v1v2WithoutLargestRounded)}`,
+    `about ${pct(RV.stress.v1v2WithoutLargestShare, 0)} of the headline`, usd2(RV.overlaps[0].cash),
+    `about ${V1.extraProperties + V2.extraProperties + V3.extraProperties} (at most about ${V1.extraPropertiesRange.high + V2.extraPropertiesRange.high + V3.extraPropertiesRange.high})`],
   7: [pct(shared.rate), pct(unique.rate), range(pct(shared.rateLo), pct(shared.rateHi)), range(pct(unique.rateLo), pct(unique.rateHi)),
     LB.detection.sharedName.rateRatio.rr.toFixed(2),
     range(LB.detection.sharedName.rateRatio.lo.toFixed(2), LB.detection.sharedName.rateRatio.hi.toFixed(2)),
@@ -209,7 +212,7 @@ const tokensOf = (s: string): string[] =>
   (s.match(TOKEN) ?? []).map((t) => t.replace(/,$/, "").replace(/\.$/, ""));
 
 // Numbers from the State-recall validation (docs/VALIDATION.md). Each must appear in that file.
-const VALIDATION_NUMBERS = ["287", "3.5%", "23.5%", "3,951"];
+const VALIDATION_NUMBERS = ["287", "3.5%", "23.5%", "3,951", "2,581", "22,360"];
 
 // Numbers derived from the JSON by simple arithmetic, with the derivation.
 const DERIVED: Record<string, number> = {
@@ -224,6 +227,7 @@ const DERIVED: Record<string, number> = {
   [p1(widest.orgs / HO.totals.orgs)]: widest.orgs / HO.totals.orgs,
   // properties the three rules reach (before overlaps), and shared properties across rules
   [String(V1.extraProperties + V2.extraProperties + V3.extraProperties)]: 0,
+  [String(V1.extraPropertiesRange.high + V2.extraPropertiesRange.high + V3.extraPropertiesRange.high)]: 0,
   [String(RV.overlaps.reduce((s: number, o: { properties: number }) => s + o.properties, 0))]: 0,
   // sampled pairs across the three rules (3 × 50), and control pairs (6 + 6)
   [String(V1.sampled + V2.sampled + V3.sampled)]: 0,

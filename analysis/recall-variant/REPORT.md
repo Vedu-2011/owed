@@ -11,10 +11,10 @@
 ## The short answer
 
 - Owed's Confirmed headline is **$3,977,248.02** (782 published properties, State file of Dec 16, 2026).
-- Two of the three looser rules add real money. Rule 1 was right on 50 of 50; rule 2 on 36 of 50 (72%). Together they point to about **$1.09 million more** (95% range **$0.97 million to $1.12 million**) in about **142 more properties** (after removing 1 shared property). That is about **27% on top of the headline** (range 24% to 28%). **But** one single unsampled property in rule 1 is over $300,000; if it were wrong, the two rules would add about $776,000 (about 19.5%) instead.
+- Two of the three looser rules add real money. Rule 1 was right on 50 of 50; rule 2 on 36 of 50 (72%). Together they point to about **$1.09 million more** (95% range **$0.97 million to $1.12 million**) in about **142 more properties** (after removing 1 shared property). That is about **27% on top of the headline** (range 24% to 28%). **But** one single unsampled property in rule 1 is over $300,000; if it were wrong, the two rules would add about $800,000 (about 20%) instead.
 - The third rule (using the IRS "sort name") is mostly wrong: **5 of 50** pairs were real. It adds only about **$7,158** (range $1,079 to $19,083).
 - These rules recover **at most about 158 of the roughly 3,951** State rows that [VALIDATION.md](../../docs/VALIDATION.md) estimates Owed misses (about 4%). Most of the missing matches sit where a simple looser rule cannot reach them safely (a different city, or another organization with the same-looking name).
-- **One big caution:** in rule 1, one property of over $300,000 holds a third of that rule's dollars, and it was **not** in the blind sample. If that one property were wrong, rule 1 would add about $625,000 instead of $934,459.25.
+- **One big caution:** in rule 1, one property of over $300,000 holds a third of that rule's dollars, and it was **not** in the blind sample. If that one property were wrong, rule 1 would add about $600,000 instead of $934,459.25.
 
 ## 1. Question
 
@@ -75,8 +75,8 @@ Adding the low ends together (and the high ends together) makes the combined ran
 
 ### The caution on V1's dollars
 
-- V1's biggest property is **over $300,000, 33.1% of V1's dollars** (exact amount left out: this report gives no per-organization amounts). It was **not** in the random 50. The 50 sampled properties hold $335,650.60 (35.9% of V1's dollars); all were judged real.
-- So $598,808.65 of V1's dollars rests on the 50-of-50 result applying to properties nobody labelled. Without the single largest property, V1 adds **about $625,000**, and V1 + V2 adds **about $776,000** (19.5% of the headline).
+- V1's biggest property is **over $300,000, about 30% of V1's dollars** (exact amount and share left out: this report gives no per-organization amounts). It was **not** in the random 50. The 50 sampled properties hold $335,650.60 (35.9% of V1's dollars); all were judged real.
+- So $598,808.65 of V1's dollars rests on the 50-of-50 result applying to properties nobody labelled. Without the single largest property, V1 adds **about $600,000**, and V1 + V2 adds **about $800,000** (about 20% of the headline). These are rounded to the nearest $100,000 on purpose, so the property's amount cannot be worked out from the exact V1 total.
 - The bootstrap gives no range for V1 (every sampled pair was real), so the V1 range above is the count-based Wilson range. It does not capture the "one big property" risk; the stress case above does.
 
 ## 5. How this fits the recall estimate

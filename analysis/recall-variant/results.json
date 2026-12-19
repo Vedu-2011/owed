@@ -29,7 +29,7 @@
     "properties": 91,
     "orgs": 55,
     "cash": 934459.25,
-    "largestPropertyShare": 0.331
+    "largestPropertyShare": 0.3
    },
    "sampled": 50,
    "sampledCash": 335650.6,
@@ -67,7 +67,7 @@
     "properties": 72,
     "orgs": 43,
     "cash": 189317.4,
-    "largestPropertyShare": 0.15
+    "largestPropertyShare": 0.1
    },
    "sampled": 50,
    "sampledCash": 137568.59,
@@ -105,7 +105,7 @@
     "properties": 147,
     "orgs": 60,
     "cash": 420371.59,
-    "largestPropertyShare": 0.09
+    "largestPropertyShare": 0.1
    },
    "sampled": 50,
    "sampledCash": 184613.95,
@@ -170,10 +170,10 @@
   }
  },
  "stress": {
-  "note": "If the single largest V1 property (not in the blind sample) were wrong. Rounded to the nearest $1,000 so the property's amount cannot be worked back out.",
-  "v1WithoutLargestRounded": 625000,
-  "v1v2WithoutLargestRounded": 776000,
-  "v1v2WithoutLargestShare": 0.195,
+  "note": "If the single largest V1 property (not in the blind sample) were wrong. Rounded to the nearest $100,000 (and the share to whole percent; the largest-property share to one decimal) so the property's amount cannot be worked back out from the exact V1 total.",
+  "v1WithoutLargestRounded": 600000,
+  "v1v2WithoutLargestRounded": 800000,
+  "v1v2WithoutLargestShare": 0.2,
   "v1UnsampledCash": 598808.65
  }
 }

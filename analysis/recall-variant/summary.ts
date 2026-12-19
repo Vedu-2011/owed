@@ -21,7 +21,7 @@ type Scored = {
 };
 type Dollars = Record<string, { point: number; range: Range; sampledMissingAmount: number }>;
 
-const ROUND_TO = 1000;
+const ROUND_TO = 100_000; // coarse on purpose: with the exact V1 total next to it, a finer rounding lets the largest property be worked out
 const cents = (n: number) => Math.round(n * 100) / 100;
 const roundTo = (n: number) => Math.round(n / ROUND_TO) * ROUND_TO;
 
@@ -65,7 +65,7 @@ async function main() {
     for (const r of sample) if (a[r.id] === b[r.id]) answers[a[r.id]] += 1;
     const sampledCash = cents(sample.reduce((sum, r) => sum + (r.pair.amount ?? 0), 0));
     variants[id] = {
-      population: { properties: v.population.count, orgs: orgs.get(id), cash: v.population.cash, largestPropertyShare: Math.round((v.population.top1 / v.population.cash) * 1000) / 1000 },
+      population: { properties: v.population.count, orgs: orgs.get(id), cash: v.population.cash, largestPropertyShare: Math.round((v.population.top1 / v.population.cash) * 10) / 10 },
       sampled: v.sampled, sampledCash, sampledMissingAmount: dollars[id].sampledMissingAmount, answersBothAgreed: answers,
       bothSame: v.bothSame, precision: v.precision, precisionRange: v.precisionRange,
       extraProperties: v.extraMatches, extraPropertiesRange: v.extraMatchesRange,
@@ -96,10 +96,10 @@ async function main() {
       v1v2v3: { ...v1v2v3, shareOfHeadline: v1v2v3.point / headline.cash },
     },
     stress: {
-      note: "If the single largest V1 property (not in the blind sample) were wrong. Rounded to the nearest $1,000 so the property's amount cannot be worked back out.",
+      note: "If the single largest V1 property (not in the blind sample) were wrong. Rounded to the nearest $100,000 (and the share to whole percent; the largest-property share to one decimal) so the property's amount cannot be worked back out from the exact V1 total.",
       v1WithoutLargestRounded: roundTo(v1WithoutLargest),
       v1v2WithoutLargestRounded: roundTo(v1WithoutLargest + v2.point),
-      v1v2WithoutLargestShare: Math.round(((v1WithoutLargest + v2.point) / headline.cash) * 1000) / 1000,
+      v1v2WithoutLargestShare: Math.round(((v1WithoutLargest + v2.point) / headline.cash) * 100) / 100,
       v1UnsampledCash: cents(v1.population.cash - (variants.V1_same_city_zip_differs as { sampledCash: number }).sampledCash),
     },
   };
