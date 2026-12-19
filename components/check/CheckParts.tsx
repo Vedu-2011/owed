@@ -112,7 +112,7 @@ export function RuleTable({ lang }: { lang: Lang }) {
       <ul role="list" className="flex flex-col gap-2">
         {ruleTable(lang).map((r) => (
           <li key={r.id} data-testid="rule-row" data-id={r.id} className="grid gap-1 rounded-xl bg-paper p-3 sm:grid-cols-[1fr_1.4fr_1fr] sm:gap-4">
-            <p className="font-semibold"><span className="sr-only">{w.rulesCols.rule}: </span>{r.look}</p>
+            <p className="font-semibold"><span className="sr-only">{w.rulesCols.rule}: </span>{r.look} <span className="font-normal text-quiet">({w.severity[r.severity]})</span></p>
             <p><span className="sr-only">{w.rulesCols.says}: </span>{r.says}</p>
             <p className="text-[15px]">
               <span className="sr-only">{w.rulesCols.source}: </span>

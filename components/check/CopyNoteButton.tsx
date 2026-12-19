@@ -16,9 +16,12 @@ export function CopyNoteButton({ text, label, doneLabel }: { text: string; label
     }
   }
   return (
+    <>
+    <span role="status" className="sr-only">{done ? doneLabel : ""}</span>
     <button type="button" onClick={copy} data-testid="copy-note"
       className={`min-h-12 rounded-xl bg-green-tint px-6 py-3 text-lg font-semibold text-green-ink hover:bg-paper sm:self-start print:hidden ${FOCUS}`}>
-      <span aria-live="polite">{done ? doneLabel : label}</span>
+      {done ? doneLabel : label}
     </button>
+    </>
   );
 }

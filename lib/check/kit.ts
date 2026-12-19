@@ -42,7 +42,7 @@ const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
 
 export const KIT_EN: KitWords = {
   checklistHeading: "Your claim checklist",
-  checklistLead: "Tick each box as you go. Everything below is filled in for this group.",
+  checklistLead: "Tick each box on the printed copy as you go. Everything below is filled in for this group.",
   propertiesHeading: "Claim every one of these on ClaimIt",
   totalLine: (total, cap) => `Total: ${total}. A finder could take up to ${cap} (10%). Claiming it yourself is free.`,
   propertyLine: (id, amount, holder, reported) =>
@@ -55,8 +55,8 @@ export const KIT_EN: KitWords = {
   papersQuoteLead: "The State's claim site says:",
   signHeading: "Who signs",
   signItems: [
-    "One person your group allows to sign for it, like an officer.",
-    "That person signs the claim online on ClaimIt.",
+    "One person who will sign the claim for your group.",
+    "Who may sign, and how, is on the State's claim form. Check claimit.ca.gov.",
   ],
   signBlank: "Name of the person who signs",
   fileHeading: "Where to file",
@@ -82,7 +82,7 @@ export const KIT_EN: KitWords = {
 
 export const KIT_ES: KitWords = {
   checklistHeading: "Su lista para reclamar",
-  checklistLead: "Marque cada casilla a medida que avanza. Todo lo de abajo está llenado para este grupo.",
+  checklistLead: "Marque cada casilla en la copia impresa. Todo lo de abajo está llenado para este grupo.",
   propertiesHeading: "Reclame cada una de estas en ClaimIt",
   totalLine: (total, cap) => `Total: ${total}. Un buscador podría quedarse con hasta ${cap} (10%). Reclamarlo usted mismo es gratis.`,
   propertyLine: (id, amount, holder, reported) =>
@@ -95,8 +95,8 @@ export const KIT_ES: KitWords = {
   papersQuoteLead: "El sitio de reclamos del Estado dice (en inglés):",
   signHeading: "Quién firma",
   signItems: [
-    "Una persona que su grupo autorice a firmar por él, como un directivo.",
-    "Esa persona firma el reclamo en línea en ClaimIt.",
+    "Una persona que firmará el reclamo por su grupo.",
+    "Quién puede firmar, y cómo, está en el formulario del Estado. Revise claimit.ca.gov.",
   ],
   signBlank: "Nombre de la persona que firma",
   fileHeading: "Dónde presentarlo",

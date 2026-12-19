@@ -20,7 +20,7 @@ const EN: Readonly<Record<FindingId, Sentence>> = {
   fee_over_cap: (v) =>
     `They want ${overPct(v.feePct, "en")}. In California a finder may charge no more than 10%. ` +
     (v.overCents ? `That is ${money(v.overCents)} more than the law allows. ` : "") +
-    "California's rules don't allow a deal like this, so don't sign it.",
+    "In California a finder may not charge this much. I wouldn't sign this one.",
   fee_over_amount: () => "The fee is bigger than the money itself. You would end up with nothing.",
   fee_at_cap: (v) =>
     `They want 10%, the most the law allows.` +
@@ -50,7 +50,7 @@ const ES: Readonly<Record<FindingId, Sentence>> = {
   fee_over_cap: (v) =>
     `Piden ${overPct(v.feePct, "es")}. En California un buscador no puede cobrar más del 10%. ` +
     (v.overCents ? `Eso es ${money(v.overCents)} más de lo que permite la ley. ` : "") +
-    "Las reglas de California no permiten un acuerdo así, así que no lo firme.",
+    "En California un buscador no puede cobrar tanto. Yo no firmaría esta.",
   fee_over_amount: () => "La tarifa es más grande que el dinero mismo. Usted se quedaría sin nada.",
   fee_at_cap: (v) =>
     "Piden 10%, lo máximo que permite la ley." +

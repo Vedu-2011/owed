@@ -40,7 +40,7 @@ export function ClaimChecklist({ o, lang }: { o: Org; lang: Lang }) {
         <ul role="list" className="flex flex-col gap-2">
           {k.papersItems.map((t) => <Item key={t}>{t}</Item>)}
         </ul>
-        <p><a href={papers.url} className={LINK}>claimit.ca.gov</a></p>
+        <p><a href={papers.url} className={LINK}>claimit.ca.gov</a> · {formatDate(papers.opened, lang)}<span className="hidden print:inline"> ({papers.url.replace(/^https:\/\//, "")})</span></p>
       </div>
       <div className="flex flex-col gap-2" data-testid="kit-sign">
         <h3 className="font-semibold">{k.signHeading}</h3>
