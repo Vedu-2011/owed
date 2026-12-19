@@ -17,17 +17,21 @@ const CHECKUP_NO = new Set(["checks", "search", "fee"]);
 
 async function shoot(page: Page, file: string, locator?: string) {
   // Hide the Next.js dev-mode badge (bottom-left) so pictures show the page as a visitor sees it.
-  await page.addStyleTag({ content: "nextjs-portal{display:none !important}" });
+  await page.addStyleTag({ content: "nextjs-portal{display:none !important} header{position:static !important}" });
   const target = path.join(OUT, file);
   if (!locator) {
     await page.screenshot({ path: target });
   } else {
+    // Element pictures leave out the site menu so it never shows as a cut-off strip at the top.
+    await page.addStyleTag({ content: "header.print\\:hidden{display:none !important}" });
     // A little page around the element, so its edges are not cut off.
     const box = await page.locator(locator).first().boundingBox();
     if (!box) throw new Error(`Cannot see ${locator} for ${file}`);
+    // boundingBox is measured from the visible window; a full-page clip is measured from the top of the page.
+    const scroll = await page.evaluate(() => ({ x: window.scrollX, y: window.scrollY }));
     const pad = 24;
-    const x = Math.max(0, box.x - pad);
-    const y = Math.max(0, box.y - pad);
+    const x = Math.max(0, box.x + scroll.x - pad);
+    const y = Math.max(0, box.y + scroll.y - pad);
     await page.screenshot({ path: target, fullPage: true, clip: { x, y, width: box.width + 2 * pad, height: box.height + 2 * pad } });
   }
   console.log("wrote", file);
