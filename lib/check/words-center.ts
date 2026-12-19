@@ -45,7 +45,7 @@ export const CENTER_EN: CenterWords = {
   orgFrom: (date) => `Confirmed cash from the State's file of ${date}. Claiming it yourself is free.`,
   orgNone: "I couldn't find that group, so this check uses only what you type.",
   orgNoCash: "I have no Confirmed cash for this group, so this check uses only what you type.",
-  packetLink: "Print a claim packet for this group",
+  packetLink: "Print your claim kit for this group",
 };
 
 export const CENTER_ES: CenterWords = {
@@ -71,7 +71,7 @@ export const CENTER_ES: CenterWords = {
   orgFrom: (date) => `Dinero confirmado del archivo del Estado del ${date}. Reclamarlo usted mismo es gratis.`,
   orgNone: "No encontré ese grupo, así que esta revisión usa solo lo que usted escriba.",
   orgNoCash: "No tengo dinero confirmado para este grupo, así que esta revisión usa solo lo que usted escriba.",
-  packetLink: "Imprimir un paquete de reclamo para este grupo",
+  packetLink: "Imprimir su kit de reclamo para este grupo",
 };
 
 export interface PacketWords {
