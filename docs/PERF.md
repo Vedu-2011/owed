@@ -38,7 +38,7 @@ so LCP is about how fast HTML + CSS + fonts arrive, not about pictures.
 ## Why (top causes found)
 
 1. **Header links pulled 7 more pages on every page view.** The nav (`components/site-header.tsx`) has 7 links; Next
-   prefetches each one when it is on screen. On `/` and `/explore` that was 7 + 7 extra requests, about **65 KB** of
+   prefetches each one when it is on screen. That was 7 extra requests per page, about **65 KB** of
    background downloads (places 22.5 KB, method 12 KB, insights 6.7 KB, claim 4.6 KB, check 3.7 KB, how 2.5 KB, home 16.9 KB
    from `/explore`) competing with the page's own CSS, fonts and JS on a slow phone. About 20% of `/explore`'s 337 KiB.
 2. **The home page is in the HTML twice.** Next's partial prerender (`◐`) sends the shell and then the streamed rest, and
