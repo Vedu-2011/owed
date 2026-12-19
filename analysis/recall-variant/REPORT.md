@@ -9,10 +9,10 @@
 ## The short answer
 
 - Owed's Confirmed headline is **$3,977,248.02** (782 published properties, State file of Dec 16, 2026).
-- Two of the three looser rules are accurate enough to matter. Together they point to about **$1.09 million more** (95% range **$0.97 million to $1.12 million**) in about **143 more properties**. That is about **27% on top of the headline** (range 24% to 28%).
+- Two of the three looser rules add real money. Rule 1 was right on 50 of 50; rule 2 on 36 of 50 (72%). Together they point to about **$1.09 million more** (95% range **$0.97 million to $1.12 million**) in about **142 more properties** (after removing 1 shared property). That is about **27% on top of the headline** (range 24% to 28%). **But** one single unsampled property in rule 1 is over $300,000; if it were wrong, the two rules would add about $776,000 (about 19.5%) instead.
 - The third rule (using the IRS "sort name") is mostly wrong: **5 of 50** pairs were real. It adds only about **$7,158** (range $1,079 to $19,083).
-- These rules recover about **158 of the roughly 3,951** State rows that [VALIDATION.md](../../docs/VALIDATION.md) estimates Owed misses (about 4%). Most of the missing matches sit where a simple looser rule cannot reach them safely (a different city, or another organization with the same-looking name).
-- **One big caution:** in rule 1, one property is $309,141.15, a third of that rule's dollars, and it was **not** in the blind sample. If that one property were wrong, rule 1 would add $625,318.10 instead of $934,459.25.
+- These rules recover **at most about 158 of the roughly 3,951** State rows that [VALIDATION.md](../../docs/VALIDATION.md) estimates Owed misses (about 4%). Most of the missing matches sit where a simple looser rule cannot reach them safely (a different city, or another organization with the same-looking name).
+- **One big caution:** in rule 1, one property of over $300,000 holds a third of that rule's dollars, and it was **not** in the blind sample. If that one property were wrong, rule 1 would add about $625,000 instead of $934,459.25.
 
 ## 1. Question
 
@@ -34,7 +34,7 @@ Cross-check: V1 gives **91 properties, $934,459.25**, exactly the "held back onl
 
 ## 3. How the blind check worked
 
-1. Seeds were written in `draw.ts` and committed (commit `c87d764`) **before** any pair was drawn or labelled: `20261280` (variant samples), `20261281` (order), `20261282` (controls).
+1. Seeds were written in `draw.ts` and committed (commit `c87d764`) **before** any pair was drawn or labelled. As the code runs them: rule samples use `20261280 + i` (V1 20261280, V2 20261281, V3 20261282), the shuffle order uses `20261281`, controls use `20261282` to `20261284`, and the later dollar bootstrap uses `20261283 + i`. A fresh reviewer pointed out that some of these numbers repeat across steps (for example V2's sample seed equals the order seed). The streams are used on different lists, so I kept the committed draw rather than redraw after seeing labels; I note it here.
 2. **50 pairs per rule**, drawn at random from that rule's unpaid properties, plus 6 random Confirmed pairs and 6 pairs of unrelated names as controls: 162 pairs in a shuffled order with meaningless ids, 4 batches.
 3. **Two blind reviewers** (fresh Claude Sonnet subagents, $0) labelled every pair "same", "different" or "can't tell" ("never guess"). They saw only the State name, city and ZIP and the IRS name, sort name, city and ZIP. They did not see the rule, the score, the reason or the amount.
 4. Scored **once** (a marker file blocks a second scoring). A pair counts as a real match only when **both** reviewers said "same". "Can't tell" counts as **not** a match.
@@ -68,18 +68,18 @@ Adding the low ends together (and the high ends together) makes the combined ran
 ### Plain reading
 
 - **V1 is the clear win.** When the name is (almost) exact, the city agrees and only the ZIP differs, the reviewers found no wrong pair in 50. A plausible reason (not checked): a ZIP on an old State record can differ from the IRS address after a move inside the same city, or when one side uses a PO box. This is also where most of the money is.
-- **V2 helps, but needs care.** About 7 in 10 are real. All 12 pairs both reviewers called "different" had the same cause: a student chapter whose IRS sort name is its host university, which matched only after UNIV was expanded to UNIVERSITY. The 2 "can't tell" pairs were a chapter-style sort name and a church whose State name matched only the IRS sort name. So V2's errors are the host-campus problem again, not the short forms themselves. A V2 that skips sort names that are a campus would likely be much more precise, but I did not test that version. V2's dollars track its counts (80% of sampled dollars were in real pairs).
+- **V2 helps, but needs care.** About 7 in 10 are real. All 12 pairs both reviewers called "different" had the same cause: a student chapter whose IRS sort name is its host university, which matched only after UNIV was expanded to UNIVERSITY. The 2 "can't tell" pairs were a chapter-style sort name and a church whose State name matched only the IRS sort name. So in this sample V2's errors are the host-campus problem again. Some short forms can also mislead in ways 50 pairs may not catch (for example CO read as COUNTY when it meant company). A V2 that skips sort names that are a campus would likely be much more precise, but I did not test that version. V2's dollars track its counts (80% of sampled dollars were in real pairs).
 - **V3 should not be used.** The IRS sort name is often not another name for the same organization at all. In the sample it was mostly a **host**: a student chapter, club or support group whose sort name is the university or hospital it belongs to (29 of the 50 pairs had a campus-style State name; 28 of those were called "different" and 1 "can't tell"). The State money belongs to the host, not to the chapter. Owed already blocks the campus case in production (the `host_campus_name` rule). The few real V3 pairs were small, which is why its dollar-weighted estimate (1.7% of sampled dollars) is far below its count-based one.
 
 ### The caution on V1's dollars
 
-- V1's biggest property is **$309,141.15, 33.1% of V1's dollars**. It was **not** in the random 50. The 50 sampled properties hold $335,650.60 (35.9% of V1's dollars); all were judged real.
-- So $598,808.65 of V1's dollars rests on the 50-of-50 result applying to properties nobody labelled. Without the single largest property, V1 adds **$625,318.10**, and V1 + V2 adds about **$776,321** (19.5% of the headline).
+- V1's biggest property is **over $300,000, 33.1% of V1's dollars** (exact amount left out: this report gives no per-organization amounts). It was **not** in the random 50. The 50 sampled properties hold $335,650.60 (35.9% of V1's dollars); all were judged real.
+- So $598,808.65 of V1's dollars rests on the 50-of-50 result applying to properties nobody labelled. Without the single largest property, V1 adds **about $625,000**, and V1 + V2 adds **about $776,000** (19.5% of the headline).
 - The bootstrap gives no range for V1 (every sampled pair was real), so the V1 range above is the count-based Wilson range. It does not capture the "one big property" risk; the stress case above does.
 
 ## 5. How this fits the recall estimate
 
-VALIDATION.md estimates about **3,951** real State rows that Owed does not confirm (range 2,581 to 22,360). These three rules find about **158** of them (V1 91 + V2 52 + V3 15; range 133 to 181), about **4%**. The rest are mostly:
+VALIDATION.md estimates about **3,951** real State rows that Owed does not confirm (range 2,581 to 22,360). These three rules find **at most about 158** of them (V1 91 + V2 52 + V3 15, range 133 to 181, before removing the 8 properties two rules share), about **4%**. The rest are mostly:
 
 - same name in a **different city** (the State row's city is often blank, "UNKNOWN" or an old address), and
 - names where **another organization looks just as good** ("ambiguous").

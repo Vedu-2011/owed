@@ -15,7 +15,7 @@ export const BATCH_SIZE = 41;
 
 export type VPair = {
   variant: string; pid: string; ein: string; oname: string; ocity: string | null; ozip: string | null;
-  gname: string; galt: string | null; gcity: string | null; gzip: string | null; amount: number; claimState: string;
+  gname: string; galt: string | null; gcity: string | null; gzip: string | null; amount: number | null; claimState: string;
 };
 export type VKeyRow = { id: string; kind: "variant" | "confirmed_control" | "unrelated_control"; variant?: string; pair: VPair };
 

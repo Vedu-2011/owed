@@ -49,7 +49,7 @@ join nk o on o.nm = w.oname join nk g on g.nm = i.gname join nk ga on ga.nm = i.
 where length(i.galt) > 2 and o.kplain = ga.kplain and o.kplain <> g.kplain
   and (samecity(w.ocity, i.gcity) or samezip(w.ozip, i.gzip));
 
--- Drop pairs Owed already confirms/likes (same property AND same org), and properties already Confirmed/Likely to any org.
+-- Drop every property Owed already marks Confirmed or Likely (to any org).
 create table allv as select * from (select * from v1 union all select * from v2 union all select * from v3) v
 where v.pid not in (select pid from m where tier in ('confirmed','likely'));
 -- A property that a variant pairs with 2+ different orgs is "ambiguous" inside that variant: kept out of the counts (careful rule).

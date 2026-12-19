@@ -11,7 +11,7 @@ export type VariantInput = {
   /** Every pair the variant adds (one row per State property, unpaid only), with its cash. */
   population: { count: number; cash: number };
   /** The blind sample drawn from that population, with both answers and the cash of each sampled property. */
-  sample: { a: Answer; b: Answer; cash: number }[];
+  sample: { a: Answer; b: Answer; cash: number | null }[];
 };
 
 export type VariantResult = {
@@ -33,8 +33,8 @@ export function scoreVariant({ population, sample }: VariantInput): VariantResul
   const precision = same.length / sample.length;
   const range = wilson(same.length, sample.length);
   if (!range) throw new Error("No Wilson range.");
-  const sampleCash = sample.reduce((n, p) => n + p.cash, 0);
-  const sameCash = same.reduce((n, p) => n + p.cash, 0);
+  const sampleCash = sample.reduce((n, p) => n + (p.cash ?? 0), 0);
+  const sameCash = same.reduce((n, p) => n + (p.cash ?? 0), 0);
   const round2 = (x: number) => Math.round(x * 100) / 100;
   return {
     sampled: sample.length,
