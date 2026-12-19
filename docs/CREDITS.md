@@ -46,3 +46,22 @@ the made-up sample data. The AI coding tools listed under "AI tools" wrote code 
 | Claude Code (Anthropic, Claude Opus) | Wrote code from my plans (lead lane and others) |
 | Codex (OpenAI) | Wrote code from my plans (engine and data lanes) |
 | Claude (claude.ai) | Planning chat: picked and checked the idea, wrote the plans and prompts |
+
+## License check of every dependency (gf7, Fri Dec 18, 2026)
+Read from `package-lock.json` (697 packages, every platform's optional builds included; 564 installed on this Mac).
+`tests/security/licenses.test.ts` now fails the build if a package has GPL, AGPL, SSPL, no license, or a copyleft
+license outside the named packages below.
+
+| License | Packages in the lockfile | Notes |
+|---|---|---|
+| MIT | 558 | |
+| Apache-2.0 | 42 | |
+| ISC | 31 | |
+| BSD-2-Clause / BSD-3-Clause | 11 / 7 | |
+| BlueOak-1.0.0 | 4 | graceful-fs, isexe, minimatch, @isaacs/nonrecursive-glob-match (permissive) |
+| 0BSD, CC0-1.0, (MIT OR CC0-1.0) | 1 each | |
+| MPL-2.0 | 26 | axe-core, @axe-core/playwright, lightningcss (+ its per-platform builds). Dev tools only; used unchanged; never shipped in the site's code. The test checks they stay dev-only. |
+| LGPL-3.0-or-later (alone or with Apache-2.0 / MIT) | 14 | `@img/sharp-*`: the prebuilt libvips image library that Next.js's image tool loads. Used unchanged, as a separate library. |
+| CC-BY-4.0 | 1 | caniuse-lite: browser support data by the Can I Use project (Alexis Deveria), used by the build tools. |
+
+No GPL, AGPL or unlicensed package. My own code: MIT (LICENSE). Owed's data: CC BY 4.0.

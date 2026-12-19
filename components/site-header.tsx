@@ -26,6 +26,8 @@ const NAV_ES: NavItem[] = [
   { label: "Ayuda para reclamar", href: "/es/claim" },
 ];
 
+// The links use prefetch={false}: the default viewport prefetch pulled seven more pages (about 70 KB) on every page view,
+// which is the slow part on a phone. A page still loads on tap (the pages are small and cached).
 /** The other-language address for this page (Spanish home when a page has no Spanish version). */
 export function switchHref(pathname: string): string {
   if (pathname === "/es" || pathname.startsWith("/es/")) return pathname.slice(3) || "/";
@@ -44,6 +46,7 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 px-4 md:px-8 lg:flex-nowrap">
         <Link
           href={es ? "/es" : "/"}
+          prefetch={false}
           className="mr-auto inline-flex min-h-12 items-center rounded font-heading text-[26px] font-semibold tracking-tight text-money focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus lg:mr-4"
         >
           Owed
@@ -57,7 +60,7 @@ export function SiteHeader() {
           <ul className="flex flex-wrap gap-x-1 lg:w-max lg:flex-nowrap">
             {nav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} aria-current={isHere(item.href) ? "page" : undefined} className={`${LINK} aria-[current=page]:bg-green-tint aria-[current=page]:text-green-ink`}>
+                <Link href={item.href} prefetch={false} aria-current={isHere(item.href) ? "page" : undefined} className={`${LINK} aria-[current=page]:bg-green-tint aria-[current=page]:text-green-ink`}>
                   {item.label}
                 </Link>
               </li>

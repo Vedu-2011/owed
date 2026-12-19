@@ -1,0 +1,179 @@
+{
+ "title": "How much is Owed missing? Three looser matching rules, blind-checked (aggregates only)",
+ "generatedBy": "OUT_DIR=<gf6 scratch> npx tsx analysis/recall-variant/summary.ts",
+ "sources": {
+  "scored": "scratch scored.json (one-time scoring, Dec 18, 2026)",
+  "dollars": "scratch dollars.json (bootstrap seed 20261283)"
+ },
+ "stateFileDate": "2026-12-16",
+ "irsFileDate": "2026-12-07",
+ "headline": {
+  "properties": 782,
+  "cash": 3977248.02
+ },
+ "reviewers": {
+  "pairs": 162,
+  "agreement": 162,
+  "confirmedControls": {
+   "pairs": 6,
+   "bothWant": 5
+  },
+  "unrelatedControls": {
+   "pairs": 6,
+   "bothWant": 6
+  }
+ },
+ "variants": {
+  "V1_same_city_zip_differs": {
+   "population": {
+    "properties": 91,
+    "orgs": 55,
+    "cash": 934459.25,
+    "largestPropertyShare": 0.3
+   },
+   "sampled": 50,
+   "sampledCash": 335650.6,
+   "sampledMissingAmount": 2,
+   "answersBothAgreed": {
+    "same": 50,
+    "different": 0,
+    "cant_tell": 0
+   },
+   "bothSame": 50,
+   "precision": 1,
+   "precisionRange": {
+    "low": 0.9286499658256813,
+    "high": 1
+   },
+   "extraProperties": 91,
+   "extraPropertiesRange": {
+    "low": 85,
+    "high": 91
+   },
+   "extraDollarsCountBased": 934459.25,
+   "extraDollarsCountBasedRange": {
+    "low": 867785.55,
+    "high": 934459.25
+   },
+   "sampleDollarShare": 1,
+   "extraDollarsDollarWeighted": 934459.25,
+   "extraDollarsDollarWeightedRange": {
+    "low": 934459.25,
+    "high": 934459.25
+   }
+  },
+  "V2_more_short_forms": {
+   "population": {
+    "properties": 72,
+    "orgs": 43,
+    "cash": 189317.4,
+    "largestPropertyShare": 0.1
+   },
+   "sampled": 50,
+   "sampledCash": 137568.59,
+   "sampledMissingAmount": 1,
+   "answersBothAgreed": {
+    "same": 36,
+    "different": 12,
+    "cant_tell": 2
+   },
+   "bothSame": 36,
+   "precision": 0.72,
+   "precisionRange": {
+    "low": 0.5833461285401034,
+    "high": 0.8252598564231963
+   },
+   "extraProperties": 52,
+   "extraPropertiesRange": {
+    "low": 42,
+    "high": 59
+   },
+   "extraDollarsCountBased": 136308.53,
+   "extraDollarsCountBasedRange": {
+    "low": 110437.57,
+    "high": 156236.05
+   },
+   "sampleDollarShare": 0.7976197182801684,
+   "extraDollarsDollarWeighted": 151003.29,
+   "extraDollarsDollarWeightedRange": {
+    "low": 100796.67,
+    "high": 180573.4
+   }
+  },
+  "V3_sort_name": {
+   "population": {
+    "properties": 147,
+    "orgs": 60,
+    "cash": 420371.59,
+    "largestPropertyShare": 0.1
+   },
+   "sampled": 50,
+   "sampledCash": 184613.95,
+   "sampledMissingAmount": 1,
+   "answersBothAgreed": {
+    "same": 5,
+    "different": 39,
+    "cant_tell": 6
+   },
+   "bothSame": 5,
+   "precision": 0.1,
+   "precisionRange": {
+    "low": 0.04347512399157111,
+    "high": 0.2136049033478839
+   },
+   "extraProperties": 15,
+   "extraPropertiesRange": {
+    "low": 6,
+    "high": 31
+   },
+   "extraDollarsCountBased": 42037.16,
+   "extraDollarsCountBasedRange": {
+    "low": 18275.71,
+    "high": 89793.43
+   },
+   "sampleDollarShare": 0.017027153148502592,
+   "extraDollarsDollarWeighted": 7157.73,
+   "extraDollarsDollarWeightedRange": {
+    "low": 1078.9,
+    "high": 19082.82
+   }
+  }
+ },
+ "overlaps": [
+  {
+   "a": "V1_same_city_zip_differs",
+   "b": "V2_more_short_forms",
+   "properties": 1,
+   "cash": 642.52
+  },
+  {
+   "a": "V2_more_short_forms",
+   "b": "V3_sort_name",
+   "properties": 7,
+   "cash": 7715.65
+  }
+ ],
+ "combined": {
+  "v1v2": {
+   "point": 1085462.54,
+   "low": 968582.22,
+   "high": 1115032.65,
+   "shareOfHeadline": 0.27291799116918036,
+   "shareLow": 0.24353075672660715,
+   "shareHigh": 0.2803528078693971
+  },
+  "v1v2v3": {
+   "point": 1092620.27,
+   "low": 969661.12,
+   "high": 1134115.47,
+   "shareOfHeadline": 0.2747176601775013
+  }
+ },
+ "stress": {
+  "note": "If the single largest V1 property (not in the blind sample) were wrong. Rounded to the nearest $100,000 (and the share to whole percent; the largest-property share to one decimal) so the property's amount cannot be worked back out from the exact V1 total.",
+  "v1WithoutLargestRounded": 600000,
+  "v1v2WithoutLargestRounded": 800000,
+  "v1v2WithoutLargestShare": 0.2,
+  "v1UnsampledCash": 598808.65
+ }
+}

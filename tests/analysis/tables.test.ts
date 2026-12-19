@@ -5,7 +5,7 @@ import type { OrgRow } from "../../analysis/lib/load";
 
 function row(ein: string, band: string, dollars: number | null): OrgRow {
   return {
-    ein, ntee: null, subsection: "03", status: "01", ruling: "200001", asset: band, income: band, filing: "01",
+    ein, ntee: null, subsection: "03", status: "01", ruling: "200001", asset: band, income: band, filing: "01", taxPeriod: "202412",
     sameNameCount: 1, addressChanged: false, confirmedDollars: dollars, inConfirmedTier: dollars !== null, nearMiss: false,
   };
 }
