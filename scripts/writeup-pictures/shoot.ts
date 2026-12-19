@@ -70,8 +70,8 @@ export function pictures(): Picture[] {
       kicker: "The first screen",
       caption: `California is holding ${total} for ${v["totals.confirmed.orgsWithCash"]} nonprofits that never claimed it (State file of ${v.fileDate}). A treasurer can search for their group or check a finder's offer right away.`,
       url: "/",
-      cut: { from: "that the State is holding", to: "Got an offer?", fromTag: "h1", toTag: "a", full: true, pad: 28, padBottom: 16 },
-      mustShow: [wholeDollars(total), v["totals.confirmed.orgsWithCash"], "Is this offer fair?"],
+      cut: { from: "that the State is holding", to: "Search for your group", fromTag: "section", toTag: "a", full: true, pad: 0, padBottom: 0 },
+      mustShow: [wholeDollars(total), v["totals.confirmed.orgsWithCash"], "Check a finder's offer", "Search for your group"],
     },
     {
       file: "02-check-verdict.png",
@@ -183,7 +183,7 @@ async function main() {
   mkdirSync(OUT, { recursive: true });
   const list = pictures();
   const { v } = pictureData();
-  const foot = `${base.replace(/^https?:\/\//, "")} · State file ${v.fileDate} · IRS file ${v.irsDate}`;
+  const foot = `${DEFAULT_BASE.replace(/^https?:\/\//, "")} · State file ${v.fileDate} · IRS file ${v.irsDate}`;
   const browser = await chromium.launch();
   try {
     const ctx = await browser.newContext({ viewport: { width: WIDTH, height: 1000 }, deviceScaleFactor: SCALE });
@@ -221,9 +221,9 @@ export function listing(list: readonly Picture[], base: string) {
   return [
     "# Pictures for inside the Devpost write-up — Global FinTech",
     "",
-    `Made by \`node scripts/writeup-pictures/shoot.ts\` from ${base}. ${WIDTH} px wide layout at deviceScaleFactor ${SCALE}`,
+    `Made by \`node scripts/writeup-pictures/shoot.ts\` from ${base.startsWith(DEFAULT_BASE) ? base : `${base} (a local build of the gf branch, which is what goes live at ${DEFAULT_BASE} on the next deploy)`}. ${WIDTH} px wide layout at deviceScaleFactor ${SCALE}`,
     `(so the PNG files are ${WIDTH * SCALE} px wide and stay sharp). The caption on each picture is read from the data files`,
-    "(docs/gf/fill.ts), and the script stops if the live page does not show the numbers the caption names. Rerun after any data change.",
+    "(docs/gf/fill.ts), and the script stops if the cut picture does not show the numbers the caption names. Rerun after any data change.",
     "",
     "| File | Page | Caption on the picture |",
     "|---|---|---|",

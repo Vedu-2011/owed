@@ -1,8 +1,8 @@
 # Pictures for inside the Devpost write-up — Global FinTech
 
-Made by `node scripts/writeup-pictures/shoot.ts` from https://owed-ashen.vercel.app. 1600 px wide layout at deviceScaleFactor 2
+Made by `node scripts/writeup-pictures/shoot.ts` from http://localhost:3035 (a local build of the gf branch, which is what goes live at https://owed-ashen.vercel.app on the next deploy). 1600 px wide layout at deviceScaleFactor 2
 (so the PNG files are 3200 px wide and stay sharp). The caption on each picture is read from the data files
-(docs/gf/fill.ts), and the script stops if the live page does not show the numbers the caption names. Rerun after any data change.
+(docs/gf/fill.ts), and the script stops if the cut picture does not show the numbers the caption names. Rerun after any data change.
 
 | File | Page | Caption on the picture |
 |---|---|---|
