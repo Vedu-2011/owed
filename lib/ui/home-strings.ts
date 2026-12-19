@@ -121,7 +121,7 @@ export const HOME_EN: HomeStrings = {
     n === 1
       ? `The 1 group owed ${edge} or more holds ${p}% of the dollars.`
       : `The ${n.toLocaleString("en-US")} groups owed ${edge} or more hold ${p}% of the dollars.`,
-  bucketLabel: (low, high) => (low === null ? `Under ${high}` : high === null ? `${low} or more` : `${low} to ${high}`),
+  bucketLabel: (low, high) => (low === null ? `Under ${high}` : high === null ? `${low} or more` : `${low} up to ${high}`),
   bucketDollars: (d) => `${d} in all`,
   bucketsCaption: "Groups by how much the State is holding for them",
   smallCardsTitle: "A few of the small ones",
@@ -227,7 +227,7 @@ export const HOME_ES: HomeStrings = {
     n === 1
       ? `El único grupo con ${edge} o más tiene el ${p}% del dinero.`
       : `Los ${n.toLocaleString("en-US")} grupos con ${edge} o más tienen el ${p}% del dinero.`,
-  bucketLabel: (low, high) => (low === null ? `Menos de ${high}` : high === null ? `${low} o más` : `De ${low} a ${high}`),
+  bucketLabel: (low, high) => (low === null ? `Menos de ${high}` : high === null ? `${low} o más` : `De ${low} a menos de ${high}`),
   bucketDollars: (d) => `${d} en total`,
   bucketsCaption: "Grupos según cuánto les guarda el Estado",
   smallCardsTitle: "Algunos de los pequeños",

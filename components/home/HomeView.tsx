@@ -90,11 +90,30 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
                 {h.heroLead(facts.headline.orgCount.toLocaleString("en-US"))}
               </span>
             </h1>
-            <p>
+            <p className="flex flex-wrap gap-3">
               <a href={f.cards[0].href} data-testid="hero-check-button" className="inline-flex min-h-14 items-center rounded-xl bg-paper px-7 text-lg font-semibold text-money-dark hover:bg-green-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-paper">
-                {f.cards[0].title}
+                {f.heroCheckButton}
+              </a>
+              <a href="#hero-search" data-testid="hero-search-button" className="inline-flex min-h-14 items-center rounded-xl bg-money-dark px-7 text-lg font-semibold text-paper hover:bg-money-dark/80 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-paper">
+                {f.heroSearchButton}
               </a>
             </p>
+          </div>
+          <div id="hero-search" className="min-w-0 scroll-mt-24 space-y-8">
+            <Suspense fallback={<HeroSearch rows={[]} defaultQuery="" {...searchProps} />}>
+              {searchParams.then((sp) => {
+                // Only a ?q= link gets the rows in the HTML (so it works without JavaScript); others fetch them once.
+                const q = firstString(sp.q);
+                return <HeroSearch rows={q.trim() ? groupRows(results) : []} defaultQuery={q} {...searchProps} />;
+              })}
+            </Suspense>
+          </div>
+        </div>
+      </section>
+
+      <div className="bleed bg-money-dark py-10 text-paper" data-testid="hero-facts">
+        <div className="grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:items-start">
+          <div className="space-y-5">
             <HeroSafetyLine f={f} checkHref={f.cards[0].href} />
             {kindWords.length > 0 || half !== null ? (
               <p className="max-w-xl text-xl text-paper" data-testid="hero-kinds">
@@ -121,14 +140,7 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
               <a href="/ok" lang="en" className={HERO_LINK} data-testid="ok-link">{lang === "es" ? "También: Oklahoma" : "Also: Oklahoma"}</a>
             </nav>
           </div>
-          <div className="min-w-0 space-y-8">
-            <Suspense fallback={<HeroSearch rows={[]} defaultQuery="" {...searchProps} />}>
-              {searchParams.then((sp) => {
-                // Only a ?q= link gets the rows in the HTML (so it works without JavaScript); others fetch them once.
-                const q = firstString(sp.q);
-                return <HeroSearch rows={q.trim() ? groupRows(results) : []} defaultQuery={q} {...searchProps} />;
-              })}
-            </Suspense>
+          <div className="min-w-0">
             <Suspense fallback={<MoneyNearYou {...nearProps} data={NO_NEAR_DATA} defaultQuery="" />}>
               {searchParams.then((sp) => {
                 const q = firstString(sp.near);
@@ -137,7 +149,7 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
             </Suspense>
           </div>
         </div>
-      </section>
+      </div>
 
       <div className="bleed bg-amber-tint/60 py-14">
         <SafetyBand

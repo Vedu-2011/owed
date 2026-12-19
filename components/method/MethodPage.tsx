@@ -4,6 +4,7 @@ import { confirmedAccuracy, type BenchResults, type FreshResults, type StreetFol
 import { METHOD_EN, type MethodStrings } from "./content";
 import type { Credits } from "./credits";
 import type { PipelineStats } from "@/lib/ui/pipeline";
+import { RecallLead } from "@/components/research/RecallLead";
 import { PipelineDiagram } from "./PipelineDiagram";
 import { withPipelineFacts } from "./pipeline-facts";
 import { pipelineStrings } from "./pipeline-strings";
@@ -251,6 +252,7 @@ export function MethodPage({
       <header className="flex flex-col gap-4">
         <a href={t.switchLink.href} lang={lang === "es" ? "en" : "es"} hrefLang={lang === "es" ? "en" : "es"} className={LINK}>{t.switchLink.label}</a>
         <h1 className="text-[30px] font-semibold leading-tight sm:text-4xl xl:text-5xl">{t.h1}</h1>
+        <RecallLead lang={lang === "es" ? "es" : "en"} />
         <p className="max-w-prose text-lg xl:text-xl">{t.intro}</p>
       </header>
       <Files t={t} />

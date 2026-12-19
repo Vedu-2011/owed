@@ -6,9 +6,9 @@ import { expect, test, type Page } from "@playwright/test";
 
 const SHOT_DIR = process.env.SHOT_DIR;
 const HOME = [
-  { path: "/", lang: "en", hero: "Claiming is free. A paid finder can take up to 10%.", body: /up to \$[\d,]+ if every group used a finder at the 10% cap/,
+  { path: "/", lang: "en", hero: "Claiming is free. A paid finder can take up to 10%.", body: /up to \$[\d,]+ in fees \(a ceiling, not savings/,
     check: "/check", insights: "/insights", start: "Treasurer: start here", never: "never asks for your login", learning: "For learning and checking only." },
-  { path: "/es", lang: "es", hero: "Reclamar es gratis.", body: /podría llegar a \$[\d,]+ si cada grupo usara un buscador al límite de 10%/,
+  { path: "/es", lang: "es", hero: "Reclamar es gratis.", body: /podría llegar a \$[\d,]+ en comisiones \(un tope, no un ahorro/,
     check: "/es/check", insights: "/es/insights", start: "Tesorero: empiece aquí", never: "nunca le pide su contraseña", learning: "Solo para aprender y revisar." },
 ];
 

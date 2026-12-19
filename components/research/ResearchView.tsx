@@ -10,6 +10,7 @@ import { REPO_URL, RESEARCH_EN, type ResearchStrings } from "@/lib/ui/research-s
 import { formatDate, formatDollars } from "@/lib/ui/money";
 import { findingNumbers, readCitation, sizeBands } from "@/lib/ui/research-findings";
 import { LAB_EN, LAB_ES } from "@/lib/ui/research-lab-strings";
+import { RecallLead } from "./RecallLead";
 import { makeFmt, CiteBox, Detection, Findings, OpenQuestions, SizeChart } from "./ResearchFindings";
 import { CARD, ChecksTable, LeftBehindBlock, SourcesTable, int, type Lang } from "./ResearchTables";
 
@@ -106,6 +107,7 @@ export function ResearchView({ facts, checks, downloads, leftBehind, t = RESEARC
         <a href={t.switchLink.href} lang={other} hrefLang={other} className={LINK}>{t.switchLink.label}</a>
         <p className="text-lg font-semibold text-money">{t.kicker}</p>
         <h1 className="font-heading text-[34px] leading-tight sm:text-5xl">{t.h1}</h1>
+        <RecallLead lang={lang} />
         {numbers && leftBehind ? (
           <p className="font-heading text-2xl leading-snug sm:text-3xl" data-testid="one-sentence">{lab.oneSentence(numbers, makeFmt(lang))}</p>
         ) : null}

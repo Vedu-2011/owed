@@ -10,14 +10,18 @@ export const SAFETY_LINE =
 const SCO_FILE = "https://sco.ca.gov/upd_download_property_records.html";
 const IRS_FILE = "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf";
 
-interface FooterProps { fileDate: string; irsDate: string | null; sample: boolean }
+interface FooterProps { fileDate: string; irsDate: string | null; sample: boolean; okFileDate?: string }
+
+const OK_FILE = "https://yourmoney.ok.gov/";
 
 const A = "inline-flex min-h-11 items-center rounded underline underline-offset-4 hover:text-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#F5B060]";
 
-export function SiteFooter({ fileDate, irsDate, sample }: FooterProps) {
-  const es = usePathname().startsWith("/es");
+export function SiteFooter({ fileDate, irsDate, sample, okFileDate }: FooterProps) {
+  const pathname = usePathname();
+  const es = pathname.startsWith("/es");
+  const ok = okFileDate !== undefined && (pathname === "/ok" || pathname.startsWith("/ok/"));
   const lang = es ? "es" : "en";
-  const sco = formatDate(fileDate, lang);
+  const sco = formatDate(ok ? okFileDate : fileDate, lang);
   const irs = irsDate ? formatDate(irsDate, lang) : null;
   return (
     <footer className="print:hidden mt-auto bg-ink py-10 text-paper">
@@ -40,7 +44,11 @@ export function SiteFooter({ fileDate, irsDate, sample }: FooterProps) {
             <p>{es ? "Ahora mismo el sitio usa datos de práctica inventados." : "Right now the site runs on made-up practice data."}</p>
           ) : null}
           <p>
-            <a className={A} href={SCO_FILE}>{es ? "Lista de propiedad no reclamada del Contralor del Estado" : "State Controller's unclaimed property list"}</a>
+            {ok ? (
+              <a className={A} href={OK_FILE}>Oklahoma&apos;s unclaimed property list</a>
+            ) : (
+              <a className={A} href={SCO_FILE}>{es ? "Lista de propiedad no reclamada del Contralor del Estado" : "State Controller's unclaimed property list"}</a>
+            )}
             {es ? `, archivo del ${sco}.` : `, file of ${sco}.`}
           </p>
           <p>
