@@ -86,3 +86,24 @@ export function observedOverExpected(
   const hi = o1 * Math.pow(1 - 1 / (9 * o1) + z / (3 * Math.sqrt(o1)), 3);
   return { observed, expected, ratio: observed / expected, lo: lo / expected, hi: hi / expected };
 }
+
+/**
+ * Throws if a shown group total, minus its shown member cells, would reveal hidden members:
+ * one hidden member (its count is the remainder), or hidden members that must all be 1 or all be 4.
+ * Hidden "small" cells hold 1 to 4 each.
+ */
+export function assertNoDifferencing(
+  label: string,
+  groupTotal: number | null,
+  members: readonly { confirmed: number | null; suppressed: boolean; suppressedReason?: string }[],
+): void {
+  if (groupTotal === null) return;
+  const hidden = members.filter((m) => m.suppressed);
+  if (hidden.length === 0) return;
+  const shown = members.reduce((s, m) => s + (m.suppressed ? 0 : m.confirmed ?? 0), 0);
+  const rest = groupTotal - shown;
+  const allSmall = hidden.every((m) => m.suppressedReason === "small");
+  if (hidden.length === 1 || (allSmall && (rest === hidden.length || rest === 4 * hidden.length))) {
+    throw new Error(`${label}: hidden cells can be worked back out (${hidden.length} hidden, ${rest} left over)`);
+  }
+}

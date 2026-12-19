@@ -15,6 +15,7 @@
 - **All California organizations:** the IRS Exempt Organizations Business Master File for California, file dated 2026-12-07: 205,183 organizations. 188,744 have a county; it comes from Owed's own step that looks up each 5-digit ZIP in HUD's ZIP-to-county list (docs/ORGS-NOTES.md). The other 16,439 have a ZIP that spans more than one county, or one the list does not place in California, so Owed leaves the county blank rather than guess. They are shown as "No county on file" and left out of the rural and urban comparison.
 - **Organizations with Confirmed money:** the organizations Owed publishes with Confirmed money above $0, State Controller file dated 2026-12-16. Same set as analysis/REPORT.md.
 - **Rural or urban:** USDA ERS Rural-Urban Continuum Codes 2023 (https://www.ers.usda.gov/data-products/rural-urban-continuum-codes). Codes 1 to 3 = metro (urban); 4 to 9 = nonmetro (rural). California has 58 counties; 21 are nonmetro. File SHA-256 ec455ee2a8bc5fc8…
+- **Why there is no table by single code (1 to 9):** some codes hold only a few counties, so a code total minus its shown counties would give away a hidden county's count. Each county's code is in the county table instead.
 - **Unit:** one organization (one EIN), placed in the county of its IRS mailing address. That is not always where it works.
 
 ## Method
@@ -35,20 +36,6 @@
 | Metro counties (codes 1 to 3) | 182,911 | 422 | 0.23% (0.21% to 0.25%) | $19.86 ($9.24 to $39.85) | $1,468 |
 | Nonmetro counties (codes 4 to 9) | 5,833 | 17 | 0.29% (0.18% to 0.47%) | $4.34 ($1.90 to $7.05) † | $1,163 |
 | No county on file | 16,439 | 48 | 0.29% (0.22% to 0.39%) | $19.38 ($6.54 to $38.33) | $1,500 |
-
-### By Rural-Urban Continuum Code (1 = biggest metro, 9 = most rural)
-| Group | Orgs | With Confirmed money | Share with Confirmed money (95% range) | Dollars per org (95% range) | Median per Confirmed org |
-|---|---:|---:|---|---|---:|
-| Code 1 | 153,076 | 358 | 0.23% (0.21% to 0.26%) | $22.73 ($10.14 to $44.62) | $1,491 |
-| Code 2 | 25,218 | 56 | 0.22% (0.17% to 0.29%) | $5.15 ($3.38 to $7.37) | $1,322 |
-| Code 3 | 4,617 | 8 | 0.17% (0.09% to 0.34%) | $5.17 ($0.90 to $12.18) † | $1,347 |
-| Code 4 | 2,582 | 9 | 0.35% (0.18% to 0.66%) | $6.36 ($1.87 to $12.49) † | $1,445 |
-| Code 5 | 945 | 0 | 0.00% (0.00% to 0.40%) | $0 | - |
-| Code 6 | 758 | hidden | hidden | hidden | hidden |
-| Code 7 | 915 | hidden | hidden | hidden | hidden |
-| Code 8 | 423 | hidden | hidden | hidden | hidden |
-| Code 9 | 210 | hidden | hidden | hidden | hidden |
-| No county on file | 16,439 | 48 | 0.29% (0.22% to 0.39%) | $19.38 ($6.55 to $40.64) | $1,500 |
 
 ### By county (where the IRS address is)
 | Group | Area | Orgs | With Confirmed money | Share with Confirmed money (95% range) | Dollars per org (95% range) | Median per Confirmed org |

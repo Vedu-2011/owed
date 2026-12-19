@@ -13,7 +13,7 @@ import { BAND_CODES, BAND_LABELS } from "../lib/codes";
 import { readPublishedConfirmed, sha256File, type OrgRow } from "../lib/load";
 import { cents, mulberry32, rateRatio } from "../lib/stats";
 import { BOOTSTRAP_RESAMPLES, SUPPRESS_BELOW, buildPartition, type Partition, type Spec } from "../lib/tables";
-import { areaOf, observedOverExpected, parseRucc, UNKNOWN_COUNTY, type Area } from "./lib";
+import { areaOf, assertNoDifferencing, observedOverExpected, parseRucc, UNKNOWN_COUNTY, type Area } from "./lib";
 import { renderCountyReport, type CountyOut } from "./report";
 
 export const SEED = 20261218;
@@ -78,16 +78,16 @@ function main() {
       ],
       keyOf: (r) => areaByEin(r.ein),
     },
-    {
-      id: "rucc",
-      title: "By Rural-Urban Continuum Code (1 = biggest metro, 9 = most rural)",
-      groups: [...Array.from(new Set(rucc.map((r) => r.rucc))).sort().map((c) => ({ id: String(c), label: `Code ${c}` })),
-        { id: "unknown", label: "No county on file" }],
-      keyOf: (r) => String(ruccBy.get(countyOf.get(r.ein) ?? "")?.rucc ?? "unknown"),
-    },
   ];
   const rnd = mulberry32(SEED);
   const partitions: Partition[] = specs.map((s) => buildPartition(rows, s, rnd));
+  // A shown area total minus its shown counties must not give away a hidden county's count.
+  const countyCells = partitions[0].cells;
+  for (const g of partitions[1].cells) {
+    if (g.id === "unknown") continue;
+    const members = countyCells.filter((c) => areaOf(ruccBy.get(c.id)?.rucc) === g.id);
+    assertNoDifferencing(`${g.id} counties`, g.confirmed, members);
+  }
 
   // Rural vs urban: raw rate ratio, then size-adjusted (indirect standardization by income band).
   const count = (a: Area) => {

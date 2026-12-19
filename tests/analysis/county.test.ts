@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { areaOf, countyKey, observedOverExpected, parseRucc } from "../../analysis/county/lib";
+import { areaOf, assertNoDifferencing, countyKey, observedOverExpected, parseRucc } from "../../analysis/county/lib";
 import { differs } from "../../analysis/county/report";
 
 const CSV = [
@@ -55,5 +55,21 @@ describe("county study helpers", () => {
     expect(differs(1.1, 2)).toBe("higher");
     expect(differs(0.5, 0.9)).toBe("lower");
     expect(differs(0.8, 1.2)).toBe("no clear difference");
+  });
+});
+
+describe("assertNoDifferencing", () => {
+  const shown = (k: number) => ({ confirmed: k, suppressed: false });
+  const hid = { confirmed: null, suppressed: true, suppressedReason: "small" };
+  it("throws when one hidden cell is the remainder", () => {
+    expect(() => assertNoDifferencing("g", 10, [shown(7), hid])).toThrow();
+  });
+  it("throws when hidden cells must all be 1 or all be 4 (the Lake/Tehama case)", () => {
+    expect(() => assertNoDifferencing("g", 9, [shown(7), shown(0), hid, hid])).toThrow();
+    expect(() => assertNoDifferencing("g", 15, [shown(7), hid, hid])).toThrow();
+  });
+  it("passes when the hidden sum cannot be split one way only, or the total is hidden", () => {
+    expect(() => assertNoDifferencing("g", 12, [shown(7), hid, hid])).not.toThrow();
+    expect(() => assertNoDifferencing("g", null, [shown(7), hid])).not.toThrow();
   });
 });
