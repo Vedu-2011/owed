@@ -17,11 +17,11 @@ const nextConfig: NextConfig = {
     "/research": ["./public-data/live/download/**", "./docs/VALIDATION.md", "./docs/REPRODUCE.md", "./REPRODUCE.md", "./CITATION.cff", "./bench/results.json", "./docs/gf/PAPER.pdf", "./analysis/REPORT.md"],
     "/es/research": ["./public-data/live/download/**", "./docs/VALIDATION.md", "./docs/REPRODUCE.md", "./REPRODUCE.md", "./CITATION.cff", "./bench/results.json", "./docs/gf/PAPER.pdf", "./analysis/REPORT.md"],
   },
-  // Search lives on the home page (/?q=). Old or guessed /search links keep their query and land there.
   // Security headers on every response (policy and reasons: lib/security/headers.ts, docs/SECURITY.md).
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders(process.env.NODE_ENV !== "production") }];
   },
+  // Search lives on the home page (/?q=). Old or guessed /search links keep their query and land there.
   async redirects() {
     return [
       { source: "/search", destination: "/", permanent: false },
