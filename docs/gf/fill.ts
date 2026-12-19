@@ -61,6 +61,16 @@ export function buildValues(): Record<string, string> {
   const validation = read("public-data/live/download/VALIDATION.md");
   const rec = must(validation.match(/about \*\*(\d+)% of the real matches I can find\*\* \(95% range \*\*([\d.]+)% to ([\d.]+)%\*\*/), "recall estimate in VALIDATION.md");
   const blind = must(validation.match(/\*\*0 wrong matches in (\d+) decided Confirmed pairs\*\*/)?.[1], "287-pair line in VALIDATION.md");
+  const sens = (label: string) => {
+    const row = validation.match(new RegExp(`\\| ${label} \\| (\\d+) \\| (\\$[\\d,.]+) \\|`));
+    return must(row, `sensitivity row "${label}" in VALIDATION.md`);
+  };
+  const strictAll = sens("All three");
+  const noTop = sens("Without the largest 1 property");
+  const noTop10 = sens("Without the largest 10 properties");
+  const holders = json("public-data/live/research/holders.json");
+  const hc = holders.concentration.cash;
+  const hTop = holders.topHolders[0];
   const cell = (pid: string, cid: string) => must(lb.partitions.find((p: any) => p.id === pid)?.cells.find((c: any) => c.id === cid), `left-behind cell ${pid}/${cid}`);
   const term = (name: string) => must(lb.models[0].terms.find((t: any) => t.name === name), `left-behind term ${name}`);
   const pct2 = (n: number) => `${(n * 100).toFixed(2)}%`;
@@ -110,6 +120,16 @@ export function buildValues(): Record<string, string> {
     "recall.lo": `${rec[2]}%`,
     "recall.hi": `${rec[3]}%`,
     "blind.pairs": blind,
+    "robust.allProps": strictAll[1],
+    "robust.allCash": strictAll[2],
+    "robust.noTopCash": noTop[2],
+    "robust.noTop10Cash": noTop10[2],
+    "hold.top1": pct1(hc.top1Share),
+    "hold.top1Name": String(hTop.name).toLowerCase().replace(/\b\w/g, (c: string) => c.toUpperCase()),
+    "hold.top10": pct1(hc.top10Share),
+    "hold.top10Lo": pct1(hc.top10Range.lo),
+    "hold.top10Hi": pct1(hc.top10Range.hi),
+    "hold.n": int(hc.holders),
     "lb.orgs": int(lb.headline.orgs),
     "lb.confirmed": int(lb.headline.confirmedOrgs),
     "lb.bigRate": pct1(cell("size-income", "9").rate),
