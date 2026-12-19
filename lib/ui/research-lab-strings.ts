@@ -23,7 +23,9 @@ export interface LabStrings {
   findingsTitle: string;
   findingsSub: string;
   findingsHow: string;
-  findings: (n: FindingNumbers, f: Fmt) => { title: string; body: string; caution: string }[];
+  findings: (n: FindingNumbers, f: Fmt) => { title: string; plain: string; body: string; caution: string }[];
+  detailsLabel: string;
+  tablesLabel: string;
   chartTitle: string;
   chartAlt: (lowest: string, highest: string) => string;
   chartHow: string;
@@ -60,18 +62,23 @@ export const LAB_EN: LabStrings = {
   findingsTitle: "What I found: three patterns",
   findingsSub: "Every range is a 95% range. These are patterns in what Owed can find, not proof of why.",
   findingsHow: "A study of California nonprofits as a group. No organization is named in this section.",
+  detailsLabel: "Show the longer version of each finding, with the cautions",
+  tablesLabel: "Show the full tables and the odds-ratio model",
   findings: (n, f) => [
     {
+      plain: `Bigger groups are much more likely to have money waiting: ${f.pct(n.size.top.value)} of those with $50 million or more in income (range ${f.pct(n.size.top.lo)} to ${f.pct(n.size.top.hi)}), against ${f.pct(n.size.bottomRate)} of those with no income on their latest return.`,
       title: "Size: bigger organizations are far more likely to have money waiting.",
       body: `${f.pct(n.size.top.value)} of the ${f.int(n.size.topOrgs)} nonprofits with $50 million or more in income have Confirmed money (range ${f.pct(n.size.top.lo)} to ${f.pct(n.size.top.hi)}), against ${f.pct(n.size.bottomRate)} of those in income band 0. That is about ${f.times(n.size.timesAll)} the rate of all nonprofits and about ${f.times(n.size.timesBottom)} the rate of band 0. With age, field and type held equal, the odds are ${f.odds(n.size.odds)} times those of band 0.`,
       caution: "Band 0 means no income on the latest return: mostly small Form 990-N filers and churches, not only groups that reported $0. Part of the gap is built in, because my file only lists amounts of about $500 and up.",
     },
     {
+      plain: `Age matters only at the ends: ${f.pct(n.age.oldRate)} of groups ruled tax-exempt before 1950 have money waiting, and ${f.pct(n.age.newRate)} of those ruled in 2020 to 2026.`,
       title: "Age: only the oldest and the newest organizations stand out.",
       body: `Of nonprofits ruled tax-exempt before 1950, ${f.pct(n.age.oldRate)} have Confirmed money. For those ruled in 2020 to 2026 it is ${f.pct(n.age.newRate)}. Against the 1990s, with size, field and type held equal, the odds are ${f.odds(n.age.oldOdds)} times for before 1950, ${f.odds(n.age.oddsTeens)} times for the 2010s and ${f.odds(n.age.oddsNew)} times for 2020 to 2026. The decades in between are not clearly different.`,
       caution: "This is an association. Time is a likely reason: money has to be sent, go unclaimed and be reported before it can show up here.",
     },
     {
+      plain: `Health care stands out: ${f.pct(n.health.rate)} of health care groups (${f.int(n.health.confirmed)} of ${f.int(n.health.orgs)}) have money waiting${n.health.topOrgShare === null ? "" : ", and one group holds much of that money, so read its dollars as uncertain"}.`,
       title: "Field: health care stands out.",
       body: `${f.pct(n.health.rate)} of health care nonprofits (${f.int(n.health.confirmed)} of ${f.int(n.health.orgs)}) have Confirmed money${n.health.isHighest ? `, the highest of my ${n.health.groups} field groups` : ""}. With size, age and type held equal, the odds are ${f.odds(n.health.odds)} times those of youth development and human services.`,
       caution: n.health.topOrgShare === null
@@ -118,18 +125,23 @@ export const LAB_ES: LabStrings = {
   findingsTitle: "Lo que encontré: tres patrones",
   findingsSub: "Cada rango es un rango de 95%. Son patrones de lo que Owed puede encontrar, no una prueba de por qué.",
   findingsHow: "Un estudio de las organizaciones de California como grupo. En esta sección no se nombra a ninguna organización.",
+  detailsLabel: "Ver la versión más larga de cada hallazgo, con las advertencias",
+  tablesLabel: "Ver las tablas completas y el modelo de probabilidades (odds)",
   findings: (n, f) => [
     {
+      plain: `Las organizaciones grandes tienen mucha más probabilidad de tener dinero esperando: el ${f.pct(n.size.top.value)} de las que tienen ingresos de $50 millones o más (rango de ${f.pct(n.size.top.lo)} a ${f.pct(n.size.top.hi)}), frente al ${f.pct(n.size.bottomRate)} de las que no tenían ingresos en su declaración más reciente.`,
       title: "Tamaño: las organizaciones grandes tienen mucha más probabilidad de tener dinero esperando.",
       body: `El ${f.pct(n.size.top.value)} de las ${f.int(n.size.topOrgs)} organizaciones con ingresos de $50 millones o más tiene dinero Confirmado (rango de ${f.pct(n.size.top.lo)} a ${f.pct(n.size.top.hi)}), frente al ${f.pct(n.size.bottomRate)} de las del grupo de ingresos 0. Es unas ${f.times(n.size.timesAll)} la tasa de todas y unas ${f.times(n.size.timesBottom)} la tasa del grupo 0. Con edad, área y tipo iguales, las probabilidades (odds) son ${f.odds(n.size.odds)} veces las del grupo 0.`,
       caution: "El grupo 0 significa sin ingresos en la declaración más reciente: sobre todo organizaciones pequeñas que presentan el Formulario 990-N e iglesias, no solo las que declararon $0. Parte de la diferencia viene incluida, porque mi archivo solo lista montos de unos $500 o más.",
     },
     {
+      plain: `La edad solo importa en los extremos: el ${f.pct(n.age.oldRate)} de las organizaciones exentas desde antes de 1950 tiene dinero esperando, y el ${f.pct(n.age.newRate)} de las reconocidas de 2020 a 2026.`,
       title: "Edad: solo destacan las más antiguas y las más nuevas.",
       body: `De las organizaciones exentas de impuestos desde antes de 1950, el ${f.pct(n.age.oldRate)} tiene dinero Confirmado. De las reconocidas de 2020 a 2026, el ${f.pct(n.age.newRate)}. Frente a la década de 1990, con tamaño, área y tipo iguales, las probabilidades son ${f.odds(n.age.oldOdds)} veces para antes de 1950, ${f.odds(n.age.oddsTeens)} veces para la década de 2010 y ${f.odds(n.age.oddsNew)} veces para 2020 a 2026. Las décadas de en medio no son claramente distintas.`,
       caution: "Es una asociación. Una razón probable es el tiempo: el dinero tiene que enviarse, quedar sin reclamar y reportarse antes de aparecer aquí.",
     },
     {
+      plain: `La salud destaca: el ${f.pct(n.health.rate)} de las organizaciones de salud (${f.int(n.health.confirmed)} de ${f.int(n.health.orgs)}) tiene dinero esperando${n.health.topOrgShare === null ? "" : ", y una sola tiene gran parte de ese dinero, así que sus montos son muy inciertos"}.`,
       title: "Área: la salud destaca.",
       body: `El ${f.pct(n.health.rate)} de las organizaciones de salud (${f.int(n.health.confirmed)} de ${f.int(n.health.orgs)}) tiene dinero Confirmado${n.health.isHighest ? `, el más alto de mis ${n.health.groups} grupos de áreas` : ""}. Con tamaño, edad y tipo iguales, las probabilidades son ${f.odds(n.health.odds)} veces las de desarrollo juvenil y servicios humanos.`,
       caution: n.health.topOrgShare === null

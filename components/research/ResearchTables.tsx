@@ -89,7 +89,7 @@ export function ChecksTable({ checks, t, lang }: { checks: AccuracyCheck[]; t: R
   );
 }
 
-export function LeftBehindBlock({ d, t, lang }: { d: LeftBehind; t: ResearchStrings; lang: Lang }) {
+export function LeftBehindBlock({ d, t, lang, tablesLabel }: { d: LeftBehind; t: ResearchStrings; lang: Lang; tablesLabel: string }) {
   const h = d.headline;
   const model = d.models?.find((m) => m.converged) ?? null;
   return (
@@ -101,6 +101,9 @@ export function LeftBehindBlock({ d, t, lang }: { d: LeftBehind; t: ResearchStri
         <p className="text-lg">{t.leftDates(formatDate(d.dataDates.controllerFile, lang), formatDate(d.dataDates.irsFile, lang))}</p>
         {t.labelsInEnglish ? <p className="text-base">{t.labelsInEnglish}</p> : null}
       </div>
+      <details data-testid="tables-details" className="space-y-4">
+      <summary className="inline-flex min-h-12 cursor-pointer items-center text-lg font-semibold text-money underline underline-offset-4 hover:no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus">{tablesLabel}</summary>
+      <div className="mt-4 space-y-6">
       {d.partitions.map((p) => (
         <TableCard key={p.id} caption={p.title} testId={`partition-${p.id}`}>
           <thead>
@@ -151,6 +154,8 @@ export function LeftBehindBlock({ d, t, lang }: { d: LeftBehind; t: ResearchStri
           </tbody>
         </TableCard>
       ) : null}
+      </div>
+      </details>
       <p className="text-base text-quiet" lang="en">{d.disclosure}</p>
       <p className="text-base text-quiet">{t.leftReproduce(d.reproduce.command, String(d.reproduce.seed))}</p>
     </div>

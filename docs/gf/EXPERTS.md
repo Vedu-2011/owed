@@ -32,3 +32,27 @@ Tone: short, one clear question, "this is a student project and it can be wrong"
 2. Breyault (#6): has a printed email and a direct fit on finder scams.
 3. Matveyev (#1): printed email, nonprofit cash.
 4. Calabrese (#2) via program office. Skip Tomasko (#3) unless there is a warm intro.
+
+## Round 4 (gf9, Sat Dec 19, 2026) — NOT SENT
+Drafts: `~/Hackathons/_coord/outreach/DRAFTS-gf-round4.md`. Round 3 drafts: `DRAFTS-gf-round3.md`. Sent on Dec 17: Matveyev, Breyault, Frayer (see DRAFTS-gf.md).
+**Before sending:** https://owed-ashen.vercel.app/research gave 404 on Dec 19 (the page is on branch gf, not production yet). Send after gf is live, or link only the repo.
+
+### Address re-check (all round 3 people + the 3 sent on Dec 17), pages opened Dec 19
+All 11 printed addresses still match: Chen, Kuenzi, Slagle, Orth, Calabrese, Collins, Kioko, Paxton, Matveyev, Breyault, Frayer. Amanda Stewart (NC State) still prints no address (script-hidden), so no email.
+Paper fixes: Orth 2015 confirmed · Collins IZA DP 18268 is about state-required personal finance classes (hook rewritten) · Kioko paper is 2021 · Paxton paper found: "Does Use of Emotion Increase Donations and Volunteers for Nonprofits?" (ASR 2020, IRS 990 e-filer data).
+
+### 8 new researchers (official faculty pages, printed addresses)
+| # | Who | Topic | Official page | Printed address | Paper (opened) |
+|---|---|---|---|---|---|
+| N1 | Anita Mukherjee, UW–Madison Business | unclaimed property policy | https://business.wisc.edu/directory/profile/anita-mukherjee/ | anita.mukherjee@wisc.edu (fetch tool only; page blocks curl) | "Lost and Found: Claiming Behavior in Abandoned Retirement Accounts" (2020) https://rdrc.wisc.edu/publications/working-paper/wi20-04 |
+| N2 | Corina Mommaerts, UW–Madison Economics | unclaimed property policy | https://econ.wisc.edu/staff/mommaerts-corina/ | cmommaerts@wisc.edu | same paper (co-author) |
+| N3 | Rebecca C. Steorts, Duke | record linkage | https://scholars.duke.edu/person/beka | rebecca.steorts@duke.edu | "A Bayesian Approach to Graphical Record Linkage and De-duplication" https://arxiv.org/abs/1312.4645 |
+| N4 | Ted Enamorado, WashU | record linkage | https://polisci.washu.edu/people/ted-enamorado | ted@wustl.edu | "Using a Probabilistic Model to Assist Merging of Large-Scale Administrative Records" (APSR 2019) |
+| N5 | Marti DeLiema, U. of Minnesota | consumer finance fraud | https://ssw.umn.edu/marti-deliema | mdeliema@umn.edu | "Correlates of responding to and becoming victimized by fraud" (IJCS 2023), doi 10.1111/ijcs.12886 |
+| N6 | Cheryl Phillips, Stanford Journalism | data journalism / public records | https://journalism.stanford.edu/people/cheryl-phillips | cep3@stanford.edu | "A large-scale analysis of racial disparities in police stops across the United States" (Nature Human Behaviour 2020) |
+| N7 | Cleopatra Charles, Rutgers–Newark | nonprofit reserves | https://spaa.newark.rutgers.edu/cleopatra-charles | cleopatra.charles@rutgers.edu | "Nonprofit Leader Perceptions of Operating Reserves and Their Substitutes" (NML 2016), doi 10.1002/nml.21207 |
+| N8 | Justin Marlowe, UChicago Harris | public finance | https://harris.uchicago.edu/directory/justin-marlowe | jmarlowe@uchicago.edu | "Stories and Sentiment in State and Local Government Finance" (SLGR 2021), doi 10.1177/0160323X211049239 |
+Skipped: Mark Hager (address script-hidden, emeritus), Elizabeth Searing (only an office address), Chao Guo (no address printed).
+
+### Follow-ups for the Dec 17 three (if no reply; job said ~Dec 24, but the ledger holiday rule moves them to Tue Jan 5, 2027)
+F1 Matveyev · F2 Breyault · F3 Frayer, each ≤80 words, adds the Irvington/parents line and the /research link. LEDGER.md lists Breyault (johnb@nclnet.org) as out of office until Jan 3, follow up Jan 5.

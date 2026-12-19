@@ -64,7 +64,7 @@ export function HeroSearch({ rows: givenRows, defaultQuery, lang, orgBase, actio
 
   function onInputKey(e: KeyboardEvent<HTMLInputElement>) {
     if (e.key === "ArrowDown" && shown.length > 0) { e.preventDefault(); links()[0]?.focus(); }
-    if (e.key === "Escape") { setQuery(""); }
+    if (e.key === "Escape") { setQuery(""); if (inputRef.current) inputRef.current.value = ""; }
   }
 
   function onListKey(e: KeyboardEvent<HTMLUListElement>) {
@@ -82,7 +82,7 @@ export function HeroSearch({ rows: givenRows, defaultQuery, lang, orgBase, actio
         <label htmlFor={ids.input} className="block text-lg font-semibold text-paper">{label}</label>
         <div className="flex flex-col gap-3 sm:flex-row">
           <input
-            ref={inputRef} id={ids.input} name="q" type="search" value={query} autoComplete="off" spellCheck={false}
+            ref={inputRef} id={ids.input} name="q" type="search" defaultValue={defaultQuery} maxLength={100} autoComplete="off" spellCheck={false}
             placeholder={placeholder} aria-describedby={ids.hint} aria-controls={shown.length ? ids.list : undefined}
             onChange={(e) => { setQuery(e.target.value.slice(0, 100)); setTyped(true); }}
             onKeyDown={onInputKey}

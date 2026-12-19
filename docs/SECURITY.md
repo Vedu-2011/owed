@@ -56,6 +56,26 @@ the browser bundle, and the response headers. What a visitor can do is small: re
 - Requests with no client address all share one "unknown" bucket (5 tries a day). On Vercel the address header is always set.
 - `Cache-Control: public` on the CSV and download routes is right: the files are public.
 
+## Production check, Sat Dec 19, 2026 (gf7, after the 11:05 AM merge)
+Script: `node scripts/security/prod-check.mjs https://owed-ashen.vercel.app` (read-only: GET and HEAD only, counts only, never prints a name). Run against production (main 35f9bee) and against the same code built locally with the live data.
+
+| What | Production result | Local build result |
+|---|---|---|
+| Headers on 27 main routes + 404 page (CSP with `default-src 'self'`, `object-src 'none'`, `frame-ancestors 'none'`, no `unsafe-eval`, nosniff, referrer policy, X-Frame-Options, COOP, Permissions-Policy, HSTS 1 year, no `x-powered-by`) | 63 of 63 PASS | 63 of 63 PASS |
+| Download route and org/place id tricks (`../`, `%2e%2e`, double-encoded, `..;/`, backslash, NUL, CRLF, absolute path, `file://`, wrong case) and guesses for `/.env`, `/.git/config`, `/package.json`, `/public-data/...` | 17 PASS, 0 FAIL. Vercel's firewall refused the attack-shaped ones itself (403) and the app answered the rest with 404. **18 were NOT judged**: after the first blocked tricks Vercel put our address behind its bot challenge, and a challenged request never reaches the site. | 35 of 35 PASS |
+| CSV injection: 12 `/explore/csv` files (6 views, EN + ES, 2,480 cells), a hostile `view`/`sort`/`dir`, and the 3 downloadable CSVs | 17 of 17 PASS. 0 cells start with `= + - @`; file name stays clean | 17 of 17 PASS |
+| Query-word XSS: 6 payloads put in 14 query words on 11 pages (66 requests), 2 path payloads, 4 open-redirect tries | 17 of 17 PASS. Nothing came back as live HTML, no server errors, no redirect to another site. | 17 of 17 PASS |
+| `/label` and `/label/api` (GET and POST, with and without a key, EN/ES, trailing slash) | 9 of 9 are 404 (or the 308 slash redirect to a 404). Never shows the tool or a key. | 9 of 9 PASS |
+| Browser files: 18 JS/CSS files (816 KiB) and 27 pages | No `sourceMappingURL`, no `.map` served, 0 key/token/server-setting-name/local-path hits | PASS |
+| People check on what is served: 7 research files, `/api/home-data`, 12 explore CSVs, 60 org pages | 0 emails, 0 phone numbers, 0 person-looking names, 0 representatives; served files are byte-for-byte the files `tests/security` scans; 0 `mailto:` or `tel:` links | PASS |
+
+Notes from the run:
+- **Vercel's bot protection is on and it works.** About 150 quick requests in a row made Vercel answer 403 + `x-vercel-mitigated: challenge` for about 20 minutes. The script now paces itself (400 ms; 800 ms for production), runs the attack-shaped section last, waits out the challenge once, and then marks a check NOT RUN. It never tries to get around the challenge, and a challenged request is never counted as a pass.
+- **Soft 404.** A well-formed but unknown id (`/org/zzz-nope`, `/place/nope`) can come back with status 200 and the "not found" page (noindex) instead of 404, because the page shell is sent before the lookup finishes. Nothing is leaked and search engines are told not to index it. The script warns about it. Left as is.
+- Fixed: `poweredByHeader: false` (the local server announced "Next.js"; Vercel already removes it). Test: `tests/security/headers.test.ts`.
+- Not checked: Vercel dashboard settings (deployment protection, env visibility, firewall rules). The 18 NOT RUN traversal items above are covered by `tests/security/routes.test.ts` and by the local build run.
+- Re-run it any time: `node scripts/security/prod-check.mjs <url>` (set `PACE_MS=800` for production, `PACE_MS=10` for localhost; build locally with `OWED_DATA=live` or it checks the made-up sample data).
+
 ## Not checked
 - Vercel project settings (who can see previews, deployment protection, env var visibility). Preview URLs are SSO-protected per the board; production was not re-checked here.
 - A live scan of the deployed site. Headers were checked on a local production build (see handoff for the result).

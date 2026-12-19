@@ -116,12 +116,12 @@ export const HOME_EN: HomeStrings = {
   recordsCount: (n) => `${n.toLocaleString("en-US")} Confirmed ${n === 1 ? "record" : "records"}`,
   smallTitle: "Most groups are owed a small amount",
   smallTitleEven: "How much each group is owed",
-  smallSub: (below, of, edge) => `${below.toLocaleString("en-US")} of ${of.toLocaleString("en-US")} groups are owed less than ${edge}.`,
+  smallSub: (below, of, edge) => `${below.toLocaleString("en-US")} of ${of.toLocaleString("en-US")} groups ${below === 1 ? "is" : "are"} owed less than ${edge}.`,
   bigShare: (n, edge, p) =>
     n === 1
       ? `The 1 group owed ${edge} or more holds ${p}% of the dollars.`
       : `The ${n.toLocaleString("en-US")} groups owed ${edge} or more hold ${p}% of the dollars.`,
-  bucketLabel: (low, high) => (low === null ? `Under ${high}` : high === null ? `${low} or more` : `${low} to ${high}`),
+  bucketLabel: (low, high) => (low === null ? `Under ${high}` : high === null ? `${low} or more` : `${low} up to ${high}`),
   bucketDollars: (d) => `${d} in all`,
   bucketsCaption: "Groups by how much the State is holding for them",
   smallCardsTitle: "A few of the small ones",
@@ -227,7 +227,7 @@ export const HOME_ES: HomeStrings = {
     n === 1
       ? `El único grupo con ${edge} o más tiene el ${p}% del dinero.`
       : `Los ${n.toLocaleString("en-US")} grupos con ${edge} o más tienen el ${p}% del dinero.`,
-  bucketLabel: (low, high) => (low === null ? `Menos de ${high}` : high === null ? `${low} o más` : `De ${low} a ${high}`),
+  bucketLabel: (low, high) => (low === null ? `Menos de ${high}` : high === null ? `${low} o más` : `De ${low} a menos de ${high}`),
   bucketDollars: (d) => `${d} en total`,
   bucketsCaption: "Grupos según cuánto les guarda el Estado",
   smallCardsTitle: "Algunos de los pequeños",
@@ -264,7 +264,7 @@ export const HOME_ES: HomeStrings = {
     pairs: "pares de nombres comparados por código",
     people: "personas privadas en este sitio",
   },
-  scaleNote: (sco, irs) => `Contado por código con el archivo del Contralor del Estado del ${sco} y el archivo del IRS del ${irs}.`,
+  scaleNote: (sco, irs) => `Contado con un programa de computadora, usando el archivo del Contralor del Estado del ${sco} y el archivo del IRS del ${irs}.`,
   peopleNote: "Owed solo muestra grupos. Los registros a nombre de una persona nunca se publican.",
   whyTitle: "Por qué importa",
   quoteWho: "Malia Cohen, Contralora del Estado de California, marzo de 2026",

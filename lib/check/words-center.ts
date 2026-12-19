@@ -45,7 +45,7 @@ export const CENTER_EN: CenterWords = {
   orgFrom: (date) => `Confirmed cash from the State's file of ${date}. Claiming it yourself is free.`,
   orgNone: "I couldn't find that group, so this check uses only what you type.",
   orgNoCash: "I have no Confirmed cash for this group, so this check uses only what you type.",
-  packetLink: "Print a claim packet for this group",
+  packetLink: "Print your claim kit for this group",
 };
 
 export const CENTER_ES: CenterWords = {
@@ -53,25 +53,25 @@ export const CENTER_ES: CenterWords = {
     `Si lo reclama usted mismo, guarda ${yourself}, gratis.` +
     (withFinder && lost ? ` Con esta oferta guarda ${withFinder}. Son ${lost} menos.` : withFinder ? ` Con esta oferta guarda ${withFinder}.` : ""),
   lawHeading: "Lo que dice la ley",
-  lawCapLead: "El Código de Procedimiento Civil de California §1582 dice que la tarifa de un buscador debe ser (en inglés)",
+  lawCapLead: "El Código de Procedimiento Civil de California §1582 dice que la comisión de un buscador debe ser (en inglés)",
   lawUpfrontLead: "También dice que un acuerdo no es válido si (en inglés)",
   lawLink: "Leer la ley (libro de leyes del Contralor, feb. 2026, en inglés)",
   examplesHeading: "El límite de 10% en dólares",
   examplesNote: "Cantidades de ejemplo. El límite se redondea hacia abajo al centavo, así nunca pasa del 10%.",
-  exampleCols: { amount: "Dinero que tiene el Estado", cap: "Lo máximo que puede cobrar un buscador", keep: "Lo que usted guarda con esa tarifa" },
+  exampleCols: { amount: "Dinero que tiene el Estado", cap: "Lo máximo que puede cobrar un buscador", keep: "Lo que usted guarda con esa comisión" },
   samplesHeading: "Pruebe una oferta de ejemplo",
   samplesHint: (amount) => `Un clic llena el formulario con ${amount} y la revisa.`,
   samples: {
-    fair: { title: "Una oferta que parece justa", body: "Tarifa de 8%, pagada solo después de que el Estado le pague." },
-    overCap: { title: "Pasa del límite", body: "Tarifa de 25%. Es más de lo que permite la ley." },
-    upfrontBank: { title: "Pagar primero + usuario del banco", body: "Tarifa de 10%, pero piden dinero por adelantado y su usuario del banco." },
+    fair: { title: "Una oferta que parece justa", body: "Comisión de 8%, pagada solo después de que el Estado le pague." },
+    overCap: { title: "Pasa del límite", body: "Comisión de 25%. Es más de lo que permite la ley." },
+    upfrontBank: { title: "Pagar primero + usuario del banco", body: "Comisión de 10%, pero piden dinero por adelantado y su usuario del banco." },
   },
   orgHeading: (name) => `Para ${name}`,
   orgLine: (cash, cap) => `De los ${cash} de este grupo, lo máximo que puede cobrar un buscador es ${cap}.`,
   orgFrom: (date) => `Dinero confirmado del archivo del Estado del ${date}. Reclamarlo usted mismo es gratis.`,
   orgNone: "No encontré ese grupo, así que esta revisión usa solo lo que usted escriba.",
   orgNoCash: "No tengo dinero confirmado para este grupo, así que esta revisión usa solo lo que usted escriba.",
-  packetLink: "Imprimir un paquete de reclamo para este grupo",
+  packetLink: "Imprimir su kit de reclamo para este grupo",
 };
 
 export interface PacketWords {
