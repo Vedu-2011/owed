@@ -67,6 +67,35 @@ so LCP is about how fast HTML + CSS + fonts arrive, not about pictures.
 3. Load the search (`minisearch`, about 28 KB gzip) only on the pages and the moment it is needed.
 4. Do not preload the serif font (21.8 KB) if a short swap on the big number is OK. This changes the look, so it is Vedhanth's call.
 
+## Round 2 — Lighthouse mobile on the whole site (gf2, Sat Dec 19, 2026, ~10:30 AM PT)
+
+Production build, `OWED_DATA=live`, `lighthouse@12` mobile, one run per page. Raw JSON: `~/Hackathons/_data/owed/gf/gf2/lh/`.
+The machine was busy again (load 5 to 50 during the runs), so **timings moved by 20–30 points between runs of the same page**;
+the byte totals did not. Read the bytes, not the timings.
+
+Baseline = `gf` 35f9bee (no header fix), measured at load 5 to 18:
+
+| Page | Perf | LCP | TBT | Size |
+|---|---|---|---|---|
+| `/` | 93 | 3.2 s | 0 | 416 KiB |
+| `/es` | 95 | 2.9 s | 10 ms | 420 KiB |
+| `/explore` | 91 | 3.5 s | 0 | 357 KiB |
+| `/places` | 97 | 2.6 s | 0 | 367 KiB |
+| `/check` | 96 | 2.8 s | 10 ms | 361 KiB |
+| `/checkup`, `/es/checkup` | 98, 98 | 2.4 s | 0 | 354, 357 KiB |
+| `/insights`, `/method`, `/ok` | 97, 96, 96 | 2.6–2.8 s | 0 | 346–359 KiB |
+| `/research`, `/claim` | 98, 98 | 2.4 s | 0 | 372, 343 KiB |
+| `/org/<ein>`, `/es/org/<ein>`, `/place/alameda-county` | 97, 97, 97 | 2.5–2.6 s | 0–60 ms | 356–367 KiB |
+| `/how` | **82–87** | 2.6 s | 410–560 ms | 344 KiB |
+
+Worst page: `/how`. Its long tasks are the shared React/Next client chunk (224 KB, about 730 ms of boot under Lighthouse's 4x CPU
+slowdown), not the name-matching page itself. The same chunk is on every page; `/how` just also has the matcher to hydrate.
+No cheap safe fix for that today.
+
+With the header fix (`prefetch={false}`, commit 13a2624) on the same pages the **total size drops about 100 KiB on every page**:
+`/explore` 357 → 234 KiB, `/how` 344 → 234, `/places` 367 → 269, `/` 416 → 342, `/es` 420 → 344. That is the 7 background page loads
+the nav caused. The timing scores in that run (home 60, places 73) are not usable: the load average was 50 while they ran.
+
 ## Re-run the timings on a quiet machine
 
 ```
