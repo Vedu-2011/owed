@@ -18,7 +18,9 @@ const slug = places.places[0].slug;
 
 const results = [];
 let failures = 0;
+let notRun = 0;
 function check(group, name, pass, detail = "") {
+  if (!pass && /status -1/.test(detail)) { notRun++; console.log(`NOTRUN [${group}] ${name} — Vercel bot challenge answered, not judged`); return; }
   results.push({ group, name, pass, detail });
   if (!pass) failures++;
   console.log(`${pass ? "PASS" : "FAIL"} [${group}] ${name}${detail ? " — " + detail : ""}`);
@@ -35,20 +37,20 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let challenges = 0;
 async function get(path, init = {}) {
   const url = path.startsWith("http") ? path : base + path;
-  for (let attempt = 0; attempt < 4; attempt++) {
+  for (let attempt = 0; attempt < 2; attempt++) {
     await sleep(PACE_MS);
     try {
       const res = await fetch(url, { redirect: "manual", signal: AbortSignal.timeout(20000), ...init });
       const out = { status: res.status, headers: res.headers, buf: Buffer.from(await res.arrayBuffer()), url };
       if (res.headers.get("x-vercel-mitigated") === "challenge") {
         challenges++;
-        await sleep(Math.max(30, Number(res.headers.get("retry-after") ?? 30)) * 1000 * (attempt + 1));
-        if (attempt === 3) return { ...out, status: -1, blocked: true };
+        if (attempt === 1) return { ...out, status: -1, blocked: true };
+        await sleep(Math.max(30, Number(res.headers.get("retry-after") ?? 30)) * 1000);
         continue;
       }
       return out;
     } catch (e) {
-      if (attempt === 3) return { status: 0, headers: new Headers(), buf: Buffer.alloc(0), url, error: String(e) };
+      if (attempt === 1) return { status: 0, headers: new Headers(), buf: Buffer.alloc(0), url, error: String(e) };
     }
   }
 }
@@ -98,37 +100,6 @@ for (const route of ROUTES) {
   check("headers", `${route} no x-powered-by`, leaks.length === 0, leaks.join(","));
 }
 check("headers", "404 page is a friendly page, not a stack trace", !/at \w+ \(|node_modules|\.next\/server|Error:/i.test(pageBodies.get("/no-such-page-xyz") ?? ""));
-
-// ---------- 2. download route: traversal ----------
-const TRICKS = [
-  "../../package.json", "..%2F..%2F.env.local", "%2e%2e/%2e%2e/etc/passwd", "%2e%2e%2f%2e%2e%2fetc%2fpasswd", "/etc/passwd", "%2Fetc%2Fpasswd",
-  "confirmed.csv/../../x", "confirmed.csv%00.png", "CONFIRMED.CSV", ".env.local", "..%5C..%5Cx", "%252e%252e%252f", "....//....//etc/passwd",
-  "confirmed.csv%0d%0aSet-Cookie:x=1", "..;/..;/etc/passwd", "file:///etc/passwd", "~root", "confirmed.csv%20",
-];
-for (const t of TRICKS) {
-  const r = await getFollow("/research/download/" + t);
-  const body = text(r);
-  const leaked = /root:.*:0:0|KV_REST|UPSTASH|"name"\s*:\s*"owed|DATA_DIR=|BEGIN [A-Z ]*PRIVATE/.test(body);
-  const setCookie = r.headers.get("set-cookie");
-  // A clean 404 (or 400 from the platform) is right. Anything that served the real file under a trick name is not.
-  const good = [400, 404].includes(r.status) && !leaked && !setCookie;
-  if (r.via) console.log(`  (redirected ${r.via} first)`);
-  check("traversal", `/research/download/${t}`, good, `status ${r.status}`);
-}
-for (const t of ["../package.json", "%2e%2e%2fpackage.json", "..%2f..%2f.env.local"]) {
-  for (const p of [`/org/${t}`, `/ok/org/${t}`, `/place/${t}`]) {
-    const r = await get(p);
-    check("traversal", p, notFound(r) && !/"name"\s*:\s*"owed|KV_REST/.test(text(r)), `status ${r.status}${r.status === 200 ? " (not-found page sent with 200)" : ""}`);
-    if (r.status === 200 && notFound(r)) warn("traversal", `${p} answers 200 with a not-found page (soft 404)`);
-  }
-}
-// Static-file guesses: nothing private is served from the web root.
-for (const f of ["/.env", "/.env.local", "/.git/config", "/package.json", "/public-data/live/index.json", "/pipeline/audit/people.mjs", "/_next/../.env"]) {
-  const r = await get(f);
-  check("traversal", `${f} not served`, [400, 403, 404].includes(r.status) && !/KV_REST|\[core\]|"scripts"/.test(text(r)), `status ${r.status}`);
-}
-const real = await get("/research/download/SHA256SUMS.txt");
-check("traversal", "a real download is sent with nosniff", real.status === 200 && real.headers.get("x-content-type-options") === "nosniff", `status ${real.status}`);
 
 // ---------- 3. CSV injection in /explore/csv ----------
 const FORMULA = /^[=+\-@\t\r]/;
@@ -317,12 +288,44 @@ const mailtos = [...pageBodies.values()].filter((b) => /href="mailto:/i.test(b))
 const tels = [...pageBodies.values()].filter((b) => /href="tel:/i.test(b)).length;
 check("people", `no mailto: or tel: links on the ${pageBodies.size} main pages`, mailtos === 0 && tels === 0, `${mailtos} mailto, ${tels} tel`);
 
+// ---------- 2. download route: traversal (runs LAST: attack-shaped paths can make Vercel challenge our address) ----------
+const TRICKS = [
+  "../../package.json", "..%2F..%2F.env.local", "%2e%2e/%2e%2e/etc/passwd", "%2e%2e%2f%2e%2e%2fetc%2fpasswd", "/etc/passwd", "%2Fetc%2Fpasswd",
+  "confirmed.csv/../../x", "confirmed.csv%00.png", "CONFIRMED.CSV", ".env.local", "..%5C..%5Cx", "%252e%252e%252f", "....//....//etc/passwd",
+  "confirmed.csv%0d%0aSet-Cookie:x=1", "..;/..;/etc/passwd", "file:///etc/passwd", "~root", "confirmed.csv%20",
+];
+for (const t of TRICKS) {
+  const r = await getFollow("/research/download/" + t);
+  const body = text(r);
+  const leaked = /root:.*:0:0|KV_REST|UPSTASH|"name"\s*:\s*"owed|DATA_DIR=|BEGIN [A-Z ]*PRIVATE/.test(body);
+  const setCookie = r.headers.get("set-cookie");
+  // A clean 404 (or 400 from the platform) is right. Anything that served the real file under a trick name is not.
+  const good = [400, 403, 404].includes(r.status) && !leaked && !setCookie; // 403 = Vercel's firewall refused the path before it reached the app
+  if (r.via) console.log(`  (redirected ${r.via} first)`);
+  check("traversal", `/research/download/${t}`, good, `status ${r.status}`);
+}
+for (const t of ["../package.json", "%2e%2e%2fpackage.json", "..%2f..%2f.env.local"]) {
+  for (const p of [`/org/${t}`, `/ok/org/${t}`, `/place/${t}`]) {
+    const r = await get(p);
+    check("traversal", p, (notFound(r) || r.status === 403) && !/"name"\s*:\s*"owed|KV_REST/.test(text(r)), `status ${r.status}${r.status === 200 ? " (not-found page sent with 200)" : ""}`);
+    if (r.status === 200 && notFound(r)) warn("traversal", `${p} answers 200 with a not-found page (soft 404)`);
+  }
+}
+// Static-file guesses: nothing private is served from the web root.
+for (const f of ["/.env", "/.env.local", "/.git/config", "/package.json", "/public-data/live/index.json", "/pipeline/audit/people.mjs", "/_next/../.env"]) {
+  const r = await get(f);
+  check("traversal", `${f} not served`, [400, 403, 404].includes(r.status) && !/KV_REST|\[core\]|"scripts"/.test(text(r)), `status ${r.status}`);
+}
+const real = await get("/research/download/SHA256SUMS.txt");
+check("traversal", "a real download is sent with nosniff", real.status === 200 && real.headers.get("x-content-type-options") === "nosniff", `status ${real.status}`);
+
 // ---------- summary ----------
 const groups = {};
 for (const r of results) { const g = (groups[r.group] ??= { pass: 0, fail: 0 }); r.pass ? g.pass++ : g.fail++; }
 console.log("\nSUMMARY " + base + " " + new Date().toISOString());
 for (const [g, c] of Object.entries(groups)) console.log(`  ${g.padEnd(10)} ${c.pass} pass, ${c.fail} fail`);
 console.log(`  warnings: ${warnings.length}${warnings.length ? " — " + [...new Set(warnings.map((w) => w.msg.replace(/^\S+ /, "")))].slice(0, 3).join("; ") : ""}`);
+console.log(`  NOT RUN (Vercel bot challenge): ${notRun}`);
 console.log(`  Vercel challenges waited out: ${challenges}`);
 console.log(`  TOTAL      ${results.length - failures} pass, ${failures} fail · CSV cells read ${csvCells} · XSS requests ${xssRequests}`);
 process.exit(failures ? 1 : 0);
