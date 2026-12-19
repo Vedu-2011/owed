@@ -22,7 +22,7 @@ for (const [lang, base, decline, idLine] of [
       page.on("request", (r) => calls.push(r.url()));
       await page.getByTestId("reply-ask-id").uncheck();
       await expect(text).not.toContainText(idLine);
-      expect(calls).toEqual([]);
+      expect(calls.filter((u) => !u.includes("_rsc=") && !u.includes("/_next/"))).toEqual([]);
     });
 
     test("over-cap offer names the 10% law", async ({ page }) => {

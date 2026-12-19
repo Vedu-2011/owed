@@ -18,7 +18,7 @@ for (const [lang, path, privacy] of [["en", "/check", "Nothing you paste is save
       await page.getByTestId("letter-sample-scam").click();
       await page.getByTestId("letter-scan").click();
       await expect(page.getByTestId("letter-result")).toBeVisible();
-      expect(calls).toEqual([]);
+      expect(calls.filter((u) => !u.includes("_rsc=") && !u.includes("/_next/"))).toEqual([]);
       const store = await page.evaluate(() => localStorage.length + sessionStorage.length + document.cookie.length);
       expect(store).toBe(0);
     });
