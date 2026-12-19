@@ -1,4 +1,4 @@
-// Playwright for /checkup (gf3). Run: BASE_URL=http://localhost:<port> npx playwright test -c tests/check tests/checkup
+// Playwright for /checkup (gf3). Run: BASE_URL=http://localhost:<port> npx playwright test -c tests/checkup
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
