@@ -47,7 +47,7 @@ export function cardData() {
     stop,
     ask: usd(askCents),
     feePct: EXAMPLE_FEE_PCT,
-    ok: { cash: usd(Math.round(ok.dollars * 100)), groups: int(ok.orgsWithCash), right: okCheck[1], unsure: okCheck[2] },
+    ok: { cash: usd(Math.round(ok.dollars * 100)), groups: int(ok.orgsWithCash), right: okCheck[1], unsure: okCheck[2], checked: String(Number(okCheck[1]) + Number(okCheck[2])) },
     // The whole-dollar headline the home page shows (cents dropped, never rounded up).
     wholeDollars: `$${v["totals.confirmed.cents"].replace(/\.\d\d$/, "")}`,
   };
@@ -151,9 +151,9 @@ export function cards(): Card[] {
     },
     {
       file: "03-offer-checker.png",
-      caption: `The offer checker. A finder asks for ${feePct}% of ${v["example.cash"]} plus money up front. California caps finder fees at 10%, so the most they may take is ${v["example.cap"]}. Plain rules with sources, no AI.`,
+      caption: `The offer checker. A finder asks for ${feePct}% of ${v["example.cash"]}. California caps finder fees at 10%, so the most they may take is ${v["example.cap"]}. Plain rules with sources, no AI.`,
       html: page(`${kick(3, "Is this offer fair?")}
-<h1>A finder wants ${feePct}% of ${esc(v["example.cash"])}, paid up front.</h1>
+<h1>A finder wants ${feePct}% of ${esc(v["example.cash"])}.</h1>
 <div class="verdict">${esc(stop)}</div>
 <div class="row">
 <div class="box rose"><div class="n">${esc(ask)}</div><div class="l">what the finder asked for</div></div>
@@ -225,8 +225,8 @@ export function cards(): Card[] {
     },
     {
       file: "11-oklahoma.png",
-      caption: `A second state (/ok). The same code ran on Oklahoma's file: ${ok.cash} in Confirmed matches for ${ok.groups} groups. A blind check found ${ok.right} right, 0 wrong and ${ok.unsure} unsure out of 100. Oklahoma's file has no claim status, so the page says "reported", and it is never added to the California number.`,
-      html: pictureCard(11, "A second state", "The same code works on Oklahoma.", `${esc(ok.cash)} in Confirmed matches for ${esc(ok.groups)} groups. Blind check: ${esc(ok.right)} right, 0 wrong, ${esc(ok.unsure)} unsure out of 100. It is a separate list, never added to California.`, "ok.png", "/ok · Oklahoma's own file and claim site"),
+      caption: `A second state (/ok). The same code ran on Oklahoma's file: ${ok.cash} in Confirmed matches for ${ok.groups} groups. A blind check found ${ok.right} right, 0 wrong and ${ok.unsure} unsure out of ${ok.checked}. Oklahoma's file has no claim status, so the page says "reported", and it is never added to the California number.`,
+      html: pictureCard(11, "A second state", "The same code works on Oklahoma.", `${esc(ok.cash)} in Confirmed matches for ${esc(ok.groups)} groups. Blind check: ${esc(ok.right)} right, 0 wrong, ${esc(ok.unsure)} unsure out of ${esc(ok.checked)}. It is a separate list, never added to California.`, "ok.png", "/ok · Oklahoma's own file and claim site"),
     },
     {
       file: "12-before-after.png",
