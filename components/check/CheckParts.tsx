@@ -6,6 +6,9 @@ import type { CenterWords } from "@/lib/check/words-center";
 import type { OrgCash } from "@/lib/check/org";
 import { packetHref } from "@/lib/check/params";
 import { formatDate } from "@/lib/ui/money";
+import { ruleTable } from "@/lib/check/rule-table";
+import { wordsFor } from "@/lib/check/words";
+import { capCents, checkOffer } from "@/lib/check/rules";
 
 export const CARD = "rounded-2xl bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgb(28_36_32/0.06),0_4px_16px_rgb(28_36_32/0.06)]";
 export const FOCUS = "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus";
@@ -95,6 +98,48 @@ export function WorkedExamples({ c }: { c: CenterWords }) {
         </tbody>
       </table>
       <p className="text-quiet">{c.examplesNote}</p>
+    </section>
+  );
+}
+
+/** The checker's full rule table, built from the same constants the checker runs on, with the "no lawyer" line. */
+export function RuleTable({ lang }: { lang: Lang }) {
+  const w = wordsFor(lang);
+  return (
+    <section aria-labelledby="rules-h" className={`${CARD} flex flex-col gap-3`} data-testid="rule-table">
+      <h2 id="rules-h" className="text-xl font-semibold">{w.rulesHeading}</h2>
+      <p>{w.rulesIntro}</p>
+      <ul role="list" className="flex flex-col gap-2">
+        {ruleTable(lang).map((r) => (
+          <li key={r.id} data-testid="rule-row" data-id={r.id} className="grid gap-1 rounded-xl bg-paper p-3 sm:grid-cols-[1fr_1.4fr_1fr] sm:gap-4">
+            <p className="font-semibold"><span className="sr-only">{w.rulesCols.rule}: </span>{r.look}</p>
+            <p><span className="sr-only">{w.rulesCols.says}: </span>{r.says}</p>
+            <p className="text-[15px]">
+              <span className="sr-only">{w.rulesCols.source}: </span>
+              {r.sources.map((id, i) => (
+                <span key={id}>{i > 0 ? " · " : ""}<a href={SOURCES[id].url} className={LINK}>{SOURCES[id].name[lang]}</a></span>
+              ))}
+            </p>
+          </li>
+        ))}
+      </ul>
+      <p data-testid="rules-rounding">{w.rulesRounding}</p>
+      <p className="font-semibold" data-testid="rules-no-lawyer">{w.rulesNoLawyer}</p>
+    </section>
+  );
+}
+
+/** A worked example result on the first screen of a blank /check: the "over the limit" sample, worked out by the real rules. */
+export function FirstExample({ lang, amountCents, fee, href }: { lang: Lang; amountCents: number; fee: string; href: string }) {
+  const w = wordsFor(lang);
+  const r = checkOffer({ amount: amountCents / 100, fee, feeUnit: "pct" });
+  const cap = r.keep?.capCents ?? capCents(amountCents);
+  return (
+    <section aria-labelledby="first-ex-h" className="flex flex-col gap-2 rounded-2xl bg-rose-tint p-5 text-rose-ink" data-testid="first-example">
+      <h2 id="first-ex-h" className="text-lg font-semibold">{w.exampleHeading}</h2>
+      <p className="font-heading text-2xl leading-snug" data-testid="first-example-verdict">{w.verdictCap}</p>
+      <p data-testid="first-example-line">{w.exampleLine(money(amountCents), `${fee}%`, money(cap), money(r.keep?.yourselfCents ?? amountCents))}</p>
+      <a href={href} className={`${LINK} self-start`}>{w.exampleLink}</a>
     </section>
   );
 }

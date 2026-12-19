@@ -103,7 +103,7 @@ test.describe("/check round 2", () => {
     await expect(page.getByTestId("org-line")).toContainText("lo máximo que puede cobrar un buscador es");
     await page.getByTestId("sample-upfrontBank").click();
     await expect(page).toHaveURL(/\/es\/check\?go=1/);
-    await expect(page.getByTestId("verdict")).toHaveText("Alto. Esta oferta parece romper las reglas.");
+    await expect(page.getByTestId("verdict")).toHaveText("Alto. Lo que me contó rompe las reglas de California.");
     await expect(page.getByTestId("packet-link").first()).toHaveAttribute("href", `/es/check/packet?org=${ONE}`);
     await noSeriousAxe(page);
   });
@@ -111,7 +111,7 @@ test.describe("/check round 2", () => {
 
 test.describe("/check/packet", () => {
   for (const [lang, prefix, total, steps] of [["en", "", "Total", "Step 1"], ["es", "/es", "Total", "Paso 1"]] as const) {
-    test(`${lang}: rows, total, steps, papers, safety; prints on one page`, async ({ page }) => {
+    test(`${lang}: rows, total, steps, papers, safety; prints as a kit (note on its own sheet)`, async ({ page }) => {
       const cents = await fileCents(FOUR);
       await page.setViewportSize(PHONE);
       await page.goto(`${prefix}/check/packet?org=${FOUR}`);
@@ -136,7 +136,9 @@ test.describe("/check/packet", () => {
       await expect(page.getByTestId("packet-total")).toBeVisible();
       const pdf = await page.pdf({ format: "Letter", printBackground: true });
       const pages = (pdf.toString("latin1").match(/\/Type\s*\/Page[^s]/g) ?? []).length;
-      expect(pages).toBe(1);
+      // Checklist + money + steps on the first sheet(s); the board note starts on its own sheet.
+      expect(pages).toBeLessThanOrEqual(3);
+      expect(pages).toBeGreaterThanOrEqual(2);
     });
   }
 });

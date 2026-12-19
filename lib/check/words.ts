@@ -20,7 +20,7 @@ const EN: Readonly<Record<FindingId, Sentence>> = {
   fee_over_cap: (v) =>
     `They want ${overPct(v.feePct, "en")}. In California a finder may charge no more than 10%. ` +
     (v.overCents ? `That is ${money(v.overCents)} more than the law allows. ` : "") +
-    "A deal like this appears not to be valid.",
+    "California's rules don't allow a deal like this, so don't sign it.",
   fee_over_amount: () => "The fee is bigger than the money itself. You would end up with nothing.",
   fee_at_cap: (v) =>
     `They want 10%, the most the law allows.` +
@@ -50,7 +50,7 @@ const ES: Readonly<Record<FindingId, Sentence>> = {
   fee_over_cap: (v) =>
     `Piden ${overPct(v.feePct, "es")}. En California un buscador no puede cobrar más del 10%. ` +
     (v.overCents ? `Eso es ${money(v.overCents)} más de lo que permite la ley. ` : "") +
-    "Un acuerdo así parece no ser válido.",
+    "Las reglas de California no permiten un acuerdo así, así que no lo firme.",
   fee_over_amount: () => "La tarifa es más grande que el dinero mismo. Usted se quedaría sin nada.",
   fee_at_cap: (v) =>
     "Piden 10%, lo máximo que permite la ley." +
@@ -117,6 +117,18 @@ export interface CheckWords {
   finderNote: string;
   /** Shown next to the verdict: the 10% cap does not cover every kind of money. */
   caveat: string;
+  /** One short line inside the verdict box: estate money follows other rules. */
+  estateLine: string;
+  /** Rule table on the page. */
+  rulesHeading: string;
+  rulesIntro: string;
+  rulesCols: { rule: string; says: string; level: string; source: string };
+  rulesRounding: string;
+  rulesNoLawyer: string;
+  /** The worked example shown on the first screen. */
+  exampleHeading: string;
+  exampleLine: (amount: string, fee: string, cap: string, keep: string) => string;
+  exampleLink: string;
   /** Stop verdict when the fee is over the 10% cap. */
   verdictCap: string;
   notAdvice: string;
@@ -153,15 +165,15 @@ export const WORDS_EN: CheckWords = {
   submit: "Check this offer",
   resultHeading: "What I found",
   verdict: {
-    stop: "Stop. This offer appears to break the rules.",
+    stop: "Stop. What you told me breaks California's rules.",
     careful: "Be careful with this offer.",
-    ok: "Nothing you told me appears to break the rules.",
+    ok: "I found no problem in what you told me.",
     unknown: "Tell me a little more.",
   },
   verdictLead: {
     stop: "Don't sign or pay anything. Here's why:",
     careful: "It may not be a scam, but these are warning signs:",
-    ok: "I only know what you told me here. And you don't need a finder at all:",
+    ok: "I only know what you told me here, and a quick check is not a promise. You still don't need a finder at all:",
     unknown: "Add the amount and the fee, or tick what they did, then check again.",
   },
   severity: { stop: "Stop", warn: "Warning", info: "Good to know" },
@@ -187,7 +199,16 @@ export const WORDS_EN: CheckWords = {
   safety: "Owed is not the State. Claiming is free on the State Controller's site. Never pay anyone to claim.",
   finderNote: "The law lets a finder charge up to 10% of the money, but you never have to hire one. Claiming it yourself is free.",
   caveat: "This 10% rule is for regular unclaimed property. Money held by a county for an estate (probate) can follow other rules, so ask the State Controller if that might be your case.",
-  verdictCap: "Stop. This offer appears to break the 10% cap.",
+  estateLine: "If this money came from an estate (probate), other rules can apply. Ask the State Controller first.",
+  rulesHeading: "The rules this check uses",
+  rulesIntro: "These are all the rules, in plain words. Each one links to the law or page it comes from. The code applies them the same way every time.",
+  rulesCols: { rule: "What I look for", says: "What I say", level: "How serious", source: "Where it comes from" },
+  rulesRounding: "The 10% limit is worked out in whole cents and rounded down, so it is never over 10%. A fee of exactly 10% is allowed, but it is still money you do not have to give up.",
+  rulesNoLawyer: "No lawyer reviewed these rules. I read them from the State's and the FTC's own pages. For learning and checking only.",
+  exampleHeading: "Example: a 25% offer on $2,500",
+  exampleLine: (amount, fee, cap, keep) => `On ${amount}, a ${fee} fee is more than the most a finder may take (${cap}). Claim it yourself and you keep ${keep}, free.`,
+  exampleLink: "See this result",
+  verdictCap: "Stop. This fee is over California's 10% limit.",
   notAdvice: "For learning and checking only. Not financial or legal advice.",
   howHeading: "How this check works",
   howBody: "Simple rules written in code, no AI. Each finding links to the law or official page it comes from. The 10% limit doesn't cover every case (for example, county estates), so ask the State Controller if you're unsure.",
@@ -222,15 +243,15 @@ export const WORDS_ES: CheckWords = {
   submit: "Revisar esta oferta",
   resultHeading: "Lo que encontré",
   verdict: {
-    stop: "Alto. Esta oferta parece romper las reglas.",
+    stop: "Alto. Lo que me contó rompe las reglas de California.",
     careful: "Tenga cuidado con esta oferta.",
-    ok: "Nada de lo que me contó parece romper las reglas.",
+    ok: "No encontré ningún problema en lo que me contó.",
     unknown: "Cuénteme un poco más.",
   },
   verdictLead: {
     stop: "No firme ni pague nada. Por qué:",
     careful: "Puede que no sea una estafa, pero hay señales de alerta:",
-    ok: "Solo sé lo que me contó aquí. Y no necesita un buscador:",
+    ok: "Solo sé lo que me contó aquí, y una revisión rápida no es una promesa. Igual no necesita un buscador:",
     unknown: "Agregue la cantidad y la tarifa, o marque lo que hicieron, y revise otra vez.",
   },
   severity: { stop: "Alto", warn: "Cuidado", info: "Bueno saber" },
@@ -256,7 +277,16 @@ export const WORDS_ES: CheckWords = {
   safety: "Owed no es el Estado. Reclamar es gratis en el sitio del Contralor del Estado. Nunca le pague a nadie para reclamar.",
   finderNote: "La ley permite que un buscador cobre hasta 10% del dinero, pero usted nunca tiene que contratar uno. Reclamarlo usted mismo es gratis.",
   caveat: "Esta regla del 10% es para propiedad no reclamada común. El dinero que un condado tiene por una herencia (sucesión) puede seguir otras reglas, así que pregunte al Contralor del Estado si podría ser su caso.",
-  verdictCap: "Alto. Esta oferta parece romper el límite de 10%.",
+  estateLine: "Si este dinero viene de una herencia (sucesión), pueden aplicar otras reglas. Pregunte primero al Contralor del Estado.",
+  rulesHeading: "Las reglas que usa esta revisión",
+  rulesIntro: "Estas son todas las reglas, en palabras sencillas. Cada una enlaza a la ley o página de donde viene. El código las aplica igual cada vez.",
+  rulesCols: { rule: "Qué busco", says: "Qué digo", level: "Qué tan grave", source: "De dónde viene" },
+  rulesRounding: "El límite de 10% se calcula en centavos enteros y se redondea hacia abajo, así nunca pasa del 10%. Una tarifa de exactamente 10% está permitida, pero igual es dinero que no tiene que ceder.",
+  rulesNoLawyer: "Ningún abogado revisó estas reglas. Las leí de las páginas del Estado y de la FTC. Solo para aprender y revisar.",
+  exampleHeading: "Ejemplo: una oferta de 25% sobre $2,500",
+  exampleLine: (amount, fee, cap, keep) => `Sobre ${amount}, una tarifa de ${fee} es más de lo máximo que puede cobrar un buscador (${cap}). Si lo reclama usted mismo, guarda ${keep}, gratis.`,
+  exampleLink: "Ver este resultado",
+  verdictCap: "Alto. Esta tarifa pasa del límite de 10% de California.",
   notAdvice: "Solo para aprender y revisar. No es consejo financiero ni legal.",
   howHeading: "Cómo funciona esta revisión",
   howBody: "Reglas simples escritas en código, sin IA. Cada resultado enlaza a la ley o página oficial de donde viene. El límite de 10% no cubre todos los casos (por ejemplo, herencias que maneja el condado), así que pregunte al Contralor del Estado si tiene dudas.",
