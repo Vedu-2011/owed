@@ -1,4 +1,4 @@
-// Checks the Devpost gallery: 12 cards + thumbnail, numbers from the data files, captions match GALLERY-CARDS.md, no hairline borders.
+// Checks the Devpost gallery: 13 cards + thumbnail, numbers from the data files, captions match GALLERY-CARDS.md, no hairline borders.
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -11,8 +11,8 @@ describe("gallery cards", () => {
   const list = cards();
   const thumb = thumbnail();
   const { v, ask, feePct, ok, wholeDollars } = cardData();
-  it("makes 12 numbered cards and GALLERY-CARDS.md lists each caption (re-run: node scripts/gallery-cards/render.ts)", () => {
-    expect(list).toHaveLength(12);
+  it("makes 13 numbered cards and GALLERY-CARDS.md lists each caption (re-run: node scripts/gallery-cards/render.ts)", () => {
+    expect(list).toHaveLength(13);
     list.forEach((c, i) => expect(c.file.startsWith(String(i + 1).padStart(2, "0") + "-")).toBe(true));
     const md = read("docs/gf/GALLERY-CARDS.md");
     for (const c of list) expect(md).toContain(`| gallery-cards/${c.file} | ${c.caption} |`);

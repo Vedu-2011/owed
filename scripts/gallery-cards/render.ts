@@ -240,6 +240,11 @@ export function cards(): Card[] {
 <ul><li>${esc(total)} for ${esc(groups)} groups (fresh file)</li><li>Offer checker · letter scanner · reply writer</li><li>Claim packet · money check-up for treasurers</li><li>Where money gets lost · who is left behind · Oklahoma</li><li>${esc(v.tests)} automated tests</li></ul></div>
 </div>`, "Full list: DISCLOSURE.md"),
     },
+    {
+      file: "13-extension.png",
+      caption: `The Chrome extension. Owed shows up where treasurers already look: on a ProPublica Nonprofit Explorer page for a California group, a card says how much the State is holding, who holds it, the file date, and gives a "Make my claim kit" button. It also adds the 10% finder-fee warning to State Controller search results. Free, no sign-up, no network calls, no permissions. Load unpacked (not in the Chrome Web Store yet). Picture: the real ProPublica page for one matched group.`,
+      html: pictureCard(13, "Chrome extension", "Owed shows up on the page you are already reading.", "Open a California group on ProPublica and a card tells you if the State is holding money for it, who holds it, and how to claim it free. No sign-up, nothing sent anywhere.", "ext.png", "Owed for Chrome · a real ProPublica page"),
+    },
   ];
 }
 

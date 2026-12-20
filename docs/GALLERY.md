@@ -62,3 +62,7 @@ The street fold moved the headline from $3,234,208 / 374 groups to $3,674,776 / 
 Same demo group (Oak Instrumental Music Booster Club, EIN 330791818, $1,000.00) and same place (Los Alamitos, $8,489, 2 groups); both unchanged by the fold.
 Checked by eye: shot 1 ($3,674,776, 469 groups, $1,402, $737,264, 0.43%), 6 (map $3,366,247; 46 groups with $308,529 left out), 9 (/method honest test: 147 of 150, 0 different), 10 (Spanish, same numbers), 11 (292 of 469; 6 groups hold 53%).
 Known and left alone (feature freeze): /method step 3 still says "Street addresses are not compared" and shot 9's section is about the earlier test; the street check is described lower on that page.
+
+## Global FinTech gallery order (updated Dec 20, 2026) — 13 cards in docs/gf/gallery-cards/, captions in docs/gf/GALLERY-CARDS.md
+Upload order: 01 hook, 02 how it works, 03 offer checker, 04 reply writer, 05 claim packet, **13 Chrome extension** (the companion, put it here so judges see it early), 06 check-up, 07 phone, 08 where lost, 09 left behind, 10 accuracy, 11 Oklahoma, 12 before/after.
+Card 13 uses a real ProPublica page with the extension running (docs/gallery/ext-1.png, cropped). ext-2.png is NOT used: its table is made up, not a real State Controller page. If Devpost allows fewer than 12, cut from the end of the list, never 13.
