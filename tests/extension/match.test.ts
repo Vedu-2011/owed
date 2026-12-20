@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
+import { execFileSync } from "node:child_process";
 
 const require = createRequire(import.meta.url);
 const M = require("../../extension/match.js");
@@ -31,6 +32,15 @@ describe("extension data", () => {
     expect(manifest.host_permissions).toBeUndefined();
     expect(manifest.background).toBeUndefined();
     expect(manifest.content_scripts[0].matches).toHaveLength(4);
+  });
+});
+
+describe("the download", () => {
+  it("is the same code and data as extension/ (run scripts/extension/build-data.mjs and pack.mjs after any change)", () => {
+    for (const f of ["manifest.json", "data.js", "match.js", "content.js"]) {
+      const inZip = execFileSync("unzip", ["-p", path.join(ROOT, "public/owed-extension.zip"), `owed-extension/${f}`]).toString();
+      expect(inZip, f).toBe(fs.readFileSync(path.join(ROOT, "extension", f), "utf8"));
+    }
   });
 });
 

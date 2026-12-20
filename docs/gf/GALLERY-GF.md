@@ -16,3 +16,10 @@ Shots 03, 04 and 08 press the "Check" button first. The link alone does not run 
 | gallery/08-check-phone.png | /check at 375 px | The checker on a phone, verdict showing. |
 
 The "packet" page was not shot: there is no packet route on this build. The shot list in SCRIPT.md uses only these 8 files.
+
+## Extension shots (gf1 job 130, Dec 20, 2026)
+Taken by `npx playwright test -c tests/extension` (real Chromium with the unpacked extension, saved ProPublica page). Files: `docs/gallery/ext-1.png`, `docs/gallery/ext-2.png` (same copies in `public/extension/` for the /extension page).
+| File | Shows | Caption |
+|---|---|---|
+| gallery/ext-1.png | ProPublica page for a matched group | The Owed card on a ProPublica group page: $825.70 waiting, who holds it, the file date, and the claim kit button. |
+| gallery/ext-2.png | State Controller-style results table (made-up table, not a saved real page) | In search results, a matched row gets the 10% finder-fee warning and the free-claim link. |

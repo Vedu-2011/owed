@@ -56,6 +56,11 @@ export function SiteFooter({ fileDate, irsDate, sample, okFileDate }: FooterProp
             {irs ? (es ? `, archivo del ${irs}.` : `, file of ${irs}.`) : "."}
           </p>
           <p>
+            <a className={A} href={es ? "/es/extension" : "/extension"} data-testid="footer-extension">
+              {es ? "Owed para Chrome: la extensión gratuita" : "Owed for Chrome: the free extension"}
+            </a>
+          </p>
+          <p>
             <a className={A} href={es ? "/es/research" : "/research"} data-testid="footer-research">
               {es ? "Para investigadores: datos, método y descargas" : "For researchers: data, method and downloads"}
             </a>

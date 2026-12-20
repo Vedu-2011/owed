@@ -30,6 +30,9 @@ export function SavingsLine({ confirmedDollars, lang = "en", orgId = null, class
           {" "}
           <a href={packetHref(lang, orgId)} data-testid="savings-kit-link" className="inline-flex min-h-11 items-center rounded font-semibold underline decoration-2 underline-offset-4 hover:text-money-dark focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus">
             {(lang === "es" ? CENTER_ES : CENTER_EN).packetLink}
+          </a>{" "}
+          <a href={lang === "es" ? "/es/extension" : "/extension"} data-testid="savings-ext-link" className="inline-flex min-h-11 items-center rounded font-semibold underline decoration-2 underline-offset-4 hover:text-money-dark focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus">
+            {lang === "es" ? "Tener esto en ProPublica: Owed para Chrome" : "Get this on ProPublica: Owed for Chrome"}
           </a>
         </>
       ) : null}

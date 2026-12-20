@@ -68,7 +68,7 @@ test("State Controller results flag the matched row with the 10% warning and the
   await expect(badges).toContainText("at most 10%");
   await expect(badges.getByRole("link", { name: "Claim for free at the State Controller" })).toHaveAttribute("href", "https://claimit.ca.gov/");
   await expect(page.locator("tbody tr", { hasText: "QUIET HARBOR" }).getByTestId("owed-badge")).toHaveCount(0);
-  await page.screenshot({ path: path.resolve(__dirname, "../../docs/gallery/ext-2.png") });
+  await page.screenshot({ path: path.resolve(__dirname, "../../docs/gallery/ext-2.png"), clip: { x: 0, y: 0, width: 1100, height: 430 } });
 });
 
 test("Registry results match a name with a comma and Inc, and skip the unmatched row", async () => {
