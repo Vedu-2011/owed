@@ -31,8 +31,10 @@ export function CheckSlot({ text }: { text: CheckFaceText }) {
   const [still, setStill] = useState<string | null>(null);
 
   useEffect(() => {
-    // After first paint and once the main thread is free.
+    // Wide screens start loading the 3D scene right away so it lands inside the load sequence;
+    // phones wait for a free main thread (they only get the still picture).
     const run = () => setMode(pickMode());
+    if (window.matchMedia(WIDE).matches) { run(); return; }
     if ("requestIdleCallback" in window) {
       const id = window.requestIdleCallback(run, { timeout: IDLE_TIMEOUT_MS });
       return () => window.cancelIdleCallback(id);

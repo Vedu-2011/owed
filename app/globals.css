@@ -237,27 +237,34 @@
   @media print { .edge-glow { display: none; } }
 }
 
+/* The preloader: a deep green panel with the name, wiped up into the hero. Desktop, motion on, first visit only.
+   Hidden unless the <head> script marked motion on, so no-JS and reduced motion never see it. */
+.preloader { display: none; }
+@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+  .js-motion:not(.pre-seen):not(.hero-played) .preloader {
+    display: grid; place-items: center; position: fixed; inset: 0; z-index: 60; pointer-events: none;
+    background: radial-gradient(60vmax 60vmax at 70% 60%, #0E6B45, var(--color-money-dark) 60%);
+    color: var(--color-paper);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .amount-rule { animation: owed-draw 900ms cubic-bezier(0.65, 0, 0.35, 1) 900ms both; }
-  .hero-check .stamp { animation: owed-stamp 420ms cubic-bezier(0.23, 1, 0.32, 1) 1500ms both; }
-  .hero-rise { animation: owed-rise 700ms cubic-bezier(0.23, 1, 0.32, 1) 500ms both; }
   .check3d-fade { animation: owed-fade 900ms cubic-bezier(0.23, 1, 0.32, 1) both; }
   .check-still { animation: owed-tilt-in 700ms cubic-bezier(0.23, 1, 0.32, 1) both; }
-  /* Phones: the whole headline rises with CSS (no wait for JavaScript, so the first paint is fast). */
+  /* Phones: the headline, amount line and search rise with CSS (no wait for JavaScript, so the first paint is fast). */
   @media (max-width: 767px) {
     .hero-amount, .hero-lead { animation: owed-rise 700ms cubic-bezier(0.23, 1, 0.32, 1) both; }
     .hero-lead { animation-delay: 120ms; }
+    .amount-rule { animation: owed-draw 900ms cubic-bezier(0.65, 0, 0.35, 1) 500ms both; }
+    .hero-rise { animation: owed-rise 700ms cubic-bezier(0.23, 1, 0.32, 1) 300ms both; }
   }
-  /* Wide screens: the count-up and line reveal are run by components/motion/HeroMotion.tsx. Until it starts,
-     the moving parts stay hidden (the <head> script shows them anyway after 3 s). */
+  /* Wide screens: one GSAP timeline (components/motion/HeroMotion.tsx) reveals all of these. Until it starts they
+     stay hidden; the <head> script shows them anyway after 3.5 s. */
   @media (min-width: 768px) {
-    .js-motion [data-hero-count], .js-motion [data-hero-lines] { visibility: hidden; }
+    .js-motion:not(.hero-played) :is([data-hero-count], [data-hero-lines], [data-hero-after], [data-hero-3d], [data-hero-rule]) { visibility: hidden; }
+    .js-motion:not(.hero-played):has([data-hero-count]) [data-site-header] { visibility: hidden; }
   }
   @keyframes owed-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  @keyframes owed-stamp {
-    from { opacity: 0; transform: rotate(-7deg) scale(1.35); }
-    to { opacity: 1; transform: rotate(-1.2deg) scale(1); }
-  }
   @keyframes owed-tilt-in { from { opacity: 0; transform: translateY(24px) rotate(-8deg); } to { opacity: 1; transform: rotate(-4deg); } }
   @keyframes owed-fade { from { opacity: 0; transform: translateY(24px) scale(0.96); } to { opacity: 1; transform: none; } }
 }
@@ -276,4 +283,15 @@
 @media print {
   .notice-sheet { page: notice; }
   main:has(.notice-sheet) { max-width: none; padding: 0; }
+}
+
+/* ScrubFill (components/motion/ScrubFill.tsx): ink sweeps down through big text as it scrolls by. */
+@property --fill { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
+.is-scrub {
+  color: transparent;
+  background-image: linear-gradient(180deg, var(--color-ink) var(--fill), rgb(15 30 23 / 0.16) calc(var(--fill) + 6%));
+  -webkit-background-clip: text; background-clip: text;
+}
+.how-pin .is-scrub, .on-dark .is-scrub {
+  background-image: linear-gradient(180deg, #fff var(--fill), rgb(255 255 255 / 0.2) calc(var(--fill) + 6%));
 }

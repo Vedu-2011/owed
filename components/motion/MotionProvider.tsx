@@ -66,6 +66,7 @@ function bindMagnets(gsap: ReturnType<typeof loadGsap>["gsap"]): () => void {
 
 /**
  * Runs in <head> before paint: hides the elements that will be revealed, only when motion is allowed.
- * If the motion layer has not started after 3 s (script error, slow phone), everything is shown anyway.
+ * If the motion layer has not started after 3 s (script error, slow phone), everything is shown anyway, and the home
+ * hero is forced to its final state after 3.5 s ("hero-played"). The green preloader wipe runs once per tab session.
  */
-export const MOTION_HEAD_SCRIPT = `(function(){try{var d=document.documentElement;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('js-motion');setTimeout(function(){if(!d.classList.contains('motion-ready'))d.classList.remove('js-motion')},3000)}catch(e){}})();`;
+export const MOTION_HEAD_SCRIPT = `(function(){try{var d=document.documentElement;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('js-motion');try{if(sessionStorage.getItem('owed-pre'))d.classList.add('pre-seen');else sessionStorage.setItem('owed-pre','1')}catch(e){d.classList.add('pre-seen')}setTimeout(function(){if(!d.classList.contains('motion-ready'))d.classList.remove('js-motion')},3000);setTimeout(function(){d.classList.add('hero-played')},3500)}catch(e){}})();`;

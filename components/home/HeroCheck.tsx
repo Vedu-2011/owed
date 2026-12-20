@@ -24,6 +24,9 @@ export function HeroCheck({ amount, lead, search, stamp, face, note }: HeroCheck
   return (
     <div className="hero-check relative" data-testid="hero-check">
       <HeroMotion className="relative mx-auto max-w-[96rem] px-4 pt-8 pb-14 sm:px-[4vw] sm:pt-12 lg:pt-40 lg:pb-20">
+        <div aria-hidden="true" className="preloader" data-preloader>
+          <span className="font-heading text-4xl font-bold uppercase tracking-[0.12em]">Owed</span>
+        </div>
         <h1 id="hero-title" data-testid="headline">
           <span className="hero-amount relative block w-fit font-heading font-bold text-money">
             <span className="tabular-nums" data-hero-count>{amount}</span>
@@ -44,7 +47,7 @@ export function HeroCheck({ amount, lead, search, stamp, face, note }: HeroCheck
           data-testid="hero-3d"
           data-hero-3d
         >
-          <CheckSlot text={face} />
+          <div className="h-full w-full" data-hero-3d-inner><CheckSlot text={face} /></div>
         </div>
       </HeroMotion>
     </div>

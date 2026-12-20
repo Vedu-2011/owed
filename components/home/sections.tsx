@@ -1,4 +1,5 @@
 // The home page bands below the hero. Server components: every number comes in as a prop, added up by code.
+import { ScrubFill } from "@/components/motion/ScrubFill";
 import Link from "next/link";
 import { KindIcon } from "@/components/home/KindIcon";
 import type { KindTotal } from "@/lib/ui/home-data";
@@ -48,8 +49,8 @@ export function WhyItMatters({ h }: { h: HomeStrings }) {
       <SectionTitle id="why-title" title={h.whyTitle} />
       <div className="space-y-5">
         <figure className="space-y-3">
-          <blockquote lang="en" className="text-3xl font-semibold leading-tight sm:text-4xl">
-            <p>&ldquo;{STATE_TOTAL_QUOTE.text}&rdquo;</p>
+          <blockquote lang="en" className="text-3xl font-semibold leading-tight tracking-[-0.02em] sm:text-5xl lg:text-6xl lg:leading-[1.02]">
+            <ScrubFill as="p">&ldquo;{STATE_TOTAL_QUOTE.text}&rdquo;</ScrubFill>
           </blockquote>
           {h.quoteTranslation ? <p className="text-lg" data-testid="quote-translation">{h.quoteTranslation}</p> : null}
           <figcaption className="text-base text-quiet">

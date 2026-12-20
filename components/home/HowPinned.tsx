@@ -34,7 +34,8 @@ export function HowPinned({ h }: { h: HowPinnedStrings }) {
       el.classList.add("is-pinned");
       gsap.set([...steps.slice(1), ...shots.slice(1)], { opacity: 0 });
       gsap.set(steps.slice(1), { yPercent: 18 });
-      gsap.set(shots.slice(1), { yPercent: 8, scale: 0.96 });
+      gsap.set(shots, { transformPerspective: 1400, transformOrigin: "50% 100%" });
+      gsap.set(shots.slice(1), { yPercent: 10, scale: 0.94, rotateX: 14 });
 
       const tl = gsap.timeline({
         defaults: { ease: EASE, duration: 1 },
@@ -52,9 +53,9 @@ export function HowPinned({ h }: { h: HowPinnedStrings }) {
         const out = i - 1 + HOLD;
         const inn = out + SWAP;
         tl.to(steps[i - 1], { opacity: 0, yPercent: -18, duration: SWAP }, out)
-          .to(shots[i - 1], { opacity: 0, yPercent: -6, scale: 0.97, duration: SWAP }, out)
+          .to(shots[i - 1], { opacity: 0, yPercent: -8, scale: 0.96, rotateX: -10, duration: SWAP }, out)
           .to(steps[i], { opacity: 1, yPercent: 0, duration: SWAP }, inn)
-          .to(shots[i], { opacity: 1, yPercent: 0, scale: 1, duration: SWAP }, inn);
+          .to(shots[i], { opacity: 1, yPercent: 0, scale: 1, rotateX: 0, duration: SWAP }, inn);
       }
     }, el);
     return () => {

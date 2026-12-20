@@ -1,5 +1,6 @@
 // Home page front door (Global FinTech round 2): the money-safety band and the "Treasurer: start here" path.
 // Server components. The dollar figures are added up by code and passed in as props.
+import { ScrubFill } from "@/components/motion/ScrubFill";
 import { ArrowRight } from "lucide-react";
 import type { FrontDoorStrings } from "@/lib/ui/front-door-strings";
 
@@ -27,9 +28,9 @@ export interface SafetyBandProps {
 export function SafetyBand({ f, total, groups, fee, safety }: SafetyBandProps) {
   return (
     <section aria-labelledby="safety-title" className="space-y-8" data-testid="safety-band">
-      <div className="max-w-3xl space-y-3">
+      <div className="max-w-5xl space-y-5">
         <p className="text-lg font-semibold text-stamp">{f.kicker}</p>
-        <h2 id="safety-title" className="text-4xl leading-[1.05] sm:text-6xl">{f.title}</h2>
+        <ScrubFill as="h2" id="safety-title" className="text-5xl leading-[0.98] tracking-[-0.03em] sm:text-7xl lg:text-8xl">{f.title}</ScrubFill>
         <p className="text-lg sm:text-xl" data-testid="safety-body">{f.body(total, groups, fee)}</p>
         <p className="text-base text-quiet">{f.lawNote}</p>
       </div>
