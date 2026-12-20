@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Owed for treasurers",
+  "version": "1.0.0",
+  "description": "Shows when the State of California is holding money for a nonprofit, right on the page you are already reading. Free. No tracking.",
+  "icons": { "48": "icon-48.png", "128": "icon-128.png" },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://projects.propublica.org/nonprofits/organizations/*",
+        "https://rct.doj.ca.gov/*",
+        "https://claimit.ca.gov/*",
+        "https://ucpi.sco.ca.gov/*"
+      ],
+      "js": ["data.js", "match.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
