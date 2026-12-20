@@ -25,6 +25,7 @@ import { EXTRA_RECORD } from "@/lib/ui/more-records";
 import { claimStarted } from "@/lib/ui/small-groups";
 import { plainWhy, sameReasonsAs } from "@/lib/ui/why-words";
 import { proofMatch } from "@/lib/ui/tell-group";
+import { CHECK_STRINGS } from "@/lib/ui/check-strings";
 
 const TIER_ORDER: Tier[] = ["confirmed", "likely", "cant_tell"];
 const TIER_STYLE: Record<Tier, { badge: string; icon: string }> = {
@@ -35,7 +36,8 @@ const TIER_STYLE: Record<Tier, { badge: string; icon: string }> = {
 const RELATED_MAX = 6;
 /** Records shown before "Show all N records". */
 const RECORDS_FIRST = 6;
-const CARD = "rounded-2xl bg-white shadow-[0_1px_2px_rgb(28_36_32/.06),0_4px_16px_rgb(28_36_32/.06)]";
+const CARD = "rounded-md bg-white";
+const BUTTON = "inline-flex min-h-14 items-center rounded-md bg-money px-8 text-xl font-bold text-white transition-[background-color,transform] hover:bg-money-dark active:translate-y-px focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus";
 
 function sameTown(result: OrgResult, ok: boolean) {
   const town = result.org.city.trim().toLowerCase();
@@ -73,25 +75,26 @@ export function OrgView({ ein, lang, state = "ca" }: { ein: string; lang: Lang; 
           <div className="space-y-4">
             <p className="flex flex-wrap items-center gap-3 text-base">
               {bestTier ? (
-                <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-semibold ${TIER_STYLE[bestTier].badge}`} data-testid="tier-chip">
+                <span className={`inline-flex items-center gap-1.5 rounded-sm px-3 py-1 font-semibold ${TIER_STYLE[bestTier].badge}`} data-testid="tier-chip">
                   <span aria-hidden>{TIER_STYLE[bestTier].icon}</span>{t.tiers[bestTier].label}
                 </span>
               ) : null}
               <span className="inline-flex items-center gap-2 text-quiet"><KindIcon group={group} />{h.kinds[group]}</span>
             </p>
-            <h1 id="org-title" className="font-heading text-4xl leading-tight sm:text-5xl xl:text-6xl" lang="en">{org.name}</h1>
+            <h1 id="org-title" className="text-4xl leading-[1.02] sm:text-5xl xl:text-6xl" lang="en">{org.name}</h1>
             {org.altName && <p className="text-lg text-quiet">{t.alsoListed} <span lang="en">{org.altName}</span></p>}
             {org.altName && matchedOnlyOnAltName(matches) && (
-              <p className="max-w-2xl rounded-xl bg-amber-tint px-4 py-3 text-base text-amber-ink" data-testid="alt-name-note">{o.altNameUsed}</p>
+              <p className="max-w-2xl rounded-sm bg-amber-tint px-4 py-3 text-base text-amber-ink" data-testid="alt-name-note">{o.altNameUsed}</p>
             )}
             <p className="text-lg text-quiet" lang="en">{org.city}{org.county ? `, ${org.county}` : ""}</p>
           </div>
           <div className="space-y-4">
-            <div className="space-y-2 rounded-2xl bg-green-tint p-6" data-testid="org-totals">
+            <div className="check-face security-paper space-y-2 rounded-md p-6" data-testid="org-totals">
+              <p aria-hidden="true" className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-money">{CHECK_STRINGS[lang].issuer} · {CHECK_STRINGS[lang].fund}</p>
               {sure > 0 ? (
                 <>
                   <p className="text-lg">{DATA_SOURCE === "sample" ? t.held.practice : t.held.live}</p>
-                  <p className="font-mono text-5xl leading-none tabular-nums text-money sm:text-6xl">{formatDollars(sure, { cents: true })}</p>
+                  <p className="w-fit bg-white/85 px-3 py-2 font-mono text-4xl font-semibold leading-none text-money shadow-[inset_0_0_0_2px_var(--color-ink)] sm:text-5xl">{formatDollars(sure, { cents: true })}</p>
                   <p className="text-lg">{t.held.tail}</p>
                   {started > 0 ? <p className="text-base font-semibold text-amber-ink" data-testid="org-claim-started">{o.claimStarted(formatDollars(started, { cents: true }))}</p> : null}
                 </>
@@ -105,7 +108,7 @@ export function OrgView({ ein, lang, state = "ca" }: { ein: string; lang: Lang; 
             </div>
             {ok ? null : <SavingsLine confirmedDollars={sure} lang={lang} orgId={org.ein} className="text-base" />}
             {sure > 0 && !ok ? <PacketLink c={lang === "es" ? CENTER_ES : CENTER_EN} lang={lang} org={org.ein} /> : null}
-            {ok ? <p className="rounded-xl bg-amber-tint px-4 py-3 text-base text-amber-ink" data-testid="ok-note">Oklahoma&apos;s file, dated {formatDate(fileDate, lang)}. It does not say whether someone has already claimed this, so we say &ldquo;reported&rdquo;, not &ldquo;unclaimed right now&rdquo;. Check on <a href={OK_CLAIM_URL} className="font-semibold underline underline-offset-4">Oklahoma&apos;s official site</a>.</p> : null}
+            {ok ? <p className="rounded-sm bg-amber-tint px-4 py-3 text-base text-amber-ink" data-testid="ok-note">Oklahoma&apos;s file, dated {formatDate(fileDate, lang)}. It does not say whether someone has already claimed this, so we say &ldquo;reported&rdquo;, not &ldquo;unclaimed right now&rdquo;. Check on <a href={OK_CLAIM_URL} className="font-semibold underline underline-offset-4">Oklahoma&apos;s official site</a>.</p> : null}
             <ShareButton lang={lang} />
           </div>
         </div>
@@ -116,7 +119,7 @@ export function OrgView({ ein, lang, state = "ca" }: { ein: string; lang: Lang; 
       ) : null}
 
       <section aria-labelledby="props-title" className="bleed space-y-8 bg-field py-12">
-        <h2 id="props-title" className="font-heading text-3xl sm:text-4xl">{o.propertiesTitle(matches.length)}</h2>
+        <h2 id="props-title" className="text-4xl leading-tight sm:text-5xl">{o.propertiesTitle(matches.length)}</h2>
         <MoreRecords hasMore={ordered.length > RECORDS_FIRST} showAllLabel={o.showAll(ordered.length)} showFewerLabel={o.showFewer}>
         {TIER_ORDER.map((tier) => {
           const list = matches.filter((m) => m.tier === tier);
@@ -144,16 +147,16 @@ export function OrgView({ ein, lang, state = "ca" }: { ein: string; lang: Lang; 
       <section aria-labelledby="how-title" className="bleed bg-white py-12">
         <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-start">
           <div className="space-y-4">
-            <h2 id="how-title" className="font-heading text-3xl sm:text-4xl">{t.howTitle}</h2>
+            <h2 id="how-title" className="text-4xl leading-tight sm:text-5xl">{t.howTitle}</h2>
             <p className="max-w-xl text-lg">{ok ? "Claiming is free. You do it on Oklahoma's own unclaimed property site. Keep the property IDs shown above handy." : t.howBody}</p>
             {ok ? (
-              <a href={OK_CLAIM_URL} className="inline-flex min-h-14 items-center rounded-xl bg-money px-7 text-lg font-semibold text-white hover:bg-money-dark focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus">Claim on Oklahoma&apos;s site (free)</a>
+              <a href={OK_CLAIM_URL} className={BUTTON}>Claim on Oklahoma&apos;s site (free)</a>
             ) : (
-              <Link href={t.claimHref} className="inline-flex min-h-14 items-center rounded-xl bg-money px-7 text-lg font-semibold text-white hover:bg-money-dark focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus">
+              <Link href={t.claimHref} className={BUTTON}>
                 {t.howButton}
               </Link>
             )}
-            <p className="rounded-2xl bg-rose-tint p-5 text-lg font-semibold text-rose-ink" data-testid={lang === "es" ? "safety-line-es" : undefined}>{ok ? "Owed is not the State. Claiming is free on Oklahoma's official site. Never pay anyone to claim." : t.safetyLine}</p>
+            <p className="stamp rounded-sm px-5 py-4 text-xl font-bold" data-testid={lang === "es" ? "safety-line-es" : undefined}>{ok ? "Owed is not the State. Claiming is free on Oklahoma's official site. Never pay anyone to claim." : t.safetyLine}</p>
           </div>
           <div aria-labelledby="not-us-title" role="group" className={`space-y-3 p-5 ${CARD} bg-paper`}>
             <h2 id="not-us-title" className="text-2xl font-semibold">{t.notUsTitle}</h2>
@@ -170,7 +173,7 @@ export function OrgView({ ein, lang, state = "ca" }: { ein: string; lang: Lang; 
 
       {/* Phones: the way to claim stays in reach while reading the records. It stops at the end of the group page. */}
       {sure > 0 && !ok ? <div className="sticky bottom-0 z-30 -mx-4 bg-paper/95 px-4 py-3 shadow-[0_-4px_16px_rgb(28_36_32/.10)] md:hidden" data-testid="sticky-claim">
-        <Link href={t.claimHref} className="flex min-h-14 w-full items-center justify-center rounded-xl bg-money px-5 text-lg font-semibold text-white hover:bg-money-dark focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus">
+        <Link href={t.claimHref} className="flex min-h-14 w-full items-center justify-center rounded-md bg-money px-5 text-lg font-semibold text-white hover:bg-money-dark focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus">
           {o.stickyClaim}
         </Link>
       </div> : null}
@@ -196,10 +199,10 @@ function PropertyCard({ match, property, t, lang, extra, firstExtra, sameWhyAs }
       data-testid="property-card" tabIndex={firstExtra ? -1 : undefined} data-first-extra={firstExtra || undefined}
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <p className="font-mono text-3xl tabular-nums">
+        <p className="font-mono text-3xl font-medium text-money">
           {property.amount === null ? t.noAmount : formatDollars(property.amount, { cents: true })}
         </p>
-        <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[15px] font-semibold ${style.badge}`}><span aria-hidden>{style.icon}</span>{tier.label}</span>
+        <span className={`inline-flex items-center gap-1.5 rounded-sm px-3 py-1 text-[15px] font-semibold ${style.badge}`}><span aria-hidden>{style.icon}</span>{tier.label}</span>
       </div>
       {property.amount === null && <p className="text-base text-quiet">{t.notCash(plain)}</p>}
       <dl className="grid grid-cols-1 gap-x-6 gap-y-1 text-base sm:grid-cols-[auto_1fr] sm:gap-y-2">
@@ -210,13 +213,13 @@ function PropertyCard({ match, property, t, lang, extra, firstExtra, sameWhyAs }
         {property.reportedOn ? <><dt className="font-semibold text-quiet">{t.reportedOn}</dt><dd>{formatDate(property.reportedOn, lang)}</dd></> : null}
         <dt className="font-semibold text-quiet">{t.recordName}</dt><dd lang="en">{property.ownerName}</dd>
         <dt className="font-semibold text-quiet">{DATA_SOURCE === "sample" ? t.propertyId.practice : t.propertyId.live}</dt>
-        <dd className="tabular-nums">{property.id}</dd>
+        <dd className="font-mono">{property.id}</dd>
       </dl>
-      {claim && <p className="rounded-lg bg-amber-tint px-3 py-2 text-amber-ink">{claim}</p>}
+      {claim && <p className="rounded-sm bg-amber-tint px-3 py-2 text-amber-ink">{claim}</p>}
       {sameWhyAs ? (
-        <p className="rounded-xl bg-field px-4 py-3 text-base text-quiet" data-testid="same-why">{o.sameWhyAs(sameWhyAs)}</p>
+        <p className="rounded-sm bg-field px-4 py-3 text-base text-quiet" data-testid="same-why">{o.sameWhyAs(sameWhyAs)}</p>
       ) : (
-        <div className="rounded-xl bg-field p-4">
+        <div className="rounded-sm bg-field p-4">
           <h4 className="text-base font-bold">{match.tier === "cant_tell" ? t.whyCant : t.whyOther}</h4>
           <ul className="mt-1 list-disc space-y-1 pl-5 text-base">
             {match.why.map((w) => plainWhy(w, lang)).map((w) => <li key={w.text} lang={w.lang}>{w.text}</li>)}

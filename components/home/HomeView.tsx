@@ -225,7 +225,7 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
 function ShareLines({ lines, share, h }: { lines: ReturnType<typeof homeLines>; share: ReturnType<typeof shareFacts>; h: HomeStrings }) {
   if (!lines.biggest) return null;
   return (
-    <div className="space-y-1 rounded-xl bg-white/70 p-4 text-lg">
+    <div className="space-y-1 text-lg">
       <p data-testid="biggest-line">{lines.biggest}</p>
       {share && share.withoutBiggest.orgCount > 0 ? (
         <p data-testid="without-biggest-line">

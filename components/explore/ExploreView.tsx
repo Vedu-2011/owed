@@ -8,7 +8,7 @@ import {
 } from "./model";
 import type { ExploreStrings, Lang } from "./strings";
 
-const CARD = "rounded-2xl bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgb(28_36_32/0.06),0_4px_16px_rgb(28_36_32/0.06)]";
+const CARD = "rounded-md bg-white p-5 sm:p-6";
 const LINK = "inline-flex min-h-12 items-center text-lg font-semibold text-money underline underline-offset-4 hover:no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus";
 const FOCUS = "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus";
 /** The chart shows this many rows at most; the table and the CSV have all of them. */

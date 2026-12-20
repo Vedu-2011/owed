@@ -3,7 +3,7 @@ import { PrintButton } from "./PrintButton";
 
 // Colors follow docs/design/PLAN.md. They are written here as hex values until the lead adds the shared tokens.
 const CARD =
-  "rounded-2xl bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgb(28_36_32/0.06),0_4px_16px_rgb(28_36_32/0.06)] print:p-2 print:shadow-none";
+  "rounded-2xl bg-white p-5 sm:p-6 print:p-2 print:shadow-none";
 /** An empty box to tick, only on paper. */
 const TICK = <span aria-hidden className="hidden pr-2 print:inline">☐</span>;
 const FOCUS =

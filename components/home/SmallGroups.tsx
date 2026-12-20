@@ -8,7 +8,6 @@ import type { HomeStrings } from "@/lib/ui/home-strings";
 import { formatDollars } from "@/lib/ui/money";
 import { bucketSummary, type AmountBucket } from "@/lib/ui/small-groups";
 
-const SOFT = "shadow-[0_1px_2px_rgb(28_36_32/.06),0_4px_16px_rgb(28_36_32/.06)]";
 
 interface SmallGroupsProps {
   buckets: readonly AmountBucket[];
@@ -40,8 +39,8 @@ export function SmallGroups({ buckets, picks, h, orgBase }: SmallGroupsProps) {
                     <span className="text-quiet">, {h.bucketDollars(formatDollars(b.dollars))}</span>
                   </span>
                 </div>
-                <span className="block h-4 overflow-hidden rounded-full bg-field" aria-hidden="true">
-                  <span className="block h-full rounded-full bg-money" style={{ width: `${maxCount > 0 && b.orgCount > 0 ? Math.max(1, (b.orgCount / maxCount) * 100) : 0}%` }} />
+                <span className="block h-4 overflow-hidden bg-field" aria-hidden="true">
+                  <span className="block h-full bg-money" style={{ width: `${maxCount > 0 && b.orgCount > 0 ? Math.max(1, (b.orgCount / maxCount) * 100) : 0}%` }} />
                 </span>
               </li>
             ))}
@@ -52,13 +51,13 @@ export function SmallGroups({ buckets, picks, h, orgBase }: SmallGroupsProps) {
         </figure>
         {picks.length > 0 ? (
           <div className="space-y-4">
-            <h3 className="font-heading text-2xl">{h.smallCardsTitle}</h3>
+            <h3 className="text-2xl">{h.smallCardsTitle}</h3>
             <ul className="grid gap-3 sm:grid-cols-2" data-testid="small-picks">
               {picks.map((g) => (
                 <li key={g.ein}>
                   <Link
                     href={`${orgBase}/${g.ein}`}
-                    className={`group flex h-full flex-col gap-2 rounded-xl bg-paper p-4 hover:bg-green-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus ${SOFT}`}
+                    className="group flex h-full flex-col gap-2 rounded-md bg-paper p-4 transition-colors hover:bg-green-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus"
                   >
                     <span className="font-mono text-3xl tabular-nums text-money">{formatDollars(g.dollars)}</span>
                     <span className="text-lg font-semibold leading-snug" lang="en">{g.name}</span>

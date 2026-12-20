@@ -6,7 +6,7 @@ import { formatDate } from "@/lib/ui/money";
 
 export type Lang = "en" | "es";
 
-export const CARD = "rounded-2xl bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgb(28_36_32/0.06),0_4px_16px_rgb(28_36_32/0.06)]";
+export const CARD = "rounded-md bg-white p-5 sm:p-6";
 const TH = "px-4 pb-2 align-bottom font-semibold sm:px-5";
 const TD = "px-4 py-3 align-top sm:px-5";
 

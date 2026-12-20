@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Oklahoma: money the State is holding
 const TOP = 15;
 const SEARCH_SHOWN = 25;
 const LINK = "font-semibold text-money underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus";
-const CARD = "rounded-2xl bg-white shadow-[0_1px_2px_rgb(28_36_32/.06),0_4px_16px_rgb(28_36_32/.06)]";
+const CARD = "rounded-2xl bg-white";
 
 export default function OklahomaPage({ searchParams }: PageProps<"/ok">) {
   const index = readOkIndex();

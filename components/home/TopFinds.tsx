@@ -11,7 +11,6 @@ import { formatDollars } from "@/lib/ui/money";
 export type SortKey = "biggest" | "records" | "newest";
 export type TopLists = Partial<Record<SortKey, GroupRow[]>>;
 
-const SOFT = "shadow-[0_1px_2px_rgb(28_36_32/.06),0_4px_16px_rgb(28_36_32/.06)]";
 const ORDER: SortKey[] = ["biggest", "records", "newest"];
 
 interface TopFindsProps { lists: TopLists; lang: "en" | "es"; orgBase: string }
@@ -29,7 +28,7 @@ export function TopFinds({ lists, lang, orgBase }: TopFindsProps) {
           {keys.map((k) => (
             <button
               key={k} type="button" aria-pressed={sort === k} onClick={() => setSort(k)}
-              className={`min-h-12 rounded-full px-5 text-base font-semibold focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus ${
+              className={`min-h-12 rounded-md px-5 text-base font-semibold focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus ${
                 sort === k ? "bg-money text-white" : "bg-white text-money hover:bg-green-tint"
               }`}
             >
@@ -49,12 +48,12 @@ function TopList({ rows, byRecords, lang, orgBase }: { rows: readonly GroupRow[]
   const size = (g: GroupRow) => (byRecords ? g.confirmedProperties : g.dollars);
   const max = Math.max(0, ...rows.map(size));
   return (
-    <ol className="space-y-2" data-testid="top-groups">
+    <ol className="ledger" data-testid="top-groups">
       {rows.map((g, i) => (
         <li key={g.ein}>
           <Link
             href={`${orgBase}/${g.ein}`}
-            className={`group grid grid-cols-[2rem_1fr] gap-x-3 gap-y-2 rounded-xl bg-white p-4 hover:bg-green-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus sm:grid-cols-[2.5rem_1fr_auto] sm:items-center ${SOFT}`}
+            className="group grid grid-cols-[2rem_1fr] gap-x-3 gap-y-2 px-4 py-4 transition-colors hover:bg-green-tint focus-visible:outline-3 focus-visible:outline-offset-[-3px] focus-visible:outline-focus sm:grid-cols-[2.5rem_1fr_auto] sm:items-center"
           >
             <span className="font-mono text-2xl tabular-nums text-quiet">{i + 1}</span>
             <span className="min-w-0 space-y-1">
@@ -64,8 +63,8 @@ function TopList({ rows, byRecords, lang, orgBase }: { rows: readonly GroupRow[]
                 <span>{h.kinds[kindGroupOf(g.kind)]}, <span lang="en">{g.city}</span></span>
                 {byRecords ? <span className="font-semibold text-ink">· {h.recordsCount(g.confirmedProperties)}</span> : null}
               </span>
-              <span className="block h-2 overflow-hidden rounded-full bg-field" aria-hidden="true">
-                <span className="block h-full rounded-full bg-money" style={{ width: `${max > 0 ? Math.max(1, (size(g) / max) * 100) : 0}%` }} />
+              <span className="block h-2 overflow-hidden bg-field" aria-hidden="true">
+                <span className="block h-full bg-money" style={{ width: `${max > 0 ? Math.max(1, (size(g) / max) * 100) : 0}%` }} />
               </span>
             </span>
             <span className="col-start-2 flex items-baseline justify-between gap-4 sm:col-start-3 sm:flex-col sm:items-end">

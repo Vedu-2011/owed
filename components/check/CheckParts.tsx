@@ -7,7 +7,7 @@ import type { OrgCash } from "@/lib/check/org";
 import { packetHref } from "@/lib/check/params";
 import { formatDate } from "@/lib/ui/money";
 
-export const CARD = "rounded-2xl bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgb(28_36_32/0.06),0_4px_16px_rgb(28_36_32/0.06)]";
+export const CARD = "rounded-md bg-white p-5 sm:p-6";
 export const FOCUS = "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus";
 export const LINK = `underline decoration-2 underline-offset-4 text-money hover:text-money-dark rounded ${FOCUS}`;
 

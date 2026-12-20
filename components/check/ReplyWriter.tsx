@@ -5,7 +5,7 @@ import { buildReply, replyWordsFor, type ReplyKind } from "@/lib/check/reply";
 import type { Lang } from "@/lib/check/words";
 
 const FOCUS = "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus";
-const CARD = "rounded-2xl bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgb(28_36_32/0.06),0_4px_16px_rgb(28_36_32/0.06)]";
+const CARD = "rounded-md bg-white p-5 sm:p-6";
 const BTN = `min-h-12 rounded-xl px-5 py-2 font-semibold ${FOCUS}`;
 
 const UI = {

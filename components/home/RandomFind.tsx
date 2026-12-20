@@ -30,10 +30,10 @@ export function RandomFind({ pool, orgBase, lang }: RandomFindProps) {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h3 className="font-heading text-2xl">{h.findCardTitle}</h3>
+        <h3 className="text-2xl">{h.findCardTitle}</h3>
         <button
           type="button" onClick={next}
-          className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-money px-5 text-lg font-semibold text-white hover:bg-money-dark focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus"
+          className="inline-flex min-h-12 items-center gap-2 rounded-md bg-money px-5 transition-[background-color,transform] active:translate-y-px text-lg font-semibold text-white hover:bg-money-dark focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus"
         >
           <Shuffle aria-hidden="true" className="size-5" />
           {pressed ? h.findButtonNext : h.findButtonFirst}
@@ -41,7 +41,7 @@ export function RandomFind({ pool, orgBase, lang }: RandomFindProps) {
       </div>
       <div
         aria-live="polite" data-testid="random-find" data-ein={card.ein}
-        className="grid gap-5 rounded-2xl bg-white p-5 shadow-[0_1px_2px_rgb(28_36_32/.06),0_6px_24px_rgb(28_36_32/.08)] sm:grid-cols-[1fr_auto] sm:p-7"
+        className="check-face security-paper grid gap-5 rounded-md p-5 sm:grid-cols-[1fr_auto] sm:p-7"
       >
         <div className="min-w-0 space-y-2">
           <p className="flex items-center gap-2 text-base text-quiet">
@@ -51,8 +51,8 @@ export function RandomFind({ pool, orgBase, lang }: RandomFindProps) {
           <p className="text-xl font-semibold leading-snug sm:text-2xl" lang="en">{card.name}</p>
           <p className="text-base text-quiet">{h.findWhat(card.type, card.holder)}</p>
         </div>
-        <p className="font-mono text-4xl tabular-nums text-money sm:text-right sm:text-5xl">{formatDollars(card.amount)}</p>
-        <div className="space-y-2 rounded-xl bg-green-tint p-4 sm:col-span-2">
+        <p className="w-fit self-start bg-white/85 px-3 py-1 font-mono text-4xl font-semibold text-money shadow-[inset_0_0_0_2px_var(--color-ink)] sm:justify-self-end sm:text-5xl">{formatDollars(card.amount)}</p>
+        <div className="space-y-2 rounded-sm bg-green-tint/80 p-4 sm:col-span-2">
           <p className="font-semibold text-green-ink">{h.findWhy}</p>
           <ul className="space-y-1 text-base text-green-ink">
             {card.why.map((w) => plainWhy(w, lang)).map((w) => (

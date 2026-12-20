@@ -33,7 +33,7 @@ export function MoreRecords({ hasMore, showAllLabel, showFewerLabel, children }:
         <button
           type="button" aria-expanded={open} aria-controls={id} data-testid="show-all-records"
           onClick={() => { opened.current = !open; setOpen(!open); }}
-          className="inline-flex min-h-12 items-center rounded-xl bg-white px-6 text-lg font-semibold text-money shadow-[0_1px_2px_rgb(28_36_32/.06),0_4px_16px_rgb(28_36_32/.06)] hover:bg-green-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus"
+          className="inline-flex min-h-12 items-center rounded-xl bg-white px-6 text-lg font-semibold text-money hover:bg-green-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus"
         >
           {open ? showFewerLabel : showAllLabel}
         </button>

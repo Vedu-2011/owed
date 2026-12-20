@@ -6,7 +6,7 @@ import { letterWordsFor } from "@/lib/check/letter-words";
 import type { Lang } from "@/lib/check/words";
 
 const FOCUS = "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus";
-const CARD = "rounded-2xl bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgb(28_36_32/0.06),0_4px_16px_rgb(28_36_32/0.06)]";
+const CARD = "rounded-md bg-white p-5 sm:p-6";
 const FIELD = `min-h-40 w-full rounded-xl bg-field p-4 text-base text-ink shadow-[inset_0_1px_2px_rgb(28_36_32/.12)] placeholder:text-quiet ${FOCUS}`;
 const BTN_SOFT = `min-h-12 rounded-xl bg-green-tint px-5 py-2 font-semibold text-green-ink hover:bg-paper ${FOCUS}`;
 

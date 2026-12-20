@@ -21,7 +21,6 @@ interface HomeMapProps {
   lang: "en" | "es";
 }
 
-const SOFT = "shadow-[0_1px_2px_rgb(28_36_32/.06),0_4px_16px_rgb(28_36_32/.06)]";
 
 export function HomeMap({ counties, top, legend, lang }: HomeMapProps) {
   const h = HOME_STRINGS[lang];
@@ -79,7 +78,7 @@ export function HomeMap({ counties, top, legend, lang }: HomeMapProps) {
         <MapLegend legend={legend} lang={lang} />
       </figure>
       <div className="space-y-4">
-        <div className={`min-h-24 rounded-xl bg-white p-4 ${SOFT}`} aria-live="polite" data-testid="map-box">
+        <div className={`min-h-24 rounded-xl bg-white p-4`} aria-live="polite" data-testid="map-box">
           {shown ? (
             <div className="space-y-1">
               {activeSlug === topSlug ? <p className="text-base font-semibold text-amber-ink">{h.mapTop}</p> : null}

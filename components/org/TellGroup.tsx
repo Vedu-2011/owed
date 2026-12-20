@@ -29,7 +29,7 @@ export function TellGroup({ result, lang }: { result: OrgResult; lang: Lang }) {
       <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-start">
         <figure className="space-y-2">
           <figcaption className="text-base font-semibold text-quiet">{w.messageLabel}</figcaption>
-          <p className="rounded-2xl bg-white p-5 text-lg shadow-[0_1px_2px_rgb(28_36_32/.06),0_4px_16px_rgb(28_36_32/.06)]" data-testid="tell-message">{text}</p>
+          <p className="rounded-2xl bg-white p-5 text-lg" data-testid="tell-message">{text}</p>
         </figure>
         <div className="space-y-4">
           <CopyMessage text={text} label={w.copyButton} copied={w.copied} failed={w.copyFail} />

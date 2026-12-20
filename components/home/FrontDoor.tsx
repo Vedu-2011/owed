@@ -27,24 +27,22 @@ export function SafetyBand({ f, total, groups, fee, safety }: SafetyBandProps) {
   return (
     <section aria-labelledby="safety-title" className="space-y-8" data-testid="safety-band">
       <div className="max-w-3xl space-y-3">
-        <p className="text-base font-semibold uppercase tracking-wide text-amber-ink">{f.kicker}</p>
-        <h2 id="safety-title" className="font-heading text-3xl leading-tight sm:text-5xl">{f.title}</h2>
+        <p className="text-lg font-semibold text-stamp">{f.kicker}</p>
+        <h2 id="safety-title" className="text-4xl leading-[1.05] sm:text-6xl">{f.title}</h2>
         <p className="text-lg sm:text-xl" data-testid="safety-body">{f.body(total, groups, fee)}</p>
         <p className="text-base text-quiet">{f.lawNote}</p>
       </div>
-      <ul className="grid gap-4 md:grid-cols-3">
+      <ul className="ledger max-w-4xl">
         {f.cards.map((c) => (
           <li key={c.href}>
             <a
               href={c.href}
               data-testid={c.testid}
-              className="group flex h-full min-h-28 flex-col gap-2 rounded-2xl bg-white p-5 shadow-sm transition-shadow hover:shadow-md focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              className="group grid min-h-20 gap-1 px-4 py-4 transition-colors hover:bg-green-tint focus-visible:outline-3 focus-visible:outline-offset-[-3px] focus-visible:outline-focus sm:grid-cols-[16rem_1fr_auto] sm:items-center sm:gap-6 sm:px-5"
             >
-              <span className="flex items-center justify-between gap-3 text-xl font-bold text-money">
-                {c.title}
-                <ArrowRight aria-hidden className="size-5 shrink-0 transition-transform group-hover:translate-x-1" />
-              </span>
-              <span className="text-base text-ink">{c.body}</span>
+              <span className="text-2xl font-bold text-money">{c.title}</span>
+              <span className="text-lg text-ink">{c.body}</span>
+              <ArrowRight aria-hidden className="hidden size-6 shrink-0 text-money transition-transform group-hover:translate-x-1 sm:block" />
             </a>
           </li>
         ))}
@@ -58,20 +56,22 @@ export function StartHere({ f }: { f: FrontDoorStrings }) {
   return (
     <section id="start-here" aria-labelledby="start-title" className="scroll-mt-32 space-y-8" data-testid="start-here">
       <div className="max-w-2xl space-y-2">
-        <h2 id="start-title" className="font-heading text-3xl leading-tight sm:text-4xl">{f.startTitle}</h2>
+        <h2 id="start-title" className="text-4xl leading-tight sm:text-5xl">{f.startTitle}</h2>
         <p className="text-lg text-quiet">{f.startSub}</p>
       </div>
-      <ol className="grid gap-4 md:grid-cols-3">
+      <ol className="ledger max-w-4xl">
         {f.steps.map((s, i) => (
-          <li key={s.href} className="flex flex-col gap-3 rounded-2xl bg-green-tint p-5">
-            <span aria-hidden className="flex size-10 items-center justify-center rounded-full bg-money font-heading text-xl text-paper">{i + 1}</span>
-            <p className="text-xl font-bold">{s.title}</p>
-            <p className="text-base">{s.body}</p>
-            <a href={s.href} className={`mt-auto inline-flex min-h-11 items-center text-lg ${LINK}`}>{s.link}</a>
+          <li key={s.href} className="grid gap-x-6 gap-y-1 px-4 py-5 sm:grid-cols-[4rem_1fr_auto] sm:items-baseline sm:px-5">
+            <span aria-hidden className="font-mono text-3xl font-medium text-money">{String(i + 1).padStart(2, "0")}</span>
+            <span className="space-y-1">
+              <span className="block text-2xl font-bold">{s.title}</span>
+              <span className="block text-lg">{s.body}</span>
+            </span>
+            <a href={s.href} className={`inline-flex min-h-11 items-center text-lg ${LINK}`}>{s.link}</a>
           </li>
         ))}
       </ol>
-      <div className="max-w-3xl space-y-1 rounded-xl bg-amber-tint p-4 text-base text-amber-ink">
+      <div className="stamp w-fit max-w-3xl space-y-1 rounded-sm px-5 py-4 text-lg">
         <p>{f.realSite}</p>
         <p className="font-semibold">{f.neverAsk}</p>
       </div>

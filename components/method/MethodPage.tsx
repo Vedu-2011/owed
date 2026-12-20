@@ -8,10 +8,10 @@ import { withPipelineFacts } from "./pipeline-facts";
 import { pipelineStrings } from "./pipeline-strings";
 
 // Colors and spacing follow docs/design/PLAN.md (hex values until the lead adds shared tokens).
-const CARD = "rounded-2xl bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgb(28_36_32/0.06),0_4px_16px_rgb(28_36_32/0.06)]";
+const CARD = "rounded-md bg-white p-5 shadow-[inset_4px_0_0_var(--color-money)] sm:p-6 sm:pl-8";
 const FOCUS = "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus";
 const LINK = `inline-flex min-h-11 items-center rounded text-money underline decoration-2 underline-offset-4 hover:text-green-ink ${FOCUS}`;
-const H2 = "text-2xl font-semibold sm:text-3xl";
+const H2 = "text-3xl leading-tight sm:text-4xl";
 const CHIP: Record<number, string> = { 0: "bg-green-tint text-green-ink", 1: "bg-amber-tint text-amber-ink", 2: "bg-gray-tint text-gray-ink" };
 const MARK = ["✓", "≈", "?"];
 
@@ -30,7 +30,7 @@ function Files({ t }: { t: MethodStrings }) {
       <p>{t.filesIntro}</p>
       {t.files.map((f) => (
         <div key={f.title} className={CARD}>
-          <h3 className="text-xl font-semibold">{f.title}</h3>
+          <h3 className="text-2xl">{f.title}</h3>
           <p className="text-quiet">{f.who}</p>
           <dl className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-[max-content_1fr]">
             {f.rows.map((r) => (
@@ -72,7 +72,7 @@ function Pipeline({ lang, stats }: { lang: "en" | "es"; stats: PipelineStats | n
           <PipelineDiagram t={p} layout="tall" />
         </div>
         {/* On wide screens the picture spills past the text column so its small words stay readable. */}
-        <div className="hidden overflow-hidden rounded-2xl lg:block xl:-mx-24" data-testid="pipeline-wide">
+        <div className="hidden overflow-hidden rounded-md lg:block xl:-mx-24" data-testid="pipeline-wide">
           <PipelineDiagram t={p} layout="wide" />
         </div>
         <figcaption className="sr-only">
@@ -244,7 +244,7 @@ export function MethodPage({
     <div lang={lang} className="flex flex-col gap-10 font-sans text-[17px] leading-relaxed text-ink xl:text-[19px]">
       <header className="flex flex-col gap-4">
         <a href={t.switchLink.href} lang={lang === "es" ? "en" : "es"} hrefLang={lang === "es" ? "en" : "es"} className={LINK}>{t.switchLink.label}</a>
-        <h1 className="text-[30px] font-semibold leading-tight sm:text-4xl xl:text-5xl">{t.h1}</h1>
+        <h1 className="text-[2.5rem] leading-[1.02] sm:text-6xl xl:text-7xl">{t.h1}</h1>
         <p className="max-w-prose text-lg xl:text-xl">{t.intro}</p>
       </header>
       <Files t={t} />

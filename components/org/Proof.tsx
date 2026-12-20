@@ -31,7 +31,7 @@ export function ProofPanel({ org, property, why, lang }: { org: Org; property: P
         <h2 id="proof-title" className="font-heading text-3xl sm:text-4xl">{o.proofTitle}</h2>
         <p className="max-w-2xl text-lg text-quiet">{o.proofSub}</p>
       </div>
-      <table className="block w-full overflow-hidden rounded-2xl bg-white text-left text-lg shadow-[0_1px_2px_rgb(28_36_32/.06),0_4px_16px_rgb(28_36_32/.06)] md:table">
+      <table className="block w-full overflow-hidden rounded-2xl bg-white text-left text-lg md:table">
         <thead className="hidden md:table-header-group">
           <tr className="bg-field text-base">
             <th scope="col" className="px-4 py-3">{o.partCol}</th>
@@ -72,7 +72,7 @@ export function RelatedGroups({ rows, town, lang, orgBase }: { rows: readonly Gr
             <li key={g.ein}>
               <Link
                 href={`${orgBase}/${g.ein}`}
-                className="flex min-h-12 items-center justify-between gap-4 rounded-xl bg-white p-4 shadow-[0_1px_2px_rgb(28_36_32/.06),0_4px_16px_rgb(28_36_32/.06)] hover:bg-green-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                className="flex min-h-12 items-center justify-between gap-4 rounded-xl bg-white p-4 hover:bg-green-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus"
               >
                 <span className="min-w-0">
                   <span className="block font-semibold leading-snug" lang="en">{g.name}</span>
