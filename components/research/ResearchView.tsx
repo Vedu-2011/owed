@@ -3,6 +3,7 @@
 // research/left-behind.json, the download folder). Parts whose file is not there yet show a plain "coming soon".
 import { whySameNumbers } from "@/lib/ui/pipeline";
 import Link from "next/link";
+import { AwardLine } from "@/components/award-line";
 import { SampleNote } from "@/components/sample-note";
 import type { AccuracyCheck, DownloadFile, LeftBehind, ResearchFacts } from "@/lib/ui/research";
 import { DOWNLOADS } from "@/lib/ui/research";
@@ -114,6 +115,7 @@ export function ResearchView({ facts, checks, downloads, leftBehind, t = RESEARC
         <p className="text-lg" data-testid="author-line">
           <span className="font-semibold">{lab.author}</span>, {lab.affiliation}
         </p>
+        <AwardLine lang={lang} />
         {leftBehind ? <p className="text-lg text-quiet" data-testid="data-line">{lab.dataLine(formatDate(leftBehind.dataDates.controllerFile, lang), formatDate(leftBehind.dataDates.irsFile, lang))}</p> : null}
         <p className="text-lg text-quiet">{lab.statusLine}</p>
         <nav aria-label={lab.headerLinks.paper} className="flex flex-wrap gap-x-6" data-testid="header-links">

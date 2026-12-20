@@ -1,5 +1,6 @@
 // The home page, English and Spanish. Every number is added up by code from the published files.
 import { Suspense } from "react";
+import { AwardLine } from "@/components/award-line";
 import { HeroSafetyLine, SafetyBand, StartHere } from "@/components/home/FrontDoor";
 import { HeroSearch } from "@/components/home/HeroSearch";
 import { HomeMap, type MapCounty } from "@/components/home/HomeMap";
@@ -98,6 +99,7 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
                 {f.heroSearchButton}
               </a>
             </p>
+            <AwardLine lang={lang} tone="onGreen" />
           </div>
           <div id="hero-search" className="min-w-0 scroll-mt-24 space-y-8">
             <Suspense fallback={<HeroSearch rows={[]} defaultQuery="" {...searchProps} />}>

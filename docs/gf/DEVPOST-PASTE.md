@@ -9,9 +9,9 @@ Owed
 ## Field: Tagline (60 characters or less)
 $3.98M the State holds for 487 nonprofits: find it free
 
-## Field: About the project (paste everything between the two lines; 5739 characters)
+## Field: About the project (paste everything between the two lines; 5734 characters)
 -----
-**Earlier projects by the same builder:** Second Look (IceHacks Best AI Hack) · Wattch (STEM2Connect Honorable Mention). Those are my earlier projects, not part of Owed.
+**Owed won Best Education & Social Impact at BUILD 4 ALL (Dec 2026).** **Earlier projects by the same builder:** Second Look (IceHacks Best AI Hack) · Wattch (STEM2Connect Honorable Mention).
 
 CBS News told Yolo County Food Bank director Karen Baker that California held its money. "It's my money?" she asked ([CBS, Mar 2026](https://www.cbsnews.com/news/california-unclaimed-property-state-owes-charities-money/)) Owed finds it for **487 nonprofits: $3,977,248.02**.
 
@@ -38,9 +38,9 @@ CBS News told Yolo County Food Bank director Karen Baker that California held it
 
 ### Judge's map
 - **Creativity & Innovation:** the offer checker and the "who is left behind" research (`/check`, `/research`).
-- **Execution & Functionality:** live site, 1,179 tests, two blind accuracy checks, a re-runnable download pack (`/method`).
+- **Execution & Functionality:** live site, 1,179 tests, two blind accuracy checks, a download pack (`/method`).
 - **Practical Impact & Relevance:** check an offer, print the free claim steps (`/check/packet`).
-- **Presentation & Clarity:** the video, five pictures, plain words, Spanish pages.
+- **Presentation & Clarity:** the video, plain words, Spanish pages.
 
 
 ## The offer checker
@@ -74,7 +74,7 @@ CBS News told Yolo County Food Bank director Karen Baker that California held it
 **The big number is a floor, and a match can be wrong.**  "Up to $397,724.80 in fees" is a ceiling that assumes every group paid a finder the full 10%; it is not money anyone saved. A public GitHub project from Nov 16, 2026 also tries this match, so Owed is not the first. **For learning and checking only. Not financial or legal advice.** Only California (Oklahoma is a separate page). Spanish pages not read by a native speaker.
 
 ## Disclosure
-**Pre-existing work:** Owed from BUILD 4 ALL (Dec 5–12, 2026), https://devpost.com/software/owed-j7934s. **New for this event:** everything in "Built for this competition" above, from the git history after Dec 17, 5:30 PM PT (docs/gf/DISCLOSURE.md).
+**Pre-existing work:** Owed from BUILD 4 ALL (Dec 5–12, 2026): https://devpost.com/software/owed-j7934s. **New for this event:** everything in "Built for this competition" above, from the git history after Dec 17, 5:30 PM PT (docs/gf/DISCLOSURE.md).
 **AI help:** Claude Code (Anthropic) wrote the code from my plans; blind Claude reviewers (not a person) labeled pairs; the voiceover is AI (macOS text-to-speech). The site makes no AI call. **I made myself:** the idea, the rules, the safety wording.
 **Third party:** public State and IRS files; Next.js, React, Tailwind, shadcn/ui, DuckDB, Vitest, Playwright, Vercel, Upstash Redis.
 
