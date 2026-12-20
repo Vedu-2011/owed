@@ -56,8 +56,8 @@ export function MoneyNearYou({ data: givenData, lang, orgBase, action, defaultQu
   }
 
   return (
-    <section id="near-you" aria-labelledby={ids.title} className="scroll-mt-32 space-y-4 rounded-2xl bg-paper p-5 text-ink shadow-[0_8px_30px_rgb(0_0_0/.18)]" data-testid="near-you">
-      <h2 id={ids.title} className="font-heading text-2xl">{w.title}</h2>
+    <section id="near-you" aria-labelledby={ids.title} className="scroll-mt-32 space-y-4 text-ink" data-testid="near-you">
+      <h2 id={ids.title} className="text-3xl sm:text-4xl">{w.title}</h2>
       <form action={action} method="get" onSubmit={onSubmit} className="space-y-2">
         <label htmlFor={ids.input} className="block text-lg font-semibold">{w.label}</label>
         <div className="flex gap-3">
@@ -65,7 +65,7 @@ export function MoneyNearYou({ data: givenData, lang, orgBase, action, defaultQu
             id={ids.input} name="near" type="text" inputMode="text" autoComplete="postal-code" value={query} spellCheck={false}
             placeholder={w.placeholder} aria-describedby={ids.hint} maxLength={MAX_QUERY}
             onChange={(e) => setQuery(e.target.value.slice(0, MAX_QUERY))}
-            className="min-h-12 min-w-0 flex-1 rounded-xl bg-white px-4 text-lg shadow-[0_1px_2px_rgb(28_36_32/.10),0_2px_8px_rgb(28_36_32/.08)] placeholder:text-quiet focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            className="min-h-12 min-w-0 flex-1 rounded-none bg-white px-3 text-lg shadow-[inset_0_-3px_0_var(--color-ink)] placeholder:text-quiet focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus"
             data-testid="near-input"
           />
           <button type="submit" className="min-h-12 rounded-xl bg-money px-5 text-lg font-semibold text-paper hover:bg-money-dark focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus">
@@ -178,7 +178,7 @@ function MiniMap({ county }: { county: string | null }) {
         <path key={s.slug} d={s.d} fill={s.slug === slug ? "#0B5A3A" : "#D3DDD3"} stroke="#EEF3EC" strokeWidth={1} />
       ))}
       {countyMap.counties.filter((s) => s.slug === slug).map((s) => (
-        <path key={`on-${s.slug}`} d={s.d} fill="none" stroke="#B45309" strokeWidth={4} />
+        <path key={`on-${s.slug}`} d={s.d} fill="none" stroke="#B3261E" strokeWidth={4} />
       ))}
     </svg>
   );

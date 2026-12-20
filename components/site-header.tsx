@@ -7,23 +7,18 @@ interface NavItem { label: string; href: string }
 // Pages that have a Spanish version. Everything else stays English when you switch.
 const HAS_SPANISH = [/^\/$/, /^\/org\/[^/]+$/, /^\/claim$/, /^\/method$/, /^\/insights$/, /^\/check$/, /^\/research$/];
 
+// Max 4 links + language (DESIGN-GUIDE). Map, How it decides and Claim help are in the footer.
 const NAV_EN: NavItem[] = [
   { label: "Find a group", href: "/#find" },
-  { label: "Map", href: "/places" },
   { label: "Where money gets lost", href: "/insights" },
   { label: "Is this offer fair?", href: "/check" },
-  { label: "How it decides", href: "/how" },
   { label: "Method", href: "/method" },
-  { label: "Claim help", href: "/claim" },
 ];
 const NAV_ES: NavItem[] = [
   { label: "Buscar un grupo", href: "/es#find" },
-  { label: "Mapa", href: "/places" },
   { label: "Dónde se pierde", href: "/es/insights" },
   { label: "¿Es justa esta oferta?", href: "/es/check" },
-  { label: "Cómo decide", href: "/how" },
   { label: "Método", href: "/es/method" },
-  { label: "Ayuda para reclamar", href: "/es/claim" },
 ];
 
 /** The other-language address for this page (Spanish home when a page has no Spanish version). */
@@ -32,7 +27,7 @@ export function switchHref(pathname: string): string {
   return HAS_SPANISH.some((re) => re.test(pathname)) ? `/es${pathname === "/" ? "" : pathname}` : "/es";
 }
 
-const LINK = "inline-flex min-h-12 shrink-0 items-center rounded-lg px-3 text-[15px] font-semibold text-ink hover:bg-field focus-visible:outline-3 focus-visible:outline-offset-[-3px] focus-visible:outline-focus xl:text-base";
+const LINK = "inline-flex min-h-12 shrink-0 items-center px-3 text-base font-semibold text-paper/90 transition-colors hover:text-white hover:shadow-[inset_0_-3px_0_rgb(255_255_255/.5)] focus-visible:outline-3 focus-visible:outline-offset-[-3px] focus-visible:outline-white xl:text-[17px]";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -40,15 +35,15 @@ export function SiteHeader() {
   const nav = es ? NAV_ES : NAV_EN;
   const isHere = (href: string) => href === pathname;
   return (
-    <header className="print:hidden md:sticky top-0 z-30 bg-paper/95 shadow-[0_1px_0_rgb(28_36_32/.04),0_6px_18px_-12px_rgb(28_36_32/.25)] backdrop-blur supports-[backdrop-filter]:bg-paper/85">
+    <header className="print:hidden md:sticky top-0 z-30 bg-money-dark text-paper">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 px-4 md:px-8 lg:flex-nowrap">
         <Link
           href={es ? "/es" : "/"}
-          className="mr-auto inline-flex min-h-12 items-center rounded font-heading text-[26px] font-semibold tracking-tight text-money focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus lg:mr-4"
+          className="mr-auto inline-flex min-h-14 items-center rounded font-heading text-[28px] font-bold uppercase tracking-[0.06em] text-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white lg:mr-6"
         >
           Owed
         </Link>
-        <a href={switchHref(pathname)} lang={es ? "en" : "es"} hrefLang={es ? "en" : "es"} className={`${LINK} text-money lg:order-last lg:ml-auto`}>
+        <a href={switchHref(pathname)} lang={es ? "en" : "es"} hrefLang={es ? "en" : "es"} className={`${LINK} !text-white underline decoration-2 underline-offset-4 lg:order-last lg:ml-auto`}>
           {es ? "English" : "Español"}
         </a>
         {/* Phones and tablets: the links wrap onto two rows (no hidden sideways scroll); the header is not sticky there,
@@ -57,7 +52,7 @@ export function SiteHeader() {
           <ul className="flex flex-wrap gap-x-1 lg:w-max lg:flex-nowrap">
             {nav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} aria-current={isHere(item.href) ? "page" : undefined} className={`${LINK} aria-[current=page]:bg-green-tint aria-[current=page]:text-green-ink`}>
+                <Link href={item.href} aria-current={isHere(item.href) ? "page" : undefined} className={`${LINK} aria-[current=page]:text-white aria-[current=page]:shadow-[inset_0_-3px_0_white]`}>
                   {item.label}
                 </Link>
               </li>

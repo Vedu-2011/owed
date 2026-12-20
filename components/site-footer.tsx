@@ -47,6 +47,11 @@ export function SiteFooter({ fileDate, irsDate, sample }: FooterProps) {
             <a className={A} href={IRS_FILE}>{es ? "Lista de organizaciones exentas del IRS" : "IRS list of tax-exempt groups"}</a>
             {irs ? (es ? `, archivo del ${irs}.` : `, file of ${irs}.`) : "."}
           </p>
+          <nav aria-label={es ? "Más páginas" : "More pages"} className="flex flex-wrap gap-x-5 pt-2">
+            <a className={A} href="/places">{es ? "Mapa" : "Map"}</a>
+            <a className={A} href="/how">{es ? "Cómo decide" : "How it decides"}</a>
+            <a className={A} href={es ? "/es/claim" : "/claim"}>{es ? "Ayuda para reclamar" : "Claim help"}</a>
+          </nav>
           <p>
             <a className={A} href={es ? "/es/research" : "/research"} data-testid="footer-research">
               {es ? "Para investigadores: datos, método y descargas" : "For researchers: data, method and downloads"}

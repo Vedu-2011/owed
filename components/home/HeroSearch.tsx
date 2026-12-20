@@ -26,9 +26,11 @@ interface HeroSearchProps {
   label: string;
   placeholder: string;
   button: string;
+  /** Printed on the check's payee line, for looks only (the real label is `label`). */
+  payTo?: string;
 }
 
-export function HeroSearch({ rows: givenRows, defaultQuery, lang, orgBase, action, label, placeholder, button }: HeroSearchProps) {
+export function HeroSearch({ rows: givenRows, defaultQuery, lang, orgBase, action, label, placeholder, button, payTo }: HeroSearchProps) {
   const router = useRouter();
   // Rows come from the server only for a ?q= link; otherwise they load from /api/home-data after the page shows.
   const rows = useHomeData(givenRows, hasRows, pickRows);
@@ -79,31 +81,34 @@ export function HeroSearch({ rows: givenRows, defaultQuery, lang, orgBase, actio
   return (
     <div className="space-y-3">
       <form action={action} method="get" role="search" onSubmit={onSubmit} className="space-y-2" data-ready={ready && rows.length > 0 ? "true" : undefined}>
-        <label htmlFor={ids.input} className="block text-lg font-semibold text-paper">{label}</label>
-        <div className="flex flex-col gap-3 sm:flex-row">
+        <label htmlFor={ids.input} className="block text-xl font-bold text-ink sm:text-2xl">{label}</label>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
+          {payTo ? (
+            <span aria-hidden="true" className="hidden w-24 shrink-0 pb-2 font-mono text-[12px] uppercase leading-tight tracking-[0.12em] text-quiet md:block">{payTo}</span>
+          ) : null}
           <input
             ref={inputRef} id={ids.input} name="q" type="search" value={query} autoComplete="off" spellCheck={false}
             placeholder={placeholder} aria-describedby={ids.hint} aria-controls={shown.length ? ids.list : undefined}
             onChange={(e) => { setQuery(e.target.value.slice(0, 100)); setTyped(true); }}
             onKeyDown={onInputKey}
-            className="min-h-14 flex-1 rounded-xl bg-white px-4 text-lg text-ink shadow-[0_2px_10px_rgb(0_0_0/.15)] placeholder:text-quiet focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-paper"
+            className="min-h-14 min-w-0 flex-1 rounded-none bg-white/80 px-3 text-xl text-ink shadow-[inset_0_-3px_0_var(--color-ink)] transition-shadow placeholder:text-quiet hover:bg-white focus-visible:bg-white focus-visible:shadow-[inset_0_-3px_0_var(--color-money)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus"
           />
           <button
             type="submit"
-            className="min-h-14 rounded-xl bg-paper px-7 text-lg font-semibold text-money hover:bg-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-paper"
+            className="min-h-14 rounded-md bg-money px-8 text-xl font-bold text-paper transition-[background-color,transform] hover:bg-money-dark active:translate-y-px focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus"
           >
             {button}
           </button>
         </div>
-        <p id={ids.hint} className="text-[15px] text-paper/85">{h.findHint}</p>
+        <p id={ids.hint} className={`text-base text-quiet ${payTo ? "md:pl-[7.5rem]" : ""}`}>{h.findHint}</p>
       </form>
 
       <p aria-live="polite" className="sr-only">{typed && query.trim() && rows.length > 0 ? (found.length ? h.resultsCount(found.length) : h.noResults(query.trim())) : ""}</p>
 
-      {query.trim() && rows.length === 0 ? <p className="text-[15px] text-paper/85" data-testid="search-loading">{h.findLoading}</p> : null}
+      {query.trim() && rows.length === 0 ? <p className="text-base text-quiet" data-testid="search-loading">{h.findLoading}</p> : null}
 
       {query.trim() && rows.length > 0 ? (
-        <div className="rounded-2xl bg-white p-2 text-ink shadow-[0_8px_30px_rgb(0_0_0/.18)]" data-testid="search-results">
+        <div className="rounded-md bg-white p-2 text-ink shadow-[0_12px_36px_-8px_rgb(6_61_39/.35)]" data-testid="search-results">
           {found.length > 0 ? (
             <>
               <p className="px-3 pt-2 pb-1 text-[15px] text-quiet">{h.resultsCount(found.length)}</p>

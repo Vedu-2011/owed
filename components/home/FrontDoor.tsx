@@ -4,14 +4,13 @@ import { ArrowRight } from "lucide-react";
 import type { FrontDoorStrings } from "@/lib/ui/front-door-strings";
 
 const LINK = "font-semibold text-money underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus";
-const HERO_LINK = "font-semibold text-paper underline underline-offset-4 hover:no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-paper";
 
-/** One short line inside the hero, so the safety story is on the first screen. */
+/** The red rubber stamp on the hero check: the one safety line everyone must see. */
 export function HeroSafetyLine({ f, checkHref }: { f: FrontDoorStrings; checkHref: string }) {
   return (
-    <p className="max-w-xl rounded-xl bg-money-dark px-4 py-3 text-lg text-paper" data-testid="hero-safety">
-      <span className="font-semibold">{f.heroLine}</span>{" "}
-      <a href={checkHref} className={`inline-flex min-h-11 items-center ${HERO_LINK}`}>{f.heroLink}</a>
+    <p className="stamp w-fit max-w-sm rounded-sm px-4 py-3 text-lg leading-snug" data-testid="hero-safety">
+      <span className="block font-bold uppercase tracking-[0.04em]">{f.heroLine}</span>
+      <a href={checkHref} className="inline-flex min-h-11 items-center font-semibold text-stamp underline decoration-2 underline-offset-4 hover:no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus">{f.heroLink}</a>
     </p>
   );
 }

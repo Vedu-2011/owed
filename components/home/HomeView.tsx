@@ -2,6 +2,8 @@
 import { Suspense } from "react";
 import { HeroSafetyLine, SafetyBand, StartHere } from "@/components/home/FrontDoor";
 import { HeroSearch } from "@/components/home/HeroSearch";
+import { CheckStub, HeroCheck } from "@/components/home/HeroCheck";
+import { CHECK_STRINGS, micrLine } from "@/lib/ui/check-strings";
 import { HomeMap, type MapCounty } from "@/components/home/HomeMap";
 import { MoneyNearYou } from "@/components/home/MoneyNearYou";
 import { RandomFind } from "@/components/home/RandomFind";
@@ -37,13 +39,14 @@ const SMALL_PICKS = 6;
 const SMALL_FIRST = 3;
 // The loading shell of "Money near you" sends no rows; its form falls back to a normal ?near= request.
 const NO_NEAR_DATA: NearData = { rows: [], towns: [], counties: [] };
-const HERO_LINK = "inline-flex min-h-12 items-center text-lg font-semibold text-paper underline underline-offset-4 hover:no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-paper";
+const STUB_LINK = "inline-flex min-h-12 items-center text-lg font-semibold text-money underline decoration-2 underline-offset-4 hover:no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus";
 const LINK = "font-semibold text-money underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus";
 
 export function HomeView({ searchParams, lang }: { searchParams: SearchParams; lang: Lang }) {
   const t = UI_STRINGS[lang];
   const h = HOME_STRINGS[lang];
   const f = FRONT_DOOR[lang];
+  const c = CHECK_STRINGS[lang];
   const index = readIndex();
   const results = readAllOrgs();
   const facts = homeFacts(results);
@@ -72,73 +75,88 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
   const placeSlugs = places.map((p) => p.slug);
   const nearProps = { lang, orgBase: t.orgBase, action: t.home, placeSlugs };
   const searchProps = {
-    lang, orgBase: t.orgBase, action: t.home, label: h.findTitle, placeholder: t.searchPlaceholder, button: t.searchButton,
+    lang, orgBase: t.orgBase, action: t.home, label: h.findTitle, placeholder: t.searchPlaceholder, button: t.searchButton, payTo: c.payTo,
   };
 
   return (
     <div lang={lang} className="-mt-6">
-      <section id="find" aria-labelledby="hero-title" className="bleed bg-money pt-8 pb-12 text-paper sm:pt-12 sm:pb-16">
-        <div className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:items-start">
-          <div className="space-y-5">
-            <SampleNote lang={lang} />
-            <h1 id="hero-title" data-testid="headline" className="space-y-2">
-              <span className="block font-heading text-6xl leading-none tracking-tight sm:text-7xl xl:text-8xl">
+      <section id="find" aria-labelledby="hero-title" className="bleed bg-money pt-6 pb-12 sm:pt-12 sm:pb-16">
+        <div className="reveal mx-auto max-w-5xl">
+          <HeroCheck
+            c={c}
+            fileDate={fileDate}
+            micr={micrLine(index.fileDate, facts.headline.orgCount, facts.headline.dollars)}
+            note={<SampleNote lang={lang} />}
+            headline={
+              <h1 id="hero-title" data-testid="headline" className="grid gap-3 lg:grid-cols-[auto_1fr] lg:items-end lg:gap-10">
                 {/* No count-up: a paused video frame or a screenshot must always show the real total. */}
-                <span className="tabular-nums">{formatDollars(facts.headline.dollars)}</span>
-              </span>{" "}
-              <span className="block max-w-xl text-2xl font-semibold leading-snug sm:text-3xl">
-                {h.heroLead(facts.headline.orgCount.toLocaleString("en-US"))}
-              </span>
-            </h1>
-            <p>
-              <a href={f.cards[0].href} data-testid="hero-check-button" className="inline-flex min-h-14 items-center rounded-xl bg-paper px-7 text-lg font-semibold text-money-dark hover:bg-green-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-paper">
-                {f.cards[0].title}
-              </a>
-            </p>
-            <HeroSafetyLine f={f} checkHref={f.cards[0].href} />
-            {kindWords.length > 0 || half !== null ? (
-              <p className="max-w-xl text-xl text-paper" data-testid="hero-kinds">
-                {kindWords.length > 0 ? h.heroKinds(kindWords, otherKinds) : null} {half !== null ? <span data-testid="half-line">{h.halfBelow(formatDollars(half))}</span> : null}
-              </p>
-            ) : null}
-            <p className="text-lg text-paper/85">
-              {DATA_SOURCE === "sample" ? h.heroSub.practice(fileDate) : h.heroSub.live(fileDate)} {t.headlineWords}
-            </p>
-            <div className="space-y-1 text-base text-paper/85" data-testid="headline-lines">
-              {biggestStandsOut(share) && (
-                <p data-testid="biggest-up-top">
-                  {h.biggestUpTop(formatDollars(share.biggest.dollars), String(share.biggest.percent), formatDollars(share.withoutBiggest.dollars), h.kindGroups(share.withoutBiggest.orgCount))}
+                <span className="block w-fit bg-white/85 px-3 py-1 font-mono text-[2.75rem] font-semibold leading-none tracking-[-0.04em] text-money shadow-[inset_0_0_0_2px_var(--color-ink)] sm:px-5 sm:py-3 sm:text-7xl xl:text-[7rem]">
+                  <span className="tabular-nums">{formatDollars(facts.headline.dollars)}</span>
+                </span>{" "}
+                <span className="block max-w-md text-2xl font-semibold leading-tight text-ink sm:text-3xl lg:pb-2">
+                  {h.heroLead(facts.headline.orgCount.toLocaleString("en-US"))}
+                </span>
+              </h1>
+            }
+            search={
+              <Suspense fallback={<HeroSearch rows={[]} defaultQuery="" {...searchProps} />}>
+                {searchParams.then((sp) => {
+                  // Only a ?q= link gets the rows in the HTML (so it works without JavaScript); others fetch them once.
+                  const q = firstString(sp.q);
+                  return <HeroSearch rows={q.trim() ? groupRows(results) : []} defaultQuery={q} {...searchProps} />;
+                })}
+              </Suspense>
+            }
+            stamp={<HeroSafetyLine f={f} checkHref={f.cards[0].href} />}
+          />
+          <CheckStub title={c.stubTitle}>
+            <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-start">
+              <div className="space-y-4">
+                {kindWords.length > 0 || half !== null ? (
+                  <p className="text-xl" data-testid="hero-kinds">
+                    {kindWords.length > 0 ? h.heroKinds(kindWords, otherKinds) : null} {half !== null ? <span data-testid="half-line">{h.halfBelow(formatDollars(half))}</span> : null}
+                  </p>
+                ) : null}
+                <p className="text-lg">
+                  {DATA_SOURCE === "sample" ? h.heroSub.practice(fileDate) : h.heroSub.live(fileDate)} {t.headlineWords}
                 </p>
-              )}
-              {started.dollars > 0 && <p data-testid="claim-started-line">{h.claimStartedLine(formatDollars(started.dollars), formatDollars(facts.headline.dollars - started.dollars))}</p>}
-              {lines.likely && <p data-testid="likely-line">{lines.likely}</p>}
-              {lines.cantTell && <p data-testid="cant-tell-line">{lines.cantTell}</p>}
+                <div className="space-y-1 text-base text-quiet" data-testid="headline-lines">
+                  {biggestStandsOut(share) && (
+                    <p data-testid="biggest-up-top">
+                      {h.biggestUpTop(formatDollars(share.biggest.dollars), String(share.biggest.percent), formatDollars(share.withoutBiggest.dollars), h.kindGroups(share.withoutBiggest.orgCount))}
+                    </p>
+                  )}
+                  {started.dollars > 0 && <p data-testid="claim-started-line">{h.claimStartedLine(formatDollars(started.dollars), formatDollars(facts.headline.dollars - started.dollars))}</p>}
+                  {lines.likely && <p data-testid="likely-line">{lines.likely}</p>}
+                  {lines.cantTell && <p data-testid="cant-tell-line">{lines.cantTell}</p>}
+                </div>
+              </div>
+              <div className="space-y-6">
+                {stats?.scale ? <ScaleLine scale={stats.scale} lang={lang} /> : null}
+                <nav aria-label={h.helpLabel} className="flex flex-wrap gap-x-6 gap-y-1" data-testid="help-links">
+                  <a href={c.methodHref} className={STUB_LINK} data-testid="how-i-got-this">{c.howIGotThis}</a>
+                  <a href={f.cards[0].href} data-testid="hero-check-button" className={STUB_LINK}>{f.cards[0].title}</a>
+                  <a href="#start-here" className={STUB_LINK}>{f.cards[2].title}</a>
+                  <a href="#near-you" className={STUB_LINK}>{h.helpNear}</a>
+                  {firstSmall.length > 0 ? <a href="#small-first" className={STUB_LINK}>{h.helpTell}</a> : null}
+                  <a href="/ok" lang="en" className={STUB_LINK} data-testid="ok-link">{lang === "es" ? "También: Oklahoma" : "Also: Oklahoma"}</a>
+                </nav>
+              </div>
             </div>
-            {stats?.scale ? <ScaleLine scale={stats.scale} lang={lang} /> : null}
-            <nav aria-label={h.helpLabel} className="flex flex-wrap gap-x-6 gap-y-1" data-testid="help-links">
-              <a href="#start-here" className={HERO_LINK}>{f.cards[2].title}</a>
-              <a href="#near-you" className={HERO_LINK}>{h.helpNear}</a>
-              {firstSmall.length > 0 ? <a href="#small-first" className={HERO_LINK}>{h.helpTell}</a> : null}
-              <a href="/ok" lang="en" className={HERO_LINK} data-testid="ok-link">{lang === "es" ? "También: Oklahoma" : "Also: Oklahoma"}</a>
-            </nav>
-          </div>
-          <div className="min-w-0 space-y-8">
-            <Suspense fallback={<HeroSearch rows={[]} defaultQuery="" {...searchProps} />}>
-              {searchParams.then((sp) => {
-                // Only a ?q= link gets the rows in the HTML (so it works without JavaScript); others fetch them once.
-                const q = firstString(sp.q);
-                return <HeroSearch rows={q.trim() ? groupRows(results) : []} defaultQuery={q} {...searchProps} />;
-              })}
-            </Suspense>
-            <Suspense fallback={<MoneyNearYou {...nearProps} data={NO_NEAR_DATA} defaultQuery="" />}>
-              {searchParams.then((sp) => {
-                const q = firstString(sp.near);
-                return <MoneyNearYou {...nearProps} data={q.trim() ? nearData(results, places) : NO_NEAR_DATA} defaultQuery={q} />;
-              })}
-            </Suspense>
-          </div>
+          </CheckStub>
         </div>
       </section>
+
+      <div className="bleed bg-paper py-12">
+        <div className="mx-auto max-w-3xl">
+          <Suspense fallback={<MoneyNearYou {...nearProps} data={NO_NEAR_DATA} defaultQuery="" />}>
+            {searchParams.then((sp) => {
+              const q = firstString(sp.near);
+              return <MoneyNearYou {...nearProps} data={q.trim() ? nearData(results, places) : NO_NEAR_DATA} defaultQuery={q} />;
+            })}
+          </Suspense>
+        </div>
+      </div>
 
       <div className="bleed bg-amber-tint/60 py-14">
         <SafetyBand
