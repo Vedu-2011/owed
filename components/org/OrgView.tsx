@@ -71,7 +71,7 @@ export function OrgView({ ein, lang, state = "ca" }: { ein: string; lang: Lang; 
           {t.back}
         </Link>
         <SampleNote lang={lang} />
-        <div className="grid gap-8 lg:grid-cols-[1.25fr_1fr] lg:items-start">
+        <div className="reveal grid gap-8 lg:grid-cols-[1.25fr_1fr] lg:items-start">
           <div className="space-y-4">
             <p className="flex flex-wrap items-center gap-3 text-base">
               {bestTier ? (

@@ -242,7 +242,7 @@ export function MethodPage({
   const t = withPipelineFacts(textIn, pipeline, lang === "es" ? "es" : "en");
   return (
     <div lang={lang} className="flex flex-col gap-10 font-sans text-[17px] leading-relaxed text-ink xl:text-[19px]">
-      <header className="flex flex-col gap-4">
+      <header className="reveal flex flex-col gap-4">
         <a href={t.switchLink.href} lang={lang === "es" ? "en" : "es"} hrefLang={lang === "es" ? "en" : "es"} className={LINK}>{t.switchLink.label}</a>
         <h1 className="text-[2.5rem] leading-[1.02] sm:text-6xl xl:text-7xl">{t.h1}</h1>
         <p className="max-w-prose text-lg xl:text-xl">{t.intro}</p>
