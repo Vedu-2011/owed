@@ -69,7 +69,10 @@ for (const lang of ["en", "es"] as const) {
       await expect(line).toBeVisible();
       const ein = href!.split("/org/")[1];
       const pre = lang === "es" ? "/es" : "";
-      await expect(line.locator("a")).toHaveAttribute("href", new RegExp(`^${pre}/check\\?amount=[\\d.]+&org=${ein}$`));
+      // The line holds two links on purpose (commit 8298c28): the checker, then the claim kit.
+      await expect(line.locator("a")).toHaveCount(2);
+      await expect(line.locator("a").first()).toHaveAttribute("href", new RegExp(`^${pre}/check\\?amount=[\\d.]+&org=${ein}$`));
+      await expect(line.getByTestId("savings-kit-link")).toHaveAttribute("href", `${pre}/check/packet?org=${ein}`);
       await expect(page.getByTestId("packet-link")).toHaveAttribute("href", `${pre}/check/packet?org=${ein}`);
       await noSidewaysAndAxe(page);
       if (SHOT_DIR) await page.getByTestId("org-totals").locator("..").screenshot({ path: `${SHOT_DIR}/${lang}-org-savings-${width}.png` });

@@ -35,7 +35,7 @@ for (const L of LANGS) {
       await basics(page, width);
 
       // SavingsLine link opens /check for this group.
-      const link = page.getByTestId("savings-line").getByRole("link");
+      const link = page.getByTestId("savings-line").getByRole("link").first(); // the line has two links: checker, then claim kit
       await link.focus();
       await focusIsVisible(page);
       await page.keyboard.press("Enter");
