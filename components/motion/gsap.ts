@@ -33,7 +33,9 @@ export function prefersReducedMotion(): boolean {
  */
 export function revealLines(el: HTMLElement, opts: { delay?: number; stagger?: number; duration?: number } = {}) {
   const { gsap: g, SplitText: ST } = loadGsap();
-  const split = ST.create(el, { type: "lines,words", mask: "lines", linesClass: "split-line" });
+  const split = ST.create(el, { type: "lines,words", mask: "lines", linesClass: "split-line",
+    // "auto" puts aria-label on the host; axe flags that on a plain span. The words stay real text, so "none" is safe.
+    aria: "none" });
   el.style.visibility = "visible";
   if (!split.lines.length) return null;
   return g.from(split.lines, {

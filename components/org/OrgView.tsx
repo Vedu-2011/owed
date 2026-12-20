@@ -71,8 +71,9 @@ export function OrgView({ ein, lang, state = "ca" }: { ein: string; lang: Lang; 
           {t.back}
         </Link>
         <SampleNote lang={lang} />
-        <div className="reveal grid gap-8 lg:grid-cols-[1.25fr_1fr] lg:items-start">
-          <div className="space-y-4">
+        <div className="grid gap-8 lg:grid-cols-[1.25fr_1fr] lg:items-start">
+          {/* Only the name column staggers in; the money and the buttons stay still so they read at once. */}
+          <div className="reveal space-y-4">
             <p className="flex flex-wrap items-center gap-3 text-base">
               {bestTier ? (
                 <span className={`inline-flex items-center gap-1.5 rounded-sm px-3 py-1 font-semibold ${TIER_STYLE[bestTier].badge}`} data-testid="tier-chip">
