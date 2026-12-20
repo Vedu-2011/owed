@@ -81,3 +81,21 @@ Known leftovers (not fixed, on purpose):
   are real instructions, so they stay; they are now plain register rows, not icon cards.
 - Inner pages I did not restyle one by one (insights, check, checkup, explore, research, claim, places) pick up the new
   fonts, colors, radius and shadow removal through tokens only.
+
+---
+
+# Round 2: Vedhanth's house style (job ui2/020, Dec 19–20 2026)
+Read with `~/Hackathons/_coord/design/VEDHANTH-TASTE.md`. Round 1 (the check) stays the artifact; round 2 adds the
+juanmora.co feel on top: huge display type, motion, edge glow, a floating capsule nav and one 3D check. Inspiration only:
+no code, images, fonts or words from that site.
+
+## Packages added (step 1)
+| Package | Version | License (read from the installed package, Dec 19 2026) |
+|---|---|---|
+| gsap (incl. ScrollTrigger, SplitText, CustomEase) | 3.15.1 | GreenSock "Standard 'no charge' license" (https://gsap.com/standard-license). The npm README says: "GSAP is now 100% FREE including ALL of the bonus plugins like SplitText … even for commercial use" (thanks to Webflow). No Club key or private registry needed. |
+| lenis | 1.3.32 | MIT |
+| three | 0.187.0 | MIT |
+| @react-three/fiber | 9.8.2 | MIT |
+| @react-three/drei | 10.7.9 | MIT |
+| @types/three (dev) | 0.187.0 | MIT |
+Credit all five in the Devpost "built with" list.
