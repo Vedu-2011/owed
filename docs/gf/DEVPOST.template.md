@@ -39,7 +39,7 @@ Owed
 **The big number is a floor, and a match can be wrong.**  "Up to {{feeCeiling}} in fees" is a ceiling that assumes every group paid a finder the full 10%; it is not money anyone saved. A public GitHub project from Nov 16, 2026 also tries this match, so Owed is not the first. **For learning and checking only. Not financial or legal advice.** Only California (Oklahoma is a separate page). Spanish pages not read by a native speaker.
 
 ## Disclosure
-**Pre-existing work:** Owed from BUILD 4 ALL (Dec 5–12, 2026), https://devpost.com/software/owed-j7934s. **New for this event:** everything in "Built for this competition" above, from the git history after Dec 17, 5:30 PM PT (docs/gf/DISCLOSURE.md).
+**Pre-existing work:** Owed from BUILD 4 ALL (Dec 5–12, 2026): https://devpost.com/software/owed-j7934s. **New for this event:** everything in "Built for this competition" above, from the git history after Dec 17, 5:30 PM PT (docs/gf/DISCLOSURE.md).
 **AI help:** Claude Code (Anthropic) wrote the code from my plans; blind Claude reviewers (not a person) labeled pairs; the voiceover is AI (macOS text-to-speech). The site makes no AI call. **I made myself:** the idea, the rules, the safety wording.
 **Third party:** public State and IRS files; Next.js, React, Tailwind, shadcn/ui, DuckDB, Vitest, Playwright, Vercel, Upstash Redis.
 

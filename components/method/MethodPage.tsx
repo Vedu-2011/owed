@@ -1,5 +1,6 @@
 import { whySameNumbers } from "@/lib/ui/pipeline";
 import Link from "next/link";
+import { AwardLine } from "@/components/award-line";
 import { confirmedAccuracy, type BenchResults, type FreshResults, type StreetFoldResults } from "./bench";
 import { METHOD_EN, type MethodStrings } from "./content";
 import type { Credits } from "./credits";
@@ -282,6 +283,7 @@ export function MethodPage({
       <header className="flex flex-col gap-4">
         <a href={t.switchLink.href} lang={lang === "es" ? "en" : "es"} hrefLang={lang === "es" ? "en" : "es"} className={LINK}>{t.switchLink.label}</a>
         <h1 className="text-[30px] font-semibold leading-tight sm:text-4xl xl:text-5xl">{t.h1}</h1>
+        <AwardLine lang={lang === "es" ? "es" : "en"} />
         <ShortVersion lang={lang === "es" ? "es" : "en"} />
         <p className="max-w-prose text-lg xl:text-xl">{t.intro}</p>
       </header>
