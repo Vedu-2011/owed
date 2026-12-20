@@ -5,6 +5,8 @@ commissions, insurance payouts. Most of these groups are small, and nobody tells
 unclaimed-property file, matches it to every California nonprofit on the IRS list with rules a person can read, and shows
 each group what the State is holding, with the proof, in plain English and Spanish. Claiming is free on the State's site.
 
+**Winner: Best Education & Social Impact, BUILD 4 ALL (December 2026)** · [Devpost](https://devpost.com/software/owed-j7934s)
+
 **Live site:** https://owed-ashen.vercel.app · **Research data:** https://owed-ashen.vercel.app/research
 
 > Owed is not the State. Claiming is free on the State Controller's site. Never pay anyone to claim.
