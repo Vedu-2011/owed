@@ -265,13 +265,8 @@
   @keyframes owed-fade { from { opacity: 0; transform: translateY(24px) scale(0.96); } to { opacity: 1; transform: none; } }
 }
 
-/* One staggered reveal on the home first screen. Off when motion is reduced. */
+/* Inner pages (org, method) have no load-in motion on purpose: people come there to read a number and act. */
 @media (prefers-reduced-motion: no-preference) {
-  .reveal > * { animation: owed-rise 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-  .reveal > :nth-child(2) { animation-delay: 90ms; }
-  .reveal > :nth-child(3) { animation-delay: 180ms; }
-  .reveal > :nth-child(4) { animation-delay: 270ms; }
-  .reveal > :nth-child(5) { animation-delay: 360ms; }
   @keyframes owed-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 }
 
