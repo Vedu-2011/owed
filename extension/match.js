@@ -58,8 +58,11 @@
     for (var j = 0; j < nameCells.length; j++) {
       var hits = index.byName[normalizeName(nameCells[j])];
       if (!hits) continue;
-      if (hits.length === 1) return { kind: "match", via: "name", ein: hits[0], group: index.data.groups[hits[0]] };
-      return { kind: "several", count: hits.length, eins: hits };
+      if (hits.length > 1) return { kind: "several", count: hits.length, eins: hits };
+      // One group has this name. Two different groups can still share a name across the state, so the city must agree too.
+      var city = normalizeName(index.data.groups[hits[0]].c);
+      if (city && normalizeName(rowText).indexOf(city) < 0) continue;
+      return { kind: "match", via: "name", ein: hits[0], group: index.data.groups[hits[0]] };
     }
     return { kind: "none" };
   }
@@ -102,6 +105,7 @@
       fee: "A finder may charge at most 10% in California, and claiming yourself is free. Never pay up front.",
       free: "Claim for free at the State Controller",
       brand: "Owed",
+      groupTotal: "Total for this group across all its properties:",
     },
     es: {
       headline: function (amt) { return "El Contralor del Estado tiene " + amt + " esperando a este grupo"; },
@@ -123,6 +127,7 @@
       fee: "En California un buscador puede cobrar como máximo el 10 %, y reclamar usted mismo es gratis. Nunca pague por adelantado.",
       free: "Reclame gratis en el Contralor del Estado",
       brand: "Owed",
+      groupTotal: "Total del grupo en todas sus propiedades:",
     },
   };
 

@@ -105,10 +105,11 @@
   function badge(result, isSco) {
     var s = shadowHost("owed-badge");
     s.host.setAttribute(MARK, "badge");
-    var box = el("div", { "class": "card", "style": "margin:6px 0;padding:10px 14px;box-shadow:0 1px 8px rgba(28,36,32,.12)" });
+    var box = el("div", { "role": "group", "aria-label": "Owed", "class": "card", "style": "margin:6px 0;padding:10px 14px;box-shadow:0 1px 8px rgba(28,36,32,.12)" });
     box.appendChild(el("div", { "class": "brand" }, result.kind === "match" ? T.badge(M.money(result.group.d, LANG)) : T.several));
     if (result.kind === "match") {
-      box.appendChild(el("p", { "class": "quiet" }, T.facts(result.group.p, result.group)));
+      // Per property when the row's property ID matched; otherwise the whole group's total, said plainly.
+      box.appendChild(el("p", { "class": "quiet" }, (result.via === "property" ? "" : T.groupTotal + " ") + T.facts(result.group.p, result.group)));
       var row = el("div", { "class": "row", "style": "margin-top:6px" });
       row.appendChild(link(M.kitUrl(LANG, result.ein), T.kit));
       if (isSco) row.appendChild(link(M.CLAIM_FREE, T.free, "alt"));

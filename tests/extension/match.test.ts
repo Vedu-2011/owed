@@ -60,7 +60,8 @@ describe("matching", () => {
   it("matches a row by property ID first, then by name, and ignores a stranger", () => {
     const g = DATA.groups["043091431"];
     expect(M.lookupRow(INDEX, ["whatever"], `x ${g.ids[0]} y`).via).toBe("property");
-    expect(M.lookupRow(INDEX, [g.n], "no ids").via).toBe("name");
+    expect(M.lookupRow(INDEX, [g.n], `no ids ${g.c}`).via).toBe("name");
+    expect(M.lookupRow(INDEX, [g.n], "no ids, other city").kind).toBe("none");
     expect(M.lookupRow(INDEX, ["Quiet Harbor Example Club"], "1000000001").kind).toBe("none");
   });
   it("never guesses when two groups share a name", () => {
