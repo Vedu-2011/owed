@@ -6,6 +6,8 @@ export interface CheckStrings {
   fund: string;
   date: string;
   payTo: string;
+  /** Written on the payee line of the 3D check. */
+  payee: string;
   stubTitle: string;
   howIGotThis: string;
   methodHref: string;
@@ -17,6 +19,7 @@ export const CHECK_STRINGS: Record<Lang, CheckStrings> = {
     fund: "Unclaimed property",
     date: "File of",
     payTo: "Pay to the order of",
+    payee: "Your PTA, food bank or church",
     stubTitle: "What this check counts",
     howIGotThis: "How I got this",
     methodHref: "/method",
@@ -26,6 +29,7 @@ export const CHECK_STRINGS: Record<Lang, CheckStrings> = {
     fund: "Propiedad no reclamada",
     date: "Archivo del",
     payTo: "Páguese a la orden de",
+    payee: "Su PTA, banco de comida o iglesia",
     stubTitle: "Qué cuenta este cheque",
     howIGotThis: "Cómo lo calculé",
     methodHref: "/es/method",

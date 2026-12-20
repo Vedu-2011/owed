@@ -91,11 +91,11 @@ export function HeroSearch({ rows: givenRows, defaultQuery, lang, orgBase, actio
             placeholder={placeholder} aria-describedby={ids.hint} aria-controls={shown.length ? ids.list : undefined}
             onChange={(e) => { setQuery(e.target.value.slice(0, 100)); setTyped(true); }}
             onKeyDown={onInputKey}
-            className="min-h-14 min-w-0 flex-1 rounded-none bg-white/80 px-3 text-xl text-ink shadow-[inset_0_-3px_0_var(--color-ink)] transition-shadow placeholder:text-quiet hover:bg-white focus-visible:bg-white focus-visible:shadow-[inset_0_-3px_0_var(--color-money)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            className="min-h-16 min-w-0 flex-1 rounded-none bg-white/85 px-4 text-xl text-ink sm:min-h-[4.5rem] sm:text-2xl shadow-[inset_0_-3px_0_var(--color-ink)] transition-shadow placeholder:text-quiet hover:bg-white focus-visible:bg-white focus-visible:shadow-[inset_0_-3px_0_var(--color-money)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus"
           />
           <button
             type="submit"
-            className="min-h-14 rounded-md bg-money px-8 text-xl font-bold text-paper transition-[background-color,transform] hover:bg-money-dark active:translate-y-px focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            data-magnetic className="min-h-16 rounded-md bg-money px-10 text-xl font-bold text-paper shadow-[0_14px_30px_-12px_rgb(6_61_39/.6)] transition-[background-color,transform] duration-150 hover:bg-money-dark active:scale-[0.97] sm:min-h-[4.5rem] sm:text-2xl focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus"
           >
             {button}
           </button>

@@ -27,7 +27,10 @@ export function switchHref(pathname: string): string {
   return HAS_SPANISH.some((re) => re.test(pathname)) ? `/es${pathname === "/" ? "" : pathname}` : "/es";
 }
 
-const LINK = "inline-flex min-h-12 shrink-0 items-center px-3 text-base font-semibold text-paper/90 transition-colors hover:text-white hover:shadow-[inset_0_-3px_0_rgb(255_255_255/.5)] focus-visible:outline-3 focus-visible:outline-offset-[-3px] focus-visible:outline-white xl:text-[17px]";
+// A floating capsule (VEDHANTH-TASTE rule 5): logo chip + 4 links, language as its own chip. Wide screens: fixed at the
+// top. Phones and tablets: it sits at the top of the page and scrolls away, so two rows never cover anything.
+const LINK = "inline-flex min-h-11 shrink-0 items-center rounded-md px-3 text-[15px] font-semibold text-paper/90 transition-colors duration-150 hover:bg-white/10 hover:text-white focus-visible:outline-3 focus-visible:outline-offset-[-3px] focus-visible:outline-white xl:text-base";
+const CHIP = "min-h-11 items-center rounded-lg focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -35,30 +38,38 @@ export function SiteHeader() {
   const nav = es ? NAV_ES : NAV_EN;
   const isHere = (href: string) => href === pathname;
   return (
-    <header className="print:hidden md:sticky top-0 z-30 bg-money-dark text-paper">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 px-4 md:px-8 lg:flex-nowrap">
-        <Link
-          href={es ? "/es" : "/"}
-          className="mr-auto inline-flex min-h-14 items-center rounded font-heading text-[28px] font-bold uppercase tracking-[0.06em] text-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white lg:mr-6"
+    <header className="print:hidden relative z-40 px-3 pt-3 lg:fixed lg:inset-x-0 lg:top-0 lg:px-6 lg:pt-5 lg:pointer-events-none">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 lg:flex-nowrap lg:justify-center">
+        <div className="flex w-full flex-wrap items-center gap-1 rounded-xl bg-money-dark p-1.5 text-paper shadow-[0_18px_40px_-18px_rgb(6_61_39/.7)] lg:pointer-events-auto lg:w-auto lg:flex-nowrap">
+          <Link
+            href={es ? "/es" : "/"}
+            className={`${CHIP} mr-auto inline-flex bg-paper px-3.5 font-heading text-xl font-bold uppercase tracking-[0.08em] text-money lg:mr-1`}
+          >
+            Owed
+          </Link>
+          <a href={switchHref(pathname)} lang={es ? "en" : "es"} hrefLang={es ? "en" : "es"} className={`${LINK} underline decoration-2 underline-offset-4 !text-white lg:hidden`}>
+            {es ? "English" : "Español"}
+          </a>
+          <nav aria-label={es ? "Principal" : "Main"} className="w-full lg:w-auto">
+            <ul className="flex flex-wrap gap-x-0.5 lg:flex-nowrap">
+              {nav.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} aria-current={isHere(item.href) ? "page" : undefined} className={`${LINK} aria-[current=page]:bg-white/15 aria-[current=page]:text-white`}>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+        <a
+          href={switchHref(pathname)}
+          lang={es ? "en" : "es"}
+          hrefLang={es ? "en" : "es"}
+          className={`${CHIP} hidden bg-paper px-4 text-[15px] font-semibold text-money shadow-[0_12px_30px_-14px_rgb(6_61_39/.6)] transition-colors duration-150 hover:bg-white lg:pointer-events-auto lg:absolute lg:top-5 lg:right-6 lg:inline-flex xl:right-10`}
         >
-          Owed
-        </Link>
-        <a href={switchHref(pathname)} lang={es ? "en" : "es"} hrefLang={es ? "en" : "es"} className={`${LINK} !text-white underline decoration-2 underline-offset-4 lg:order-last lg:ml-auto`}>
           {es ? "English" : "Español"}
         </a>
-        {/* Phones and tablets: the links wrap onto two rows (no hidden sideways scroll); the header is not sticky there,
-            so two rows never cover the page. Wide screens: one row, sticky. */}
-        <nav aria-label={es ? "Principal" : "Main"} className="-mx-3 w-[calc(100%+1.5rem)] pb-1 lg:mx-0 lg:w-auto lg:p-0">
-          <ul className="flex flex-wrap gap-x-1 lg:w-max lg:flex-nowrap">
-            {nav.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} aria-current={isHere(item.href) ? "page" : undefined} className={`${LINK} aria-[current=page]:text-white aria-[current=page]:shadow-[inset_0_-3px_0_white]`}>
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
       </div>
     </header>
   );

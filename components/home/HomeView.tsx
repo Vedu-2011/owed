@@ -73,6 +73,7 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
   const places = readPlaces().places;
   const countyHrefs = new Set(places.filter((p) => p.kind === "county").map((p) => p.slug));
   const placeSlugs = places.map((p) => p.slug);
+  const micr = micrLine(index.fileDate, facts.headline.orgCount, facts.headline.dollars);
   const nearProps = { lang, orgBase: t.orgBase, action: t.home, placeSlugs };
   const searchProps = {
     lang, orgBase: t.orgBase, action: t.home, label: h.findTitle, placeholder: t.searchPlaceholder, button: t.searchButton, payTo: c.payTo,
@@ -80,35 +81,27 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
 
   return (
     <div lang={lang} className="-mt-6">
-      <section id="find" aria-labelledby="hero-title" className="bleed bg-money pt-6 pb-12 sm:pt-12 sm:pb-16">
-        <div className="reveal mx-auto max-w-5xl">
-          <HeroCheck
-            c={c}
-            fileDate={fileDate}
-            micr={micrLine(index.fileDate, facts.headline.orgCount, facts.headline.dollars)}
-            note={<SampleNote lang={lang} />}
-            headline={
-              <h1 id="hero-title" data-testid="headline" className="grid gap-3 lg:grid-cols-[auto_1fr] lg:items-end lg:gap-10">
-                {/* No count-up: a paused video frame or a screenshot must always show the real total. */}
-                <span className="block w-fit bg-white/85 px-3 py-1 font-mono text-[2.75rem] font-semibold leading-none tracking-[-0.04em] text-money shadow-[inset_0_0_0_2px_var(--color-ink)] sm:px-5 sm:py-3 sm:text-7xl xl:text-[7rem]">
-                  <span className="tabular-nums">{formatDollars(facts.headline.dollars)}</span>
-                </span>{" "}
-                <span className="block max-w-md text-2xl font-semibold leading-tight text-ink sm:text-3xl lg:pb-2">
-                  {h.heroLead(facts.headline.orgCount.toLocaleString("en-US"))}
-                </span>
-              </h1>
-            }
-            search={
-              <Suspense fallback={<HeroSearch rows={[]} defaultQuery="" {...searchProps} />}>
-                {searchParams.then((sp) => {
-                  // Only a ?q= link gets the rows in the HTML (so it works without JavaScript); others fetch them once.
-                  const q = firstString(sp.q);
-                  return <HeroSearch rows={q.trim() ? groupRows(results) : []} defaultQuery={q} {...searchProps} />;
-                })}
-              </Suspense>
-            }
-            stamp={<HeroSafetyLine f={f} checkHref={f.cards[0].href} />}
-          />
+      <section id="find" aria-labelledby="hero-title" className="full-bleed lg:-mt-22">
+        <HeroCheck
+          c={c}
+          fileDate={fileDate}
+          micr={micr}
+          amount={formatDollars(facts.headline.dollars)}
+          lead={h.heroLead(facts.headline.orgCount.toLocaleString("en-US"))}
+          face={{ issuer: c.issuer, payTo: c.payTo, payee: c.payee, amount: formatDollars(facts.headline.dollars), micr }}
+          note={<SampleNote lang={lang} />}
+          search={
+            <Suspense fallback={<HeroSearch rows={[]} defaultQuery="" {...searchProps} />}>
+              {searchParams.then((sp) => {
+                // Only a ?q= link gets the rows in the HTML (so it works without JavaScript); others fetch them once.
+                const q = firstString(sp.q);
+                return <HeroSearch rows={q.trim() ? groupRows(results) : []} defaultQuery={q} {...searchProps} />;
+              })}
+            </Suspense>
+          }
+          stamp={<HeroSafetyLine f={f} checkHref={f.cards[0].href} />}
+        />
+        <div>
           <CheckStub title={c.stubTitle}>
             <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-start">
               <div className="space-y-4">
