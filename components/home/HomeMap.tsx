@@ -88,7 +88,7 @@ export function HomeMap({ counties, top, legend, lang }: HomeMapProps) {
                   <p className="text-xl font-semibold">{shown.name}</p>
                   <p className="text-base text-quiet">{shown.orgCount > 0 ? h.mapGroups(shown.orgCount) : h.mapNone}</p>
                 </div>
-                <p className="font-heading text-3xl tabular-nums text-money">{formatDollars(shown.dollars)}</p>
+                <p className="font-mono text-3xl tabular-nums text-money">{formatDollars(shown.dollars)}</p>
               </div>
               {shown.href ? (
                 <Link href={shown.href} className="inline-flex min-h-12 items-center font-semibold text-money underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-focus">
@@ -112,7 +112,7 @@ export function HomeMap({ counties, top, legend, lang }: HomeMapProps) {
                   <span className="block font-semibold">{c.name}</span>
                   <span className="block text-base text-quiet">{h.mapGroups(c.orgCount)}</span>
                 </span>
-                <span className="font-heading text-xl tabular-nums text-money">{formatDollars(c.dollars)}</span>
+                <span className="font-mono text-xl tabular-nums text-money">{formatDollars(c.dollars)}</span>
               </>
             );
             const show = () => setPicked(c.slug);

@@ -206,7 +206,7 @@ export function LabelTool({ labelKey, phoneUrls = [] }: LabelToolProps) {
           aria-valuenow={answered}
           className="h-3 overflow-hidden rounded-full bg-slate-200"
         >
-          <div className="h-full rounded-full bg-[#0E5A3A] transition-[width]" style={{ width: `${(answered / Math.max(pairs.length, 1)) * 100}%` }} />
+          <div className="h-full rounded-full bg-money transition-[width]" style={{ width: `${(answered / Math.max(pairs.length, 1)) * 100}%` }} />
         </div>
       )}
 
@@ -251,7 +251,7 @@ export function LabelTool({ labelKey, phoneUrls = [] }: LabelToolProps) {
                 aria-disabled={busy}
                 onClick={() => answer(choice.answer)}
                 aria-keyshortcuts={choice.key}
-                className={`min-h-16 rounded-2xl px-4 py-4 text-xl font-bold shadow-sm transition-colors focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-[#B45309] aria-disabled:opacity-60 ${choice.tone}`}
+                className={`min-h-16 rounded-2xl px-4 py-4 text-xl font-bold shadow-sm transition-colors focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-focus aria-disabled:opacity-60 ${choice.tone}`}
               >
                 {choice.text} <span className="ml-1 text-lg font-semibold">({choice.key})</span>
               </button>
@@ -274,7 +274,7 @@ export function LabelTool({ labelKey, phoneUrls = [] }: LabelToolProps) {
             onClick={undo}
             aria-disabled={busy || !last}
             aria-keyshortcuts="U Backspace"
-            className="rounded-xl bg-white px-5 py-3 text-lg font-semibold text-slate-800 shadow-sm hover:bg-[#F1EEE6] focus-visible:outline-4 focus-visible:outline-[#B45309] aria-disabled:opacity-50"
+            className="rounded-xl bg-white px-5 py-3 text-lg font-semibold text-slate-800 shadow-sm hover:bg-field focus-visible:outline-4 focus-visible:outline-focus aria-disabled:opacity-50"
           >
             Undo (U)
           </button>
@@ -286,7 +286,7 @@ export function LabelTool({ labelKey, phoneUrls = [] }: LabelToolProps) {
         {status}
       </p>
 
-      <div className="space-y-2 text-[15px] text-[#55605A]">
+      <div className="space-y-2 text-[15px] text-quiet">
         <p>Keys: 1 = same · 2 = different · 3 = can&apos;t tell · U = undo. Each answer is saved right away; close any time and you&apos;ll pick up where you stopped.</p>
         {phoneUrls.length > 0 && (
           <p data-testid="phone-links">

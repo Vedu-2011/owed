@@ -18,7 +18,7 @@ export default function PlacesPage() {
         <SampleNote />
         <h1 className="text-3xl font-bold leading-tight sm:text-5xl">Where is the money?</h1>
         <p className="max-w-prose text-lg">
-          Confirmed matches add up to <strong className="tabular-nums text-[#0E5A3A]">{formatDollars(total)}</strong> across
+          Confirmed matches add up to <strong className="tabular-nums text-money">{formatDollars(total)}</strong> across
           California counties, from the State Controller&apos;s file dated {formatDate(fileDate)}. Darker counties hold more.
         </p>
         {leftOut.groups > 0 ? (
@@ -32,7 +32,7 @@ export default function PlacesPage() {
       <section aria-labelledby="map-title" className="space-y-4 rounded-2xl bg-white p-5 shadow-sm sm:p-6">
         <h2 id="map-title" className="text-2xl font-bold">Map of California counties</h2>
         <CountyMap counties={counties} />
-        <p className="text-base text-[#55605A]">The map is for looking. The table below has the same numbers, with links.</p>
+        <p className="text-base text-quiet">The map is for looking. The table below has the same numbers, with links.</p>
       </section>
       <section aria-labelledby="counties-title" className="space-y-4">
         <h2 id="counties-title" className="text-2xl font-bold">Counties, biggest first</h2>

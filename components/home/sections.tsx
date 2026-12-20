@@ -34,7 +34,7 @@ export function ScaleStrip({ stats, h, sco, irs }: { stats: SiteStats; h: HomeSt
         {items.filter(([, n]) => n !== null).map(([key, n, label]) => (
           <div key={key} className="flex flex-col-reverse gap-1" data-testid={`scale-${key}`}>
             <dt className="text-base leading-snug text-quiet">{label}</dt>
-            <dd className="font-heading text-3xl tabular-nums sm:text-5xl">{(n ?? 0).toLocaleString("en-US")}</dd>
+            <dd className="font-mono text-3xl tabular-nums sm:text-5xl">{(n ?? 0).toLocaleString("en-US")}</dd>
           </div>
         ))}
       </dl>
@@ -72,7 +72,7 @@ export function KindBars({ kinds, h }: { kinds: readonly KindTotal[]; h: HomeStr
           <div className="flex flex-wrap items-baseline justify-between gap-x-4">
             <span className="flex items-center gap-2 text-lg font-semibold"><KindIcon group={k.group} />{h.kinds[k.group]}</span>
             <span className="text-lg">
-              <span className="font-heading text-2xl tabular-nums text-money">{formatDollars(k.dollars)}</span>
+              <span className="font-mono text-2xl tabular-nums text-money">{formatDollars(k.dollars)}</span>
               <span className="text-quiet">, {h.kindGroups(k.orgCount)}</span>
             </span>
           </div>

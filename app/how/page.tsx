@@ -19,7 +19,7 @@ export default function HowPage() {
           </p>
         </header>
         <HowMatcher />
-        <div className="space-y-2 text-[15px] text-[#55605A]">
+        <div className="space-y-2 text-[15px] text-quiet">
           <p>
             The computer is careful on purpose. It only says “Confirmed” when the tidied names match exactly AND the ZIP code
             matches. Only Confirmed money counts in Owed&apos;s total.

@@ -38,7 +38,7 @@ function Bars({ rows, total, t, lang, testId }: { rows: BarRow[]; total: number;
           <div className="flex flex-wrap items-baseline justify-between gap-x-4">
             <span className="text-lg font-semibold">{r.label}</span>
             <span className="text-lg">
-              <span className="font-heading text-2xl tabular-nums text-money">{formatDollars(r.cash)}</span>
+              <span className="font-mono text-2xl tabular-nums text-money">{formatDollars(r.cash)}</span>
               <span className="text-quiet">, {t.ofTotal(pct(r.cash, total, lang))}</span>
             </span>
           </div>

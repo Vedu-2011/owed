@@ -51,7 +51,7 @@ export function RandomFind({ pool, orgBase, lang }: RandomFindProps) {
           <p className="text-xl font-semibold leading-snug sm:text-2xl" lang="en">{card.name}</p>
           <p className="text-base text-quiet">{h.findWhat(card.type, card.holder)}</p>
         </div>
-        <p className="font-heading text-4xl tabular-nums text-money sm:text-right sm:text-5xl">{formatDollars(card.amount)}</p>
+        <p className="font-mono text-4xl tabular-nums text-money sm:text-right sm:text-5xl">{formatDollars(card.amount)}</p>
         <div className="space-y-2 rounded-xl bg-green-tint p-4 sm:col-span-2">
           <p className="font-semibold text-green-ink">{h.findWhy}</p>
           <ul className="space-y-1 text-base text-green-ink">

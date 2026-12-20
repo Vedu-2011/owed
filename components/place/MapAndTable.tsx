@@ -16,7 +16,7 @@ export function CountyMap({ counties }: { counties: readonly Place[] }) {
           return place ? <Link key={c.slug} href={`/place/${c.slug}`} tabIndex={-1}>{shape}</Link> : <g key={c.slug}>{shape}</g>;
         })}
       </svg>
-      <figcaption className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-base text-[#55605A]">
+      <figcaption className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-base text-quiet">
         <span>Less</span>
         {SHADE_FILLS.map((fill, i) => (
           <span key={fill} className="inline-flex items-center gap-1.5">
@@ -37,7 +37,7 @@ export function PlaceTable({ places, caption, nameHeading = "Place" }: { places:
       <table className="w-full text-left text-lg">
         <caption className="px-5 pt-5 text-left text-xl font-semibold">{caption}</caption>
         <thead>
-          <tr className="bg-[#F1EEE6] text-base">
+          <tr className="bg-field text-base">
             <th scope="col" className="px-5 py-3">{nameHeading}</th>
             <th scope="col" className="px-5 py-3 text-right">Confirmed matches</th>
             <th scope="col" className="px-5 py-3 text-right">Groups</th>
@@ -45,9 +45,9 @@ export function PlaceTable({ places, caption, nameHeading = "Place" }: { places:
         </thead>
         <tbody>
           {biggestFirst(places).map((p, i) => (
-            <tr key={p.slug} className={i % 2 ? "bg-[#FBF8F2]" : ""}>
+            <tr key={p.slug} className={i % 2 ? "bg-paper" : ""}>
               <th scope="row" className="px-5 py-3 font-semibold">
-                <Link href={`/place/${p.slug}`} className="inline-flex min-h-11 items-center text-[#0E5A3A] underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#B45309]">{p.name}</Link>
+                <Link href={`/place/${p.slug}`} className="inline-flex min-h-11 items-center text-money underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus">{p.name}</Link>
               </th>
               <td className="px-5 py-3 text-right font-semibold tabular-nums">{formatDollars(p.confirmedDollars)}</td>
               <td className="px-5 py-3 text-right tabular-nums">{p.confirmedOrgCount}</td>

@@ -56,7 +56,7 @@ function TopList({ rows, byRecords, lang, orgBase }: { rows: readonly GroupRow[]
             href={`${orgBase}/${g.ein}`}
             className={`group grid grid-cols-[2rem_1fr] gap-x-3 gap-y-2 rounded-xl bg-white p-4 hover:bg-green-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus sm:grid-cols-[2.5rem_1fr_auto] sm:items-center ${SOFT}`}
           >
-            <span className="font-heading text-2xl tabular-nums text-quiet">{i + 1}</span>
+            <span className="font-mono text-2xl tabular-nums text-quiet">{i + 1}</span>
             <span className="min-w-0 space-y-1">
               <span className="block text-lg font-semibold leading-snug" lang="en">{g.name}</span>
               <span className="flex flex-wrap items-center gap-x-2 text-base text-quiet">
@@ -69,7 +69,7 @@ function TopList({ rows, byRecords, lang, orgBase }: { rows: readonly GroupRow[]
               </span>
             </span>
             <span className="col-start-2 flex items-baseline justify-between gap-4 sm:col-start-3 sm:flex-col sm:items-end">
-              <span className="font-heading text-2xl tabular-nums text-money sm:text-3xl">{formatDollars(g.dollars)}</span>
+              <span className="font-mono text-2xl tabular-nums text-money sm:text-3xl">{formatDollars(g.dollars)}</span>
               <span className="text-base font-semibold text-money underline underline-offset-4 group-hover:no-underline">{h.seeProof}</span>
             </span>
           </Link>

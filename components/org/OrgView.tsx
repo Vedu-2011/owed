@@ -91,7 +91,7 @@ export function OrgView({ ein, lang, state = "ca" }: { ein: string; lang: Lang; 
               {sure > 0 ? (
                 <>
                   <p className="text-lg">{DATA_SOURCE === "sample" ? t.held.practice : t.held.live}</p>
-                  <p className="font-heading text-5xl leading-none tabular-nums text-money sm:text-6xl">{formatDollars(sure, { cents: true })}</p>
+                  <p className="font-mono text-5xl leading-none tabular-nums text-money sm:text-6xl">{formatDollars(sure, { cents: true })}</p>
                   <p className="text-lg">{t.held.tail}</p>
                   {started > 0 ? <p className="text-base font-semibold text-amber-ink" data-testid="org-claim-started">{o.claimStarted(formatDollars(started, { cents: true }))}</p> : null}
                 </>
@@ -196,7 +196,7 @@ function PropertyCard({ match, property, t, lang, extra, firstExtra, sameWhyAs }
       data-testid="property-card" tabIndex={firstExtra ? -1 : undefined} data-first-extra={firstExtra || undefined}
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <p className="font-heading text-3xl tabular-nums">
+        <p className="font-mono text-3xl tabular-nums">
           {property.amount === null ? t.noAmount : formatDollars(property.amount, { cents: true })}
         </p>
         <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[15px] font-semibold ${style.badge}`}><span aria-hidden>{style.icon}</span>{tier.label}</span>

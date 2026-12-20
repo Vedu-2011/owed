@@ -8,7 +8,7 @@ import type { Lang } from "@/lib/ui/strings";
 
 export const CARD_SIZE = { width: 1200, height: 630 };
 
-const C = { paper: "#FBF8F2", ink: "#1C2420", quiet: "#55605A", money: "#0E5A3A", green: "#DDEFE4", amber: "#FBEFD3", amberInk: "#6B4200", gray: "#ECEAE4", grayInk: "#45484A" };
+const C = { paper: "#EEF3EC", ink: "#0F1E17", quiet: "#46574E", money: "#0B5A3A", green: "#D6E7D9", amber: "#F6ECCB", amberInk: "#5E3B00", gray: "#E1E6E0", grayInk: "#3E4641" };
 const CHIP: Record<CardTone, { bg: string; fg: string }> = {
   green: { bg: C.green, fg: C.money }, amber: { bg: C.amber, fg: C.amberInk }, gray: { bg: C.gray, fg: C.grayInk },
 };

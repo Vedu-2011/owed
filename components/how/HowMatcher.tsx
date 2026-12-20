@@ -7,9 +7,9 @@ import { type HowRecord, type HowTier, MAX_NAME_LENGTH, TIER_WORDS, type TidySid
 
 // Tier chips from docs/design/PLAN.md: the word + a shape, never color alone.
 const TIER_STYLE: Record<HowTier, { chip: string; icon: string }> = {
-  confirmed: { chip: "bg-[#DDEFE4] text-[#0B4A30]", icon: "✓" },
-  likely: { chip: "bg-[#FBEFD3] text-[#6B4200]", icon: "≈" },
-  cant_tell: { chip: "bg-[#ECEAE4] text-[#45484A]", icon: "?" },
+  confirmed: { chip: "bg-green-tint text-green-ink", icon: "✓" },
+  likely: { chip: "bg-amber-tint text-amber-ink", icon: "≈" },
+  cant_tell: { chip: "bg-gray-tint text-gray-ink", icon: "?" },
 };
 
 const percent = (value: number) => `${Math.round(value * 100)}%`;
@@ -38,7 +38,7 @@ function RecordBox({ title, hint, value, onChange }: RecordBoxProps) {
         maxLength={MAX_LENGTH[key]}
         spellCheck={false}
         inputMode={key === "zip" ? "numeric" : "text"}
-        className="mt-1 min-h-12 w-full rounded-xl bg-[#F1EEE6] px-3 py-3 text-lg text-[#1C2420] focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[#1C2420]"
+        className="mt-1 min-h-12 w-full rounded-xl bg-field px-3 py-3 text-lg text-ink focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-ink"
       />
     </div>
   );
@@ -60,7 +60,7 @@ function Step({ n, title, children }: { n: number; title: string; children: Reac
   return (
     <li className="rounded-2xl bg-white p-4 shadow-sm sm:p-5">
       <h3 className="flex items-center gap-3 text-lg font-bold text-slate-900">
-        <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#DDEFE4] text-[#0B4A30]">
+        <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-full bg-green-tint text-green-ink">
           {n}
         </span>
         <span>
@@ -74,7 +74,7 @@ function Step({ n, title, children }: { n: number; title: string; children: Reac
 }
 
 function Chip({ word, tone }: { word: string; tone: "shared" | "only" }) {
-  const style = tone === "shared" ? "bg-[#DDEFE4] text-[#0B4A30]" : "bg-[#ECEAE4] text-[#45484A]";
+  const style = tone === "shared" ? "bg-green-tint text-green-ink" : "bg-gray-tint text-gray-ink";
   return <span className={`inline-block rounded-full px-3 py-1 font-mono text-sm ${style}`}>{word}</span>;
 }
 
@@ -82,7 +82,7 @@ function TidyRow({ side, label }: { side: TidySide; label: string }) {
   return (
     <p>
       <span className="font-semibold">{label}:</span> “{side.original || "(empty)"}” →{" "}
-      <span className="rounded bg-[#F1EEE6] px-2 py-0.5 font-mono">{side.tidied || "(empty)"}</span>
+      <span className="rounded bg-field px-2 py-0.5 font-mono">{side.tidied || "(empty)"}</span>
     </p>
   );
 }
@@ -146,7 +146,7 @@ export function HowMatcher() {
                 setLeft(example.left);
                 setRight(example.right);
               }}
-              className="min-h-12 rounded-full bg-white px-4 py-2 font-semibold text-[#0E5A3A] shadow-sm hover:bg-[#F1EEE6] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#B45309]"
+              className="min-h-12 rounded-full bg-white px-4 py-2 font-semibold text-money shadow-sm hover:bg-field focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus"
             >
               Example: {example.label}
             </button>
@@ -226,7 +226,7 @@ export function HowMatcher() {
               </>
             )}
             <div className="relative h-4 rounded-full bg-slate-200" aria-hidden="true">
-              <div className="h-full rounded-full bg-[#0E5A3A]" style={{ width: `${shown.nameScore}%` }} />
+              <div className="h-full rounded-full bg-money" style={{ width: `${shown.nameScore}%` }} />
               <div className="absolute inset-y-[-4px] left-[80%] w-1 rounded bg-slate-900" />
             </div>
             <p className="text-sm text-slate-700">The black line is 80: a name needs at least 80 to be “Likely”.</p>

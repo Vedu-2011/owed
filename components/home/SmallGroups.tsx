@@ -36,7 +36,7 @@ export function SmallGroups({ buckets, picks, h, orgBase }: SmallGroupsProps) {
                     {h.bucketLabel(b.low === 0 ? null : formatDollars(b.low), b.high === null ? null : formatDollars(b.high))}
                   </span>
                   <span className="text-lg">
-                    <span className="font-heading text-2xl tabular-nums text-money">{h.kindGroups(b.orgCount)}</span>
+                    <span className="font-mono text-2xl tabular-nums text-money">{h.kindGroups(b.orgCount)}</span>
                     <span className="text-quiet">, {h.bucketDollars(formatDollars(b.dollars))}</span>
                   </span>
                 </div>
@@ -60,7 +60,7 @@ export function SmallGroups({ buckets, picks, h, orgBase }: SmallGroupsProps) {
                     href={`${orgBase}/${g.ein}`}
                     className={`group flex h-full flex-col gap-2 rounded-xl bg-paper p-4 hover:bg-green-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus ${SOFT}`}
                   >
-                    <span className="font-heading text-3xl tabular-nums text-money">{formatDollars(g.dollars)}</span>
+                    <span className="font-mono text-3xl tabular-nums text-money">{formatDollars(g.dollars)}</span>
                     <span className="text-lg font-semibold leading-snug" lang="en">{g.name}</span>
                     <span className="flex flex-wrap items-center gap-x-2 text-base text-quiet">
                       <KindIcon group={kindGroupOf(g.kind)} />

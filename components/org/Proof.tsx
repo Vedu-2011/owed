@@ -80,7 +80,7 @@ export function RelatedGroups({ rows, town, lang, orgBase }: { rows: readonly Gr
                 </span>
                 <span className="shrink-0 text-right">
                   {g.dollars > 0
-                    ? <span className="font-heading text-xl tabular-nums text-money">{formatDollars(g.dollars)}</span>
+                    ? <span className="font-mono text-xl tabular-nums text-money">{formatDollars(g.dollars)}</span>
                     : <span className="text-base text-quiet">{h.noConfirmedYet}</span>}
                 </span>
               </Link>

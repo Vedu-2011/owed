@@ -68,7 +68,7 @@ export function shadeStep(dollars: number, max: number): 0 | 1 | 2 | 3 | 4 {
   return (ratio > 0.75 ? 4 : ratio > 0.5 ? 3 : ratio > 0.25 ? 2 : 1) as 1 | 2 | 3 | 4;
 }
 
-export const SHADE_FILLS = ["#ECEAE4", "#DDEFE4", "#A9D6BC", "#4FA074", "#0E5A3A"] as const;
+export const SHADE_FILLS = ["#E1E6E0", "#D6E7D9", "#9FCDB0", "#3F9467", "#0B5A3A"] as const;
 
 const NoCountyIndexSchema = z.object({
   orgs: z.array(z.object({ county: z.string().nullable(), totalConfirmed: z.number().nonnegative().finite().optional() })),

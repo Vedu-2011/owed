@@ -107,7 +107,7 @@ function NearBody({ result, w, orgBase, hrefFor }: { result: NearResult; w: Near
           <p className="text-xl font-semibold" data-testid="near-title">{title}</p>
           {result.here.length > 0 ? (
             <p className="text-lg" data-testid="near-sum">
-              {sum.orgCount > 0 ? <span className="font-heading text-2xl tabular-nums text-money">{w.sum(formatDollars(sum.dollars), w.groups(sum.orgCount))}</span> : w.noneConfirmedHere}
+              {sum.orgCount > 0 ? <span className="font-mono text-2xl tabular-nums text-money">{w.sum(formatDollars(sum.dollars), w.groups(sum.orgCount))}</span> : w.noneConfirmedHere}
             </p>
           ) : null}
           {result.county ? <p className="text-base text-quiet" data-testid="near-county">{w.onMap(result.county)}</p> : null}
@@ -163,7 +163,7 @@ function Amount({ r, w }: { r: NearRow; w: NearStrings }) {
   const sure = Math.round(r.confirmed * 100) > 0;
   return (
     <span className="text-right">
-      <span className={`block font-heading text-lg tabular-nums ${sure ? "text-money" : "text-amber-ink"}`}>{formatDollars(sure ? r.confirmed : r.likely)}</span>
+      <span className={`block font-mono text-lg tabular-nums ${sure ? "text-money" : "text-amber-ink"}`}>{formatDollars(sure ? r.confirmed : r.likely)}</span>
       <span className={`block text-[15px] ${sure ? "text-quiet" : "text-amber-ink"}`}>{sure ? w.confirmed : w.likely}</span>
     </span>
   );
@@ -175,7 +175,7 @@ function MiniMap({ county }: { county: string | null }) {
   return (
     <svg viewBox={countyMap.viewBox} className="h-auto w-24 sm:w-28" aria-hidden="true" data-testid="near-map" data-county={slug ?? ""}>
       {countyMap.counties.map((s) => (
-        <path key={s.slug} d={s.d} fill={s.slug === slug ? "#0E5A3A" : "#E4E0D6"} stroke="#FBF8F2" strokeWidth={1} />
+        <path key={s.slug} d={s.d} fill={s.slug === slug ? "#0B5A3A" : "#D3DDD3"} stroke="#EEF3EC" strokeWidth={1} />
       ))}
       {countyMap.counties.filter((s) => s.slug === slug).map((s) => (
         <path key={`on-${s.slug}`} d={s.d} fill="none" stroke="#B45309" strokeWidth={4} />

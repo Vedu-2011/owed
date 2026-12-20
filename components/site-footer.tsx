@@ -12,7 +12,7 @@ const IRS_FILE = "https://www.irs.gov/charities-non-profits/exempt-organizations
 
 interface FooterProps { fileDate: string; irsDate: string | null; sample: boolean }
 
-const A = "inline-flex min-h-11 items-center rounded underline underline-offset-4 hover:text-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#F5B060]";
+const A = "inline-flex min-h-11 items-center rounded underline underline-offset-4 hover:text-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-paper";
 
 export function SiteFooter({ fileDate, irsDate, sample }: FooterProps) {
   const es = usePathname().startsWith("/es");

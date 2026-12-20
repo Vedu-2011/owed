@@ -21,7 +21,7 @@ export function SmallFirst({ picks, under, h, orgBase }: SmallFirstProps) {
       <ul className="grid gap-4 md:grid-cols-3" data-testid="small-first-picks">
         {picks.map((g) => (
           <li key={g.ein} className={`flex flex-col gap-2 rounded-xl bg-white p-5 ${SOFT}`} data-testid="small-first-card" data-dollars={g.dollars}>
-            <span className="font-heading text-4xl tabular-nums text-money">{formatDollars(g.dollars)}</span>
+            <span className="font-mono text-4xl tabular-nums text-money">{formatDollars(g.dollars)}</span>
             <span className="text-lg font-semibold leading-snug" lang="en">{g.name}</span>
             <span className="flex flex-wrap items-center gap-x-2 text-base text-quiet">
               <KindIcon group={kindGroupOf(g.kind)} />

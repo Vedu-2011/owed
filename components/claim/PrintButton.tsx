@@ -1,7 +1,7 @@
 "use client";
 // Prints the /claim page as a one-page checklist a treasurer can bring to a board meeting.
 // The site header, footer and this button hide themselves when printing (Tailwind's print: variant).
-const FOCUS = "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#B45309]";
+const FOCUS = "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus";
 
 export function PrintButton({ label, hint }: { label: string; hint: string }) {
   return (
@@ -9,11 +9,11 @@ export function PrintButton({ label, hint }: { label: string; hint: string }) {
       <button
         type="button"
         onClick={() => window.print()}
-        className={`flex min-h-12 w-full items-center justify-center rounded-xl bg-[#DDEFE4] px-6 py-3 text-lg font-semibold text-[#0B4A30] hover:bg-[#CBE6D5] sm:w-auto sm:self-start ${FOCUS}`}
+        className={`flex min-h-12 w-full items-center justify-center rounded-xl bg-green-tint px-6 py-3 text-lg font-semibold text-green-ink hover:bg-field sm:w-auto sm:self-start ${FOCUS}`}
       >
         {label}
       </button>
-      <p className="text-base text-[#55605A]">{hint}</p>
+      <p className="text-base text-quiet">{hint}</p>
     </div>
   );
 }

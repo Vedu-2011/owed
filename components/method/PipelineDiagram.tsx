@@ -3,10 +3,10 @@
 // Text is drawn line by line (the strings keep every line short), so nothing wraps differently on different machines.
 import type { PipelineStrings, Stage, StageKey } from "./pipeline-strings";
 
-const INK = "#1C2420";
-const MUTED = "#55605A";
-const GREEN = "#0E5A3A";
-const PAPER = "#FBF8F2";
+const INK = "#0F1E17";
+const MUTED = "#46574E";
+const GREEN = "#0B5A3A";
+const PAPER = "#EEF3EC";
 const TONE: Partial<Record<StageKey, { fill: string; ink: string; muted: string }>> = {
   confirmed: { fill: "#DDEFE4", ink: "#0B4A30", muted: "#0B4A30" },
   likely: { fill: "#FBEFD3", ink: "#6B4200", muted: "#6B4200" },

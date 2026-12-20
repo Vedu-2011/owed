@@ -7,24 +7,28 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-heading: var(--font-source-serif), Georgia, "Times New Roman", serif;
-  --color-paper: #FBF8F2;
-  --color-ink: #1C2420;
-  --color-quiet: #55605A;
-  --color-money: #0E5A3A;
-  --color-money-dark: #0A4A30;
-  --color-green-tint: #DDEFE4;
-  --color-green-ink: #0B4A30;
-  --color-amber-tint: #FBEFD3;
-  --color-amber-ink: #6B4200;
-  --color-gray-tint: #ECEAE4;
-  --color-gray-ink: #45484A;
-  --color-rose-tint: #FBE4E1;
-  --color-rose-ink: #7A1F1F;
-  --color-field: #F1EEE6;
-  --color-focus: #B45309;
+  /* Owed: the uncashed check. Palette + jobs in docs/DESIGN-DIRECTION.md. */
+  --font-sans: var(--font-plex-condensed), "Arial Narrow", ui-sans-serif, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-heading: var(--font-plex-condensed), "Arial Narrow", ui-sans-serif, sans-serif;
+  --color-paper: #EEF3EC;
+  --color-ink: #0F1E17;
+  --color-quiet: #46574E;
+  --color-money: #0B5A3A;
+  --color-money-dark: #063D27;
+  --color-stamp: #B3261E;
+  --color-green-tint: #D6E7D9;
+  --color-green-ink: #08452C;
+  --color-amber-tint: #F6ECCB;
+  --color-amber-ink: #5E3B00;
+  --color-gray-tint: #E1E6E0;
+  --color-gray-ink: #3E4641;
+  --color-rose-tint: #F8E0DC;
+  --color-rose-ink: #8A1C15;
+  --color-field: #E2EADF;
+  --color-focus: #B3261E;
+  --text-display: clamp(3rem, 9vw, 7rem);
+  --text-display--line-height: 0.95;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -87,7 +91,7 @@
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
+  --radius: 0.25rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);
@@ -144,7 +148,9 @@
   @media (min-width: 1280px) {
     body { font-size: 19px; }
   }
-  h1, h2, h3 { font-family: var(--font-heading); font-weight: 600; }
+  h1, h2, h3 { font-family: var(--font-heading); font-weight: 700; letter-spacing: -0.015em; }
+  /* Money, dates and IDs line up like the amount box on a check. */
+  .font-mono { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
   :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
   html {
     @apply font-sans;
@@ -160,6 +166,48 @@
 @layer components {
   .bleed { margin-inline: calc(50% - 50vw); padding-inline: max(1rem, calc(50vw - 34rem)); }
   @media (min-width: 768px) { .bleed { padding-inline: max(2rem, calc(50vw - 34rem)); } }
+}
+
+/* The check: security paper, its weave, the perforation and the MICR line (docs/DESIGN-DIRECTION.md). */
+@layer components {
+  .security-paper {
+    background-color: var(--color-paper);
+    background-image:
+      repeating-linear-gradient(45deg, rgb(11 90 58 / 0.055) 0 1px, transparent 1px 7px),
+      repeating-linear-gradient(-45deg, rgb(11 90 58 / 0.04) 0 1px, transparent 1px 7px);
+  }
+  .check-face {
+    position: relative;
+    color: var(--color-ink);
+    box-shadow: 0 1px 0 rgb(6 61 39 / 0.25), 0 24px 48px -24px rgb(0 0 0 / 0.55);
+  }
+  /* A row of punched holes where the check tears off its stub. */
+  .perforation {
+    height: 14px;
+    background-image: radial-gradient(circle at 7px 7px, var(--perf-hole, var(--color-money)) 3.5px, transparent 4px);
+    background-size: 16px 14px;
+    background-repeat: repeat-x;
+  }
+  .micr { font-family: var(--font-mono); letter-spacing: 0.18em; }
+  /* The red rubber stamp: only for the "claiming is free" safety mark. */
+  .stamp {
+    color: var(--color-stamp);
+    box-shadow: inset 0 0 0 2px var(--color-stamp);
+    transform: rotate(-1.2deg);
+  }
+  /* Register / ledger rows: alternating tinted lines instead of cards or hairlines. */
+  .ledger > :nth-child(odd) { background-color: rgb(255 255 255 / 0.55); }
+  .ledger > :nth-child(even) { background-color: rgb(214 231 217 / 0.45); }
+}
+
+/* One staggered reveal on the home first screen. Off when motion is reduced. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal > * { animation: owed-rise 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .reveal > :nth-child(2) { animation-delay: 90ms; }
+  .reveal > :nth-child(3) { animation-delay: 180ms; }
+  .reveal > :nth-child(4) { animation-delay: 270ms; }
+  .reveal > :nth-child(5) { animation-delay: 360ms; }
+  @keyframes owed-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 }
 
 @media (prefers-reduced-motion: reduce) {

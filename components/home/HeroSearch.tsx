@@ -86,11 +86,11 @@ export function HeroSearch({ rows: givenRows, defaultQuery, lang, orgBase, actio
             placeholder={placeholder} aria-describedby={ids.hint} aria-controls={shown.length ? ids.list : undefined}
             onChange={(e) => { setQuery(e.target.value.slice(0, 100)); setTyped(true); }}
             onKeyDown={onInputKey}
-            className="min-h-14 flex-1 rounded-xl bg-white px-4 text-lg text-ink shadow-[0_2px_10px_rgb(0_0_0/.15)] placeholder:text-quiet focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#F5B060]"
+            className="min-h-14 flex-1 rounded-xl bg-white px-4 text-lg text-ink shadow-[0_2px_10px_rgb(0_0_0/.15)] placeholder:text-quiet focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-paper"
           />
           <button
             type="submit"
-            className="min-h-14 rounded-xl bg-paper px-7 text-lg font-semibold text-money hover:bg-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#F5B060]"
+            className="min-h-14 rounded-xl bg-paper px-7 text-lg font-semibold text-money hover:bg-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-paper"
           >
             {button}
           </button>
@@ -123,7 +123,7 @@ export function HeroSearch({ rows: givenRows, defaultQuery, lang, orgBase, actio
                       <span className="text-right">
                         {g.dollars > 0 ? (
                           <>
-                            <span className="block font-heading text-xl tabular-nums text-money">{formatDollars(g.dollars)}</span>
+                            <span className="block font-mono text-xl tabular-nums text-money">{formatDollars(g.dollars)}</span>
                             <span className="block text-[15px] text-quiet">{h.confirmedShort}</span>
                           </>
                         ) : (

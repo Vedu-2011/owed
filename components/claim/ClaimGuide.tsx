@@ -7,13 +7,13 @@ const CARD =
 /** An empty box to tick, only on paper. */
 const TICK = <span aria-hidden className="hidden pr-2 print:inline">☐</span>;
 const FOCUS =
-  "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#B45309]";
+  "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus";
 
 function MainLink({ t }: { t: ClaimStrings }) {
   return (
     <a
       href={t.claimitHome.href}
-      className={`flex min-h-12 w-full items-center justify-center rounded-xl bg-[#0E5A3A] px-6 py-3 text-center text-lg font-semibold text-white hover:bg-[#0B4A30] sm:w-auto sm:self-start ${FOCUS}`}
+      className={`flex min-h-12 w-full items-center justify-center rounded-xl bg-money px-6 py-3 text-center text-lg font-semibold text-white hover:bg-money-dark sm:w-auto sm:self-start ${FOCUS}`}
     >
       <span>
         {t.claimitHome.label}
@@ -30,7 +30,7 @@ function Steps({ t }: { t: ClaimStrings }) {
         <li key={step.title} className={`${CARD} flex gap-4`}>
           <span
             aria-hidden
-            className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#DDEFE4] text-xl font-bold text-[#0B4A30]"
+            className="flex size-11 shrink-0 items-center justify-center rounded-full bg-green-tint text-xl font-bold text-green-ink"
           >
             {i + 1}
           </span>
@@ -59,12 +59,12 @@ function Needs({ t }: { t: ClaimStrings }) {
         {t.needsHeading}
       </h2>
       <div className={CARD}>
-        <ul className="flex list-disc flex-col gap-2 pl-5 marker:text-[#0E5A3A] print:list-none print:pl-0">
+        <ul className="flex list-disc flex-col gap-2 pl-5 marker:text-money print:list-none print:pl-0">
           {t.needs.map((item) => (
             <li key={item}>{TICK}{item}</li>
           ))}
         </ul>
-        <p className="mt-4 rounded-xl bg-[#FBEFD3] p-4 text-[#6B4200]">{t.needsNote}</p>
+        <p className="mt-4 rounded-xl bg-amber-tint p-4 text-amber-ink">{t.needsNote}</p>
       </div>
     </section>
   );
@@ -78,7 +78,7 @@ function GoodToKnow({ t }: { t: ClaimStrings }) {
       </h2>
       <ul role="list" className="flex flex-col gap-3">
         {t.good.map((item) => (
-          <li key={item} className="rounded-xl bg-[#ECEAE4] p-4 text-[#1C2420]">
+          <li key={item} className="rounded-xl bg-gray-tint p-4 text-ink">
             {item}
           </li>
         ))}
@@ -93,7 +93,7 @@ function Sources({ t }: { t: ClaimStrings }) {
       <h2 id="sources" className="text-xl font-semibold">
         {t.sourcesHeading}
       </h2>
-      <p className="text-[#55605A]">
+      <p className="text-quiet">
         {t.sourcesIntro}
       </p>
       <ul role="list" className="flex flex-col gap-2">
@@ -101,7 +101,7 @@ function Sources({ t }: { t: ClaimStrings }) {
           <li key={s.href}>
             <a
               href={s.href}
-              className={`inline-flex min-h-11 items-center rounded underline decoration-2 underline-offset-4 text-[#0E5A3A] hover:text-[#0B4A30] ${FOCUS}`}
+              className={`inline-flex min-h-11 items-center rounded underline decoration-2 underline-offset-4 text-money hover:text-green-ink ${FOCUS}`}
             >
               {s.label}
             </a>
@@ -114,7 +114,7 @@ function Sources({ t }: { t: ClaimStrings }) {
 
 export function ClaimGuide({ t = CLAIM_EN, lang = "en" }: { t?: ClaimStrings; lang?: string }) {
   return (
-    <div lang={lang} className="min-h-full flex-1 bg-[#FBF8F2] font-sans text-[#1C2420]">
+    <div lang={lang} className="min-h-full flex-1 bg-paper font-sans text-ink">
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-10 px-4 py-10 text-[17px] leading-relaxed sm:px-8 sm:py-14 xl:max-w-4xl xl:text-[19px]">
         <header className="flex flex-col gap-4">
           <h1 className="text-[30px] font-semibold leading-tight sm:text-4xl xl:text-5xl">
