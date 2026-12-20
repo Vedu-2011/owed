@@ -11,7 +11,7 @@
   --font-sans: var(--font-plex-condensed), "Arial Narrow", ui-sans-serif, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-heading: var(--font-plex-condensed), "Arial Narrow", ui-sans-serif, sans-serif;
-  --color-paper: #EEF3EC;
+  --color-paper: #F4F1EA;
   --color-ink: #0F1E17;
   --color-quiet: #46574E;
   --color-money: #0B5A3A;
@@ -25,7 +25,7 @@
   --color-gray-ink: #3E4641;
   --color-rose-tint: #F8E0DC;
   --color-rose-ink: #8A1C15;
-  --color-field: #E2EADF;
+  --color-field: #ECE8DF;
   --color-focus: #B3261E;
   --text-display: clamp(3rem, 9vw, 7rem);
   --text-display--line-height: 0.95;
@@ -168,36 +168,23 @@
   @media (min-width: 768px) { .bleed { padding-inline: max(2rem, calc(50vw - 34rem)); } }
 }
 
-/* The check: security paper, its weave, the perforation and the MICR line (docs/DESIGN-DIRECTION.md). */
+/* Round 3: the check is only the 3D object and the amount line. No paper weave, perforation or MICR on the page. */
 @layer components {
-  .security-paper {
-    background-color: var(--color-paper);
-    background-image:
-      repeating-linear-gradient(45deg, rgb(11 90 58 / 0.055) 0 1px, transparent 1px 7px),
-      repeating-linear-gradient(-45deg, rgb(11 90 58 / 0.04) 0 1px, transparent 1px 7px);
-  }
   .check-face {
     position: relative;
     color: var(--color-ink);
-    box-shadow: 0 1px 0 rgb(6 61 39 / 0.25), 0 24px 48px -24px rgb(0 0 0 / 0.55);
+    background-color: #FBFAF6;
+    box-shadow: 0 0 0 1px rgb(15 30 23 / 0.06), 0 30px 60px -30px rgb(6 61 39 / 0.45);
   }
-  /* A row of punched holes where the check tears off its stub. */
-  .perforation {
-    height: 14px;
-    background-image: radial-gradient(circle at 7px 7px, var(--perf-hole, var(--color-money)) 3.5px, transparent 4px);
-    background-size: 16px 14px;
-    background-repeat: repeat-x;
-  }
-  .micr { font-family: var(--font-mono); letter-spacing: 0.18em; }
-  /* The red rubber stamp: only for the "claiming is free" safety mark. */
+  /* The safety line ("claiming is free"): a soft red-tinted note, no rubber-stamp box. */
   .stamp {
-    color: var(--color-stamp);
-    box-shadow: inset 0 0 0 2px var(--color-stamp);
-    transform: rotate(-1.2deg);
+    color: var(--color-rose-ink);
+    background-color: rgb(179 38 30 / 0.07);
+    border-radius: 10px;
   }
-  /* Register / ledger rows: alternating tinted lines instead of cards or thin rule lines. */
-  .ledger > :nth-child(odd) { background-color: rgb(255 255 255 / 0.55); }
-  .ledger > :nth-child(even) { background-color: rgb(214 231 217 / 0.45); }
+  /* Lists: rows separated by space and a faint tint, never thin rule lines. */
+  .ledger > * { border-radius: 10px; }
+  .ledger > :nth-child(odd) { background-color: rgb(255 255 255 / 0.6); }
 }
 
 /* Pinned "how it works": stacked list by default; the pinned layout only exists once JS has added .is-pinned. */
@@ -225,18 +212,28 @@
     position: absolute; left: 0; right: 0.06em; bottom: -0.06em; height: max(5px, 0.045em);
     background: var(--color-ink); transform-origin: left center;
   }
-  .hero-check { min-height: 100svh; overflow: clip; }
-  .hero-check::after { /* soft green light pooling behind the 3D check */
-    content: ""; position: absolute; right: -10vw; top: 30%; width: 60vw; height: 60vw; pointer-events: none;
-    background: radial-gradient(closest-side, rgb(67 209 143 / 0.18), transparent 70%);
+  .hero-check { min-height: 100svh; overflow: clip; isolation: isolate; }
+  /* Soft light pooling behind the 3D check: a mint core and a warm halo. */
+  .hero-check::before {
+    content: ""; position: absolute; z-index: -1; right: -12vw; top: 12%; width: 72vw; height: 72vw; pointer-events: none;
+    background:
+      radial-gradient(closest-side, rgb(67 209 143 / 0.34), rgb(67 209 143 / 0.10) 55%, transparent 72%),
+      radial-gradient(closest-side at 30% 70%, rgb(255 196 150 / 0.35), transparent 70%);
+    filter: blur(10px);
   }
   .split-line { padding-bottom: 0.06em; }
   .check-still { transform: rotate(-4deg); filter: drop-shadow(0 22px 30px rgb(6 61 39 / 0.32)); border-radius: 10px; }
-  /* The viewport's soft green edge light (VEDHANTH-TASTE: edges glow). Never catches clicks. */
+  /* The viewport's edge light (VEDHANTH-TASTE: edges glow): mint at the sides, warm at the bottom. Never catches clicks. */
   .edge-glow {
     position: fixed; inset: 0; z-index: 35; pointer-events: none;
-    box-shadow: inset 0 0 min(14vmin, 120px) rgb(11 90 58 / 0.22);
+    box-shadow: inset 0 0 min(16vmin, 150px) rgb(36 168 108 / 0.30), inset 0 -40px min(18vmin, 160px) -40px rgb(255 170 120 / 0.28);
   }
+  /* Film grain over everything, very faint, so flat color reads as a surface. */
+  .grain {
+    position: fixed; inset: -50%; z-index: 36; pointer-events: none; opacity: 0.07; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  @media print { .grain { display: none; } }
   @media print { .edge-glow { display: none; } }
 }
 

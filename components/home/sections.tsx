@@ -97,7 +97,7 @@ export function ClaimBand({ h, safety, lang }: { h: HomeStrings; safety: string;
           {h.claimButton}
         </Link>
       </div>
-      <p className="stamp rounded-sm px-5 py-4 text-xl font-bold" data-testid={lang === "es" ? "safety-line-es" : undefined}>
+      <p className="stamp px-5 py-4 text-xl font-bold" data-testid={lang === "es" ? "safety-line-es" : undefined}>
         {safety}
       </p>
     </section>

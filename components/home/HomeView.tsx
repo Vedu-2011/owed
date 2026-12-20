@@ -77,16 +77,13 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
   const micr = micrLine(index.fileDate, facts.headline.orgCount, facts.headline.dollars);
   const nearProps = { lang, orgBase: t.orgBase, action: t.home, placeSlugs };
   const searchProps = {
-    lang, orgBase: t.orgBase, action: t.home, label: h.findTitle, placeholder: t.searchPlaceholder, button: t.searchButton, payTo: c.payTo,
+    lang, orgBase: t.orgBase, action: t.home, label: h.findTitle, placeholder: t.searchPlaceholder, button: t.searchButton,
   };
 
   return (
     <div lang={lang} className="-mt-6">
       <section id="find" aria-labelledby="hero-title" className="full-bleed lg:-mt-22">
         <HeroCheck
-          c={c}
-          fileDate={fileDate}
-          micr={micr}
           amount={formatDollars(facts.headline.dollars)}
           lead={h.heroLead(facts.headline.orgCount.toLocaleString("en-US"))}
           face={{ issuer: c.issuer, payTo: c.payTo, payee: c.payee, amount: formatDollars(facts.headline.dollars), micr }}
@@ -154,7 +151,7 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
 
       <HowPinned h={{ howTitle: h.howTitle, steps: h.steps, howHref: h.howHref, howLink: h.howLink, methodHref: h.methodHref, methodLink: h.methodLink }} />
 
-      <div className="bleed bg-amber-tint/60 py-14">
+      <div className="bleed bg-paper py-20">
         <SafetyBand
           f={f}
           total={formatDollars(facts.headline.dollars)}

@@ -5,12 +5,13 @@ import type { FrontDoorStrings } from "@/lib/ui/front-door-strings";
 
 const LINK = "font-semibold text-money underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus";
 
-/** The red rubber stamp on the hero check: the one safety line everyone must see. */
+/** The one safety line everyone must see, marked by a small red dot. */
 export function HeroSafetyLine({ f, checkHref }: { f: FrontDoorStrings; checkHref: string }) {
   return (
-    <p className="stamp w-fit max-w-sm rounded-sm px-4 py-3 text-lg leading-snug" data-testid="hero-safety">
-      <span className="block font-bold uppercase tracking-[0.04em]">{f.heroLine}</span>
-      <a href={checkHref} className="inline-flex min-h-11 items-center font-semibold text-stamp underline decoration-2 underline-offset-4 hover:no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus">{f.heroLink}</a>
+    <p className="flex max-w-xl gap-3 text-lg leading-snug text-ink" data-testid="hero-safety">
+      <span aria-hidden="true" className="mt-2 size-2.5 shrink-0 rounded-full bg-stamp shadow-[0_0_0_5px_rgb(179_38_30/.14)]" />
+      <span><span className="font-semibold">{f.heroLine}</span>{" "}
+      <a href={checkHref} className="inline-flex min-h-11 items-center font-semibold text-stamp underline decoration-2 underline-offset-4 hover:no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus">{f.heroLink}</a></span>
     </p>
   );
 }
@@ -71,7 +72,7 @@ export function StartHere({ f }: { f: FrontDoorStrings }) {
           </li>
         ))}
       </ol>
-      <div className="stamp w-fit max-w-3xl space-y-1 rounded-sm px-5 py-4 text-lg">
+      <div className="stamp w-fit max-w-3xl space-y-1 px-5 py-4 text-lg">
         <p>{f.realSite}</p>
         <p className="font-semibold">{f.neverAsk}</p>
       </div>

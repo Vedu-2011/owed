@@ -41,7 +41,7 @@ export function RandomFind({ pool, orgBase, lang }: RandomFindProps) {
       </div>
       <div
         aria-live="polite" data-testid="random-find" data-ein={card.ein}
-        className="check-face security-paper grid gap-5 rounded-md p-5 sm:grid-cols-[1fr_auto] sm:p-7"
+        className="check-face grid gap-5 rounded-md p-5 sm:grid-cols-[1fr_auto] sm:p-7"
       >
         <div className="min-w-0 space-y-2">
           <p className="flex items-center gap-2 text-base text-quiet">

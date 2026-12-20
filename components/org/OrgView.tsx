@@ -89,7 +89,7 @@ export function OrgView({ ein, lang, state = "ca" }: { ein: string; lang: Lang; 
             <p className="text-lg text-quiet" lang="en">{org.city}{org.county ? `, ${org.county}` : ""}</p>
           </div>
           <div className="space-y-4">
-            <div className="check-face security-paper space-y-2 rounded-md p-6" data-testid="org-totals">
+            <div className="check-face space-y-2 rounded-md p-6" data-testid="org-totals">
               <p aria-hidden="true" className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-money">{CHECK_STRINGS[lang].issuer} · {CHECK_STRINGS[lang].fund}</p>
               {sure > 0 ? (
                 <>
@@ -156,7 +156,7 @@ export function OrgView({ ein, lang, state = "ca" }: { ein: string; lang: Lang; 
                 {t.howButton}
               </Link>
             )}
-            <p className="stamp rounded-sm px-5 py-4 text-xl font-bold" data-testid={lang === "es" ? "safety-line-es" : undefined}>{ok ? "Owed is not the State. Claiming is free on Oklahoma's official site. Never pay anyone to claim." : t.safetyLine}</p>
+            <p className="stamp px-5 py-4 text-xl font-bold" data-testid={lang === "es" ? "safety-line-es" : undefined}>{ok ? "Owed is not the State. Claiming is free on Oklahoma's official site. Never pay anyone to claim." : t.safetyLine}</p>
           </div>
           <div aria-labelledby="not-us-title" role="group" className={`space-y-3 p-5 ${CARD} bg-paper`}>
             <h2 id="not-us-title" className="text-2xl font-semibold">{t.notUsTitle}</h2>

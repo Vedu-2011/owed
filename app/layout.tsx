@@ -34,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SkipLink />
         <MotionProvider>
           <div aria-hidden="true" className="edge-glow" />
+          <div aria-hidden="true" className="grain" />
           <SiteHeader />
           <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-4 pb-16 pt-6 md:px-8 lg:pt-28">{children}</main>
           <SiteFooter fileDate={index.fileDate} irsDate={index.irsDate ?? null} sample={DATA_SOURCE === "sample"} />
