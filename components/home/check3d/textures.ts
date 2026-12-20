@@ -12,7 +12,7 @@ export interface CheckFaceText {
 export const TEX_W = 1024;
 export const TEX_H = 460;
 const RADIUS = 34;
-const PAPER = "#EEF3EC";
+const PAPER = "#F7F8F2";
 const MONEY = "#0B5A3A";
 const INK = "#0F1E17";
 const QUIET = "#46574E";

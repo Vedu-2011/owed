@@ -2,7 +2,7 @@
 // The 3D signature object (VEDHANTH-TASTE rule 4): a soft, satin check that floats, flips over to show the real
 // total, leans toward the cursor and turns as you scroll. Three small clay coins drift around it.
 // Loaded only on wide screens with WebGL and motion allowed (see CheckSlot.tsx).
-import { Float } from "@react-three/drei";
+import { Environment, Float, Lightformer } from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
@@ -12,10 +12,10 @@ const WIDTH = 3.5;
 const HEIGHT = (WIDTH * TEX_H) / TEX_W;
 const FLIP_SECONDS = 1.2;
 const RIM = "#43D18F"; // a lit version of check green, for the rim light only
-const COINS: { pos: [number, number, number]; color: string; size: number; speed: number }[] = [
-  { pos: [-2.05, 1.0, -0.4], color: "#0B5A3A", size: 0.3, speed: 1.3 },
-  { pos: [2.0, -1.05, 0.3], color: "#B3261E", size: 0.2, speed: 1.7 },
-  { pos: [1.75, 1.15, -0.8], color: "#D6E7D9", size: 0.24, speed: 1.1 },
+const COINS: { pos: [number, number, number]; color: string; size: number; speed: number; metal: number }[] = [
+  { pos: [-2.05, 1.0, -0.4], color: "#0E7A4E", size: 0.3, speed: 1.3, metal: 0.35 },
+  { pos: [2.0, -1.05, 0.3], color: "#C9A25A", size: 0.22, speed: 1.7, metal: 0.9 },
+  { pos: [1.75, 1.15, -0.8], color: "#E9F2EA", size: 0.24, speed: 1.1, metal: 0.1 },
 ];
 
 function useFaceTexture(draw: () => HTMLCanvasElement) {
@@ -48,7 +48,7 @@ function Check({ text }: { text: CheckFaceText }) {
     g.position.y = THREE.MathUtils.damp(g.position.y, scroll * 0.6, 4, delta);
   });
 
-  const material = { emissive: new THREE.Color("#ffffff"), emissiveIntensity: 0.32, roughness: 0.42, clearcoat: 0.7, clearcoatRoughness: 0.35, sheen: 0.4, sheenColor: new THREE.Color(RIM), alphaTest: 0.5, transparent: true };
+  const material = { emissive: new THREE.Color("#ffffff"), emissiveIntensity: 0.12, roughness: 0.38, clearcoat: 1, clearcoatRoughness: 0.18, envMapIntensity: 0.9, sheen: 0.5, sheenColor: new THREE.Color(RIM), alphaTest: 0.5, transparent: true };
   return (
     <group ref={group} rotation={[0.12, Math.PI, -0.06]}>
       <mesh position={[0, 0, 0.004]}>
@@ -70,7 +70,7 @@ function Coins() {
         <Float key={c.color} speed={c.speed} rotationIntensity={1.2} floatIntensity={1.4} position={c.pos}>
           <mesh rotation={[1.1, 0.4, 0]}>
             <cylinderGeometry args={[c.size, c.size, c.size * 0.28, 48]} />
-            <meshPhysicalMaterial color={c.color} roughness={0.55} clearcoat={0.5} clearcoatRoughness={0.4} />
+            <meshPhysicalMaterial color={c.color} roughness={0.3} metalness={c.metal} clearcoat={0.8} clearcoatRoughness={0.2} />
           </mesh>
         </Float>
       ))}
@@ -96,14 +96,20 @@ export default function CheckScene({ text }: { text: CheckFaceText }) {
       <Canvas
         dpr={[1, 1.75]}
         frameloop={visible ? "always" : "never"}
-        camera={{ position: [0, 0, 4.9], fov: 38 }}
+        camera={{ position: [0, 0, 4.5], fov: 38 }}
         gl={{ antialias: true, alpha: true, powerPreference: "low-power" }}
         eventSource={typeof document === "undefined" ? undefined : document.documentElement}
         eventPrefix="client"
         style={{ pointerEvents: "none" }}
         aria-hidden="true"
       >
-        <ambientLight intensity={0.9} color="#FFF6EA" />
+        {/* A studio light box built in code (no HDR download): soft top light, warm and mint strips for the rim. */}
+        <Environment resolution={128} frames={1}>
+          <Lightformer form="rect" intensity={2.2} color="#FFF6EA" position={[0, 4, 3]} scale={[8, 2, 1]} />
+          <Lightformer form="rect" intensity={3} color={RIM} position={[5, 0, -1]} rotation={[0, -Math.PI / 2, 0]} scale={[6, 3, 1]} />
+          <Lightformer form="rect" intensity={2.4} color="#FFB98A" position={[-5, -1, 0]} rotation={[0, Math.PI / 2, 0]} scale={[6, 3, 1]} />
+        </Environment>
+        <ambientLight intensity={0.55} color="#FFF6EA" />
         <directionalLight position={[-3, 4, 5]} intensity={1.6} color="#FFF1DE" />
         <pointLight position={[3.2, -1.5, -2]} intensity={28} color={RIM} distance={12} />
         <pointLight position={[-3.5, 1.5, -2.5]} intensity={16} color={RIM} distance={12} />

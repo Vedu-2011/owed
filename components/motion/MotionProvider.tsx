@@ -34,8 +34,9 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     if (prefersReducedMotion()) return;
     const { gsap, ScrollTrigger } = loadGsap();
     const unbindMagnets = bindMagnets(gsap);
+    const unbindTilt = bindTilt(gsap);
     document.fonts?.ready.then(() => ScrollTrigger.refresh());
-    return unbindMagnets;
+    return () => { unbindMagnets(); unbindTilt(); };
   }, [pathname]);
 
   return <>{children}</>;
@@ -59,6 +60,30 @@ function bindMagnets(gsap: ReturnType<typeof loadGsap>["gsap"]): () => void {
     current = el;
     const r = el.getBoundingClientRect();
     gsap.to(el, { x: (e.clientX - r.left - r.width / 2) * MAGNET_PULL, y: (e.clientY - r.top - r.height / 2) * MAGNET_PULL, duration: 0.3, ease: "power3.out" });
+  };
+  document.addEventListener("pointermove", move, { passive: true });
+  return () => { document.removeEventListener("pointermove", move); release(); };
+}
+
+const TILT_DEG = 6;
+
+/** Tiles marked data-tilt lean toward a mouse pointer in 3D (never on touch); they settle flat when it leaves. */
+function bindTilt(gsap: ReturnType<typeof loadGsap>["gsap"]): () => void {
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return () => {};
+  let current: HTMLElement | null = null;
+  const release = () => {
+    if (current) gsap.to(current, { rotateX: 0, rotateY: 0, duration: 0.5, ease: "power3.out" });
+    current = null;
+  };
+  const move = (e: PointerEvent) => {
+    const el = e.target instanceof Element ? e.target.closest<HTMLElement>("[data-tilt]") : null;
+    if (el !== current) release();
+    if (!el) return;
+    current = el;
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    gsap.to(el, { rotateY: x * TILT_DEG * 2, rotateX: -y * TILT_DEG * 2, transformPerspective: 900, duration: 0.35, ease: "power3.out" });
   };
   document.addEventListener("pointermove", move, { passive: true });
   return () => { document.removeEventListener("pointermove", move); release(); };

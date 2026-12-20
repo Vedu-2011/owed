@@ -57,6 +57,7 @@ export function SmallGroups({ buckets, picks, h, orgBase }: SmallGroupsProps) {
                 <li key={g.ein}>
                   <Link
                     href={`${orgBase}/${g.ein}`}
+                    data-tilt
                     className="group flex h-full flex-col gap-2 rounded-md bg-paper p-4 transition-colors hover:bg-green-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus"
                   >
                     <span className="font-mono text-3xl tabular-nums text-money">{formatDollars(g.dollars)}</span>
