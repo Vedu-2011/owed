@@ -40,7 +40,7 @@ export function SiteHeader() {
   return (
     <header data-site-header className="print:hidden relative z-40 px-3 pt-3 lg:fixed lg:inset-x-0 lg:top-0 lg:px-6 lg:pt-5 lg:pointer-events-none">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 lg:flex-nowrap lg:justify-center">
-        <div className="flex w-full flex-wrap items-center gap-1 rounded-xl bg-white/55 p-1.5 text-ink shadow-[0_18px_40px_-18px_rgb(6_61_39/.45),inset_0_0_0_1px_rgb(255_255_255/.7)] backdrop-blur-xl backdrop-saturate-150 lg:pointer-events-auto lg:w-auto lg:flex-nowrap">
+        <div className="flex w-full flex-wrap items-center gap-1 rounded-xl bg-white/80 p-1.5 text-ink shadow-[0_18px_40px_-18px_rgb(6_61_39/.45),inset_0_0_0_1px_rgb(255_255_255/.7)] backdrop-blur-xl backdrop-saturate-150 lg:pointer-events-auto lg:w-auto lg:flex-nowrap">
           <Link
             href={es ? "/es" : "/"}
             className={`${CHIP} mr-auto inline-flex bg-money px-3.5 font-heading text-xl font-bold uppercase tracking-[0.08em] text-paper lg:mr-1`}
@@ -66,7 +66,7 @@ export function SiteHeader() {
           href={switchHref(pathname)}
           lang={es ? "en" : "es"}
           hrefLang={es ? "en" : "es"}
-          className={`${CHIP} hidden bg-white/55 px-4 text-[15px] font-semibold text-money shadow-[0_12px_30px_-14px_rgb(6_61_39/.45),inset_0_0_0_1px_rgb(255_255_255/.7)] backdrop-blur-xl transition-colors duration-150 hover:bg-white lg:pointer-events-auto lg:absolute lg:top-5 lg:right-6 lg:inline-flex xl:right-10`}
+          className={`${CHIP} hidden bg-white/80 px-4 text-[15px] font-semibold text-money shadow-[0_12px_30px_-14px_rgb(6_61_39/.45),inset_0_0_0_1px_rgb(255_255_255/.7)] backdrop-blur-xl transition-colors duration-150 hover:bg-white lg:pointer-events-auto lg:absolute lg:top-5 lg:right-6 lg:inline-flex xl:right-10`}
         >
           {es ? "English" : "Español"}
         </a>

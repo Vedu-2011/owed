@@ -13,8 +13,13 @@ const PIN_QUERY = "(min-width: 1024px)";
 const SCROLL_PER_STEP = 90; // % of the viewport height scrolled for each step change
 const HOLD = 0.25; // timeline units (one per step change) spent holding before a swap starts
 const SWAP = 0.25; // each half of a swap (out, then in)
-const SHOT_W = 1500;
-const SHOT_H = 930;
+// Real pixel sizes of the screenshots in public/how, so next/image keeps their shape.
+const SHOT_SIZES: Record<string, [number, number]> = {
+  "/how/step1-en.png": [1080, 560], "/how/step1-es.png": [1080, 560],
+  "/how/step2.png": [1500, 930],
+  "/how/step3-en.png": [1680, 840], "/how/step3-es.png": [1680, 840],
+};
+const DEFAULT_SIZE: [number, number] = [1500, 930];
 const LINK = "font-semibold text-white underline decoration-2 underline-offset-4 hover:no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white";
 
 /** Only plain strings cross into this client component (HomeStrings also holds functions). */
@@ -109,7 +114,7 @@ function ShotFrame({ src, alt, className = "", ...rest }: { src: string; alt: st
       className={`how-shot overflow-hidden rounded-lg bg-paper p-2 shadow-[0_30px_80px_-20px_rgb(0_0_0/.55),0_0_0_6px_rgb(67_209_143/.14)] ${className}`}
       {...rest}
     >
-      <Image src={src} alt={alt} width={SHOT_W} height={SHOT_H} sizes="(min-width: 1024px) 52vw, 92vw" className="h-auto w-full rounded-md" />
+      <Image src={src} alt={alt} width={(SHOT_SIZES[src] ?? DEFAULT_SIZE)[0]} height={(SHOT_SIZES[src] ?? DEFAULT_SIZE)[1]} sizes="(min-width: 1024px) 52vw, 92vw" className="h-auto w-full rounded-md" />
     </figure>
   );
 }

@@ -1,18 +1,23 @@
 "use client";
 // The hero's one orchestrated moment (desktop only; phones get the CSS rise in globals.css). One GSAP timeline:
-//   0.00  preloader name rises, then the green panel wipes up (first visit only)
-//   0.45  the total rises out of a blur and counts up to the real number
-//   0.70  the words rise line by line
-//   0.80  the 3D check eases in
-//   1.35  the amount line (the one check motif) draws itself
-//   1.55  search, safety line and note rise; 1.75 the nav drops in.   Settled by ~2.3 s.
+//   first visit: the preloader name rises and holds until the 3D check has drawn its first frame (max 1.6 s), so
+//   the GPU warm-up happens behind it and never freezes the sequence. Then, from the moment it lets go:
+//   0.00  the green panel wipes up
+//   0.15  the total rises out of a blur and counts up to the real number
+//   0.40  the words rise line by line
+//   0.50  the 3D check eases in
+//   1.05  the amount line (the one check motif) draws itself
+//   1.25  search, safety line and note rise; 1.45 the nav drops in.   Settled by ~2.1 s after the hold.
 // Then scroll: the total and words drift up at different speeds (depth) and the check sinks and turns toward the
 // next scene. Reduced motion or a late start (the <head> script already showed everything): nothing runs.
 import { useEffect, useRef, type ReactNode } from "react";
+import { SCENE_READY_EVENT } from "@/components/home/check3d/ready";
 import { countUp, EASE, EASE_OUT, loadGsap, prefersReducedMotion, revealLines } from "@/components/motion/gsap";
 
 const DESKTOP = "(min-width: 768px)";
-const PRELOAD = 0.45; // seconds the preloader takes before the total starts
+const PRE_INTRO = 0.45; // the preloader name's rise; the hold never ends before this
+const PRE_MAX_HOLD = 1.6; // seconds: stop waiting for the 3D check after this
+const AFTER_WIPE = 0.15; // the total starts this long after the wipe starts
 
 export function HeroMotion({ children, className }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -33,14 +38,26 @@ export function HeroMotion({ children, className }: { children: ReactNode; class
       const header = document.querySelector<HTMLElement>("[data-site-header]");
       const pre = q("[data-preloader]");
 
+      let release: (() => void) | null = null;
       if (!html.classList.contains("hero-played")) {
         const withPre = Boolean(pre && getComputedStyle(pre).display !== "none");
-        const at = withPre ? PRELOAD : 0;
-        const tl = gsap.timeline({ defaults: { ease: EASE_OUT }, onComplete: () => html.classList.add("hero-played") });
+        const at = withPre ? AFTER_WIPE : 0;
+        const tl = gsap.timeline({ paused: withPre, defaults: { ease: EASE_OUT }, onComplete: () => html.classList.add("hero-played") });
         if (withPre && pre) {
-          tl.from(pre.firstElementChild, { yPercent: 120, autoAlpha: 0, duration: 0.3 }, 0)
-            .to(pre, { clipPath: "inset(0% 0% 100% 0%)", duration: 0.6, ease: EASE }, 0.3)
-            .set(pre, { display: "none" });
+          gsap.from(pre.firstElementChild, { yPercent: 120, autoAlpha: 0, duration: 0.3, ease: EASE_OUT });
+          tl.to(pre, { clipPath: "inset(0% 0% 100% 0%)", duration: 0.6, ease: EASE }, 0).set(pre, { display: "none" });
+          // Let go when the 3D check is drawn (or after the max hold), never before the name has risen.
+          const started = performance.now();
+          let done = false;
+          const go = () => {
+            if (done) return;
+            done = true;
+            const wait = Math.max(0, PRE_INTRO - (performance.now() - started) / 1000);
+            gsap.delayedCall(wait, () => tl.play());
+          };
+          window.addEventListener(SCENE_READY_EVENT, go, { once: true });
+          gsap.delayedCall(PRE_MAX_HOLD, go);
+          release = () => window.removeEventListener(SCENE_READY_EVENT, go);
         }
         if (amount && amountBox) {
           tl.set(amount, { autoAlpha: 1 }, at)
@@ -64,6 +81,7 @@ export function HeroMotion({ children, className }: { children: ReactNode; class
       if (lines) gsap.to(lines, { yPercent: -14, ease: "none", scrollTrigger: scrub });
       const objectInner = q("[data-hero-3d-inner]");
       if (objectInner) gsap.to(objectInner, { yPercent: 45, xPercent: -12, scale: 0.9, ease: "none", scrollTrigger: scrub });
+      return () => release?.();
     }, root);
     return () => ctx.revert();
   }, []);

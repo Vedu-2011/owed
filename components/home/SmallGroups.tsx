@@ -20,6 +20,8 @@ export function SmallGroups({ buckets, picks, h, orgBase }: SmallGroupsProps) {
   const sum = bucketSummary(buckets);
   if (!sum) return null;
   const maxCount = Math.max(...buckets.map((b) => b.orgCount));
+  // Smallest first, so the list reads as "the small ones" from the top.
+  const smallestFirst = [...picks].sort((a, b) => a.dollars - b.dollars);
 
   return (
     <section aria-labelledby="small-title" className="bleed space-y-8 bg-white py-14" data-testid="small-groups">
@@ -53,7 +55,7 @@ export function SmallGroups({ buckets, picks, h, orgBase }: SmallGroupsProps) {
           <div className="space-y-4">
             <h3 className="text-2xl">{h.smallCardsTitle}</h3>
             <ul className="space-y-1" data-testid="small-picks">
-              {picks.map((g) => (
+              {smallestFirst.map((g) => (
                 <li key={g.ein}>
                   <Link
                     href={`${orgBase}/${g.ein}`}

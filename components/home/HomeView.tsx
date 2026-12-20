@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { HeroSafetyLine, SafetyBand, StartHere } from "@/components/home/FrontDoor";
 import { HeroSearch } from "@/components/home/HeroSearch";
 import { CheckStub, HeroCheck } from "@/components/home/HeroCheck";
-import { CHECK_STRINGS, micrLine } from "@/lib/ui/check-strings";
+import { CHECK_STRINGS } from "@/lib/ui/check-strings";
 import { HomeMap, type MapCounty } from "@/components/home/HomeMap";
 import { HowPinned } from "@/components/home/HowPinned";
 import { MoneyNearYou } from "@/components/home/MoneyNearYou";
@@ -74,7 +74,6 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
   const places = readPlaces().places;
   const countyHrefs = new Set(places.filter((p) => p.kind === "county").map((p) => p.slug));
   const placeSlugs = places.map((p) => p.slug);
-  const micr = micrLine(index.fileDate, facts.headline.orgCount, facts.headline.dollars);
   const nearProps = { lang, orgBase: t.orgBase, action: t.home, placeSlugs };
   const searchProps = {
     lang, orgBase: t.orgBase, action: t.home, label: h.findTitle, placeholder: t.searchPlaceholder, button: t.searchButton,
@@ -86,7 +85,7 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
         <HeroCheck
           amount={formatDollars(facts.headline.dollars)}
           lead={h.heroLead(facts.headline.orgCount.toLocaleString("en-US"))}
-          face={{ issuer: c.issuer, payTo: c.payTo, payee: c.payee, amount: formatDollars(facts.headline.dollars), micr }}
+          face={{ issuer: c.issuer, payee: c.payee, amount: formatDollars(facts.headline.dollars) }}
           note={<SampleNote lang={lang} />}
           search={
             <Suspense fallback={<HeroSearch rows={[]} defaultQuery="" {...searchProps} />}>
