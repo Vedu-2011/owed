@@ -58,4 +58,26 @@ it is one component (`components/home/HeroCheck.tsx`, class `.check-face`, `.per
 10. The ALL-CAPS amber kicker above the safety band.
 
 ## Slop check (section 5 of DESIGN-GUIDE.md)
-Filled in at step 6, below.
+Checked Dec 19, 2026 on the dev server (live data), 375 and 1440, EN and ES.
+
+- [x] **Squint test.** Blurred, the home page is a pale check on a money-green field with a dotted tear line and a red
+  box. It reads as "a check", not "a cream page with a number".
+- [x] **Swap test.** Put By the Book, Wattch or Second Look on it and the check, the MICR line and "Pay to the order of"
+  stop making sense. It only fits money the State is holding.
+- [x] **Zero section-2 items in the diff.** `git diff main...HEAD | grep '^+' | grep -E 'indigo|violet|purple|\bInter\b|border-gray-200|hairline'`
+  finds nothing in code (one CSS comment said "hairlines"; I reworded it). Fonts are IBM Plex Sans Condensed + IBM
+  Plex Mono, not on the ban list and not used by his other projects. The generic floating-card shadow was removed from
+  every component. The 3-card "doors" and the 3-card treasurer steps are now ledger rows. I removed the left stripe I
+  had tried on the method file blocks, because the guide lists it as a tell.
+- [x] **Hero = real data + one action.** The amount on the check is the live confirmed total from the State file. The one
+  action is the search on the payee line. The offer check moved down into the stub's link row.
+- [x] **Under 25 words of small text on the first screen.** Issuer + fund (5), file date (5), "Pay to the order of" (5,
+  wide screens only), hint "Pick a result to see the proof." (7) = 22. The MICR line is decorative and hidden from
+  screen readers. I shortened the hint (EN + ES) because the placeholder already says "Type a group name or a town".
+- [ ] **Shots + gate.** See step 7 and 8 results in the handoff.
+
+Known leftovers (not fixed, on purpose):
+- "How Owed finds it" and "Treasurer: start here" are still 1-2-3 step lists. Tests pin their content and the steps
+  are real instructions, so they stay; they are now plain register rows, not icon cards.
+- Inner pages I did not restyle one by one (insights, check, checkup, explore, research, claim, places) pick up the new
+  fonts, colors, radius and shadow removal through tokens only.

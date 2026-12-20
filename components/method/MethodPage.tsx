@@ -8,7 +8,7 @@ import { withPipelineFacts } from "./pipeline-facts";
 import { pipelineStrings } from "./pipeline-strings";
 
 // Colors and spacing follow docs/design/PLAN.md (hex values until the lead adds shared tokens).
-const CARD = "rounded-md bg-white p-5 shadow-[inset_4px_0_0_var(--color-money)] sm:p-6 sm:pl-8";
+const CARD = "rounded-md bg-white p-5 sm:p-6";
 const FOCUS = "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus";
 const LINK = `inline-flex min-h-11 items-center rounded text-money underline decoration-2 underline-offset-4 hover:text-green-ink ${FOCUS}`;
 const H2 = "text-3xl leading-tight sm:text-4xl";
