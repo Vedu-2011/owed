@@ -3,6 +3,7 @@
 // group" kit. Server component; every number comes from the published files.
 import Link from "next/link";
 import { KindIcon } from "@/components/home/KindIcon";
+import { DriftRow } from "@/components/motion/DriftRow";
 import { SectionTitle } from "@/components/home/sections";
 import { kindGroupOf, type GroupRow } from "@/lib/ui/home-data";
 import type { HomeStrings } from "@/lib/ui/home-strings";
@@ -15,12 +16,13 @@ interface SmallFirstProps { picks: readonly GroupRow[]; under: number; h: HomeSt
 export function SmallFirst({ picks, under, h, orgBase }: SmallFirstProps) {
   if (picks.length === 0) return null;
   return (
-    <section id="small-first" aria-labelledby="small-first-title" className="bleed scroll-mt-32 space-y-8 bg-paper py-14" data-testid="small-first">
+    <section id="small-first" aria-labelledby="small-first-title" className="bleed scroll-mt-32 space-y-8 overflow-x-clip bg-paper py-14" data-testid="small-first">
       <SectionTitle id="small-first-title" title={h.smallFirstTitle} sub={h.smallFirstSub(formatDollars(under))} />
-      <ul className="ledger max-w-4xl" data-testid="small-first-picks">
+      <DriftRow>
+      <ul className="ledger max-w-4xl lg:grid lg:max-w-none lg:grid-cols-3 lg:gap-4" data-testid="small-first-picks">
         {picks.map((g) => (
-          <li key={g.ein} className="grid gap-x-6 gap-y-1 px-4 py-5 sm:grid-cols-[10rem_1fr] sm:px-5" data-testid="small-first-card" data-dollars={g.dollars}>
-            <span className="font-mono text-3xl font-medium text-money sm:row-span-3">{formatDollars(g.dollars)}</span>
+          <li key={g.ein} className="grid gap-x-6 gap-y-1 px-4 py-5 sm:grid-cols-[10rem_1fr] sm:px-5 lg:grid-cols-1 lg:content-start lg:gap-y-2 lg:rounded-lg lg:p-7" data-testid="small-first-card" data-dollars={g.dollars}>
+            <span className="font-mono text-3xl font-medium text-money sm:row-span-3 lg:row-span-1 lg:pb-2 lg:text-5xl">{formatDollars(g.dollars)}</span>
             <span className="text-xl font-semibold leading-snug" lang="en">{g.name}</span>
             <span className="flex flex-wrap items-center gap-x-2 text-base text-quiet">
               <KindIcon group={kindGroupOf(g.kind)} />
@@ -33,6 +35,7 @@ export function SmallFirst({ picks, under, h, orgBase }: SmallFirstProps) {
           </li>
         ))}
       </ul>
+      </DriftRow>
     </section>
   );
 }

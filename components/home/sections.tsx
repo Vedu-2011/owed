@@ -84,29 +84,6 @@ export function KindBars({ kinds, h }: { kinds: readonly KindTotal[]; h: HomeStr
   );
 }
 
-export function HowSteps({ h }: { h: HomeStrings }) {
-  return (
-    <section aria-labelledby="how-title" className="space-y-8">
-      <SectionTitle id="how-title" title={h.howTitle} />
-      <ol className="ledger max-w-4xl">
-        {h.steps.map((s, i) => (
-          <li key={s.title} className="grid gap-x-6 gap-y-1 px-4 py-5 sm:grid-cols-[4rem_1fr] sm:items-baseline sm:px-5">
-            <span aria-hidden="true" className="font-mono text-3xl font-medium text-money">{String(i + 1).padStart(2, "0")}</span>
-            <span className="space-y-1">
-              <h3 className="text-2xl">{s.title}</h3>
-              <p className="text-lg text-quiet">{s.body}</p>
-            </span>
-          </li>
-        ))}
-      </ol>
-      <p className="flex flex-wrap gap-x-6 gap-y-2 text-lg">
-        <Link href={h.howHref} className={`inline-flex min-h-12 items-center ${LINK}`}>{h.howLink}</Link>
-        <Link href={h.methodHref} className={`inline-flex min-h-12 items-center ${LINK}`}>{h.methodLink}</Link>
-      </p>
-    </section>
-  );
-}
-
 export function ClaimBand({ h, safety, lang }: { h: HomeStrings; safety: string; lang: "en" | "es" }) {
   return (
     <section aria-labelledby="claim-title" className="grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-center">

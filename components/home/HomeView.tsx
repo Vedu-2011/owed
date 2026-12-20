@@ -5,10 +5,11 @@ import { HeroSearch } from "@/components/home/HeroSearch";
 import { CheckStub, HeroCheck } from "@/components/home/HeroCheck";
 import { CHECK_STRINGS, micrLine } from "@/lib/ui/check-strings";
 import { HomeMap, type MapCounty } from "@/components/home/HomeMap";
+import { HowPinned } from "@/components/home/HowPinned";
 import { MoneyNearYou } from "@/components/home/MoneyNearYou";
 import { RandomFind } from "@/components/home/RandomFind";
 import { ScaleLine } from "@/components/home/ScaleLine";
-import { ClaimBand, HowSteps, KindBars, ScaleStrip, SectionTitle, WhyItMatters } from "@/components/home/sections";
+import { ClaimBand, KindBars, ScaleStrip, SectionTitle, WhyItMatters } from "@/components/home/sections";
 import { SmallFirst } from "@/components/home/SmallFirst";
 import { SmallGroups } from "@/components/home/SmallGroups";
 import { TopFinds, type TopLists } from "@/components/home/TopFinds";
@@ -151,6 +152,8 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
         </div>
       </div>
 
+      <HowPinned h={{ howTitle: h.howTitle, steps: h.steps, howHref: h.howHref, howLink: h.howLink, methodHref: h.methodHref, methodLink: h.methodLink }} />
+
       <div className="bleed bg-amber-tint/60 py-14">
         <SafetyBand
           f={f}
@@ -207,8 +210,6 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
           <a href={h.researchHref} className={`inline-flex min-h-12 items-center text-lg ${LINK}`} data-testid="research-link">{h.researchLink}</a>
         </p>
       </section>
-
-      <div className="bleed bg-paper py-14"><HowSteps h={h} /></div>
 
       <div className="bleed bg-white py-14"><ClaimBand h={h} safety={t.safetyLine} lang={lang} /></div>
     </div>

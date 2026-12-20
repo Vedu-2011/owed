@@ -1,17 +1,11 @@
 "use client";
-// The site's one motion layer: Lenis smooth scroll, GSAP ScrollTrigger synced to it, and three declarative hooks
-// any server component can use with a data attribute:
-//   data-reveal="lines"   a big statement whose lines rise in when it scrolls into view
-//   data-parallax="0.12"  drifts up to 12% of its height while it passes the screen
-//   data-hrow             a row of items that slides sideways while it passes the screen
-// With prefers-reduced-motion: none of this runs and everything is shown in its final state at once.
+// The site's one motion layer: Lenis smooth scroll with GSAP ScrollTrigger synced to it, and magnetic buttons.
+// Scroll effects live in their own small client components (HeroMotion, HowPinned, DriftRow), so each one starts
+// only after its own part of the page has hydrated. With prefers-reduced-motion none of this runs.
 import Lenis from "lenis";
 import { usePathname } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
-import { loadGsap, prefersReducedMotion, revealLines } from "@/components/motion/gsap";
-
-const MAX_PARALLAX = 0.15;
-const HROW_SHIFT = 12; // percent of the row's width
+import { loadGsap, prefersReducedMotion } from "@/components/motion/gsap";
 
 export function MotionProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -35,32 +29,13 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  // Re-scan the page after every client navigation.
+  // Magnetic buttons, and a fresh measure after every client navigation (fonts change line breaks too).
   useEffect(() => {
     if (prefersReducedMotion()) return;
     const { gsap, ScrollTrigger } = loadGsap();
-    const ctx = gsap.context(() => {
-      document.querySelectorAll<HTMLElement>("[data-reveal='lines']").forEach((el) => {
-        ScrollTrigger.create({ trigger: el, start: "top 88%", once: true, onEnter: () => revealLines(el) });
-      });
-      document.querySelectorAll<HTMLElement>("[data-parallax]").forEach((el) => {
-        const amount = Math.min(MAX_PARALLAX, Math.abs(Number(el.dataset.parallax) || 0.1));
-        gsap.fromTo(el, { yPercent: amount * 100 }, {
-          yPercent: -amount * 100, ease: "none",
-          scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true },
-        });
-      });
-      document.querySelectorAll<HTMLElement>("[data-hrow]").forEach((el) => {
-        gsap.fromTo(el, { xPercent: HROW_SHIFT / 2 }, {
-          xPercent: -HROW_SHIFT, ease: "none",
-          scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true },
-        });
-      });
-    });
     const unbindMagnets = bindMagnets(gsap);
-    // Fonts change line breaks; measure again once they are in.
     document.fonts?.ready.then(() => ScrollTrigger.refresh());
-    return () => { unbindMagnets(); ctx.revert(); };
+    return unbindMagnets;
   }, [pathname]);
 
   return <>{children}</>;

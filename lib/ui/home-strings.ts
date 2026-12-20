@@ -85,7 +85,7 @@ export interface HomeStrings {
   kinds: Record<KindGroup, string>;
   kindGroups: (n: number) => string;
   howTitle: string;
-  steps: { title: string; body: string }[];
+  steps: { title: string; body: string; shot: string; shotAlt: string }[];
   howLink: string;
   methodLink: string;
   insightsLink: string;
@@ -191,9 +191,9 @@ export const HOME_EN: HomeStrings = {
   kindGroups: groupsEn,
   howTitle: "How Owed finds it",
   steps: [
-    { title: "Read the State's list", body: "Code reads every record in the State Controller's unclaimed property file and keeps the ones in a group's name." },
-    { title: "Match it to the IRS list", body: "Each name is cleaned up and compared with California's tax-exempt groups. Then the town and ZIP have to agree." },
-    { title: "Show the proof, claim for free", body: "Every match shows why it fits. Your group claims on the State's own site. It costs nothing." },
+    { title: "Read the State's list", body: "Code reads every record in the State Controller's unclaimed property file and keeps the ones in a group's name.", shot: "/how/step1-en.png", shotAlt: "Owed's search box with “food bank” typed in. Two groups come up: Yolo Food Bank, $2,000, and Merced County Food Bank, $5,731." },
+    { title: "Match it to the IRS list", body: "Each name is cleaned up and compared with California's tax-exempt groups. Then the town and ZIP have to agree.", shot: "/how/step2.png", shotAlt: "The matching page. The State's list says “The Moon Moth PTA”, the IRS list says “Moon Moth Parent Teacher Association”, and step 1 tidies both names." },
+    { title: "Show the proof, claim for free", body: "Every match shows why it fits. Your group claims on the State's own site. It costs nothing.", shot: "/how/step3-en.png", shotAlt: "A proof page: Glendale Youth Alliance Inc, Confirmed match. California is holding $950.00 for this group." },
   ],
   howLink: "See how it decides",
   methodLink: "Read the method",
@@ -297,9 +297,9 @@ export const HOME_ES: HomeStrings = {
   kindGroups: groupsEs,
   howTitle: "Cómo lo encuentra Owed",
   steps: [
-    { title: "Leer la lista del Estado", body: "El código lee cada registro del archivo de propiedad no reclamada del Contralor y guarda los que están a nombre de un grupo." },
-    { title: "Compararla con la lista del IRS", body: "Cada nombre se limpia y se compara con los grupos exentos de impuestos de California. Luego la ciudad y el código postal tienen que coincidir." },
-    { title: "Mostrar la prueba y reclamar gratis", body: "Cada coincidencia muestra por qué encaja. Su grupo reclama en el sitio del Estado. No cuesta nada." },
+    { title: "Leer la lista del Estado", body: "El código lee cada registro del archivo de propiedad no reclamada del Contralor y guarda los que están a nombre de un grupo.", shot: "/how/step1-es.png", shotAlt: "El buscador de Owed con “food bank” escrito. Salen dos grupos: Yolo Food Bank, $2,000, y Merced County Food Bank, $5,731." },
+    { title: "Compararla con la lista del IRS", body: "Cada nombre se limpia y se compara con los grupos exentos de impuestos de California. Luego la ciudad y el código postal tienen que coincidir.", shot: "/how/step2.png", shotAlt: "La página de comparación, en inglés. La lista del Estado dice “The Moon Moth PTA”, la del IRS dice “Moon Moth Parent Teacher Association”, y el paso 1 limpia los dos nombres." },
+    { title: "Mostrar la prueba y reclamar gratis", body: "Cada coincidencia muestra por qué encaja. Su grupo reclama en el sitio del Estado. No cuesta nada.", shot: "/how/step3-es.png", shotAlt: "Una página de prueba: Glendale Youth Alliance Inc, coincidencia confirmada. California está guardando $950.00 para este grupo." },
   ],
   howLink: "Vea cómo decide",
   methodLink: "Lea el método",

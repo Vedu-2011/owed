@@ -200,9 +200,20 @@
   .ledger > :nth-child(even) { background-color: rgb(214 231 217 / 0.45); }
 }
 
+/* Pinned "how it works": stacked list by default; the pinned layout only exists once JS has added .is-pinned. */
+.how-shots, .how-rail-wrap { display: none; }
+.how-pin.is-pinned .how-body { grid-template-columns: auto minmax(0, 0.8fr) minmax(0, 1.2fr); }
+.how-pin.is-pinned .how-rail-wrap { display: block; }
+.how-pin.is-pinned .how-stack, .how-pin.is-pinned .how-shots { display: grid; align-items: center; }
+.how-pin.is-pinned .how-stack > *, .how-pin.is-pinned .how-shots > * { grid-area: 1 / 1; margin: 0; }
+.how-pin.is-pinned .how-shot-inline { display: none; }
+.how-pin.is-pinned .how-shot, .how-pin.is-pinned .how-step { will-change: transform, opacity; }
+
 /* Round 2 house style (docs/DESIGN-DIRECTION.md, round 2). */
 @layer components {
   .full-bleed { margin-inline: calc(50% - 50vw); }
+  /* 100vw counts a desktop scrollbar; never let a full-bleed band make the page scroll sideways. */
+  html { overflow-x: clip; }
   /* The total: huge, tight, mono. Fits 375 px (10 characters at 16vw) and never runs off a projector. */
   .hero-amount { font-size: 15.5vw; line-height: 0.86; letter-spacing: -0.065em; }
   @media (min-width: 768px) { .hero-amount { font-size: 13vw; } }
@@ -214,7 +225,7 @@
     position: absolute; left: 0; right: 0.06em; bottom: -0.06em; height: max(5px, 0.045em);
     background: var(--color-ink); transform-origin: left center;
   }
-  .hero-check { min-height: 100svh; }
+  .hero-check { min-height: 100svh; overflow: clip; }
   .hero-check::after { /* soft green light pooling behind the 3D check */
     content: ""; position: absolute; right: -10vw; top: 30%; width: 60vw; height: 60vw; pointer-events: none;
     background: radial-gradient(closest-side, rgb(67 209 143 / 0.18), transparent 70%);
@@ -245,7 +256,6 @@
   @media (min-width: 768px) {
     .js-motion [data-hero-count], .js-motion [data-hero-lines] { visibility: hidden; }
   }
-  .js-motion [data-reveal] { visibility: hidden; }
   @keyframes owed-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   @keyframes owed-stamp {
     from { opacity: 0; transform: rotate(-7deg) scale(1.35); }
