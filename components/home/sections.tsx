@@ -1,4 +1,5 @@
 // The home page bands below the hero. Server components: every number comes in as a prop, added up by code.
+import { ScrollCount } from "@/components/motion/ScrollCount";
 import { ScrubFill } from "@/components/motion/ScrubFill";
 import Link from "next/link";
 import { KindIcon } from "@/components/home/KindIcon";
@@ -30,11 +31,11 @@ export function ScaleStrip({ stats, h, sco, irs }: { stats: SiteStats; h: HomeSt
   return (
     <section aria-labelledby="scale-title" className="space-y-6" data-testid="scale-strip">
       <SectionTitle id="scale-title" title={h.scaleTitle} />
-      <dl className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
+      <dl className="space-y-2 lg:space-y-0">
         {items.filter(([, n]) => n !== null).map(([key, n, label]) => (
-          <div key={key} className="flex flex-col-reverse gap-1" data-testid={`scale-${key}`}>
-            <dt className="text-base leading-snug text-quiet">{label}</dt>
-            <dd className="font-mono text-[1.6rem] font-medium leading-tight text-money sm:text-4xl xl:text-[2.6rem]">{(n ?? 0).toLocaleString("en-US")}</dd>
+          <div key={key} className="flex flex-col-reverse gap-1 lg:flex-row-reverse lg:items-end lg:justify-end lg:gap-8" data-testid={`scale-${key}`}>
+            <dt className="text-lg leading-snug text-quiet lg:max-w-[28ch] lg:pb-4 lg:text-2xl">{label}</dt>
+            <dd className="font-heading text-6xl font-bold leading-[0.95] tracking-[-0.04em] tabular-nums text-money sm:text-7xl lg:min-w-[4.2ch] lg:text-right lg:text-[8.5rem]"><ScrollCount value={n ?? 0} /></dd>
           </div>
         ))}
       </dl>

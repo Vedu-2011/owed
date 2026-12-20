@@ -52,21 +52,21 @@ export function SmallGroups({ buckets, picks, h, orgBase }: SmallGroupsProps) {
         {picks.length > 0 ? (
           <div className="space-y-4">
             <h3 className="text-2xl">{h.smallCardsTitle}</h3>
-            <ul className="grid gap-3 sm:grid-cols-2" data-testid="small-picks">
+            <ul className="space-y-1" data-testid="small-picks">
               {picks.map((g) => (
                 <li key={g.ein}>
                   <Link
                     href={`${orgBase}/${g.ein}`}
                     data-tilt
-                    className="group flex h-full flex-col gap-2 rounded-md bg-paper p-4 transition-colors hover:bg-green-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                    className="group grid grid-cols-[8.5rem_1fr] items-baseline gap-x-5 gap-y-1 rounded-xl px-4 py-4 transition-colors hover:bg-green-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus"
                   >
-                    <span className="font-mono text-3xl tabular-nums text-money">{formatDollars(g.dollars)}</span>
+                    <span className="row-span-2 text-right font-heading text-4xl font-bold tracking-[-0.03em] tabular-nums text-money">{formatDollars(g.dollars)}</span>
                     <span className="text-lg font-semibold leading-snug" lang="en">{g.name}</span>
                     <span className="flex flex-wrap items-center gap-x-2 text-base text-quiet">
                       <KindIcon group={kindGroupOf(g.kind)} />
                       <span>{h.kinds[kindGroupOf(g.kind)]}, <span lang="en">{g.city}</span></span>
+                      <span aria-hidden="true" className="ml-auto font-semibold text-money transition-transform group-hover:translate-x-1">{h.seeProof} &rarr;</span>
                     </span>
-                    <span className="mt-auto text-base font-semibold text-money underline underline-offset-4 group-hover:no-underline">{h.seeProof}</span>
                   </Link>
                 </li>
               ))}
