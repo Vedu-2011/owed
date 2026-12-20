@@ -215,7 +215,7 @@
   @media (min-width: 768px) { .hero-lead { font-size: clamp(2.4rem, 4.6vw, 5.4rem); line-height: 0.98; } }
   /* The amount line under the total, like the line under the amount on a check. Draws itself on load. */
   .amount-rule {
-    position: absolute; left: 0; right: 0.06em; bottom: -0.06em; height: max(5px, 0.045em);
+    position: absolute; left: 0.02em; right: -0.03em; bottom: -0.06em; height: max(5px, 0.045em);
     background: var(--color-ink); transform-origin: left center;
   }
   .hero-check { min-height: 100svh; overflow: clip; isolation: isolate; }
@@ -265,7 +265,7 @@
     .hero-rise { animation: owed-rise 700ms cubic-bezier(0.23, 1, 0.32, 1) 300ms both; }
   }
   /* Wide screens: one GSAP timeline (components/motion/HeroMotion.tsx) reveals all of these. Until it starts they
-     stay hidden; the <head> script shows them anyway after 3.5 s. */
+     stay hidden; the <head> script shows them anyway after 5 s. */
   @media (min-width: 768px) {
     .js-motion:not(.hero-played) :is([data-hero-count], [data-hero-lines], [data-hero-after], [data-hero-3d], [data-hero-rule]) { visibility: hidden; }
     .js-motion:not(.hero-played):has([data-hero-count]) [data-site-header] { visibility: hidden; }
