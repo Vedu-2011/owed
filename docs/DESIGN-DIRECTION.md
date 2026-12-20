@@ -99,3 +99,56 @@ no code, images, fonts or words from that site.
 | @react-three/drei | 10.7.9 | MIT |
 | @types/three (dev) | 0.187.0 | MIT |
 Credit all five in the Devpost "built with" list.
+
+## What round 2 added (steps 2–5)
+- **Hero:** the live total is set at 9–16vw in heavy condensed type, and the lead line is two-tone. On wide screens the
+  amount counts up from $0 and always ends on the exact number the server printed. The amount rule draws, the stamp
+  lands, and the lead line rises in masked lines (GSAP SplitText). Everything is settled by about 2.4 s. Phones skip
+  JavaScript for this and use one CSS rise, so the first paint stays fast.
+- **3D check:** a real three.js check floats to the right of the search on screens 1024 px and wider (loaded with
+  `ssr:false`). It never sits over the search. Under 768 px, without WebGL, or with reduced motion, it is a still
+  drawn check.
+- **Feel:**
+  - A soft green glow sits on the screen edges.
+  - The nav is a floating capsule: a logo chip, at most 4 links and the language switch. On phones it is not sticky,
+    so it never covers the number.
+  - Lenis smooth scroll.
+  - Magnetic search button.
+- **Pinned "how it works":** one pinned ScrollTrigger section with three steps. Each step shows a REAL screenshot of the
+  app: search results, the /how matcher, and a group's check page. English and Spanish shots are separate; the /how
+  shot is English only because /how is one shared page, and its Spanish alt text says so. Steps swap with a clean
+  fade out, then fade in, and a green rail fills as you go. Under 1024 px it is a plain stacked list with the shot
+  inside each step.
+- **One moving row:** the small-groups row drifts a few percent sideways as you scroll. It is capped below the side
+  padding so it never causes sideways scroll.
+
+## Decisions I made alone (headless run, nobody to ask)
+- The count-up ends on the real number, never a rounded one. A paused video frame after 2.5 s shows the real total.
+- The 3D fallback is drawn on the client, so phones never download three.js.
+- Scroll effects live in their own small client components (`HowPinned`, `DriftRow`), not in the motion provider. When
+  the provider scanned the DOM, it caused hydration mismatches inside Suspense parts.
+- `html { overflow-x: clip }` plus `overflow: clip` on the hero: the hero glow made the page 1584 px wide at 1440.
+- SplitText runs with `aria: "none"`. The default (`"auto"`) puts an aria-label on a plain span, and axe flags that as
+  serious. The words stay real text, and the split is undone when the tween ends.
+
+## Subtraction pass (step 8)
+- Removed the round-1 load-in stagger on the org page header and the method page header. The home hero carries the
+  motion now. Inner pages are where people read a number and act, so they appear at once. The stagger was also what axe
+  caught half-faded (contrast 2.5 on the savings line).
+- Removed the old `HowSteps` list at the bottom of the home page. The pinned section replaces it, so the steps aren't
+  shown twice.
+- Removed the old `data-reveal` / `data-parallax` scanning from the motion provider (it caused the hydration issues).
+
+## Slop check, round 2 (DESIGN-GUIDE section 5)
+- [x] **Squint test:** a huge green dollar figure, a pale check that floats and tilts, and a dark green pinned band. It
+  still reads as "a check for money you're owed".
+- [x] **Swap test:** the payee line, MICR line, stamp and the real check-page screenshots only fit Owed.
+- [x] **Zero section-2 items:** `git diff main -- app components lib | grep '^+' | grep -E 'indigo-|violet-|purple-|\bInter\b|border-gray'`
+  finds nothing. No hairlines: the pinned rail is a 3 px money-green bar on dark green, not a gray rule.
+- [x] **Hero = real data + one action:** the live total from the State file, plus the search.
+- [x] **Under 25 words of small text on the first screen:** unchanged from round 1 (22). The two-tone lead line is
+  display size, not small text.
+- [ ] **Shots + Lighthouse:** blocked on disk space (see the handoff). The dev-server screenshots I took while building
+  are in /tmp/owedshots and are not the official set.
+- [x] **Tests:** typecheck, vitest, all Playwright suites with axe at 375 and 1440 in EN and ES pass on the dev server
+  (live data). Lint has 10 errors, all from older docs/gf files on main, and none in this branch's files.
