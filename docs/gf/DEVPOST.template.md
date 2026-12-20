@@ -18,7 +18,7 @@ Owed
 ![A printable claim packet](docs/gf/writeup/03-claim-packet.png)
 
 ## Why it matters
-**Half of the groups are owed less than {{halfBelow}}. That is real cash for them.** {{nff.share}} of nonprofits hold about three months of cash or less (Nonprofit Finance Fund, 2025).
+**Half of the groups are owed less than {{halfBelow}}. That is real cash.** {{nff.share}} of nonprofits hold about three months of cash or less (Nonprofit Finance Fund, 2025).
 
 ![A match with its proof](docs/gf/writeup/05-proof.png)
 
@@ -29,11 +29,11 @@ Owed
 
 - **Where the money gets lost** (`/insights`): dollars by payment type, holder and size, with counts because one payment is {{topProperty.share}} of the dollars.
 - **Fresh data:** I re-ran the match on the State file of {{fileDate}} and the IRS list of {{irsDate}}: {{newSince.groups}} groups and {{newSince.cash}} are new since {{newSince.prev}}.
-- **A new accuracy check** on {{acc.pairs}} pairs. Two AI reviewers (not a person), each alone and blind, saw only names, city and ZIP. They called {{acc.right}} right and {{acc.wrong}} wrong (95% range {{acc.low}}–100%). A small sample, not a statewide rate.
-- **Who is left behind** (`/research`, with a download pack): size, age and field show gaps in who has Confirmed money. Associations, not causes.
+- **A new accuracy check** on {{acc.pairs}} pairs. Two AI reviewers (not a person), each alone and blind, saw only names, city and ZIP. They called {{acc.right}} right and {{acc.wrong}} wrong (95% range {{acc.low}}–100%). A small sample.
+- **Who is left behind** (`/research`, with a download pack): size, age and field show gaps in who has Confirmed money. Not causes.
 
 ## What experts told me, and what I changed
-**No expert has answered yet, so nothing here is an endorsement.** I emailed people who study nonprofit cash and fee scams. If anyone replies I will ask before I quote them and list what I changed.
+**No expert has answered yet, so nothing here is an endorsement.** I emailed people who study nonprofit cash and fee scams. If anyone replies I will ask before quoting them.
 
 ## The plain limit
 **The big number is a floor, and a match can be wrong.**  "Up to {{feeCeiling}} in fees" is a ceiling that assumes every group paid a finder the full 10%; it is not money anyone saved. A public GitHub project from Nov 16, 2026 also tries this match, so Owed is not the first. **For learning and checking only. Not financial or legal advice.** Only California (Oklahoma is a separate page). Spanish pages not read by a native speaker.

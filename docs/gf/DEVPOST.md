@@ -12,6 +12,8 @@ $3.98M the State holds for 487 nonprofits: find it free
 -----
 **Earlier projects by the same builder:** Second Look (IceHacks Best AI Hack) · Wattch (STEM2Connect Honorable Mention). Those are my earlier projects, not part of Owed.
 
+CBS News told Yolo County Food Bank director Karen Baker that California held its money. "It's my money?" she asked ([CBS, Mar 2026](https://www.cbsnews.com/news/california-unclaimed-property-state-owes-charities-money/)) Owed finds it for **487 nonprofits: $3,977,248.02**.
+
 [VEDHANTH: your 1–2 sentence why — a real person + a number]
 
 **Owed finds the money California is holding for small nonprofits, shows the proof, and checks whether a finder's offer is fair.**
@@ -31,7 +33,7 @@ $3.98M the State holds for 487 nonprofits: find it free
 | Recall floor | Confirmed holds only about 17% of the real matches I can find (95% range 3.5% to 23.5%), so the total is a floor |
 | Second state, Oklahoma | $387,614.27 for 165 groups; 99 of 100 checked pairs right, 0 wrong. "Reported", not "unclaimed" (its file has no claim status) |
 
-**Before this competition:** Owed already existed. I built it Dec 5–12, 2026 for BUILD 4 ALL: it matches the State's unclaimed-property file to the IRS nonprofit list, with proof on every match and free claim steps. **Built for this competition (from Dec 17, 2026):** an "Is this offer fair?" checker for finder fees, a claim packet, a page on where nonprofit money gets lost, fresh data, a new accuracy check, a research page, Oklahoma and Spanish pages. **AI:** Claude Code wrote the code from my plans; there is no AI in the matcher, the money math or the offer checker.
+**Before this competition:** Owed already existed. I built it Dec 5–12, 2026 for BUILD 4 ALL: it matches the State's unclaimed-property file to the IRS nonprofit list, with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** an "Is this offer fair?" checker for finder fees, a claim packet, a page on where nonprofit money gets lost, fresh data, a new accuracy check, a research page, Oklahoma, Spanish pages. **AI:** Claude Code wrote the code; the matcher, money math and checker use no AI.
 
 ### Judge's map
 - **Creativity & Innovation:** the offer checker and the "who is left behind" research (`/check`, `/research`).
@@ -50,7 +52,7 @@ $3.98M the State holds for 487 nonprofits: find it free
 ![A printable claim packet](docs/gf/writeup/03-claim-packet.png)
 
 ## Why it matters
-**Half of the groups are owed less than $1,450. That is real cash for them.** 52% of nonprofits hold about three months of cash or less (Nonprofit Finance Fund, 2025).
+**Half of the groups are owed less than $1,450. That is real cash.** 52% of nonprofits hold about three months of cash or less (Nonprofit Finance Fund, 2025).
 
 ![A match with its proof](docs/gf/writeup/05-proof.png)
 
@@ -61,11 +63,11 @@ $3.98M the State holds for 487 nonprofits: find it free
 
 - **Where the money gets lost** (`/insights`): dollars by payment type, holder and size, with counts because one payment is 38.4% of the dollars.
 - **Fresh data:** I re-ran the match on the State file of Dec 16, 2026 and the IRS list of Dec 7, 2026: 33 groups and $168,848.71 are new since Dec 2.
-- **A new accuracy check** on 100 pairs. Two AI reviewers (not a person), each alone and blind, saw only names, city and ZIP. They called 100 right and 0 wrong (95% range 96.3%–100%). A small sample, not a statewide rate.
-- **Who is left behind** (`/research`, with a download pack): size, age and field show gaps in who has Confirmed money. Associations, not causes.
+- **A new accuracy check** on 100 pairs. Two AI reviewers (not a person), each alone and blind, saw only names, city and ZIP. They called 100 right and 0 wrong (95% range 96.3%–100%). A small sample.
+- **Who is left behind** (`/research`, with a download pack): size, age and field show gaps in who has Confirmed money. Not causes.
 
 ## What experts told me, and what I changed
-**No expert has answered yet, so nothing here is an endorsement.** I emailed people who study nonprofit cash and fee scams. If anyone replies I will ask before I quote them and list what I changed.
+**No expert has answered yet, so nothing here is an endorsement.** I emailed people who study nonprofit cash and fee scams. If anyone replies I will ask before quoting them.
 
 ## The plain limit
 **The big number is a floor, and a match can be wrong.**  "Up to $397,724.80 in fees" is a ceiling that assumes every group paid a finder the full 10%; it is not money anyone saved. A public GitHub project from Nov 16, 2026 also tries this match, so Owed is not the first. **For learning and checking only. Not financial or legal advice.** Only California (Oklahoma is a separate page). Spanish pages not read by a native speaker.
