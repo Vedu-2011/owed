@@ -2,6 +2,7 @@
 
 **Working paper, v1 · Vedhanth Mellamputi · high-school student, Irvington High School, Fremont, California · {{fileDate}} data**
 Status: not peer reviewed. Student work; it can be wrong. For learning and checking only. Not financial or legal advice.
+Award: Winner: Best Education & Social Impact, BUILD 4 ALL (December 2026), https://devpost.com/software/owed-j7934s
 Live tool: https://owed-ashen.vercel.app · Research page: https://owed-ashen.vercel.app/research (live after the Dec 19 merge)
 
 ## Abstract

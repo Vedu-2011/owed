@@ -71,7 +71,7 @@ Two public files: the State Controller's unclaimed-property download (dated {{fi
 - Real people are not shown. Rows that look like a person are removed.
 
 ## Disclosure
-**Pre-existing work.** Owed (BUILD 4 ALL, Dec 5–12, 2026): the matcher, privacy rules, search, group pages, claim steps, map, "how it decides", Method page and first Spanish pages. https://devpost.com/software/owed-j7934s
+**Pre-existing work.** Owed (BUILD 4 ALL, Dec 5–12, 2026; it won Best Education & Social Impact there): the matcher, privacy rules, search, group pages, claim steps, map, "how it decides", Method page and first Spanish pages. https://devpost.com/software/owed-j7934s
 **New for this event (from Dec 17, 2026):** the four items above, from the git history after Dec 17, 5:30 PM PT. The full commit list is in docs/gf/DISCLOSURE.md.
 **AI help.** Claude Code (Anthropic) wrote the code from my plans. Claude chat helped me plan. Blind Claude reviewers (not a person) labeled name pairs in the accuracy checks. The video voiceover is AI (macOS text-to-speech). There is no AI in the matcher or the money math, and the site makes no AI call.
 **What I made myself.** The idea, the rules and tiers, what to show and what to hold back, the safety wording, and the choice of what is new.

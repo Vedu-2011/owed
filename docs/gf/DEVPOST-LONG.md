@@ -10,7 +10,7 @@ $3.98M the State holds for 487 nonprofits: find it free
 
 ## About the project (paste between the lines)
 -----
-**Earlier projects by the same builder:** Second Look (IceHacks Best AI Hack) · Wattch (STEM2Connect Honorable Mention). Those are my earlier projects, not part of Owed.
+**Owed won Best Education & Social Impact at BUILD 4 ALL (Dec 2026).** **Earlier projects by the same builder:** Second Look (IceHacks Best AI Hack) · Wattch (STEM2Connect Honorable Mention).
 
 CBS News told Yolo County Food Bank director Karen Baker that California held its money. "It's my money?" she asked ([CBS, Mar 2026](https://www.cbsnews.com/news/california-unclaimed-property-state-owes-charities-money/)) Owed finds it for **487 nonprofits: $3,977,248.02**.
 
@@ -37,9 +37,9 @@ CBS News told Yolo County Food Bank director Karen Baker that California held it
 
 ### Judge's map
 - **Creativity & Innovation:** the offer checker and the "who is left behind" research (`/check`, `/research`).
-- **Execution & Functionality:** live site, 1,179 tests, two blind accuracy checks, a re-runnable download pack (`/method`).
+- **Execution & Functionality:** live site, 1,179 tests, two blind accuracy checks, a download pack (`/method`).
 - **Practical Impact & Relevance:** check an offer, print the free claim steps (`/check/packet`).
-- **Presentation & Clarity:** the video, five pictures, plain words, Spanish pages.
+- **Presentation & Clarity:** the video, plain words, Spanish pages.
 
 
 **In short:** California is holding **$3,977,248.02** that the State's own file ties to **487** nonprofits (782 payments, State file dated Dec 16, 2026). Small groups lose money this way when an account closes or a check is never cashed. Then someone offers to "recover" it for a cut. Owed finds the money, shows the proof, and checks whether a finder's offer is fair, so a treasurer keeps more of what is theirs.
@@ -105,7 +105,7 @@ Two public files: the State Controller's unclaimed-property download (dated Dec 
 - Real people are not shown. Rows that look like a person are removed.
 
 ## Disclosure
-**Pre-existing work.** Owed (BUILD 4 ALL, Dec 5–12, 2026): the matcher, privacy rules, search, group pages, claim steps, map, "how it decides", Method page and first Spanish pages. https://devpost.com/software/owed-j7934s
+**Pre-existing work.** Owed (BUILD 4 ALL, Dec 5–12, 2026; it won Best Education & Social Impact there): the matcher, privacy rules, search, group pages, claim steps, map, "how it decides", Method page and first Spanish pages. https://devpost.com/software/owed-j7934s
 **New for this event (from Dec 17, 2026):** the four items above, from the git history after Dec 17, 5:30 PM PT. The full commit list is in docs/gf/DISCLOSURE.md.
 **AI help.** Claude Code (Anthropic) wrote the code from my plans. Claude chat helped me plan. Blind Claude reviewers (not a person) labeled name pairs in the accuracy checks. The video voiceover is AI (macOS text-to-speech). There is no AI in the matcher or the money math, and the site makes no AI call.
 **What I made myself.** The idea, the rules and tiers, what to show and what to hold back, the safety wording, and the choice of what is new.

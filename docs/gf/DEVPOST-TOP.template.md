@@ -1,4 +1,4 @@
-**Earlier projects by the same builder:** Second Look (IceHacks Best AI Hack) · Wattch (STEM2Connect Honorable Mention). Those are my earlier projects, not part of Owed.
+**Owed won Best Education & Social Impact at BUILD 4 ALL (Dec 2026).** **Earlier projects by the same builder:** Second Look (IceHacks Best AI Hack) · Wattch (STEM2Connect Honorable Mention).
 
 CBS News told Yolo County Food Bank director Karen Baker that California held its money. "It's my money?" she asked ([CBS, Mar 2026](https://www.cbsnews.com/news/california-unclaimed-property-state-owes-charities-money/)) Owed finds it for **{{totals.confirmed.orgsWithCash}} nonprofits: ${{totals.confirmed.cents}}**.
 
@@ -25,6 +25,6 @@ CBS News told Yolo County Food Bank director Karen Baker that California held it
 
 ### Judge's map
 - **Creativity & Innovation:** the offer checker and the "who is left behind" research (`/check`, `/research`).
-- **Execution & Functionality:** live site, {{tests}} tests, two blind accuracy checks, a re-runnable download pack (`/method`).
+- **Execution & Functionality:** live site, {{tests}} tests, two blind accuracy checks, a download pack (`/method`).
 - **Practical Impact & Relevance:** check an offer, print the free claim steps (`/check/packet`).
-- **Presentation & Clarity:** the video, five pictures, plain words, Spanish pages.
+- **Presentation & Clarity:** the video, plain words, Spanish pages.
