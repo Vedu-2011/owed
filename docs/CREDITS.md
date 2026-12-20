@@ -63,5 +63,7 @@ license outside the named packages below.
 | MPL-2.0 | 26 | axe-core, @axe-core/playwright, lightningcss (+ its per-platform builds). Dev tools only; used unchanged; never shipped in the site's code. The test checks they stay dev-only. |
 | LGPL-3.0-or-later (alone or with Apache-2.0 / MIT) | 14 | `@img/sharp-*`: the prebuilt libvips image library that Next.js's image tool loads. Used unchanged, as a separate library. |
 | CC-BY-4.0 | 1 | caniuse-lite: browser support data by the Can I Use project (Alexis Deveria), used by the build tools. |
+| GSAP Standard "no charge" license | 1 | gsap 3.15 (GreenSock / Webflow): the site's scroll and text motion, including SplitText, ScrollTrigger and CustomEase. Free for any website; the only limit is building a no-code animation tool that competes with Webflow. Added Dec 19, 2026 (round 2 redesign). |
+| No license field (MIT LICENSE file) | 1 | webgl-constants 1.1.1 (Tim van Scherpenzeel), pulled in by drei through detect-gpu. Its LICENSE file is MIT; checked by hand Dec 19, 2026. |
 
 No GPL, AGPL or unlicensed package. My own code: MIT (LICENSE). Owed's data: CC BY 4.0.

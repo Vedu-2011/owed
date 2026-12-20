@@ -15,16 +15,21 @@ const PERMISSIVE = new Set(["MIT", "ISC", "Apache-2.0", "BSD-2-Clause", "BSD-3-C
 // - sharp's prebuilt libvips (LGPL-3.0, Next.js image tool, linked as a separate library)
 // - axe-core and lightningcss (MPL-2.0, file-level copyleft; dev tools that never ship in the site's code)
 // - caniuse-lite (CC-BY-4.0 data about browsers, credited in docs/CREDITS.md)
-const NAMED: Array<[RegExp, RegExp]> = [
+// - gsap (GSAP's Standard "no charge" license: free for any site, including its plugins; the one limit is building a
+//   no-code visual animation tool that competes with Webflow, which Owed is not)
+// - webgl-constants (drei -> detect-gpu): its package.json has no "license" field, but its LICENSE file is MIT
+const NAMED: Array<[RegExp, RegExp | null]> = [
   [/^@img\/sharp-/, /^(LGPL-3\.0-or-later|Apache-2\.0 AND LGPL-3\.0-or-later( AND MIT)?)$/],
   [/^(@axe-core\/playwright|axe-core|lightningcss(-[a-z0-9-]+)?)$/, /^MPL-2\.0$/],
   [/^caniuse-lite$/, /^CC-BY-4\.0$/],
+  [/^gsap$/, /^Standard 'no charge' license: https:\/\/gsap\.com\/standard-license\.?$/],
+  [/^webgl-constants$/, null], // null = no license field; checked by hand (MIT LICENSE file, Dec 19, 2026)
 ];
 
 export function licenseAllowed(name: string, license: string | undefined): boolean {
-  if (!license) return false;
+  if (!license) return NAMED.some(([who, lic]) => lic === null && who.test(name));
   if (PERMISSIVE.has(license)) return true;
-  return NAMED.some(([who, lic]) => who.test(name) && lic.test(license));
+  return NAMED.some(([who, lic]) => lic !== null && who.test(name) && lic.test(license));
 }
 
 describe("dependency licenses", () => {
@@ -50,5 +55,8 @@ describe("dependency licenses", () => {
     expect(licenseAllowed("left-pad", "MPL-2.0")).toBe(false);
     expect(licenseAllowed("@img/sharp-libvips-linux-x64", "LGPL-3.0-or-later")).toBe(true);
     expect(licenseAllowed("@img/sharp-libvips-linux-x64", "GPL-3.0")).toBe(false);
+    expect(licenseAllowed("gsap", "GPL-3.0")).toBe(false);
+    expect(licenseAllowed("webgl-constants", "GPL-3.0")).toBe(false);
+    expect(licenseAllowed("some-other-gl", undefined)).toBe(false);
   });
 });
