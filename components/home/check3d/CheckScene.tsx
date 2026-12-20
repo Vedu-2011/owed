@@ -18,7 +18,7 @@ const FACE_Z = THICK / 2 + 0.002;
 const RIM = "#43D18F"; // a lit version of check green, for the rim light only
 const COINS: { pos: [number, number, number]; color: string; size: number; speed: number; metal: number }[] = [
   { pos: [-1.95, 0.95, -0.4], color: "#0E7A4E", size: 0.3, speed: 1.3, metal: 0.35 },
-  { pos: [1.85, -1.0, 0.3], color: "#C9A25A", size: 0.22, speed: 1.7, metal: 0.9 },
+  { pos: [1.85, -1.0, 0.3], color: "#E3BC6E", size: 0.22, speed: 1.7, metal: 0.55 },
   { pos: [1.6, 1.1, -0.8], color: "#E9F2EA", size: 0.24, speed: 1.1, metal: 0.1 },
 ];
 
@@ -52,7 +52,7 @@ function Check({ text }: { text: CheckFaceText }) {
     g.position.y = THREE.MathUtils.damp(g.position.y, scroll * 0.6, 4, delta);
   });
 
-  const material = { emissive: new THREE.Color("#ffffff"), emissiveIntensity: 0.32, roughness: 0.38, clearcoat: 1, clearcoatRoughness: 0.18, envMapIntensity: 0.9, sheen: 0.5, sheenColor: new THREE.Color(RIM), alphaTest: 0.5, transparent: true };
+  const material = { emissive: new THREE.Color("#ffffff"), emissiveIntensity: 0.42, roughness: 0.38, clearcoat: 1, clearcoatRoughness: 0.18, envMapIntensity: 0.9, sheen: 0.5, sheenColor: new THREE.Color(RIM), alphaTest: 0.5, transparent: true };
   return (
     <group ref={group} rotation={[0.12, Math.PI, -0.06]}>
       <RoundedBox args={[WIDTH * 0.996, HEIGHT * 0.99, THICK]} radius={0.07} smoothness={4}>

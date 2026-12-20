@@ -177,10 +177,16 @@
     box-shadow: 0 0 0 1px rgb(15 30 23 / 0.06), 0 30px 60px -30px rgb(6 61 39 / 0.45);
   }
   /* The safety line ("claiming is free"): a soft red-tinted note, no rubber-stamp box. */
+  /* A warning led by type, not a tinted box: a red dot, then rose-ink words. */
   .stamp {
+    position: relative;
     color: var(--color-rose-ink);
-    background-color: rgb(179 38 30 / 0.07);
-    border-radius: 10px;
+    padding-left: 2rem !important;
+  }
+  .stamp::before {
+    content: ""; position: absolute; left: 0.35rem; top: calc(1rem + 0.45em);
+    width: 0.6rem; height: 0.6rem; border-radius: 9999px;
+    background: var(--color-stamp); box-shadow: 0 0 0 5px rgb(179 38 30 / 0.14);
   }
   /* Lists: rows separated by space and a faint tint, never thin rule lines. */
   .ledger > * { border-radius: 10px; }
@@ -226,7 +232,7 @@
   /* The viewport's edge light (VEDHANTH-TASTE: edges glow): mint at the sides, warm at the bottom. Never catches clicks. */
   .edge-glow {
     position: fixed; inset: 0; z-index: 35; pointer-events: none;
-    box-shadow: inset 0 0 min(16vmin, 150px) rgb(36 168 108 / 0.30), inset 0 -40px min(18vmin, 160px) -40px rgb(255 170 120 / 0.28);
+    box-shadow: inset 0 0 min(12vmin, 110px) rgb(36 168 108 / 0.16), inset 0 -40px min(18vmin, 160px) -40px rgb(255 170 120 / 0.22);
   }
   /* Film grain over everything, very faint, so flat color reads as a surface. */
   .grain {
