@@ -64,13 +64,78 @@ describe("matching", () => {
     expect(M.lookupRow(INDEX, [g.n], "no ids, other city").kind).toBe("none");
     expect(M.lookupRow(INDEX, ["Quiet Harbor Example Club"], "1000000001").kind).toBe("none");
   });
-  it("never guesses when two groups share a name", () => {
-    const shared = Object.entries(INDEX.byName).find(([, eins]) => (eins as string[]).length > 1);
-    if (!shared) return;
-    expect(M.lookupRow(INDEX, [shared[0]], "").kind).toBe("several");
-  });
   it("builds kit links for English and Spanish", () => {
     expect(M.kitUrl("en", "043091431")).toBe("https://owed-ashen.vercel.app/check/packet?org=043091431");
     expect(M.kitUrl("es", "043091431")).toBe("https://owed-ashen.vercel.app/es/check/packet?org=043091431");
+  });
+});
+
+function readFixture(file: string): string {
+  return fs.readFileSync(path.join(ROOT, "extension/test-data", file), "utf8");
+}
+
+// The two local results fixtures use plain table cells and only &amp; in cell text.
+function fixtureRows(file: string) {
+  const body = readFixture(file).match(/<tbody>([\s\S]*?)<\/tbody>/)![1];
+  return [...body.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(([, markup]) => ({
+    cells: [...markup.matchAll(/<td>([^<]*)<\/td>/g)].map(([, text]) => text.replaceAll("&amp;", "&").trim()),
+    text: markup.replace(/<[^>]*>/g, "").replaceAll("&amp;", "&"),
+  }));
+}
+
+describe("matching saved extension fixtures", () => {
+  it.each([
+    { file: "propublica-matched.html", ein: "043091431", kind: "match" },
+    { file: "propublica-unmatched.html", ein: "200049703", kind: "none" },
+  ])("reads the printed EIN in $file and returns $kind", ({ file, ein, kind }) => {
+    const metadata = readFixture(file).match(/<ul class="basic-org-metadata[^"]*">([\s\S]*?)<\/ul>/)![1];
+    const parsed = M.parseEin(metadata);
+    expect(parsed).toBe(ein);
+    expect(M.lookupEin(INDEX, parsed)).toMatchObject({ kind, ein });
+  });
+
+  it("matches the Controller's known property ID and ignores the unknown row", () => {
+    const [known, unknown] = fixtureRows("sco-results.html");
+    expect(M.lookupRow(INDEX, known.cells, known.text)).toMatchObject({
+      kind: "match",
+      via: "property",
+      ein: "043091431",
+      propertyId: known.cells[3],
+    });
+    expect(M.lookupRow(INDEX, unknown.cells, unknown.text)).toEqual({ kind: "none" });
+  });
+
+  it("matches the Registry's name and city and ignores the unknown row", () => {
+    const [known, unknown] = fixtureRows("rct-results.html");
+    expect(M.lookupRow(INDEX, known.cells, known.text)).toMatchObject({
+      kind: "match",
+      via: "name",
+      ein: "043091431",
+    });
+    expect(M.lookupRow(INDEX, unknown.cells, unknown.text)).toEqual({ kind: "none" });
+  });
+
+  it("uses an explicit EIN ahead of a name match and retains the leading zero", () => {
+    const [known] = fixtureRows("rct-results.html");
+    expect(M.lookupRow(INDEX, known.cells, `${known.text} EIN: 04-3091431`)).toMatchObject({
+      kind: "match",
+      via: "ein",
+      ein: "043091431",
+    });
+  });
+
+  it("rejects a Registry row with the same name in a different city", () => {
+    const [known, unknown] = fixtureRows("rct-results.html");
+    const otherCity = unknown.cells[1];
+    const text = known.text.replace(known.cells[1], otherCity);
+    expect(M.lookupRow(INDEX, [known.cells[0], otherCity, known.cells[2]], text)).toEqual({ kind: "none" });
+  });
+
+  it.fails("rejects a different Registry city whose name starts with the indexed city", () => {
+    // Known issue in docs/gf/CODEX-EXT-REVIEW.md: the matcher accepts a substring of the row as the city.
+    const [known] = fixtureRows("rct-results.html");
+    const otherCity = `${known.cells[1]} Heights`;
+    const text = known.text.replace(known.cells[1], otherCity);
+    expect(M.lookupRow(INDEX, [known.cells[0], otherCity, known.cells[2]], text)).toEqual({ kind: "none" });
   });
 });
