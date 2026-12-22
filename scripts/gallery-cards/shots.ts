@@ -1,6 +1,8 @@
 // Takes the app screenshots that the gallery cards (reply writer, packet, check-up, phone, Oklahoma) put inside their frame.
 // Run with the app running:  BASE_URL=http://localhost:3039 node scripts/gallery-cards/shots.ts
 // Writes docs/gf/gallery-cards/shots/*.png (committed, so render.ts works without a server).
+// ext.png is a hand-taken screenshot of the Chrome extension on ProPublica; ext-card.png is its crop below
+// ProPublica's banner (the banner text runs off the right edge), made with PIL: crop (40, 165, 780, 610).
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -15,7 +17,7 @@ const CHECKUP_IDS = ["address", "checks", "handoff", "search", "closed", "refund
 // Answers for the check-up picture: a mix, so the to-do list has a few items (not all seven).
 const CHECKUP_NO = new Set(["checks", "search", "fee"]);
 
-async function shoot(page: Page, file: string, locator?: string) {
+async function shoot(page: Page, file: string, locator?: string, pad = 24) {
   // Hide the Next.js dev-mode badge (bottom-left) so pictures show the page as a visitor sees it.
   await page.addStyleTag({ content: "nextjs-portal{display:none !important} header{position:static !important}" });
   const target = path.join(OUT, file);
@@ -29,7 +31,6 @@ async function shoot(page: Page, file: string, locator?: string) {
     if (!box) throw new Error(`Cannot see ${locator} for ${file}`);
     // boundingBox is measured from the visible window; a full-page clip is measured from the top of the page.
     const scroll = await page.evaluate(() => ({ x: window.scrollX, y: window.scrollY }));
-    const pad = 24;
     const x = Math.max(0, box.x + scroll.x - pad);
     const y = Math.max(0, box.y + scroll.y - pad);
     await page.screenshot({ path: target, fullPage: true, clip: { x, y, width: box.width + 2 * pad, height: box.height + 2 * pad } });
@@ -51,7 +52,9 @@ async function main() {
     await desk.getByTestId("sample-overCap").click();
     await desk.getByTestId("reply-writer").waitFor();
     await desk.getByTestId("reply-writer").scrollIntoViewIfNeeded();
-    await shoot(desk, "reply.png", "[data-testid=reply-writer]");
+    await desk.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+    // No padding here: the box around the reply writer has orange side edges that looked like a frame bug in card 04.
+    await shoot(desk, "reply.png", "[data-testid=reply-writer]", 0);
 
     const phone = await browser.newPage({ viewport: { width: 375, height: 812 }, deviceScaleFactor: 2 });
     await phone.goto(`${BASE}/checkup`, { waitUntil: "networkidle" });

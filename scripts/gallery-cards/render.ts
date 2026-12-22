@@ -36,14 +36,21 @@ export function cardData() {
   const then = must(disclosure.match(/Headline then: (\$[\d,.]+) Confirmed for (\d+) groups/), "old headline in DISCLOSURE.md");
   const oldTests = must(disclosure.match(/(\d+) automated tests/)?.[1], "old test count in DISCLOSURE.md");
   const words = read("lib/check/words.ts");
-  const stop = must(words.match(/stop: "([^"]+)"/)?.[1], "stop verdict in lib/check/words.ts");
+  // The verdict the live checker shows for a fee over the 10% cap (the sample offer on card 03).
+  const stop = must(words.match(/verdictCap: "([^"]+)"/)?.[1], "over-cap verdict in lib/check/words.ts");
+  const validation = read("public-data/live/download/VALIDATION.md");
+  const sum = must(validation.match(/0 wrong in (\d+) \+ (\d+) \+ (\d+) = (\d+) decided Confirmed pairs/), "287 = a + b + c line in VALIDATION.md");
+  const unsure = must(validation.match(/150 random Confirmed[^|]*\|[^|]*Confirmed: \d+ same, 0 different, (\d+) can't tell/)?.[1], "can't-tell count of check 3 in VALIDATION.md");
+  const pipe = JSON.parse(read("public-data/live/pipeline.json"));
   const cashCents = Math.round(Number(v["example.cash"].replace(/[$,]/g, "")) * 100);
   const askCents = Math.round((cashCents * EXAMPLE_FEE_PCT) / 100);
   const ok = JSON.parse(read("public-data/live/ok/index.json")).totals.confirmed;
   const okCheck = must(read("docs/DATA-NOTES.md").match(/\*\*0 wrong, (\d+) right, (\d+) can't tell\*\*/), "Oklahoma blind check in DATA-NOTES.md");
   return {
     v,
-    then: { cash: then[1], groups: then[2], tests: oldTests },
+    then: { cash: then[1], groups: then[2], tests: oldTests, fileDate: must(disclosure.match(/Headline then: [^(]*\(State file dated ([^;]+);/)?.[1], "old State file date in DISCLOSURE.md") },
+    blind: { a: sum[1], b: sum[2], c: sum[3], total: sum[4], unsure },
+    stateProps: int(pipe.stateProperties),
     stop,
     ask: usd(askCents),
     feePct: EXAMPLE_FEE_PCT,
@@ -90,12 +97,9 @@ li{font-size:28px;line-height:1.35;margin-top:12px}
 .say p{font-size:29px}
 .pic{flex:1;min-height:0;border-radius:28px;overflow:hidden;box-shadow:0 18px 48px rgba(28,36,32,.14);background:#fff}
 .pic img{width:100%;height:100%;object-fit:cover;object-position:top}
-.phones{display:flex;gap:56px;justify-content:center;margin-top:30px}
-.phone{width:250px;height:440px;border-radius:44px;background:#1C2420;padding:12px;box-shadow:0 18px 48px rgba(28,36,32,.18)}
-.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:34px;display:block}
-.phonecard h1{font-size:52px}
-.phone-l{font-size:24px;text-align:center;margin-top:14px;color:#1C2420;font-weight:600}
-.tallphone{flex:0 0 330px;margin:0 auto;height:100%;border-radius:48px;background:#1C2420;padding:13px;box-shadow:0 18px 48px rgba(28,36,32,.18)}
+.pic.fit{flex:1;align-self:center;height:auto}
+.pic.fit img{height:auto;display:block}
+.tallphone{flex:0 0 440px;margin:0 auto;height:100%;border-radius:48px;background:#1C2420;padding:13px;box-shadow:0 18px 48px rgba(28,36,32,.18)}
 .tallphone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:36px;display:block}
 /* how it works */
 .flow{display:flex;align-items:stretch;gap:18px;margin-top:56px}
@@ -113,15 +117,16 @@ function page(body: string, foot: string, cls = "") {
 
 const kick = (n: number, text: string) => `<div class="kick"><span class="num">${String(n).padStart(2, "0")}</span>${esc(text)}</div>`;
 
-function pictureCard(n: number, k: string, title: string, body: string, img: string, foot: string, frame: "screen" | "phone" = "screen") {
+// "screen" fills the frame (cropped from the top), "fit" shows the whole picture, "phone" puts it in a phone.
+function pictureCard(n: number, k: string, title: string, body: string, img: string, foot: string, frame: "screen" | "fit" | "phone" = "screen") {
   const picture = frame === "phone"
     ? `<div class="tallphone"><img alt="" src="${shot(img)}"></div>`
-    : `<div class="pic"><img alt="" src="${shot(img)}"></div>`;
+    : `<div class="pic${frame === "fit" ? " fit" : ""}"><img alt="" src="${shot(img)}"></div>`;
   return page(`${kick(n, k)}<div class="split"><div class="say"><h1>${title}</h1><p>${body}</p></div>${picture}</div>`, foot);
 }
 
 export function cards(): Card[] {
-  const { v, then, stop, ask, feePct, ok, wholeDollars } = cardData();
+  const { v, then, stop, ask, feePct, ok, wholeDollars, blind, stateProps } = cardData();
   const total = `$${v["totals.confirmed.cents"]}`;
   const groups = v["totals.confirmed.orgsWithCash"];
   const dated = `State file ${v.fileDate} · IRS file ${v.irsDate}`;
@@ -136,11 +141,11 @@ export function cards(): Card[] {
     },
     {
       file: "02-how-it-works.png",
-      caption: `How it works. The State's file (${v.stateRows} rows) is matched to the IRS list of ${v.irsOrgs} nonprofits. ${v.pairs} name pairs are scored by plain code, and only matches with proof are called Confirmed. Then Owed shows the free way to claim.`,
+      caption: `How it works. The State's file (${v.stateRows} rows, ${stateProps} distinct properties, because one property can list several owners) is matched to the IRS list of ${v.irsOrgs} nonprofits. ${v.pairs} name pairs are scored by plain code, and only matches with proof are called Confirmed. Then Owed shows the free way to claim.`,
       html: page(`${kick(2, "How it works")}
 <h1>Two public lists, matched by code, with proof.</h1>
 <div class="flow">
-<div class="step gray"><div class="k">1 · State file</div><div class="t">${esc(v.stateRows)} rows</div><div class="d">Money the State Controller is holding, dated ${esc(v.fileDate)}</div></div>
+<div class="step gray"><div class="k">1 · State file</div><div class="t">${esc(v.stateRows)} rows</div><div class="d">${esc(stateProps)} distinct properties (one property can list several owners), dated ${esc(v.fileDate)}</div></div>
 <div class="arrow">→</div>
 <div class="step amber"><div class="k">2 · IRS list</div><div class="t">${esc(v.irsOrgs)} nonprofits</div><div class="d">Every California charity, dated ${esc(v.irsDate)}</div></div>
 <div class="arrow">→</div>
@@ -178,14 +183,8 @@ export function cards(): Card[] {
     },
     {
       file: "07-phone.png",
-      caption: `Phone first. Every page is built for a 375-pixel phone screen: the headline, a group's page with its amount, and the offer verdict. A treasurer can check an offer while the finder is still on the line.`,
-      html: page(`${kick(7, "Made for a phone")}
-<h1>Check an offer while the finder is still on the line.</h1>
-<div class="phones">
-<div><div class="phone"><img alt="" src="${shot("phone-home.png")}"></div><div class="phone-l">The headline</div></div>
-<div><div class="phone"><img alt="" src="${shot("phone-org.png")}"></div><div class="phone-l">A group's money</div></div>
-<div><div class="phone"><img alt="" src="${shot("phone-check.png")}"></div><div class="phone-l">The verdict</div></div>
-</div>`, "375-pixel screen, real pages", "phonecard"),
+      caption: `Phone first. Every page is built for a 375-pixel phone screen. Here is the offer checker on a phone: the verdict says the fee is over California's 10% limit and shows what you keep if you claim it yourself (${v["example.cash"]}). A treasurer can check an offer while the finder is still on the line.`,
+      html: pictureCard(7, "Made for a phone", "Check an offer while the finder is still on the line.", `Every page is built for a 375-pixel phone screen. The verdict shows the 10% limit and what you keep if you claim it yourself, for free.`, "phone-check.png", "375-pixel screen, real page · /check", "phone"),
     },
     {
       file: "08-where-lost.png",
@@ -203,25 +202,25 @@ export function cards(): Card[] {
       file: "09-left-behind.png",
       caption: `Who is left behind. Of ${v["lb.orgs"]} California nonprofits, big ones (income of 50 million dollars or more) are far more likely to have Confirmed money (${v["lb.bigRate"]}) than groups reporting no income (${v["lb.zeroRate"]}). Adjusted odds ratio ${v["lb.bigOdds"]}. Partly because the file only lists payments of about 500 dollars and up. Associations, not causes.`,
       html: page(`${kick(9, "Who is left behind")}
-<h1>Big, old groups show up. Small, new ones mostly don't.</h1>
+<h1>The State only lists payments of about $500 and up, so small groups barely show.</h1>
 <div class="row">
 <div class="box green"><div class="n">${esc(v["lb.bigRate"])}</div><div class="l">of groups with $50 million+ income have Confirmed money</div></div>
-<div class="box gray"><div class="n">${esc(v["lb.zeroRate"])}</div><div class="l">of groups reporting no income do</div></div>
+<div class="box gray"><div class="n">${esc(v["lb.zeroRate"])}</div><div class="l">of groups reporting no income have Confirmed money</div></div>
 <div class="box amber"><div class="n">${esc(v["lb.newRate"])}</div><div class="l">of groups ruled exempt in 2020 or later (before 1950: ${esc(v["lb.oldRate"])})</div></div>
 </div>
-<p>Adjusted odds ratio for big groups: <b>${esc(v["lb.bigOdds"])}</b>. Partly because the file only lists payments of about $500 and up. These are links, not causes.</p>`, `${v["lb.orgs"]} groups in the IRS file`),
+<p>Adjusted odds ratio for big groups: <b>${esc(v["lb.bigOdds"])}</b>. Big, old groups show up far more often. These are links, not causes.</p>`, `${v["lb.orgs"]} groups in the IRS file`),
     },
     {
       file: "10-accuracy-recall.png",
-      caption: `Accuracy and recall, honestly. Two AI reviewers (not a person) called ${v["acc.right"]} of ${v["acc.pairs"]} new matches right (95% range ${v["acc.low"]} to 100%). But the Confirmed list holds only about ${v["recall.pct"]} of the real matches I can find, so the headline is a floor.`,
+      caption: `Accuracy and recall, honestly. Two AI reviewers (not a person) called ${v["acc.right"]} of ${v["acc.pairs"]} new matches right (95% range ${v["acc.low"]} to 100%). But the Confirmed list holds only about ${v["recall.pct"]} of the real matches I can find, so the headline is a floor. The ${blind.total} decided pairs with 0 wrong = ${blind.a} + ${blind.b} + ${blind.c} from three checks; the ${blind.unsure} of 150 not counted were "Can't tell", not wrong.`,
       html: page(`${kick(10, "How sure am I?")}
 <h1>The matches look right. The list misses a lot.</h1>
 <div class="row">
 <div class="box green"><div class="n">${esc(v["acc.right"])} of ${esc(v["acc.pairs"])}</div><div class="l">new matches called right by two blind AI reviewers, not a person (95% range ${esc(v["acc.low"])} to 100%)</div></div>
-<div class="box green"><div class="n">${esc(v["blind.pairs"])}</div><div class="l">decided Confirmed pairs, 0 wrong</div></div>
+<div class="box green"><div class="n">${esc(v["blind.pairs"])}</div><div class="l">decided Confirmed pairs, 0 wrong (${esc(blind.a)} + ${esc(blind.b)} + ${esc(blind.c)} from three checks)</div></div>
 <div class="box rose"><div class="n">~${esc(v["recall.pct"])}</div><div class="l">of real matches I can find are in the Confirmed list (95% range ${esc(v["recall.lo"])} to ${esc(v["recall.hi"])})</div></div>
 </div>
-<p>So the big number is a floor. No result does not mean nothing is owed.</p>`, "Small samples, not a statewide rate"),
+<p>${esc(blind.total)} = ${esc(blind.a)} + ${esc(blind.b)} + ${esc(blind.c)}. The ${esc(blind.unsure)} of 150 not counted were "Can't tell", not wrong. The big number is a floor: no result does not mean nothing is owed.</p>`, "Small samples, not a statewide rate"),
     },
     {
       file: "11-oklahoma.png",
@@ -230,20 +229,21 @@ export function cards(): Card[] {
     },
     {
       file: "12-before-after.png",
-      caption: `Before and after. Owed was built Dec 5–12, 2026 for BUILD 4 ALL (${then.cash} for ${then.groups} groups, ${then.tests} tests). For this competition I added the offer checker, the letter scanner and reply writer, the claim packet, the money check-up, the "where money gets lost" page, the "who is left behind" study, Oklahoma, fresh data (${total} for ${groups} groups) and ${v.tests} tests.`,
+      caption: `Before and after. Owed was built Dec 5–12, 2026 for BUILD 4 ALL (${then.cash} for ${then.groups} groups in the State file of ${then.fileDate}, ${then.tests} tests). For this competition I added the offer checker, the letter scanner and reply writer, the claim packet, the money check-up, the "where money gets lost" page, the "who is left behind" study, Oklahoma, fresh data (${total} for ${groups} groups in the State file of ${v.fileDate}) and ${v.tests} tests.`,
       html: page(`${kick(12, "What is new for this competition")}
 <h1>Owed existed. Here is what I built since Dec 17.</h1>
+<p style="margin-top:14px">Money compared file to file: State file of ${esc(then.fileDate)} (BUILD 4 ALL) vs State file of ${esc(v.fileDate)} (now).</p>
 <div class="row">
 <div class="box gray" style="flex:0 0 540px"><div class="l"><b>Before (BUILD 4 ALL, Dec 5–12)</b></div>
-<ul><li>${esc(then.cash)} for ${esc(then.groups)} groups</li><li>Matching, privacy filter, search, claim steps</li><li>${esc(then.tests)} automated tests</li></ul></div>
+<ul><li>${esc(then.cash)} for ${esc(then.groups)} groups (file of ${esc(then.fileDate)})</li><li>Matching, privacy filter, search, claim steps</li><li>${esc(then.tests)} automated tests</li></ul></div>
 <div class="box green"><div class="l"><b>Built for this competition</b></div>
-<ul><li>${esc(total)} for ${esc(groups)} groups (fresh file)</li><li>Offer checker · letter scanner · reply writer</li><li>Claim packet · money check-up for treasurers</li><li>Where money gets lost · who is left behind · Oklahoma</li><li>${esc(v.tests)} automated tests</li></ul></div>
+<ul><li>${esc(total)} for ${esc(groups)} groups (file of ${esc(v.fileDate)})</li><li>Offer checker · letter scanner · reply writer</li><li>Claim packet · money check-up for treasurers</li><li>Where money gets lost · who is left behind · Oklahoma</li><li>${esc(v.tests)} automated tests</li></ul></div>
 </div>`, "Full list: DISCLOSURE.md"),
     },
     {
       file: "13-extension.png",
       caption: `The Chrome extension. Owed shows up where treasurers already look: on a ProPublica Nonprofit Explorer page for a California group, a card says how much the State is holding, who holds it, the file date, and gives a "Make my claim kit" button. It also adds the 10% finder-fee warning to State Controller search results. Free, no sign-up, no network calls, no permissions. Load unpacked (not in the Chrome Web Store yet). Picture: the real ProPublica page for one matched group.`,
-      html: pictureCard(13, "Chrome extension", "Owed shows up on the page you are already reading.", "Open a California group on ProPublica and a card tells you if the State is holding money for it, who holds it, and how to claim it free. No sign-up, nothing sent anywhere.", "ext.png", "Owed for Chrome · a real ProPublica page"),
+      html: pictureCard(13, "Chrome extension", "Owed shows up on the page you are already reading.", "Open a California group on ProPublica and a card tells you if the State is holding money for it, who holds it, and how to claim it free. No sign-up, nothing sent anywhere.", "ext-card.png", "Owed for Chrome · a real ProPublica page", "fit"),
     },
   ];
 }
