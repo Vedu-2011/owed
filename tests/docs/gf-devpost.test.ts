@@ -60,7 +60,7 @@ describe("docs/gf/DEVPOST.md", () => {
     expect(text).toMatch(/holds only about \d+% of the real matches/);
   });
   it("opens with the builder line, the why slot, the 60-second box, the results table and the judge's map, in that order", () => {
-    const order = ["**Earlier projects by the same builder:**", "[VEDHANTH:", "### Try it in 60 seconds", "### Results", "### Judge's map"].map((m) => text.indexOf(m));
+    const order = ["Earlier: Second Look", "[VEDHANTH:", "### Try it in 60 seconds", "### Results", "### Judge's map"].map((m) => text.indexOf(m));
     expect(order.every((i) => i >= 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
     for (const k of ["Creativity", "Execution", "Practical Impact", "Presentation"]) expect(text).toContain(`**${k}`);
@@ -71,6 +71,7 @@ describe("docs/gf/DEVPOST.md", () => {
     const rubric = ["Creativity & Innovation", "Execution & Functionality", "Practical Impact & Relevance", "Presentation & Clarity"];
     expect(heads.filter((h) => rubric.includes(h))).toEqual(rubric);
     for (const t of [text, body(buildDevpostLong())]) expect(t.slice(0, 900)).toMatch(/The treasurer of Somis Christian Community Church in Simi Valley can open Owed/);
+    expect(text.slice(0, 80)).toContain("Aiming for: Best Practical Impact");
     expect(buildDevpostLong()).toContain("## Presentation & Clarity");
   });
   it("has a tagline with the real number, and the five picture files exist", () => {
