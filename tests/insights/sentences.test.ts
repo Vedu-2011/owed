@@ -18,29 +18,32 @@ function skewed(topCash: number, topProps: number): Insights {
 }
 
 describe("bigSentence", () => {
-  it("names the biggest type from the data, with its dollars and share (sample)", () => {
+  it("leads with the most common kind by count, with its dollars (sample)", () => {
     const s = bigSentence(sample())!;
-    // Sample: Accounts Payable $18,250.40 of $46,367 → 39%, under half → "The biggest share".
-    expect(s.lead).toBe("The biggest share of the money nonprofits lose is accounts payable: $18,250 in 14 payments, out of $46,367 (39%).");
+    expect(s.lead).toMatch(/^The most common kind is [a-z ]+: \d[\d,]* of \d[\d,]* payments, \$[\d,]+ in all\.$/);
+  });
+
+  it("gives the biggest dollar amount second, and calls one payment one payment", () => {
+    const s = bigSentence(skewed(3000, 1))!;
+    expect(s.lead).toBe("The most common kind is accounts payable: 40 of 41 payments, $1,000 in all.");
+    expect(s.count).toBe("The biggest dollar amount is commissions: one payment of $3,000, out of $4,000 (75%).");
+    expect(`${s.lead} ${s.count}`).not.toMatch(/\blos[et]\b/i);
+  });
+
+  it("says how many payments when the biggest amount is more than one", () => {
+    expect(bigSentence(skewed(3000, 2))!.count).toContain("$3,000 in 2 payments, out of");
+  });
+
+  it("has no second line when the count leader is also the dollar leader", () => {
+    const s = bigSentence(skewed(3000, 50))!;
+    expect(s.lead).toBe("The most common kind is commissions: 50 of 90 payments, $3,000 in all.");
     expect(s.count).toBeNull();
-  });
-
-  it('says "Most" only when the top type is over half', () => {
-    expect(bigSentence(skewed(3000, 1))!.lead.startsWith("Most of the money nonprofits lose is commissions: $3,000 in one payment, out of $4,000 (75%)")).toBe(true);
-    expect(bigSentence(skewed(1000, 1))!.lead.startsWith("The biggest share")).toBe(true);
-  });
-
-  it("adds the most common kind by count when the top type is only a few payments", () => {
-    expect(bigSentence(skewed(3000, 1))!.count).toBe("The most common kind is accounts payable: 40 of 41 payments.");
-    expect(bigSentence(skewed(3000, 2))!.lead).toContain("$3,000 in 2 payments, out of");
-    expect(bigSentence(skewed(3000, 2))!.count).toContain("The most common kind");
-    expect(bigSentence(skewed(3000, 10))!.count).toBeNull();
   });
 
   it("works in Spanish", () => {
     const s = bigSentence(skewed(3000, 1), "es")!;
-    expect(s.lead).toBe("La mayor parte del dinero que pierden las organizaciones sin fines de lucro es comisiones: $3,000 en un pago, de $4,000 (75%).");
-    expect(s.count).toBe("Lo que más se repite es cuentas por pagar: 40 de 41 pagos.");
+    expect(s.lead).toBe("Lo más común es cuentas por pagar: 40 de 41 pagos, $1,000 en total.");
+    expect(s.count).toBe("La mayor suma en dólares es comisiones: un solo pago de $3,000, de $4,000 (75%).");
   });
 
   it("returns null when there is no money", () => {

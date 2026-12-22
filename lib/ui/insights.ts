@@ -45,33 +45,29 @@ const byCashDesc = <T extends { cash: number }>(xs: readonly T[]) => [...xs].sor
 export interface BigSentence { lead: string; count: string | null }
 
 /**
- * The one plain answer at the top of the page. "Most" is only said when the top type really is over half the money.
- * When the top type is only a few payments, a second line says what is most common by count, so one huge payment
- * can't paint the whole picture.
+ * The one plain answer at the top. It leads with the COUNT view (what happens most often), because one huge payment can
+ * hide the usual case. A second line gives the biggest dollar amount, and says "one payment" when it is just one.
+ * Nothing here says "lost": a commission paid to a group is one payment, not proof of a loss.
  */
 export function bigSentence(d: Insights, lang: Lang = "en"): BigSentence | null {
-  const types = byCashDesc(d.byPropertyType).filter((t) => t.cash > 0);
-  const top = types[0];
+  const top = byCashDesc(d.byPropertyType).filter((t) => t.cash > 0)[0];
   if (!top || d.totals.cash <= 0) return null;
-  const label = (t: (typeof types)[number]) => softLower(lang === "es" ? t.labelEs : t.label);
+  const label = (t: (typeof d.byPropertyType)[number]) => softLower(lang === "es" ? t.labelEs : t.label);
+  const byCount = [...d.byPropertyType].sort((a, b) => b.properties - a.properties || b.cash - a.cash)[0] ?? top;
+  const es = lang === "es";
+  const n = (x: number) => x.toLocaleString("en-US");
+  const lead = es
+    ? `Lo más común es ${label(byCount)}: ${n(byCount.properties)} de ${n(d.totals.properties)} pagos, ${formatDollars(byCount.cash)} en total.`
+    : `The most common kind is ${label(byCount)}: ${n(byCount.properties)} of ${n(d.totals.properties)} payments, ${formatDollars(byCount.cash)} in all.`;
+  if (byCount.code === top.code) return { lead, count: null };
   const share = pct(top.cash, d.totals.cash, lang);
-  const n0 = top.properties;
-  const amount = lang === "es"
-    ? `${formatDollars(top.cash)} en ${n0 === 1 ? "un pago" : `${n0.toLocaleString("en-US")} pagos`}`
-    : `${formatDollars(top.cash)} in ${n0 === 1 ? "one payment" : `${n0.toLocaleString("en-US")} payments`}`;
   const total = formatDollars(d.totals.cash);
-  const most = top.cash * 2 > d.totals.cash;
-  const lead = lang === "es"
-    ? `${most ? "La mayor parte" : "La parte más grande"} del dinero que pierden las organizaciones sin fines de lucro es ${label(top)}: ${amount}, de ${total} (${share}).`
-    : `${most ? "Most" : "The biggest share"} of the money nonprofits lose is ${label(top)}: ${amount}, out of ${total} (${share}).`;
-
-  const byCount = [...d.byPropertyType].sort((a, b) => b.properties - a.properties || b.cash - a.cash)[0];
-  const fewPayments = top.properties <= 3;
-  if (!fewPayments || !byCount || byCount.code === top.code) return { lead, count: null };
-  // The lead already says how many payments the top type is; this line gives the most common kind by count.
-  const count = lang === "es"
-    ? `Lo que más se repite es ${label(byCount)}: ${byCount.properties} de ${d.totals.properties} pagos.`
-    : `The most common kind is ${label(byCount)}: ${byCount.properties} of ${d.totals.properties} payments.`;
+  const amount = es
+    ? (top.properties === 1 ? `un solo pago de ${formatDollars(top.cash)}` : `${formatDollars(top.cash)} en ${n(top.properties)} pagos`)
+    : (top.properties === 1 ? `one payment of ${formatDollars(top.cash)}` : `${formatDollars(top.cash)} in ${n(top.properties)} payments`);
+  const count = es
+    ? `La mayor suma en dólares es ${label(top)}: ${amount}, de ${total} (${share}).`
+    : `The biggest dollar amount is ${label(top)}: ${amount}, out of ${total} (${share}).`;
   return { lead, count };
 }
 

@@ -128,6 +128,9 @@ describe("holderKind", () => {
     ["Example Payments LLC", "payments"], ["Made Up Merchant Services", "payments"],
     ["Pretend Payroll Payments", "payroll_vendor"], // payroll rule comes first
     ["State of Nowhere Department of Health", "government"], ["Fake Unified School District Medical Fund", "government"], // old rules keep their answers
+    // Round 3: named companies whose names do not say what they are
+    ["PAYPAL", "payments"], ["PAYPAL INC", "payments"], ["STRIPE INC", "payments"], ["AETNA INC", "health_plan"],
+    ["Paypals Pizza", "other"], ["Striped Awnings Inc", "other"],
     ["Healthy Foods Inc", "other"], ["Repayments Ltd", "other"], // whole words only
   ])("%s → %s", (name, kind) => expect(holderKind(name)).toBe(kind));
 });
