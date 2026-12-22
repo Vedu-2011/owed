@@ -75,7 +75,7 @@ describe("docs/gf/DEVPOST.md", () => {
   });
   it("has a tagline with the real number, and the five picture files exist", () => {
     const vals = buildValues();
-    expect(filled).toContain(`${vals["tagline.money"]} the State holds for ${vals["totals.confirmed.orgsWithCash"]} nonprofits`);
+    expect(filled).toContain(`${vals["tagline.money"]} the State holds for ${vals["totals.confirmed.orgsWithCash"]} nonprofits: claim free`);
     for (const n of ["01-home", "02-check-verdict", "03-claim-packet", "04-insights", "05-proof"]) {
       expect(text).toContain(`docs/gf/writeup/${n}.png`);
       expect(existsSync(path.join(ROOT, `docs/gf/writeup/${n}.png`))).toBe(true);

@@ -6,11 +6,13 @@ Filled from public-data/live/*.json, bench/results.json, docs/DATA-NOTES.md and 
 Owed
 
 ## Tagline (60 characters or less)
-$3.98M the State holds for 487 nonprofits: find it free
+$3.98M the State holds for 487 nonprofits: claim free
 
 ## About the project (paste between the lines)
 -----
-**Owed won Best Education & Social Impact at BUILD 4 ALL (Dec 2026).** **Earlier projects by the same builder:** Second Look (IceHacks Best AI Hack) · Wattch (STEM2Connect Honorable Mention).
+**Aiming for: Best Practical Impact.**
+
+**Owed won Best Education & Social Impact at BUILD 4 ALL (Dec 2026).** Earlier: Second Look (IceHacks Best AI Hack), Wattch (STEM2Connect Honorable Mention).
 
 The treasurer of Somis Christian Community Church in Simi Valley can open Owed, search the group's name and see $1,314.20 that the State holds for it, with the proof. Then check a finder's offer on that money, print the claim kit and file for free on the State's site. Owed does this for **487 nonprofits: $3,977,248.02**.
 

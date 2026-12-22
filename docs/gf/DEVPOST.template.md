@@ -2,7 +2,7 @@
 Owed
 
 ## Tagline (60 characters or less)
-{{tagline.money}} the State holds for {{totals.confirmed.orgsWithCash}} nonprofits: find it free
+{{tagline.money}} the State holds for {{totals.confirmed.orgsWithCash}} nonprofits: claim free
 
 ## About the project (paste between the lines)
 -----

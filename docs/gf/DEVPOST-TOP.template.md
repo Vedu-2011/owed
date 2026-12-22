@@ -1,4 +1,6 @@
-**Owed won Best Education & Social Impact at BUILD 4 ALL (Dec 2026).** **Earlier projects by the same builder:** Second Look (IceHacks Best AI Hack) · Wattch (STEM2Connect Honorable Mention).
+**Aiming for: Best Practical Impact.**
+
+**Owed won Best Education & Social Impact at BUILD 4 ALL (Dec 2026).** Earlier: Second Look (IceHacks Best AI Hack), Wattch (STEM2Connect Honorable Mention).
 
 The treasurer of {{example.name}} in {{example.city}} can open Owed, search the group's name and see {{example.cash}} that the State holds for it, with the proof. Then check a finder's offer on that money, print the claim kit and file for free on the State's site. Owed does this for **{{totals.confirmed.orgsWithCash}} nonprofits: ${{totals.confirmed.cents}}**.
 
