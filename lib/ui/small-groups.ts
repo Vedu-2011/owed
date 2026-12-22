@@ -98,17 +98,22 @@ export const SMALL_FIRST_UNDER = 2_000;
 /** Kinds shown first in the "small groups first" row: the community groups Owed is about. */
 export const SMALL_FIRST_KINDS: readonly KindGroup[] = ["schools", "food", "youth", "faith"];
 
+/** Groups whose Confirmed cash shows as less than `under` dollars (same cut as the bucket chart and the "small first" row). */
+export function owedUnder(results: readonly OrgResult[], under: number = SMALL_FIRST_UNDER): OrgResult[] {
+  return results.filter((r) => {
+    const c = toCents(tierTotal(r, "confirmed"));
+    // A card shows whole dollars, so a $1,999.60 group would read "$2,000" under "less than $2,000": cut at the rounded value.
+    return c > 0 && c < under * 100 - 50;
+  });
+}
+
 /**
  * A few small groups to show before the biggest ones: only groups with Confirmed cash under `under` dollars.
  * PTAs, food, youth and faith groups come first; other kinds only fill empty spots. Within each, picked the same
  * mixed way as smallGroupPicks (kinds and towns mixed, near the middle of those small amounts). Biggest first.
  */
 export function smallFirstPicks(results: readonly OrgResult[], n = 3, under: number = SMALL_FIRST_UNDER): GroupRow[] {
-  const small = results.filter((r) => {
-    const c = toCents(tierTotal(r, "confirmed"));
-    // A card shows whole dollars, so a $1,999.60 group would read "$2,000" under "less than $2,000": cut at the rounded value.
-    return c > 0 && c < under * 100 - 50;
-  });
+  const small = owedUnder(results, under);
   const first = small.filter((r) => SMALL_FIRST_KINDS.includes(kindGroupOf(r.org.kind)));
   const rest = small.filter((r) => !SMALL_FIRST_KINDS.includes(kindGroupOf(r.org.kind)));
   const picks = smallGroupPicks(first, n);

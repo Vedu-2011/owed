@@ -240,7 +240,7 @@ function LawNote({ t }: { t: MethodStrings }) {
         {l.links.map((k) => <li key={k.href}><a href={k.href} lang="en" className={LINK} rel="noopener noreferrer">{k.label}</a></li>)}
       </ul>
       <p className="max-w-prose">{l.why}</p>
-      <p className="max-w-prose rounded-xl bg-[#FBEFD3] p-4 text-[#6B4200]" data-testid="law-why-slot">{l.whySlot}</p>
+      {l.whySlot.trim() ? <p className="max-w-prose rounded-xl bg-[#FBEFD3] p-4 text-[#6B4200]" data-testid="law-why-slot">{l.whySlot}</p> : null}
       <div className="max-w-prose rounded-2xl bg-[#ECEAE4] p-5" data-testid="law-expert">
         <h3 className="text-xl font-semibold">{l.expertHeading}</h3>
         <blockquote lang="en" className="mt-2 italic">{l.quote}</blockquote>

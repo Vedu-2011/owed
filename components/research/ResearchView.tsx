@@ -116,6 +116,7 @@ export function ResearchView({ facts, checks, downloads, leftBehind, t = RESEARC
           <span className="font-semibold">{lab.author}</span>, {lab.affiliation}
         </p>
         <AwardLine lang={lang} />
+        <p className="text-quiet" data-testid="learning-line-top">{t.learningLine}</p>
         {leftBehind ? <p className="text-lg text-quiet" data-testid="data-line">{lab.dataLine(formatDate(leftBehind.dataDates.controllerFile, lang), formatDate(leftBehind.dataDates.irsFile, lang))}</p> : null}
         <p className="text-lg text-quiet">{lab.statusLine}</p>
         <nav aria-label={lab.headerLinks.paper} className="flex flex-wrap gap-x-6" data-testid="header-links">

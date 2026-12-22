@@ -7,25 +7,20 @@ interface NavItem { label: string; href: string }
 // Pages that have a Spanish version. Everything else stays English when you switch.
 const HAS_SPANISH = [/^\/$/, /^\/org\/[^/]+$/, /^\/claim$/, /^\/method$/, /^\/insights$/, /^\/check$/, /^\/research$/, /^\/checkup$/];
 
+// Four links plus "More" (it jumps to the page footer, which lists the rest). Keeps the header to one row on wide screens.
 const NAV_EN: NavItem[] = [
   { label: "Find a group", href: "/#find" },
-  { label: "Map", href: "/places" },
-  { label: "Where money gets lost", href: "/insights" },
   { label: "Is this offer fair?", href: "/check" },
-  { label: "Money check-up", href: "/checkup" },
-  { label: "How it decides", href: "/how" },
-  { label: "Method", href: "/method" },
+  { label: "Where money gets lost", href: "/insights" },
   { label: "Claim help", href: "/claim" },
+  { label: "More", href: "#more" },
 ];
 const NAV_ES: NavItem[] = [
   { label: "Buscar un grupo", href: "/es#find" },
-  { label: "Mapa", href: "/places" },
-  { label: "Dónde se pierde", href: "/es/insights" },
   { label: "¿Es justa esta oferta?", href: "/es/check" },
-  { label: "Chequeo de dinero", href: "/es/checkup" },
-  { label: "Cómo decide", href: "/how" },
-  { label: "Método", href: "/es/method" },
+  { label: "Dónde se pierde", href: "/es/insights" },
   { label: "Ayuda para reclamar", href: "/es/claim" },
+  { label: "Más", href: "#more" },
 ];
 
 // The links use prefetch={false}: the default viewport prefetch pulled seven more pages (about 70 KB) on every page view,
@@ -43,12 +38,11 @@ export function SiteHeader() {
   const es = pathname === "/es" || pathname.startsWith("/es/");
   const nav = es ? NAV_ES : NAV_EN;
   const isHere = (href: string) => href === pathname;
-  // The Spanish links are longer: one row needs about 1,300 px but the page column is 1,152 px, so on wide screens
-  // they get their own row under the logo and may wrap. English fits one row only from 1280 px up (tighter padding there); below that it wraps like Spanish (nothing may ever scroll sideways).
-  const row = es ? "" : "xl:flex-nowrap";
-  const switchOrder = es ? "lg:ml-auto" : "lg:ml-auto xl:order-last";
-  const navWidth = es ? "lg:w-full lg:p-0" : "lg:w-full lg:p-0 xl:w-auto";
-  const listWrap = es ? "" : "xl:w-max xl:flex-nowrap";
+  // Four links + More fit one row from 1280 px up in both languages; below that they wrap (nothing scrolls sideways).
+  const row = "xl:flex-nowrap";
+  const switchOrder = "lg:ml-auto xl:order-last";
+  const navWidth = "lg:w-full lg:p-0 xl:w-auto";
+  const listWrap = "xl:w-max xl:flex-nowrap";
   return (
     <header className="print:hidden md:sticky top-0 z-30 bg-paper/95 shadow-[0_1px_0_rgb(28_36_32/.04),0_6px_18px_-12px_rgb(28_36_32/.25)] backdrop-blur supports-[backdrop-filter]:bg-paper/85">
       <div className={`mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 px-4 md:px-8 ${row}`}>

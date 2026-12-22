@@ -111,7 +111,7 @@ describe("softLower + bad files", () => {
 
 describe("otherHolderNote", () => {
   it("shows the 'other' share with dollars and count", () => {
-    expect(otherHolderNote(sample())).toBe('Less than 1% of the money ($300, 1 payment) comes from holders whose name doesn\'t say what they are. That\'s why they show as "Other". We don\'t guess.');
+    expect(otherHolderNote(sample())).toBe('Less than 1% of the money ($300, 1 payment) comes from holders whose name doesn\'t say what they are. That\'s why they show as "Other". I don\'t guess.');
     expect(otherHolderNote(sample(), "es")!.startsWith("Menos del 1% del dinero")).toBe(true);
   });
   it("is null when there is no 'other' money", () => {

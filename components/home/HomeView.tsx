@@ -21,7 +21,7 @@ import { nearData } from "@/lib/ui/home-rows";
 import { HOME_STRINGS, type HomeStrings } from "@/lib/ui/home-strings";
 import { formatDate, formatDollars, homeFacts } from "@/lib/ui/money";
 import {
-  amountBuckets, claimStarted, halfBelow, hasRecordDates, mostRecords, namedKinds, newestRecords, otherKindCount, SMALL_FIRST_UNDER,
+  amountBuckets, claimStarted, halfBelow, hasRecordDates, mostRecords, owedUnder, namedKinds, newestRecords, otherKindCount, SMALL_FIRST_UNDER,
   smallFirstPicks, smallGroupPicks,
 } from "@/lib/ui/small-groups";
 import { readInsights } from "@/lib/ui/insights";
@@ -60,7 +60,7 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
   const firstSmall = smallFirstPicks(results, SMALL_FIRST);
   const firstSmallEins = new Set(firstSmall.map((g) => g.ein));
   // The later "small ones" cards skip the groups already shown up top.
-  const smallPicks = smallGroupPicks(results.filter((r) => !firstSmallEins.has(r.org.ein)), SMALL_PICKS);
+  const smallPicks = smallGroupPicks(owedUnder(results).filter((r) => !firstSmallEins.has(r.org.ein)), SMALL_PICKS);
   // One median for the whole site: the number /insights prints, read from insights.json (computed here only without it).
   const half = readInsights()?.stats?.medianGroupCash ?? halfBelow(results);
   const started = claimStarted(results);
@@ -95,9 +95,6 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
               <a href={f.cards[0].href} data-testid="hero-check-button" className="inline-flex min-h-14 items-center rounded-xl bg-paper px-7 text-lg font-semibold text-money-dark hover:bg-green-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-paper">
                 {f.heroCheckButton}
               </a>
-              <a href="#hero-search" data-testid="hero-search-button" className="inline-flex min-h-14 items-center rounded-xl bg-money-dark px-7 text-lg font-semibold text-paper hover:bg-money-dark/80 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-paper">
-                {f.heroSearchButton}
-              </a>
             </p>
             <AwardLine lang={lang} tone="onGreen" />
           </div>
@@ -109,13 +106,19 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
                 return <HeroSearch rows={q.trim() ? groupRows(results) : []} defaultQuery={q} {...searchProps} />;
               })}
             </Suspense>
+            <Suspense fallback={<MoneyNearYou {...nearProps} data={NO_NEAR_DATA} defaultQuery="" />}>
+              {searchParams.then((sp) => {
+                const q = firstString(sp.near);
+                return <MoneyNearYou {...nearProps} data={q.trim() ? nearData(results, places) : NO_NEAR_DATA} defaultQuery={q} />;
+              })}
+            </Suspense>
           </div>
         </div>
       </section>
 
       <div className="bleed bg-money-dark py-10 text-paper" data-testid="hero-facts">
-        <div className="grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:items-start">
-          <div className="space-y-5">
+        <div className="grid gap-8">
+          <div className="max-w-2xl space-y-5">
             <HeroSafetyLine f={f} checkHref={f.cards[0].href} />
             {kindWords.length > 0 || half !== null ? (
               <p className="max-w-xl text-xl text-paper" data-testid="hero-kinds">
@@ -136,19 +139,11 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
               {lines.cantTell && <p data-testid="cant-tell-line">{lines.cantTell}</p>}
             </div>
             <nav aria-label={h.helpLabel} className="flex flex-wrap gap-x-6 gap-y-1" data-testid="help-links">
-              <a href="#start-here" className={HERO_LINK}>{f.cards[2].title}</a>
+              <a href="#start-here" className={HERO_LINK}>{f.startTitle}</a>
               <a href="#near-you" className={HERO_LINK}>{h.helpNear}</a>
               {firstSmall.length > 0 ? <a href="#small-first" className={HERO_LINK}>{h.helpTell}</a> : null}
               <a href="/ok" lang="en" className={HERO_LINK} data-testid="ok-link">{lang === "es" ? "También: Oklahoma" : "Also: Oklahoma"}</a>
             </nav>
-          </div>
-          <div className="min-w-0">
-            <Suspense fallback={<MoneyNearYou {...nearProps} data={NO_NEAR_DATA} defaultQuery="" />}>
-              {searchParams.then((sp) => {
-                const q = firstString(sp.near);
-                return <MoneyNearYou {...nearProps} data={q.trim() ? nearData(results, places) : NO_NEAR_DATA} defaultQuery={q} />;
-              })}
-            </Suspense>
           </div>
         </div>
       </div>

@@ -148,7 +148,8 @@ export const METHOD_ES: MethodStrings = {
     ],
     links: LAW_LINKS,
     why: "Por qué Owed mira a las organizaciones sin fines de lucro: fue mi decisión sobre a quién ayudar a encontrar su dinero perdido. No es una afirmación de que la ley las trate distinto.",
-    whySlot: "[VEDHANTH: your own why, 1–2 sentences]",
+    // Vedhanth's own "why I built this" line. Empty on purpose: the page shows the line only when this is filled in.
+    whySlot: "",
     expertHeading: "Lo que me dijo un profesor de derecho",
     quote: "\u201CThe state should handle their unclaimed property the same way it handles unclaimed property belonging to anyone. What the state does should be limited to what the relevant statute says.\u201D",
     credit: "John V. Orth, William Rand Kenan, Jr. Professor of Law (emeritus), University of North Carolina. Correo del 22 de dic. de 2026; dijo que puedo citarlo. (Cita en su inglés original.)",

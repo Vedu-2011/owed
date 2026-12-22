@@ -200,6 +200,7 @@ export function CheckView({ searchParams, lang }: { searchParams: Promise<Search
         <p className="max-w-prose text-lg xl:text-xl">{w.intro}</p>
         {lang === "en" ? <p className="font-semibold" data-testid="check-safety">{w.safety}</p> : null}
         <p className="font-semibold" data-testid="check-finder-note">{w.finderNote}</p>
+        <p className="text-quiet" data-testid="check-learning-top">{w.notAdvice}</p>
       </header>
 
       <FormAndResult searchParams={searchParams} w={w} lang={lang} />
