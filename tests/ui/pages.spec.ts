@@ -50,7 +50,7 @@ for (const pg of PAGES) {
 
 test("home headline is built by code and search finds a group", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByTestId("headline")).toHaveText(/^\$[\d,]+ that the State is holding for [\d,]+ California nonprofits$/);
+  await expect(page.getByTestId("headline")).toHaveText(/^\$[\d,]+ confirmed, held by the State for [\d,]+ California nonprofits$/);
   await page.locator("form[data-ready]").waitFor();
   await page.getByRole("searchbox").fill(EX.confirmed.name);
   // Results show while typing; a tap on one opens the group page.
@@ -64,7 +64,7 @@ test("home headline is built by code and search finds a group", async ({ page })
 
 test("home says what the headline counts, in English and Spanish", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByText("confirmed matches we checked by name and town")).toBeVisible();
+  await expect(page.getByText("confirmed matches I checked by name and town")).toBeVisible();
   await expect(page.getByTestId("biggest-line")).toHaveText(/^The biggest single group holds \$[\d,]+ of this \([\d.]+%\)\.$/);
   await page.goto("/es");
   await expect(page.getByText("coincidencias confirmadas que revisamos por nombre y ciudad")).toBeVisible();

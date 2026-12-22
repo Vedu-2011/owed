@@ -220,7 +220,8 @@ export const METHOD_EN: MethodStrings = {
     ],
     links: LAW_LINKS,
     why: "Why Owed looks at nonprofits: it was my choice of whose lost money to help find. It is not a claim that the law treats nonprofits differently.",
-    whySlot: "[VEDHANTH: your own why, 1–2 sentences]",
+    // Vedhanth's own "why I built this" line. Empty on purpose: the page shows the line only when this is filled in.
+    whySlot: "",
     expertHeading: "What a law professor told me",
     quote: "\u201CThe state should handle their unclaimed property the same way it handles unclaimed property belonging to anyone. What the state does should be limited to what the relevant statute says.\u201D",
     credit: "John V. Orth, William Rand Kenan, Jr. Professor of Law (emeritus), University of North Carolina. Email, Dec 22, 2026; he said I may quote him.",

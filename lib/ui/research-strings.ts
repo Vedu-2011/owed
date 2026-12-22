@@ -99,7 +99,7 @@ const CHECK_NAMES_EN: Record<CheckId, string> = {
 };
 
 export const RESEARCH_EN: ResearchStrings = {
-  title: "Research · Owed",
+  title: "Research",
   description: "Owed as a research dataset: the question, the data, the method, the accuracy checks with ranges, the files to download, and open questions.",
   switchLink: { href: "/es/research", label: "Leer en español" },
   kicker: "For researchers and teachers",
@@ -225,7 +225,7 @@ export const RESEARCH_EN: ResearchStrings = {
 
 export const RESEARCH_ES: ResearchStrings = {
   ...RESEARCH_EN,
-  title: "Investigación · Owed",
+  title: "Investigación",
   description: "Owed como conjunto de datos para investigar: la pregunta, los datos, el método, las revisiones de precisión con rangos, los archivos para descargar y preguntas abiertas.",
   switchLink: { href: "/research", label: "Read in English" },
   kicker: "Para investigadores y maestros",

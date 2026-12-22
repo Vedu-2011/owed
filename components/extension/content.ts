@@ -28,7 +28,7 @@ export const EXT_EN: ExtensionWords = {
   intro:
     "Treasurers look up their group on ProPublica and on the State Controller's search. This small extension adds Owed to those pages. If the State is holding money for the group, you see how much, who holds it, and a button to make your claim kit.",
   download: "Download the extension (zip)",
-  downloadHint: "Made for Chrome.",
+  downloadHint: "Made for Chrome. It is not in the Chrome Web Store yet, so you load it unpacked. That takes about 2 minutes: the steps are below.",
   seeHeading: "What you see",
   shot1Alt: "A ProPublica Nonprofit Explorer page for a California group with an Owed card under the group's name saying $825.70 is waiting at the State Controller, and a Make my claim kit button.",
   shot1Caption: "On a ProPublica group page: the amount, who holds it, the file date, and the claim kit button.",
@@ -65,7 +65,7 @@ export const EXT_ES: ExtensionWords = {
   intro:
     "Los tesoreros buscan a su grupo en ProPublica y en la búsqueda del Contralor del Estado. Esta extensión pequeña agrega Owed a esas páginas. Si el Estado tiene dinero del grupo, usted ve cuánto, quién lo tiene y un botón para preparar su paquete de reclamo.",
   download: "Descargar la extensión (zip)",
-  downloadHint: "Hecha para Chrome.",
+  downloadHint: "Hecha para Chrome. Todavía no está en la Chrome Web Store, así que se carga sin empaquetar. Toma unos 2 minutos: los pasos están abajo.",
   seeHeading: "Lo que verá",
   shot1Alt: "Una página de ProPublica Nonprofit Explorer de un grupo de California con una tarjeta de Owed debajo del nombre que dice que hay $825.70 esperando en el Contralor del Estado, y un botón para preparar el paquete de reclamo.",
   shot1Caption: "En la página de un grupo en ProPublica: el monto, quién lo tiene, la fecha del archivo y el botón del paquete de reclamo.",

@@ -106,13 +106,19 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
                 return <HeroSearch rows={q.trim() ? groupRows(results) : []} defaultQuery={q} {...searchProps} />;
               })}
             </Suspense>
+            <Suspense fallback={<MoneyNearYou {...nearProps} data={NO_NEAR_DATA} defaultQuery="" />}>
+              {searchParams.then((sp) => {
+                const q = firstString(sp.near);
+                return <MoneyNearYou {...nearProps} data={q.trim() ? nearData(results, places) : NO_NEAR_DATA} defaultQuery={q} />;
+              })}
+            </Suspense>
           </div>
         </div>
       </section>
 
       <div className="bleed bg-money-dark py-10 text-paper" data-testid="hero-facts">
-        <div className="grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:items-start">
-          <div className="space-y-5">
+        <div className="grid gap-8">
+          <div className="max-w-2xl space-y-5">
             <HeroSafetyLine f={f} checkHref={f.cards[0].href} />
             {kindWords.length > 0 || half !== null ? (
               <p className="max-w-xl text-xl text-paper" data-testid="hero-kinds">
@@ -138,14 +144,6 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
               {firstSmall.length > 0 ? <a href="#small-first" className={HERO_LINK}>{h.helpTell}</a> : null}
               <a href="/ok" lang="en" className={HERO_LINK} data-testid="ok-link">{lang === "es" ? "También: Oklahoma" : "Also: Oklahoma"}</a>
             </nav>
-          </div>
-          <div className="min-w-0">
-            <Suspense fallback={<MoneyNearYou {...nearProps} data={NO_NEAR_DATA} defaultQuery="" />}>
-              {searchParams.then((sp) => {
-                const q = firstString(sp.near);
-                return <MoneyNearYou {...nearProps} data={q.trim() ? nearData(results, places) : NO_NEAR_DATA} defaultQuery={q} />;
-              })}
-            </Suspense>
           </div>
         </div>
       </div>
