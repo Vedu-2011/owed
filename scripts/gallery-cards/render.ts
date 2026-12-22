@@ -64,7 +64,7 @@ const shot = (file: string) => `data:image/png;base64,${readFileSync(path.join(O
 
 const CSS = `
 *{box-sizing:border-box;margin:0;padding:0}
-body{width:1600px;height:900px;background:#FBF8F2;color:#1C2420;font-family:"Public Sans",ui-sans-serif,system-ui,-apple-system,sans-serif;padding:72px 96px;display:flex;flex-direction:column;overflow:hidden}
+body{width:1600px;height:900px;background:#FBF8F2;color:#1C2420;font-family:"Public Sans",ui-sans-serif,system-ui,-apple-system,sans-serif;padding:72px 96px 116px;display:flex;flex-direction:column;overflow:hidden}
 .kick{font-size:26px;font-weight:700;color:#0E5A3A;letter-spacing:.02em;text-transform:uppercase}
 .num{color:#0E5A3A;opacity:.55;margin-right:14px}
 h1{font-family:"Source Serif 4","Source Serif Pro",Georgia,serif;font-size:64px;line-height:1.1;margin-top:18px;font-weight:700}
@@ -258,16 +258,16 @@ const THUMB_AWARD = "Winner, BUILD 4 ALL";
 const THUMB_CSS = `
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:${THUMB_W}px;height:${THUMB_H}px;overflow:hidden}
-body{background:#0E5138;font-family:Manrope,"Public Sans",ui-sans-serif,system-ui,sans-serif;color:#F6F1E6;position:relative;-webkit-font-smoothing:antialiased}
-.glow{position:absolute;inset:0;background:radial-gradient(900px 700px at 100% 100%,rgba(255,188,149,.28),transparent 70%),radial-gradient(700px 500px at 0% 100%,rgba(46,140,100,.5),transparent 70%)}
-.edge{position:absolute;inset:0;box-shadow:inset 0 0 160px rgba(0,0,0,.25)}
+body{background:#0E5A3A;font-family:"Public Sans",ui-sans-serif,system-ui,sans-serif;color:#FBF8F2;position:relative;-webkit-font-smoothing:antialiased}
+.glow{position:absolute;inset:0;background:radial-gradient(800px 600px at 100% 100%,rgba(255,188,149,.18),transparent 70%)}
+.edge{position:absolute;inset:0;box-shadow:inset 0 0 120px rgba(0,0,0,.12)}
 .shot{position:absolute;left:640px;top:70px;width:940px;border-radius:30px;overflow:hidden;transform:rotate(-3deg);box-shadow:0 50px 120px rgba(0,0,0,.35),0 12px 30px rgba(0,0,0,.35)}
 .shot img{display:block;width:100%}
-.num{position:absolute;left:96px;top:470px;font-weight:800;font-size:190px;letter-spacing:-0.055em;line-height:.9;color:#F6F1E6;white-space:nowrap}
-.line{position:absolute;left:100px;top:670px;width:1300px;font-weight:700;font-size:52px;line-height:1.08;letter-spacing:-0.03em}
-.line em{font-style:normal;color:#9CC7B2}
-.asof{position:absolute;right:96px;bottom:100px;font-size:28px;font-weight:600;color:#9CC7B2}
-.chip{position:absolute;left:96px;bottom:84px;display:flex;align-items:center;gap:18px;background:#F6F1E6;color:#0E5138;border-radius:999px;padding:18px 34px 18px 22px;font-size:36px;font-weight:800;letter-spacing:-0.02em}
+.num{position:absolute;left:92px;top:440px;font-family:"Source Serif 4","Source Serif Pro",Georgia,serif;font-weight:700;font-size:200px;letter-spacing:-.02em;line-height:1;color:#FBF8F2;white-space:nowrap}
+.line{position:absolute;left:96px;top:668px;width:1300px;font-family:"Source Serif 4","Source Serif Pro",Georgia,serif;font-weight:700;font-size:54px;line-height:1.1}
+.line em{font-style:normal;color:#BFE3CD}
+.asof{position:absolute;right:96px;bottom:138px;font-size:28px;font-weight:600;color:#BFE3CD}
+.chip{position:absolute;left:96px;bottom:118px;display:flex;align-items:center;gap:18px;background:#FBF8F2;color:#0E5A3A;border-radius:999px;padding:18px 34px 18px 22px;font-size:36px;font-weight:800;letter-spacing:-0.02em}
 .dot{width:30px;height:30px;border-radius:50%;background:#FFBC95;box-shadow:0 0 24px #FFBC95}
 .chip span{font-weight:600;opacity:.75;font-size:30px}
 `;
@@ -277,7 +277,6 @@ export function thumbnail(): { html: string; text: string } {
   const groups = v["totals.confirmed.orgsWithCash"];
   const text = `${wholeDollars}: California is holding it for ${groups} nonprofits. Confirmed matches only. Find yours. (State file of ${v.fileDate})`;
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&display=block">
 <style>${THUMB_CSS}</style></head><body><div class="glow"></div>
 <div class="shot"><img alt="" src="${shot("thumb-check.png")}"></div>
 <div class="num">${esc(wholeDollars)}</div>
@@ -320,6 +319,11 @@ async function main() {
     "while the app runs with OWED_DATA=live). Rerun after any data change. Upload in this order (file number = upload position;",
     "on Dec 22 the cards were renumbered so \"what is new\" is 3rd and the Chrome extension 5th, MOCK-JUDGES-5 #14). Paste each caption under its image.",
     "",
+    "**Upload list = these 13 cards only** (Dec 22 gallery rule: 8 to 13 designed images, card 1 = one huge real number on a bold color).",
+    "No card was dropped: the set was already 13. The 8 raw screenshots in docs/gf/gallery/ (GALLERY-GF.md) and the 2 extension shots",
+    "are NOT uploaded: they are older, undesigned screenshots of the same pages and would push the gallery past 13.",
+    "Every card keeps its footer at least 13% above the bottom edge (Devpost crops the bottom); the thumbnail's lowest line is 12% up.",
+    "",
     "| File | Caption |",
     "|---|---|",
     ...list.map((c) => `| gallery-cards/${c.file} | ${c.caption.replace(/\|/g, "\\|")} |`),
@@ -329,6 +333,7 @@ async function main() {
     `docs/gf/thumbnail.png (1500×1000, THUMBNAIL-STANDARD) and docs/gf/thumbnail.jpg (upload copy): "${thumb.text}"`,
     "Picture inside it: the live /check verdict (`ONLY=thumb BASE_URL=https://owed-ashen.vercel.app node scripts/gallery-cards/shots.ts`).",
     "Use it as the Devpost project image and, cropped to 1280×720, the YouTube thumbnail. Top-left corner is left empty for Devpost's WINNER ribbon.",
+    "It matches card 1: same green (#0E5A3A), same huge serif number, same cream text.",
     "",
   ].join("\n");
   writeFileSync(path.join(ROOT, "docs/gf/GALLERY-CARDS.md"), md);

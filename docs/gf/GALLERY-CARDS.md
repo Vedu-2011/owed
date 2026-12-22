@@ -6,6 +6,11 @@ App pictures come from `docs/gf/gallery-cards/shots/` (remake with `BASE_URL=htt
 while the app runs with OWED_DATA=live). Rerun after any data change. Upload in this order (file number = upload position;
 on Dec 22 the cards were renumbered so "what is new" is 3rd and the Chrome extension 5th, MOCK-JUDGES-5 #14). Paste each caption under its image.
 
+**Upload list = these 13 cards only** (Dec 22 gallery rule: 8 to 13 designed images, card 1 = one huge real number on a bold color).
+No card was dropped: the set was already 13. The 8 raw screenshots in docs/gf/gallery/ (GALLERY-GF.md) and the 2 extension shots
+are NOT uploaded: they are older, undesigned screenshots of the same pages and would push the gallery past 13.
+Every card keeps its footer at least 13% above the bottom edge (Devpost crops the bottom); the thumbnail's lowest line is 12% up.
+
 | File | Caption |
 |---|---|
 | gallery-cards/01-hook.png | California is holding $3,977,248.02 for 487 nonprofits that never claimed it (Confirmed matches only). Half of them are owed $1,450 or less. Owed finds the money, checks finder offers and shows how to claim it for free. |
@@ -27,3 +32,4 @@ on Dec 22 the cards were renumbered so "what is new" is 3rd and the Chrome exten
 docs/gf/thumbnail.png (1500×1000, THUMBNAIL-STANDARD) and docs/gf/thumbnail.jpg (upload copy): "$3,977,248: California is holding it for 487 nonprofits. Confirmed matches only. Find yours. (State file of Dec 16, 2026)"
 Picture inside it: the live /check verdict (`ONLY=thumb BASE_URL=https://owed-ashen.vercel.app node scripts/gallery-cards/shots.ts`).
 Use it as the Devpost project image and, cropped to 1280×720, the YouTube thumbnail. Top-left corner is left empty for Devpost's WINNER ribbon.
+It matches card 1: same green (#0E5A3A), same huge serif number, same cream text.
