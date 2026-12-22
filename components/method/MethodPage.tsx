@@ -5,6 +5,7 @@ import { confirmedAccuracy, type BenchResults, type FreshResults, type StreetFol
 import { METHOD_EN, type MethodStrings } from "./content";
 import type { Credits } from "./credits";
 import type { PipelineStats } from "@/lib/ui/pipeline";
+import { EvidenceTable } from "./EvidenceTable";
 import { PipelineDiagram } from "./PipelineDiagram";
 import { withPipelineFacts } from "./pipeline-facts";
 import { pipelineStrings } from "./pipeline-strings";
@@ -293,6 +294,7 @@ export function MethodPage({
       <Tiers t={t} />
       <List id="not" title={t.notHeading} items={t.notItems} />
       <Bench t={t} bench={bench} fresh={fresh} streetFold={streetFold} />
+      {fresh ? <EvidenceTable lang={lang === "es" ? "es" : "en"} /> : null}
       <List id="limits" title={t.limitsHeading} items={t.limits} />
       <CreditsList t={t} credits={credits} />
       <Link href={t.researchLink.href} className={LINK} data-testid="research-link">{t.researchLink.label}</Link>
