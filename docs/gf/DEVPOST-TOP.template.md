@@ -17,14 +17,14 @@ CBS News told Yolo County Food Bank director Karen Baker that California held it
 | What | Result |
 |---|---|
 | Confirmed money the State holds | **${{totals.confirmed.cents}}** for **{{totals.confirmed.orgsWithCash}}** groups (State file {{fileDate}}) |
-| Accuracy checks (two AI reviewers, not a person) | {{acc.right}} of {{acc.pairs}} new pairs right, {{acc.wrong}} wrong (95% range {{acc.low}}–100%); {{fresh.right}} of 150 earlier pairs right (range {{fresh.low}}–{{fresh.high}}) |
+| Accuracy checks (two AI reviewers, not a person) | {{acc.right}} of {{acc.pairs}} new pairs right, {{acc.wrong}} wrong (95% range {{acc.low}}–100%); {{fresh.right}} of 150 earlier pairs right (range {{fresh.low}}–{{fresh.high}}). With 40 recall-test pairs: 0 wrong in 287 decided (147 + 100 + 40); the other 3 of 150 were "can't tell" |
 | Recall floor | Confirmed holds only about {{recall.pct}} of the real matches I can find (95% range {{recall.lo}} to {{recall.hi}}), so the total is a floor |
 | Second state, Oklahoma | {{ok.cash}} for {{ok.groups}} groups; {{ok.right}} of {{ok.pairs}} checked pairs right, {{ok.wrong}} wrong. "Reported", not "unclaimed" (its file has no claim status) |
 
 **Before this competition:** Owed already existed. I built it Dec 5–12, 2026 for BUILD 4 ALL: it matches the State's unclaimed-property file to the IRS nonprofit list, with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** an "Is this offer fair?" checker for finder fees, a claim packet, a page on where nonprofit money gets lost, fresh data, a new accuracy check, a research page, Oklahoma, Spanish pages. **AI:** Claude Code wrote the code; the matcher, money math and checker use no AI.
 
 ### Judge's map
-- **Creativity & Innovation:** the offer checker and the "who is left behind" research (`/check`, `/research`).
-- **Execution & Functionality:** live site, {{tests}} tests, two blind accuracy checks, a download pack (`/method`).
+- **Creativity & Innovation:** the offer checker, the research (`/check`, `/research`).
+- **Execution & Functionality:** live site, {{tests}} tests, blind accuracy checks (`/method`).
 - **Practical Impact & Relevance:** check an offer, print the free claim steps (`/check/packet`).
 - **Presentation & Clarity:** the video, plain words, Spanish pages.

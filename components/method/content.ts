@@ -39,7 +39,8 @@ export interface LawNote {
 }
 
 export const LAW_LINKS: readonly Link[] = [
-  { label: "California Code of Civil Procedure §1500 and after (leginfo.legislature.ca.gov)", href: "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CCP&sectionNum=1500" },
+  { label: "California Code of Civil Procedure §1500, the name of the law (leginfo.legislature.ca.gov)", href: "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CCP&sectionNum=1500" },
+  { label: "California Code of Civil Procedure §1501, the definitions (leginfo.legislature.ca.gov)", href: "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CCP&sectionNum=1501" },
   { label: "Uniform Law Commission: Unclaimed Property Act, Revised", href: "https://www.uniformlaws.org/committees/community-home?CommunityKey=4b7c796a-f158-47bc-b5b1-f3f9a6e404fa" },
   { label: "NAUPA (unclaimed.org): state programs, California", href: "https://www.unclaimed.org/" },
 ];
@@ -214,7 +215,8 @@ export const METHOD_EN: MethodStrings = {
     paragraphs: [
       "A law professor asked me a fair question: why only nonprofits? He said the state should handle a nonprofit's unclaimed property the same way it handles anyone's, and that it is limited to what the statute says.",
       "California's rules are in its Unclaimed Property Law, Code of Civil Procedure section 1500 and the sections after it. The Uniform Law Commission publishes model laws on this topic (a Revised act, and earlier ones from 1995 and 1981). Its page does not say which states passed one. NAUPA's California entry only points to the State Controller's program.",
-      "I could not open the statute text in my checks this time, so I do not claim here that California treats every owner the same, or that it copied a Uniform Act. Read the statute yourself with the first link below.",
+      "I read the statute text on Dec 22, 2026. Section 1500 says: \u201CThis chapter may be cited as the Unclaimed Property Law.\u201D Section 1501 defines \u201COwner\u201D as \u201Ca depositor in case of a deposit, a beneficiary in case of a trust, or creditor, claimant, or payee in case of other choses in action, or any person having a legal or equitable interest in property subject to this chapter, or their legal representative.\u201D It defines \u201CPerson\u201D as \u201Cany individual, business association, government or governmental subdivision or agency, two or more persons having a joint or common interest, or any other legal or commercial entity.\u201D And a \u201Cbusiness association\u201D includes a corporation or partnership \u201Cwhether or not for profit.\u201D",
+      "Nothing in these definitions sets nonprofits apart. The law covers every owner the same way, which matches Professor Orth's point. I did not check whether California based its law on a Uniform Act. Read the sections yourself with the links below.",
     ],
     links: LAW_LINKS,
     why: "Why Owed looks at nonprofits: it was my choice of whose lost money to help find. It is not a claim that the law treats nonprofits differently.",
