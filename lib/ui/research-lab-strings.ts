@@ -55,7 +55,7 @@ export const LAB_EN: LabStrings = {
   author: "Vedhanth Mellamputi",
   affiliation: "Irvington High School, Fremont, CA",
   oneSentence: (n, f) =>
-    `Of ${f.int(n.all.orgs)} California nonprofits, ${f.int(n.all.confirmed)} (${f.pct(n.all.rate)}) have Confirmed money waiting at the State, and the largest ones are about ${f.times(n.size.timesAll)} as likely as the average.`,
+    `Of ${f.int(n.all.orgs)} California nonprofits, ${f.int(n.all.confirmed)} (${f.pct(n.all.rate)}) have Confirmed money waiting at the State, and the largest ones are about ${f.times(n.size.timesAll)} as likely as the average (raw rates).`,
   dataLine: (state, irs) => `Data: State Controller file of ${state}, IRS list of ${irs}.`,
   statusLine: "Working paper, v1. Student work, not peer reviewed. It can be wrong, and I say where.",
   headerLinks: { paper: "Read the paper (PDF)", report: "Read the report", data: "Download the data", cite: "Cite this" },
@@ -66,9 +66,9 @@ export const LAB_EN: LabStrings = {
   tablesLabel: "Show the full tables and the odds-ratio model",
   findings: (n, f) => [
     {
-      plain: `Bigger groups are much more likely to have money waiting: ${f.pct(n.size.top.value)} of those with $50 million or more in income (range ${f.pct(n.size.top.lo)} to ${f.pct(n.size.top.hi)}), against ${f.pct(n.size.bottomRate)} of those with no income on their latest return.`,
+      plain: `Bigger groups are much more likely to have money waiting: ${f.pct(n.size.top.value)} of those with $50 million or more in income (range ${f.pct(n.size.top.lo)} to ${f.pct(n.size.top.hi)}), against ${f.pct(n.size.bottomRate)} of those with no income on their latest return. Raw rates: about ${f.times(n.size.timesAll)} the average. With age, field and type held equal, the odds are ${f.odds(n.size.odds)} times those of the no-income group. The file lists payments of about $500 and up, so part of the gap is built in.`,
       title: "Size: bigger organizations are far more likely to have money waiting.",
-      body: `${f.pct(n.size.top.value)} of the ${f.int(n.size.topOrgs)} nonprofits with $50 million or more in income have Confirmed money (range ${f.pct(n.size.top.lo)} to ${f.pct(n.size.top.hi)}), against ${f.pct(n.size.bottomRate)} of those in income band 0. That is about ${f.times(n.size.timesAll)} the rate of all nonprofits and about ${f.times(n.size.timesBottom)} the rate of band 0. With age, field and type held equal, the odds are ${f.odds(n.size.odds)} times those of band 0.`,
+      body: `${f.pct(n.size.top.value)} of the ${f.int(n.size.topOrgs)} nonprofits with $50 million or more in income have Confirmed money (range ${f.pct(n.size.top.lo)} to ${f.pct(n.size.top.hi)}), against ${f.pct(n.size.bottomRate)} of those in income band 0. Raw rates (not adjusted): about ${f.times(n.size.timesAll)} the rate of all nonprofits and about ${f.times(n.size.timesBottom)} the rate of band 0. Adjusted: with age, field and type held equal, the odds are ${f.odds(n.size.odds)} times those of band 0.`,
       caution: "Band 0 means no income on the latest return: mostly small Form 990-N filers and churches, not only groups that reported $0. Part of the gap is built in, because my file only lists amounts of about $500 and up.",
     },
     {
@@ -118,7 +118,7 @@ export const LAB_ES: LabStrings = {
   author: "Vedhanth Mellamputi",
   affiliation: "Irvington High School, Fremont, CA",
   oneSentence: (n, f) =>
-    `De ${f.int(n.all.orgs)} organizaciones sin fines de lucro de California, ${f.int(n.all.confirmed)} (${f.pct(n.all.rate)}) tienen dinero Confirmado esperando en el Estado, y las más grandes tienen unas ${f.times(n.size.timesAll)} más probabilidad que el promedio.`,
+    `De ${f.int(n.all.orgs)} organizaciones sin fines de lucro de California, ${f.int(n.all.confirmed)} (${f.pct(n.all.rate)}) tienen dinero Confirmado esperando en el Estado, y las más grandes tienen unas ${f.times(n.size.timesAll)} más probabilidad que el promedio (tasas sin ajustar).`,
   dataLine: (state, irs) => `Datos: archivo del Contralor del Estado del ${state}, lista del IRS del ${irs}.`,
   statusLine: "Documento de trabajo, v1. Trabajo de estudiante, sin revisión de pares. Puede tener errores, y digo dónde.",
   headerLinks: { paper: "Leer el documento (PDF, en inglés)", report: "Leer el informe (en inglés)", data: "Descargar los datos", cite: "Cómo citar" },
@@ -129,9 +129,9 @@ export const LAB_ES: LabStrings = {
   tablesLabel: "Ver las tablas completas y el modelo de probabilidades (odds)",
   findings: (n, f) => [
     {
-      plain: `Las organizaciones grandes tienen mucha más probabilidad de tener dinero esperando: el ${f.pct(n.size.top.value)} de las que tienen ingresos de $50 millones o más (rango de ${f.pct(n.size.top.lo)} a ${f.pct(n.size.top.hi)}), frente al ${f.pct(n.size.bottomRate)} de las que no tenían ingresos en su declaración más reciente.`,
+      plain: `Las organizaciones grandes tienen mucha más probabilidad de tener dinero esperando: el ${f.pct(n.size.top.value)} de las que tienen ingresos de $50 millones o más (rango de ${f.pct(n.size.top.lo)} a ${f.pct(n.size.top.hi)}), frente al ${f.pct(n.size.bottomRate)} de las que no tenían ingresos en su declaración más reciente. Tasas sin ajustar: unas ${f.times(n.size.timesAll)} el promedio. Con edad, área y tipo iguales, las probabilidades (odds) son ${f.odds(n.size.odds)} veces las del grupo sin ingresos. El archivo lista pagos de unos $500 o más, así que parte de la diferencia viene de eso.`,
       title: "Tamaño: las organizaciones grandes tienen mucha más probabilidad de tener dinero esperando.",
-      body: `El ${f.pct(n.size.top.value)} de las ${f.int(n.size.topOrgs)} organizaciones con ingresos de $50 millones o más tiene dinero Confirmado (rango de ${f.pct(n.size.top.lo)} a ${f.pct(n.size.top.hi)}), frente al ${f.pct(n.size.bottomRate)} de las del grupo de ingresos 0. Es unas ${f.times(n.size.timesAll)} la tasa de todas y unas ${f.times(n.size.timesBottom)} la tasa del grupo 0. Con edad, área y tipo iguales, las probabilidades (odds) son ${f.odds(n.size.odds)} veces las del grupo 0.`,
+      body: `El ${f.pct(n.size.top.value)} de las ${f.int(n.size.topOrgs)} organizaciones con ingresos de $50 millones o más tiene dinero Confirmado (rango de ${f.pct(n.size.top.lo)} a ${f.pct(n.size.top.hi)}), frente al ${f.pct(n.size.bottomRate)} de las del grupo de ingresos 0. Tasas sin ajustar: unas ${f.times(n.size.timesAll)} la tasa de todas y unas ${f.times(n.size.timesBottom)} la tasa del grupo 0. Ajustado: con edad, área y tipo iguales, las probabilidades (odds) son ${f.odds(n.size.odds)} veces las del grupo 0.`,
       caution: "El grupo 0 significa sin ingresos en la declaración más reciente: sobre todo organizaciones pequeñas que presentan el Formulario 990-N e iglesias, no solo las que declararon $0. Parte de la diferencia viene incluida, porque mi archivo solo lista montos de unos $500 o más.",
     },
     {

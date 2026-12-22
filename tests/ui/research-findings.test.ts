@@ -72,9 +72,17 @@ describe("words in both languages", () => {
     const f = makeFmt("en");
     const body = LAB_EN.findings(n, f)[0].body;
     expect(body).toContain("6.07%");
-    expect(body).toContain("about 26 times the rate of all");
+    expect(body).toContain("Raw rates (not adjusted): about 26 times the rate of all");
     expect(LAB_EN.oneSentence(n, f)).toContain("about 26 times as likely");
-    expect(body).toContain("21.75 (12.74 to 37.15)");
+    expect(body).toContain("Adjusted: with age, field and type held equal, the odds are 21.75 (12.74 to 37.15)");
+  });
+
+  it("finding 1's plain line labels raw vs adjusted and says the file starts at about $500", () => {
+    const plain = LAB_EN.findings(n, makeFmt("en"))[0].plain;
+    expect(plain).toContain("Raw rates: about 26 times the average");
+    expect(plain).toContain("odds are 21.75 (12.74 to 37.15) times");
+    expect(plain).toContain("about $500 and up");
+    expect(LAB_EN.oneSentence(n, makeFmt("en"))).toContain("(raw rates)");
   });
 });
 
