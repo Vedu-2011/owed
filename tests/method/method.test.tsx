@@ -22,7 +22,7 @@ const credits = loadCredits();
 const bench = loadBench(fixture);
 
 // Numbers the law note names on purpose: CCP section 1500, the Uniform Law Commission acts of 1995 and 1981, the Orth email date (Dec 22, 2026). Checked by hand against the linked pages.
-const LAW_NOTE_NUMBERS = "1500 1995 1981 22 2026";
+const LAW_NOTE_NUMBERS = "1500 1501 1995 1981 22 2026";
 const cited = [NOTES.controller, NOTES.irs, NOTES.spec, NOTES.plan, "docs/CREDITS.md"].map(read).join("\n") + `\n${LAW_NOTE_NUMBERS}`;
 const fixtureText = readFileSync(fixture, "utf8");
 

@@ -13,7 +13,7 @@ Owed
 
 ![The checker's verdict on a real group](docs/gf/writeup/02-check-verdict.png)
 
-`/check` (also in Spanish) takes the amount and the fee and asks if money was asked up front, or a bank login or Social Security number. It checks California's 10 percent cap (Code of Civil Procedure §1582) and says "Stop", "Be careful" or "Nothing you told me breaks the rules", with the law quoted. On {{example.cash}} a finder may charge at most {{example.cap}}; the group keeps at least {{example.keep}}. Plain rules in code, no AI, nothing stored. Claiming is free. Never pay anyone to claim.
+`/check` (also in Spanish) takes the amount and the fee, and asks about money up front, a bank login or a Social Security number. It checks California's 10 percent cap (Code of Civil Procedure §1582) and says "Stop", "Be careful" or "Nothing you told me breaks the rules". On {{example.cash}} a finder may charge at most {{example.cap}}; the group keeps at least {{example.keep}}. Plain code rules, no AI, nothing stored. Claiming is free. Never pay anyone to claim.
 
 ![A printable claim packet](docs/gf/writeup/03-claim-packet.png)
 
@@ -26,16 +26,16 @@ Owed
 
 ![Where nonprofit money gets lost](docs/gf/writeup/04-insights.png)
 
-- **Where the money gets lost** (`/insights`): dollars by payment type, holder and size (one payment is {{topProperty.share}} of the dollars).
-- **Fresh data:** I re-ran the match on the State file of {{fileDate}} and the IRS list of {{irsDate}}: {{newSince.groups}} groups and {{newSince.cash}} are new since {{newSince.prev}}.
+- **Where the money gets lost** (`/insights`): dollars by payment type, holder and size.
+- **Fresh data:** I re-ran the match on the State file of {{fileDate}} and the IRS list of {{irsDate}}: {{newSince.groups}} groups and {{newSince.cash}} are new State rows since the {{newSince.prev}} file. (Since BUILD 4 ALL: 469 to {{totals.confirmed.orgsWithCash}} groups.)
 - **A new accuracy check** on {{acc.pairs}} pairs. Two AI reviewers (not a person), blind, saw only names, city and ZIP. They called {{acc.right}} right and {{acc.wrong}} wrong (95% range {{acc.low}}–100%).
-- **Who is left behind** (`/research`, with a download pack): gaps by size, age and field. Not causes.
+- **Who is left behind** (`/research`): gaps by size, age and field. Not causes.
 
 ## What experts told me, and what I changed
 John V. Orth (UNC Law, emeritus) said I may quote him: the state "should handle their unclaimed property the same way it handles unclaimed property belonging to anyone." He did not review Owed, so nothing here is an endorsement. I added a /method law note.
 
 ## The plain limit
-**The big number is a floor, and a match can be wrong.**  "Up to {{feeCeiling}} in fees" is a ceiling that assumes every group paid a finder the full 10%; it is not money anyone saved. A public GitHub project from Nov 16, 2026 also tries this match, so Owed is not the first. **For learning and checking only. Not financial or legal advice.** Only California (Oklahoma is a separate page). Spanish pages not read by a native speaker.
+**The big number is a floor, and a match can be wrong.** "Up to {{feeCeiling}} in fees" is a ceiling (every group pays a finder 10%), not money anyone saved. Owed is not the first to try this match (a public GitHub project, Nov 16, 2026). **For learning and checking only. Not financial or legal advice.** Only California (Oklahoma is a separate page). Spanish pages not read by a native speaker.
 
 ## Disclosure
 **Pre-existing work:** Owed from BUILD 4 ALL (Dec 5–12, 2026): https://devpost.com/software/owed-j7934s. **New for this event:** everything in "Built for this competition" above, from the git history after Dec 17, 5:30 PM PT (docs/gf/DISCLOSURE.md).
@@ -49,9 +49,9 @@ Full version: docs/gf/DEVPOST-LONG.md. Sources: docs/SOURCES.md.
 Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Zod, DuckDB, Parquet, Vitest, Playwright, axe-core, Vercel, Upstash Redis
 
 ## Try-it links
-- Live site: <LIVE URL, https://owed-ashen.vercel.app unless a new one is set>
-- Code repo: <REPO URL or none>
-- Video (2:30 or less): <VIDEO URL> (AI voiceover, macOS text-to-speech)
+- Live site: https://owed-ashen.vercel.app
+- Code repo: https://github.com/Vedu-2011/owed (public)
+- Video (2:30 or less): [VIDEO URL: Vedhanth adds it after upload]
 
 ## Prize picks
-Best Practical Impact and Best Innovation. (Prizes are 1st, 2nd, 3rd, Best Innovation, Best Practical Impact.)
+Best Practical Impact and Best Innovation.
