@@ -2,6 +2,18 @@
 // Server component. All counts come from lib/ui/evidence-map.ts.
 import { buildEvidenceMap } from "@/lib/ui/evidence-map";
 
+const MONTHS_ES: Record<string, string> = {
+  January: "enero", February: "febrero", March: "marzo", April: "abril", May: "mayo", June: "junio",
+  July: "julio", August: "agosto", September: "septiembre", October: "octubre", November: "noviembre", December: "diciembre",
+};
+
+/** "December 17, 2026" -> "17 de diciembre de 2026"; anything else is returned unchanged. */
+function esDate(date: string): string {
+  const m = /^([A-Za-z]+) (\d{1,2}), (\d{4})$/.exec(date);
+  return m && MONTHS_ES[m[1]] ? `${m[2]} de ${MONTHS_ES[m[1]]} de ${m[3]}` : date;
+}
+
+
 const WORDS = {
   en: {
     title: "Which check backs which claim",
@@ -51,20 +63,20 @@ const WORDS = {
         out.push([
           "Una coincidencia Confirmada casi siempre es correcta.",
           "Los sorteos al azar de pares Confirmados después del arreglo. Cada sorteo son pares nuevos, y cada uno es su propia línea.",
-          m.draws.map((c) => `${c.date}: ${c.same} de ${c.shown} iguales, ${c.different} mal, ${c.cantTell} no se pudieron decidir.`).join(" "),
+          m.draws.map((c) => `${esDate(c.date)}: ${c.same} de ${c.shown} iguales, ${c.different} mal, ${c.cantTell} no se pudieron decidir.`).join(" "),
         ]);
       }
       if (m.street) {
         out.push([
           "La regla de la calle subió propiedades a Confirmado sin error.",
-          `${m.street.date}: ${m.street.shown} propiedades sacadas solo de las que subió la regla de la calle. Es otro grupo de pares distinto de los sorteos de arriba.`,
+          `${esDate(m.street.date)}: ${m.street.shown} propiedades sacadas solo de las que subió la regla de la calle. Es otro grupo de pares distinto de los sorteos de arriba.`,
           `${m.street.same} iguales, ${m.street.different} distintos, ${m.street.cantTell} no se pudieron decidir.`,
         ]);
       }
       if (m.first) {
         out.push([
           "Encontré y arreglé un error real.",
-          `${m.first.date}, antes del arreglo: ${m.first.shown} pares Confirmados en la primera prueba. Es historia, no prueba de las reglas de hoy.`,
+          `${esDate(m.first.date)}, antes del arreglo: ${m.first.shown} pares Confirmados en la primera prueba. Es historia, no prueba de las reglas de hoy.`,
           `${m.first.same} bien, ${m.first.different} mal.`,
         ]);
       }
