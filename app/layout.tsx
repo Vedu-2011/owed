@@ -13,6 +13,7 @@ const sans = Public_Sans({ variable: "--font-public-sans", subsets: ["latin"] })
 const serif = Source_Serif_4({ variable: "--font-source-serif", subsets: ["latin"], weight: ["600"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://owed-ashen.vercel.app"),
   title: { default: "Owed — money the State is holding for California nonprofits", template: "%s · Owed" },
   description: "Find money the State of California is holding for your nonprofit, from health and faith groups to PTAs, and claim it for free.",
 };
