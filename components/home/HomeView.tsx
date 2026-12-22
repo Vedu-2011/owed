@@ -21,7 +21,7 @@ import { nearData } from "@/lib/ui/home-rows";
 import { HOME_STRINGS, type HomeStrings } from "@/lib/ui/home-strings";
 import { formatDate, formatDollars, homeFacts } from "@/lib/ui/money";
 import {
-  amountBuckets, claimStarted, halfBelow, hasRecordDates, mostRecords, namedKinds, newestRecords, otherKindCount, SMALL_FIRST_UNDER,
+  amountBuckets, claimStarted, halfBelow, hasRecordDates, mostRecords, owedUnder, namedKinds, newestRecords, otherKindCount, SMALL_FIRST_UNDER,
   smallFirstPicks, smallGroupPicks,
 } from "@/lib/ui/small-groups";
 import { readInsights } from "@/lib/ui/insights";
@@ -60,7 +60,7 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
   const firstSmall = smallFirstPicks(results, SMALL_FIRST);
   const firstSmallEins = new Set(firstSmall.map((g) => g.ein));
   // The later "small ones" cards skip the groups already shown up top.
-  const smallPicks = smallGroupPicks(results.filter((r) => !firstSmallEins.has(r.org.ein)), SMALL_PICKS);
+  const smallPicks = smallGroupPicks(owedUnder(results).filter((r) => !firstSmallEins.has(r.org.ein)), SMALL_PICKS);
   // One median for the whole site: the number /insights prints, read from insights.json (computed here only without it).
   const half = readInsights()?.stats?.medianGroupCash ?? halfBelow(results);
   const started = claimStarted(results);
@@ -94,9 +94,6 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
             <p className="flex flex-wrap gap-3">
               <a href={f.cards[0].href} data-testid="hero-check-button" className="inline-flex min-h-14 items-center rounded-xl bg-paper px-7 text-lg font-semibold text-money-dark hover:bg-green-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-paper">
                 {f.heroCheckButton}
-              </a>
-              <a href="#hero-search" data-testid="hero-search-button" className="inline-flex min-h-14 items-center rounded-xl bg-money-dark px-7 text-lg font-semibold text-paper hover:bg-money-dark/80 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-paper">
-                {f.heroSearchButton}
               </a>
             </p>
             <AwardLine lang={lang} tone="onGreen" />
@@ -136,7 +133,7 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
               {lines.cantTell && <p data-testid="cant-tell-line">{lines.cantTell}</p>}
             </div>
             <nav aria-label={h.helpLabel} className="flex flex-wrap gap-x-6 gap-y-1" data-testid="help-links">
-              <a href="#start-here" className={HERO_LINK}>{f.cards[2].title}</a>
+              <a href="#start-here" className={HERO_LINK}>{f.startTitle}</a>
               <a href="#near-you" className={HERO_LINK}>{h.helpNear}</a>
               {firstSmall.length > 0 ? <a href="#small-first" className={HERO_LINK}>{h.helpTell}</a> : null}
               <a href="/ok" lang="en" className={HERO_LINK} data-testid="ok-link">{lang === "es" ? "También: Oklahoma" : "Also: Oklahoma"}</a>

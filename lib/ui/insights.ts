@@ -101,7 +101,7 @@ export function otherHolderNote(d: Insights, lang: Lang = "en"): string | null {
   const n = countWord(other.properties, lang, ["payment", "payments"], ["pago", "pagos"]);
   return lang === "es"
     ? `${share} del dinero (${amount}, ${n}) viene de quienes tienen un nombre que no dice qué son. Por eso salen como «Otros». No adivinamos.`
-    : `${share} of the money (${amount}, ${n}) comes from holders whose name doesn't say what they are. That's why they show as "Other". We don't guess.`;
+    : `${share} of the money (${amount}, ${n}) comes from holders whose name doesn't say what they are. That's why they show as "Other". I don't guess.`;
 }
 
 export interface SpreadLines { middle: string; under500: string; /** Null when the biggest payment's share is 0 (nothing to say). */ biggest: string | null }

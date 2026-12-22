@@ -1,6 +1,5 @@
 // Home page front door (Global FinTech round 2): the money-safety band and the "Treasurer: start here" path.
 // Server components. The dollar figures are added up by code and passed in as props.
-import { ArrowRight } from "lucide-react";
 import type { FrontDoorStrings } from "@/lib/ui/front-door-strings";
 
 const LINK = "font-semibold text-money underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus";
@@ -28,28 +27,10 @@ export function SafetyBand({ f, total, groups, fee, safety }: SafetyBandProps) {
   return (
     <section aria-labelledby="safety-title" className="space-y-8" data-testid="safety-band">
       <div className="max-w-3xl space-y-3">
-        <p className="text-base font-semibold uppercase tracking-wide text-amber-ink">{f.kicker}</p>
-        <h2 id="safety-title" className="font-heading text-3xl leading-tight sm:text-5xl">{f.title}</h2>
+        <h2 id="safety-title" className="font-heading text-3xl leading-tight sm:text-5xl">{f.kicker}</h2>
         <p className="text-lg sm:text-xl" data-testid="safety-body">{f.body(total, groups, fee)}</p>
         <p className="text-base text-quiet">{f.lawNote}</p>
       </div>
-      <ul className="grid gap-4 md:grid-cols-3">
-        {f.cards.map((c) => (
-          <li key={c.href}>
-            <a
-              href={c.href}
-              data-testid={c.testid}
-              className="group flex h-full min-h-28 flex-col gap-2 rounded-2xl bg-white p-5 shadow-sm transition-shadow hover:shadow-md focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus"
-            >
-              <span className="flex items-center justify-between gap-3 text-xl font-bold text-money">
-                {c.title}
-                <ArrowRight aria-hidden className="size-5 shrink-0 transition-transform group-hover:translate-x-1" />
-              </span>
-              <span className="text-base text-ink">{c.body}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
       <p className="max-w-3xl text-base text-quiet">{safety} {f.learningLine}</p>
     </section>
   );

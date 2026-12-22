@@ -5,7 +5,7 @@ import type { ClaimState, OrgKind, OrgResult, Tier } from "@/lib/schema";
 import { readAllOrgs } from "@/lib/ui/data";
 import { headline } from "@/lib/ui/money";
 import {
-  amountBuckets, bucketSummary, claimStarted, groupsBelow, halfBelow, hasRecordDates, mostRecords, namedKinds, newestRecords, otherKindCount, smallFirstPicks, smallGroupPicks,
+  amountBuckets, bucketSummary, claimStarted, groupsBelow, halfBelow, hasRecordDates, mostRecords, namedKinds, newestRecords, otherKindCount, owedUnder, smallFirstPicks, smallGroupPicks,
 } from "@/lib/ui/small-groups";
 
 type P = { amount: number | null; tier?: Tier; claim?: ClaimState; date?: string };
@@ -72,6 +72,18 @@ describe("amountBuckets", () => {
     // 2 groups under $500 + 2 under $2,000 → 3 of 5 below $2,000; the $50k+ group holds 60,000 / 64,999.98 ≈ 92%.
     expect(bucketSummary(b)).toEqual({ below: 3, of: 5, edge: 2000, top: { orgCount: 1, low: 50000, percent: 92 } });
     expect(bucketSummary(amountBuckets([]))).toBeNull();
+  });
+});
+
+describe("owedUnder", () => {
+  it("keeps only groups that show as less than the edge, so $2,000 never sits under 'less than $2,000'", () => {
+    const rs = [
+      org("food", "A", [{ amount: 2000 }]),
+      org("food", "B", [{ amount: 1999.6 }]),
+      org("food", "C", [{ amount: 1999 }]),
+      org("food", "D", [{ amount: 50 }]),
+    ];
+    expect(owedUnder(rs, 2000).map((r) => r.org.city).sort()).toEqual(["C", "D"]);
   });
 });
 

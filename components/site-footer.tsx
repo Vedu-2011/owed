@@ -14,6 +14,15 @@ interface FooterProps { fileDate: string; irsDate: string | null; sample: boolea
 
 const OK_FILE = "https://yourmoney.ok.gov/";
 
+const MORE_EN = [
+  { label: "Map", href: "/places" }, { label: "Money check-up", href: "/checkup" }, { label: "How it decides", href: "/how" },
+  { label: "Method", href: "/method" }, { label: "Oklahoma", href: "/ok" },
+];
+const MORE_ES = [
+  { label: "Mapa", href: "/places" }, { label: "Chequeo de dinero", href: "/es/checkup" }, { label: "Cómo decide", href: "/how" },
+  { label: "Método", href: "/es/method" },
+];
+
 const A = "inline-flex min-h-11 items-center rounded underline underline-offset-4 hover:text-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#F5B060]";
 
 export function SiteFooter({ fileDate, irsDate, sample, okFileDate }: FooterProps) {
@@ -39,6 +48,12 @@ export function SiteFooter({ fileDate, irsDate, sample, okFileDate }: FooterProp
           </p>
         </div>
         <div className="space-y-2 text-[15px] text-paper/85" lang={es ? "es" : undefined}>
+          <h2 id="more" className="scroll-mt-24 font-sans text-base font-semibold text-paper">{es ? "Más páginas" : "More pages"}</h2>
+          <ul className="flex flex-wrap gap-x-4" data-testid="footer-more">
+            {(es ? MORE_ES : MORE_EN).map((m) => (
+              <li key={m.href}><a className={A} href={m.href}>{m.label}</a></li>
+            ))}
+          </ul>
           <h2 className="font-sans text-base font-semibold text-paper">{es ? "De dónde vienen los datos" : "Where the data comes from"}</h2>
           {sample ? (
             <p>{es ? "Ahora mismo el sitio usa datos de práctica inventados." : "Right now the site runs on made-up practice data."}</p>

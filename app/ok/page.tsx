@@ -36,7 +36,7 @@ export default function OklahomaPage({ searchParams }: PageProps<"/ok">) {
           </p>
           <p>
             Oklahoma&apos;s file lists properties of every size, so these numbers cannot be compared with California&apos;s $500-and-up list.
-            It also does not say whether anyone has claimed a property, so we say &ldquo;reported&rdquo;, not &ldquo;unclaimed right now&rdquo;.
+            It also does not say whether anyone has claimed a property, so I say &ldquo;reported&rdquo;, not &ldquo;unclaimed right now&rdquo;.
           </p>
         </div>
         <p className="max-w-prose text-lg">

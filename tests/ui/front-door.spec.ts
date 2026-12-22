@@ -30,9 +30,6 @@ for (const c of HOME) {
       await expect(page.getByTestId("hero-safety")).toContainText(c.hero);
       await expect(page.getByTestId("hero-safety").locator("a")).toHaveAttribute("href", c.check);
       await expect(page.getByTestId("safety-body")).toContainText(c.body);
-      await expect(page.getByTestId("door-check")).toHaveAttribute("href", c.check);
-      await expect(page.getByTestId("door-insights")).toHaveAttribute("href", c.insights);
-      await expect(page.getByTestId("door-start")).toHaveAttribute("href", "#start-here");
       await expect(page.getByTestId("safety-band")).toContainText(c.learning);
       await expect(page.getByTestId("start-here")).toContainText(c.start);
       await expect(page.getByTestId("start-here")).toContainText("claimit.ca.gov");

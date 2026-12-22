@@ -52,7 +52,7 @@ export const EXT_EN: ExtensionWords = {
   limits: [
     "It shows Confirmed matches only, the same ones Owed counts. A group Owed marked Likely shows as no match here.",
     "On search results it matches by property ID, or by an exact group name in the same city. A name match shows the group's total, not one property's amount. If two groups share a name, it says so and sends you to Owed. It never guesses.",
-    "The State Controller's search sits behind a bot check, so we could not save a real results page to test on. The result-row note is tested on a made-up table that works like one; the ProPublica card is tested on saved real pages.",
+    "The State Controller's search sits behind a bot check, so I could not save a real results page to test on. The result-row note is tested on a made-up table that works like one; the ProPublica card is tested on saved real pages.",
     "No match found is not a promise there is no money. Search the State Controller's site yourself. It is free.",
   ],
   dataLine: (date, groups, dollars) => `Data inside this version: State Controller file of ${date}, ${groups} groups, ${dollars} confirmed.`,

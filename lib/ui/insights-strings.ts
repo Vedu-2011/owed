@@ -54,7 +54,7 @@ export const INSIGHTS_EN: InsightsStrings = {
   typeTitle: "What kind of money it was",
   typeSub: "The State's own name for each kind of payment, biggest first.",
   holderTitle: "Who was holding it",
-  holderSub: "We sorted each company by words in its name. \"Other\" means the name didn't tell us.",
+  holderSub: "I sorted each company by words in its name. \"Other\" means the name didn't tell us.",
   holderKinds: {
     bank: "Banks", insurance: "Insurance companies", health_plan: "Health plans and health care",
     payments: "Payment companies", payroll_vendor: "Payroll and vendors",

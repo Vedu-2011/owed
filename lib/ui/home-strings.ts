@@ -102,7 +102,7 @@ const groupsEn = (n: number) => `${n.toLocaleString("en-US")} ${n === 1 ? "group
 const groupsEs = (n: number) => `${n.toLocaleString("en-US")} ${n === 1 ? "grupo" : "grupos"}`;
 
 export const HOME_EN: HomeStrings = {
-  heroLead: (n) => `that the State is holding for ${n} California nonprofits`,
+  heroLead: (n) => `confirmed, held by the State for ${n} California nonprofits`,
   kindNouns: { health: "health groups", faith: "faith groups", youth: "youth groups", schools: "school groups", food: "food banks", other: "other nonprofits" },
   heroKinds: (nouns, other) => {
     const words = nouns.map((w, i) => (i === 0 ? w[0].toUpperCase() + w.slice(1) : w));
@@ -141,12 +141,12 @@ export const HOME_EN: HomeStrings = {
   findHint: "Type a group name or a town. Pick a result to see the proof.",
   findLoading: "Loading the list… or press Search to look it up.",
   resultsCount: (n) => `${groupsEn(n)} found`,
-  noResults: (q) => `No group named “${q}” is on our list.`,
-  noResultsHelp: "We only list matches we are sure about. Search the State's own list too.",
+  noResults: (q) => `No group named “${q}” is on my list.`,
+  noResultsHelp: "I only list matches I am sure about. Search the State's own list too.",
   stateSearch: "Search the State's list",
   noMatchTitle: "No match is not the same as owed nothing.",
   closeNamesTitle: "Did you mean one of these?",
-  likelyHelp: "“Likely match only” means we are close but not sure. Read the details and check it yourself before you claim.",
+  likelyHelp: "“Likely match only” means I am close but not sure. Read the details and check it yourself before you claim.",
   likelyHelpLink: "How to check if this is yours",
   openGroup: "Open",
   confirmedShort: "confirmed",
@@ -202,13 +202,13 @@ export const HOME_EN: HomeStrings = {
   researchLink: "For researchers: get the data and the accuracy checks",
   researchHref: "/research",
   claimTitle: "Is one of these your group?",
-  claimBody: "You claim on the State's own site, and it is free. We show you the 3 steps and what papers to have ready.",
+  claimBody: "You claim on the State's own site, and it is free. I show you the 3 steps and what papers to have ready.",
   claimButton: "See the 3 steps to claim",
   howHref: "/how", methodHref: "/method", placesHref: "/places", claimHref: "/claim",
 };
 
 export const HOME_ES: HomeStrings = {
-  heroLead: (n) => `que el Estado guarda para ${n} organizaciones sin fines de lucro de California`,
+  heroLead: (n) => `confirmados, que el Estado guarda para ${n} organizaciones sin fines de lucro de California`,
   kindNouns: { health: "grupos de salud", faith: "grupos de fe", youth: "grupos juveniles", schools: "grupos escolares", food: "bancos de comida", other: "otras organizaciones" },
   heroKinds: (nouns, other) => {
     const words = nouns.map((w, i) => (i === 0 ? w[0].toUpperCase() + w.slice(1) : w));
