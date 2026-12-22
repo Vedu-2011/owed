@@ -11,6 +11,7 @@ import { REPO_URL, RESEARCH_EN, type ResearchStrings } from "@/lib/ui/research-s
 import { formatDate, formatDollars } from "@/lib/ui/money";
 import { findingNumbers, readCitation, sizeBands } from "@/lib/ui/research-findings";
 import { LAB_EN, LAB_ES } from "@/lib/ui/research-lab-strings";
+import { PlainSearchBlock } from "./PlainSearchBlock";
 import { RecallLead } from "./RecallLead";
 import { makeFmt, CiteBox, Detection, Findings, OpenQuestions, SizeChart } from "./ResearchFindings";
 import { CARD, ChecksTable, LeftBehindBlock, SourcesTable, int, type Lang } from "./ResearchTables";
@@ -187,6 +188,7 @@ export function ResearchView({ facts, checks, downloads, leftBehind, t = RESEARC
             <Soon text={t.recallSoon} testId="recall-soon" />
           )}
         </div>
+        <PlainSearchBlock lang={lang} />
       </Section>
 
       <Section id="left-tables" title={leftBehind && numbers ? lab.moreTitle : t.leftTitle}>
