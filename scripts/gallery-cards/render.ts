@@ -266,6 +266,7 @@ body{background:#0E5138;font-family:Manrope,"Public Sans",ui-sans-serif,system-u
 .num{position:absolute;left:96px;top:470px;font-weight:800;font-size:190px;letter-spacing:-0.055em;line-height:.9;color:#F6F1E6;white-space:nowrap}
 .line{position:absolute;left:100px;top:670px;width:1300px;font-weight:700;font-size:52px;line-height:1.08;letter-spacing:-0.03em}
 .line em{font-style:normal;color:#9CC7B2}
+.asof{position:absolute;right:96px;bottom:100px;font-size:28px;font-weight:600;color:#9CC7B2}
 .chip{position:absolute;left:96px;bottom:84px;display:flex;align-items:center;gap:18px;background:#F6F1E6;color:#0E5138;border-radius:999px;padding:18px 34px 18px 22px;font-size:36px;font-weight:800;letter-spacing:-0.02em}
 .dot{width:30px;height:30px;border-radius:50%;background:#FFBC95;box-shadow:0 0 24px #FFBC95}
 .chip span{font-weight:600;opacity:.75;font-size:30px}
@@ -274,13 +275,14 @@ body{background:#0E5138;font-family:Manrope,"Public Sans",ui-sans-serif,system-u
 export function thumbnail(): { html: string; text: string } {
   const { v, wholeDollars } = cardData();
   const groups = v["totals.confirmed.orgsWithCash"];
-  const text = `${wholeDollars}: California is holding it for ${groups} nonprofits. Confirmed matches only. Find yours.`;
+  const text = `${wholeDollars}: California is holding it for ${groups} nonprofits. Confirmed matches only. Find yours. (State file of ${v.fileDate})`;
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&display=block">
 <style>${THUMB_CSS}</style></head><body><div class="glow"></div>
 <div class="shot"><img alt="" src="${shot("thumb-check.png")}"></div>
 <div class="num">${esc(wholeDollars)}</div>
 <div class="line">California is holding it for ${esc(groups)} nonprofits.<br><em>Confirmed matches only. Find yours.</em></div>
+<div class="asof">State file of ${esc(v.fileDate)}</div>
 <div class="chip"><div class="dot"></div>Owed<span>· ${esc(THUMB_AWARD)}</span></div>
 <div class="edge"></div></body></html>`;
   return { html, text };

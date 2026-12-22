@@ -64,12 +64,15 @@ async function main() {
 
     // The thumbnail's tilted picture: the live /check verdict for the real example group.
     // ONLY=thumb BASE_URL=https://owed-ashen.vercel.app node scripts/gallery-cards/shots.ts  → just this one.
-    await desk.goto(`${BASE}/check?org=${EXAMPLE_EIN}`, { waitUntil: "networkidle" });
-    await desk.getByTestId("sample-overCap").click();
-    await desk.getByTestId("verdict").waitFor();
-    await desk.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
-    await shootTop(desk, "thumb-check.png", "[data-testid=check-result]", THUMB_SHOT_HEIGHT);
-    if (process.env.ONLY === "thumb") return;
+    // Only taken with ONLY=thumb, so a local gallery refresh never swaps the live picture for an unreleased build.
+    if (process.env.ONLY === "thumb") {
+      await desk.goto(`${BASE}/check?org=${EXAMPLE_EIN}`, { waitUntil: "networkidle" });
+      await desk.getByTestId("sample-overCap").click();
+      await desk.getByTestId("verdict").waitFor();
+      await desk.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+      await shootTop(desk, "thumb-check.png", "[data-testid=check-result]", THUMB_SHOT_HEIGHT);
+      return;
+    }
 
     await desk.goto(`${BASE}/check/packet?org=${EXAMPLE_EIN}`, { waitUntil: "networkidle" });
     await desk.getByTestId("packet-total").waitFor();

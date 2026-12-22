@@ -24,6 +24,6 @@ on Dec 22 the cards were renumbered so "what is new" is 3rd and the Chrome exten
 
 ## Video thumbnail
 
-docs/gf/thumbnail.png (1500×1000, THUMBNAIL-STANDARD) and docs/gf/thumbnail.jpg (upload copy): "$3,977,248: California is holding it for 487 nonprofits. Confirmed matches only. Find yours."
+docs/gf/thumbnail.png (1500×1000, THUMBNAIL-STANDARD) and docs/gf/thumbnail.jpg (upload copy): "$3,977,248: California is holding it for 487 nonprofits. Confirmed matches only. Find yours. (State file of Dec 16, 2026)"
 Picture inside it: the live /check verdict (`ONLY=thumb BASE_URL=https://owed-ashen.vercel.app node scripts/gallery-cards/shots.ts`).
 Use it as the Devpost project image and, cropped to 1280×720, the YouTube thumbnail. Top-left corner is left empty for Devpost's WINNER ribbon.
