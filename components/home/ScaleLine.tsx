@@ -10,8 +10,8 @@ const MIN_PROVEN_PX = 4;
 export function ScaleLine({ scale, lang }: { scale: SiteScale; lang: Lang }) {
   const f = scaleFacts(scale, lang);
   const legend = lang === "es"
-    ? { proven: "Comprobado por Owed", company: "Nombres de empresa", rest: "Otros nombres" }
-    : { proven: "Proven by Owed", company: "Company-style names", rest: "Other names" };
+    ? { proven: "Lo que Owed pudo confirmar", company: "Nombres de empresa", rest: "Otros nombres" }
+    : { proven: "What Owed could confirm", company: "Company-style names", rest: "Other names" };
   return (
     <div className="max-w-xl space-y-3 rounded-2xl bg-money-dark/60 p-4" data-testid="scale-line">
       <p className="text-lg text-paper" data-testid="scale-sentence">{scaleSentence(f, lang)}</p>

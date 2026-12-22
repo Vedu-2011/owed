@@ -1,0 +1,83 @@
+// Takes the app screenshots that the gallery cards (reply writer, packet, check-up, phone, Oklahoma) put inside their frame.
+// Run with the app running:  BASE_URL=http://localhost:3039 node scripts/gallery-cards/shots.ts
+// Writes docs/gf/gallery-cards/shots/*.png (committed, so render.ts works without a server).
+import { mkdirSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { chromium, type Page } from "playwright";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const OUT = path.join(ROOT, "docs/gf/gallery-cards/shots");
+const BASE = process.env.BASE_URL ?? "http://localhost:3039";
+// The real example group used across the Devpost (same EIN as docs/gf/fill.ts).
+const EXAMPLE_EIN = "770039617";
+const CHECKUP_IDS = ["address", "checks", "handoff", "search", "closed", "refunds", "fee"];
+// Answers for the check-up picture: a mix, so the to-do list has a few items (not all seven).
+const CHECKUP_NO = new Set(["checks", "search", "fee"]);
+
+async function shoot(page: Page, file: string, locator?: string) {
+  // Hide the Next.js dev-mode badge (bottom-left) so pictures show the page as a visitor sees it.
+  await page.addStyleTag({ content: "nextjs-portal{display:none !important} header{position:static !important}" });
+  const target = path.join(OUT, file);
+  if (!locator) {
+    await page.screenshot({ path: target });
+  } else {
+    // Element pictures leave out the site menu so it never shows as a cut-off strip at the top.
+    await page.addStyleTag({ content: "header.print\\:hidden{display:none !important}" });
+    // A little page around the element, so its edges are not cut off.
+    const box = await page.locator(locator).first().boundingBox();
+    if (!box) throw new Error(`Cannot see ${locator} for ${file}`);
+    // boundingBox is measured from the visible window; a full-page clip is measured from the top of the page.
+    const scroll = await page.evaluate(() => ({ x: window.scrollX, y: window.scrollY }));
+    const pad = 24;
+    const x = Math.max(0, box.x + scroll.x - pad);
+    const y = Math.max(0, box.y + scroll.y - pad);
+    await page.screenshot({ path: target, fullPage: true, clip: { x, y, width: box.width + 2 * pad, height: box.height + 2 * pad } });
+  }
+  console.log("wrote", file);
+}
+
+async function main() {
+  mkdirSync(OUT, { recursive: true });
+  const browser = await chromium.launch();
+  try {
+    const desk = await browser.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2 });
+
+    await desk.goto(`${BASE}/check/packet?org=${EXAMPLE_EIN}`, { waitUntil: "networkidle" });
+    await desk.getByTestId("packet-total").waitFor();
+    await shoot(desk, "packet.png", "[data-testid=packet]");
+
+    await desk.goto(`${BASE}/check`, { waitUntil: "networkidle" });
+    await desk.getByTestId("sample-overCap").click();
+    await desk.getByTestId("reply-writer").waitFor();
+    await desk.getByTestId("reply-writer").scrollIntoViewIfNeeded();
+    await shoot(desk, "reply.png", "[data-testid=reply-writer]");
+
+    const phone = await browser.newPage({ viewport: { width: 375, height: 812 }, deviceScaleFactor: 2 });
+    await phone.goto(`${BASE}/checkup`, { waitUntil: "networkidle" });
+    for (const id of CHECKUP_IDS) await phone.getByTestId(`q-${id}-${CHECKUP_NO.has(id) ? "no" : "yes"}`).check();
+    await phone.getByTestId("checkup-tips").waitFor();
+    await shoot(phone, "checkup.png", "[data-testid=checkup-result]");
+
+    await phone.goto(`${BASE}/`, { waitUntil: "networkidle" });
+    await shoot(phone, "phone-home.png");
+    await phone.goto(`${BASE}/org/${EXAMPLE_EIN}`, { waitUntil: "networkidle" });
+    await shoot(phone, "phone-org.png");
+    await phone.goto(`${BASE}/check?org=${EXAMPLE_EIN}`, { waitUntil: "networkidle" });
+    await phone.getByTestId("sample-overCap").click();
+    await phone.getByTestId("verdict").scrollIntoViewIfNeeded();
+    // Drop the keyboard focus ring the click leaves, so the picture shows what a reader sees.
+    await phone.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+    await shoot(phone, "phone-check.png");
+
+    await desk.goto(`${BASE}/ok`, { waitUntil: "networkidle" });
+    await shoot(desk, "ok.png", "main");
+  } finally {
+    await browser.close();
+  }
+}
+
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

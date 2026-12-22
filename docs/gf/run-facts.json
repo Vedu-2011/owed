@@ -1,1 +1,1 @@
-{ "testsPassed": 888, "note": "last full npx vitest run, from public-data/live/pipeline.json (888 passed), Dec 18 2026; update after each full run" }
+{ "testsPassed": 1179, "note": "last full npx vitest run on gf-j after merging gf 2c50aa5 (1179 passed, 2 skipped, 89 files), Dec 19 2026; update after each full run" }

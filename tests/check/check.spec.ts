@@ -68,12 +68,12 @@ test.describe("/es/check (Spanish)", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "es");
     await expect(page.getByRole("heading", { level: 1, name: "¿Es justa esta oferta?" })).toBeVisible();
     await page.getByLabel("¿Cuánto dinero es?").fill("500");
-    await page.getByLabel("¿Qué tarifa piden?").fill("100");
+    await page.getByLabel("¿Qué comisión piden?").fill("100");
     await page.getByLabel("monto en dólares ($)").check();
     await page.getByLabel("Pidieron su usuario o contraseña del banco").check();
     await page.getByRole("button", { name: "Revisar esta oferta" }).click();
     await expect(page).toHaveURL(/\/es\/check\?go=1/);
-    await expect(page.getByTestId("verdict")).toHaveText("Alto. Esta oferta parece romper el límite de 10%.");
+    await expect(page.getByTestId("verdict")).toHaveText("Alto. Esta tarifa pasa del límite de 10% de California.");
     await expect(page.locator('[data-testid=finding][data-id=fee_over_cap]')).toContainText("Piden 20%");
     await expect(page.locator('[data-testid=finding][data-id=bank]')).toContainText("Nunca se los dé");
     await expect(page.getByTestId("keep-finder")).toHaveText("$400.00");
@@ -95,7 +95,7 @@ test.describe("verdict is in the first HTML (no JavaScript, no button)", () => {
   test.use({ javaScriptEnabled: false });
   test("EN: link with amount + fee shows the verdict, caveat and cap wording", async ({ page }) => {
     await page.goto("/check?amount=2000&fee=15");
-    await expect(page.getByTestId("verdict")).toHaveText("Stop. This offer appears to break the 10% cap.");
+    await expect(page.getByTestId("verdict")).toHaveText("Stop. This fee is over California's 10% limit.");
     await expect(page.getByTestId("verdict-caveat")).toContainText("probate");
     await expect(page.getByTestId("check-finder-note")).toContainText("up to 10%");
     await expect(page.getByLabel("What fee do they want?")).toHaveValue("15");

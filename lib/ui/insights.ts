@@ -135,7 +135,7 @@ export function spreadLines(d: Insights, lang: Lang = "en"): SpreadLines | null 
   }
   return {
     middle: `The middle group is owed ${median}. The average is ${mean}${pulled ? ", higher because a few big amounts pull it up" : ""}.`,
-    under500: `${small} of ${of} are owed under $500.`,
+    under500: `${small} of ${of} ${st.groupsUnder500 === 1 ? "is" : "are"} owed under $500.`,
     biggest: st.topPropertyShare > 0 ? `The biggest single payment is ${share} of all the money (${label}).` : null,
   };
 }

@@ -11,7 +11,8 @@ for (const width of [375, 1440]) {
   // REDUCED=1 turns on reduced motion so count-up numbers show their final value.
   const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: process.env.REDUCED ? "reduce" : "no-preference" });
   for (const [name, path] of Object.entries(pages)) {
-    await page.goto(base + path, { waitUntil: "networkidle" });
+    await page.goto(base + path, { waitUntil: (process.env.WAIT ?? "networkidle"), timeout: 90000 });
+    if (process.env.WAIT) await page.waitForTimeout(1200);
     await page.screenshot({ path: `${out}/${name}-${width}.png`, fullPage: true });
   }
   await page.close();

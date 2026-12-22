@@ -105,6 +105,13 @@ export function OrgView({ ein, lang, state = "ca" }: { ein: string; lang: Lang; 
             </div>
             {ok ? null : <SavingsLine confirmedDollars={sure} lang={lang} orgId={org.ein} className="text-base" />}
             {sure > 0 && !ok ? <PacketLink c={lang === "es" ? CENTER_ES : CENTER_EN} lang={lang} org={org.ein} /> : null}
+            {sure > 0 && !ok ? (
+              <p className="print:hidden text-base text-quiet" lang={lang}>
+                <a href={lang === "es" ? "/es/extension" : "/extension"} data-testid="savings-ext-link" className="inline-flex min-h-11 items-center rounded font-semibold underline decoration-2 underline-offset-4 hover:text-money-dark focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus">
+                  {lang === "es" ? "Tener esto en ProPublica: Owed para Chrome" : "Get this on ProPublica: Owed for Chrome"}
+                </a>
+              </p>
+            ) : null}
             {ok ? <p className="rounded-xl bg-amber-tint px-4 py-3 text-base text-amber-ink" data-testid="ok-note">Oklahoma&apos;s file, dated {formatDate(fileDate, lang)}. It does not say whether someone has already claimed this, so we say &ldquo;reported&rdquo;, not &ldquo;unclaimed right now&rdquo;. Check on <a href={OK_CLAIM_URL} className="font-semibold underline underline-offset-4">Oklahoma&apos;s official site</a>.</p> : null}
             <ShareButton lang={lang} />
           </div>

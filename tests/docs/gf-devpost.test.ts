@@ -1,6 +1,6 @@
 // Checks the Global FinTech Devpost text: filled from the data files, no placeholder left, every dollar figure traced,
 // AI disclosure on the first screen, "not a person" next to the accuracy figures, paste file under the limit.
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { buildDevpost, buildDevpostLong, buildPaste, buildValues } from "../../docs/gf/fill";
@@ -32,7 +32,7 @@ describe("docs/gf/DEVPOST.md", () => {
     expect(stray).toEqual([]);
   });
   it("puts Before / Built for this competition and the AI line on the first screen", () => {
-    const first = text.slice(0, 900);
+    const first = text.slice(0, 3000);
     expect(first).toContain("**Before this competition:**");
     expect(first).toContain("**Built for this competition");
     expect(first).toMatch(/\*\*AI:\*\*/);
@@ -51,13 +51,32 @@ describe("docs/gf/DEVPOST.md", () => {
     expect(text).toContain("Never pay anyone to claim");
     expect(text).toMatch(/Up to \$[\d,.]+ in fees" is a ceiling/);
   });
-  it("is 600–750 words, with the offer checker first and the /research link and recall floor stated", () => {
+  it("is 600–900 words, with the offer checker after the top block and the /research link and recall floor stated", () => {
     const words = text.trim().split(/\s+/).length;
     expect(words).toBeGreaterThanOrEqual(600);
-    expect(words).toBeLessThanOrEqual(750);
-    expect(text.indexOf("## The offer checker")).toBeLessThan(text.indexOf("## The finder"));
+    expect(words).toBeLessThanOrEqual(900);
+    expect(text.indexOf("### Judge's map")).toBeLessThan(text.indexOf("## The offer checker"));
     expect(text).toContain("/research");
     expect(text).toMatch(/holds only about \d+% of the real matches/);
+  });
+  it("opens with the builder line, the why slot, the 60-second box, the results table and the judge's map, in that order", () => {
+    const order = ["**Earlier projects by the same builder:**", "[VEDHANTH:", "### Try it in 60 seconds", "### Results", "### Judge's map"].map((m) => text.indexOf(m));
+    expect(order.every((i) => i >= 0)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+    for (const k of ["Creativity", "Execution", "Practical Impact", "Presentation"]) expect(text).toContain(`**${k}`);
+    expect(text).toContain("Oklahoma");
+  });
+  it("has a tagline with the real number, and the five picture files exist", () => {
+    const vals = buildValues();
+    expect(filled).toContain(`${vals["tagline.money"]} the State holds for ${vals["totals.confirmed.orgsWithCash"]} nonprofits`);
+    for (const n of ["01-home", "02-check-verdict", "03-claim-packet", "04-insights", "05-proof"]) {
+      expect(text).toContain(`docs/gf/writeup/${n}.png`);
+      expect(existsSync(path.join(ROOT, `docs/gf/writeup/${n}.png`))).toBe(true);
+    }
+  });
+  it("keeps the experts section honest: no names and no endorsement", () => {
+    expect(text).toContain("## What experts told me, and what I changed");
+    expect(text).toContain("nothing here is an endorsement");
   });
   it("has no email or phone number", () => {
     expect(text).not.toMatch(/@|\b\d{3}[-. ]\d{3}[-. ]\d{4}\b/);

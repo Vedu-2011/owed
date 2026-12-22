@@ -6,9 +6,9 @@ import { expect, test, type Page } from "@playwright/test";
 
 const SHOT_DIR = process.env.SHOT_DIR;
 const HOME = [
-  { path: "/", lang: "en", hero: "Claiming is free. A paid finder can take up to 10%.", body: /up to \$[\d,]+ if every group used a finder at the 10% cap/,
+  { path: "/", lang: "en", hero: "Claiming is free. A paid finder can take up to 10%.", body: /up to \$[\d,]+ in fees \(a ceiling, not savings/,
     check: "/check", insights: "/insights", start: "Treasurer: start here", never: "never asks for your login", learning: "For learning and checking only." },
-  { path: "/es", lang: "es", hero: "Reclamar es gratis.", body: /podría llegar a \$[\d,]+ si cada grupo usara un buscador al límite de 10%/,
+  { path: "/es", lang: "es", hero: "Reclamar es gratis.", body: /podría llegar a \$[\d,]+ en comisiones \(un tope, no un ahorro/,
     check: "/es/check", insights: "/es/insights", start: "Tesorero: empiece aquí", never: "nunca le pide su contraseña", learning: "Solo para aprender y revisar." },
 ];
 
@@ -69,7 +69,10 @@ for (const lang of ["en", "es"] as const) {
       await expect(line).toBeVisible();
       const ein = href!.split("/org/")[1];
       const pre = lang === "es" ? "/es" : "";
-      await expect(line.locator("a")).toHaveAttribute("href", new RegExp(`^${pre}/check\\?amount=[\\d.]+&org=${ein}$`));
+      // The line holds two links on purpose (commit 8298c28): the checker, then the claim kit.
+      await expect(line.locator("a")).toHaveCount(2);
+      await expect(line.locator("a").first()).toHaveAttribute("href", new RegExp(`^${pre}/check\\?amount=[\\d.]+&org=${ein}$`));
+      await expect(line.getByTestId("savings-kit-link")).toHaveAttribute("href", `${pre}/check/packet?org=${ein}`);
       await expect(page.getByTestId("packet-link")).toHaveAttribute("href", `${pre}/check/packet?org=${ein}`);
       await noSidewaysAndAxe(page);
       if (SHOT_DIR) await page.getByTestId("org-totals").locator("..").screenshot({ path: `${SHOT_DIR}/${lang}-org-savings-${width}.png` });
