@@ -4,7 +4,7 @@ import { orgCashFrom } from "@/lib/check/org";
 import { ruleTable } from "@/lib/check/rule-table";
 import { FLAG_KEYS } from "@/lib/check/rules";
 import { SOURCES } from "@/lib/check/sources";
-import { WORDS_EN, WORDS_ES } from "@/lib/check/words";
+import { findingText, WORDS_EN, WORDS_ES } from "@/lib/check/words";
 import type { OrgResult } from "@/lib/schema";
 
 const prop = (id: string, amount: number | null, reportedOn: string | null, holder: string | null) =>
@@ -76,13 +76,32 @@ describe("verdict wording (mock judges 4 fix 6)", () => {
       expect(all).not.toMatch(/appears|parece/i);
     }
   });
-  it("green verdict reads 'I found no problem'", () => {
-    expect(WORDS_EN.verdict.ok).toBe("I found no problem in what you told me.");
-    expect(WORDS_ES.verdict.ok).toBe("No encontré ningún problema en lo que me contó.");
+  it("green verdict reads 'Nothing I checked breaks the rules' (mock judges 5 fix 3)", () => {
+    expect(WORDS_EN.verdict.ok).toBe("Nothing I checked breaks the rules.");
+    expect(WORDS_ES.verdict.ok).toBe("Nada de lo que revisé rompe las reglas.");
+    expect(WORDS_EN.okScope).toMatch(/other conditions/);
+    expect(WORDS_ES.okScope).toMatch(/otras condiciones/);
   });
   it("probate/estate line is its own words in both languages", () => {
     expect(WORDS_EN.estateLine).toMatch(/estate \(probate\)/);
     expect(WORDS_ES.estateLine).toMatch(/herencia/);
+  });
+});
+
+describe("one verdict box (mock judges 5 fix 3)", () => {
+  it("the over-cap finding does not repeat 'may not charge this much'", () => {
+    const f = { id: "fee_over_cap", severity: "stop", sources: [], values: { feePct: 25, overCents: 19713 } } as const;
+    for (const l of ["en", "es"] as const) {
+      const t = findingText(f as never, l);
+      expect(t).not.toMatch(/this much|tanto/);
+      expect(t).toContain("$197.13");
+    }
+  });
+  it("Example label and the probate line label exist in both languages", () => {
+    for (const w of [WORDS_EN, WORDS_ES]) {
+      expect(w.exampleBadge.length).toBeGreaterThan(3);
+      expect(w.exceptionLabel.length).toBeGreaterThan(10);
+    }
   });
 });
 

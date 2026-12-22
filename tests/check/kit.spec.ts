@@ -72,13 +72,17 @@ test("/check: worked example on the first screen, plain wording, rule table with
   const ex = page.getByTestId("first-example");
   await expect(ex).toBeVisible();
   await expect(ex).toContainText("Stop. This fee is over California's 10% limit.");
+  await expect(page.getByTestId("first-example-badge")).toContainText("Example");
   const box = await ex.boundingBox();
   expect(box && box.y < 800).toBe(true); // starts on the first screen
   await expect(page.getByTestId("rule-row")).toHaveCount(12);
   await expect(page.getByTestId("rules-no-lawyer")).toContainText("No lawyer reviewed these rules");
   await expect(page.getByTestId("rules-rounding")).toContainText("rounded down");
   await page.goto("/check?go=1&amount=2500&fee=8");
-  await expect(page.getByTestId("verdict")).toHaveText("I found no problem in what you told me.");
-  await expect(page.getByTestId("verdict-estate")).toContainText("estate (probate)");
+  await expect(page.getByTestId("verdict")).toHaveText("Nothing I checked breaks the rules.");
+  await expect(page.getByTestId("verdict-estate")).toContainText("One exception");
+  await expect(page.getByTestId("verdict-scope")).toContainText("other conditions");
+  await expect(page.getByTestId("example-badge")).toHaveCount(0);
+  await expect(page.getByTestId("first-example-badge")).toHaveCount(0);
   await noSeriousAxe(page);
 });

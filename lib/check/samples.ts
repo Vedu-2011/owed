@@ -26,6 +26,7 @@ export function sampleHref(base: string, s: Sample, amountCents: number, org: st
   const q = new URLSearchParams({ go: "1", amount: dollars(amountCents), fee: s.fee, unit: s.unit });
   for (const f of s.flags) q.set(f, "1");
   if (org) q.set("org", org);
+  q.set("ex", "1");
   return `${base}?${q.toString()}#result`;
 }
 
