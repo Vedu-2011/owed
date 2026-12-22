@@ -8,28 +8,31 @@ Owed
 -----
 {{top}}
 
-## The offer checker
+## Creativity & Innovation
 **A finder offers to "recover" a group's money for a cut. Fair?**
 
 ![The checker's verdict on a real group](docs/gf/writeup/02-check-verdict.png)
 
 `/check` (also in Spanish) takes the amount and the fee, and asks about money up front, a bank login or a Social Security number. It checks California's 10 percent cap (Code of Civil Procedure §1582) and says "Stop", "Be careful" or "Nothing you told me breaks the rules". On {{example.cash}} a finder may charge at most {{example.cap}}; the group keeps at least {{example.keep}}. Plain code rules, no AI, nothing stored. Claiming is free. Never pay anyone to claim.
 
-![A printable claim packet](docs/gf/writeup/03-claim-packet.png)
+![Where nonprofit money gets lost (/insights)](docs/gf/writeup/04-insights.png)
 
-## Why it matters
-**Half of the groups are owed less than {{halfBelow}}. That is real cash.** {{nff.share}} of nonprofits hold about three months of cash or less (Nonprofit Finance Fund, 2025).
+- **Who is left behind** (`/research`): gaps by size, age and field. Not causes.
+
+## Execution & Functionality
+- **Fresh data:** I re-ran the match on the State file of {{fileDate}} and the IRS list of {{irsDate}}: {{newSince.groups}} groups and {{newSince.cash}} are new State rows since the {{newSince.prev}} file.
+- **A new accuracy check** on {{acc.pairs}} pairs. Two AI reviewers (not a person), blind, saw only names, city and ZIP. They called {{acc.right}} right and {{acc.wrong}} wrong (95% range {{acc.low}}–100%).
+- {{tests}} tests pass.
 
 ![A match with its proof](docs/gf/writeup/05-proof.png)
 
-## What is new, and how it was checked
+## Practical Impact & Relevance
+**Half of the groups are owed less than {{halfBelow}}. That is real cash.** {{nff.share}} of nonprofits hold about three months of cash or less (Nonprofit Finance Fund, 2025).
 
-![Where nonprofit money gets lost](docs/gf/writeup/04-insights.png)
+![A printable claim packet](docs/gf/writeup/03-claim-packet.png)
 
-- **Where the money gets lost** (`/insights`): dollars by payment type, holder and size.
-- **Fresh data:** I re-ran the match on the State file of {{fileDate}} and the IRS list of {{irsDate}}: {{newSince.groups}} groups and {{newSince.cash}} are new State rows since the {{newSince.prev}} file. (Since BUILD 4 ALL: 469 to {{totals.confirmed.orgsWithCash}} groups.)
-- **A new accuracy check** on {{acc.pairs}} pairs. Two AI reviewers (not a person), blind, saw only names, city and ZIP. They called {{acc.right}} right and {{acc.wrong}} wrong (95% range {{acc.low}}–100%).
-- **Who is left behind** (`/research`): gaps by size, age and field. Not causes.
+## Presentation & Clarity
+A short video, plain words, Spanish pages and a 60-second try-it box.
 
 ## What experts told me, and what I changed
 John V. Orth (UNC Law, emeritus) said I may quote him: the state "should handle their unclaimed property the same way it handles unclaimed property belonging to anyone." He did not review Owed, so nothing here is an endorsement. I added a /method law note.
@@ -55,3 +58,6 @@ Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Zod, DuckDB, Parquet, Vites
 
 ## Prize picks
 Best Practical Impact and Best Innovation.
+
+## TODO (not pasted)
+TODO(baseline): analysis/baseline/results.json does not exist on gf yet (gf6 job 170). When it lands, add the baseline comparison to the Results table and, only if strong and true, to the tagline (60 characters or less). Re-run `node docs/gf/fill.ts`.

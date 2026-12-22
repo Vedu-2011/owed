@@ -9,11 +9,11 @@ Owed
 ## Field: Tagline (60 characters or less)
 $3.98M the State holds for 487 nonprofits: find it free
 
-## Field: About the project (paste everything between the two lines; 5693 characters)
+## Field: About the project (paste everything between the two lines; 5626 characters)
 -----
 **Owed won Best Education & Social Impact at BUILD 4 ALL (Dec 2026).** **Earlier projects by the same builder:** Second Look (IceHacks Best AI Hack) · Wattch (STEM2Connect Honorable Mention).
 
-CBS News told Yolo County Food Bank director Karen Baker that California held its money. "It's my money?" she asked ([CBS, Mar 2026](https://www.cbsnews.com/news/california-unclaimed-property-state-owes-charities-money/)) Owed finds it for **487 nonprofits: $3,977,248.02**.
+The treasurer of Somis Christian Community Church in Simi Valley can open Owed, search the group's name and see $1,314.20 that the State holds for it, with the proof. Then check a finder's offer on that money, print the claim kit and file for free on the State's site. Owed does this for **487 nonprofits: $3,977,248.02**.
 
 [VEDHANTH: your 1–2 sentence why — a real person + a number]
 
@@ -37,34 +37,37 @@ CBS News told Yolo County Food Bank director Karen Baker that California held it
 **Before this competition:** Owed already existed. I built it Dec 5–12, 2026 for BUILD 4 ALL: it matches the State's unclaimed-property file to the IRS nonprofit list, with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** an "Is this offer fair?" checker for finder fees, a claim packet, a page on where nonprofit money gets lost, fresh data, a new accuracy check, a research page, Oklahoma, Spanish pages. **AI:** Claude Code wrote the code; the matcher, money math and checker use no AI.
 
 ### Judge's map
-- **Creativity & Innovation:** the offer checker, the research (`/check`, `/research`).
-- **Execution & Functionality:** live site, 1,179 tests, blind accuracy checks (`/method`).
-- **Practical Impact & Relevance:** check an offer, print the free claim steps (`/check/packet`).
-- **Presentation & Clarity:** the video, plain words, Spanish pages.
+- **Creativity & Innovation:** `/check`, `/research`.
+- **Execution & Functionality:** `/method`, the live site.
+- **Practical Impact & Relevance:** `/check/packet`.
+- **Presentation & Clarity:** the video, Spanish pages.
 
 
-## The offer checker
+## Creativity & Innovation
 **A finder offers to "recover" a group's money for a cut. Fair?**
 
 ![The checker's verdict on a real group](docs/gf/writeup/02-check-verdict.png)
 
 `/check` (also in Spanish) takes the amount and the fee, and asks about money up front, a bank login or a Social Security number. It checks California's 10 percent cap (Code of Civil Procedure §1582) and says "Stop", "Be careful" or "Nothing you told me breaks the rules". On $1,314.20 a finder may charge at most $131.42; the group keeps at least $1,182.78. Plain code rules, no AI, nothing stored. Claiming is free. Never pay anyone to claim.
 
-![A printable claim packet](docs/gf/writeup/03-claim-packet.png)
+![Where nonprofit money gets lost (/insights)](docs/gf/writeup/04-insights.png)
 
-## Why it matters
-**Half of the groups are owed less than $1,450. That is real cash.** 52% of nonprofits hold about three months of cash or less (Nonprofit Finance Fund, 2025).
+- **Who is left behind** (`/research`): gaps by size, age and field. Not causes.
+
+## Execution & Functionality
+- **Fresh data:** I re-ran the match on the State file of Dec 16, 2026 and the IRS list of Dec 7, 2026: 33 groups and $168,848.71 are new State rows since the Dec 2 file.
+- **A new accuracy check** on 100 pairs. Two AI reviewers (not a person), blind, saw only names, city and ZIP. They called 100 right and 0 wrong (95% range 96.3%–100%).
+- 1,179 tests pass.
 
 ![A match with its proof](docs/gf/writeup/05-proof.png)
 
-## What is new, and how it was checked
+## Practical Impact & Relevance
+**Half of the groups are owed less than $1,450. That is real cash.** 52% of nonprofits hold about three months of cash or less (Nonprofit Finance Fund, 2025).
 
-![Where nonprofit money gets lost](docs/gf/writeup/04-insights.png)
+![A printable claim packet](docs/gf/writeup/03-claim-packet.png)
 
-- **Where the money gets lost** (`/insights`): dollars by payment type, holder and size.
-- **Fresh data:** I re-ran the match on the State file of Dec 16, 2026 and the IRS list of Dec 7, 2026: 33 groups and $168,848.71 are new State rows since the Dec 2 file. (Since BUILD 4 ALL: 469 to 487 groups.)
-- **A new accuracy check** on 100 pairs. Two AI reviewers (not a person), blind, saw only names, city and ZIP. They called 100 right and 0 wrong (95% range 96.3%–100%).
-- **Who is left behind** (`/research`): gaps by size, age and field. Not causes.
+## Presentation & Clarity
+A short video, plain words, Spanish pages and a 60-second try-it box.
 
 ## What experts told me, and what I changed
 John V. Orth (UNC Law, emeritus) said I may quote him: the state "should handle their unclaimed property the same way it handles unclaimed property belonging to anyone." He did not review Owed, so nothing here is an endorsement. I added a /method law note.

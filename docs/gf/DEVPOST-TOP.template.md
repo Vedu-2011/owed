@@ -1,6 +1,6 @@
 **Owed won Best Education & Social Impact at BUILD 4 ALL (Dec 2026).** **Earlier projects by the same builder:** Second Look (IceHacks Best AI Hack) · Wattch (STEM2Connect Honorable Mention).
 
-CBS News told Yolo County Food Bank director Karen Baker that California held its money. "It's my money?" she asked ([CBS, Mar 2026](https://www.cbsnews.com/news/california-unclaimed-property-state-owes-charities-money/)) Owed finds it for **{{totals.confirmed.orgsWithCash}} nonprofits: ${{totals.confirmed.cents}}**.
+The treasurer of {{example.name}} in {{example.city}} can open Owed, search the group's name and see {{example.cash}} that the State holds for it, with the proof. Then check a finder's offer on that money, print the claim kit and file for free on the State's site. Owed does this for **{{totals.confirmed.orgsWithCash}} nonprofits: ${{totals.confirmed.cents}}**.
 
 [VEDHANTH: your 1–2 sentence why — a real person + a number]
 
@@ -24,7 +24,7 @@ CBS News told Yolo County Food Bank director Karen Baker that California held it
 **Before this competition:** Owed already existed. I built it Dec 5–12, 2026 for BUILD 4 ALL: it matches the State's unclaimed-property file to the IRS nonprofit list, with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** an "Is this offer fair?" checker for finder fees, a claim packet, a page on where nonprofit money gets lost, fresh data, a new accuracy check, a research page, Oklahoma, Spanish pages. **AI:** Claude Code wrote the code; the matcher, money math and checker use no AI.
 
 ### Judge's map
-- **Creativity & Innovation:** the offer checker, the research (`/check`, `/research`).
-- **Execution & Functionality:** live site, {{tests}} tests, blind accuracy checks (`/method`).
-- **Practical Impact & Relevance:** check an offer, print the free claim steps (`/check/packet`).
-- **Presentation & Clarity:** the video, plain words, Spanish pages.
+- **Creativity & Innovation:** `/check`, `/research`.
+- **Execution & Functionality:** `/method`, the live site.
+- **Practical Impact & Relevance:** `/check/packet`.
+- **Presentation & Clarity:** the video, Spanish pages.

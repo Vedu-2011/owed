@@ -86,6 +86,8 @@ export function buildValues(): Record<string, string> {
     "totals.confirmed.properties": int(index.totals.confirmed.properties),
     "tagline.money": `$${(index.totals.confirmed.dollars / 1e6).toFixed(2)}M`,
     "example.ein": EXAMPLE_EIN,
+    "example.name": String(example.org.name).toLowerCase().replace(/\b\w/g, (c: string) => c.toUpperCase()),
+    "example.city": String(example.org.city),
     "example.amount": (exCents / 100).toFixed(2),
     "ok.cash": usd(okIdx.totals.confirmed.dollars),
     "ok.groups": int(okIdx.totals.confirmed.orgs),
