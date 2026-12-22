@@ -11,7 +11,7 @@
 1. **Big organizations are far more likely to have money at the State.** 6.1% of California organizations with $50 million or more in income have Confirmed money, against 0.11% of those in income band 0 (no income reported on the latest return: mostly small Form 990-N filers and churches, not only true $0 filers). Compared with every California organization (0.24%), the biggest band is about 26 times as likely, and about 56 times as likely as band 0. After adjusting for age, field, type and filing, the odds are 22 times those of band 0 (range 13 to 37). Part of this is mechanical: our data holds only properties of about $500 and up, and larger organizations receive more payments that can clear $500.
 2. **Very old organizations are more likely, and brand-new ones are rarely on the list.** Ruled exempt before 1950: 0.59%; ruled exempt 2020 to 2026: 0.04%. After adjusting, only the two ends clearly differ from the 1990s: before 1950 about 1.97 times the odds, the 2020s about 0.18 times, and the 2010s about 0.61 times. The 1950s to 1980s and the 2000s show no clear difference. Time is a likely reason for the new ones: money has to be sent, go unclaimed and be reported to the State first. It is an association, not proof.
 3. **Health care stands out among our 14 field groups.** 1.27% of health care organizations (NTEE letter E) have Confirmed money, the highest of the 14 groups, and the odds stay 3.0 times higher (range 1.95 to 4.6) after adjusting for size and age. Dollars per organization in health care are dominated by a single organization (71% of its Confirmed dollars), so read the dollar column for it as very uncertain.
-4. **Which companies hold the money: a few, and one payment decides it.** The 362 holder names that sent Confirmed money to the State are very unequal in dollars: the biggest, ELEVANCE HEALTH INC, holds $1,557,909 (39.2% of all Confirmed dollars; the biggest holder's share would fall in 8% to 69% if a different set of organizations had been Confirmed, and who holds that spot can change), and the 10 biggest hold 63% (range 41% to 83%). But 98% of that top holder's dollars is ONE $1,528,861 property, a commissions payment. Take that single property away and the biggest holder is PAYPAL with $280,117 (11%), and the 10 biggest hold 40%. Counted by organizations instead of dollars, no company dominates: the widest, PAYPAL, sent money to 53 of 487 organizations (10.9%), and the 10 widest holders account for 25% of the organization-holder pairs (27% if names that differ only by a legal ending, like PAYPAL and PAYPAL INC, are counted as one company; the widest holder's share of the pairs goes from 8.2% to 13.7%). By kind, health plans, hospitals and clinics hold the most dollars (47%), and that too is mostly the one property. This list does not say which companies are careless: the law makes companies send unclaimed money to the State, we do not know how much each company paid out in all, and the data cannot show why one holder sends more than another.
+4. **Which companies hold the money: a few, and one payment decides it.** The 362 holder names that sent Confirmed money to the State are very unequal in dollars: the biggest, ELEVANCE HEALTH INC, holds $1,557,909 (39.2% of all Confirmed dollars; the biggest holder's share would fall in 8% to 69% if a different set of organizations had been Confirmed, and who holds that spot can change), and the 10 biggest hold 63% (range 41% to 83%). But 98% of that top holder's dollars is ONE $1,528,861 property, a commissions payment. Take that single property away and the biggest holder is PAYPAL with $280,117 (11%), and the 10 biggest hold 40%. Counted by organizations instead of dollars, no company dominates: the widest, PAYPAL, sent money to 53 of 487 organizations (10.9%), and the 10 widest holders account for 25% of the organization-holder pairs (27% if names that differ only by a legal ending, like PAYPAL and PAYPAL INC, are counted as one company; the widest holder's share of the pairs goes from 8.2% to 13.7%). By kind, health plans, hospitals and clinics hold the most dollars (49%), and that too is mostly the one property. This list does not say which companies are careless: the law makes companies send unclaimed money to the State, we do not know how much each company paid out in all, and the data cannot show why one holder sends more than another.
 
 ## 1. Question
 
@@ -434,17 +434,17 @@ The 15 biggest by dollars, plus the 10 that reach the most organizations. The # 
 | # | Holder (as the State wrote it) | Kind | Properties | Orgs | Dollars | Share of dollars (95% range) | Largest single property | In the top 10 by dollars | In the top 10 by orgs |
 |---:|---|---|---:|---:|---:|---|---|---:|---:|
 | 1 | ELEVANCE HEALTH INC | Health plans, hospitals and clinics | 16 | 13 | $1,557,909 | 39.2% (0.5% to 68.8%) | 98.1% of its dollars † | 64% | 97% |
-| 2 | PAYPAL | Everything else | 53 | 53 | $280,117 | 7.0% (2.7% to 17.1%) | 22.9% of its dollars | 100% | 100% |
+| 2 | PAYPAL | Payment companies | 53 | 53 | $280,117 | 7.0% (2.7% to 17.1%) | 22.9% of its dollars | 100% | 100% |
 | 3 | KAISER FOUNDATION HEALTH PLAN OF SO CAL | Health plans, hospitals and clinics | 13 | 7 | $119,423 | 3.0% (0.1% to 11.3%) | 71.7% of its dollars † | 63% | 52% |
 | 4 | BANK OF AMERICA - NA (CALIFORNIA FOREIGN) | Banks and credit unions | 2 | 2 | $87,185 | 2.2% (0.0% to 9.5%) | 96.7% of its dollars † | 63% | 1% |
 | 5 | FORD MOTOR COMPANY | Everything else | 28 | 1 | $82,830 | 2.1% (0.0% to 8.2%) | 10.0% of its dollars | 62% | 0% |
 | 6 | (name withheld: could look like a person) | Everything else | 15 | 11 | $80,162 | 2.0% (0.2% to 6.6%) | 49.5% of its dollars | 66% | 90% |
 | 7 | US BANK NA | Banks and credit unions | 8 | 6 | $73,620 | 1.8% (0.1% to 7.1%) | 43.0% of its dollars | 60% | 36% |
 | 8 | JAMS INC. | Everything else | 4 | 2 | $73,139 | 1.8% (0.0% to 7.1%) | 54.6% of its dollars † | 60% | 1% |
-| 9 | AETNA INC | Everything else | 4 | 3 | $68,982 | 1.7% (0.0% to 5.9%) | 50.0% of its dollars † | 58% | 3% |
+| 9 | AETNA INC | Health plans, hospitals and clinics | 4 | 3 | $68,982 | 1.7% (0.0% to 5.9%) | 50.0% of its dollars † | 58% | 3% |
 | 10 | FARMERS & MERCHANTS BANK OF LB - 01 | Banks and credit unions | 1 | 1 | $64,376 | 1.6% (0.0% to 7.5%) | only property | 54% | 0% |
-| 11 | PAYPAL INC | Everything else | 37 | 37 | $55,434 | 1.4% (0.6% to 3.2%) | 9.8% of its dollars | 53% | 100% |
-| 12 | STRIPE INC | Everything else | 7 | 7 | $55,069 | 1.4% (0.1% to 4.4%) | 34.4% of its dollars | 50% | 53% |
+| 11 | PAYPAL INC | Payment companies | 37 | 37 | $55,434 | 1.4% (0.6% to 3.2%) | 9.8% of its dollars | 53% | 100% |
+| 12 | STRIPE INC | Payment companies | 7 | 7 | $55,069 | 1.4% (0.1% to 4.4%) | 34.4% of its dollars | 50% | 53% |
 | 13 | TRI COUNTIES BANK | Banks and credit unions | 1 | 1 | $50,305 | 1.3% (0.0% to 5.7%) | only property | 42% | 0% |
 | 14 | STANCORP FINANCIAL GROUP INC | Everything else | 3 | 1 | $46,138 | 1.2% (0.0% to 5.1%) | 97.7% of its dollars † | 35% | 0% |
 | 15 | UNION BANK N.A. | Banks and credit unions | 17 | 9 | $40,176 | 1.0% (0.2% to 3.2%) | 38.4% of its dollars | 25% | 75% |
@@ -472,11 +472,11 @@ In dollars, the money is very concentrated: 63% sits with the 10 biggest holders
 
 | Kind of holder | Holders | Properties | Orgs | Dollars | Share of dollars (95% range) | Share of orgs (95% range) | Largest property | Largest holder |
 |---|---:|---:|---:|---:|---|---|---|---:|
-| Health plans, hospitals and clinics | 34 | 85 | 51 | $1,876,681 | 47.2% (8.3% to 73.0%) | 10.5% (8.0% to 13.1%) | 81.5% of its dollars † | 83% |
-| Everything else | 241 | 512 | 327 | $1,458,560 | 36.7% (18.3% to 68.1%) | 67.2% (63.0% to 71.0%) | 4.4% of its dollars | 19% |
+| Health plans, hospitals and clinics | 35 | 89 | 54 | $1,945,663 | 48.9% (10.5% to 73.9%) | 11.1% (8.6% to 14.0%) | 78.6% of its dollars † | 80% |
+| Everything else | 237 | 411 | 231 | $998,958 | 25.1% (12.2% to 49.2%) | 47.4% (43.1% to 51.7%) | 4.5% of its dollars | 8% |
 | Banks and credit unions | 51 | 105 | 90 | $453,393 | 11.4% (4.5% to 27.1%) | 18.5% (15.2% to 22.0%) | 18.6% of its dollars | 19% |
+| Payment companies | 6 | 107 | 103 | $424,887 | 10.7% (4.8% to 24.1%) | 21.1% (17.7% to 24.6%) | 15.1% of its dollars | 66% |
 | Insurance | 37 | 68 | 55 | $150,004 | 3.8% (1.7% to 8.6%) | 11.3% (8.6% to 14.2%) | 10.5% of its dollars | 20% |
-| Payment companies | 3 | 10 | 8 | $34,267 | 0.9% (0.1% to 3.0%) | 1.6% (0.6% to 2.9%) | 37.1% of its dollars | 91% |
 
 1 row is hidden because only 1 to 4 organizations (or no dollars) is in it.
 
@@ -501,7 +501,7 @@ Kinds come from simple whole-word rules on the holder's name (docs/DATA-NOTES.md
 
 | Where | Group | Largest single property | Its share of the group's dollars |
 |---|---|---:|---:|
-| holder kind | Health plans, hospitals and clinics | $1,528,861 | 81.5% |
+| holder kind | Health plans, hospitals and clinics | $1,528,861 | 78.6% |
 | property type | Dividends | $45,080 | 58.8% |
 | property type | Other Outstanding Official Checks | $10,207 | 59.1% |
 | holder | ELEVANCE HEALTH INC | $1,528,861 | 98.1% |

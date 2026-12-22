@@ -206,7 +206,7 @@
     {
       "rank": 2,
       "name": "PAYPAL",
-      "kind": "other",
+      "kind": "payments",
       "properties": 53,
       "orgs": 53,
       "cash": 280116.69,
@@ -353,7 +353,7 @@
     {
       "rank": 9,
       "name": "AETNA INC",
-      "kind": "other",
+      "kind": "health_plan",
       "properties": 4,
       "orgs": 3,
       "cash": 68982.45,
@@ -395,7 +395,7 @@
     {
       "rank": 11,
       "name": "PAYPAL INC",
-      "kind": "other",
+      "kind": "payments",
       "properties": 37,
       "orgs": 37,
       "cash": 55434.39,
@@ -416,7 +416,7 @@
     {
       "rank": 12,
       "name": "STRIPE INC",
-      "kind": "other",
+      "kind": "payments",
       "properties": 7,
       "orgs": 7,
       "cash": 55069.22,
@@ -565,49 +565,49 @@
     {
       "id": "health_plan",
       "label": "health_plan",
-      "holders": 34,
-      "properties": 85,
-      "orgs": 51,
-      "cash": 1876680.72,
-      "shareOfCash": 0.4719,
+      "holders": 35,
+      "properties": 89,
+      "orgs": 54,
+      "cash": 1945663.17,
+      "shareOfCash": 0.4892,
       "shareOfCashRange": {
-        "lo": 0.0828,
-        "hi": 0.7295
+        "lo": 0.1055,
+        "hi": 0.739
       },
-      "shareOfOrgs": 0.1047,
+      "shareOfOrgs": 0.1109,
       "shareOfOrgsRange": {
-        "lo": 0.0801,
-        "hi": 0.1314
+        "lo": 0.0862,
+        "hi": 0.1396
       },
-      "largestPropertyShare": 0.8147,
+      "largestPropertyShare": 0.7858,
       "largestPropertyCash": 1528861.15,
       "oneProperty": true,
-      "largestHolderShare": 0.8301,
-      "cashWithoutLargest": 347819.57,
+      "largestHolderShare": 0.8007,
+      "cashWithoutLargest": 416802.02,
       "suppressed": false
     },
     {
       "id": "other",
       "label": "other",
-      "holders": 241,
-      "properties": 512,
-      "orgs": 327,
-      "cash": 1458560.48,
-      "shareOfCash": 0.3667,
+      "holders": 237,
+      "properties": 411,
+      "orgs": 231,
+      "cash": 998957.73,
+      "shareOfCash": 0.2512,
       "shareOfCashRange": {
-        "lo": 0.1827,
-        "hi": 0.6806
+        "lo": 0.1222,
+        "hi": 0.4916
       },
-      "shareOfOrgs": 0.6715,
+      "shareOfOrgs": 0.4743,
       "shareOfOrgsRange": {
-        "lo": 0.6304,
-        "hi": 0.7105
+        "lo": 0.4312,
+        "hi": 0.5175
       },
-      "largestPropertyShare": 0.0441,
-      "largestPropertyCash": 64256.92,
+      "largestPropertyShare": 0.0451,
+      "largestPropertyCash": 45080,
       "oneProperty": false,
-      "largestHolderShare": 0.1921,
-      "cashWithoutLargest": 1394303.56,
+      "largestHolderShare": 0.0829,
+      "cashWithoutLargest": 953877.73,
       "suppressed": false
     },
     {
@@ -635,6 +635,30 @@
       "suppressed": false
     },
     {
+      "id": "payments",
+      "label": "payments",
+      "holders": 6,
+      "properties": 107,
+      "orgs": 103,
+      "cash": 424887.27,
+      "shareOfCash": 0.1068,
+      "shareOfCashRange": {
+        "lo": 0.0478,
+        "hi": 0.2409
+      },
+      "shareOfOrgs": 0.2115,
+      "shareOfOrgsRange": {
+        "lo": 0.1766,
+        "hi": 0.2464
+      },
+      "largestPropertyShare": 0.1512,
+      "largestPropertyCash": 64256.92,
+      "oneProperty": false,
+      "largestHolderShare": 0.6593,
+      "cashWithoutLargest": 360630.35,
+      "suppressed": false
+    },
+    {
       "id": "insurance",
       "label": "insurance",
       "holders": 37,
@@ -656,30 +680,6 @@
       "oneProperty": false,
       "largestHolderShare": 0.1971,
       "cashWithoutLargest": 134234.36,
-      "suppressed": false
-    },
-    {
-      "id": "payments",
-      "label": "payments",
-      "holders": 3,
-      "properties": 10,
-      "orgs": 8,
-      "cash": 34266.97,
-      "shareOfCash": 0.0086,
-      "shareOfCashRange": {
-        "lo": 0.0014,
-        "hi": 0.0305
-      },
-      "shareOfOrgs": 0.0164,
-      "shareOfOrgsRange": {
-        "lo": 0.0062,
-        "hi": 0.0287
-      },
-      "largestPropertyShare": 0.3713,
-      "largestPropertyCash": 12721.91,
-      "oneProperty": false,
-      "largestHolderShare": 0.9071,
-      "cashWithoutLargest": 21545.06,
       "suppressed": false
     },
     {
@@ -1957,9 +1957,9 @@
       {
         "kind": "health_plan",
         "type": "IN02",
-        "orgs": 13,
-        "cash": 61023.67,
-        "properties": 16
+        "orgs": 15,
+        "cash": 128025.84,
+        "properties": 19
       },
       {
         "kind": "other",
@@ -1971,9 +1971,9 @@
       {
         "kind": "other",
         "type": "MS17",
-        "orgs": 99,
-        "cash": 397857.03,
-        "properties": 101
+        "orgs": null,
+        "cash": null,
+        "properties": null
       },
       {
         "kind": "other",
@@ -2046,6 +2046,48 @@
         "properties": 0
       },
       {
+        "kind": "payments",
+        "type": "MS08",
+        "orgs": null,
+        "cash": null,
+        "properties": null
+      },
+      {
+        "kind": "payments",
+        "type": "MS17",
+        "orgs": 96,
+        "cash": 392121.8,
+        "properties": 98
+      },
+      {
+        "kind": "payments",
+        "type": "CK13",
+        "orgs": 0,
+        "cash": 0,
+        "properties": 0
+      },
+      {
+        "kind": "payments",
+        "type": "AC01",
+        "orgs": 0,
+        "cash": 0,
+        "properties": 0
+      },
+      {
+        "kind": "payments",
+        "type": "CK01",
+        "orgs": 0,
+        "cash": 0,
+        "properties": 0
+      },
+      {
+        "kind": "payments",
+        "type": "IN02",
+        "orgs": 0,
+        "cash": 0,
+        "properties": 0
+      },
+      {
         "kind": "insurance",
         "type": "MS08",
         "orgs": 0,
@@ -2086,48 +2128,6 @@
         "orgs": 7,
         "cash": 31325.86,
         "properties": 12
-      },
-      {
-        "kind": "payments",
-        "type": "MS08",
-        "orgs": null,
-        "cash": null,
-        "properties": null
-      },
-      {
-        "kind": "payments",
-        "type": "MS17",
-        "orgs": null,
-        "cash": null,
-        "properties": null
-      },
-      {
-        "kind": "payments",
-        "type": "CK13",
-        "orgs": 0,
-        "cash": 0,
-        "properties": 0
-      },
-      {
-        "kind": "payments",
-        "type": "AC01",
-        "orgs": 0,
-        "cash": 0,
-        "properties": 0
-      },
-      {
-        "kind": "payments",
-        "type": "CK01",
-        "orgs": 0,
-        "cash": 0,
-        "properties": 0
-      },
-      {
-        "kind": "payments",
-        "type": "IN02",
-        "orgs": 0,
-        "cash": 0,
-        "properties": 0
       },
       {
         "kind": "government",
@@ -2179,7 +2179,7 @@
       "id": "health_plan",
       "where": "holder kind",
       "label": "health_plan",
-      "share": 0.8147,
+      "share": 0.7858,
       "propertyCash": 1528861.15
     },
     {
