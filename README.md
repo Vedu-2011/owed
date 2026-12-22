@@ -64,7 +64,7 @@ Labels come from two blind Claude reviewers, **not a person**. Samples are small
 
 - **Fresh Confirmed pairs:** 147 right, 0 wrong, 3 unsure (range 97.5%–100.0%).
 - **Newly matched pairs (Dec 16 file):** 100 of 100 right, 0 wrong (lower bound 96.3%).
-- **Pooled:** 0 wrong in 247 decided Confirmed pairs (the two lines above, 147 + 100, no pair counted twice). 40 more Confirmed pairs mixed into the recall check were also all called same, which is where the report's 287 comes from. The street-rule check (119 of 120) is a different group of pairs and is not added in. The `/method` page has a table of which check backs which claim.
+- **Blind check:** 0 wrong matches in 287 decided Confirmed pairs: the two random draws above (147 + 100, no pair counted twice) plus the Confirmed controls mixed into the recall check. The street-rule check is a different group of pairs and is not added in. The `/method` page has a table of which check backs which claim.
 - **First test (Dec 10):** found a real bug (a university matched to a student chapter). 11 of 13
   Confirmed pairs were right then (range 57.8%–95.7%). Fixed without touching other rules.
 - **Recall floor:** Confirmed holds only about **17%** of the real matches I can find (range 3.5% to

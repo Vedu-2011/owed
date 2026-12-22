@@ -63,7 +63,7 @@ Labels come from two blind Claude reviewers, **not a person**. Samples are small
 
 - **Fresh Confirmed pairs:** {{fresh.right}} right, {{fresh.wrong}} wrong, {{fresh.unsure}} unsure (range {{fresh.low}}–{{fresh.high}}).
 - **Newly matched pairs (Dec 16 file):** {{acc.right}} of {{acc.pairs}} right, {{acc.wrong}} wrong (lower bound {{acc.low}}).
-- **Blind check:** 0 wrong matches in {{blind.pairs}} decided Confirmed pairs.
+- **Blind check:** 0 wrong matches in {{blind.pairs}} decided Confirmed pairs: the two random draws above ({{fresh.right}} + {{acc.right}}, no pair counted twice) plus the Confirmed controls mixed into the recall check. The street-rule check is a different group of pairs and is not added in. The `/method` page has a table of which check backs which claim.
 - **First test (Dec 10):** found a real bug (a university matched to a student chapter). {{old.right}} of {{old.shown}}
   Confirmed pairs were right then (range {{old.low}}–{{old.high}}). Fixed without touching other rules.
 - **Recall floor:** Confirmed holds only about **{{recall.pct}}** of the real matches I can find (range {{recall.lo}} to
