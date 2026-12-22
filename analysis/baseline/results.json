@@ -1,0 +1,263 @@
+{
+  "by": "analysis/baseline/run.ts",
+  "fileDate": "2026-12-16",
+  "irsDate": "2026-12-07",
+  "inputs": {
+    "stateRowsOwedReads": 287207,
+    "stateRowsWholeFile": 3938391,
+    "irsOrgs": 205183,
+    "labelledPairs": 555
+  },
+  "rule": "IRS legal name, uppercased, punctuation stripped, spaces collapsed; exact match to the State owner name; city ignored",
+  "part1": {
+    "groups": 487,
+    "dollars": 3977248.02,
+    "properties": 772,
+    "foundGroups": 375,
+    "foundGroupsAllProperties": 369,
+    "foundProperties": 574,
+    "foundDollars": 3339982.73,
+    "missedGroups": 112,
+    "missedProperties": 198,
+    "missedDollars": 637265.29,
+    "reasons": [
+      {
+        "reason": "other_name",
+        "label": "The State uses the other name on the IRS record (a sort name or DBA), not the legal name",
+        "properties": 19,
+        "dollars": 80780.67,
+        "groups": 14
+      },
+      {
+        "reason": "spacing_or_and_sign",
+        "label": "Only spacing or \"&\" versus \"AND\" differs",
+        "properties": 8,
+        "dollars": 8912.69,
+        "groups": 8
+      },
+      {
+        "reason": "the_or_legal_ending",
+        "label": "Only a leading THE or a legal ending (INC, CORP, LTD, CO) differs",
+        "properties": 145,
+        "dollars": 485010.76,
+        "groups": 69
+      },
+      {
+        "reason": "short_form",
+        "label": "A short form Owed expands (ASSN, ASSOC, FNDN, CTR, ELEM, PTA, PTSA, PTO)",
+        "properties": 26,
+        "dollars": 62561.17,
+        "groups": 21
+      }
+    ],
+    "examples": [
+      {
+        "reason": "other_name",
+        "stateName": "OCEAN BEACH ELEMENTARY PTA",
+        "irsName": "PTA CALIFORNIA CONGRESS OF PARENTS TEACHERS & STUDENTS INC",
+        "irsOtherName": "OCEAN BEACH ELEMENTARY PTA"
+      },
+      {
+        "reason": "other_name",
+        "stateName": "SILVER STRAND PTO",
+        "irsName": "SILVER STRAND ELEMENTARY PARENT-TEACHER ORGANIZATION",
+        "irsOtherName": "SILVER STRAND PTO"
+      },
+      {
+        "reason": "spacing_or_and_sign",
+        "stateName": "SOCAL ELITE SPORTS INC",
+        "irsName": "SOCAL-ELITE SPORTS INC",
+        "irsOtherName": null
+      },
+      {
+        "reason": "spacing_or_and_sign",
+        "stateName": "CHARITABLE ADULT RIDES AND SERVICES INC",
+        "irsName": "CHARITABLE ADULT RIDES & SERVICES INC",
+        "irsOtherName": null
+      },
+      {
+        "reason": "the_or_legal_ending",
+        "stateName": "ELECTRONIC FRONTIER FOUNDATION",
+        "irsName": "ELECTRONIC FRONTIER FOUNDATION INC",
+        "irsOtherName": null
+      },
+      {
+        "reason": "the_or_legal_ending",
+        "stateName": "TZICATL COMMUNITY DEVELOPMENT CORP",
+        "irsName": "TZICATL COMMUNITY DEVELOPMENT CORPORATION",
+        "irsOtherName": null
+      },
+      {
+        "reason": "short_form",
+        "stateName": "MAD RIVER GIRLS FASTPITCH SOFTBALL ASSOC",
+        "irsName": "MAD RIVER GIRLS FASTPITCH SOFTBALL ASSOCIATION INC",
+        "irsOtherName": null
+      },
+      {
+        "reason": "short_form",
+        "stateName": "CALIFORNIA BEAN SHIPPERS ASSOC",
+        "irsName": "CALIFORNIA BEAN SHIPPERS ASSOCIATION INC",
+        "irsOtherName": null
+      }
+    ]
+  },
+  "part2": {
+    "hitPairs": 7157,
+    "hitProperties": 2949,
+    "extraPairs": 6412,
+    "extraProperties": 2330,
+    "extraDollars": 7069705.96,
+    "paidOrNoAmountPairs": 162,
+    "categories": [
+      {
+        "category": "published_for_other_group",
+        "label": "Owed already confirmed this property for a DIFFERENT group (the plain hit is the wrong group)",
+        "pairs": 596,
+        "properties": 16,
+        "dollars": 33774.74,
+        "labelled": {
+          "pairs": 6,
+          "same": 0,
+          "different": 5,
+          "cantTell": 1
+        },
+        "owedReasons": {
+          "not_offered_by_owed_search": 596
+        }
+      },
+      {
+        "category": "owed_confirmed_not_published",
+        "label": "Owed agrees (Confirmed) but did not publish it (held back for a safety check, or already paid)",
+        "pairs": 1,
+        "properties": 1,
+        "dollars": 22415.45,
+        "labelled": {
+          "pairs": 0,
+          "same": 0,
+          "different": 0,
+          "cantTell": 0
+        },
+        "owedReasons": {
+          "no_reason": 1
+        }
+      },
+      {
+        "category": "owed_likely_same_group",
+        "label": "Owed calls it Likely for the same group (shown, never added to the headline)",
+        "pairs": 6,
+        "properties": 6,
+        "dollars": 15722.32,
+        "labelled": {
+          "pairs": 6,
+          "same": 6,
+          "different": 0,
+          "cantTell": 0
+        },
+        "owedReasons": {
+          "no_reason": 6
+        }
+      },
+      {
+        "category": "name_shared_by_several_groups",
+        "label": "Two or more California nonprofits have this exact legal name: the plain search cannot tell which one",
+        "pairs": 3770,
+        "properties": 268,
+        "dollars": 596960.71,
+        "labelled": {
+          "pairs": 10,
+          "same": 3,
+          "different": 6,
+          "cantTell": 1
+        },
+        "owedReasons": {
+          "not_offered_by_owed_search": 3709,
+          "zip_conflict": 35,
+          "street_conflict": 47,
+          "city_conflict": 2,
+          "no_reason": 3,
+          "chapter_conflict": 1
+        }
+      },
+      {
+        "category": "one_group_different_city",
+        "label": "Only one nonprofit has the name, but the State city is different (look-alike risk; can't tell)",
+        "pairs": 974,
+        "properties": 974,
+        "dollars": 3003073.78,
+        "labelled": {
+          "pairs": 4,
+          "same": 3,
+          "different": 1,
+          "cantTell": 0
+        },
+        "owedReasons": {
+          "not_offered_by_owed_search": 925,
+          "city_conflict": 49,
+          "street_conflict": 18
+        }
+      },
+      {
+        "category": "one_group_same_city",
+        "label": "Only one nonprofit has the name and the city agrees, but no ZIP or street backs it up (can't tell)",
+        "pairs": 749,
+        "properties": 749,
+        "dollars": 2703950.52,
+        "labelled": {
+          "pairs": 45,
+          "same": 45,
+          "different": 0,
+          "cantTell": 0
+        },
+        "owedReasons": {
+          "zip_conflict": 413,
+          "street_conflict": 567,
+          "no_reason": 3,
+          "not_offered_by_owed_search": 1,
+          "status_warning": 1
+        }
+      },
+      {
+        "category": "one_group_city_unknown",
+        "label": "Only one nonprofit has the name; the State row has no usable city (can't tell)",
+        "pairs": 316,
+        "properties": 316,
+        "dollars": 693808.44,
+        "labelled": {
+          "pairs": 1,
+          "same": 1,
+          "different": 0,
+          "cantTell": 0
+        },
+        "owedReasons": {
+          "not_offered_by_owed_search": 311,
+          "no_reason": 4,
+          "street_conflict": 1
+        }
+      }
+    ],
+    "labelled": {
+      "pairs": 72,
+      "same": 58,
+      "different": 12,
+      "cantTell": 2
+    }
+  },
+  "wholeFile": {
+    "rows": 3938391,
+    "sqlHitRowsInOwedInput": 2955,
+    "outside": {
+      "rows": 4011,
+      "properties": 4008,
+      "unpaidProperties": 3942,
+      "unpaidReportedCash": 10557209.08,
+      "sharedNameProperties": 316,
+      "unpaidOneGroupSameCity": 1460,
+      "unpaidOneGroupSameCityCash": 4099620.28
+    }
+  },
+  "rescore": {
+    "properties": 1957,
+    "sameTier": 1957,
+    "sameBestGroup": 1952
+  }
+}
