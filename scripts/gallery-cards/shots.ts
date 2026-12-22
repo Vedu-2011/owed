@@ -38,11 +38,38 @@ async function shoot(page: Page, file: string, locator?: string, pad = 24) {
   console.log("wrote", file);
 }
 
+// Just the first verdict box (CSS pixels at 1280 wide). Production shows a second "Stop" box under it (being merged into one).
+const THUMB_SHOT_HEIGHT = 300;
+
+// Picture of the top part of an element (the verdict section is very long; the thumbnail needs only its top).
+async function shootTop(page: Page, file: string, locator: string, height: number, pad = 24) {
+  await page.addStyleTag({ content: "nextjs-portal{display:none !important} header{position:static !important}" });
+  await page.locator(locator).first().scrollIntoViewIfNeeded();
+  const box = await page.locator(locator).first().boundingBox();
+  if (!box) throw new Error(`Cannot see ${locator} for ${file}`);
+  const scroll = await page.evaluate(() => ({ x: window.scrollX, y: window.scrollY }));
+  await page.screenshot({
+    path: path.join(OUT, file),
+    fullPage: true,
+    clip: { x: Math.max(0, box.x + scroll.x - pad), y: Math.max(0, box.y + scroll.y - pad), width: box.width + 2 * pad, height: Math.min(box.height, height) + pad },
+  });
+  console.log("wrote", file);
+}
+
 async function main() {
   mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch();
   try {
     const desk = await browser.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2 });
+
+    // The thumbnail's tilted picture: the live /check verdict for the real example group.
+    // ONLY=thumb BASE_URL=https://owed-ashen.vercel.app node scripts/gallery-cards/shots.ts  → just this one.
+    await desk.goto(`${BASE}/check?org=${EXAMPLE_EIN}`, { waitUntil: "networkidle" });
+    await desk.getByTestId("sample-overCap").click();
+    await desk.getByTestId("verdict").waitFor();
+    await desk.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+    await shootTop(desk, "thumb-check.png", "[data-testid=check-result]", THUMB_SHOT_HEIGHT);
+    if (process.env.ONLY === "thumb") return;
 
     await desk.goto(`${BASE}/check/packet?org=${EXAMPLE_EIN}`, { waitUntil: "networkidle" });
     await desk.getByTestId("packet-total").waitFor();

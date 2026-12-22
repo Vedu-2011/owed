@@ -1,4 +1,4 @@
-// Renders 12 Devpost gallery cards (1600x900 PNG) and the video thumbnail (1280x720 PNG) from the data files.
+// Renders 13 Devpost gallery cards (1600x900 PNG) and the project thumbnail (1500x1000 PNG + JPG) from the data files.
 // Run: node scripts/gallery-cards/render.ts      (Node 22+ strips the types)
 // Every number comes from docs/gf/fill.ts buildValues() (which reads public-data/live, bench, VALIDATION.md),
 // public-data/live/ok/index.json, docs/DATA-NOTES.md, docs/gf/DISCLOSURE.md or lib/check/words.ts. No number is typed here.
@@ -155,9 +155,22 @@ export function cards(): Card[] {
 </div>`, "Plain code does the matching and the money math. No AI decides a match."),
     },
     {
-      file: "03-offer-checker.png",
+      file: "03-before-after.png",
+      caption: `Before and after. Owed was built Dec 5–12, 2026 for BUILD 4 ALL (${then.cash} for ${then.groups} groups in the State file of ${then.fileDate}, ${then.tests} tests). For this competition I added the offer checker, the letter scanner and reply writer, the claim packet, the money check-up, the "where money gets lost" page, the "who is left behind" study, Oklahoma, fresh data (${total} for ${groups} groups in the State file of ${v.fileDate}) and ${v.tests} tests.`,
+      html: page(`${kick(3, "What is new for this competition")}
+<h1>Owed existed. What I built since Dec 17:</h1>
+<p style="margin-top:14px">Money compared State file to State file: ${esc(then.fileDate)} (BUILD 4 ALL) vs ${esc(v.fileDate)} (now).</p>
+<div class="row">
+<div class="box gray" style="flex:0 0 540px"><div class="l"><b>Before (BUILD 4 ALL, Dec 5–12)</b></div>
+<ul><li>${esc(then.cash)} for ${esc(then.groups)} groups (file of ${esc(then.fileDate)})</li><li>Matching, privacy filter, search, claim steps</li><li>${esc(then.tests)} automated tests</li></ul></div>
+<div class="box green"><div class="l"><b>Built for this competition</b></div>
+<ul><li>${esc(total)} for ${esc(groups)} groups (file of ${esc(v.fileDate)})</li><li>Offer checker · letter scanner · reply writer</li><li>Claim packet · money check-up for treasurers</li><li>Where money gets lost · who is left behind · Oklahoma</li><li>${esc(v.tests)} automated tests</li></ul></div>
+</div>`, "Full list: DISCLOSURE.md"),
+    },
+    {
+      file: "04-offer-checker.png",
       caption: `The offer checker. A finder asks for ${feePct}% of ${v["example.cash"]}. California caps finder fees at 10%, so the most they may take is ${v["example.cap"]}. Plain rules with sources, no AI.`,
-      html: page(`${kick(3, "Is this offer fair?")}
+      html: page(`${kick(4, "Is this offer fair?")}
 <h1>A finder wants ${feePct}% of ${esc(v["example.cash"])}.</h1>
 <div class="verdict">${esc(stop)}</div>
 <div class="row">
@@ -167,29 +180,34 @@ export function cards(): Card[] {
 </div>`, "Plain rules, each with a source link"),
     },
     {
-      file: "04-reply-writer.png",
+      file: "05-extension.png",
+      caption: `The Chrome extension. Owed shows up where treasurers already look: on a ProPublica Nonprofit Explorer page for a California group, a card says how much the State is holding, who holds it, the file date, and gives a "Make my claim kit" button. It also adds the 10% finder-fee warning to State Controller search results. Free, no sign-up, no network calls, no permissions. Load unpacked (not in the Chrome Web Store yet). Picture: the real ProPublica page for one matched group.`,
+      html: pictureCard(5, "Chrome extension", "Owed shows up on the page you are already reading.", "Open a California group on ProPublica and a card tells you if the State is holding money for it, who holds it, and how to claim it free. No sign-up, nothing sent anywhere.", "ext-card.png", "Owed for Chrome · a real ProPublica page", "fit"),
+    },
+    {
+      file: "06-reply-writer.png",
       caption: `The reply writer (on "Is this offer fair?"). After a bad offer, Owed writes a short, polite "no thank you" that cites the 10% cap and asks for the State property ID. You copy it and send it yourself. Fixed text, no AI, nothing leaves the browser.`,
-      html: pictureCard(4, "Reply writer", "Say no politely, with the law in hand.", "After a bad offer, Owed writes a short note you can copy. It cites the 10% cap and asks for the State property ID. You send it yourself. Fixed text, no AI.", "reply.png", "Is this offer fair? · reply writer"),
+      html: pictureCard(6, "Reply writer", "Say no politely, with the law in hand.", "After a bad offer, Owed writes a short note you can copy. It cites the 10% cap and asks for the State property ID. You send it yourself. Fixed text, no AI.", "reply.png", "Is this offer fair? · reply writer"),
     },
     {
-      file: "05-claim-packet.png",
+      file: "07-claim-packet.png",
       caption: `The claim packet (/check/packet). One printable page for a group: each payment with its State ID and who sent it, the total (${v["example.cash"]} for this church), the most a finder could take (${v["example.cap"]}), and the free steps on the State's site.`,
-      html: pictureCard(5, "Claim packet", "One page to print and take to the board.", `Each payment with its State ID, the total, and the most a finder could take (${esc(v["example.cap"])} of ${esc(v["example.cash"])} here). Then the free steps on the State's own site.`, "packet.png", "Real group from the State file · /check/packet"),
+      html: pictureCard(7, "Claim packet", "One page to print and take to the board.", `Each payment with its State ID, the total, and the most a finder could take (${esc(v["example.cap"])} of ${esc(v["example.cash"])} here). Then the free steps on the State's own site.`, "packet.png", "Real group from the State file · /check/packet"),
     },
     {
-      file: "06-checkup.png",
+      file: "08-checkup.png",
       caption: `The money check-up (/checkup) for treasurers. Seven yes / no / not sure questions turn into a short to-do list, each tip with a number from the State's file and a source. English and Spanish, no AI, nothing stored.`,
-      html: pictureCard(6, "Money check-up", "Seven questions, one to-do list.", "For a volunteer treasurer. Each \"no\" or \"not sure\" becomes a tip with a number from the State's file and a source. English and Spanish. Nothing is stored.", "checkup.png", "/checkup · works on a phone", "phone"),
+      html: pictureCard(8, "Money check-up", "Seven questions, one to-do list.", "For a volunteer treasurer. Each \"no\" or \"not sure\" becomes a tip with a number from the State's file and a source. English and Spanish. Nothing is stored.", "checkup.png", "/checkup · works on a phone", "phone"),
     },
     {
-      file: "07-phone.png",
+      file: "09-phone.png",
       caption: `Phone first. Every page is built for a 375-pixel phone screen. Here is the offer checker on a phone: the verdict says the fee is over California's 10% limit and shows what you keep if you claim it yourself (${v["example.cash"]}). A treasurer can check an offer while the finder is still on the line.`,
-      html: pictureCard(7, "Made for a phone", "Check an offer while the finder is still on the line.", `Every page is built for a 375-pixel phone screen. The verdict shows the 10% limit and what you keep if you claim it yourself, for free.`, "phone-check.png", "375-pixel screen, real page · /check", "phone"),
+      html: pictureCard(9, "Made for a phone", "Check an offer while the finder is still on the line.", `Every page is built for a 375-pixel phone screen. The verdict shows the 10% limit and what you keep if you claim it yourself, for free.`, "phone-check.png", "375-pixel screen, real page · /check", "phone"),
     },
     {
-      file: "08-where-lost.png",
+      file: "10-where-lost.png",
       caption: `Where the money gets lost. ${v["topType.label"]} are ${v["topType.share"]} of Confirmed dollars, one holder kind called "other" is ${v["holderOther.share"]}, and the top 10 holders have ${v["hold.top10"]} (range ${v["hold.top10Lo"]} to ${v["hold.top10Hi"]}).`,
-      html: page(`${kick(8, "Where the money gets lost")}
+      html: page(`${kick(10, "Where the money gets lost")}
 <h1>A few kinds of payment and a few companies hold most of it.</h1>
 <div class="row">
 <div class="box green"><div class="n">${esc(v["topType.share"])}</div><div class="l">of dollars are ${esc(v["topType.label"].toLowerCase())}. One single payment is ${esc(v["topProperty.dollars"])}.</div></div>
@@ -199,9 +217,9 @@ export function cards(): Card[] {
 <p>Because one payment is so big, the page shows counts next to dollars.</p>`, dated),
     },
     {
-      file: "09-left-behind.png",
+      file: "11-left-behind.png",
       caption: `Who is left behind. Of ${v["lb.orgs"]} California nonprofits, big ones (income of 50 million dollars or more) are far more likely to have Confirmed money (${v["lb.bigRate"]}) than groups reporting no income (${v["lb.zeroRate"]}). Adjusted odds ratio ${v["lb.bigOdds"]}. Partly because the file only lists payments of about 500 dollars and up. Associations, not causes.`,
-      html: page(`${kick(9, "Who is left behind")}
+      html: page(`${kick(11, "Who is left behind")}
 <h1>The State only lists payments of about $500 and up, so small groups barely show.</h1>
 <div class="row">
 <div class="box green"><div class="n">${esc(v["lb.bigRate"])}</div><div class="l">of groups with $50 million+ income have Confirmed money</div></div>
@@ -211,61 +229,60 @@ export function cards(): Card[] {
 <p>Adjusted odds ratio for big groups: <b>${esc(v["lb.bigOdds"])}</b>. Big, old groups show up far more often. These are links, not causes.</p>`, `${v["lb.orgs"]} groups in the IRS file`),
     },
     {
-      file: "10-accuracy-recall.png",
+      file: "12-accuracy-recall.png",
       caption: `Accuracy and recall, honestly. Two AI reviewers (not a person) called ${v["acc.right"]} of ${v["acc.pairs"]} new matches right (95% range ${v["acc.low"]} to 100%). But the Confirmed list holds only about ${v["recall.pct"]} of the real matches I can find, so the headline is a floor. The ${blind.total} decided pairs with 0 wrong = ${blind.a} + ${blind.b} + ${blind.c} from three checks; the ${blind.unsure} of 150 not counted were "Can't tell", not wrong.`,
-      html: page(`${kick(10, "How sure am I?")}
+      html: page(`${kick(12, "How sure am I?")}
 <h1>The matches look right. The list misses a lot.</h1>
 <div class="row">
 <div class="box green"><div class="n">${esc(v["acc.right"])} of ${esc(v["acc.pairs"])}</div><div class="l">new matches called right by two blind AI reviewers, not a person (95% range ${esc(v["acc.low"])} to 100%)</div></div>
-<div class="box green"><div class="n">${esc(v["blind.pairs"])}</div><div class="l">decided Confirmed pairs, 0 wrong (${esc(blind.a)} + ${esc(blind.b)} + ${esc(blind.c)} from three checks)</div></div>
+<div class="box green"><div class="n">${esc(v["blind.pairs"])}</div><div class="l">decided Confirmed pairs in three blind checks, 0 wrong</div></div>
 <div class="box rose"><div class="n">~${esc(v["recall.pct"])}</div><div class="l">of real matches I can find are in the Confirmed list (95% range ${esc(v["recall.lo"])} to ${esc(v["recall.hi"])})</div></div>
 </div>
 <p>${esc(blind.total)} = ${esc(blind.a)} + ${esc(blind.b)} + ${esc(blind.c)}. The ${esc(blind.unsure)} of 150 not counted were "Can't tell", not wrong. The big number is a floor: no result does not mean nothing is owed.</p>`, "Small samples, not a statewide rate"),
     },
     {
-      file: "11-oklahoma.png",
+      file: "13-oklahoma.png",
       caption: `A second state (/ok). The same code ran on Oklahoma's file: ${ok.cash} in Confirmed matches for ${ok.groups} groups. A blind check found ${ok.right} right, 0 wrong and ${ok.unsure} unsure out of ${ok.checked}. Oklahoma's file has no claim status, so the page says "reported", and it is never added to the California number.`,
-      html: pictureCard(11, "A second state", "The same code works on Oklahoma.", `${esc(ok.cash)} in Confirmed matches for ${esc(ok.groups)} groups. Blind check: ${esc(ok.right)} right, 0 wrong, ${esc(ok.unsure)} unsure out of ${esc(ok.checked)}. It is a separate list, never added to California.`, "ok.png", "/ok · Oklahoma's own file and claim site"),
-    },
-    {
-      file: "12-before-after.png",
-      caption: `Before and after. Owed was built Dec 5–12, 2026 for BUILD 4 ALL (${then.cash} for ${then.groups} groups in the State file of ${then.fileDate}, ${then.tests} tests). For this competition I added the offer checker, the letter scanner and reply writer, the claim packet, the money check-up, the "where money gets lost" page, the "who is left behind" study, Oklahoma, fresh data (${total} for ${groups} groups in the State file of ${v.fileDate}) and ${v.tests} tests.`,
-      html: page(`${kick(12, "What is new for this competition")}
-<h1>Owed existed. Here is what I built since Dec 17.</h1>
-<p style="margin-top:14px">Money compared file to file: State file of ${esc(then.fileDate)} (BUILD 4 ALL) vs State file of ${esc(v.fileDate)} (now).</p>
-<div class="row">
-<div class="box gray" style="flex:0 0 540px"><div class="l"><b>Before (BUILD 4 ALL, Dec 5–12)</b></div>
-<ul><li>${esc(then.cash)} for ${esc(then.groups)} groups (file of ${esc(then.fileDate)})</li><li>Matching, privacy filter, search, claim steps</li><li>${esc(then.tests)} automated tests</li></ul></div>
-<div class="box green"><div class="l"><b>Built for this competition</b></div>
-<ul><li>${esc(total)} for ${esc(groups)} groups (file of ${esc(v.fileDate)})</li><li>Offer checker · letter scanner · reply writer</li><li>Claim packet · money check-up for treasurers</li><li>Where money gets lost · who is left behind · Oklahoma</li><li>${esc(v.tests)} automated tests</li></ul></div>
-</div>`, "Full list: DISCLOSURE.md"),
-    },
-    {
-      file: "13-extension.png",
-      caption: `The Chrome extension. Owed shows up where treasurers already look: on a ProPublica Nonprofit Explorer page for a California group, a card says how much the State is holding, who holds it, the file date, and gives a "Make my claim kit" button. It also adds the 10% finder-fee warning to State Controller search results. Free, no sign-up, no network calls, no permissions. Load unpacked (not in the Chrome Web Store yet). Picture: the real ProPublica page for one matched group.`,
-      html: pictureCard(13, "Chrome extension", "Owed shows up on the page you are already reading.", "Open a California group on ProPublica and a card tells you if the State is holding money for it, who holds it, and how to claim it free. No sign-up, nothing sent anywhere.", "ext-card.png", "Owed for Chrome · a real ProPublica page", "fit"),
+      html: pictureCard(13, "A second state", "The same code works on Oklahoma.", `${esc(ok.cash)} in Confirmed matches for ${esc(ok.groups)} groups. Blind check: ${esc(ok.right)} right, 0 wrong, ${esc(ok.unsure)} unsure out of ${esc(ok.checked)}. It is a separate list, never added to California.`, "ok.png", "/ok · Oklahoma's own file and claim site"),
     },
   ];
 }
 
+// Thumbnail, built to _coord/design/THUMBNAIL-STANDARD.md with the house generator's layout
+// (_coord/design/thumbnails/generator/make.py.txt, "owed" colors in its projects.json): 1500x1000, one huge real number,
+// a two-tone line, a tilted live screenshot bleeding off the right edge, the name chip, a warm glow.
+// Owed is a BUILD 4 ALL winner, so the top-left 500x430 stays empty (Devpost puts its WINNER ribbon there).
+export const THUMB_W = 1500;
+export const THUMB_H = 1000;
+const THUMB_AWARD = "Winner, BUILD 4 ALL";
 const THUMB_CSS = `
-*{box-sizing:border-box;margin:0;padding:0}
-body{width:1280px;height:720px;background:#0E5A3A;color:#FBF8F2;font-family:"Public Sans",ui-sans-serif,system-ui,-apple-system,sans-serif;padding:64px 80px;display:flex;flex-direction:column;overflow:hidden}
-.title{font-family:"Source Serif 4",Georgia,serif;font-size:150px;font-weight:700;line-height:1}
-.money{font-family:"Source Serif 4",Georgia,serif;font-size:190px;font-weight:700;line-height:1;margin-top:40px;color:#FFE7A8;letter-spacing:-.02em}
-.sub{font-size:52px;font-weight:700;line-height:1.15;margin-top:26px}
-.tag{margin-top:auto;font-size:30px;color:#BFE3CD}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:${THUMB_W}px;height:${THUMB_H}px;overflow:hidden}
+body{background:#0E5138;font-family:Manrope,"Public Sans",ui-sans-serif,system-ui,sans-serif;color:#F6F1E6;position:relative;-webkit-font-smoothing:antialiased}
+.glow{position:absolute;inset:0;background:radial-gradient(900px 700px at 100% 100%,rgba(255,188,149,.28),transparent 70%),radial-gradient(700px 500px at 0% 100%,rgba(46,140,100,.5),transparent 70%)}
+.edge{position:absolute;inset:0;box-shadow:inset 0 0 160px rgba(0,0,0,.25)}
+.shot{position:absolute;left:640px;top:70px;width:940px;border-radius:30px;overflow:hidden;transform:rotate(-3deg);box-shadow:0 50px 120px rgba(0,0,0,.35),0 12px 30px rgba(0,0,0,.35)}
+.shot img{display:block;width:100%}
+.num{position:absolute;left:96px;top:470px;font-weight:800;font-size:190px;letter-spacing:-0.055em;line-height:.9;color:#F6F1E6;white-space:nowrap}
+.line{position:absolute;left:100px;top:670px;width:1300px;font-weight:700;font-size:52px;line-height:1.08;letter-spacing:-0.03em}
+.line em{font-style:normal;color:#9CC7B2}
+.chip{position:absolute;left:96px;bottom:84px;display:flex;align-items:center;gap:18px;background:#F6F1E6;color:#0E5138;border-radius:999px;padding:18px 34px 18px 22px;font-size:36px;font-weight:800;letter-spacing:-0.02em}
+.dot{width:30px;height:30px;border-radius:50%;background:#FFBC95;box-shadow:0 0 24px #FFBC95}
+.chip span{font-weight:600;opacity:.75;font-size:30px}
 `;
 
 export function thumbnail(): { html: string; text: string } {
   const { v, wholeDollars } = cardData();
   const groups = v["totals.confirmed.orgsWithCash"];
-  const text = `Owed · ${wholeDollars} held for ${groups} California nonprofits`;
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>${THUMB_CSS}</style></head><body>
-<div class="title">Owed</div>
-<div class="money">${esc(wholeDollars)}</div>
-<div class="sub">held for ${esc(groups)} California nonprofits</div>
-<div class="tag">Find it. Check the offer. Claim it free.</div></body></html>`;
+  const text = `${wholeDollars}: California is holding it for ${groups} nonprofits. Confirmed matches only. Find yours.`;
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&display=block">
+<style>${THUMB_CSS}</style></head><body><div class="glow"></div>
+<div class="shot"><img alt="" src="${shot("thumb-check.png")}"></div>
+<div class="num">${esc(wholeDollars)}</div>
+<div class="line">California is holding it for ${esc(groups)} nonprofits.<br><em>Confirmed matches only. Find yours.</em></div>
+<div class="chip"><div class="dot"></div>Owed<span>· ${esc(THUMB_AWARD)}</span></div>
+<div class="edge"></div></body></html>`;
   return { html, text };
 }
 
@@ -281,10 +298,14 @@ async function main() {
       await pg.screenshot({ path: path.join(OUT, c.file), clip: { x: 0, y: 0, width: 1600, height: 900 } });
       console.log("wrote", c.file);
     }
-    const tp = await browser.newPage({ viewport: { width: 1280, height: 720 } });
-    await tp.setContent(thumb.html, { waitUntil: "load" });
-    await tp.screenshot({ path: THUMB, clip: { x: 0, y: 0, width: 1280, height: 720 } });
-    console.log("wrote thumbnail.png");
+    const tp = await browser.newPage({ viewport: { width: THUMB_W, height: THUMB_H } });
+    await tp.setContent(thumb.html, { waitUntil: "networkidle" });
+    await tp.evaluate(() => document.fonts.ready);
+    const clip = { x: 0, y: 0, width: THUMB_W, height: THUMB_H };
+    await tp.screenshot({ path: THUMB, clip });
+    // The upload copy: the standard asks for a JPG under 300 KB.
+    await tp.screenshot({ path: THUMB.replace(/\.png$/, ".jpg"), clip, type: "jpeg", quality: 85 });
+    console.log("wrote thumbnail.png + thumbnail.jpg");
   } finally {
     await browser.close();
   }
@@ -294,7 +315,8 @@ async function main() {
     "Made by `node scripts/gallery-cards/render.ts`. 1600×900 PNG, in judge order. Every number is read from the data files at",
     "render time (through `docs/gf/fill.ts`, plus DISCLOSURE.md for the old BUILD 4 ALL numbers and DATA-NOTES.md for Oklahoma).",
     "App pictures come from `docs/gf/gallery-cards/shots/` (remake with `BASE_URL=http://localhost:<port> node scripts/gallery-cards/shots.ts`",
-    "while the app runs with OWED_DATA=live). Rerun after any data change. Upload in this order; paste each caption under its image.",
+    "while the app runs with OWED_DATA=live). Rerun after any data change. Upload in this order (file number = upload position;",
+    "on Dec 22 the cards were renumbered so \"what is new\" is 3rd and the Chrome extension 5th, MOCK-JUDGES-5 #14). Paste each caption under its image.",
     "",
     "| File | Caption |",
     "|---|---|",
@@ -302,7 +324,9 @@ async function main() {
     "",
     "## Video thumbnail",
     "",
-    `docs/gf/thumbnail.png (1280×720): "${thumb.text}". Use it as the YouTube thumbnail.`,
+    `docs/gf/thumbnail.png (1500×1000, THUMBNAIL-STANDARD) and docs/gf/thumbnail.jpg (upload copy): "${thumb.text}"`,
+    "Picture inside it: the live /check verdict (`ONLY=thumb BASE_URL=https://owed-ashen.vercel.app node scripts/gallery-cards/shots.ts`).",
+    "Use it as the Devpost project image and, cropped to 1280×720, the YouTube thumbnail. Top-left corner is left empty for Devpost's WINNER ribbon.",
     "",
   ].join("\n");
   writeFileSync(path.join(ROOT, "docs/gf/GALLERY-CARDS.md"), md);
