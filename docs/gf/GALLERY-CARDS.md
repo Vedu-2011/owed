@@ -9,7 +9,7 @@ on Dec 22 the cards were renumbered so "what is new" is 3rd and the Chrome exten
 **Upload list = these 13 cards only** (Dec 22 gallery rule: 8 to 13 designed images, card 1 = one huge real number on a bold color).
 No card was dropped: the set was already 13. The 8 raw screenshots in docs/gf/gallery/ (GALLERY-GF.md) and the 2 extension shots
 are NOT uploaded: they are older, undesigned screenshots of the same pages and would push the gallery past 13.
-Every card keeps its footer at least 13% above the bottom edge (Devpost crops the bottom); the thumbnail's lowest line is 12% up.
+Every card keeps its footer at least 12% above the bottom edge (Devpost crops the bottom); the thumbnail's lowest line is 12% up.
 
 | File | Caption |
 |---|---|

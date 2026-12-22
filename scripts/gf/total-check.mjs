@@ -3,6 +3,8 @@
 // Reads the Confirmed total and group count from public-data/live/index.json and checks that the SAME figure shows up in
 // every place a judge sees it: the production home page, the gallery card list, the Devpost tagline + opener and the video
 // script. It also flags any other "$3,xxx,xxx" / "$3.xxM" total in those places that is not today's figure (a stale number).
+// Limits: the stale-total scan only sees $3.0M-$3.99M figures (other millions on the home page are real parts of the total),
+// and the group count is matched anywhere in the place, not next to the money.
 // Usage: node scripts/gf/total-check.mjs [--offline]   (--offline skips the production fetch)
 // Exit code 1 if any place FAILs.
 import { readFileSync } from "node:fs";
