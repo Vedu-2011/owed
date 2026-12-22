@@ -6,9 +6,9 @@
 
 ## The short answer
 
-- **A plain name search finds 375 of Owed's 487 Confirmed groups ($3,339,982.73 of $3,977,248.02); Owed finds the other 112 ($637,265.29).**
+- **A plain name search finds 375 of Owed's 487 Confirmed groups ($3,339,982.73 of $3,977,248.02); Owed finds the other 112 ($418,599.31).**
 - By dollars the plain search gets 84.0% of Owed's Confirmed total. Most of what it misses is a leading THE or a legal ending like INC that one side has and the other does not.
-- But a plain search does not know when to stop. Run for every California nonprofit, it also returns **2,330 more properties ($7.07 million)** that Owed did not confirm. Owed can show those are a wrong group, or that the name fits several groups, for 284 of them. For most of the rest **nobody can tell yet** if the money belongs to that group. The same-city ones that were checked look real, so the plain search also finds money Owed is too careful to confirm.
+- But a plain search does not know when to stop. Run for every California nonprofit, it also returns **2,330 more properties ($7.07 million)** that Owed did not confirm. Owed can show those are a wrong group, or that the name fits several groups, for 284 of them. For most of the rest **nobody can tell yet** if the money belongs to that group. The same-city ones that AI reviewers checked (not a random sample) all looked real, so some of it is probably money Owed is too careful to confirm.
 - So the fair one-line comparison is: Owed finds 112 more groups than a plain search (29.9% more) and refuses to guess; the plain search finds most of the same big money and also hands out money it cannot check.
 
 ## The two methods
@@ -26,7 +26,7 @@
 | Plain search finds | **375** (77.0%) | 574 | **$3,339,982.73** (84.0%) |
 | Plain search misses | **112** (23.0%) | 198 | $637,265.29 |
 
-A group counts as found when at least one of its Confirmed properties comes up. 369 groups come up with every property; the other 6 found groups are missing at least one property, so the plain search finds only part of their money.
+A group counts as found when at least one of its Confirmed properties comes up. 369 groups come up with every property; the other 6 found groups are missing at least one property, so the plain search finds only part of their money. All missed properties together are worth $637,265.29: $418,599.31 in the 112 groups it misses entirely and $218,665.98 in groups it finds only in part.
 
 ### Why it misses (counted by code, first reason that fits)
 
@@ -64,13 +64,13 @@ Run for every California nonprofit at once, the plain search returns 7,157 (prop
 | Two or more California nonprofits have this exact legal name: the plain search cannot tell which one | 3,770 | 268 | $596,960.71 | Owed's search never offers this group (another city, no shared ZIP or street): 3,709; street disagrees: 47; ZIP disagrees: 35 | 3 same, 6 different, 1 can't tell (of 10) |
 | Only one nonprofit has the name, but the State city is different (look-alike risk; can't tell) | 974 | 974 | $3,003,073.78 | Owed's search never offers this group (another city, no shared ZIP or street): 925; city disagrees: 49; street disagrees: 18 | 3 same, 1 different, 0 can't tell (of 4) |
 | Only one nonprofit has the name and the city agrees, but no ZIP or street backs it up (can't tell) | 749 | 749 | $2,703,950.52 | street disagrees: 567; ZIP disagrees: 413; nothing wrong with the pair on its own (held back for another reason, e.g. a competing group): 3 | 45 same, 0 different, 0 can't tell (of 45) |
-| Only one nonprofit has the name; the State row has no usable city (can't tell) | 316 | 316 | $693,808.44 | Owed's search never offers this group (another city, no shared ZIP or street): 311; nothing wrong with the pair on its own (held back for another reason, e.g. a competing group): 4; street disagrees: 1 | 1 same, 0 different, 0 can't tell (of 1) |
+| Only one nonprofit has the name; the State row or the IRS record has no usable city (can't tell) | 316 | 316 | $693,808.44 | Owed's search never offers this group (another city, no shared ZIP or street): 311; nothing wrong with the pair on its own (held back for another reason, e.g. a competing group): 4; street disagrees: 1 | 1 same, 0 different, 0 can't tell (of 1) |
 
 ### What this means
 
 - **Wrong-group or can't-pick hits: 284 properties ($630,735.45).** In 16 properties (596 pairs) Owed already matched the money to one group, and the plain search also hands it to other groups with the same legal name. The clearest case: the most shared legal name, PTA CALIFORNIA CONGRESS OF PARENTS TEACHERS STUDENTS INC, belongs to 3,023 California nonprofits in the IRS file, so a plain search hands any one of them the money of all the others. In the rest, two or more nonprofits share the name and nothing in the name says which one is meant.
 - **Different city: 974 properties ($3,003,073.78).** Only one nonprofit has the name, but the State row is in another city. Some will be the same group after a move, some a different group with the same name. **I can't tell which, and nobody has checked a random sample of them.**
-- **Same city but the ZIP or street disagrees: 749 properties ($2,703,950.52).** Owed holds these back because an address detail disagrees. Where earlier blind checks labelled these exact pairs, they were real. **So here the plain search is finding money Owed is too careful to confirm.** This matches the recall study (analysis/recall-variant: the "same city, ZIP differs" rule was right on 50 of 50).
+- **Same city but the ZIP or street disagrees: 749 properties ($2,703,950.52).** Owed holds these back because an address detail disagrees. Where earlier blind checks by two AI reviewers labelled these exact pairs, all of them looked real, but those labels are not a random sample. **So some of this is probably real money that Owed is too careful to confirm.** This fits the recall study (analysis/recall-variant: the "same city, ZIP differs" rule was right on 50 of 50).
 - **No usable city: 316 properties ($693,808.44).** I can't tell.
 
 **The labels are not a random sample of these hits.** They come from the earlier recall check (docs/VALIDATION.md) and the looser-rules study (analysis/recall-variant), which drew from their own pools. Only 72 of the 6,412 extra pairs were ever labelled (58 same, 12 different, 2 can't tell). They show what kinds of hits occur. They do not give an error rate for the plain search.
@@ -79,7 +79,7 @@ Run for every California nonprofit at once, the plain search returns 7,157 (prop
 
 Owed reads 287,207 of the 3,938,391 rows in the State file: the rows whose owner name has a word like FOUNDATION, ASSOCIATION, CHURCH OF or SCHOOL, or a legal ending like INC (pipeline/load/controller.ts). Running the same plain search on the **whole** file finds 4,011 more rows (4,008 properties) whose owner name is exactly a California nonprofit's IRS legal name but that Owed's first screen sets aside: names such as "… HEALTH", "… CREDIT UNION" or "… CLUB" with no INC. 3,942 of those properties are unpaid with one readable cash amount, worth $10,557,209.08 as reported. 316 have a name shared by two or more nonprofits. Among the ones with a name held by only one nonprofit, 1,460 unpaid properties ($4,099,620.28) are in that nonprofit's city.
 
-These are not in Owed's headline and I did not check any of them by hand or with reviewers, so **I can't tell how many are real**. Some names in the IRS file belong to credit unions, hospitals and other nonprofits that are not the small groups Owed is built for, and some State rows may be a person's account that only looks like a group name. It is still a plain sign that Owed's first screen leaves real-looking group money unread. I list it here so nobody reads section 2 as "the plain search only adds noise".
+These are not in Owed's headline and I did not check any of them by hand or with AI reviewers, so **I can't tell how many are real**. Some names in the IRS file belong to credit unions, hospitals and other nonprofits that are not the small groups Owed is built for, and some State rows may be a person's account that only looks like a group name. It is still a plain sign that Owed's first screen leaves real-looking group money unread. I list it here so nobody reads section 2 as "the plain search only adds noise".
 
 ## 4. Checks
 

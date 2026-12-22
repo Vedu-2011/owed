@@ -15,7 +15,7 @@ const WORDS = {
     lines: (n: Nums) => [
       `A plain name search finds ${n.found} of Owed's ${n.groups} Confirmed groups (${n.foundDollars} of ${n.dollars}). Owed finds the other ${n.other} (${n.otherDollars}), mostly where one side adds "THE", "INC" or a short form like "ASSN".`,
       `But the plain search does not know when to stop. On the same State file it also returns ${n.extraProps} more properties (${n.extraDollars}) that Owed did not confirm. In ${n.wrong} of them the name belongs to several groups, or Owed already matched the money to a different group.`,
-      `For most of the rest nobody can tell yet. ${n.sameCity} are in the group's own city and only the ZIP or street disagrees; the ${n.sameCityLabelled} of those that reviewers checked were all real. So Owed is careful, and it misses money too.`,
+      `For most of the rest nobody can tell yet. ${n.sameCity} are in the group's own city and only the ZIP or street disagrees. The ${n.sameCityLabelled} of those that two AI reviewers checked (not a random sample) all looked real, so some of that money is probably real too.`,
     ],
     how: "The plain search: the IRS legal name, in capital letters, with punctuation removed, must equal the State owner name. City is ignored. Script and full report: analysis/baseline/ in the code.",
   },
@@ -24,7 +24,7 @@ const WORDS = {
     lines: (n: Nums) => [
       `Una búsqueda simple por nombre encuentra ${n.found} de los ${n.groups} grupos Confirmados de Owed (${n.foundDollars} de ${n.dollars}). Owed encuentra los otros ${n.other} (${n.otherDollars}), sobre todo cuando un lado agrega "THE", "INC" o una forma corta como "ASSN".`,
       `Pero la búsqueda simple no sabe cuándo parar. En el mismo archivo del Estado también da ${n.extraProps} propiedades más (${n.extraDollars}) que Owed no confirmó. En ${n.wrong} de ellas el nombre es de varios grupos, o Owed ya unió ese dinero a otro grupo.`,
-      `Para casi todas las demás nadie puede saberlo todavía. ${n.sameCity} están en la ciudad del grupo y solo no coincide el código postal o la calle; las ${n.sameCityLabelled} que revisaron personas eran todas reales. Owed tiene cuidado, y también se le escapa dinero.`,
+      `Para la mayoría de las demás nadie puede saberlo todavía. ${n.sameCity} están en la ciudad del grupo y solo no coincide el código postal o la calle. Las ${n.sameCityLabelled} que revisaron dos revisores de IA (no es una muestra al azar) parecían todas reales, así que parte de ese dinero probablemente también es real.`,
     ],
     how: "La búsqueda simple: el nombre legal del IRS, en mayúsculas y sin signos, debe ser igual al nombre del dueño en el archivo del Estado. No mira la ciudad. El script y el informe completo están en analysis/baseline/ del código.",
   },
@@ -47,7 +47,7 @@ export function plainSearchNumbers(lang: Lang): Nums | null {
   const millions = (x: number) => (lang === "es" ? `${(x / 1e6).toLocaleString(loc, { maximumFractionDigits: 2 })} millones de dólares` : `$${(x / 1e6).toFixed(2)} million`);
   return {
     found: int(p1.foundGroups), groups: int(p1.groups), foundDollars: cash(p1.foundDollars), dollars: cash(p1.dollars),
-    other: int(p1.missedGroups), otherDollars: cash(p1.missedDollars),
+    other: int(p1.missedGroups), otherDollars: cash(p1.missedGroupsDollars),
     extraProps: int(p2.extraProperties), extraDollars: millions(p2.extraDollars),
     wrong: int((shared?.properties ?? 0) + (other?.properties ?? 0)),
     sameCity: int(same.properties), sameCityLabelled: int(same.labelled.same),

@@ -78,6 +78,7 @@ function readLabels(propertyOfOwnerRow: Map<number, string>): Map<string, Label>
   if (existsSync(join(paths.variant, "key.json"))) {
     const key = JSON.parse(readFileSync(join(paths.variant, "key.json"), "utf8")) as { pairs: { id: string; pair: { pid: string; ein: string } }[] };
     const lab = both(paths.variant);
+    // Both studies use the same rule (both reviewers agree, else can't tell); a pair in both sets keeps the later label.
     for (const p of key.pairs) {
       const l = lab.get(p.id);
       if (l) out.set(`${p.pair.pid}|${p.pair.ein}`, l);

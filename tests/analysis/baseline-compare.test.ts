@@ -15,7 +15,7 @@ describe("comparePart1", () => {
   it("counts found and missed groups, properties and dollars", () => {
     const p = comparePart1(groups);
     expect(p).toMatchObject({ groups: 3, properties: 4, dollars: 155.5, foundGroups: 2, foundGroupsAllProperties: 1,
-      foundProperties: 2, foundDollars: 110, missedGroups: 1, missedProperties: 2, missedDollars: 45.5 });
+      foundProperties: 2, foundDollars: 110, missedGroups: 1, missedProperties: 2, missedDollars: 45.5, missedGroupsDollars: 40 });
   });
 
   it("gives each miss a reason and counts a group only when it is missed entirely", () => {
@@ -73,5 +73,13 @@ describe("comparePart2", () => {
   it("flags the wrong group when Owed published the property for someone else", () => {
     const p = comparePart2({ stateRows: [row("f", "OAK HILL CLUB INC", "CHICO")], irs, matches: [], published: new Map([["f", "4"]]), labels: new Map() });
     expect(p.categories.map((c) => [c.category, c.pairs])).toEqual([["published_for_other_group", 1]]);
+  });
+});
+
+describe("comparePart2 city check", () => {
+  it("treats a missing IRS city as unknown, not as a different city", () => {
+    const p = comparePart2({ stateRows: [row("j", "CEDAR LANE FUND", "FRESNO")], irs: [{ ein: "7", name: "CEDAR LANE FUND", altName: null, city: null }],
+      matches: [], published: new Map(), labels: new Map() });
+    expect(p.categories.map((c) => c.category)).toEqual(["one_group_city_unknown"]);
   });
 });

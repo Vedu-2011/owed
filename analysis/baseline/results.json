@@ -20,6 +20,7 @@
     "missedGroups": 112,
     "missedProperties": 198,
     "missedDollars": 637265.29,
+    "missedGroupsDollars": 418599.31,
     "reasons": [
       {
         "reason": "other_name",
@@ -218,7 +219,7 @@
       },
       {
         "category": "one_group_city_unknown",
-        "label": "Only one nonprofit has the name; the State row has no usable city (can't tell)",
+        "label": "Only one nonprofit has the name; the State row or the IRS record has no usable city (can't tell)",
         "pairs": 316,
         "properties": 316,
         "dollars": 693808.44,

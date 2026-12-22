@@ -26,7 +26,7 @@ const REASON_WORDS: Record<string, string> = {
 /** The headline sentence, written only from the numbers. */
 export function headline(p1: Part1): string {
   return `A plain name search finds ${n(p1.foundGroups)} of Owed's ${n(p1.groups)} Confirmed groups `
-    + `(${usd(p1.foundDollars)} of ${usd(p1.dollars)}); Owed finds the other ${n(p1.missedGroups)} (${usd(p1.missedDollars)}).`;
+    + `(${usd(p1.foundDollars)} of ${usd(p1.dollars)}); Owed finds the other ${n(p1.missedGroups)} (${usd(p1.missedGroupsDollars)}).`;
 }
 
 function part1Section(p: Part1): string {
@@ -40,7 +40,7 @@ function part1Section(p: Part1): string {
 | Plain search finds | **${n(p.foundGroups)}** (${pct(p.foundGroups, p.groups)}) | ${n(p.foundProperties)} | **${usd(p.foundDollars)}** (${pct(p.foundDollars, p.dollars)}) |
 | Plain search misses | **${n(p.missedGroups)}** (${pct(p.missedGroups, p.groups)}) | ${n(p.missedProperties)} | ${usd(p.missedDollars)} |
 
-A group counts as found when at least one of its Confirmed properties comes up. ${n(p.foundGroupsAllProperties)} groups come up with every property; the other ${n(p.foundGroups - p.foundGroupsAllProperties)} found groups are missing at least one property, so the plain search finds only part of their money.
+A group counts as found when at least one of its Confirmed properties comes up. ${n(p.foundGroupsAllProperties)} groups come up with every property; the other ${n(p.foundGroups - p.foundGroupsAllProperties)} found groups are missing at least one property, so the plain search finds only part of their money. All missed properties together are worth ${usd(p.missedDollars)}: ${usd(p.missedGroupsDollars)} in the ${n(p.missedGroups)} groups it misses entirely and ${usd(p.missedDollars - p.missedGroupsDollars)} in groups it finds only in part.
 
 ### Why it misses (counted by code, first reason that fits)
 
@@ -82,7 +82,7 @@ ${rows}
 
 - **Wrong-group or can't-pick hits: ${n(wrong)} properties (${usd(wrongDollars)}).** ${other ? `In ${n(other.properties)} properties (${n(other.pairs)} pairs) Owed already matched the money to one group, and the plain search also hands it to other groups with the same legal name. ` : ""}The clearest case: the most shared legal name, ${mostShared.name}, belongs to ${n(mostShared.irsOrgs)} California nonprofits in the IRS file, so a plain search hands any one of them the money of all the others. In the rest, two or more nonprofits share the name and nothing in the name says which one is meant.
 - **Different city: ${n(get("one_group_different_city")?.properties ?? 0)} properties (${usd(get("one_group_different_city")?.dollars ?? 0)}).** Only one nonprofit has the name, but the State row is in another city. Some will be the same group after a move, some a different group with the same name. **I can't tell which, and nobody has checked a random sample of them.**
-- **Same city but the ZIP or street disagrees: ${n(get("one_group_same_city")?.properties ?? 0)} properties (${usd(get("one_group_same_city")?.dollars ?? 0)}).** Owed holds these back because an address detail disagrees. Where earlier blind checks labelled these exact pairs, they were real. **So here the plain search is finding money Owed is too careful to confirm.** This matches the recall study (analysis/recall-variant: the "same city, ZIP differs" rule was right on 50 of 50).
+- **Same city but the ZIP or street disagrees: ${n(get("one_group_same_city")?.properties ?? 0)} properties (${usd(get("one_group_same_city")?.dollars ?? 0)}).** Owed holds these back because an address detail disagrees. Where earlier blind checks by two AI reviewers labelled these exact pairs, all of them looked real, but those labels are not a random sample. **So some of this is probably real money that Owed is too careful to confirm.** This fits the recall study (analysis/recall-variant: the "same city, ZIP differs" rule was right on 50 of 50).
 - **No usable city: ${n(get("one_group_city_unknown")?.properties ?? 0)} properties (${usd(get("one_group_city_unknown")?.dollars ?? 0)}).** I can't tell.
 
 **The labels are not a random sample of these hits.** They come from the earlier recall check (docs/VALIDATION.md) and the looser-rules study (analysis/recall-variant), which drew from their own pools. Only ${n(p.labelled.pairs)} of the ${n(p.extraPairs)} extra pairs were ever labelled (${p.labelled.same} same, ${p.labelled.different} different, ${p.labelled.cantTell} can't tell). They show what kinds of hits occur. They do not give an error rate for the plain search.
@@ -95,7 +95,7 @@ function wholeSection(w: WholeFile, inputs: BaselineOut["inputs"]): string {
 
 Owed reads ${n(inputs.stateRowsOwedReads)} of the ${n(inputs.stateRowsWholeFile)} rows in the State file: the rows whose owner name has a word like FOUNDATION, ASSOCIATION, CHURCH OF or SCHOOL, or a legal ending like INC (pipeline/load/controller.ts). Running the same plain search on the **whole** file finds ${n(o.rows)} more rows (${n(o.properties)} properties) whose owner name is exactly a California nonprofit's IRS legal name but that Owed's first screen sets aside: names such as "… HEALTH", "… CREDIT UNION" or "… CLUB" with no INC. ${n(o.unpaidProperties)} of those properties are unpaid with one readable cash amount, worth ${usd(o.unpaidReportedCash)} as reported. ${n(o.sharedNameProperties)} have a name shared by two or more nonprofits. Among the ones with a name held by only one nonprofit, ${n(o.unpaidOneGroupSameCity)} unpaid properties (${usd(o.unpaidOneGroupSameCityCash)}) are in that nonprofit's city.
 
-These are not in Owed's headline and I did not check any of them by hand or with reviewers, so **I can't tell how many are real**. Some names in the IRS file belong to credit unions, hospitals and other nonprofits that are not the small groups Owed is built for, and some State rows may be a person's account that only looks like a group name. It is still a plain sign that Owed's first screen leaves real-looking group money unread. I list it here so nobody reads section 2 as "the plain search only adds noise".
+These are not in Owed's headline and I did not check any of them by hand or with AI reviewers, so **I can't tell how many are real**. Some names in the IRS file belong to credit unions, hospitals and other nonprofits that are not the small groups Owed is built for, and some State rows may be a person's account that only looks like a group name. It is still a plain sign that Owed's first screen leaves real-looking group money unread. I list it here so nobody reads section 2 as "the plain search only adds noise".
 `;
 }
 
@@ -111,7 +111,7 @@ export function renderReport(out: BaselineOut): string {
 
 - **${headline(p1)}**
 - By dollars the plain search gets ${pct(p1.foundDollars, p1.dollars)} of Owed's Confirmed total. Most of what it misses is a leading THE or a legal ending like INC that one side has and the other does not.
-- But a plain search does not know when to stop. Run for every California nonprofit, it also returns **${n(p2.extraProperties)} more properties (${millions(p2.extraDollars)})** that Owed did not confirm. Owed can show those are a wrong group, or that the name fits several groups, for ${n((p2.categories.find((c) => c.category === "published_for_other_group")?.properties ?? 0) + (p2.categories.find((c) => c.category === "name_shared_by_several_groups")?.properties ?? 0))} of them. For most of the rest **nobody can tell yet** if the money belongs to that group. The same-city ones that were checked look real, so the plain search also finds money Owed is too careful to confirm.
+- But a plain search does not know when to stop. Run for every California nonprofit, it also returns **${n(p2.extraProperties)} more properties (${millions(p2.extraDollars)})** that Owed did not confirm. Owed can show those are a wrong group, or that the name fits several groups, for ${n((p2.categories.find((c) => c.category === "published_for_other_group")?.properties ?? 0) + (p2.categories.find((c) => c.category === "name_shared_by_several_groups")?.properties ?? 0))} of them. For most of the rest **nobody can tell yet** if the money belongs to that group. The same-city ones that AI reviewers checked (not a random sample) all looked real, so some of it is probably money Owed is too careful to confirm.
 - So the fair one-line comparison is: Owed finds ${n(p1.missedGroups)} more groups than a plain search (${pct(p1.groups - p1.foundGroups, p1.foundGroups)} more) and refuses to guess; the plain search finds most of the same big money and also hands out money it cannot check.
 
 ## The two methods

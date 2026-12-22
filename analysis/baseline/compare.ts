@@ -23,6 +23,8 @@ export interface Part1 {
   groups: number; dollars: number; properties: number;
   foundGroups: number; foundGroupsAllProperties: number; foundProperties: number; foundDollars: number;
   missedGroups: number; missedProperties: number; missedDollars: number;
+  /** Dollars of the groups the plain search misses entirely (missedDollars also holds partial misses of found groups). */
+  missedGroupsDollars: number;
   reasons: ReasonRow[]; examples: Example[];
 }
 
@@ -38,7 +40,7 @@ export const EXTRA_LABELS: Record<ExtraCategory, string> = {
   name_shared_by_several_groups: "Two or more California nonprofits have this exact legal name: the plain search cannot tell which one",
   one_group_different_city: "Only one nonprofit has the name, but the State city is different (look-alike risk; can't tell)",
   one_group_same_city: "Only one nonprofit has the name and the city agrees, but no ZIP or street backs it up (can't tell)",
-  one_group_city_unknown: "Only one nonprofit has the name; the State row has no usable city (can't tell)",
+  one_group_city_unknown: "Only one nonprofit has the name; the State row or the IRS record has no usable city (can't tell)",
 };
 
 export interface LabelCounts { pairs: number; same: number; different: number; cantTell: number }
@@ -59,7 +61,7 @@ const round2 = (x: number) => Math.round(x * 100) / 100;
 export function comparePart1(groups: readonly ConfirmedGroup[], examplesPerReason = 2): Part1 {
   const reasons = new Map<MissReason, { properties: number; dollars: number; groups: number }>();
   const examples: Example[] = [];
-  let foundGroups = 0, foundAll = 0, foundProps = 0, foundDollars = 0, props = 0, dollars = 0;
+  let foundGroups = 0, foundAll = 0, foundProps = 0, foundDollars = 0, props = 0, dollars = 0, missedGroupsDollars = 0;
   for (const g of groups) {
     const key = plainKey(g.name);
     const hits = g.properties.filter((p) => key.length > 0 && plainKey(p.ownerName) === key);
@@ -80,6 +82,7 @@ export function comparePart1(groups: readonly ConfirmedGroup[], examplesPerReaso
       }
     }
     if (hits.length === 0 && missed.length > 0) {
+      missedGroupsDollars += missed.reduce((s, p) => s + p.amount, 0);
       const biggest = [...missed].sort((a, b) => b.amount - a.amount || a.id.localeCompare(b.id))[0];
       const reason = missReason(biggest.ownerName, g);
       const row = reasons.get(reason)!;
@@ -91,6 +94,7 @@ export function comparePart1(groups: readonly ConfirmedGroup[], examplesPerReaso
     groups: groups.length, dollars: round2(dollars), properties: props,
     foundGroups, foundGroupsAllProperties: foundAll, foundProperties: foundProps, foundDollars: round2(foundDollars),
     missedGroups: groups.length - foundGroups, missedProperties: props - foundProps, missedDollars: round2(dollars - foundDollars),
+    missedGroupsDollars: round2(missedGroupsDollars),
     reasons: order.filter((r) => reasons.has(r)).map((r) => ({ reason: r, label: MISS_REASONS[r], ...reasons.get(r)!, dollars: round2(reasons.get(r)!.dollars) })),
     examples: examples.sort((a, b) => order.indexOf(a.reason) - order.indexOf(b.reason)),
   };
@@ -145,6 +149,8 @@ export function comparePart2(inp: Part2Input): Part2 {
     labelled = addLabel(labelled, label);
   }
   const sum = (m: Map<string, number>) => round2([...m.values()].reduce((s, x) => s + x, 0));
+  const placed = [...cat.values()].reduce((s, c) => s + c.props.size, 0);
+  if (placed !== extraProps.size) throw new Error(`a property landed in two categories (${placed} vs ${extraProps.size}); give each property one category`);
   const order = Object.keys(EXTRA_LABELS) as ExtraCategory[];
   return {
     hitPairs: pairs.size, hitProperties: new Set([...pairs.values()].map((p) => p.row.id)).size,
@@ -183,7 +189,7 @@ function categorize(row: StateRow, org: IrsOrg, shared: boolean, publishedEin: s
   if (owed.some((m) => m.ein === org.ein && m.tier === "likely")) return "owed_likely_same_group";
   if (owed.some((m) => m.ein !== org.ein && (m.tier === "confirmed" || m.tier === "likely"))) return "owed_points_to_other_group";
   if (shared) return "name_shared_by_several_groups";
-  const city = (row.ownerCity ?? "").trim().toUpperCase();
-  if (!city || city === "UNKNOWN") return "one_group_city_unknown";
+  const usable = (c: string | null) => { const x = (c ?? "").trim().toUpperCase(); return x.length > 0 && x !== "UNKNOWN"; };
+  if (!usable(row.ownerCity) || !usable(org.city)) return "one_group_city_unknown";
   return sameCity(row.ownerCity, org.city) ? "one_group_same_city" : "one_group_different_city";
 }
