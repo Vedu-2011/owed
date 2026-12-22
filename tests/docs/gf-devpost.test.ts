@@ -55,7 +55,7 @@ describe("docs/gf/DEVPOST.md", () => {
     const words = text.trim().split(/\s+/).length;
     expect(words).toBeGreaterThanOrEqual(600);
     expect(words).toBeLessThanOrEqual(900);
-    expect(text.indexOf("### Judge's map")).toBeLessThan(text.indexOf("## The offer checker"));
+    expect(text.indexOf("### Judge's map")).toBeLessThan(text.indexOf("## Creativity & Innovation"));
     expect(text).toContain("/research");
     expect(text).toMatch(/holds only about \d+% of the real matches/);
   });
@@ -65,6 +65,13 @@ describe("docs/gf/DEVPOST.md", () => {
     expect([...order].sort((a, b) => a - b)).toEqual(order);
     for (const k of ["Creativity", "Execution", "Practical Impact", "Presentation"]) expect(text).toContain(`**${k}`);
     expect(text).toContain("Oklahoma");
+  });
+  it("uses the four rubric names as the main headings, word for word, in order, and opens with a person and an action", () => {
+    const heads = [...text.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
+    const rubric = ["Creativity & Innovation", "Execution & Functionality", "Practical Impact & Relevance", "Presentation & Clarity"];
+    expect(heads.filter((h) => rubric.includes(h))).toEqual(rubric);
+    for (const t of [text, body(buildDevpostLong())]) expect(t.slice(0, 900)).toMatch(/The treasurer of Somis Christian Community Church in Simi Valley can open Owed/);
+    expect(buildDevpostLong()).toContain("## Presentation & Clarity");
   });
   it("has a tagline with the real number, and the five picture files exist", () => {
     const vals = buildValues();
