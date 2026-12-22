@@ -56,3 +56,6 @@ Skipped: Mark Hager (address script-hidden, emeritus), Elizabeth Searing (only a
 
 ### Follow-ups for the Dec 17 three (if no reply; job said ~Dec 24, but the ledger holiday rule moves them to Tue Jan 5, 2027)
 F1 Matveyev · F2 Breyault · F3 Frayer, each ≤80 words, adds the Irvington/parents line and the /research link. LEDGER.md lists Breyault (johnb@nclnet.org) as out of office until Jan 3, follow up Jan 5.
+
+## Replied
+- **John V. Orth** (UNC Law, emeritus), replied Dec 22, 2026. Quote permission YES (his words: "My email message is a public record so you may quote me if you wish."). Not a review or endorsement of Owed. Details and what changed: docs/gf/FEEDBACK.md. He suggested NAUPA's state pages (naupa.org).

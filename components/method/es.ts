@@ -9,6 +9,7 @@ import {
   IRS_URL,
   PLAN_FACTS as P,
 } from "./facts";
+import { LAW_LINKS } from "./content";
 import type { MethodStrings } from "./content";
 
 const ES_MONTHS: Record<string, string> = { January: "enero", February: "febrero", March: "marzo", April: "abril", May: "mayo", June: "junio", July: "julio", August: "agosto", September: "septiembre", October: "octubre", November: "noviembre", December: "diciembre" };
@@ -137,5 +138,21 @@ export const METHOD_ES: MethodStrings = {
   claimLink: { label: "Cómo reclamar el dinero de su grupo", href: "/es/claim" },
   researchLink: { label: "Para investigadores: los datos, los rangos de precisión y las descargas", href: "/es/research" },
   switchLink: { label: "Read in English", href: "/method" },
+  law: {
+    heading: "Lo que dice la ley",
+    paragraphs: [
+      "Un profesor de derecho me hizo una pregunta justa: ¿por qué solo organizaciones sin fines de lucro? Dijo que el estado debe tratar los bienes no reclamados de una organización igual que los de cualquier persona, y que solo puede hacer lo que dice la ley.",
+      "Las reglas de California están en su Ley de Bienes No Reclamados, en el Código de Procedimiento Civil, sección 1500 y las siguientes. La Comisión de Leyes Uniformes publica leyes modelo sobre este tema (una versión revisada y otras de 1995 y 1981). Su página no dice qué estados aprobaron una. La entrada de California en NAUPA solo lleva al programa del Contralor del Estado.",
+      "Esta vez no pude abrir el texto de la ley en mis revisiones, así que no afirmo aquí que California trate igual a todos los dueños, ni que haya copiado una ley uniforme. Lea la ley usted mismo con el primer enlace de abajo.",
+    ],
+    links: LAW_LINKS,
+    why: "Por qué Owed mira a las organizaciones sin fines de lucro: fue mi decisión sobre a quién ayudar a encontrar su dinero perdido. No es una afirmación de que la ley las trate distinto.",
+    whySlot: "[VEDHANTH: your own why, 1–2 sentences]",
+    expertHeading: "Lo que me dijo un profesor de derecho",
+    quote: "\u201CThe state should handle their unclaimed property the same way it handles unclaimed property belonging to anyone. What the state does should be limited to what the relevant statute says.\u201D",
+    credit: "John V. Orth, William Rand Kenan, Jr. Professor of Law (emeritus), University of North Carolina. Correo del 22 de dic. de 2026; dijo que puedo citarlo. (Cita en su inglés original.)",
+    disclaimer: "Él no revisó ni respaldó Owed. Escribió que no está calificado para evaluar mi búsqueda.",
+    changed: "Lo que cambié: agregué esta nota y muestro los enlaces a la ley para que usted mismo revise las reglas.",
+  },
   safetyLine: "Owed no es el Estado. Reclamar es gratis en el sitio del Contralor del Estado. Nunca le pague a nadie para reclamar.",
 };

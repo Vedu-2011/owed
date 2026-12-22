@@ -25,6 +25,25 @@ export interface Tier {
   counts: string;
 }
 
+export interface LawNote {
+  heading: string;
+  paragraphs: readonly string[];
+  links: readonly Link[];
+  why: string;
+  whySlot: string;
+  expertHeading: string;
+  quote: string;
+  credit: string;
+  disclaimer: string;
+  changed: string;
+}
+
+export const LAW_LINKS: readonly Link[] = [
+  { label: "California Code of Civil Procedure §1500 and after (leginfo.legislature.ca.gov)", href: "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CCP&sectionNum=1500" },
+  { label: "Uniform Law Commission: Unclaimed Property Act, Revised", href: "https://www.uniformlaws.org/committees/community-home?CommunityKey=4b7c796a-f158-47bc-b5b1-f3f9a6e404fa" },
+  { label: "NAUPA (unclaimed.org): state programs, California", href: "https://www.unclaimed.org/" },
+];
+
 export interface MethodStrings {
   title: string;
   description: string;
@@ -72,6 +91,7 @@ export interface MethodStrings {
   researchLink: Link;
   switchLink: Link;
   safetyLine: string;
+  law: LawNote;
 }
 
 export const METHOD_EN: MethodStrings = {
@@ -189,5 +209,21 @@ export const METHOD_EN: MethodStrings = {
   claimLink: { label: "How to claim your group's money", href: "/claim" },
   researchLink: { label: "For researchers: the data, accuracy ranges and downloads", href: "/research" },
   switchLink: { label: "Leer en español", href: "/es/method" },
+  law: {
+    heading: "What the law says",
+    paragraphs: [
+      "A law professor asked me a fair question: why only nonprofits? He said the state should handle a nonprofit's unclaimed property the same way it handles anyone's, and that it is limited to what the statute says.",
+      "California's rules are in its Unclaimed Property Law, Code of Civil Procedure section 1500 and the sections after it. The Uniform Law Commission publishes model laws on this topic (a Revised act, and earlier ones from 1995 and 1981). Its page does not say which states passed one. NAUPA's California entry only points to the State Controller's program.",
+      "I could not open the statute text in my checks this time, so I do not claim here that California treats every owner the same, or that it copied a Uniform Act. Read the statute yourself with the first link below.",
+    ],
+    links: LAW_LINKS,
+    why: "Why Owed looks at nonprofits: it was my choice of whose lost money to help find. It is not a claim that the law treats nonprofits differently.",
+    whySlot: "[VEDHANTH: your own why, 1–2 sentences]",
+    expertHeading: "What a law professor told me",
+    quote: "\u201CThe state should handle their unclaimed property the same way it handles unclaimed property belonging to anyone. What the state does should be limited to what the relevant statute says.\u201D",
+    credit: "John V. Orth, William Rand Kenan, Jr. Professor of Law (emeritus), University of North Carolina. Email, Dec 22, 2026; he said I may quote him.",
+    disclaimer: "He did not review or endorse Owed. He wrote that he is not qualified to evaluate my search.",
+    changed: "What I changed: I added this note, and I show the law links so you can check the rules yourself.",
+  },
   safetyLine: "Owed is not the State. Claiming is free on the State Controller's site. Never pay anyone to claim.",
 };

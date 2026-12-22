@@ -230,6 +230,27 @@ function List({ id, title, items }: { id: string; title: string; items: readonly
   );
 }
 
+function LawNote({ t }: { t: MethodStrings }) {
+  const l = t.law;
+  return (
+    <Section id="law" title={l.heading}>
+      {l.paragraphs.map((x) => <p key={x} className="max-w-prose">{x}</p>)}
+      <ul role="list" className="flex flex-col gap-2">
+        {l.links.map((k) => <li key={k.href}><a href={k.href} lang="en" className={LINK} rel="noopener noreferrer">{k.label}</a></li>)}
+      </ul>
+      <p className="max-w-prose">{l.why}</p>
+      <p className="max-w-prose rounded-xl bg-[#FBEFD3] p-4 text-[#6B4200]" data-testid="law-why-slot">{l.whySlot}</p>
+      <div className="max-w-prose rounded-2xl bg-[#ECEAE4] p-5" data-testid="law-expert">
+        <h3 className="text-xl font-semibold">{l.expertHeading}</h3>
+        <blockquote lang="en" className="mt-2 italic">{l.quote}</blockquote>
+        <p className="mt-2 text-[15px]">{l.credit}</p>
+        <p className="mt-2 text-[15px]">{l.disclaimer}</p>
+        <p className="mt-2 text-[15px]">{l.changed}</p>
+      </div>
+    </Section>
+  );
+}
+
 function CreditsList({ t, credits }: { t: MethodStrings; credits: Credits }) {
   return (
     <Section id="credits" title={t.creditsHeading}>
@@ -294,6 +315,7 @@ export function MethodPage({
       <List id="not" title={t.notHeading} items={t.notItems} />
       <Bench t={t} bench={bench} fresh={fresh} streetFold={streetFold} />
       <List id="limits" title={t.limitsHeading} items={t.limits} />
+      <LawNote t={t} />
       <CreditsList t={t} credits={credits} />
       <Link href={t.researchLink.href} className={LINK} data-testid="research-link">{t.researchLink.label}</Link>
       <Link href={t.claimLink.href} className={LINK}>{t.claimLink.label}</Link>
