@@ -13,7 +13,7 @@ const lines = readFileSync("docs/gf/VOICEOVER.txt", "utf8").trim().split("\n");
 const clips = readdirSync(path.join(DIR, "clips")).filter(f => f.endsWith(".mp4")).sort();
 if (lines.length !== clips.length) throw new Error(`${lines.length} lines but ${clips.length} clips`);
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-const chunks = t => { const parts = t.match(/[^.?!]+[.?!]+(\s|$)|[^.?!]+$/g).map(s => s.trim()); const out = []; for (const p of parts) { if (p.length <= 95) { out.push(p); continue; } const w = p.split(" "); let cur = ""; for (const x of w) { if ((cur + " " + x).length > 90 && cur) { out.push(cur); cur = x; } else cur = cur ? cur + " " + x : x; } if (cur) out.push(cur); } return out; };
+const chunks = t => { const parts = t.match(/[^]*?[.?!]+(?=\s|$)|[^]+$/g).map(s => s.trim()).filter(Boolean); /* a sentence ends at . ? ! followed by a space or the end, so "$3,977,248.02" stays whole (gf10 170) */ const out = []; for (const p of parts) { if (p.length <= 95) { out.push(p); continue; } const w = p.split(" "); let cur = ""; for (const x of w) { if ((cur + " " + x).length > 90 && cur) { out.push(cur); cur = x; } else cur = cur ? cur + " " + x : x; } if (cur) out.push(cur); } return out; };
 const br = await chromium.launch();
 const pg = await br.newPage({ viewport: { width: 1920, height: 1080 } });
 const segs = []; let total = 0;
