@@ -42,26 +42,55 @@
     return g ? { kind: "match", ein: ein, group: g } : { kind: "none", ein: ein };
   }
 
+  /** Does this table cell hold exactly the city (a trailing state or zip is allowed, nothing else)? */
+  function cellIsCity(cell, city) {
+    var c = normalizeName(cell).replace(/(?: CA| CALIFORNIA)?(?: \d{5}(?: \d{4})?)?$/, "");
+    return c === city || normalizeName(cell) === city;
+  }
+
+  /** The ProPublica group page EIN. The path can lose a leading zero (/43091431), so a short path uses the printed EIN, else is left-padded. */
+  function propublicaEin(pathname, metaText) {
+    var m = /\/nonprofits\/organizations\/(\d{1,9})(?:\/|$)/.exec(String(pathname || ""));
+    if (!m) return "";
+    if (m[1].length === 9) return m[1];
+    var padded = ("000000000" + m[1]).slice(-9);
+    var printed = parseEin(metaText);
+    return printed && Number(printed) === Number(m[1]) ? printed : padded;
+  }
+
   /**
-   * Result for a row of text (State Controller or Registry results).
-   * A property ID found in the row is the strongest proof; a name that equals one group's IRS name is next.
-   * A name two groups share is reported as "several", never guessed.
+   * Result for a row (State Controller or Registry results). nameCells = the row's cells, one string each.
+   * A property ID found in a cell is the strongest proof; an EIN is next. A name that equals one group's IRS name counts
+   * only when a separate city cell equals that group's city. A name two groups share is reported as "several", never guessed.
    */
   function lookupRow(index, nameCells, rowText) {
-    var ids = String(rowText || "").match(/\b\d{9,10}\b/g) || [];
-    for (var i = 0; i < ids.length; i++) {
-      var ein = index.byProperty[ids[i]];
-      if (ein) return { kind: "match", via: "property", ein: ein, group: index.data.groups[ein], propertyId: ids[i] };
+    var cells = nameCells || [];
+    var haystacks = cells.concat([String(rowText || "")]);
+    for (var h = 0; h < haystacks.length; h++) {
+      var ids = haystacks[h].match(/\b\d{9,10}\b/g) || [];
+      for (var i = 0; i < ids.length; i++) {
+        var ein = index.byProperty[ids[i]];
+        if (!ein) continue;
+        var g0 = index.data.groups[ein];
+        var at = g0.ids.indexOf(ids[i]);
+        var res = { kind: "match", via: "property", ein: ein, group: g0, propertyId: ids[i] };
+        if (g0.v && g0.v[at] !== undefined) res.amount = g0.v[at];
+        return res;
+      }
     }
-    var einInRow = parseEin(rowText);
-    if (einInRow && index.data.groups[einInRow]) return { kind: "match", via: "ein", ein: einInRow, group: index.data.groups[einInRow] };
-    for (var j = 0; j < nameCells.length; j++) {
-      var hits = index.byName[normalizeName(nameCells[j])];
+    for (var k = 0; k < haystacks.length; k++) {
+      var einInRow = parseEin(haystacks[k]);
+      if (einInRow && index.data.groups[einInRow]) return { kind: "match", via: "ein", ein: einInRow, group: index.data.groups[einInRow] };
+    }
+    for (var j = 0; j < cells.length; j++) {
+      var hits = index.byName[normalizeName(cells[j])];
       if (!hits) continue;
       if (hits.length > 1) return { kind: "several", count: hits.length, eins: hits };
-      // One group has this name. Two different groups can still share a name across the state, so the city must agree too.
+      // One group has this name, but two groups can share a name across the state: a separate cell must equal the group's city.
       var city = normalizeName(index.data.groups[hits[0]].c);
-      if (city && normalizeName(rowText).indexOf(city) < 0) continue;
+      if (!city) continue;
+      var cityOk = cells.some(function (cell, at2) { return at2 !== j && cellIsCity(cell, city); });
+      if (!cityOk) continue;
       return { kind: "match", via: "name", ein: hits[0], group: index.data.groups[hits[0]] };
     }
     return { kind: "none" };
@@ -106,6 +135,7 @@
       free: "Claim for free at the State Controller",
       brand: "Owed",
       groupTotal: "Total for this group across all its properties:",
+      propertyOne: "This one property:",
     },
     es: {
       headline: function (amt) { return "El Contralor del Estado tiene " + amt + " esperando a este grupo"; },
@@ -128,10 +158,11 @@
       free: "Reclame gratis en el Contralor del Estado",
       brand: "Owed",
       groupTotal: "Total del grupo en todas sus propiedades:",
+      propertyOne: "Solo esta propiedad:",
     },
   };
 
-  var api = { SITE: SITE, CLAIM_FREE: CLAIM_FREE, TEXT: TEXT, normalizeName: normalizeName, buildIndex: buildIndex, parseEin: parseEin, lookupEin: lookupEin, lookupRow: lookupRow, money: money, longDate: longDate, kitUrl: kitUrl, groupUrl: groupUrl };
+  var api = { SITE: SITE, CLAIM_FREE: CLAIM_FREE, TEXT: TEXT, normalizeName: normalizeName, buildIndex: buildIndex, parseEin: parseEin, lookupEin: lookupEin, propublicaEin: propublicaEin, lookupRow: lookupRow, money: money, longDate: longDate, kitUrl: kitUrl, groupUrl: groupUrl };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.OwedMatch = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

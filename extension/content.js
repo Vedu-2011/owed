@@ -76,12 +76,14 @@
 
   /** ProPublica Nonprofit Explorer group page: /nonprofits/organizations/<EIN>. */
   function runPropublica() {
-    var m = /\/nonprofits\/organizations\/(\d{9})(?:\/|$)/.exec(location.pathname);
-    if (!m || document.querySelector("[" + MARK + "='card']")) return;
+    if (document.querySelector("[" + MARK + "='card']")) return;
     var h1 = document.querySelector("h1");
     if (!h1) return;
     var meta = document.querySelector(".basic-org-metadata");
     var metaText = meta ? meta.textContent : "";
+    var einFromPath = M.propublicaEin(location.pathname, metaText);
+    if (!einFromPath) return;
+    var m = [einFromPath, einFromPath];
     // meta sits in a flex row with the Subscribe button: put the card below that whole row, not inside it.
     var anchor = meta && meta.parentElement ? meta.parentElement : h1;
     var result = M.lookupEin(INDEX, m[1]);
@@ -105,11 +107,13 @@
   function badge(result, isSco) {
     var s = shadowHost("owed-badge");
     s.host.setAttribute(MARK, "badge");
+    var isOne = result.kind === "match" && result.via === "property" && result.amount !== undefined;
     var box = el("div", { "role": "group", "aria-label": "Owed", "class": "card", "style": "margin:6px 0;padding:10px 14px;box-shadow:0 1px 8px rgba(28,36,32,.12)" });
-    box.appendChild(el("div", { "class": "brand" }, result.kind === "match" ? T.badge(M.money(result.group.d, LANG)) : T.several));
+    box.appendChild(el("div", { "class": "brand" }, result.kind === "match" ? T.badge(M.money(isOne ? result.amount : result.group.d, LANG)) : T.several));
     if (result.kind === "match") {
-      // Per property when the row's property ID matched; otherwise the whole group's total, said plainly.
-      box.appendChild(el("p", { "class": "quiet" }, (result.via === "property" ? "" : T.groupTotal + " ") + T.facts(result.group.p, result.group)));
+      // The big number is that one property's own amount when the row's property ID matched; every other path shows the group total, and says so.
+      var head = isOne ? T.propertyOne + " " + M.money(result.amount, LANG) + ". " + T.groupTotal + " " + M.money(result.group.d, LANG) + ". " : T.groupTotal + " ";
+      box.appendChild(el("p", { "class": "quiet" }, head + T.facts(result.group.p, result.group)));
       var row = el("div", { "class": "row", "style": "margin-top:6px" });
       row.appendChild(link(M.kitUrl(LANG, result.ein), T.kit));
       if (isSco) row.appendChild(link(M.CLAIM_FREE, T.free, "alt"));
@@ -132,7 +136,8 @@
       var text = row.textContent || "";
       if (text.length > 1200) return;
       var cells = Array.prototype.map.call(row.children, function (c) { return c.textContent.trim(); }).filter(Boolean);
-      var result = M.lookupRow(INDEX, cells, text);
+      // textContent glues cells together ("Acme Inc" + "123456789"); join the cells with a space so IDs keep their edges.
+      var result = M.lookupRow(INDEX, cells, cells.length > 1 ? cells.join(" ") : text);
       if (result.kind === "none") return;
       row.setAttribute(MARK, "row");
       if (row.tagName === "TR") {

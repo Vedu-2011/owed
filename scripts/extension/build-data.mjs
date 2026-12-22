@@ -2,8 +2,9 @@
 // Run: node scripts/extension/build-data.mjs   (the extension has no network call; this file IS its data)
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const LIVE = path.join(ROOT, "public-data/live");
 const index = JSON.parse(fs.readFileSync(path.join(LIVE, "index.json"), "utf8"));
 
@@ -30,6 +31,7 @@ for (const row of index.orgs) {
     hm: Math.max(0, holders.length - 3),
     r: dates[0] ?? null,
     ids: props.map((p) => p.id),
+    v: props.map((p) => Math.round(p.amount * 100) / 100),
   };
   total += cents;
 }

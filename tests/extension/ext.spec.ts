@@ -45,6 +45,14 @@ test("ProPublica page for a matched group shows the amount, holder, date and kit
   await page.screenshot({ path: path.resolve(__dirname, "../../docs/gallery/ext-1.png") });
 });
 
+test("ProPublica page whose path lost the leading zero still finds the group", async () => {
+  const url = "https://projects.propublica.org/nonprofits/organizations/43091431";
+  await serve(url, "propublica-matched.html");
+  const page = await ctx.newPage();
+  await page.goto(url);
+  await expect(page.getByTestId("owed-card")).toContainText("$825.70 is waiting for this group");
+});
+
 test("ProPublica page for an unmatched group says no match found, honestly", async () => {
   const url = "https://projects.propublica.org/nonprofits/organizations/200049703";
   await serve(url, "propublica-unmatched.html");
