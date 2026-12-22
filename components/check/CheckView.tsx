@@ -75,9 +75,9 @@ function Form({ w, form, action, amount }: { w: CheckWords; form: CheckForm; act
 
 function FindingItem({ f, w, lang }: { f: Finding; w: CheckWords; lang: Lang }) {
   return (
-    <li className={`rounded-xl p-4 ${TONE[f.severity]}`} data-testid="finding" data-severity={f.severity} data-id={f.id}>
-      <p><strong>{w.severity[f.severity]}: </strong>{findingText(f, lang)}</p>
-      <ul role="list" className="mt-2 flex flex-col gap-1 text-[15px]">
+    <li data-testid="finding" data-severity={f.severity} data-id={f.id}>
+      <p>{f.severity === "stop" ? null : <strong>{w.severity[f.severity]}: </strong>}{findingText(f, lang)}</p>
+      <ul role="list" className="mt-1 flex flex-col gap-1 text-[15px]">
         {f.sources.map((id) => (
           <li key={id}>
             {w.sourceWord}:{" "}
@@ -116,7 +116,7 @@ function keepSentence(r: CheckResult, c: CenterWords): string | null {
   return c.keepLine(money(r.keep.yourselfCents), finder === null ? null : money(finder), lost && lost > 0 ? money(lost) : null);
 }
 
-function Result({ r, w, lang, org }: { r: CheckResult; w: CheckWords; lang: Lang; org: string | null }) {
+function Result({ r, w, lang, org, example }: { r: CheckResult; w: CheckWords; lang: Lang; org: string | null; example: boolean }) {
   const c = centerFor(lang);
   const keepLine = keepSentence(r, c);
   if (r.errors.length > 0) {
@@ -131,27 +131,33 @@ function Result({ r, w, lang, org }: { r: CheckResult; w: CheckWords; lang: Lang
   }
   return (
     <section id="result" tabIndex={-1} aria-labelledby="result-h" className={`flex flex-col gap-6 ${FOCUS}`} data-testid="check-result">
-      <div className={`rounded-2xl p-5 sm:p-6 print:hidden ${VERDICT_TONE[r.verdict]}`}>
+      <div className={`flex flex-col gap-3 rounded-2xl p-5 sm:p-6 print:hidden ${VERDICT_TONE[r.verdict]}`} data-testid="verdict-box">
         <h2 id="result-h" className="sr-only">{w.resultHeading}</h2>
+        {example ? <p className="text-sm font-semibold uppercase tracking-wide" data-testid="example-badge">{w.exampleBadge}: {w.exampleNotYours}</p> : null}
         <p className="font-heading text-2xl leading-snug sm:text-3xl" data-testid="verdict" data-verdict={r.verdict}>
           {r.verdict === "stop" && r.findings.some((f) => f.id === "fee_over_cap") ? w.verdictCap : w.verdict[r.verdict]}
         </p>
-        {keepLine ? <p className="mt-3 text-xl font-semibold sm:text-2xl" data-testid="keep-line">{keepLine}</p> : null}
-        <p className="mt-2 text-lg">{w.verdictLead[r.verdict]}</p>
-        {r.verdict !== "unknown" ? <p className="mt-2 text-[15px] font-semibold" data-testid="verdict-estate">{w.estateLine}</p> : null}
-        {r.verdict !== "unknown" ? <p className="mt-2 text-[15px]" data-testid="verdict-caveat">{w.caveat}</p> : null}
+        {keepLine ? <p className="text-xl font-semibold sm:text-2xl" data-testid="keep-line">{keepLine}</p> : null}
+        <p className="text-lg">{w.verdictLead[r.verdict]}</p>
+        {r.findings.length > 0 ? (
+          <ul role="list" className="flex list-disc flex-col gap-3 pl-5 marker:text-current" data-testid="findings">
+            {r.findings.map((f) => <FindingItem key={f.id} f={f} w={w} lang={lang} />)}
+          </ul>
+        ) : null}
+        {r.verdict === "ok" ? <p className="text-[15px] font-semibold" data-testid="verdict-scope">{w.okScope}</p> : null}
+        {r.verdict !== "unknown" ? (
+          <details className="text-[15px]" data-testid="verdict-estate">
+            <summary className={`min-h-11 cursor-pointer py-2 font-semibold underline decoration-2 underline-offset-4 ${FOCUS}`}>{w.exceptionLabel}</summary>
+            <p className="mt-1" data-testid="verdict-caveat">{w.caveat}</p>
+          </details>
+        ) : null}
+        {org ? <PacketLink c={c} lang={lang} org={org} /> : null}
       </div>
-      {r.findings.length > 0 ? (
-        <ul role="list" className="flex flex-col gap-3 print:hidden">
-          {r.findings.map((f) => <FindingItem key={f.id} f={f} w={w} lang={lang} />)}
-        </ul>
-      ) : null}
       <div className={`${CARD} flex flex-col gap-3 print:hidden`}>
         <h3 className="text-xl font-semibold">{w.keepHeading}</h3>
         <KeepRows r={r} w={w} />
       </div>
       <ReplyWriter kind={replyKind(r)} lang={lang} />
-      {org ? <div className="print:hidden"><PacketLink c={c} lang={lang} org={org} /></div> : null}
     </section>
   );
 }
@@ -171,12 +177,12 @@ async function FormAndResult({ searchParams, w, lang }: { searchParams: Promise<
   const c = centerFor(lang);
   return (
     <>
-      {result ? <Result r={result} w={w} lang={lang} org={known} /> : (
+      {result ? <Result r={result} w={w} lang={lang} org={known} example={form.example} /> : (
         <FirstExample lang={lang} amountCents={SAMPLE_AMOUNT_CENTS} fee={SAMPLES[1].fee}
           href={sampleHref(w.checkHref, SAMPLES[1], SAMPLE_AMOUNT_CENTS, null)} />
       )}
       <div className="flex flex-col gap-8 print:hidden">
-        {form.org ? <OrgCard c={c} lang={lang} orgId={form.org} org={org} /> : null}
+        {form.org ? <OrgCard c={c} lang={lang} orgId={form.org} org={org} showPacket={!result} /> : null}
         <LetterScanner lang={lang} base={w.checkHref} org={known} />
         <SamplePicker c={c} base={w.checkHref} amountCents={known && org ? org.confirmedCents : SAMPLE_AMOUNT_CENTS} org={known} />
         <Form w={w} form={form} action={w.checkHref} amount={prefillAmount(form, org)} />

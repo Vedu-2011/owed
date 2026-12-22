@@ -78,7 +78,10 @@ test.describe("/check round 2", () => {
     await expect(page).toHaveURL(new RegExp(`org=${ONE}`));
     await expect(page.getByTestId("verdict")).toHaveAttribute("data-verdict", "stop");
     await expect(page.getByTestId("keep-cap")).toHaveText(usd(cents - cap));
-    await expect(page.getByTestId("packet-link").first()).toHaveAttribute("href", `/check/packet?org=${ONE}`);
+    await expect(page.getByTestId("packet-link")).toHaveCount(1); // one "Print your claim kit" button, inside the verdict box
+    await expect(page.getByTestId("packet-link")).toHaveAttribute("href", `/check/packet?org=${ONE}`);
+    await expect(page.getByTestId("verdict-box").getByTestId("packet-link")).toBeVisible();
+    await expect(page.getByTestId("example-badge")).toContainText("Example"); // reached from a sample button
     await expect(page.getByLabel("How much money is it?")).toHaveValue((cents / 100).toFixed(2));
     await page.getByLabel("What fee do they want?").fill("5");
     await page.getByRole("button", { name: "Check this offer" }).click();

@@ -34,7 +34,7 @@ describe("sample offers", () => {
   });
   it("a sample link carries the group's amount and id, and ends at #result", () => {
     const href = sampleHref("/es/check", SAMPLES[1], 87_400, "954651698");
-    expect(href).toBe("/es/check?go=1&amount=874.00&fee=25&unit=pct&org=954651698#result");
+    expect(href).toBe("/es/check?go=1&amount=874.00&fee=25&unit=pct&org=954651698&ex=1#result");
     const r = checkOffer(formFromHref(href).input);
     expect(r.keep?.withFinderCents).toBe(65_550);
     expect(r.keep?.capCents).toBe(8_740);

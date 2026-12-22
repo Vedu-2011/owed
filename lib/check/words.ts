@@ -18,9 +18,8 @@ type Sentence = (v: Finding["values"]) => string;
 
 const EN: Readonly<Record<FindingId, Sentence>> = {
   fee_over_cap: (v) =>
-    `They want ${overPct(v.feePct, "en")}. In California a finder may charge no more than 10%. ` +
-    (v.overCents ? `That is ${money(v.overCents)} more than the law allows. ` : "") +
-    "In California a finder may not charge this much. I wouldn't sign this one.",
+    `They want ${overPct(v.feePct, "en")}. In California a finder may charge no more than 10%.` + (v.overCents ? " " : "") +
+    (v.overCents ? `That is ${money(v.overCents)} more than the law allows.` : ""),
   fee_over_amount: () => "The fee is bigger than the money itself. You would end up with nothing.",
   fee_at_cap: (v) =>
     `They want 10%, the most the law allows.` +
@@ -48,9 +47,8 @@ const EN: Readonly<Record<FindingId, Sentence>> = {
 
 const ES: Readonly<Record<FindingId, Sentence>> = {
   fee_over_cap: (v) =>
-    `Piden ${overPct(v.feePct, "es")}. En California un buscador no puede cobrar más del 10%. ` +
-    (v.overCents ? `Eso es ${money(v.overCents)} más de lo que permite la ley. ` : "") +
-    "En California un buscador no puede cobrar tanto. Yo no firmaría esta.",
+    `Piden ${overPct(v.feePct, "es")}. En California un buscador no puede cobrar más del 10%.` + (v.overCents ? " " : "") +
+    (v.overCents ? `Eso es ${money(v.overCents)} más de lo que permite la ley.` : ""),
   fee_over_amount: () => "La comisión es más grande que el dinero mismo. Usted se quedaría sin nada.",
   fee_at_cap: (v) =>
     "Piden 10%, lo máximo que permite la ley." +
@@ -119,6 +117,12 @@ export interface CheckWords {
   caveat: string;
   /** One short line inside the verdict box: estate money follows other rules. */
   estateLine: string;
+  /** Collapsed one-line label for the probate exception, and the Example label on a pre-filled verdict. */
+  exceptionLabel: string;
+  exampleBadge: string;
+  exampleNotYours: string;
+  /** Green verdict: what the checker does not test. */
+  okScope: string;
   /** Rule table on the page. */
   rulesHeading: string;
   rulesIntro: string;
@@ -167,7 +171,7 @@ export const WORDS_EN: CheckWords = {
   verdict: {
     stop: "Stop. What you told me breaks California's rules.",
     careful: "Be careful with this offer.",
-    ok: "I found no problem in what you told me.",
+    ok: "Nothing I checked breaks the rules.",
     unknown: "Tell me a little more.",
   },
   verdictLead: {
@@ -200,6 +204,10 @@ export const WORDS_EN: CheckWords = {
   finderNote: "The law lets a finder charge up to 10% of the money, but you never have to hire one. Claiming it yourself is free.",
   caveat: "This 10% rule is for regular unclaimed property. Money held by a county for an estate (probate) can follow other rules, so ask the State Controller if that might be your case.",
   estateLine: "If this money came from an estate (probate), other rules can apply. Ask the State Controller first.",
+  exceptionLabel: "One exception: money from an estate (probate)",
+  exampleBadge: "Example",
+  exampleNotYours: "This is a made-up offer, not your result.",
+  okScope: "I only test the fee, the 10% limit and the warning signs you tick. The law has other conditions I do not test.",
   rulesHeading: "The rules this check uses",
   rulesIntro: "These are all the rules, in plain words. Each one links to the law or page it comes from. The code applies them the same way every time.",
   rulesCols: { rule: "What I look for", says: "What I say", level: "How serious", source: "Where it comes from" },
@@ -245,7 +253,7 @@ export const WORDS_ES: CheckWords = {
   verdict: {
     stop: "Alto. Lo que me contó rompe las reglas de California.",
     careful: "Tenga cuidado con esta oferta.",
-    ok: "No encontré ningún problema en lo que me contó.",
+    ok: "Nada de lo que revisé rompe las reglas.",
     unknown: "Cuénteme un poco más.",
   },
   verdictLead: {
@@ -278,6 +286,10 @@ export const WORDS_ES: CheckWords = {
   finderNote: "La ley permite que un buscador cobre hasta 10% del dinero, pero usted nunca tiene que contratar uno. Reclamarlo usted mismo es gratis.",
   caveat: "Esta regla del 10% es para propiedad no reclamada común. El dinero que un condado tiene por una herencia (sucesión) puede seguir otras reglas, así que pregunte al Contralor del Estado si podría ser su caso.",
   estateLine: "Si este dinero viene de una herencia (sucesión), pueden aplicar otras reglas. Pregunte primero al Contralor del Estado.",
+  exceptionLabel: "Una excepción: dinero de una herencia (sucesión)",
+  exampleBadge: "Ejemplo",
+  exampleNotYours: "Es una oferta inventada, no su resultado.",
+  okScope: "Solo reviso la tarifa, el límite de 10% y las señales de alerta que usted marca. La ley tiene otras condiciones que no reviso.",
   rulesHeading: "Las reglas que usa esta revisión",
   rulesIntro: "Estas son todas las reglas, en palabras sencillas. Cada una enlaza a la ley o página de donde viene. El código las aplica igual cada vez.",
   rulesCols: { rule: "Qué busco", says: "Qué digo", level: "Qué tan grave", source: "De dónde viene" },

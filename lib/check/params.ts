@@ -17,6 +17,8 @@ export interface CheckForm {
   input: OfferInput;
   /** A group id (?org=) when the page should use that group's Confirmed cash. Null when missing or not id-shaped. */
   org: string | null;
+  /** True when the link came from a sample offer button, so the verdict is labeled "Example". */
+  example: boolean;
 }
 
 const first = (v: string | string[] | undefined): string => (Array.isArray(v) ? v[0] ?? "" : v ?? "").slice(0, MAX_FIELD);
@@ -28,7 +30,7 @@ export function readCheckForm(sp: SearchParams): CheckForm {
   const flags = Object.fromEntries(FLAG_KEYS.map((k: FlagKey) => [k, first(sp[k]) === "1"])) as Flags;
   const submitted = first(sp.go) === "1" || fee !== "" || FLAG_KEYS.some((k) => flags[k] === true);
   return { submitted, amount, fee, unit, flags, input: { amount, fee, feeUnit: unit, flags },
-    org: cleanOrgId(sp.org) };
+    org: cleanOrgId(sp.org), example: first(sp.ex) === "1" };
 }
 
 /** Link to the checker with the amount filled in (two decimals, no "$"), and the group id when known. */

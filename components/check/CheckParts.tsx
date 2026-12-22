@@ -24,7 +24,7 @@ export function PacketLink({ c, lang, org }: { c: CenterWords; lang: Lang; org: 
 }
 
 /** "On this group's $X the most a finder may take is $Y." Or a plain note when the id is unknown or has no cash. */
-export function OrgCard({ c, lang, orgId, org }: { c: CenterWords; lang: Lang; orgId: string; org: OrgCash | null }) {
+export function OrgCard({ c, lang, orgId, org, showPacket = true }: { c: CenterWords; lang: Lang; orgId: string; org: OrgCash | null; showPacket?: boolean }) {
   if (!org || org.confirmedCents <= 0) {
     return <p className="rounded-xl bg-amber-tint p-4 text-amber-ink" data-testid="org-missing">{org ? c.orgNoCash : c.orgNone}</p>;
   }
@@ -35,7 +35,7 @@ export function OrgCard({ c, lang, orgId, org }: { c: CenterWords; lang: Lang; o
         {c.orgLine(money(org.confirmedCents), money(org.capCents))}
       </p>
       <p className="text-quiet">{c.orgFrom(formatDate(org.fileDate, lang))}</p>
-      <PacketLink c={c} lang={lang} org={orgId} />
+      {showPacket ? <PacketLink c={c} lang={lang} org={orgId} /> : null}
     </section>
   );
 }
@@ -136,6 +136,7 @@ export function FirstExample({ lang, amountCents, fee, href }: { lang: Lang; amo
   const cap = r.keep?.capCents ?? capCents(amountCents);
   return (
     <section aria-labelledby="first-ex-h" className="flex flex-col gap-2 rounded-2xl bg-rose-tint p-5 text-rose-ink" data-testid="first-example">
+      <p className="text-sm font-semibold uppercase tracking-wide" data-testid="first-example-badge">{w.exampleBadge}: {w.exampleNotYours}</p>
       <h2 id="first-ex-h" className="text-lg font-semibold">{w.exampleHeading}</h2>
       <p className="font-heading text-2xl leading-snug" data-testid="first-example-verdict">{w.verdictCap}</p>
       <p data-testid="first-example-line">{w.exampleLine(money(amountCents), `${fee}%`, money(cap), money(r.keep?.yourselfCents ?? amountCents))}</p>
