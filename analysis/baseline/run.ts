@@ -158,11 +158,14 @@ function main() {
   const tsHitRows = stateRows.filter((r) => irsKeys(irs).has(plainKeyOf(r.ownerName))).length;
   if (tsHitRows !== whole.sqlHitRowsInOwedInput) throw new Error(`SQL and TypeScript plain keys disagree: ${whole.sqlHitRowsInOwedInput} vs ${tsHitRows}`);
 
+  const keyCounts = irs.reduce((m, o) => { const k = plainKeyOf(o.name); return k ? m.set(k, (m.get(k) ?? 0) + 1) : m; }, new Map<string, number>());
+  const mostShared = [...keyCounts.entries()].reduce((a, b) => (b[1] > a[1] ? b : a), ["", 0] as [string, number]);
   const out: BaselineOut = {
     by: "analysis/baseline/run.ts", fileDate: stats.fileDate, irsDate: stats.irsDate,
     inputs: { stateRowsOwedReads: stateRows.length, stateRowsWholeFile: whole.rows, irsOrgs: irs.length, labelledPairs: labels.size },
     rule: "IRS legal name, uppercased, punctuation stripped, spaces collapsed; exact match to the State owner name; city ignored",
     part1, part2, wholeFile: whole, rescore,
+    mostSharedLegalName: { name: mostShared[0], irsOrgs: mostShared[1] },
   };
   writeFileSync(join(root, "analysis/baseline/results.json"), `${JSON.stringify(out, null, 2)}\n`);
   writeFileSync(join(root, "analysis/baseline/REPORT.md"), renderReport(out));
