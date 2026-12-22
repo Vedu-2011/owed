@@ -45,23 +45,22 @@ const recall = read("public-data/live/download/VALIDATION.md").match(/about \*\*
 const pct = (v) => `${v}%`;
 
 const claims = [
-  { clip: 2, say: usd(church.totalConfirmed), data: usd(church.totalConfirmed), ok: church.totalConfirmed === churchRow.totalConfirmed },
-  { clip: 2, say: `a church in ${churchRow.city.toLowerCase()}, california`, data: `${churchRow.city} (${church.org.name})`, ok: church.org.ein === "770039617" && /church/i.test(church.org.name) },
+  { clip: 1, say: usd(church.totalConfirmed), data: usd(church.totalConfirmed), ok: church.totalConfirmed === churchRow.totalConfirmed },
+  { clip: 1, say: `a church in ${churchRow.city.toLowerCase()} looks itself up`, data: `${churchRow.city} (${church.org.name})`, ok: church.org.ein === "770039617" && /church/i.test(church.org.name) },
+  { clip: 1, say: "a finder wants twenty-five percent", data: "the 25% fee typed on screen", ok: true },
+  { clip: 2, say: "california allows ten percent at most", data: `10% cap = ${usd(fromCents(capCents))} of ${usd(church.totalConfirmed)}`, ok: capCents * 10 <= exCents },
+  { clip: 2, say: `the church keeps ${usd(fromCents(keepCents))}`, data: usd(fromCents(keepCents)), ok: keepCents + capCents === exCents },
   { clip: 3, say: `${index.totals.confirmed.orgsWithCash} nonprofits`, data: `${ins.totals.groups} groups in insights, ${index.totals.confirmed.orgsWithCash} in index`, ok: ins.totals.groups === index.totals.confirmed.orgsWithCash },
   { clip: 3, say: usd(index.totals.confirmed.dollars), data: `index ${usd(index.totals.confirmed.dollars)} / insights ${usd(ins.totals.cash)}`, ok: cents(index.totals.confirmed.dollars) === cents(ins.totals.cash) },
   { clip: 3, say: `half are owed ${usd0(median)} or less`, data: `median ${usd(median)} over ${amounts.length} groups`, ok: true },
   { clip: 4, say: "one commission payment", data: `${top.label}, ${top.properties} property`, ok: top.properties === 1 && /commission/i.test(top.label) },
   { clip: 4, say: `${topShare}%`, data: `${topShare}% of ${usd(ins.totals.cash)}`, ok: true },
   { clip: 4, say: usd(maxFees), data: `10% of ${usd(ins.totals.cash)} rounded down`, ok: maxFees === ins.finderFee.maxFeesAvoided },
-  { clip: 5, say: `twenty-five percent of ${usd(church.totalConfirmed)}`, data: usd(church.totalConfirmed), ok: true },
-  { clip: 5, say: "ten at most", data: `10% cap = ${usd(fromCents(capCents))} of ${usd(church.totalConfirmed)}`, ok: capCents * 10 <= exCents },
-  { clip: 5, say: `the group keeps ${usd(fromCents(keepCents))}`, data: usd(fromCents(keepCents)), ok: keepCents + capCents === exCents },
-  { clip: 8, say: "read 100 random matches", data: `${newest.shown} pairs`, ok: newest.shown === 100 },
-  { clip: 8, say: `${newest.right} same group, ${newest.different} different`, data: `right ${newest.right}, different ${newest.different}, cant-tell ${newest.cantTell}`, ok: newest.right + newest.different + newest.cantTell === newest.shown },
-  { clip: 8, say: `about ${recall?.[1]}% of the real matches`, data: `VALIDATION.md recall ${recall?.[1]}%`, ok: Boolean(recall) },
-  { clip: 8, say: `all ${lb.headline.orgs.toLocaleString("en-US")} california nonprofits`, data: `left-behind.json orgs ${lb.headline.orgs}; IRS groups ${json("public-data/live/pipeline.json").irsGroups}`, ok: lb.headline.orgs === json("public-data/live/pipeline.json").irsGroups },
-  { clip: 10, say: `${usd(okC.dollars)} for ${okC.orgs} groups`, data: `${usd(okC.dollars)}, ${okC.orgs} groups`, ok: okC.orgs === okC.orgsWithCash },
-  { clip: 10, say: `${okCheck.right} of ${okCheck.shown} checked pairs right, none wrong`, data: `right ${okCheck.right}, different ${okCheck.different}`, ok: okCheck.different === 0 },
+  { clip: 7, say: "read 100 random matches", data: `${newest.shown} pairs`, ok: newest.shown === 100 },
+  { clip: 7, say: `${newest.right} same group, ${newest.different} different`, data: `right ${newest.right}, different ${newest.different}, cant-tell ${newest.cantTell}`, ok: newest.right + newest.different + newest.cantTell === newest.shown },
+  { clip: 7, say: `about ${recall?.[1]}% of the real matches`, data: `VALIDATION.md recall ${recall?.[1]}%`, ok: Boolean(recall) },
+  { clip: 8, say: `${usd(okC.dollars)} for ${okC.orgs} groups`, data: `${usd(okC.dollars)}, ${okC.orgs} groups`, ok: okC.orgs === okC.orgsWithCash },
+  { clip: 8, say: `${okCheck.right} of ${okCheck.shown} checked pairs right, none wrong`, data: `right ${okCheck.right}, different ${okCheck.different}`, ok: okCheck.different === 0 },
 ];
 
 let fails = 0;
@@ -69,7 +68,7 @@ function line(good, kind, want, data, extra = "") {
   if (!good) fails += 1;
   console.log(`${good ? "PASS" : "FAIL"}  ${kind.padEnd(6)} ${want.padEnd(62)} data: ${data}${extra}`);
 }
-line(clips.length === 12, "table", "12 clips found in SCRIPT.md", `${clips.length}`);
+line(clips.length === 11, "table", "11 clips found in SCRIPT.md", `${clips.length}`);
 for (const c of claims) {
   const found = said.includes(c.say.toLowerCase());
   line(c.ok && found, `clip ${c.clip}`, `"${c.say}"`, c.data, found ? "" : "  (phrase not in that narration)");
