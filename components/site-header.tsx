@@ -36,7 +36,7 @@ export function switchHref(pathname: string): string {
   return HAS_SPANISH.some((re) => re.test(pathname)) ? `/es${pathname === "/" ? "" : pathname}` : "/es";
 }
 
-const LINK = "inline-flex min-h-12 shrink-0 items-center rounded-lg px-3 text-[15px] font-semibold text-ink hover:bg-field focus-visible:outline-3 focus-visible:outline-offset-[-3px] focus-visible:outline-focus xl:text-base";
+const LINK = "inline-flex min-h-12 shrink-0 items-center rounded-lg px-3 text-[15px] font-semibold text-ink hover:bg-field focus-visible:outline-3 focus-visible:outline-offset-[-3px] focus-visible:outline-focus xl:px-2 xl:text-base";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -44,11 +44,11 @@ export function SiteHeader() {
   const nav = es ? NAV_ES : NAV_EN;
   const isHere = (href: string) => href === pathname;
   // The Spanish links are longer: one row needs about 1,300 px but the page column is 1,152 px, so on wide screens
-  // they get their own row under the logo and may wrap (nothing may ever scroll sideways).
-  const row = es ? "" : "lg:flex-nowrap";
-  const switchOrder = es ? "lg:ml-auto" : "lg:order-last lg:ml-auto";
-  const navWidth = es ? "lg:w-full lg:p-0" : "lg:w-auto lg:p-0";
-  const listWrap = es ? "" : "lg:w-max lg:flex-nowrap";
+  // they get their own row under the logo and may wrap. English fits one row only from 1280 px up (tighter padding there); below that it wraps like Spanish (nothing may ever scroll sideways).
+  const row = es ? "" : "xl:flex-nowrap";
+  const switchOrder = es ? "lg:ml-auto" : "lg:ml-auto xl:order-last";
+  const navWidth = es ? "lg:w-full lg:p-0" : "lg:w-full lg:p-0 xl:w-auto";
+  const listWrap = es ? "" : "xl:w-max xl:flex-nowrap";
   return (
     <header className="print:hidden md:sticky top-0 z-30 bg-paper/95 shadow-[0_1px_0_rgb(28_36_32/.04),0_6px_18px_-12px_rgb(28_36_32/.25)] backdrop-blur supports-[backdrop-filter]:bg-paper/85">
       <div className={`mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 px-4 md:px-8 ${row}`}>

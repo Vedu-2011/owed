@@ -62,8 +62,11 @@ test.describe("Spanish flows end to end", () => {
 });
 
 test.describe("/check/packet on paper", () => {
-  for (const [label, org, onePage] of [["1 property", SMALL, true], ["11 properties", MEDIUM, true], ["37 properties", LARGE, false]] as const) {
-    test(`print ${label}: table fits the page, rows never split, print button hidden${onePage ? ", one page" : ""}`, async ({ page }) => {
+  // Since Dec 19 the packet is a claim kit: page 1 = the checklist (one row per property) + the steps, and the board note
+  // always starts on its own new page. So 1 property = 2 sheets; every ~8 more properties can push the checklist onto one more
+  // sheet (measured Dec 22: 1 property = 2, 11 properties = 3, 37 properties = 4).
+  for (const [label, org, sheets] of [["1 property", SMALL, 2], ["11 properties", MEDIUM, 3], ["37 properties", LARGE, 4]] as const) {
+    test(`print ${label}: table fits the page, rows never split, print button hidden, ${sheets} sheets`, async ({ page }) => {
       // US letter minus the page's 0.45 in margins = 7.6 in = 730 CSS px.
       await page.setViewportSize({ width: 730, height: 960 });
       await page.goto(`/check/packet?org=${org}`);
@@ -83,18 +86,18 @@ test.describe("/check/packet on paper", () => {
       expect(breaks).toEqual([]);
       const pdf = await page.pdf({ format: "Letter", preferCSSPageSize: true, printBackground: true });
       const pages = (pdf.toString("latin1").match(/\/Type\s*\/Page(?!s)/g) ?? []).length;
-      if (onePage) expect(pages).toBe(1);
-      else expect(pages).toBeGreaterThanOrEqual(1);
+      expect(pages).toBe(sheets);
+      expect(await page.getByTestId("board-note").evaluate((n) => getComputedStyle(n).breakBefore)).toBe("page");
     });
   }
 
-  test("print es: Spanish packet also fits one page for 11 properties", async ({ page }) => {
+  test("print es: Spanish packet prints the same 3 sheets for 11 properties", async ({ page }) => {
     await page.setViewportSize({ width: 730, height: 960 });
     await page.goto(`/es/check/packet?org=${MEDIUM}`);
     await expect(page.getByTestId("packet-table")).toBeVisible();
     await page.emulateMedia({ media: "print" });
     const pdf = await page.pdf({ format: "Letter", preferCSSPageSize: true, printBackground: true });
-    expect((pdf.toString("latin1").match(/\/Type\s*\/Page(?!s)/g) ?? []).length).toBe(1);
+    expect((pdf.toString("latin1").match(/\/Type\s*\/Page(?!s)/g) ?? []).length).toBe(3);
   });
 });
 
