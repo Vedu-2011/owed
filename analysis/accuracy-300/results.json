@@ -1,0 +1,294 @@
+{
+  "run": "e3eea5f42495fe217237cdc684cc8bb6934bfca5ac980a042185fe61450dc87f",
+  "pairs": 300,
+  "agreementAB": {
+    "agree": 298,
+    "of": 300,
+    "value": 0.9933,
+    "low": 0.976,
+    "high": 0.9982
+  },
+  "main": {
+    "all": {
+      "pairs": 300,
+      "same": 298,
+      "different": 1,
+      "cantTell": 1,
+      "excluded": {
+        "value": 0.9967,
+        "low": 0.9813,
+        "high": 0.9994
+      },
+      "asWrong": {
+        "value": 0.9933,
+        "low": 0.976,
+        "high": 0.9982
+      }
+    },
+    "fresh": {
+      "pairs": 148,
+      "same": 147,
+      "different": 1,
+      "cantTell": 0,
+      "excluded": {
+        "value": 0.9932,
+        "low": 0.9627,
+        "high": 0.9988
+      },
+      "asWrong": {
+        "value": 0.9932,
+        "low": 0.9627,
+        "high": 0.9988
+      }
+    },
+    "rechecked": {
+      "pairs": 152,
+      "same": 151,
+      "different": 0,
+      "cantTell": 1,
+      "excluded": {
+        "value": 1,
+        "low": 0.9752,
+        "high": 1
+      },
+      "asWrong": {
+        "value": 0.9934,
+        "low": 0.9637,
+        "high": 0.9988
+      }
+    }
+  },
+  "strict": {
+    "all": {
+      "pairs": 300,
+      "same": 296,
+      "different": 1,
+      "cantTell": 3,
+      "excluded": {
+        "value": 0.9966,
+        "low": 0.9812,
+        "high": 0.9994
+      },
+      "asWrong": {
+        "value": 0.9867,
+        "low": 0.9662,
+        "high": 0.9948
+      }
+    },
+    "fresh": {
+      "pairs": 148,
+      "same": 147,
+      "different": 1,
+      "cantTell": 0,
+      "excluded": {
+        "value": 0.9932,
+        "low": 0.9627,
+        "high": 0.9988
+      },
+      "asWrong": {
+        "value": 0.9932,
+        "low": 0.9627,
+        "high": 0.9988
+      }
+    },
+    "rechecked": {
+      "pairs": 152,
+      "same": 149,
+      "different": 0,
+      "cantTell": 3,
+      "excluded": {
+        "value": 1,
+        "low": 0.9749,
+        "high": 1
+      },
+      "asWrong": {
+        "value": 0.9803,
+        "low": 0.9436,
+        "high": 0.9933
+      }
+    }
+  },
+  "byBand": [
+    {
+      "band": "under $1,000",
+      "pairs": 100,
+      "same": 100,
+      "different": 0,
+      "cantTell": 0,
+      "excluded": {
+        "value": 1,
+        "low": 0.963,
+        "high": 1
+      },
+      "asWrong": {
+        "value": 1,
+        "low": 0.963,
+        "high": 1
+      },
+      "dollars": 63536.77
+    },
+    {
+      "band": "$1,000 to $4,999",
+      "pairs": 141,
+      "same": 139,
+      "different": 1,
+      "cantTell": 1,
+      "excluded": {
+        "value": 0.9929,
+        "low": 0.9607,
+        "high": 0.9987
+      },
+      "asWrong": {
+        "value": 0.9858,
+        "low": 0.9498,
+        "high": 0.9961
+      },
+      "dollars": 299497.34
+    },
+    {
+      "band": "$5,000 to $24,999",
+      "pairs": 45,
+      "same": 45,
+      "different": 0,
+      "cantTell": 0,
+      "excluded": {
+        "value": 1,
+        "low": 0.9213,
+        "high": 1
+      },
+      "asWrong": {
+        "value": 1,
+        "low": 0.9213,
+        "high": 1
+      },
+      "dollars": 491035.23
+    },
+    {
+      "band": "$25,000 and up",
+      "pairs": 14,
+      "same": 14,
+      "different": 0,
+      "cantTell": 0,
+      "excluded": {
+        "value": 1,
+        "low": 0.7847,
+        "high": 1
+      },
+      "asWrong": {
+        "value": 1,
+        "low": 0.7847,
+        "high": 1
+      },
+      "dollars": 2290301.58
+    }
+  ],
+  "weighted": {
+    "rowsShareSame": 0.9944,
+    "dollarsShareSame": 0.999,
+    "rows": 539,
+    "dollars": 3144370.92
+  },
+  "notSame": [
+    {
+      "id": "A063",
+      "main": "same",
+      "strict": "cant_tell",
+      "a": "same",
+      "b": "cant_tell",
+      "c": "same",
+      "ownerName": "PARK VILLAGE ELEMENTARY PTA",
+      "orgName": "PTA CALIFORNIA CONGRESS OF PARENTS TEACHERS & STUDENTS INC",
+      "orgSortName": "PARK VILLAGE ELEMENTARY PTA",
+      "ein": "330611197",
+      "band": "under $1,000",
+      "fresh": false,
+      "reasons": {
+        "a": "PTA unit name matches the IRS sort name for this PTA unit at the same school address",
+        "b": "Owner name matches only the IRS sort name; the IRS legal name is the state PTA umbrella, so local unit vs parent body is unclear despite matching street and ZIP.",
+        "c": "The IRS legal name is the state PTA umbrella, but this record carries its own EIN with the sort name 'PARK VILLAGE ELEMENTARY PTA' (the group-exemption subordinate unit) at the identical street and ZIP as the owner, so it is the local unit itself, not the state parent."
+      },
+      "matcherWhy": [
+        "Exact name match with IRS SORT_NAME",
+        "Expanded the PTA short form",
+        "Same ZIP",
+        "Same city",
+        "The name and a strong address detail agree"
+      ]
+    },
+    {
+      "id": "A156",
+      "main": "cant_tell",
+      "strict": "cant_tell",
+      "a": "cant_tell",
+      "b": "cant_tell",
+      "c": null,
+      "ownerName": "THE REFUGE INC",
+      "orgName": "RESOURCE ENVIRONMENT FOR UNDER- PRIVILEGED GROUPS ENTERPRISE",
+      "orgSortName": "REFUGE",
+      "ein": "943357670",
+      "band": "$1,000 to $4,999",
+      "fresh": false,
+      "reasons": {
+        "a": "\"The Refuge\" is a common name; IRS org only uses REFUGE as an acronym sort name, street differs, only the ZIP agrees",
+        "b": "Owner 'The Refuge Inc' is a generic name; IRS legal name differs entirely and matches only via sort name 'REFUGE'; same Oakland ZIP but PO box vs street.",
+        "c": null
+      },
+      "matcherWhy": [
+        "Exact name match with IRS SORT_NAME",
+        "Same ZIP",
+        "Same city",
+        "The name and a strong address detail agree"
+      ]
+    },
+    {
+      "id": "A188",
+      "main": "same",
+      "strict": "cant_tell",
+      "a": "same",
+      "b": "cant_tell",
+      "c": "same",
+      "ownerName": "SOCIETY OF WOMEN ENGINEERS",
+      "orgName": "SOCIETY OF WOMEN ENGINEERS",
+      "orgSortName": "UNIVERSITY OF CALIFORNIA SAN DIEGO",
+      "ein": "830731555",
+      "band": "$1,000 to $4,999",
+      "fresh": false,
+      "reasons": {
+        "a": "Same name; owner ZIP 92093 is the UC San Diego campus where this chapter's IRS record sits",
+        "b": "Owner 'Society of Women Engineers' has no street; IRS record is the UCSD chapter (sort name) in same ZIP 92093, could be national or the chapter.",
+        "c": "The legal name matches exactly, and ZIP 92093 is the UCSD campus (the sort name and 9500 Gilman Drive point to the UCSD student section), so the missing owner street does not change that it is the same UCSD section of the Society of Women Engineers."
+      },
+      "matcherWhy": [
+        "Exact name match with IRS NAME",
+        "Same ZIP",
+        "Same city",
+        "The name and a strong address detail agree"
+      ]
+    },
+    {
+      "id": "A282",
+      "main": "different",
+      "strict": "different",
+      "a": "different",
+      "b": "different",
+      "c": null,
+      "ownerName": "BONITA VISTA HIGH SCHOOL",
+      "orgName": "RUNNERS BOOSTER CLUB",
+      "orgSortName": "BONITA VISTA HIGH SCHOOL",
+      "ein": "562533621",
+      "band": "$1,000 to $4,999",
+      "fresh": true,
+      "reasons": {
+        "a": "Owner is the high school itself; the IRS org is a runners booster club that only lists the school as its sort name",
+        "b": "Owner is the high school itself; org is its Runners Booster Club, matched only through the sort name.",
+        "c": null
+      },
+      "matcherWhy": [
+        "Exact name match with IRS SORT_NAME",
+        "Same ZIP",
+        "Same city",
+        "The name and a strong address detail agree"
+      ]
+    }
+  ]
+}

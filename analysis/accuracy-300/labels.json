@@ -1,0 +1,3072 @@
+{
+  "version": 1,
+  "run": "e3eea5f42495fe217237cdc684cc8bb6934bfca5ac980a042185fe61450dc87f",
+  "reviewers": {
+    "a": "gf6-lane (Claude Opus, AI) — AI, not a person",
+    "b": "subagent-b-q1, subagent-b-q2, subagent-b-q3, subagent-b-q4 — four fresh Claude Sonnet subagents (AI), 75 pairs each",
+    "c": "subagent-c-tiebreak — fresh Claude Sonnet subagent (AI), only the A/B disagreements"
+  },
+  "pairs": [
+    {
+      "id": "A001",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 500,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A002",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 644.39,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A003",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 3303.09,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A004",
+      "fresh": false,
+      "band": "$5,000 to $24,999",
+      "rows": 1,
+      "dollars": 6101,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A005",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 4192.83,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A006",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 750,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A007",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1407.15,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A008",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 990.21,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A009",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 2,
+      "dollars": 1550,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A010",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 4,
+      "dollars": 2300.4,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A011",
+      "fresh": false,
+      "band": "$5,000 to $24,999",
+      "rows": 1,
+      "dollars": 5651.53,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A012",
+      "fresh": false,
+      "band": "$25,000 and up",
+      "rows": 31,
+      "dollars": 153477.76,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A013",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 2857.86,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A014",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 750,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A015",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 954.19,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A016",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 2169,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A017",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 518.4,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A018",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1592.45,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A019",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 2,
+      "dollars": 1310.66,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A020",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 525,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A021",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 2,
+      "dollars": 1075,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A022",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 660,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A023",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 3,
+      "dollars": 1964.69,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A024",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1033.4,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A025",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1965.86,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A026",
+      "fresh": false,
+      "band": "$5,000 to $24,999",
+      "rows": 4,
+      "dollars": 13497.54,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A027",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1462.58,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A028",
+      "fresh": false,
+      "band": "$25,000 and up",
+      "rows": 3,
+      "dollars": 58906.82,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A029",
+      "fresh": false,
+      "band": "$5,000 to $24,999",
+      "rows": 17,
+      "dollars": 16406.94,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A030",
+      "fresh": true,
+      "band": "$25,000 and up",
+      "rows": 1,
+      "dollars": 64256.92,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A031",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 625,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A032",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1945,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A033",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1114,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A034",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1620,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A035",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1066.4,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A036",
+      "fresh": false,
+      "band": "$25,000 and up",
+      "rows": 7,
+      "dollars": 32476.57,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A037",
+      "fresh": false,
+      "band": "$25,000 and up",
+      "rows": 1,
+      "dollars": 29198,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A038",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 2561.02,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A039",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 740,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A040",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 3,
+      "dollars": 1844,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A041",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 71.92,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A042",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1251,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A043",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 587.63,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A044",
+      "fresh": true,
+      "band": "$5,000 to $24,999",
+      "rows": 1,
+      "dollars": 22415.45,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A045",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 2,
+      "dollars": 4130.54,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A046",
+      "fresh": false,
+      "band": "$5,000 to $24,999",
+      "rows": 4,
+      "dollars": 5542.75,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A047",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 2541.85,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A048",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 2500,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A049",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1399.72,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A050",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 650.77,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A051",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 2831.12,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A052",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1463.89,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A053",
+      "fresh": true,
+      "band": "$25,000 and up",
+      "rows": 2,
+      "dollars": 31950,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A054",
+      "fresh": false,
+      "band": "$25,000 and up",
+      "rows": 4,
+      "dollars": 47735.9,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A055",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1283,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A056",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 768.67,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A057",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 2,
+      "dollars": 2190.06,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A058",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 988.21,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A059",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 2500,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A060",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 756.84,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A061",
+      "fresh": false,
+      "band": "$25,000 and up",
+      "rows": 12,
+      "dollars": 1551911.13,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A062",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1236.41,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A063",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 733.26,
+      "a": "same",
+      "b": "cant_tell",
+      "c": "same",
+      "ownerName": "PARK VILLAGE ELEMENTARY PTA",
+      "orgName": "PTA CALIFORNIA CONGRESS OF PARENTS TEACHERS & STUDENTS INC",
+      "orgSortName": "PARK VILLAGE ELEMENTARY PTA",
+      "ein": "330611197",
+      "reasons": {
+        "a": "PTA unit name matches the IRS sort name for this PTA unit at the same school address",
+        "b": "Owner name matches only the IRS sort name; the IRS legal name is the state PTA umbrella, so local unit vs parent body is unclear despite matching street and ZIP.",
+        "c": "The IRS legal name is the state PTA umbrella, but this record carries its own EIN with the sort name 'PARK VILLAGE ELEMENTARY PTA' (the group-exemption subordinate unit) at the identical street and ZIP as the owner, so it is the local unit itself, not the state parent."
+      },
+      "matcherWhy": [
+        "Exact name match with IRS SORT_NAME",
+        "Expanded the PTA short form",
+        "Same ZIP",
+        "Same city",
+        "The name and a strong address detail agree"
+      ]
+    },
+    {
+      "id": "A064",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 877.28,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A065",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1979.67,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A066",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1776.42,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A067",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 3277.65,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A068",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 500,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A069",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1445,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A070",
+      "fresh": false,
+      "band": "$5,000 to $24,999",
+      "rows": 8,
+      "dollars": 12618,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A071",
+      "fresh": false,
+      "band": "$25,000 and up",
+      "rows": 8,
+      "dollars": 30816.31,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A072",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 3256.18,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A073",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 632.95,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A074",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 695.63,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A075",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 4190.48,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A076",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 750,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A077",
+      "fresh": false,
+      "band": "$5,000 to $24,999",
+      "rows": 1,
+      "dollars": 18292.77,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A078",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 4025.02,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A079",
+      "fresh": false,
+      "band": "$5,000 to $24,999",
+      "rows": 5,
+      "dollars": 7230.07,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A080",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 3198.12,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A081",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 2,
+      "dollars": 1689.73,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A082",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 748.67,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A083",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1101.61,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A084",
+      "fresh": true,
+      "band": "$5,000 to $24,999",
+      "rows": 1,
+      "dollars": 15226.33,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A085",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 603.11,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A086",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 579,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A087",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 2388.1,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A088",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1510,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A089",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 3638,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A090",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1048.35,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A091",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 2,
+      "dollars": 3511.17,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A092",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 2696.44,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A093",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1000,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A094",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 2160,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A095",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 886.39,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A096",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 2182.98,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A097",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1001.73,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A098",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1226.13,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A099",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 500,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A100",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 507.22,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A101",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 540,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A102",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 4,
+      "dollars": 3487.82,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A103",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 3747.1,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A104",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 667.29,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A105",
+      "fresh": false,
+      "band": "$25,000 and up",
+      "rows": 15,
+      "dollars": 128992.26,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A106",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1532.14,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A107",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 3,
+      "dollars": 2692.35,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A108",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 2,
+      "dollars": 2565.23,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A109",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1029.02,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A110",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1036.5,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A111",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 500,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A112",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 748,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A113",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 630.25,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A114",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 500,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A115",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 518.31,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A116",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1530.57,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A117",
+      "fresh": true,
+      "band": "$5,000 to $24,999",
+      "rows": 1,
+      "dollars": 10846.44,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A118",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1045.74,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A119",
+      "fresh": false,
+      "band": "$5,000 to $24,999",
+      "rows": 2,
+      "dollars": 5345.64,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A120",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 2500,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A121",
+      "fresh": false,
+      "band": "$5,000 to $24,999",
+      "rows": 5,
+      "dollars": 17829.25,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A122",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1250,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A123",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 720,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A124",
+      "fresh": false,
+      "band": "$5,000 to $24,999",
+      "rows": 3,
+      "dollars": 5001.81,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A125",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1220.65,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A126",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 738.47,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A127",
+      "fresh": true,
+      "band": "$5,000 to $24,999",
+      "rows": 1,
+      "dollars": 6509.15,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A128",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1115.4,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A129",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 2500,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A130",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 609.02,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A131",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 2,
+      "dollars": 4695,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A132",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 2863.8,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A133",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1945.95,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A134",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1000,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A135",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 2,
+      "dollars": 3505.51,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A136",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1601,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A137",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1000,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A138",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1125.64,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A139",
+      "fresh": false,
+      "band": "$5,000 to $24,999",
+      "rows": 2,
+      "dollars": 6819.5,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A140",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 833.21,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A141",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 567.1,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A142",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 4298,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A143",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 3,
+      "dollars": 4996.45,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A144",
+      "fresh": false,
+      "band": "$5,000 to $24,999",
+      "rows": 1,
+      "dollars": 6300,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A145",
+      "fresh": false,
+      "band": "$25,000 and up",
+      "rows": 24,
+      "dollars": 46728.76,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A146",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 700,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A147",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 500,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A148",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 581.49,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A149",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 665.38,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A150",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1034.63,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A151",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 2,
+      "dollars": 2820,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A152",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 2011.1,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A153",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 550,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A154",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 3694.53,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A155",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1472.08,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A156",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 2,
+      "dollars": 2219.95,
+      "a": "cant_tell",
+      "b": "cant_tell",
+      "c": null,
+      "ownerName": "THE REFUGE INC",
+      "orgName": "RESOURCE ENVIRONMENT FOR UNDER- PRIVILEGED GROUPS ENTERPRISE",
+      "orgSortName": "REFUGE",
+      "ein": "943357670",
+      "reasons": {
+        "a": "\"The Refuge\" is a common name; IRS org only uses REFUGE as an acronym sort name, street differs, only the ZIP agrees",
+        "b": "Owner 'The Refuge Inc' is a generic name; IRS legal name differs entirely and matches only via sort name 'REFUGE'; same Oakland ZIP but PO box vs street.",
+        "c": null
+      },
+      "matcherWhy": [
+        "Exact name match with IRS SORT_NAME",
+        "Same ZIP",
+        "Same city",
+        "The name and a strong address detail agree"
+      ]
+    },
+    {
+      "id": "A157",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 869.65,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A158",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 2000,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A159",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 0,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A160",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 888.49,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A161",
+      "fresh": false,
+      "band": "$25,000 and up",
+      "rows": 4,
+      "dollars": 40386,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A162",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 686.11,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A163",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 500,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A164",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 0,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A165",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 796.66,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A166",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 520,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A167",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 696.76,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A168",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 3,
+      "dollars": 2918.74,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A169",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 703.56,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A170",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 2,
+      "dollars": 0,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A171",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1401.86,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A172",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1043.69,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A173",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 561.32,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A174",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1422.92,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A175",
+      "fresh": false,
+      "band": "$5,000 to $24,999",
+      "rows": 3,
+      "dollars": 7110.67,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A176",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1000,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A177",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 500,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A178",
+      "fresh": false,
+      "band": "$5,000 to $24,999",
+      "rows": 11,
+      "dollars": 8146.8,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A179",
+      "fresh": false,
+      "band": "$5,000 to $24,999",
+      "rows": 2,
+      "dollars": 5111.9,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A180",
+      "fresh": false,
+      "band": "$5,000 to $24,999",
+      "rows": 1,
+      "dollars": 15554.25,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A181",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 3600,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A182",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 751.3,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A183",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 894,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A184",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1364.54,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A185",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 700,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A186",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1886.87,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A187",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 2500,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A188",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1000,
+      "a": "same",
+      "b": "cant_tell",
+      "c": "same",
+      "ownerName": "SOCIETY OF WOMEN ENGINEERS",
+      "orgName": "SOCIETY OF WOMEN ENGINEERS",
+      "orgSortName": "UNIVERSITY OF CALIFORNIA SAN DIEGO",
+      "ein": "830731555",
+      "reasons": {
+        "a": "Same name; owner ZIP 92093 is the UC San Diego campus where this chapter's IRS record sits",
+        "b": "Owner 'Society of Women Engineers' has no street; IRS record is the UCSD chapter (sort name) in same ZIP 92093, could be national or the chapter.",
+        "c": "The legal name matches exactly, and ZIP 92093 is the UCSD campus (the sort name and 9500 Gilman Drive point to the UCSD student section), so the missing owner street does not change that it is the same UCSD section of the Society of Women Engineers."
+      },
+      "matcherWhy": [
+        "Exact name match with IRS NAME",
+        "Same ZIP",
+        "Same city",
+        "The name and a strong address detail agree"
+      ]
+    },
+    {
+      "id": "A189",
+      "fresh": true,
+      "band": "$5,000 to $24,999",
+      "rows": 2,
+      "dollars": 7228.25,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A190",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 950,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A191",
+      "fresh": true,
+      "band": "$5,000 to $24,999",
+      "rows": 1,
+      "dollars": 7396,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A192",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 2,
+      "dollars": 1515.08,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A193",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 2,
+      "dollars": 3122.41,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A194",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 574.7,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A195",
+      "fresh": false,
+      "band": "$5,000 to $24,999",
+      "rows": 3,
+      "dollars": 6031.01,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A196",
+      "fresh": true,
+      "band": "$5,000 to $24,999",
+      "rows": 1,
+      "dollars": 5188.42,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A197",
+      "fresh": false,
+      "band": "$5,000 to $24,999",
+      "rows": 2,
+      "dollars": 9366.46,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A198",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1114.56,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A199",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 3006.19,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A200",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 4998,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A201",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1068.43,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A202",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1752.01,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A203",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 3956.66,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A204",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1854.67,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A205",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 500,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A206",
+      "fresh": true,
+      "band": "$5,000 to $24,999",
+      "rows": 1,
+      "dollars": 13984.11,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A207",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 720.35,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A208",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1020,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A209",
+      "fresh": true,
+      "band": "$5,000 to $24,999",
+      "rows": 1,
+      "dollars": 21636.44,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A210",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1323.05,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A211",
+      "fresh": false,
+      "band": "$5,000 to $24,999",
+      "rows": 4,
+      "dollars": 24955.55,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A212",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 658.48,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A213",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 675,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A214",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 2,
+      "dollars": 3027.9,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A215",
+      "fresh": false,
+      "band": "$5,000 to $24,999",
+      "rows": 16,
+      "dollars": 19550.34,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A216",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 2708.04,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A217",
+      "fresh": true,
+      "band": "$5,000 to $24,999",
+      "rows": 2,
+      "dollars": 6131.26,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A218",
+      "fresh": true,
+      "band": "$5,000 to $24,999",
+      "rows": 1,
+      "dollars": 6232.28,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A219",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 0,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A220",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 5,
+      "dollars": 3077.22,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A221",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1332.82,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A222",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 500,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A223",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 966.4,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A224",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1271.3,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A225",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 550,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A226",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 650.51,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A227",
+      "fresh": true,
+      "band": "$5,000 to $24,999",
+      "rows": 1,
+      "dollars": 9512.1,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A228",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 3343.28,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A229",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 2,
+      "dollars": 1270.4,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A230",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 0,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A231",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 4491.76,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A232",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 978.3,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A233",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 2,
+      "dollars": 1615.96,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A234",
+      "fresh": false,
+      "band": "$5,000 to $24,999",
+      "rows": 4,
+      "dollars": 7265.5,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A235",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 502.02,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A236",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1000,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A237",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 855.7,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A238",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 873.74,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A239",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 742,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A240",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 2324.39,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A241",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 2400,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A242",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 544,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A243",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 532.53,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A244",
+      "fresh": false,
+      "band": "$5,000 to $24,999",
+      "rows": 6,
+      "dollars": 23442.37,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A245",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 2,
+      "dollars": 3000,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A246",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1236.52,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A247",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1393.84,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A248",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 3114.98,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A249",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1379.7,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A250",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 3414.27,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A251",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 590,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A252",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 627.41,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A253",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 575,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A254",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1220.1,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A255",
+      "fresh": false,
+      "band": "$5,000 to $24,999",
+      "rows": 3,
+      "dollars": 15866,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A256",
+      "fresh": false,
+      "band": "$5,000 to $24,999",
+      "rows": 4,
+      "dollars": 13941.6,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A257",
+      "fresh": false,
+      "band": "$25,000 and up",
+      "rows": 1,
+      "dollars": 41080.66,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A258",
+      "fresh": false,
+      "band": "$25,000 and up",
+      "rows": 4,
+      "dollars": 32384.49,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A259",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 670.71,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A260",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 573.26,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A261",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 500.41,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A262",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 500,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A263",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 3201.39,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A264",
+      "fresh": false,
+      "band": "$5,000 to $24,999",
+      "rows": 3,
+      "dollars": 5035.52,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A265",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1864,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A266",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 662.86,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A267",
+      "fresh": false,
+      "band": "$5,000 to $24,999",
+      "rows": 1,
+      "dollars": 6364.54,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A268",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1300,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A269",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1551.98,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A270",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 850,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A271",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 825.7,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A272",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1673.45,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A273",
+      "fresh": true,
+      "band": "$5,000 to $24,999",
+      "rows": 1,
+      "dollars": 13882,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A274",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 2135.18,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A275",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 701.9,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A276",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 612,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A277",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 3,
+      "dollars": 3591.65,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A278",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1500,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A279",
+      "fresh": true,
+      "band": "$5,000 to $24,999",
+      "rows": 1,
+      "dollars": 7810.72,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A280",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 2,
+      "dollars": 1220.84,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A281",
+      "fresh": false,
+      "band": "$5,000 to $24,999",
+      "rows": 1,
+      "dollars": 6548.71,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A282",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1000,
+      "a": "different",
+      "b": "different",
+      "c": null,
+      "ownerName": "BONITA VISTA HIGH SCHOOL",
+      "orgName": "RUNNERS BOOSTER CLUB",
+      "orgSortName": "BONITA VISTA HIGH SCHOOL",
+      "ein": "562533621",
+      "reasons": {
+        "a": "Owner is the high school itself; the IRS org is a runners booster club that only lists the school as its sort name",
+        "b": "Owner is the high school itself; org is its Runners Booster Club, matched only through the sort name.",
+        "c": null
+      },
+      "matcherWhy": [
+        "Exact name match with IRS SORT_NAME",
+        "Same ZIP",
+        "Same city",
+        "The name and a strong address detail agree"
+      ]
+    },
+    {
+      "id": "A283",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 524.53,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A284",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1314.2,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A285",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 900,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A286",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 500,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A287",
+      "fresh": true,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 923.27,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A288",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 650,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A289",
+      "fresh": true,
+      "band": "$5,000 to $24,999",
+      "rows": 2,
+      "dollars": 13831.64,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A290",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 804.13,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A291",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1151.07,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A292",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1043.82,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A293",
+      "fresh": false,
+      "band": "$5,000 to $24,999",
+      "rows": 1,
+      "dollars": 17167.47,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A294",
+      "fresh": false,
+      "band": "$5,000 to $24,999",
+      "rows": 1,
+      "dollars": 5109.15,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A295",
+      "fresh": false,
+      "band": "under $1,000",
+      "rows": 1,
+      "dollars": 640.75,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A296",
+      "fresh": false,
+      "band": "$1,000 to $4,999",
+      "rows": 2,
+      "dollars": 2929,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A297",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 2245,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A298",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 3192.57,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A299",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1766.11,
+      "a": "same",
+      "b": "same",
+      "c": null
+    },
+    {
+      "id": "A300",
+      "fresh": true,
+      "band": "$1,000 to $4,999",
+      "rows": 1,
+      "dollars": 1823,
+      "a": "same",
+      "b": "same",
+      "c": null
+    }
+  ]
+}
