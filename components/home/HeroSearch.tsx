@@ -2,8 +2,9 @@
 // The search box in the hero. Results show as you type (MiniSearch, in the browser).
 // Without JavaScript the same form sends ?q= and the server renders the same list.
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent, type MouseEvent } from "react";
+import type { ActionData } from "@/lib/check/action";
+import { actionStrings } from "@/lib/ui/action-strings";
 import { kindGroupOf, type GroupRow } from "@/lib/ui/home-data";
 import { HOME_STRINGS } from "@/lib/ui/home-strings";
 import { formatDollars } from "@/lib/ui/money";
@@ -13,6 +14,7 @@ import type { Lang } from "@/lib/ui/strings";
 const SHOWN = 8;
 import { STATE_SEARCH_URL as STATE_SEARCH } from "@/lib/ui/sourced";
 import { useHomeData } from "@/lib/ui/use-home-data";
+import { ActionPicker } from "./ActionPicker";
 
 const hasRows = (r: readonly GroupRow[]) => r.length > 0;
 const pickRows = (d: { rows: GroupRow[] }) => d.rows;
@@ -29,12 +31,15 @@ interface HeroSearchProps {
 }
 
 export function HeroSearch({ rows: givenRows, defaultQuery, lang, orgBase, action, label, placeholder, button }: HeroSearchProps) {
-  const router = useRouter();
   // Rows come from the server only for a ?q= link; otherwise they load from /api/home-data after the page shows.
   const rows = useHomeData(givenRows, hasRows, pickRows);
   const h = HOME_STRINGS[lang];
+  const a = actionStrings(lang);
   const [query, setQuery] = useState(defaultQuery);
   const [typed, setTyped] = useState(false);
+  // The group the visitor picked (a tap, or Enter on an exact name). A single result shows its card on its own.
+  const [picked, setPicked] = useState<string | null>(null);
+  const [announce, setAnnounce] = useState("");
   const listRef = useRef<HTMLUListElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const ids = { input: useId(), hint: useId(), list: useId() };
@@ -49,6 +54,8 @@ export function HeroSearch({ rows: givenRows, defaultQuery, lang, orgBase, actio
   const found = query.trim() ? searchOrgs(rows, query) : [];
   const shown = found.slice(0, SHOWN);
   const close = query.trim() && found.length === 0 ? closeNames(rows, query) : [];
+  const activeEin = picked && found.some((g) => g.ein === picked) ? picked : found.length === 1 ? found[0].ein : null;
+  const manyResults = found.length > 1;
 
   const links = () => Array.from(listRef.current?.querySelectorAll<HTMLAnchorElement>("a[data-result]") ?? []);
 
@@ -58,13 +65,24 @@ export function HeroSearch({ rows: givenRows, defaultQuery, lang, orgBase, actio
     e.preventDefault();
     const top = found[0];
     const exact = top.name.toLowerCase() === query.trim().toLowerCase();
-    if (found.length === 1 || exact) router.push(`${orgBase}/${top.ein}`);
+    if (found.length === 1 || exact) setPicked(top.ein);
     else links()[0]?.focus();
   }
 
   function onInputKey(e: KeyboardEvent<HTMLInputElement>) {
     if (e.key === "ArrowDown" && shown.length > 0) { e.preventDefault(); links()[0]?.focus(); }
-    if (e.key === "Escape") { setQuery(""); if (inputRef.current) inputRef.current.value = ""; }
+    if (e.key === "Escape") { setQuery(""); setPicked(null); if (inputRef.current) inputRef.current.value = ""; }
+  }
+
+  function onData(d: ActionData | null) {
+    if (d?.state === "confirmed") setAnnounce(a.announce(d.name, formatDollars(d.confirmedCents / 100, { cents: true })));
+  }
+
+  function onPick(e: MouseEvent<HTMLAnchorElement>, ein: string) {
+    // A plain tap shows the card here; a new-tab or modified click still opens the group page.
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    setPicked(ein);
   }
 
   function onListKey(e: KeyboardEvent<HTMLUListElement>) {
@@ -84,7 +102,7 @@ export function HeroSearch({ rows: givenRows, defaultQuery, lang, orgBase, actio
           <input
             ref={inputRef} id={ids.input} name="q" type="search" defaultValue={defaultQuery} maxLength={100} autoComplete="off" spellCheck={false}
             placeholder={placeholder} aria-describedby={ids.hint} aria-controls={shown.length ? ids.list : undefined}
-            onChange={(e) => { setQuery(e.target.value.slice(0, 100)); setTyped(true); }}
+            onChange={(e) => { setQuery(e.target.value.slice(0, 100)); setTyped(true); setPicked(null); setAnnounce(""); }}
             onKeyDown={onInputKey}
             className="min-h-14 flex-1 rounded-xl bg-white px-4 text-lg text-ink shadow-[0_2px_10px_rgb(0_0_0/.15)] placeholder:text-quiet focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#F5B060]"
           />
@@ -98,25 +116,35 @@ export function HeroSearch({ rows: givenRows, defaultQuery, lang, orgBase, actio
         <p id={ids.hint} className="text-[15px] text-paper/85">{h.findHint}</p>
       </form>
 
-      <p aria-live="polite" className="sr-only">{typed && query.trim() && rows.length > 0 ? (found.length ? h.resultsCount(found.length) : h.noResults(query.trim())) : ""}</p>
+      <p aria-live="polite" className="sr-only">{announce || (typed && query.trim() && rows.length > 0 ? (found.length ? h.resultsCount(found.length) : h.noResults(query.trim())) : "")}</p>
 
       {query.trim() && rows.length === 0 ? <p className="text-[15px] text-paper/85" data-testid="search-loading">{h.findLoading}</p> : null}
 
       {query.trim() && rows.length > 0 ? (
         <div className="rounded-2xl bg-white p-2 text-ink shadow-[0_8px_30px_rgb(0_0_0/.18)]" data-testid="search-results">
-          {found.length > 0 ? (
+          {activeEin ? (
+            <div data-testid="search-action">
+              {picked && manyResults ? (
+                <button type="button" onClick={() => { setPicked(null); setAnnounce(""); requestAnimationFrame(() => links()[0]?.focus()); }} data-testid="action-back"
+                  className="inline-flex min-h-12 items-center rounded-lg px-3 font-semibold text-money underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-focus">
+                  ← {a.back}
+                </button>
+              ) : null}
+              <ActionPicker ein={activeEin} lang={lang} groupHref={`${orgBase}/${activeEin}`} focusOnShow={picked !== null} onData={onData} />
+            </div>
+          ) : found.length > 0 ? (
             <>
               <p className="px-3 pt-2 pb-1 text-[15px] text-quiet">{h.resultsCount(found.length)}</p>
               <ul id={ids.list} ref={listRef} onKeyDown={onListKey} className="space-y-1">
                 {shown.map((g) => (
                   <li key={g.ein}>
                     <Link
-                      href={`${orgBase}/${g.ein}`} data-result
+                      href={`${orgBase}/${g.ein}`} data-result onClick={(e) => onPick(e, g.ein)}
                       className="grid min-h-12 grid-cols-[1fr_auto] items-center gap-x-4 rounded-xl px-3 py-2.5 hover:bg-green-tint focus-visible:bg-green-tint focus-visible:outline-3 focus-visible:outline-offset-[-3px] focus-visible:outline-focus"
                     >
                       <span className="min-w-0">
-                        <span className="block truncate text-lg font-semibold" lang="en">{g.name}</span>
-                        <span className="block truncate text-[15px] text-quiet">
+                        <span className="block break-words text-lg font-semibold" lang="en">{g.name}</span>
+                        <span className="block break-words text-[15px] text-quiet">
                           <span lang="en">{g.city}</span>, {h.kinds[kindGroupOf(g.kind)]}
                         </span>
                       </span>
