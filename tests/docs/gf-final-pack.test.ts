@@ -43,6 +43,13 @@ describe("the pack", async () => {
     expect(pack.split("## 6. ")[1].split("## 7. ")[0]).toContain(VIDEO_SLOT);
     expect(pack).not.toMatch(/YOUTUBE LINK|VIDEO URL|video link slot/i);
   });
+  it("has the same video link in every write-up", () => {
+    for (const f of ["DEVPOST.md", "DEVPOST-PASTE.md", "DEVPOST-LONG.md"]) {
+      const text = readFileSync(`docs/gf/${f}`, "utf8");
+      expect([...new Set(text.match(/https:\/\/youtu\.be\/[\w-]+/g))], f).toEqual([VIDEO_SLOT]);
+      expect(text, f).not.toMatch(/\[VIDEO URL/);
+    }
+  });
   it("has no repo-relative picture paths in the About text", () => {
     const about = pack.split("-----\n")[1];
     expect(about).not.toMatch(/\]\(docs\//);

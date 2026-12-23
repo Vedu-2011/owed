@@ -75,8 +75,10 @@ export function gallery(md) {
 
 async function status(url) {
   if (BROWSER_ONLY.has(url)) return "200 in a browser (Cloudflare blocks scripts)";
+  // youtu.be answers 200 even for a video that does not exist; YouTube's oembed address does not.
+  const target = url.startsWith("https://youtu.be/") ? `https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(url)}` : url;
   try {
-    const res = await fetch(url, { redirect: "follow", headers: { "user-agent": "Mozilla/5.0 (link check)" } });
+    const res = await fetch(target, { redirect: "follow", headers: { "user-agent": "Mozilla/5.0 (link check)" } });
     return String(res.status);
   } catch (e) {
     return `error: ${e.message}`;

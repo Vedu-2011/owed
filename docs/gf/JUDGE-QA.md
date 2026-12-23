@@ -6,14 +6,14 @@
 - For a Devpost comment or an email: copy the answer, change any word that doesn't sound like you, send. The "Source" line is for you, or for a judge who asks "where is that from?".
 - All California numbers are from the State's file dated Dec 16, 2026 and the IRS file dated Dec 7, 2026. If the data is refreshed, check them again.
 - If a question isn't here and you don't know: "I don't know. Here is how I would check." is a good answer.
-- **FIX-BEFORE-FREEZE** means the honest answer shows a weak spot that can still be fixed before Thu Dec 24, 8 PM PT. **STILL OPEN** means the fix is made and only Vedhanth's step is left.
+- **FIX-BEFORE-FREEZE** means the honest answer shows a weak spot that can still be fixed before Thu Dec 24, 8 PM PT.
 
 ## Fix before the freeze (ranked)
 
 | # | Fix | Why a judge would care | Who | Time (guess) | Question |
 |---|---|---|---|---|---|
 | 1 | **DONE Dec 23.** Name Codex in the AI disclosure. Claude Code wrote the app code for this event. Codex wrote some of the Chrome extension's tests (`tests/extension/`, brought in by commit 799edd7) and reviewed code and claims (`docs/gf/CODEX-EXT-REVIEW.md`, fixes in 799edd7; a gallery-card review, fixes in 0031cad). In BUILD 4 ALL it also wrote part of the matcher and data code. DISCLOSURE.md, the About text and the AI box now carry one sentence that `docs/gf/fill.ts` copies. | The rules ask for AI help to be disclosed, and the repo is public, so a judge can see it. | Write-up lane | 10 min | Q23 |
-| 2 | **Upload DONE Dec 23.** Video **v5** (`owed-gf-v5.mp4`, 2:17) is on YouTube, unlisted: https://youtu.be/pB50a5Devnc. It says "the 25% offer is made up" on screen. The final pack has the link. Still to check by watching it: the label is up when the voice says "a finder just offered". | The church is real and the offer isn't. Without the label it looks like an invented event. | **Vedhanth** watches it once | 3 min | Q13 |
+| 2 | **Upload DONE Dec 23.** Video **v5** (`owed-gf-v5.mp4`, 2:17) is on YouTube, unlisted: https://youtu.be/pB50a5Devnc. It says "the 25% offer is made up" on screen. The final pack has the link. Checked in the video frames (v5 file, sound off): the label comes on at about 8 s, while the caption "a finder just offered" is still up, and stays through the fee check. | The church is real and the offer isn't. Without the label it looks like an invented event. | Done | 0 min | Q13 |
 | 3 | **DONE Dec 23.** Put the name-search comparison in the write-up: "An exact legal-name search finds 375 of the 487 groups. Owed finds 112 more." Then delete the old `TODO(baseline)` note in DEVPOST.template.md. It says the results don't exist, and they do. | "Why not just search by name?" is the first technical question, and the write-up doesn't answer it. | Write-up lane | 20 min | Q6 |
 | 4 | Hand-check 50 random Confirmed pairs (names, city, ZIP: same / different / can't tell). Publish the result, good or bad. | Every accuracy label today is from AI. | **Vedhanth** labels; a builder draws the 50 and adds up | 30 min | Q3 |
 | 5 | **DONE Dec 23.** In the write-up, change "it finds small nonprofits' money" to "it finds nonprofits' money, often small amounts". | The list includes a big hospital, Kaiser and USC. | Write-up lane | 5 min | Q2 |
@@ -99,7 +99,7 @@ Source: `lib/check/rules.ts` (the fee math) · `lib/check/sources.ts` (the law b
 ## Finders and the law
 
 ### 13. Did a finder really offer that church 25%?
-**STILL OPEN** (fix 2: v5 is uploaded; Vedhanth still checks the "made up" label by watching it)
+**DONE Dec 23** (fix 2: v5 is uploaded, with the "made up" label on screen)
 
 No. The church and its $1,314.20 are real, from the State's file. The 25% offer is an example I made up to show the checker. California's cap on that amount is $131.42, so a 25% fee of $328.55 would be $197.13 too much.
 
