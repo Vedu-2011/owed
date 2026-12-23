@@ -192,7 +192,7 @@ export const HOME_EN: HomeStrings = {
   howTitle: "How Owed finds it",
   steps: [
     { title: "Read the State's list", body: "Code reads every record in the State Controller's unclaimed property file and keeps the ones in a group's name." },
-    { title: "Match it to the IRS list", body: "Each name is cleaned up and compared with California's tax-exempt groups. Then the town and ZIP have to agree." },
+    { title: "Match it to the IRS list", body: "Each name is cleaned up and compared with California's tax-exempt groups. Then the town has to match, and the ZIP code or street too." },
     { title: "Show the proof, claim for free", body: "Every match shows why it fits. Your group claims on the State's own site. It costs nothing." },
   ],
   howLink: "See how it decides",
@@ -298,7 +298,7 @@ export const HOME_ES: HomeStrings = {
   howTitle: "Cómo lo encuentra Owed",
   steps: [
     { title: "Leer la lista del Estado", body: "El código lee cada registro del archivo de propiedad no reclamada del Contralor y guarda los que están a nombre de un grupo." },
-    { title: "Compararla con la lista del IRS", body: "Cada nombre se limpia y se compara con los grupos exentos de impuestos de California. Luego la ciudad y el código postal tienen que coincidir." },
+    { title: "Compararla con la lista del IRS", body: "Cada nombre se limpia y se compara con los grupos exentos de impuestos de California. Luego tiene que coincidir la ciudad, y también el código postal o la calle." },
     { title: "Mostrar la prueba y reclamar gratis", body: "Cada coincidencia muestra por qué encaja. Su grupo reclama en el sitio del Estado. No cuesta nada." },
   ],
   howLink: "Vea cómo decide",

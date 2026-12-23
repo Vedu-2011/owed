@@ -50,11 +50,11 @@ export const INSIGHTS_EN: InsightsStrings = {
   switchLink: { href: "/es/insights", label: "Ver en español" },
   missing: "These numbers aren't ready yet. Check back soon.",
   totalsLine: (cash, groups, properties) =>
-    `Owed found ${cash} for ${plural(groups, "group", "groups")}, in ${plural(properties, "payment", "payments")}. Only groups I matched by name plus ZIP code or street count.`,
+    `Owed found ${cash} for ${plural(groups, "group", "groups")}, in ${plural(properties, "payment", "payments")}. Only Confirmed matches count: same name, same town, and the same ZIP code or street.`,
   typeTitle: "What kind of money it was",
   typeSub: "The State's own name for each kind of payment, biggest first.",
   holderTitle: "Who was holding it",
-  holderSub: "I sorted each company by words in its name. \"Other\" means the name didn't tell us.",
+  holderSub: "I sorted each company by words in its name. \"Other\" means the name didn't tell me.",
   holderKinds: {
     bank: "Banks", insurance: "Insurance companies", health_plan: "Health plans and health care",
     payments: "Payment companies", payroll_vendor: "Payroll and vendors",
@@ -98,11 +98,11 @@ export const INSIGHTS_ES: InsightsStrings = {
   switchLink: { href: "/insights", label: "View in English" },
   missing: "Estos números todavía no están listos. Vuelva pronto.",
   totalsLine: (cash, groups, properties) =>
-    `Owed encontró ${cash} para ${pluralEs(groups, "grupo", "grupos")}, en ${pluralEs(properties, "pago", "pagos")}. Solo cuentan los grupos que comprobé por nombre y código postal o calle.`,
+    `Owed encontró ${cash} para ${pluralEs(groups, "grupo", "grupos")}, en ${pluralEs(properties, "pago", "pagos")}. Solo cuentan las coincidencias Confirmadas: mismo nombre, misma ciudad y mismo código postal o calle.`,
   typeTitle: "Qué tipo de dinero era",
   typeSub: "El nombre que el Estado le da a cada tipo de pago, del más grande al más chico.",
   holderTitle: "Quién lo tenía",
-  holderSub: "Clasificamos cada empresa por las palabras de su nombre. \"Otros\" quiere decir que el nombre no nos lo dijo.",
+  holderSub: "Clasifiqué cada empresa por las palabras de su nombre. \"Otros\" quiere decir que el nombre no me lo dijo.",
   holderKinds: {
     bank: "Bancos", insurance: "Compañías de seguros", health_plan: "Planes de salud y atención médica",
     payments: "Compañías de pagos", payroll_vendor: "Nómina y proveedores",

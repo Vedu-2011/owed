@@ -26,7 +26,7 @@ All data are public. No private person is in any output: rows with a person's na
 | State Controller, unclaimed property records (California) | {{fileDate}} | {{stateRows}} rows, {{stateProperties}} distinct properties |
 | IRS Exempt Organizations Business Master File, California | {{irsDate}} | {{irsOrgs}} organizations |
 
-Links and exact quotes are in docs/SOURCES.md. The State file has no street address and no EIN for owners, only owner name, city and ZIP, and the holder (the company that handed the money to the State). That limit shapes every choice below. A look-alike public tool exists; Owed is not the first to search this file.
+Links and exact quotes are in docs/SOURCES.md. The State file has no EIN for owners, only owner name, street, city and ZIP (any of these can be blank), and the holder (the company that handed the money to the State). That limit shapes every choice below. A look-alike public tool exists; Owed is not the first to search this file.
 
 ## 3. Matching method
 
@@ -34,7 +34,7 @@ The rules are in code and in docs/MATCHING-SPEC.md. In short:
 
 1. **Clean names** the same way on both sides: case, accents, punctuation, "and", legal endings, a short list of low-risk abbreviations (for example PTA). No words are dropped from the middle of a name.
 2. **Score** each candidate pair: name score = 100 × (0.6 × token overlap + 0.4 × character similarity). The score is a way to find candidates; it never decides alone.
-3. **Gates decide the tier, in code.** *Confirmed* needs an exact name after cleanup (or a name the IRS itself lists as an alternate), an exact ZIP, no conflict in city, no chapter or local-number clash, and a unique best candidate with a clear lead. *Likely* is weaker and is never added into any total. Everything else is *Can't tell*.
+3. **Gates decide the tier, in code.** *Confirmed* needs an exact name after cleanup (or a name the IRS itself lists as an alternate), the same city, the same ZIP or the same street, no conflict in city, ZIP or street, no chapter or local-number clash, and a unique best candidate with a clear lead. *Likely* is weaker and is never added into any total. Everything else is *Can't tell*.
 4. **Scale.** {{pairs}} name pairs were scored, out of about {{pairsIfAll}} if every property were compared to every organization. Tiers: {{tierConfirmed}} Confirmed pairs ({{heldBackPairs}} of them held back by the people check; {{totals.confirmed.properties}} properties are published), {{tierLikely}} Likely, {{tierCantTell}} Can't tell. The whole run is repeated from scratch and gives the same rows ({{rerunDiff}} rows differ).
 5. **Money is added by code only**, each property once, Confirmed only, paid claims at $0.
 
@@ -74,7 +74,7 @@ California limits what a paid finder (an "investigator") may take: "not in exces
 
 ## 7. Limits
 
-- Only California. The State file has no street or EIN for owners, so Confirmed relies on name + ZIP + city.
+- Only California. The State file has no EIN for owners, so Confirmed relies on name + city + ZIP or street.
 - Confirmed is conservative; recall is unknown and is probably low.
 - All accuracy labels are from AI reviewers. No person has checked them.
 - Amounts are what the State listed on the file date. Claims already paid are counted as $0 only where the file shows it.

@@ -131,8 +131,8 @@ export const RESEARCH_EN: ResearchStrings = {
       ? `Score candidate pairs on name and place. ${pairs} pairs were scored instead of about ${ifAll} if every property were compared with every group. The score only finds candidates; it never decides.`
       : "Score candidate pairs on name and place. The score only finds candidates; it never decides.",
     confirmed && likely && cantTell
-      ? `Gates in code decide the tier. Confirmed needs the exact cleaned name, the exact ZIP, no city or chapter clash, and one clear best candidate. Result: ${confirmed} Confirmed pairs, ${likely} Likely, ${cantTell} Can't tell.`
-      : "Gates in code decide the tier. Confirmed needs the exact cleaned name, the exact ZIP, no city or chapter clash, and one clear best candidate.",
+      ? `Gates in code decide the tier. Confirmed needs the exact cleaned name, the same city, the same ZIP or street, no clash in place or chapter, and one clear best candidate. Result: ${confirmed} Confirmed pairs, ${likely} Likely, ${cantTell} Can't tell.`
+      : "Gates in code decide the tier. Confirmed needs the exact cleaned name, the same city, the same ZIP or street, no clash in place or chapter, and one clear best candidate.",
     "Add up money with code only: Confirmed only, each property once, paid claims at $0. Likely is never added in.",
     rerunSame
       ? "Check it: run everything twice from scratch (same rows both times), then have blind reviewers judge random Confirmed pairs (next section)."
@@ -197,7 +197,7 @@ export const RESEARCH_EN: ResearchStrings = {
   downloadsNote: "No person's name, email, phone or street address is in any file.",
   limitsTitle: "Limits",
   limits: [
-    "Only California. The State file has no street address and no EIN for owners, so Confirmed rests on name, ZIP and city.",
+    "Only California. The State file has no EIN for owners, so Confirmed rests on name, city, and ZIP or street.",
     "Confirmed is careful on purpose. It misses real matches, so totals are an undercount.",
     "Every accuracy label is from AI reviewers. No person has checked them yet.",
     "Amounts are what the State listed on the file date. The State decides every claim; a match is not proof the group is owed the money.",
@@ -257,8 +257,8 @@ export const RESEARCH_ES: ResearchStrings = {
       ? `Dar puntaje a pares posibles por nombre y lugar. Se calificaron ${pairs} pares en vez de unos ${ifAll} si se comparara cada propiedad con cada grupo. El puntaje solo encuentra candidatos; nunca decide.`
       : "Dar puntaje a pares posibles por nombre y lugar. El puntaje solo encuentra candidatos; nunca decide.",
     confirmed && likely && cantTell
-      ? `Reglas en el código deciden el nivel. Confirmado necesita el mismo nombre limpio, el mismo código postal, ningún choque de ciudad o capítulo y un solo mejor candidato claro. Resultado: ${confirmed} pares Confirmados, ${likely} Probables, ${cantTell} No se sabe.`
-      : "Reglas en el código deciden el nivel. Confirmado necesita el mismo nombre limpio, el mismo código postal, ningún choque de ciudad o capítulo y un solo mejor candidato claro.",
+      ? `Reglas en el código deciden el nivel. Confirmado necesita el mismo nombre limpio, la misma ciudad, el mismo código postal o la misma calle, ningún choque de lugar o capítulo y un solo mejor candidato claro. Resultado: ${confirmed} pares Confirmados, ${likely} Probables, ${cantTell} No se sabe.`
+      : "Reglas en el código deciden el nivel. Confirmado necesita el mismo nombre limpio, la misma ciudad, el mismo código postal o la misma calle, ningún choque de lugar o capítulo y un solo mejor candidato claro.",
     "Sumar el dinero solo con código: solo Confirmado, cada propiedad una vez, reclamos pagados en $0. Probable nunca se suma.",
     rerunSame
       ? "Revisarlo: correr todo dos veces desde cero (mismas filas las dos veces) y pedir a revisores a ciegas que juzguen pares Confirmados al azar (siguiente parte)."
@@ -320,7 +320,7 @@ export const RESEARCH_ES: ResearchStrings = {
   downloadsNote: "Ningún archivo tiene nombre, correo, teléfono ni dirección de una persona.",
   limitsTitle: "Límites",
   limits: [
-    "Solo California. El archivo del Estado no tiene calle ni EIN de los dueños, así que Confirmado depende del nombre, el código postal y la ciudad.",
+    "Solo California. El archivo del Estado no tiene el EIN de los dueños, así que Confirmado depende del nombre, la ciudad y el código postal o la calle.",
     "Confirmado es cuidadoso a propósito. No encuentra algunas coincidencias reales, así que los totales se quedan cortos.",
     "Cada etiqueta de precisión es de revisores de IA. Ninguna persona las ha revisado todavía.",
     "Las cantidades son las que el Estado listó en la fecha del archivo. El Estado decide cada reclamo; una coincidencia no prueba que el dinero sea del grupo.",

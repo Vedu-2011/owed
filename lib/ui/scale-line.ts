@@ -50,7 +50,7 @@ export function scaleFacts(scale: SiteScale, lang: Lang): ScaleFacts {
 export function scaleSentence(f: ScaleFacts, lang: Lang): string {
   const most = f.companyMost;
   if (lang === "es") {
-    return `California guarda ${f.held} a nombre de lo que parecen ser grupos. ${most ? "La mayor parte" : "Una parte"} (${f.companyPercent}%) está a nombres que terminan como los de una empresa, como Inc. o LLC. Hasta ahora, Owed comprobó que ${f.proven} es de organizaciones sin fines de lucro (${f.provenPercent}%). Eso no es una tasa de recuperación: la mayoría de los nombres de empresa son empresas de verdad, y Owed solo cuenta las coincidencias que puede comprobar.`;
+    return `California guarda ${f.held} a nombre de lo que parecen ser grupos. ${most ? "La mayor parte" : "Una parte"} (${f.companyPercent}%) está a nombres que terminan como los de una empresa, como Inc. o LLC. Hasta ahora, Owed encontró que ${f.proven} coincide con organizaciones sin fines de lucro (${f.provenPercent}%). Eso no es una tasa de recuperación: la mayoría de los nombres de empresa son empresas de verdad, y Owed solo cuenta las coincidencias Confirmadas.`;
   }
-  return `California holds ${f.held} under names that look like groups. ${most ? "Most of it" : "Some of it"} (${f.companyPercent}%) is under names that end like a company's, such as Inc. or LLC. So far, Owed has proven that ${f.proven} belongs to nonprofits (${f.provenPercent}%). That is not a recovery rate: most company-style names are real companies, and Owed only counts matches it can prove.`;
+  return `California holds ${f.held} under names that look like groups. ${most ? "Most of it" : "Some of it"} (${f.companyPercent}%) is under names that end like a company's, such as Inc. or LLC. So far, Owed has matched ${f.proven} to nonprofits (${f.provenPercent}%). That is not a recovery rate: most company-style names are real companies, and Owed only counts Confirmed matches.`;
 }

@@ -68,7 +68,7 @@ export const METHOD_ES: MethodStrings = {
   howSteps: [
     "Se arreglan los dos nombres: letras minúsculas, sin signos, y las siglas se escriben completas (PTA pasa a ser parent teacher association).",
     "Se comparan los nombres arreglados, palabra por palabra y letra por letra, y se da una nota de 0 a 100.",
-    "Se revisa el lugar: el código postal (ZIP) y la ciudad deben coincidir. Si no coinciden, es una señal de alerta. No se comparan las direcciones de calle.",
+    "Se revisa el lugar: la ciudad debe coincidir, y también el código postal (ZIP) o la calle. Si los dos registros tienen ciudad, código postal o calle y son distintos, no es Confirmado.",
     "Se verifica que haya una sola mejor coincidencia clara, no dos grupos que se vean iguales.",
   ],
   howLink: { label: "Pruébelo usted mismo en la página How (en inglés)", href: "/how" },
@@ -76,8 +76,8 @@ export const METHOD_ES: MethodStrings = {
   tiers: [
     {
       name: "Confirmado",
-      line: "Los nombres arreglados son idénticos, el código postal coincide, la ciudad coincide y hay una sola mejor coincidencia clara.",
-      counts: "Cuenta en la cifra principal: coincidencias confirmadas que revisamos por nombre y ciudad.",
+      line: "Los nombres arreglados son idénticos, la ciudad coincide, el código postal o la calle coincide, nada se contradice y hay una sola mejor coincidencia clara.",
+      counts: "Cuenta en la cifra principal. Es el único nivel que cuenta.",
     },
     {
       name: "Probable",
@@ -86,7 +86,7 @@ export const METHOD_ES: MethodStrings = {
     },
     {
       name: "No se puede saber",
-      line: "Todo lo demás: falta la ciudad o el código postal, un nombre que comparten muchos grupos, dos candidatos parecidos o lugares que no coinciden. La computadora no adivina.",
+      line: "Todo lo demás: falta la ciudad, no coincide el código postal ni la calle, un nombre que comparten muchos grupos, dos candidatos parecidos o lugares que no coinciden. La computadora no adivina.",
       counts: "Nunca se cuenta.",
     },
   ],
@@ -126,7 +126,7 @@ export const METHOD_ES: MethodStrings = {
     "Los archivos son fotos de las fechas de arriba. El dinero puede reclamarse o cambiar después.",
     "La lista del IRS puede incluir grupos que ya cerraron. Estar en la lista no prueba que el grupo siga funcionando.",
     "Grupos distintos pueden tener el mismo nombre. Cuando la computadora no puede saber, lo dice.",
-    "La prueba es pequeña y una persona puso las etiquetas.",
+    "Las pruebas son pequeñas y las etiquetas las pusieron revisores de IA, no una persona.",
   ],
   creditsHeading: "Créditos",
   creditsIntro: "Cada biblioteca, herramienta, servicio, conjunto de datos y herramienta de IA que se usó. La lista se lee del archivo de créditos del proyecto (en inglés).",

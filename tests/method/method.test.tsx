@@ -235,8 +235,11 @@ describe("Spanish parity", () => {
     expect(pages.en).toContain('href="/es/method"');
   });
 
-  it("says street addresses are not compared", () => {
-    expect(pageText(pages.en)).toContain("Street addresses are not compared");
+  it("tells the match rule the way engine/score.ts applies it: city, plus ZIP or street", () => {
+    expect(pageText(pages.en)).toContain("the city must match, and so must the ZIP code or the street");
+    expect(pageText(pages.en)).not.toContain("Street addresses are not compared");
+    expect(pageText(pages.es)).toContain("la ciudad debe coincidir, y también el código postal (ZIP) o la calle");
+    expect(pageText(pages.es)).not.toContain("No se comparan las direcciones de calle");
   });
 
   it("shows the pending note (no score) when the bench has 0 Confirmed shown", () => {

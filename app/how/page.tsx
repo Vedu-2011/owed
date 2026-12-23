@@ -21,8 +21,8 @@ export default function HowPage() {
         <HowMatcher />
         <div className="space-y-2 text-[15px] text-[#55605A]">
           <p>
-            The computer is careful on purpose. It only says “Confirmed” when the tidied names match exactly AND the ZIP code
-            matches. Only Confirmed money counts in Owed&apos;s total.
+            The computer is careful on purpose. It only says “Confirmed” when the tidied names match exactly, the town matches,
+            and the ZIP code or street matches too. This page has no box for a street, so here it goes by the ZIP code. Only Confirmed money counts in Owed&apos;s total.
           </p>
         </div>
     </div>

@@ -22,7 +22,7 @@ export interface StoryStrings {
 export const STORY: Record<Lang, StoryStrings> = {
   en: {
     wayIn: "Type your nonprofit's name, and Owed gets your claim ready",
-    say: ["Confirmed means the name and the town both matched.", "It is a floor.", "The real amount is probably higher."],
+    say: ["Confirmed means the name and town matched, and the ZIP code or street too.", "It is a floor.", "The real amount is probably higher."],
     recall: (p, lo, hi) => `Confirmed holds only about ${p}% of the real matches I can find (range ${lo}% to ${hi}%).`,
     reelTitle: "Look inside",
     reelSub: "Short recordings of the real pages. Pick one to open it.",
@@ -34,7 +34,7 @@ export const STORY: Record<Lang, StoryStrings> = {
   },
   es: {
     wayIn: "Escriba el nombre de su organización y Owed le prepara el reclamo",
-    say: ["Confirmado quiere decir que el nombre y la ciudad coinciden.", "Es un mínimo.", "Lo real probablemente es más."],
+    say: ["Confirmado quiere decir que coinciden el nombre, la ciudad y el código postal o la calle.", "Es un mínimo.", "Lo real probablemente es más."],
     recall: (p, lo, hi) => `Lo confirmado tiene solo alrededor del ${p}% de las coincidencias reales que puedo encontrar (rango de ${lo}% a ${hi}%).`,
     reelTitle: "Mira por dentro",
     reelSub: "Grabaciones cortas de las páginas reales. Elige una para abrirla.",

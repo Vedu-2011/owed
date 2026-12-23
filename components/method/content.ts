@@ -140,7 +140,7 @@ export const METHOD_EN: MethodStrings = {
   howSteps: [
     "Tidy both names: small letters, no punctuation, short forms spelled out (PTA becomes parent teacher association).",
     "Compare the tidy names, word by word and letter by letter, and give a score from 0 to 100.",
-    "Check the place: the ZIP code and the city must agree. A different ZIP or city is a warning sign. Street addresses are not compared.",
+    "Check the place: the city must match, and so must the ZIP code or the street. If both records have a city, ZIP or street and they differ, it is not Confirmed.",
     "Make sure there is one clear best match, not two groups that look the same.",
   ],
   howLink: { label: "Try it yourself on the How page", href: "/how" },
@@ -148,8 +148,8 @@ export const METHOD_EN: MethodStrings = {
   tiers: [
     {
       name: "Confirmed",
-      line: "The tidy names match exactly, the ZIP code matches, the city matches, and there is one clear best match.",
-      counts: "Counted in the headline: confirmed matches we checked by name and town.",
+      line: "The tidy names match exactly, the city matches, the ZIP code or the street matches, nothing disagrees, and there is one clear best match.",
+      counts: "Counted in the headline. It is the only tier that is.",
     },
     {
       name: "Likely",
@@ -158,7 +158,7 @@ export const METHOD_EN: MethodStrings = {
     },
     {
       name: "Can't tell",
-      line: "Anything else: missing city or ZIP, a name many groups share, two close candidates, or places that disagree. The computer will not guess.",
+      line: "Anything else: a missing city, no matching ZIP or street, a name many groups share, two close candidates, or places that disagree. The computer will not guess.",
       counts: "Never counted.",
     },
   ],
@@ -198,7 +198,7 @@ export const METHOD_EN: MethodStrings = {
     "The files are snapshots from the dates above. Money can be claimed or move after that.",
     "The IRS list can include groups that have closed. A listing is not proof a group still runs.",
     "Different groups can share a name. When the computer cannot tell, it says so.",
-    "The test is small, and a person labeled the pairs.",
+    "The tests are small, and AI reviewers labeled the pairs, not a person.",
   ],
   creditsHeading: "Credits",
   creditsIntro: "Every library, tool, service, dataset and AI tool used. The list is read from the project's credits file.",

@@ -13,11 +13,11 @@ const scale: SiteScale = {
 };
 
 describe("judges5 copy", () => {
-  it("the scale line says 'so far … proven', not 'could prove'", () => {
+  it("the scale line says 'so far … matched', never 'proven' or 'could prove'", () => {
     const en = scaleSentence(scaleFacts(scale, "en"), "en");
-    expect(en).toContain("So far, Owed has proven that $1M belongs to nonprofits (1.00%).");
-    expect(en).not.toContain("could prove");
-    expect(scaleSentence(scaleFacts(scale, "es"), "es")).toContain("Hasta ahora, Owed comprobó que");
+    expect(en).toContain("So far, Owed has matched $1M to nonprofits (1.00%).");
+    expect(en).not.toMatch(/prove/);
+    expect(scaleSentence(scaleFacts(scale, "es"), "es")).toMatch(/Hasta ahora, Owed encontró que \$1\D+ coincide con organizaciones sin fines de lucro/);
   });
 
   it("the random find says what the State calls it and who sent it, without a double period", () => {
