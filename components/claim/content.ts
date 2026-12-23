@@ -125,5 +125,5 @@ export const CLAIM_EN: ClaimStrings = {
   sourcesIntro: `I read these State pages on ${CHECKED_ON}. If the State's site says something different, follow the State.`,
   sources: SOURCES,
   printLabel: "Print this checklist",
-  printHint: "One page with the steps and a box to tick for each thing you need. Bring it to your board meeting.",
+  printHint: "One page with the steps and boxes to tick as you go. Bring it to your board meeting.",
 };

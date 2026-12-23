@@ -115,7 +115,7 @@ export function OrgView({ ein, lang, state = "ca" }: { ein: string; lang: Lang; 
                 </a>
               </p>
             ) : null}
-            {ok ? <p className="rounded-xl bg-amber-tint px-4 py-3 text-base text-amber-ink" data-testid="ok-note">Oklahoma&apos;s file, dated {formatDate(fileDate, lang)}. It does not say whether someone has already claimed this, so we say &ldquo;reported&rdquo;, not &ldquo;unclaimed right now&rdquo;. Check on <a href={OK_CLAIM_URL} className="font-semibold underline underline-offset-4">Oklahoma&apos;s official site</a>.</p> : null}
+            {ok ? <p className="rounded-xl bg-amber-tint px-4 py-3 text-base text-amber-ink" data-testid="ok-note">Oklahoma&apos;s file, dated {formatDate(fileDate, lang)}. It does not say whether someone has already claimed this, so I say &ldquo;reported&rdquo;, not &ldquo;unclaimed right now&rdquo;. Check on <a href={OK_CLAIM_URL} className="font-semibold underline underline-offset-4">Oklahoma&apos;s official site</a>.</p> : null}
             <ShareButton lang={lang} />
           </div>
         </div>

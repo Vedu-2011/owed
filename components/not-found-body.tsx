@@ -11,8 +11,8 @@ const clientLang = () => langForPath(window.location.pathname);
 const serverLang = () => "en" as const;
 
 const WORDS = {
-  en: { h1: "We couldn\u2019t find that page", body: "The group may not be in our list yet.", link: "Go back and search", href: "/" },
-  es: { h1: "No encontramos esa página", body: "Puede que el grupo todavía no esté en nuestra lista.", link: "Volver y buscar", href: "/es" },
+  en: { h1: "I couldn\u2019t find that page", body: "The group may not be in my list yet.", link: "Go back and search", href: "/" },
+  es: { h1: "No encontré esa página", body: "Puede que el grupo todavía no esté en mi lista.", link: "Volver y buscar", href: "/es" },
 } as const;
 
 export function NotFoundBody() {

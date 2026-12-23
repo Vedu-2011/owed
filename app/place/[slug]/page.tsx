@@ -42,7 +42,7 @@ export default async function PlacePage({ params }: PageProps<"/place/[slug]">) 
           {place.confirmedOrgCount > 0 ? <> for {place.confirmedOrgCount} {place.confirmedOrgCount === 1 ? "group" : "groups"}</> : null}
         </p>
         <p className="max-w-prose text-lg">
-          From the State Controller&apos;s file dated {formatDate(fileDate)}. We only count Confirmed matches.
+          From the State Controller&apos;s file dated {formatDate(fileDate)}. Owed only counts Confirmed matches.
           {place.likelyOrgCount > 0 ? ` ${place.likelyOrgCount} more ${place.likelyOrgCount === 1 ? "group has" : "groups have"} a likely match that is not counted.` : ""}
         </p>
         {countyPlace && <p className="text-lg">This town is in <Link href={`/place/${countyPlace.slug}`} className="text-[#0E5A3A] underline underline-offset-4">{countyPlace.name}</Link>.</p>}

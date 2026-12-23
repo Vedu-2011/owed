@@ -72,7 +72,7 @@ describe("the copied message", () => {
   it("a can't-tell group gets no dollar amount", () => {
     const text = TELL_EN.message(args(org([{ id: "C1", amount: 42, tier: "cant_tell" }])));
     expect(text).not.toContain("$");
-    expect(text).toContain("We can't tell for sure");
+    expect(text).toContain("It isn't certain");
   });
   it("Spanish says the same facts", () => {
     const text = TELL_ES.message(args(org([{ id: "A1", amount: 7.5 }])));

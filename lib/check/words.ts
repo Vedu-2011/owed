@@ -188,7 +188,7 @@ export const WORDS_EN: CheckWords = {
   keepAtCap: "With a finder at the 10% limit",
   keepNoAmount: "Add the amount to see what you keep.",
   freeHeading: "Claim it yourself for free",
-  freeBody: "The State Controller pays claims for free. My step-by-step guide shows what to bring.",
+  freeBody: "The State Controller pays claims for free. My guide shows each step.",
   freeButton: "How to claim it yourself",
   claimHref: "/claim",
   errors: {
@@ -270,7 +270,7 @@ export const WORDS_ES: CheckWords = {
   keepAtCap: "Con un buscador al límite de 10%",
   keepNoAmount: "Agregue la cantidad para ver lo que guarda.",
   freeHeading: "Reclámelo usted mismo, gratis",
-  freeBody: "El Contralor del Estado paga los reclamos gratis. Mi guía paso a paso le dice qué llevar.",
+  freeBody: "El Contralor del Estado paga los reclamos gratis. Mi guía le muestra cada paso.",
   freeButton: "Cómo reclamarlo usted mismo",
   claimHref: "/es/claim",
   errors: {

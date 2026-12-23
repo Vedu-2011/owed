@@ -84,7 +84,7 @@ export function buildValues(): Record<string, string> {
   let startedCents = 0, startedCount = 0;
   for (const f of readdirSync(path.join(ROOT, "public-data/live/orgs")).filter((n) => n.endsWith(".json"))) {
     const o = json(`public-data/live/orgs/${f}`);
-    const confirmed = new Set(o.matches.filter((m: any) => m.tier === "confirmed").map((m: any) => m.propertyId));
+    const confirmed = new Set(o.matches.filter((m: { tier: string }) => m.tier === "confirmed").map((m: { propertyId: string }) => m.propertyId));
     for (const p of o.properties) if (confirmed.has(p.id) && p.claimState === "pending") { startedCents += cents(p.amount ?? 0); startedCount += 1; }
   }
   const old = bench.previous;

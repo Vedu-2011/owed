@@ -40,7 +40,7 @@ export const FRONT_DOOR_EN: FrontDoorStrings = {
   steps: [
     { title: "Search your group's name", body: "Use the search box at the top of this page.", href: "#find", link: "Go to search" },
     { title: "Got a call or letter about it?", body: "Check the offer before you sign. A finder can't take more than 10%.", href: "/check", link: "Check an offer" },
-    { title: "Claim it yourself, free", body: "On the State's own site. My guide shows what to bring.", href: "/claim", link: "How to claim" },
+    { title: "Claim it yourself, free", body: "On the State's own site. My guide shows each step.", href: "/claim", link: "How to claim" },
   ],
   realSite: "The real State site is claimit.ca.gov. Type it yourself. Don't click links in texts or emails that ask you to pay.",
   neverAsk: "Owed never asks for your login, bank details or Social Security number.",
@@ -67,7 +67,7 @@ export const FRONT_DOOR_ES: FrontDoorStrings = {
   steps: [
     { title: "Busque el nombre de su grupo", body: "Use el buscador al principio de esta página.", href: "#find", link: "Ir al buscador" },
     { title: "¿Le llamaron o le escribieron?", body: "Revise la oferta antes de firmar. Un buscador no puede cobrar más de 10%.", href: "/es/check", link: "Revisar una oferta" },
-    { title: "Reclámelo usted, gratis", body: "En el propio sitio del Estado. Mi guía dice qué necesita.", href: "/es/claim", link: "Cómo reclamar" },
+    { title: "Reclámelo usted, gratis", body: "En el propio sitio del Estado. Mi guía muestra cada paso.", href: "/es/claim", link: "Cómo reclamar" },
   ],
   realSite: "El sitio real del Estado es claimit.ca.gov. Escríbalo usted. No haga clic en enlaces de mensajes o correos que le pidan pagar.",
   neverAsk: "Owed nunca le pide su contraseña, datos del banco ni número de Seguro Social.",

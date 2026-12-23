@@ -60,7 +60,7 @@ Pipeline diagram: [docs/ARCHITECTURE-GF.md](docs/ARCHITECTURE-GF.md).
 4. **Privacy pass.** A second check holds back any group whose name looks like a person's.
 5. **Publish.** One small JSON file per group, town and county under `public-data/live/`, checked with Zod. Money is
    added up in code, in cents. The same input gives the same rows (a second run from scratch differed in 0 rows). The run key, a hash of the
-   input files, can still change between runs, because the State loader saves its rows in no fixed order.
+   matcher code and its two input tables, can still change between runs, because the State loader saves its rows in no fixed order.
 
 ## Validation
 
@@ -98,7 +98,7 @@ Associations, not causes. Compared: the 487 groups with Confirmed money against 
 Exact input files (sizes and SHA-256), commit, run key and commands:
 [public-data/live/download/REPRODUCE.md](public-data/live/download/REPRODUCE.md). Expect the same rows, not the same run key.
 
-You need Node 22 or newer. The site runs without DuckDB, but the full test suite and the data rerun need its command-line tool:
+You need Node 22.18 or newer. The site runs without DuckDB, but the full test suite and the data rerun need its command-line tool:
 
 ```bash
 uv tool install duckdb-cli==2.0.1   # or, on a Mac: brew install duckdb

@@ -42,7 +42,7 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 **Judge's map:** **Creativity:** `/check`, `/research`. **Execution:** `/method`, the live site. **Practical Impact:** `/check/packet`. **Presentation:** the video, Spanish pages.
 
 
-**In short:** California is holding **$3,977,248.02** that the State's own file ties to **487** nonprofits (782 payments, State file dated Dec 16, 2026). Small groups lose money this way when an account closes or a check is never cashed. Then someone offers to "recover" it for a cut. Owed finds the money, shows the proof, and checks whether a finder's offer is fair, so a treasurer keeps more of what is theirs.
+**In short:** California is holding **$3,977,248.02** that Owed matched to **487** nonprofits (782 payments, State file dated Dec 16, 2026). $753,010.61 of it already has a claim started. Small groups lose money this way when an account closes or a check is never cashed. Then someone offers to "recover" it for a cut. Owed finds the money, shows the proof, and checks whether a finder's offer is fair, so a treasurer keeps more of what is theirs.
 
 ## Creativity & Innovation
 **An offer checker and a research page, built from the State's own files.**

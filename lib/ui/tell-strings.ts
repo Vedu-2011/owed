@@ -84,7 +84,7 @@ export const TELL_EN: TellStrings = {
   },
   likelyToo: (d) => `Plus ${d} that is likely theirs (a Likely match, not counted above).`,
   likelyWarn: "This is a Likely match: very close, but not proven. Check the details before you claim.",
-  maybeWarn: "We can't tell if these are this group's. Check them yourself on the State's site.",
+  maybeWarn: "I can't tell if these are this group's. Check them yourself on the State's site.",
   fileLine: (d) => `From the State Controller's unclaimed property file dated ${d}.`,
   proofTitle: "The proof",
   proofSub: "The State's record next to this group's IRS record:",
@@ -110,7 +110,7 @@ export const TELL_EN: TellStrings = {
       ? `California's State Controller is holding ${a.amount || "property"} for ${a.name} (${a.city}), says the State's unclaimed property file dated ${a.date}.`
       : a.status === "likely"
         ? `California's State Controller may be holding ${a.amount || "property"} for ${a.name} (${a.city}), says the State's unclaimed property file dated ${a.date}. It is a likely match, not proven, so check the details.`
-        : `The State Controller's unclaimed property file (dated ${a.date}) has records that might belong to ${a.name} (${a.city}). We can't tell for sure.`;
+        : `The State Controller's unclaimed property file (dated ${a.date}) has records that might belong to ${a.name} (${a.city}). It isn't certain.`;
     return [
       lead,
       "Claiming is free on the State's own site, claimit.ca.gov. Search for the group's name.",
@@ -147,7 +147,7 @@ export const TELL_ES: TellStrings = {
   },
   likelyToo: (d) => `Además, ${d} que probablemente es de ellos (coincidencia probable, no contada arriba).`,
   likelyWarn: "Es una coincidencia probable: muy parecida, pero no comprobada. Revise los datos antes de reclamar.",
-  maybeWarn: "No podemos saber si estos registros son de este grupo. Revíselos usted en el sitio del Estado.",
+  maybeWarn: "No puedo saber si estos registros son de este grupo. Revíselos usted en el sitio del Estado.",
   fileLine: (d) => `Del archivo de propiedad no reclamada del Contralor del Estado con fecha del ${d}.`,
   proofTitle: "La prueba",
   proofSub: "El registro del Estado junto al registro del IRS de este grupo:",
@@ -173,7 +173,7 @@ export const TELL_ES: TellStrings = {
       ? `El Contralor del Estado de California está guardando ${a.amount || "bienes"} para ${a.name} (${a.city}), según el archivo de propiedad no reclamada del Estado con fecha del ${a.date}.`
       : a.status === "likely"
         ? `Es posible que el Contralor del Estado de California esté guardando ${a.amount || "bienes"} para ${a.name} (${a.city}), según el archivo de propiedad no reclamada del Estado con fecha del ${a.date}. Es una coincidencia probable, no comprobada, así que revise los datos.`
-        : `El archivo de propiedad no reclamada del Contralor del Estado (con fecha del ${a.date}) tiene registros que podrían ser de ${a.name} (${a.city}). No podemos saberlo con seguridad.`;
+        : `El archivo de propiedad no reclamada del Contralor del Estado (con fecha del ${a.date}) tiene registros que podrían ser de ${a.name} (${a.city}). No es seguro.`;
     return [
       lead,
       "Reclamar es gratis en el sitio del propio Estado, claimit.ca.gov. Busque el nombre del grupo.",

@@ -8,7 +8,7 @@ Owed
 -----
 {{top}}
 
-**In short:** California is holding **${{totals.confirmed.cents}}** that the State's own file ties to **{{totals.confirmed.orgsWithCash}}** nonprofits ({{totals.confirmed.properties}} payments, State file dated {{fileDate}}). Small groups lose money this way when an account closes or a check is never cashed. Then someone offers to "recover" it for a cut. Owed finds the money, shows the proof, and checks whether a finder's offer is fair, so a treasurer keeps more of what is theirs.
+**In short:** California is holding **${{totals.confirmed.cents}}** that Owed matched to **{{totals.confirmed.orgsWithCash}}** nonprofits ({{totals.confirmed.properties}} payments, State file dated {{fileDate}}). {{claim.started}} of it already has a claim started. Small groups lose money this way when an account closes or a check is never cashed. Then someone offers to "recover" it for a cut. Owed finds the money, shows the proof, and checks whether a finder's offer is fair, so a treasurer keeps more of what is theirs.
 
 ## Creativity & Innovation
 **An offer checker and a research page, built from the State's own files.**

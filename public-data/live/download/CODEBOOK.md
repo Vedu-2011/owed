@@ -68,7 +68,7 @@ Format: UTF-8 CSV, comma separated, one header row, a field is in double quotes 
 
 ## What the tiers mean
 
-- **Confirmed.** All of these are true: the State owner name equals the IRS name after approved cleanup (score 100) or an approved alternate-name / short-form match ("ASSN" to "ASSOCIATION"); the ZIP or street agrees exactly; no contradicting city or chapter / local-number conflict; the organization is the unique top candidate with at least a 10-point lead over the next one; and the owner is an organization. On this run `name_score` and `address_score` are 100 on every Confirmed row. Full rules: `docs/MATCHING-SPEC.md` in the repo. **Confirmed is the headline.**
+- **Confirmed.** All of these are true: the State owner name equals the IRS name after approved cleanup (score 100) or an approved alternate-name / short-form match ("ASSN" to "ASSOCIATION"); the city matches; the ZIP or street agrees exactly; no contradicting ZIP, street or chapter / local-number conflict; the organization is the unique top candidate with at least a 10-point lead over the next one; and the owner is an organization. On this run `name_score` and `address_score` are 100 on every Confirmed row. Full rules: `docs/MATCHING-SPEC.md` in the repo. **Confirmed is the headline.**
 - **Likely.** Close but not certain (for example the names are close and the city agrees). A different, weaker rule. **Never added into any headline.**
 - **Can't tell.** Everything else. Not in these files (577 properties for 341 groups in this run).
 

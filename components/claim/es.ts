@@ -65,5 +65,5 @@ export const CLAIM_ES: ClaimStrings = {
     "Contralor del Estado: reclamos de un negocio o de una organización sin fines de lucro (leí una copia guardada)",
   ].map((label, i) => ({ label, href: CLAIM_EN.sources[i].href })),
   printLabel: "Imprimir esta lista",
-  printHint: "Una página con los pasos y una casilla para marcar cada cosa que necesita. Llévela a la reunión de su mesa directiva.",
+  printHint: "Una página con los pasos y casillas para marcar lo que ya hizo. Llévela a la reunión de su mesa directiva.",
 };

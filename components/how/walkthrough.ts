@@ -54,7 +54,7 @@ export const TIER_WORDS: Record<HowTier, { title: string; meaning: string }> = {
 };
 
 const REASON_WORDS: Record<string, string> = {
-  exact_name_and_anchor: "After tidying, the names match exactly, and the ZIP code matches too.",
+  exact_name_and_anchor: "After tidying, the names match exactly, and the town and ZIP code match too.",
   strong_name_and_city: "The names are very close (80 or more) and the town is the same.",
   no_candidates: "The computer only compares groups that share a ZIP code, or a town plus a real word in the name.",
   missing_name: "One of the names is empty.",
