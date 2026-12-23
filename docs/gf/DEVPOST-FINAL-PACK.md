@@ -13,28 +13,28 @@ Made by `node scripts/gf/final-pack.mjs --check-links` from docs/gf/DEVPOST.md (
 Owed
 ```
 
-## 2. Elevator pitch / tagline (58 of 60 characters)
+## 2. Elevator pitch / tagline (60 of 60 characters)
 ```
-$3.98M sits with the State. 487 nonprofits may not know it
+$3.98M is with the State, and 487 nonprofits may not know it
 ```
 
 ## 3. Thumbnail (project image)
 Upload docs/gf/thumbnail.jpg (1500×1000; same picture as gallery card 1's number, top-left corner kept empty for Devpost's ribbon).
 
-## 4. About the project (6531 characters; paste everything between the two lines)
+## 4. About the project (6542 characters; paste everything between the two lines)
 Pictures and doc links are full GitHub links on the `gf` branch so they show on Devpost. Check the Devpost preview: every picture should appear.
 -----
 **Aiming for: Best Practical Impact.**
 
-**Why this is fintech:** Owed checks a financial contract, a finder's fee, against California's 10% cap, flags up-front fees, and helps a group claim free.
+**Why this is fintech:** A finder's fee agreement is a financial contract. Owed checks it against California's 10% cap, flags up-front fees, and helps groups claim free.
 
 **Owed won Best Education & Social Impact at BUILD 4 ALL.**
 
-The treasurer of Somis Christian Community Church in Simi Valley can open Owed, search its name and see the $1,314.20 the State holds, with proof. Owed does this for **487 nonprofits: $3,977,248.02**. One group holds $1,551,911 (39%); without it, $2,425,337 for 486 groups.
+The treasurer of Somis Christian Community Church in Simi Valley can open Owed, search its name and see the $1,314.20 the State holds, with proof. Owed does this for **487 nonprofits: $3,977,248.02**. One group holds $1,551,911 (39%), and the other 486 have $2,425,337.
 
-**Why I built it:** In November 2026 I read that California is holding [more than $15 billion](https://patch.com/california/across-ca/ca-has-15-billion-unclaimed-property-could-some-it-be-yours) in unclaimed property, some of it for food banks and children's hospitals, and I wondered if one person with a laptop could check it for every nonprofit. **So I built Owed: it finds nonprofits' money, often small amounts, shows proof, and checks whether a finder's offer is fair.**
+**Why I built it:** In November 2026 I read that California is holding [more than $15 billion](https://patch.com/california/across-ca/ca-has-15-billion-unclaimed-property-could-some-it-be-yours) in unclaimed property, some of it for food banks and children's hospitals, and I wondered if one person with a laptop could check it for every nonprofit. So I built Owed, which finds nonprofits' money, often small amounts, shows proof, and checks whether a finder's offer is fair.
 
-![Owed home page](https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/01-home.png)
+![Owed home](https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/01-home.png)
 
 ### Try it in 60 seconds
 1. **Check a finder's offer** (made-up: 25% fee, money up front): https://owed-ashen.vercel.app/check?amount=1314.20&org=770039617&fee=25&upfront=1&ex=1
@@ -46,9 +46,9 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 | What | Result |
 |---|---|
 | Confirmed money the State holds | **$3,977,248.02** for **487** groups (State file Dec 16, 2026). $753,010.61 has a claim started |
-| Accuracy | **100 of 100 right, 0 wrong** (two AI reviewers, not a person) from names, city and ZIP; 95% range 96.3% to 100%. Three checks after a bug fix: 0 wrong in 287 decided pairs (98.7% to 100%), 3 more unsure |
-| Plain name search | Exact legal names find 375 of Owed's 487 groups (84.0% of the dollars); Owed adds 112. It returns 2,330 more properties: 284 hit a wrong group or shared name; most others unchecked, not proven wrong |
-| Floor | The total's a floor: Confirmed holds only about 17% of the real matches I can find in my first check (303 pairs, 3.5% to 23.5%); a bigger second check (1,873 pairs) found about 20% (13% to 25%). AI reviewers, 95% ranges |
+| Accuracy | **100 of 100 right, 0 wrong** (two AI reviewers, not a person) from names, city and ZIP; 95% range 96.3% to 100%. After a bug fix, three checks found 0 wrong in 287 decided pairs (98.7% to 100%), 3 more unsure |
+| Plain name search | Exact legal names find 375 of Owed's 487 groups (84.0% of the dollars); Owed adds 112. Name search returns 2,330 more properties, but 284 hit a wrong group or shared name (most others unchecked, not proven wrong) |
+| Floor | The total's a floor, because Confirmed holds only about 17% of the real matches I can find in my first check (303 pairs, 3.5% to 23.5%); a bigger second check (1,873 pairs) found about 20% (13% to 25%). AI reviewers, 95% ranges |
 | Second state, Oklahoma | $387,614.27 for 165 groups; one hospital holds 70% of it; 99 of 100 pairs right, 0 wrong, 1 unsure (95% range 94.6% to 99.8%). "Reported", not "unclaimed" (its file has no claim status) |
 
 **AI:** Claude Code wrote this event's app code, Codex some tests; no AI runs the matching or money math. **Before this competition:** I built Owed Dec 5–12, 2026 for BUILD 4 ALL: State-to-IRS matching with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** an offer checker, a letter scanner and reply writer, a claim packet, a money check-up, a Chrome extension, a money-loss page, fresh data, new accuracy checks, a research page, Oklahoma, more Spanish pages.
@@ -57,9 +57,9 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 
 
 ## Creativity & Innovation
-![The checker's verdict](https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/02-check-verdict.png)
+![Checker verdict](https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/02-check-verdict.png)
 
-`/check` takes the amount, the fee and any warning signs, checks California's 10% cap (Code of Civil Procedure §1582) and says "Stop", "Be careful" or "Nothing you told me breaks the rules". Never pay anyone to claim.
+`/check` takes the amount, fee and warning signs, checks California's 10% cap (Code of Civil Procedure §1582) and says "Stop", "Be careful" or "Nothing you told me breaks the rules". Never pay anyone to claim.
 
 ![Where money gets lost](https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/04-insights.png)
 
@@ -67,12 +67,12 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 - **Fresh data:** IRS list Dec 7, 2026; State rows new since Dec 2 hold $168,848.71 for 33 groups.
 - **Run again:** second computer, State's Dec 23 file: same 487 groups and $3,977,248.02 (https://github.com/Vedu-2011/owed/blob/gf/docs/gf/REPRODUCE-MINI.md).
 
-![A match with its proof](https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/05-proof.png)
+![Match with proof](https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/05-proof.png)
 
 ## Practical Impact & Relevance
-**Half the groups are owed $1,450 or less.** 52% of nonprofits surveyed had three months of cash or less (Nonprofit Finance Fund, 2025).
+Half the groups are owed $1,450 or less. 52% of nonprofits surveyed had three months of cash or less (Nonprofit Finance Fund, 2025).
 
-![A claim packet](https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/03-claim-packet.png)
+![Claim packet](https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/03-claim-packet.png)
 
 ## Presentation & Clarity
 A script fills most numbers.
@@ -81,7 +81,7 @@ A script fills most numbers.
 John V. Orth (UNC Law, emeritus; quoted with permission): the state "should handle their unclaimed property the same way it handles unclaimed property belonging to anyone." He did not review Owed; nothing here is an endorsement. I added a law note.
 
 ## The plain limit
-**A match can be wrong.** The reviewers saw only names, city and ZIP, which my rule also uses. Only the State decides who gets paid. "Up to $397,724.80 in fees" is a ceiling (every group pays 10%), not money anyone saved. **For learning and checking only. Not financial or legal advice.** California only. No native speaker has read the Spanish.
+**A match can be wrong.** The reviewers saw only names, city and ZIP, which my rule also uses. Only the State decides who gets paid. "Up to $397,724.80 in fees" is a ceiling (every group pays 10%). It isn't money anyone saved. **For learning and checking only. Not financial or legal advice.** California only. No native speaker has read the Spanish.
 
 **Similar work.** Owed is not the first. [ca-unclaimed-nonprofits](https://github.com/zaydmulani09/ca-unclaimed-nonprofits) reports $14.2 million: it counts matching names plus ZIP or city, and smaller payments. Owed needs name, city, and ZIP or street, so its total is smaller. [New York State](https://ag.ny.gov/press-release/2026/attorney-general-james-and-comptroller-dinapoli-encourage-charities-and) searched its list for charities.
 
@@ -115,16 +115,16 @@ Do not upload docs/gf/gallery/ (old raw screenshots) or docs/gf/writeup/ (those 
 |---|---|---|
 | 1 | docs/gf/gallery-cards/01-hook.png | California is holding $3,977,248.02 for 487 nonprofits (Confirmed matches only). $753,010.61 of it already has a claim started, says the State's file. Half of them are owed $1,450 or less. One group holds $1,551,911 (39%). Without it: $2,425,337 for 486 groups. Owed finds the money, checks finder offers and shows how to claim it for free. |
 | 2 | docs/gf/gallery-cards/02-how-it-works.png | How it works. The State's file (3,938,391 rows, 3,397,770 distinct properties, because one property can list several owners) is matched to the IRS list of 205,183 nonprofits. 61,369,488 name pairs are scored by plain code, and only matches with proof are called Confirmed. Then Owed shows the free way to claim. |
-| 3 | docs/gf/gallery-cards/03-before-after.png | Before and after. Owed was built Dec 5–12, 2026 for BUILD 4 ALL ($3,674,775.50 for 469 groups in the State file of Dec 2, 2026, 581 tests). For this competition I added the offer checker, the letter scanner and reply writer, the claim packet, the money check-up, the "where money gets lost" page, the "who is left behind" study, Oklahoma, fresh data ($3,977,248.02 for 487 groups in the State file of Dec 16, 2026) and more tests (1,327 in total now). |
-| 4 | docs/gf/gallery-cards/04-offer-checker.png | The offer checker. A finder asks for 25% of $1,314.20. California caps finder fees at 10%, so the most they may take is $131.42. Plain rules with sources, no AI. |
-| 5 | docs/gf/gallery-cards/05-extension.png | The Chrome extension. Owed shows up where treasurers already look: on a ProPublica Nonprofit Explorer page for a California group, a card says how much the State is holding, who holds it, the file date, and gives a "Make my claim kit" button. It also adds the 10% finder-fee warning to State Controller search results. Free, no sign-up, no network calls, no extra permissions; it runs on four sites only. Load unpacked (not in the Chrome Web Store yet). Picture: the real ProPublica page for one matched group. |
-| 6 | docs/gf/gallery-cards/06-reply-writer.png | The reply writer (on "Is this offer fair?"). After a bad offer, Owed writes a short, polite "no thank you" that cites the 10% cap and asks for the State property ID. You copy it and send it yourself. Fixed text, no AI, nothing leaves the browser. |
+| 3 | docs/gf/gallery-cards/03-before-after.png | I built Owed Dec 5–12, 2026 for BUILD 4 ALL ($3,674,775.50 for 469 groups in the State file of Dec 2, 2026, 581 tests). For this competition I added the offer checker, the letter scanner and reply writer, the claim packet, the money check-up, the "where money gets lost" page, the "who is left behind" study, Oklahoma, fresh data ($3,977,248.02 for 487 groups in the State file of Dec 16, 2026) and more tests (1,327 in total now). |
+| 4 | docs/gf/gallery-cards/04-offer-checker.png | The offer checker. A finder asks for 25% of $1,314.20. California caps finder fees at 10%, so the most they may take is $131.42. The checker uses plain rules with sources and no AI. |
+| 5 | docs/gf/gallery-cards/05-extension.png | The Chrome extension. Owed shows up where treasurers already look: on a ProPublica Nonprofit Explorer page for a California group, a card says how much the State is holding, who holds it, the file date, and gives a "Make my claim kit" button. It also adds the 10% finder-fee warning to State Controller search results. It's free with no sign-up, makes no network calls, needs no extra permissions and runs on four sites only. It isn't in the Chrome Web Store yet, so you load it unpacked. Picture: the real ProPublica page for one matched group. |
+| 6 | docs/gf/gallery-cards/06-reply-writer.png | The reply writer (on "Is this offer fair?"). After a bad offer, Owed writes a short, polite "no thank you" that cites the 10% cap and asks for the State property ID. You copy it and send it yourself. The text is fixed, there's no AI, and nothing leaves the browser. |
 | 7 | docs/gf/gallery-cards/07-claim-packet.png | The claim packet (/check/packet). One printable page for a group: each payment with its State ID and who sent it, the total ($1,314.20 for this church), the most a finder could take ($131.42), and the free steps on the State's site. |
 | 8 | docs/gf/gallery-cards/08-checkup.png | The money check-up (/checkup) for treasurers. Seven yes / no / not sure questions turn into a short to-do list, each tip with a number from the State's file and a source. English and Spanish, no AI, nothing stored. |
-| 9 | docs/gf/gallery-cards/09-phone.png | Phone first. Every page is built for a 375-pixel phone screen. Here is the offer checker on a phone: the verdict says the fee is over California's 10% limit and shows what you keep if you claim it yourself ($1,314.20). A treasurer can check an offer while the finder is still on the line. |
+| 9 | docs/gf/gallery-cards/09-phone.png | Every page is built for a 375-pixel phone screen. Here is the offer checker on a phone: the verdict says the fee is over California's 10% limit and shows what you keep if you claim it yourself ($1,314.20). A treasurer can check an offer while the finder is still on the line. |
 | 10 | docs/gf/gallery-cards/10-where-lost.png | Where the money gets lost. One single commission payment ($1,528,861.15, to one group) is 38.4% of Confirmed dollars. The most common kind is Accounts Payable: 149 payments, $540,099. One holder kind called "other" is 25.1%, and the top 10 holders have 62.5% (range 41.4% to 83.0%). |
-| 11 | docs/gf/gallery-cards/11-left-behind.png | Who is left behind. Of 205,183 California nonprofits, big ones (income of 50 million dollars or more) are far more likely to have Confirmed money (6.1%) than groups reporting no income (0.11%). Adjusted odds ratio 22 (range 13 to 37). Partly because the file only lists payments of about 500 dollars and up. Associations, not causes. |
-| 12 | docs/gf/gallery-cards/12-accuracy-recall.png | Accuracy and recall, honestly. Two AI reviewers (not a person) called 100 of 100 new matches right (95% range 96.3% to 100%). But the Confirmed list holds only about 17% of the real matches I can find in my first check (95% range 3.5% to 23.5%); a bigger second check (1,873 pairs) found about 20% (13% to 25%). So the headline is a floor. The 287 decided pairs with 0 wrong = 147 + 100 + 40 from three checks; the 3 of 150 not counted were "Can't tell", not wrong. |
+| 11 | docs/gf/gallery-cards/11-left-behind.png | Who is left behind. Of 205,183 California nonprofits, big ones (income of 50 million dollars or more) are far more likely to have Confirmed money (6.1%) than groups reporting no income (0.11%). Adjusted odds ratio 22 (range 13 to 37). Part of the reason is that the file only lists payments of about 500 dollars and up. These numbers show a link, but they don't show a cause. |
+| 12 | docs/gf/gallery-cards/12-accuracy-recall.png | How accurate it is, and how much it misses. Two AI reviewers (not a person) called 100 of 100 new matches right (95% range 96.3% to 100%). But the Confirmed list holds only about 17% of the real matches I can find in my first check (95% range 3.5% to 23.5%); a bigger second check (1,873 pairs) found about 20% (13% to 25%). So the headline is a floor. The 287 decided pairs with 0 wrong = 147 + 100 + 40 from three checks; the 3 of 150 not counted were "Can't tell", not wrong. |
 | 13 | docs/gf/gallery-cards/13-oklahoma.png | A second state (/ok). The same code ran on Oklahoma's file: $387,614.27 in Confirmed matches for 165 groups. A blind check found 99 right, 0 wrong and 1 unsure out of 100. Oklahoma's file has no claim status, so the page says "reported", and it is never added to the California number. |
 
 ## 9. Prize picks (submission form)

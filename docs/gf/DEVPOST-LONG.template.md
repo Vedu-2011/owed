@@ -2,7 +2,7 @@
 Owed
 
 ## Tagline (60 characters or less)
-{{tagline.money}} sits with the State. {{totals.confirmed.orgsWithCash}} nonprofits may not know it
+{{tagline.money}} is with the State, and {{totals.confirmed.orgsWithCash}} nonprofits may not know it
 
 ## About the project (paste between the lines)
 -----

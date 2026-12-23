@@ -177,7 +177,7 @@ export function cards(): Card[] {
     },
     {
       file: "03-before-after.png",
-      caption: `Before and after. Owed was built Dec 5–12, 2026 for BUILD 4 ALL (${then.cash} for ${then.groups} groups in the State file of ${then.fileDate}, ${then.tests} tests). For this competition I added the offer checker, the letter scanner and reply writer, the claim packet, the money check-up, the "where money gets lost" page, the "who is left behind" study, Oklahoma, fresh data (${total} for ${groups} groups in the State file of ${v.fileDate}) and more tests (${v.tests} in total now).`,
+      caption: `I built Owed Dec 5–12, 2026 for BUILD 4 ALL (${then.cash} for ${then.groups} groups in the State file of ${then.fileDate}, ${then.tests} tests). For this competition I added the offer checker, the letter scanner and reply writer, the claim packet, the money check-up, the "where money gets lost" page, the "who is left behind" study, Oklahoma, fresh data (${total} for ${groups} groups in the State file of ${v.fileDate}) and more tests (${v.tests} in total now).`,
       html: page(`${kick(3, "What is new for this competition")}
 <h1>Owed existed. What I built since Dec 17:</h1>
 <p style="margin-top:14px">Money compared State file to State file: ${esc(then.fileDate)} (BUILD 4 ALL) vs ${esc(v.fileDate)} (now).</p>
@@ -190,7 +190,7 @@ export function cards(): Card[] {
     },
     {
       file: "04-offer-checker.png",
-      caption: `The offer checker. A finder asks for ${feePct}% of ${v["example.cash"]}. California caps finder fees at 10%, so the most they may take is ${v["example.cap"]}. Plain rules with sources, no AI.`,
+      caption: `The offer checker. A finder asks for ${feePct}% of ${v["example.cash"]}. California caps finder fees at 10%, so the most they may take is ${v["example.cap"]}. The checker uses plain rules with sources and no AI.`,
       html: page(`${kick(4, "Is this offer fair?")}
 <h1>A finder wants ${feePct}% of ${esc(v["example.cash"])}.</h1>
 <div class="verdict">${esc(stop)}</div>
@@ -202,12 +202,12 @@ export function cards(): Card[] {
     },
     {
       file: "05-extension.png",
-      caption: `The Chrome extension. Owed shows up where treasurers already look: on a ProPublica Nonprofit Explorer page for a California group, a card says how much the State is holding, who holds it, the file date, and gives a "Make my claim kit" button. It also adds the 10% finder-fee warning to State Controller search results. Free, no sign-up, no network calls, no extra permissions; it runs on four sites only. Load unpacked (not in the Chrome Web Store yet). Picture: the real ProPublica page for one matched group.`,
+      caption: `The Chrome extension. Owed shows up where treasurers already look: on a ProPublica Nonprofit Explorer page for a California group, a card says how much the State is holding, who holds it, the file date, and gives a "Make my claim kit" button. It also adds the 10% finder-fee warning to State Controller search results. It's free with no sign-up, makes no network calls, needs no extra permissions and runs on four sites only. It isn't in the Chrome Web Store yet, so you load it unpacked. Picture: the real ProPublica page for one matched group.`,
       html: pictureCard(5, "Chrome extension", "Owed shows up on the page you are already reading.", "Open a California group on ProPublica and a card tells you if the State is holding money for it, who holds it, and how to claim it free. No sign-up, nothing sent anywhere. No extra permissions; it runs on four sites only.", "ext-card.png", "Owed for Chrome · a real ProPublica page", "fit"),
     },
     {
       file: "06-reply-writer.png",
-      caption: `The reply writer (on "Is this offer fair?"). After a bad offer, Owed writes a short, polite "no thank you" that cites the 10% cap and asks for the State property ID. You copy it and send it yourself. Fixed text, no AI, nothing leaves the browser.`,
+      caption: `The reply writer (on "Is this offer fair?"). After a bad offer, Owed writes a short, polite "no thank you" that cites the 10% cap and asks for the State property ID. You copy it and send it yourself. The text is fixed, there's no AI, and nothing leaves the browser.`,
       html: pictureCard(6, "Reply writer", "Say no politely, with the law in hand.", "After a bad offer, Owed writes a short note you can copy. It cites the 10% cap and asks for the State property ID. You send it yourself. Fixed text, no AI.", "reply.png", "Is this offer fair? · reply writer"),
     },
     {
@@ -222,7 +222,7 @@ export function cards(): Card[] {
     },
     {
       file: "09-phone.png",
-      caption: `Phone first. Every page is built for a 375-pixel phone screen. Here is the offer checker on a phone: the verdict says the fee is over California's 10% limit and shows what you keep if you claim it yourself (${v["example.cash"]}). A treasurer can check an offer while the finder is still on the line.`,
+      caption: `Every page is built for a 375-pixel phone screen. Here is the offer checker on a phone: the verdict says the fee is over California's 10% limit and shows what you keep if you claim it yourself (${v["example.cash"]}). A treasurer can check an offer while the finder is still on the line.`,
       html: pictureCard(9, "Made for a phone", "Check an offer while the finder is still on the line.", `Every page is built for a 375-pixel phone screen. The verdict shows the 10% limit and what you keep if you claim it yourself, for free.`, "phone-check.png", "375-pixel screen, real page · /check", "phone"),
     },
     {
@@ -239,7 +239,7 @@ export function cards(): Card[] {
     },
     {
       file: "11-left-behind.png",
-      caption: `Who is left behind. Of ${v["lb.orgs"]} California nonprofits, big ones (income of 50 million dollars or more) are far more likely to have Confirmed money (${v["lb.bigRate"]}) than groups reporting no income (${v["lb.zeroRate"]}). Adjusted odds ratio ${v["lb.bigOdds"]}. Partly because the file only lists payments of about 500 dollars and up. Associations, not causes.`,
+      caption: `Who is left behind. Of ${v["lb.orgs"]} California nonprofits, big ones (income of 50 million dollars or more) are far more likely to have Confirmed money (${v["lb.bigRate"]}) than groups reporting no income (${v["lb.zeroRate"]}). Adjusted odds ratio ${v["lb.bigOdds"]}. Part of the reason is that the file only lists payments of about 500 dollars and up. These numbers show a link, but they don't show a cause.`,
       html: page(`${kick(11, "Who is left behind")}
 <h1>The State only lists payments of about $500 and up, so small groups barely show.</h1>
 <div class="row">
@@ -251,7 +251,7 @@ export function cards(): Card[] {
     },
     {
       file: "12-accuracy-recall.png",
-      caption: `Accuracy and recall, honestly. Two AI reviewers (not a person) called ${v["acc.right"]} of ${v["acc.pairs"]} new matches right (95% range ${v["acc.low"]} to 100%). But the Confirmed list holds only about ${v["recall.pct"]} of the real matches I can find in my first check (95% range ${v["recall.lo"]} to ${v["recall.hi"]}); a bigger second check (${v["recall2.pairs"]} pairs) found about ${v["recall2.pct"]} (${v["recall2.lo"]} to ${v["recall2.hi"]}). So the headline is a floor. The ${blind.total} decided pairs with 0 wrong = ${blind.a} + ${blind.b} + ${blind.c} from three checks; the ${blind.unsure} of 150 not counted were "Can't tell", not wrong.`,
+      caption: `How accurate it is, and how much it misses. Two AI reviewers (not a person) called ${v["acc.right"]} of ${v["acc.pairs"]} new matches right (95% range ${v["acc.low"]} to 100%). But the Confirmed list holds only about ${v["recall.pct"]} of the real matches I can find in my first check (95% range ${v["recall.lo"]} to ${v["recall.hi"]}); a bigger second check (${v["recall2.pairs"]} pairs) found about ${v["recall2.pct"]} (${v["recall2.lo"]} to ${v["recall2.hi"]}). So the headline is a floor. The ${blind.total} decided pairs with 0 wrong = ${blind.a} + ${blind.b} + ${blind.c} from three checks; the ${blind.unsure} of 150 not counted were "Can't tell", not wrong.`,
       html: page(`${kick(12, "How sure am I?")}
 <h1 style="font-size:60px">The matches look right. The list misses a lot.</h1>
 <div class="row">
