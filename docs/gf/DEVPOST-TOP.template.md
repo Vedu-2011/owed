@@ -1,4 +1,6 @@
-**Owed won Best Education & Social Impact at BUILD 4 ALL (Dec 2026).** **Earlier projects by the same builder:** Second Look (IceHacks Best AI Hack) · Wattch (STEM2Connect Honorable Mention).
+**Aiming for: Best Practical Impact.**
+
+**Owed won Best Education & Social Impact at BUILD 4 ALL (Dec 2026).** Earlier: Second Look (IceHacks Best AI Hack), Wattch (STEM2Connect Honorable Mention).
 
 The treasurer of {{example.name}} in {{example.city}} can open Owed, search the group's name and see {{example.cash}} that the State holds for it, with the proof. Then check a finder's offer on that money, print the claim kit and file for free on the State's site. Owed does this for **{{totals.confirmed.orgsWithCash}} nonprofits: ${{totals.confirmed.cents}}**.
 
@@ -21,7 +23,7 @@ The treasurer of {{example.name}} in {{example.city}} can open Owed, search the 
 | Recall floor | Confirmed holds only about {{recall.pct}} of the real matches I can find (95% range {{recall.lo}} to {{recall.hi}}), so the total is a floor |
 | Second state, Oklahoma | {{ok.cash}} for {{ok.groups}} groups; {{ok.right}} of {{ok.pairs}} checked pairs right, {{ok.wrong}} wrong. "Reported", not "unclaimed" (its file has no claim status) |
 
-**Before this competition:** Owed already existed. I built it Dec 5–12, 2026 for BUILD 4 ALL: it matches the State's unclaimed-property file to the IRS nonprofit list, with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** an "Is this offer fair?" checker for finder fees, a claim packet, a page on where nonprofit money gets lost, fresh data, a new accuracy check, a research page, Oklahoma, Spanish pages. **AI:** Claude Code wrote the code; the matcher, money math and checker use no AI.
+**Before this competition:** I built Owed Dec 5–12, 2026 for BUILD 4 ALL: it matches the State's unclaimed-property file to the IRS nonprofit list, with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** an "Is this offer fair?" checker for finder fees, a letter scanner and reply writer, a claim packet, a money check-up, a Chrome extension, a page on where nonprofit money gets lost, fresh data, a new accuracy check, a research page, Oklahoma, Spanish pages. **AI:** Claude Code wrote the code; no AI in the money math.
 
 ### Judge's map
 - **Creativity & Innovation:** `/check`, `/research`.

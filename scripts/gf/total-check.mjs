@@ -56,6 +56,33 @@ export function checkPlace(name, text, f, forms) {
   return { name, pass: Boolean(money) && groups && stray.length === 0, why };
 }
 
+// Numbers as the recording script speaks them ("four hundred eighty-seven"). Whole numbers below one million.
+const ONES = ["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
+const TENS = ["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+export function spoken(n) {
+  if (n < 20) return ONES[n];
+  if (n < 100) return TENS[Math.floor(n / 10)] + (n % 10 ? `-${ONES[n % 10]}` : "");
+  if (n < 1000) return `${ONES[Math.floor(n / 100)]} hundred${n % 100 ? ` ${spoken(n % 100)}` : ""}`;
+  return `${spoken(Math.floor(n / 1000))} thousand${n % 1000 ? ` ${spoken(n % 1000)}` : ""}`;
+}
+
+// Limit: only the "almost N million dollars" phrase and the spoken group count are checked here; the other spoken
+// figures are checked one by one in scripts/video/script-check.mjs.
+// The spoken total must be true for today's figure: "almost N million dollars" only if the total is in [N-0.5M, N M).
+export function checkSpoken(name, text, index) {
+  const { dollars, orgsWithCash } = index.totals.confirmed;
+  const t = text.toLowerCase();
+  const groupWords = spoken(orgsWithCash);
+  const hasGroups = t.includes(groupWords);
+  const almost = [...t.matchAll(/almost (\w+) million dollars/g)].map((m) => ONES.indexOf(m[1]));
+  const moneyOk = almost.length > 0 && almost.every((m) => m > 0 && dollars < m * 1e6 && dollars >= (m - 0.5) * 1e6);
+  const why = [
+    moneyOk ? `says "almost ${ONES[almost[0]]} million dollars" (true for ${dollars})` : `no true "almost N million dollars" for ${dollars}`,
+    hasGroups ? `has "${groupWords}"` : `missing "${groupWords}"`,
+  ].join("; ");
+  return { name, pass: moneyOk && hasGroups, why };
+}
+
 function section(md, startRe, endRe) {
   const start = md.search(startRe);
   if (start < 0) return null;
@@ -100,8 +127,13 @@ async function main() {
   const opener = about?.split(/\n\s*\n/).find((p) => p.includes("$") && /\d/.test(p) && !p.startsWith("**Owed won")) ?? null;
   results.push(checkPlace("DEVPOST.md opener", opener, f, ["exact", "whole"]));
 
-  results.push(checkPlace("VOICEOVER.txt (video)", read("docs/gf/VOICEOVER.txt"), f, ["exact", "whole"]));
-  results.push(checkPlace("SCRIPT.md (video)", read("docs/gf/SCRIPT.md"), f, ["exact", "whole"]));
+  // The video voice is Vedhanth's own recording (Dec 22): numbers are spoken as words, and the exact total is on screen
+  // in the big opener caption (docs/gf/video.ts bigCaption), so the video is checked in both forms.
+  results.push(checkSpoken("VOICEOVER.txt (video, spoken)", read("docs/gf/VOICEOVER.txt"), index));
+  results.push(checkSpoken("SCRIPT.md (video, spoken)", read("docs/gf/SCRIPT.md"), index));
+  const { bigCaption } = await import("../../docs/gf/video.ts");
+  const big = bigCaption();
+  results.push(checkPlace("video big opener caption (video.ts)", `${big.big} ${big.small}`, f, ["exact"]));
 
   for (const r of results) console.log(`${r.pass ? "PASS" : "FAIL"}  ${r.name}: ${r.why}`);
   const failed = results.filter((r) => !r.pass).length;
