@@ -12,57 +12,59 @@
 
 | # | Fix | Why a judge would care | Who | Time (guess) | Question |
 |---|---|---|---|---|---|
-| 1 | Say "Example offer, made up" on screen in the video while the voice says "a finder just offered". The church is real and the offer is not. | It looks like an invented event about a real church. | Video lane. Re-recording the line is Vedhanth's choice. | 15 min + render | Q13 |
-| 2 | Put the plain-name-search comparison in the write-up: "A plain name search finds 375 of the 487 groups. Owed finds 112 more." Then delete the old `TODO(baseline)` note in DEVPOST.template.md, which says the results don't exist. They do. | "Why not just search by name?" is the first technical question, and the write-up doesn't answer it. | Write-up lane | 20 min | Q6 |
-| 3 | Hand-check 50 random Confirmed pairs (names, city, ZIP: same / different / can't tell). Publish the result, good or bad. | Every accuracy label today is from AI. | **Vedhanth** labels; a builder draws the 50 and adds up | 30 min | Q3 |
-| 4 | In the write-up, change "for small nonprofits" to "for nonprofits, many owed small amounts". | The list includes a big hospital, Kaiser and USC. | Write-up lane | 5 min | Q2 |
-| 5 | Lead with the bigger recall check: "about 1 in 5 (13% to 25%)". Put the first check (about 17%) second. | Two numbers in a row look unsure. The bigger check is the better one. | Write-up lane | 10 min | Q4 |
-| 6 | Add to the Oklahoma row: "one hospital holds 70% of it". | California's big payment is disclosed there and Oklahoma's isn't. | Write-up lane | 5 min | Q17 |
-| 7 | Change "Half of the groups are owed less than $1,450" to "$1,450 or less". | 243 of 487 are under $1,450. That is just short of half. | Write-up lane | 2 min | Q1 |
-| 8 | Ask one real treasurer to try Owed for 5 minutes and write down what confused them. | Nobody outside the project is shown using it. | **Vedhanth** | 15 min | Q10 |
-| 9 | Ask a fluent Spanish speaker to read the home, check and claim pages. | No native speaker has read them. | **Vedhanth** | 20 min of their time | Q22 |
+| 1 | Name Codex in the AI disclosure. The Devpost text never mentions it, and DISCLOSURE.md says "For this event I used Claude Code only". Codex wrote some of the code in BUILD 4 ALL and reviewed code for this event (`docs/gf/CODEX-EXT-REVIEW.md`, commit 0031cad). | The rules ask for AI help to be disclosed, and the repo is public, so a judge can see it. | Write-up lane | 10 min | Q23 |
+| 2 | Upload video **v5**, not v4. Only v5 says "the 25% offer is made up" on screen. The final pack still names `owed-gf-v4.mp4` (fix the name in `scripts/gf/final-pack.mjs`, then rebuild it). Also check the label is up when the voice says "a finder just offered". | The church is real and the offer isn't. Without the label it looks like an invented event. | Write-up lane, then **Vedhanth** uploads | 10 min | Q13 |
+| 3 | Put the name-search comparison in the write-up: "An exact legal-name search finds 375 of the 487 groups. Owed finds 112 more." Then delete the old `TODO(baseline)` note in DEVPOST.template.md. It says the results don't exist, and they do. | "Why not just search by name?" is the first technical question, and the write-up doesn't answer it. | Write-up lane | 20 min | Q6 |
+| 4 | Hand-check 50 random Confirmed pairs (names, city, ZIP: same / different / can't tell). Publish the result, good or bad. | Every accuracy label today is from AI. | **Vedhanth** labels; a builder draws the 50 and adds up | 30 min | Q3 |
+| 5 | In the write-up, change "it finds small nonprofits' money" to "it finds nonprofits' money, often small amounts". | The list includes a big hospital, Kaiser and USC. | Write-up lane | 5 min | Q2 |
+| 6 | Lead with the bigger recall check: "about 1 in 5 (13% to 25%)". Put the first check (about 17%) second. | Two numbers in a row look unsure. The bigger check is the better one. | Write-up lane | 10 min | Q4 |
+| 7 | Add to the Oklahoma row: "one hospital holds 70% of it". | California's big payment is disclosed there and Oklahoma's isn't. | Write-up lane | 5 min | Q17 |
+| 8 | Change "Half of the groups are owed less than $1,450" to "$1,450 or less". | 243 of 487 are under $1,450. That is just short of half. | Write-up lane | 2 min | Q1 |
+| 9 | Ask one real treasurer to try Owed for 5 minutes and write down what confused them. | Nobody outside the project is shown using it. | **Vedhanth** | 15 min | Q10 |
+| 10 | Ask a fluent Spanish speaker to read the home, check and claim pages. | No native speaker has read them. | **Vedhanth** | 20 min of their time | Q22 |
+| 11 | In `analysis/REPORT.md`, "The people check removed 26 organizations" should be explained or fixed. `public-data/live/pipeline.json` says 21 groups were held back. My reading: 26 also counts groups left out because they have no cash amount. | Two different numbers for the same check. | Numbers lane | 10 min | Q19 |
 
-Write-up fixes go in `docs/gf/DEVPOST-TOP.template.md` and `docs/gf/DEVPOST.template.md`, then `node docs/gf/fill.ts`. Never edit the filled files by hand.
+Write-up fixes go in `docs/gf/DEVPOST-TOP.template.md` and `docs/gf/DEVPOST.template.md`, then `node docs/gf/fill.ts`, then `node scripts/gf/final-pack.mjs --check-links` (it builds the pack that gets pasted). Never edit the filled files by hand.
 
 ---
 
 ## The number and the accuracy
 
 ### 1. Is the $3.98 million real, or is it one big payment?
-**FIX-BEFORE-FREEZE** (fix 7)
+**FIX-BEFORE-FREEZE** (fix 8)
 
-It is what the State's own file lists, but it is top-heavy. One hospital has $1,551,911.13 of the $3,977,248.02, about 39%. Without it, it's $2,425,336.89 for 486 groups. The middle group is owed $1,450, so I think that says more about a normal nonprofit than the total does.
+It is what the State's own file lists, but it is top-heavy. One hospital has $1,551,911.13 of the $3,977,248.02, about 39%. Without it, it's $2,425,336.89 for 486 groups. The middle group is owed $1,450, so I think that says more about a typical group on my list than the total does.
 
 Source: `public-data/live/download/groups.csv` (El Camino Hospital; median) · `public-data/live/insights.json` (totals).
 
 ### 2. You say "small nonprofits". Isn't your list full of big ones?
-**FIX-BEFORE-FREEZE** (fix 4)
+**FIX-BEFORE-FREEZE** (fix 5)
 
-Some are big. The list has a large hospital, Kaiser and USC, and I kept them because the rule is the same for everyone. Big groups also show up more: 6.1% of groups with $50 million or more in income have Confirmed money, against 0.11% of groups with no income on their latest return. But most amounts are small, with 297 of the 487 groups owed under $2,000.
+Some are big. The list has a large hospital, Kaiser and USC, and the matching rule is the same for every group. Big groups also show up more: 6.1% of groups with $50 million or more in income have Confirmed money, against 0.11% of groups with no income on their latest return. But most amounts are small, with 297 of the 487 groups owed under $2,000.
 
 Source: `public-data/live/download/groups.csv` · `analysis/REPORT.md` and `public-data/live/research/left-behind.json` (6.1%, 0.11%) · `docs/gf/PAPER.md` section 5 (297 of 487).
 
 ### 3. AI wrote the code and AI checked the matches. Why should I trust your accuracy?
-**FIX-BEFORE-FREEZE** (fix 3)
+**FIX-BEFORE-FREEZE** (fix 4)
 
-That's the weakest part of my checking. Two AI reviewers, who saw only the names, city and ZIP, found 0 wrong in the 287 Confirmed pairs they could decide, and couldn't tell on 3 more. But they are the same kind of AI, so they can make the same mistake together, and no person has checked the labels. You can check any match yourself, because each group page shows the State's row next to the IRS record.
+That's the weakest part of my checking. Two AI reviewers, who saw only the names, city and ZIP, found 0 wrong in the 287 Confirmed pairs they could decide, and couldn't tell on 3 more. But they are the same kind of AI, so they can make the same mistake together, and no person has checked the labels. You can check for yourself: each group page puts the State's record for its top match next to the IRS record.
 
-Source: `docs/VALIDATION.md` sections 1 and 2 (147 + 100 + 40 = 287; 3 can't tell). *If fix 3 gets done, add the result here, whatever it is.*
+Source: `docs/VALIDATION.md` sections 1 and 2 (147 + 100 + 40 = 287; 3 can't tell). *If fix 4 gets done, add the result here, whatever it is.*
 
 ### 4. You find only 1 in 5 real matches. Isn't that bad?
-**FIX-BEFORE-FREEZE** (fix 5)
+**FIX-BEFORE-FREEZE** (fix 6)
 
 It is low, and I picked that trade on purpose. In my bigger check, Confirmed held 20.2% of the real matches I could find (95% range 13.0% to 25.4%). Telling a church it has money that belongs to someone else is worse than saying "can't tell". So the total is a floor, and "no result" on Owed never means nothing is owed.
 
 Source: `analysis/recall-v2/REPORT.md` (1,873 pairs in the counted groups, two blind AI reviewers). The first, smaller check found 16.8% (3.5% to 23.5%): `docs/VALIDATION.md` section 3. Both count matches, not dollars.
 
 ### 5. Could you find more without getting more wrong?
-Probably. I tested a looser rule (same name and city, but a different ZIP), and the AI reviewers called 50 of 50 sampled pairs right. It would add 91 properties worth $934,459.25. I didn't add it to the total, because one unchecked property is about a third of that money and I want a person to check it first.
+Probably. I tested a looser rule (nearly the same name and the same city, but a different ZIP), and the AI reviewers called 50 of 50 sampled pairs right. It would add 91 properties worth $934,459.25. I didn't add it to the total, because one unchecked property is about a third of that money and I want a person to check it first.
 
 Source: `analysis/recall-variant/REPORT.md` (rule V1; 50 of 50 has a 95% range of 92.9% to 100%).
 
 ### 6. Why not just search the names? What does your matcher add?
-**FIX-BEFORE-FREEZE** (fix 2)
+**FIX-BEFORE-FREEZE** (fix 3)
 
 I tested that: an exact search on each group's legal name finds 375 of my 487 groups and 84.0% of the dollars. Owed finds the other 112 groups, worth $418,599.31, mostly where one side has "Inc" or "The" and the other doesn't. The plain search also returns 2,330 more properties that Owed did not confirm, and for 284 of those it picked the wrong group or several groups share the name. Most of the rest are unchecked, and some are probably real.
 
@@ -74,19 +76,19 @@ My first test got only 11 of 13 Confirmed pairs right. Money that belonged to a 
 Source: `docs/VALIDATION.md` section 2 (checks 2 and 3) · `docs/DATA-NOTES.md` (the campus-name bug) · `docs/gf/PAPER.md` section 4.
 
 ### 8. Can someone else get the same answer?
-The code, the rules and the results are public. I ran it again on a second computer with the State's Dec 23 file and got the same 782 properties, 487 groups and $3,977,248.02. It wasn't a perfect rerun, because the State had already replaced the Dec 16 file. That's why I call it "same totals on a newer file".
+The code, the rules and the results are public. I had an AI agent run it again on a second computer with the State's Dec 23 file, and it got the same 782 properties, 487 groups and $3,977,248.02. It wasn't a perfect rerun, because the State had already replaced the Dec 16 file. That's why I call it "same totals on a newer file".
 
 Source: `docs/gf/REPRODUCE-MINI.md` · code: https://github.com/Vedu-2011/owed.
 
 ## Why it matters
 
 ### 9. Why only nonprofits? Doesn't the law treat everyone the same?
-It does, as far as I know. A law professor, John V. Orth of the University of North Carolina, told me the State "should handle their unclaimed property the same way it handles unclaimed property belonging to anyone." Nonprofits were my choice of who to help. They also have a public IRS list with names and addresses, which makes a careful match possible.
+I'm not saying the law treats them differently. John V. Orth, an emeritus law professor at the University of North Carolina, told me the State "should handle their unclaimed property the same way it handles unclaimed property belonging to anyone." Nonprofits were my choice of who to help. They also have a public IRS list with names and addresses, which makes a careful match possible.
 
-Source: `docs/gf/FEEDBACK.md` (email of Dec 22, 2026; he said I may quote him). **He did not review or endorse Owed. Never suggest he did.**
+Source: `docs/gf/FEEDBACK.md` (email of Dec 22, 2026; quoting is allowed). **This is one professor's general view, not a check of California law or of Owed. Never call it an endorsement.**
 
 ### 10. Has anyone actually gotten money back because of Owed?
-**FIX-BEFORE-FREEZE** (fix 8: this can show a real user, not money back)
+**FIX-BEFORE-FREEZE** (fix 9: this can show a real user, not money back)
 
 Not that I know of. Owed is new, and the State can take up to 180 days to decide a claim. I can show the matches, the proof and the claim steps, but I can't claim a result I don't have. The next real test is watching treasurers use it.
 
@@ -105,7 +107,7 @@ Source: `lib/check/rules.ts` (the fee math) · `lib/check/sources.ts` (the law b
 ## Finders and the law
 
 ### 13. Did a finder really offer that church 25%?
-**FIX-BEFORE-FREEZE** (fix 1)
+**FIX-BEFORE-FREEZE** (fix 2)
 
 No. The church and its $1,314.20 are real, from the State's file. The 25% offer is an example I made up to show the checker. California's cap on that amount is $131.42, so a 25% fee of $328.55 would be $197.13 too much.
 
@@ -127,7 +129,7 @@ No, it's for learning and checking only, and Owed never files a claim or takes m
 Source: `docs/VALIDATION.md` section 2 ("how to read it") · `docs/CLAIM.md` (Code of Civil Procedure §1540: who may file).
 
 ### 17. Does this work outside California?
-**FIX-BEFORE-FREEZE** (fix 6)
+**FIX-BEFORE-FREEZE** (fix 7)
 
 I tried one more state, Oklahoma, and found $387,614.27 for 165 groups, with one hospital holding 70% of it. AI reviewers called 99 of 100 pairs right and couldn't tell on 1. Oklahoma's file doesn't say if money was already claimed, so I call it "reported" and never add it to California's total. Each new state needs its own file, its own rules and its own check.
 
@@ -146,9 +148,9 @@ I built Owed to leave them out. Rows that look like a person's name are dropped 
 Source: `docs/SECURITY.md` (people check) · `docs/gf/PAPER.md` section 2 (21 groups).
 
 ### 20. What happens to the letter I paste into the checker?
-It's read in your own browser by plain rules. It isn't sent or saved, and no AI reads it. The one thing Owed stores is a count when someone presses "this isn't us", with a scrambled daily code so one visitor can't press it over and over. No outside security expert has reviewed the site.
+The letter is read in your own browser by plain rules. It isn't sent or saved, and no AI reads it. If you then press the button to check the offer, only the amount, the fee, the warning signs and the group's ID go to the site, in the page address. No outside security expert has reviewed Owed.
 
-Source: `components/check/LetterScanner.tsx` and `lib/check/letter.ts` · `docs/SECURITY.md` (`/api/not-us`).
+Source: `components/check/LetterScanner.tsx` and `lib/check/letter.ts` · `docs/SECURITY.md`.
 
 ## The build
 
@@ -158,16 +160,18 @@ The matcher, search, group pages, claim steps and map are from BUILD 4 ALL (Dec 
 Source: `docs/gf/DISCLOSURE.md` · https://devpost.com/software/owed-j7934s.
 
 ### 22. Has a Spanish speaker checked the Spanish pages?
-**FIX-BEFORE-FREEZE** (fix 9)
+**FIX-BEFORE-FREEZE** (fix 10)
 
-No native speaker has read them yet, and the write-up says so. I included them because a treasurer who reads Spanish should be able to use the checker and the claim steps too. If you see something wrong, tell me and I'll fix it.
+No native speaker has read them yet, and the write-up says so. They cover the checker and the claim steps too, so a mistake there would matter. If you see something wrong, tell me and I'll fix it.
 
 Source: `docs/gf/DEVPOST-LONG.md` (limits). *If someone reads them, change this answer.*
 
 ### 23. AI wrote the code. So what did you do?
-Claude Code wrote the code for this event, and Codex also wrote some during BUILD 4 ALL. The idea, the matching rules, what to show, what to hold back and the safety wording were my decisions. There is no AI in the matcher, the money math or the offer checker, so the same input gives the same answer. The voice in the video is mine.
+**FIX-BEFORE-FREEZE** (fix 1)
 
-Source: `docs/gf/DISCLOSURE.md` ("AI help", "What I made myself"). *Before judging, practice explaining one match out loud with no notes: same name, same city, same ZIP or street, nothing that disagrees, and one clear best group.*
+Claude Code wrote the code for this event, Codex reviewed some of it, and Codex also wrote some during BUILD 4 ALL. The idea, the matching rules, what to show, what to hold back and the safety wording were my decisions. There is no AI in the matcher, the money math or the offer checker, so the same input gives the same answer. The voice in the video is mine.
+
+Source: `docs/gf/DISCLOSURE.md` ("AI help", "What I made myself") · `docs/gf/CODEX-EXT-REVIEW.md`. *Before judging, practice explaining one match out loud with no notes: same name, same city, same ZIP or street, nothing that disagrees, and one clear best group.*
 
 ## What's next
 
@@ -183,11 +187,15 @@ Source: `docs/SOURCES.md` (FingerLakes1, Nov 23, 2026) · `docs/DATA-NOTES.md` (
 
 ---
 
-## Not first, if someone asks
-Say it before they do. Another public project matched California's file to nonprofits on Nov 16, 2026 (https://github.com/zaydmulani09/ca-unclaimed-nonprofits). It has data and a write-up but no app. CBS News also reported on charities in this file in 2026. Never say Owed is the first. Source: `docs/SOURCES.md`.
+## Two more that may come up
+
+**Why did you build this?** In November 2026 I read that California is holding more than $15 billion in unclaimed property, some of it for food banks and churches. I wondered if one person with a laptop could check it for every nonprofit in the state. So I built Owed. Source: the "Why I built it" line in `docs/gf/DEVPOST-TOP.template.md` · `docs/SOURCES.md` (the State's $15 billion, Patch, Mar 2026).
+
+**Are you the first to do this?** No. Another public project matched California's file to nonprofits on Nov 16, 2026 (https://github.com/zaydmulani09/ca-unclaimed-nonprofits). It has data and a write-up but no app. CBS News also reported on charities in this file in 2026. Source: `docs/SOURCES.md`.
 
 ## Never say
 - "Nonprofits lost $3.98 million" or "never claimed it". The State still holds it, and $753,010.61 (135 properties) already has a claim started (`public-data/live/download/confirmed.csv`, status "pending").
 - "100% accurate". Say "0 wrong in 287 decided pairs, checked by AI reviewers".
 - "Saved" or "recovered" any amount.
+- That Owed is the first to do this.
 - That Professor Orth, or any expert, reviewed or supports Owed.
