@@ -113,7 +113,8 @@ export function buildValues(): Record<string, string> {
   }
   const old = bench.previous;
   const fresh = bench.fresh.confirmed;
-  const okTopOrg = okIdx.orgs.reduce((a: any, b: any) => (b.totalConfirmed > a.totalConfirmed ? b : a));
+  type OkOrg = { name: string; totalConfirmed: number };
+  const okTopOrg = (okIdx.orgs as OkOrg[]).reduce((a, b) => (b.totalConfirmed > a.totalConfirmed ? b : a));
   if (!/hospital/i.test(okTopOrg.name)) throw new Error("Oklahoma's top group is no longer a hospital; reword the Oklahoma row.");
   return {
     aiHelp: aiHelp(),
