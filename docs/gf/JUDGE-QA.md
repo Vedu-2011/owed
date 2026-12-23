@@ -6,19 +6,19 @@
 - For a Devpost comment or an email: copy the answer, change any word that doesn't sound like you, send. The "Source" line is for you, or for a judge who asks "where is that from?".
 - All California numbers are from the State's file dated Dec 16, 2026 and the IRS file dated Dec 7, 2026. If the data is refreshed, check them again.
 - If a question isn't here and you don't know: "I don't know. Here is how I would check." is a good answer.
-- **FIX-BEFORE-FREEZE** means the honest answer shows a weak spot that can still be fixed before Thu Dec 24, 8 PM PT.
+- **FIX-BEFORE-FREEZE** means the honest answer shows a weak spot that can still be fixed before Thu Dec 24, 8 PM PT. **STILL OPEN** means the fix is made and only Vedhanth's step is left.
 
 ## Fix before the freeze (ranked)
 
 | # | Fix | Why a judge would care | Who | Time (guess) | Question |
 |---|---|---|---|---|---|
-| 1 | **DONE Dec 23.** Name Codex in the AI disclosure. The Devpost text never mentions it, and DISCLOSURE.md says "For this event I used Claude Code only". Codex wrote some of the code in BUILD 4 ALL and reviewed code for this event (`docs/gf/CODEX-EXT-REVIEW.md`, commit 0031cad). | The rules ask for AI help to be disclosed, and the repo is public, so a judge can see it. | Write-up lane | 10 min | Q23 |
-| 2 | Upload video **v5**, not v4. Only v5 says "the 25% offer is made up" on screen. The final pack still names `owed-gf-v4.mp4` (fix the name in `scripts/gf/final-pack.mjs`, then rebuild it). Also check the label is up when the voice says "a finder just offered". | The church is real and the offer isn't. Without the label it looks like an invented event. | Write-up lane, then **Vedhanth** uploads | 10 min | Q13 |
+| 1 | **DONE Dec 23.** Name Codex in the AI disclosure. Claude Code wrote the app code for this event. Codex wrote some of the Chrome extension's tests (`tests/extension/`, brought in by commit 799edd7) and reviewed code and claims (`docs/gf/CODEX-EXT-REVIEW.md`, fixes in 0031cad). In BUILD 4 ALL it also wrote part of the matcher and data code. DISCLOSURE.md, the About text and the AI box now carry one sentence that `docs/gf/fill.ts` copies. | The rules ask for AI help to be disclosed, and the repo is public, so a judge can see it. | Write-up lane | 10 min | Q23 |
+| 2 | **Name DONE Dec 23; upload open.** Upload video **v5** (`owed-gf-v5.mp4`, 2:17). It says "the 25% offer is made up" on screen. The final pack names v5. | The church is real and the offer isn't. Without the label it looks like an invented event. | **Vedhanth** uploads | 10 min | Q13 |
 | 3 | **DONE Dec 23.** Put the name-search comparison in the write-up: "An exact legal-name search finds 375 of the 487 groups. Owed finds 112 more." Then delete the old `TODO(baseline)` note in DEVPOST.template.md. It says the results don't exist, and they do. | "Why not just search by name?" is the first technical question, and the write-up doesn't answer it. | Write-up lane | 20 min | Q6 |
 | 4 | Hand-check 50 random Confirmed pairs (names, city, ZIP: same / different / can't tell). Publish the result, good or bad. | Every accuracy label today is from AI. | **Vedhanth** labels; a builder draws the 50 and adds up | 30 min | Q3 |
-| 5 | In the write-up, change "it finds small nonprofits' money" to "it finds nonprofits' money, often small amounts". | The list includes a big hospital, Kaiser and USC. | Write-up lane | 5 min | Q2 |
-| 6 | Lead with the bigger recall check: "about 1 in 5 (13% to 25%)". Put the first check (about 17%) second. | Two numbers in a row look unsure. The bigger check is the better one. | Write-up lane | 10 min | Q4 |
-| 7 | Add to the Oklahoma row: "one hospital holds 70% of it". | California's big payment is disclosed there and Oklahoma's isn't. | Write-up lane | 5 min | Q17 |
+| 5 | **DONE Dec 23.** In the write-up, change "it finds small nonprofits' money" to "it finds nonprofits' money, often small amounts". | The list includes a big hospital, Kaiser and USC. | Write-up lane | 5 min | Q2 |
+| 6 | **DONE Dec 23.** Lead with the bigger recall check: "about 1 in 5 (13% to 25%)". Put the first check (about 17%) second. | Two numbers in a row look unsure. The bigger check is the better one. | Write-up lane | 10 min | Q4 |
+| 7 | **DONE Dec 23.** Add to the Oklahoma row: "one hospital holds 70% of it". | California's big payment was disclosed there and Oklahoma's wasn't. | Write-up lane | 5 min | Q17 |
 | 8 | **DONE Dec 23.** Change "Half of the groups are owed less than $1,450" to "$1,450 or less". | 243 of 487 are under $1,450. That is just short of half. | Write-up lane | 2 min | Q1 |
 | 9 | Ask one real treasurer to try Owed for 5 minutes and write down what confused them. | Nobody outside the project is shown using it. | **Vedhanth** | 15 min | Q10 |
 | 10 | Ask a fluent Spanish speaker to read the home, check and claim pages. | No native speaker has read them. | **Vedhanth** | 20 min of their time | Q22 |
@@ -31,15 +31,11 @@ Write-up fixes go in `docs/gf/DEVPOST-TOP.template.md` and `docs/gf/DEVPOST.temp
 ## The number and the accuracy
 
 ### 1. Is the $3.98 million real, or is it one big payment?
-**FIX-BEFORE-FREEZE** (fix 8)
-
 It is what the State's own file lists, but it is top-heavy. One hospital has $1,551,911.13 of the $3,977,248.02, about 39%. Without it, it's $2,425,336.89 for 486 groups. The middle group is owed $1,450, so I think that says more about a typical group on my list than the total does.
 
 Source: `public-data/live/download/groups.csv` (El Camino Hospital; median) · `public-data/live/insights.json` (totals).
 
 ### 2. You say "small nonprofits". Isn't your list full of big ones?
-**FIX-BEFORE-FREEZE** (fix 5)
-
 Some are big. The list has a large hospital, Kaiser and USC, and the matching rule is the same for every group. Big groups also show up more: 6.1% of groups with $50 million or more in income have Confirmed money, against 0.11% of groups with no income on their latest return. But most amounts are small, with 297 of the 487 groups owed under $2,000.
 
 Source: `public-data/live/download/groups.csv` · `analysis/REPORT.md` and `public-data/live/research/left-behind.json` (6.1%, 0.11%) · `docs/gf/PAPER.md` section 5 (297 of 487).
@@ -52,8 +48,6 @@ That's the weakest part of my checking. Two AI reviewers, who saw only the names
 Source: `docs/VALIDATION.md` sections 1 and 2 (147 + 100 + 40 = 287; 3 can't tell). *If fix 4 gets done, add the result here, whatever it is.*
 
 ### 4. You find only 1 in 5 real matches. Isn't that bad?
-**FIX-BEFORE-FREEZE** (fix 6)
-
 It is low, and I picked that trade on purpose. In my bigger check, Confirmed held 20.2% of the real matches I could find (95% range 13.0% to 25.4%). Telling a church it has money that belongs to someone else is worse than saying "can't tell". So the total is a floor, and "no result" on Owed never means nothing is owed.
 
 Source: `analysis/recall-v2/REPORT.md` (1,873 pairs in the counted groups, two blind AI reviewers). The first, smaller check found 16.8% (3.5% to 23.5%): `docs/VALIDATION.md` section 3. Both count matches, not dollars.
@@ -64,8 +58,6 @@ Probably. I tested a looser rule (nearly the same name and the same city, but a 
 Source: `analysis/recall-variant/REPORT.md` (rule V1; 50 of 50 has a 95% range of 92.9% to 100%).
 
 ### 6. Why not just search the names? What does your matcher add?
-**FIX-BEFORE-FREEZE** (fix 3)
-
 I tested that: an exact search on each group's legal name finds 375 of my 487 groups and 84.0% of the dollars. Owed finds the other 112 groups, worth $418,599.31, mostly where one side has "Inc" or "The" and the other doesn't. The plain search also returns 2,330 more properties that Owed did not confirm, and for 284 of those it picked the wrong group or several groups share the name. Most of the rest are unchecked, and some are probably real.
 
 Source: `analysis/baseline/REPORT.md` (short answer, sections 1 and 2) · `analysis/baseline/results.json`.
@@ -107,7 +99,7 @@ Source: `lib/check/rules.ts` (the fee math) · `lib/check/sources.ts` (the law b
 ## Finders and the law
 
 ### 13. Did a finder really offer that church 25%?
-**FIX-BEFORE-FREEZE** (fix 2)
+**STILL OPEN** (fix 2: Vedhanth uploads v5)
 
 No. The church and its $1,314.20 are real, from the State's file. The 25% offer is an example I made up to show the checker. California's cap on that amount is $131.42, so a 25% fee of $328.55 would be $197.13 too much.
 
@@ -129,8 +121,6 @@ No, it's for learning and checking only, and Owed never files a claim or takes m
 Source: `docs/VALIDATION.md` section 2 ("how to read it") · `docs/CLAIM.md` (Code of Civil Procedure §1540: who may file).
 
 ### 17. Does this work outside California?
-**FIX-BEFORE-FREEZE** (fix 7)
-
 I tried one more state, Oklahoma, and found $387,614.27 for 165 groups, with one hospital holding 70% of it. AI reviewers called 99 of 100 pairs right and couldn't tell on 1. Oklahoma's file doesn't say if money was already claimed, so I call it "reported" and never add it to California's total. Each new state needs its own file, its own rules and its own check.
 
 Source: `public-data/live/ok/insights.json` and `public-data/live/ok/orgs/` (Newman Memorial Hospital, $271,794.46) · `docs/VALIDATION.md` section 2. I haven't verified Oklahoma's finder-fee rule, so I don't state one.
@@ -167,9 +157,7 @@ No native speaker has read them yet, and the write-up says so. They cover the ch
 Source: `docs/gf/DEVPOST-LONG.md` (limits). *If someone reads them, change this answer.*
 
 ### 23. AI wrote the code. So what did you do?
-**FIX-BEFORE-FREEZE** (fix 1)
-
-Claude Code wrote the code for this event, Codex reviewed some of it, and Codex also wrote some during BUILD 4 ALL. The idea, the matching rules, what to show, what to hold back and the safety wording were my decisions. There is no AI in the matcher, the money math or the offer checker, so the same input gives the same answer. The voice in the video is mine.
+Claude Code wrote the app code for this event from my plans. Codex wrote some of the Chrome extension's tests and reviewed code and claims; earlier, in BUILD 4 ALL, it wrote part of the matcher and data code. Claude chat helped me plan and draft text. The idea, the matching rules, what to show, what to hold back and the safety wording were my decisions. There is no AI in the matcher, the money math or the offer checker, so the same input gives the same answer. The voice in the video is mine.
 
 Source: `docs/gf/DISCLOSURE.md` ("AI help", "What I made myself") · `docs/gf/CODEX-EXT-REVIEW.md`. *Before judging, practice explaining one match out loud with no notes: same name, same city, same ZIP or street, nothing that disagrees, and one clear best group.*
 

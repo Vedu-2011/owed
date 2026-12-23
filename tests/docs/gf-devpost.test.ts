@@ -3,7 +3,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { buildDevpost, buildDevpostLong, buildPaste, buildValues, range95 } from "../../docs/gf/fill";
+import { aiHelp, buildDevpost, buildDevpostLong, buildPaste, buildValues, range95 } from "../../docs/gf/fill";
 
 const ROOT = process.cwd();
 const read = (p: string) => readFileSync(path.join(ROOT, p), "utf8");
@@ -48,7 +48,7 @@ describe("docs/gf/DEVPOST.md", () => {
       expect(row("Accuracy")).toContain(`95% range ${range95(100, 100).low} to 100%`);
       expect(row("Accuracy")).toContain(`287 decided pairs (${range95(287, 287).low} to 100%)`);
       expect(row("Second state, Oklahoma")).toContain(`99 of 100 pairs right, 0 wrong, 1 unsure (95% range ${range95(99, 100).low} to ${range95(99, 100).high})`);
-      expect(row("Floor")).toMatch(/303 counted pairs, 95% range 3\.5% to 23\.5%.*1,873 pairs.*20\.2% \(13\.0% to 25\.4%\)/);
+      expect(row("Floor")).toMatch(/about 20\.2% of .*1,873 pairs, AI reviewers, 95% range 13\.0% to 25\.4%.*17% \(303 counted pairs, 3\.5% to 23\.5%\)/);
     }
     expect([range95(100, 100).low, range95(287, 287).low, range95(99, 100).low, range95(99, 100).high]).toEqual(["96.3%", "98.7%", "94.6%", "99.8%"]);
   });
@@ -61,6 +61,16 @@ describe("docs/gf/DEVPOST.md", () => {
     const cat = (id: string) => b.part2.categories.find((c: { category: string }) => c.category === id).properties;
     expect(row).toContain(`${cat("published_for_other_group") + cat("name_shared_by_several_groups")} hit a wrong group or shared name`);
     expect(row).toContain("not proven wrong");
+  });
+  it("says the same thing about AI in DISCLOSURE.md, both write-ups and the AI box", () => {
+    const said = aiHelp();
+    expect(said).toMatch(/^Claude Code \(Anthropic\) wrote the app code for this event.*Codex \(OpenAI\) wrote some of the Chrome extension's tests/);
+    expect(read("docs/gf/DISCLOSURE.md").replace(/\*\*/g, "")).toContain(said);
+    for (const t of [text, buildDevpostLong(), buildPaste().split("## Field: AI disclosure")[1]]) expect(t).toContain(said);
+  });
+  it("discloses the one big Oklahoma payment and offers the Chrome extension in the 60-second box", () => {
+    expect(text.split("\n").find((l) => l.startsWith("| Second state, Oklahoma"))).toContain("one hospital holds 70% of it");
+    expect(text.slice(text.indexOf("### Try it"), text.indexOf("### Results"))).toContain("https://owed-ashen.vercel.app/extension");
   });
   it("mentions the public look-alike honestly and never claims 'first'", () => {
     expect(text).toContain("Owed is not the first");
@@ -77,7 +87,7 @@ describe("docs/gf/DEVPOST.md", () => {
     expect(words).toBeLessThanOrEqual(900);
     expect(text.indexOf("**Judge's map:**")).toBeLessThan(text.indexOf("## Creativity & Innovation"));
     expect(text).toContain("/research");
-    expect(text).toMatch(/holds only about \d+% of the real matches/);
+    expect(text).toMatch(/holds only about \d+\.\d% of the real matches/);
   });
   it("opens with the builder line, the why line, the 60-second box, the results table and the judge's map, in that order", () => {
     const order = ["Why this is fintech", "One group holds", "**Why I built it:**", "### Try it in 60 seconds", "### Results", "**Judge's map:**"].map((m) => text.indexOf(m));
@@ -96,7 +106,7 @@ describe("docs/gf/DEVPOST.md", () => {
   });
   it("has a tagline with the real number, and the five picture files exist", () => {
     const vals = buildValues();
-    expect(filled).toContain(`${vals["tagline.money"]} the State holds for ${vals["totals.confirmed.orgsWithCash"]} nonprofits: claim free`);
+    expect(filled).toContain(`${vals["tagline.money"]} sits with the State. ${vals["totals.confirmed.orgsWithCash"]} nonprofits may not know it`);
     for (const n of ["01-home", "02-check-verdict", "03-claim-packet", "04-insights", "05-proof"]) {
       expect(text).toContain(`docs/gf/writeup/${n}.png`);
       expect(existsSync(path.join(ROOT, `docs/gf/writeup/${n}.png`))).toBe(true);

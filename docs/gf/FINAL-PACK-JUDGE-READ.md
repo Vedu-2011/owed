@@ -1,7 +1,7 @@
 gf10 job 190, Dec 23, 2026. I read the pack top to bottom as a judge would, with the live event page (rules, prizes, criteria) open.
 
 **Good as is**
-- Tagline opens with the real number (53 characters, under 60). The first lines name the target prize (Best Practical Impact, a real prize on the live page), one real group, its $1,314.20 and the try-it links.
+- Tagline opens with the real number (58 characters, under 60) and names the group and the problem. The first lines name the target prize (Best Practical Impact, a real prize on the live page), one real group, its $1,314.20 and the try-it links.
 - Every live link answers 200 (table above). The repo is public. All 13 gallery files exist.
 - The live page asks for: name + short description, the problem, the solution, a way to judge it, and disclosure of pre-existing work, AI help and third-party resources. The pack has all of them. Video, repo and live app are "encouraged": all three are in.
 - The live page gives no video length limit. My own cap is 2:30; the newest cut (owed-gf-v5.mp4) is 2:17.
@@ -18,4 +18,5 @@ gf10 job 190, Dec 23, 2026. I read the pack top to bottom as a judge would, with
 - The video link slot.
 - (Also "Before you paste" #3.) Production (owed-ashen.vercel.app) still runs an older build than the `gf` branch, with some older wording (listed in docs/gf/CLAIMS-AUDIT.md, "Production"; re-read Dec 23 by gf10 job 050). Judges will click the live site, so the planned merge + deploy should land before submitting. This job does not deploy.
 - Pictures and doc links point to the `gf` branch on GitHub. Keep that branch until judging ends (Dec 30), or re-run this script with BRANCH = "main" after the merge.
+- Gate fixes (gfm1 job 600, Dec 23): the AI help sentence is the same in DISCLOSURE.md, the About text and the AI box (docs/gf/fill.ts copies it); "Try it" has the Chrome extension; the bigger recall check leads; the Oklahoma row names its one big hospital payment.
 - The plain name search comparison is now a row in the Results table (Dec 23), from analysis/baseline/results.json.

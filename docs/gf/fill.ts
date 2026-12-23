@@ -33,6 +33,10 @@ const must = <T>(v: T | null | undefined, what: string): T => {
   return v;
 };
 
+/** Who wrote what with AI: the first "AI help" bullet of DISCLOSURE.md, so the write-ups can never say something else. */
+export const aiHelp = (): string =>
+  must(read("docs/gf/DISCLOSURE.md").match(/^## AI help[^\n]*\n- (.+)$/m)?.[1], "first AI help bullet in DISCLOSURE.md").replace(/\*\*/g, "");
+
 export function buildValues(): Record<string, string> {
   const index = json("public-data/live/index.json");
   const ins = json("public-data/live/insights.json");
@@ -108,7 +112,11 @@ export function buildValues(): Record<string, string> {
   }
   const old = bench.previous;
   const fresh = bench.fresh.confirmed;
+  const okTopOrg = okIdx.orgs.reduce((a: any, b: any) => (b.totalConfirmed > a.totalConfirmed ? b : a));
+  if (!/hospital/i.test(okTopOrg.name)) throw new Error("Oklahoma's top group is no longer a hospital; reword the Oklahoma row.");
   return {
+    aiHelp: aiHelp(),
+    "ok.topShare": `${Math.round((okTopOrg.totalConfirmed / okIdx.totals.confirmed.dollars) * 100)}%`,
     "totals.confirmed.cents": usd(index.totals.confirmed.dollars).slice(1),
     "totals.confirmed.orgsWithCash": int(index.totals.confirmed.orgsWithCash),
     "totals.confirmed.properties": int(index.totals.confirmed.properties),
@@ -251,7 +259,7 @@ export function buildPaste(): string {
     `## Field: Try-it links\n${links}\n\n` +
     `## Field: Prize picks\n${field("Prize picks")}\n\n` +
     `## Field: Image gallery\nFiles and captions: docs/gf/GALLERY-CARDS.md (the 13 designed cards in docs/gf/gallery-cards/, upload in file order). Project image: docs/gf/thumbnail.jpg. Do not upload docs/gf/gallery/ (old raw shots).\n\n` +
-    `## Field: AI disclosure (if the form has a box)\nClaude Code (Anthropic) wrote the app code for this event from my plans; Codex (OpenAI) wrote some extension tests and reviewed code, and wrote part of the earlier BUILD 4 ALL code; Claude chat helped me plan; two blind Claude reviewers labeled name pairs in the accuracy checks (not a person). No AI in the matcher, the money math or the offer checker; the site makes no AI call. I recorded the video voiceover myself; there is no AI voice.\n`;
+    `## Field: AI disclosure (if the form has a box)\n${aiHelp()} Two blind Claude reviewers labeled name pairs in the accuracy checks (not a person). No AI in the matcher, the money math or the offer checker; the site makes no AI call. I recorded the video voiceover myself; there is no AI voice.\n`;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

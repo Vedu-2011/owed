@@ -67,8 +67,9 @@ Commits when this list was made (newest first; later ones are in the git history
 Not new, so I will not call it new: the matcher, the privacy rules, search, group pages, the claim steps, the map, and the first Spanish pages.
 
 ## AI help (disclosed)
-- **Claude Code (Anthropic) wrote the app code for this event**, from my plans and rules. **Codex (OpenAI)** wrote some of the Chrome extension's tests (tests/extension/) and reviewed code and claims. Earlier, in BUILD 4 ALL, Codex also wrote part of the matcher and data code.
-- **Claude chat helped me plan** and write drafts. I decided what to build, what to hold back, and the words on the site.
+- **Claude Code (Anthropic) wrote the app code for this event** from my plans. **Codex (OpenAI)** wrote some of the Chrome extension's tests and reviewed code and claims; earlier, in BUILD 4 ALL, it wrote part of the matcher and data code. **Claude chat** helped me plan and draft text.
+- Where to see it: Codex's tests are in tests/extension/ and its extension review is docs/gf/CODEX-EXT-REVIEW.md. The bullet above is copied word for word into the Devpost text by docs/gf/fill.ts.
+- I decided what to build, what to hold back, and the words on the site.
 - **Blind Claude reviewers** (AI, not a person) labeled name pairs in the accuracy checks. I say "AI reviewers" everywhere. I have not had a person re-score the test.
 - **Claude subagents played mock judges** to find weak spots in my plan and pages. They are not real judges and their scores are not results.
 - **No AI in the matcher or the money math.** Plain code matches names and adds up dollars. The site makes no AI call and costs $0 to run.

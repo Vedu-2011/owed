@@ -6,7 +6,7 @@ The short version in DEVPOST.md is what gets pasted. This long one keeps every n
 Owed
 
 ## Tagline (60 characters or less)
-$3.98M the State holds for 487 nonprofits: find it free
+$3.98M sits with the State. 487 nonprofits may not know it
 
 ## About the project (paste between the lines)
 -----
@@ -16,27 +16,28 @@ $3.98M the State holds for 487 nonprofits: find it free
 
 **Owed won Best Education & Social Impact at BUILD 4 ALL (Dec 2026).** 
 
-The treasurer of Somis Christian Community Church in Simi Valley can open Owed, search the group's name and see $1,314.20 that the State holds for it, with the proof. Then check a finder's offer, print the claim kit and file for free on the State's site. Owed does this for **487 nonprofits: $3,977,248.02**. One group holds $1,551,911 (39%); without it, $2,425,337 for 486 groups.
+The treasurer of Somis Christian Community Church in Simi Valley can open Owed, search the group's name and see the $1,314.20 the State holds, with proof. Then check a finder's offer, print the claim kit and file free with the State. Owed does this for **487 nonprofits: $3,977,248.02**. One group holds $1,551,911 (39%); without it, $2,425,337 for 486 groups.
 
-**Why I built it:** In November 2026 I read that California is holding [more than $15 billion](https://patch.com/california/across-ca/ca-has-15-billion-unclaimed-property-could-some-it-be-yours) in unclaimed property, some of it for food banks and churches, and I wondered if one person with a laptop could check it for every nonprofit. **So I built Owed: it finds small nonprofits' money, shows proof, and checks whether a finder's offer is fair.**
+**Why I built it:** In November 2026 I read that California is holding [more than $15 billion](https://patch.com/california/across-ca/ca-has-15-billion-unclaimed-property-could-some-it-be-yours) in unclaimed property, some of it for food banks and churches, and I wondered if one person with a laptop could check it for every nonprofit. **So I built Owed: it finds nonprofits' money, often small amounts, shows proof, and checks whether a finder's offer is fair.**
 
-![Owed home page: big number, search box](docs/gf/writeup/01-home.png)
+![Owed home page](docs/gf/writeup/01-home.png)
 
 ### Try it in 60 seconds
-1. **Check a finder's offer** (made-up example: 25% fee, money up front): https://owed-ashen.vercel.app/check?amount=1314.20&org=770039617&fee=25&upfront=1&ex=1
+1. **Check a finder's offer** (made-up: 25% fee, money up front): https://owed-ashen.vercel.app/check?amount=1314.20&org=770039617&fee=25&upfront=1&ex=1
 2. **Print a claim packet:** https://owed-ashen.vercel.app/check/packet?org=770039617
-3. **See where nonprofit money gets lost:** https://owed-ashen.vercel.app/insights
+3. **See where money gets lost:** https://owed-ashen.vercel.app/insights
+4. **Chrome extension** (2 minutes to install): https://owed-ashen.vercel.app/extension puts a group's money on its ProPublica page
 
 ### Results
 | What | Result |
 |---|---|
-| Confirmed money the State holds | **$3,977,248.02** for **487** groups (State file Dec 16, 2026). $753,010.61 of that has a claim started |
+| Confirmed money the State holds | **$3,977,248.02** for **487** groups (State file Dec 16, 2026). $753,010.61 has a claim started |
 | Accuracy | **100 of 100 right, 0 wrong** (two AI reviewers, not a person) from names, city and ZIP; 95% range 96.3% to 100%. Three checks after a bug fix: 0 wrong in 287 decided pairs (98.7% to 100%), 3 more unsure |
-| Plain name search | Exact legal names find 375 of Owed's 487 groups (84.0% of the dollars); Owed adds 112 (full count). It returns 2,330 more properties: 284 hit a wrong group or shared name; most others are unchecked, not proven wrong |
-| Floor | Confirmed holds only about 17% of the real matches I can find (303 counted pairs, 95% range 3.5% to 23.5%), so the total is a floor. A larger Dec 23 check (1,873 pairs, AI reviewers) found 20.2% (13.0% to 25.4%) |
-| Second state, Oklahoma | $387,614.27 for 165 groups; 99 of 100 pairs right, 0 wrong, 1 unsure (95% range 94.6% to 99.8%). "Reported", not "unclaimed" (its file has no claim status) |
+| Plain name search | Exact legal names find 375 of Owed's 487 groups (84.0% of the dollars); Owed adds 112. It returns 2,330 more properties: 284 hit a wrong group or shared name; most others are unchecked, not proven wrong |
+| Floor | Confirmed holds only about 20.2% of the real matches I can find (1,873 pairs, AI reviewers, 95% range 13.0% to 25.4%), so the total is a floor. First, smaller check: 17% (303 counted pairs, 3.5% to 23.5%) |
+| Second state, Oklahoma | $387,614.27 for 165 groups; one hospital holds 70% of it; 99 of 100 pairs right, 0 wrong, 1 unsure (95% range 94.6% to 99.8%). "Reported", not "unclaimed" (its file has no claim status) |
 
-**AI:** Claude Code and Codex wrote the code; no AI in the money math. **Before this competition:** I built Owed Dec 5–12, 2026 for BUILD 4 ALL: State file matched to the IRS nonprofit list, with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** an "Is this offer fair?" checker, a letter scanner and reply writer, a claim packet, a money check-up, a Chrome extension, a page on where nonprofit money gets lost, fresh data, a new accuracy check, a research page, Oklahoma, more Spanish pages.
+**AI:** Claude Code wrote this event's app code, Codex some tests; none in the money math. **Before this competition:** I built Owed Dec 5–12, 2026 for BUILD 4 ALL: State file matched to the IRS nonprofit list, with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** an offer checker, a letter scanner and reply writer, a claim packet, a money check-up, a Chrome extension, a page on where money gets lost, fresh data, a new accuracy check, a research page, Oklahoma, more Spanish pages.
 
 **Judge's map:** **Creativity:** `/check`, `/research`. **Execution:** `/method`. **Practical Impact:** `/check/packet`. **Presentation:** the video.
 
@@ -54,7 +55,7 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 
 2. **Where nonprofit money gets lost** (`/insights`, also in Spanish). The Confirmed dollars grouped by kind of payment, by who was holding it (banks, insurers, health care, payment companies, government offices, other) and by size, plus the biggest holders by name, as the State's file spells them. It ends with a short "how a treasurer can stop this" list. One payment type, Commissions, is 38.4% of the dollars, because a single $1,528,861.15 payment sits in it, so the page shows payment counts next to dollars. Holders in "Other" are 25.1% of the dollars: the name did not tell my keyword rules what kind of company it was, and the page says so.
 
-3. **Who is left behind, a research page with the data.** I compared the 487 groups with Confirmed money to all 205,183 California groups in the IRS file, by size, age and field (`/research`). Groups with 50 million dollars or more in income are far more likely to have Confirmed money (6.1%) than groups reporting no income (0.11%); adjusted odds ratio 22 (range 13 to 37), partly because my file only holds payments of about 500 dollars and up. The raw rates (6.1% and 0.11%) and the adjusted odds ratio are two different measures, so they give different "times as likely" numbers. Groups ruled exempt before 1950 are more likely (0.59%; adjusted odds ratio 1.97 (range 1.36 to 2.85)) and groups ruled in 2020 or later rarely are (0.04%; 0.18 (range 0.11 to 0.29)). Health care stands out (1.27%; 3.0 (range 1.9 to 4.6)). These are associations, not causes, and one organization holds most of the health care dollars. The data is in a download pack (the Confirmed and Likely files, a codebook, how to reproduce, and a validation report). That report says the Confirmed list holds only about 17% of the real matches I can find (95% range 3.5% to 23.5%), so the big number is a floor. AI reviewers, not a person, did all the labeling, and no person has checked the statistics.
+3. **Who is left behind, a research page with the data.** I compared the 487 groups with Confirmed money to all 205,183 California groups in the IRS file, by size, age and field (`/research`). Groups with 50 million dollars or more in income are far more likely to have Confirmed money (6.1%) than groups reporting no income (0.11%); adjusted odds ratio 22 (range 13 to 37), partly because my file only holds payments of about 500 dollars and up. The raw rates (6.1% and 0.11%) and the adjusted odds ratio are two different measures, so they give different "times as likely" numbers. Groups ruled exempt before 1950 are more likely (0.59%; adjusted odds ratio 1.97 (range 1.36 to 2.85)) and groups ruled in 2020 or later rarely are (0.04%; 0.18 (range 0.11 to 0.29)). Health care stands out (1.27%; 3.0 (range 1.9 to 4.6)). These are associations, not causes, and one organization holds most of the health care dollars. The data is in a download pack (the Confirmed and Likely files, a codebook, how to reproduce, and a validation report). That report says the Confirmed list holds only about 17% of the real matches I can find (95% range 3.5% to 23.5%), and a larger check on Dec 23 found 20.2% (13.0% to 25.4%), so the big number is a floor. AI reviewers, not a person, did all the labeling, and no person has checked the statistics.
 
 ### The law in plain words (what the checker uses)
 California Code of Civil Procedure §1582, read in the State Controller's law book (Feb 2026):
@@ -107,14 +108,14 @@ A short video with a voiceover, plain words, Spanish pages, a "Try it in 60 seco
 - Owed is not the State. Claiming is free on the State Controller's site. Never pay anyone to claim.
 - A match can be wrong. No result does not mean nothing is owed.
 - "Up to $397,724.80 in fees" is a ceiling: it assumes every group paid a finder the full 10%. It is not money anyone saved.
-- Accuracy numbers come from two AI reviewers, not a person, on small samples. A person has not checked them. Recall is low: Confirmed holds only about 17% of the real matches I can find (3.5% to 23.5%), so the total is probably too low. How I got that number: a wide search for look-alike pairs that ignores city and ZIP, then I drew 491 pairs with fixed random seeds (including the best 4 candidates of each of 100 randomly drawn IRS groups), two AI reviewers labeled them blind, and I scaled the labels up by group (docs/VALIDATION.md, section 3).
+- Accuracy numbers come from two AI reviewers, not a person, on small samples. A person has not checked them. Recall is low: Confirmed holds only about 20.2% of the real matches I can find (13.0% to 25.4%), so the total is probably too low. My first, smaller check found 17% (3.5% to 23.5%). How I got that first number: a wide search for look-alike pairs that ignores city and ZIP, then I drew 491 pairs with fixed random seeds (including the best 4 candidates of each of 100 randomly drawn IRS groups), two AI reviewers labeled them blind, and I scaled the labels up by group (docs/VALIDATION.md, section 3).
 - The big number is California only; Oklahoma has its own page and is never added in. The Spanish pages have not been read by a native speaker.
 - Real people are not shown. Rows that look like a person are removed by rules, and rules can miss one.
 
 ## Disclosure
 **Pre-existing work.** Owed (BUILD 4 ALL, Dec 5–12, 2026; it won Best Education & Social Impact there): the matcher, privacy rules, search, group pages, claim steps, map, "how it decides", Method page and first Spanish pages. https://devpost.com/software/owed-j7934s
 **New for this event (from Dec 17, 2026):** the new parts under Creativity & Innovation and Execution & Functionality, from the git history after Dec 17, 5:30 PM PT. A commit list, not complete, is in docs/gf/DISCLOSURE.md; the git history has every one.
-**AI help.** Claude Code (Anthropic) wrote the app code for this event from my plans; Codex (OpenAI) wrote some extension tests and reviewed code, and wrote part of the BUILD 4 ALL code. Claude chat helped me plan. Blind Claude reviewers (not a person) labeled name pairs in the accuracy checks. I recorded the video voiceover myself. There is no AI in the matcher or the money math, and the site makes no AI call.
+**AI help.** Claude Code (Anthropic) wrote the app code for this event from my plans. Codex (OpenAI) wrote some of the Chrome extension's tests and reviewed code and claims; earlier, in BUILD 4 ALL, it wrote part of the matcher and data code. Claude chat helped me plan and draft text. Blind Claude reviewers (not a person) labeled name pairs in the accuracy checks. I recorded the video voiceover myself. There is no AI in the matcher or the money math, and the site makes no AI call.
 **What I made myself.** The idea, the rules and tiers, what to show and what to hold back, the safety wording, and the choice of what is new.
 **Third party.** Public State and IRS files; Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Zod, DuckDB, Parquet, Vitest, Playwright, axe-core, Vercel, Upstash Redis, GSAP, Lenis, three.js, React Three Fiber and drei (motion and 3D). Licenses: Method page credits.
 
