@@ -126,3 +126,44 @@ describe("scanHref", () => {
     expect(h).not.toMatch(/Secret/);
   });
 });
+
+describe("scan: money written in different ways", () => {
+  it.each([
+    ["$12,400.00", "12400.00"], ["$12,400", "12400.00"], ["$12400", "12400.00"], ["$1,234,567.89", "1234567.89"], ["$350", "350.00"], ["$7.50", "7.50"],
+    ["$12.400,00", "12400.00"], ["$12.400", "12400.00"], ["$1.234.567,89", "1234567.89"], ["US$ 12.400,00", "12400.00"], ["$7,50", "7.50"],
+    ["$12 400", "12400.00"], ["$12\u00a0400,50", "12400.50"], ["USD 12,400", "12400.00"],
+    ["12.400 dólares", "12400.00"], ["12.400,00 dólares", "12400.00"], ["12 400 dólares", "12400.00"], ["12,400.00 dollars", "12400.00"], ["12,400 USD", "12400.00"],
+    ["$15 mil", "15000.00"], ["15 mil dólares", "15000.00"], ["$1.5 million", "1500000.00"], ["2,5 millones de dólares", "2500000.00"], ["$15k", "15000.00"],
+  ])("%s is read as %s", (money, want) => {
+    for (const t of [`Usted tiene ${money} en propiedad no reclamada.`, `The total is ${money}.`, `Valor: ${money}, a su nombre`]) {
+      const s = scanLetter(t);
+      expect(s.amount).toBe(want);
+      expect(s.hits.map((h) => h.text)).toEqual([money]);
+    }
+  });
+  it.each(["$12,400,00", "$12.400.00", "$1,250.000", "$12'400", "$1234.567", "$12, 400", "$12 mil 400", "$1.234 millones", "1.2.3 dólares"])(
+    "%s is marked as can't read, never guessed", (money) => {
+      const s = scanLetter(`Usted tiene ${money} en propiedad no reclamada. También hay $90.`);
+      expect(s.amount).toBe("");
+      expect(s.hits.map((h) => h.kind)).toContain("cantRead");
+    });
+  it("an unreadable fee does not hide a readable amount", () => {
+    const s = scanLetter("Our processing fee is $1,2,3 today. " + " ".repeat(80) + "You have $900 in unclaimed funds.");
+    expect(s.fee).toBe("");
+    expect(s.amount).toBe("900.00");
+  });
+  it("percents keep every digit", () => {
+    expect(scanLetter("Nuestra comisión es de 12,5%.").fee).toBe("12.5");
+    expect(scanLetter("Our fee is 10.004%.").fee).toBe("10.004");
+  });
+  it("the Spanish amount and fee reach the verdict", () => {
+    const s = scanLetter("Tiene $12.400,00 en propiedad no reclamada. Nuestra comisión es de 25%.");
+    const r = checkOffer({ amount: s.amount, fee: s.fee, feeUnit: s.unit });
+    expect(r.amountCents).toBe(1_240_000);
+    expect(r.findings[0].id).toBe("fee_over_cap");
+  });
+  it("dates, years and phone numbers next to money stay out of it", () => {
+    expect(scanLetter("En 2025 500 dólares en fondos.").amount).toBe("500.00");
+    expect(scanLetter("You are owed $500, 2 days left.").amount).toBe("500.00");
+  });
+});

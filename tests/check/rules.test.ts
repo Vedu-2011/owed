@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkOffer, capCents, maxFinderFee, parseNumber, FLAG_KEYS, type OfferInput, type Verdict } from "@/lib/check/rules";
+import { checkOffer, capCents, maxFinderFee, parseMoney, parseNumber, FLAG_KEYS, type OfferInput, type Verdict } from "@/lib/check/rules";
 import { SOURCES } from "@/lib/check/sources";
 import { findingText, money, WORDS_EN, WORDS_ES } from "@/lib/check/words";
 import { existsSync, readFileSync } from "node:fs";
@@ -58,7 +58,9 @@ const T: Row[] = [
   { name: "15% means percent even when dollars is picked", input: { amount: 1000, fee: "15%", feeUnit: "usd" }, verdict: "stop", ids: ["fee_over_cap"], withFinderCents: 85000 },
   { name: "exactly 10% on $10.05 keeps the same as the cap row", input: { amount: "10.05", fee: 10 }, verdict: "ok", ids: ["fee_at_cap"], withFinderCents: 905 },
   { name: "10.004% is over even though it rounds to 10%", input: { amount: 1000, fee: "10.004" }, verdict: "stop", ids: ["fee_over_cap"], feePct: 10 },
-  { name: "1.005 dollars is 101 cents", input: { amount: "1.005", fee: 0 }, verdict: "ok", ids: ["fee_zero"], withFinderCents: 101 },
+  { name: "1.005 dollars is 101 cents", input: { amount: 1.005, fee: 0 }, verdict: "ok", ids: ["fee_zero"], withFinderCents: 101 },
+  { name: "typed 1.005 is one thousand five dollars (Spanish style)", input: { amount: "1.005", fee: 10 }, verdict: "ok", ids: ["fee_at_cap"], withFinderCents: 90450 },
+  { name: "typed $12.400,00 with a 1.240 dollar fee is exactly the cap", input: { amount: "$12.400,00", fee: "1.240", feeUnit: "usd" }, verdict: "ok", ids: ["fee_at_cap"], withFinderCents: 1116000 },
   { name: "one cent at 10%", input: { amount: 0.01, fee: 10 }, verdict: "ok", ids: ["fee_at_cap"] },
 ];
 
@@ -120,6 +122,18 @@ describe("parseNumber", () => {
     if (Number.isNaN(want as number)) expect(Number.isNaN(got)).toBe(true);
     else expect(got).toBe(want);
   });
+});
+
+describe("parseMoney", () => {
+  it.each([
+    ["12400", 12400], ["12400.00", 12400], ["12400,50", 12400.5], ["3674775.50", 3674775.5], ["350", 350], ["$5", 5], [" 7.5 ", 7.5], [".5", 0.5], ["0.01", 0.01],
+    ["12,400.00", 12400], ["12,400", 12400], ["$1,234,567.89", 1234567.89],
+    ["12.400,00", 12400], ["12.400", 12400], ["$ 1.234.567,89", 1234567.89],
+    ["12 400", 12400], ["12\u00a0400", 12400], ["12\u202f400,50", 12400.5], ["1 234 567.89", 1234567.89],
+    ["-5", -5], ["", null], [null, null], [12.345, 12.345],
+  ] as const)("%s → %s", (raw, want) => expect(parseMoney(raw)).toBe(want));
+  it.each(["12,34,5", "1.2.3", "12,400,00", "12.400.00", "1,250.000", "1.250,000", "1234.567", "12 40", "1e3", "abc", "12'400"])(
+    "%s can't be read, so it is never a guess", (raw) => expect(parseMoney(raw)).toBeNaN());
 });
 
 describe("sources and words", () => {

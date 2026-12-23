@@ -1,8 +1,8 @@
 // Letter scanner for /check: plain rules (regular expressions), no AI, no network, nothing stored.
 // Finds the fee, the money, and the scam wording in a pasted letter or email, in English and Spanish.
-import type { FeeUnit, FlagKey } from "./rules";
+import { parseMoney, parseNumber, type FeeUnit, type FlagKey } from "./rules";
 
-export type HitKind = "feePct" | "feeUsd" | "amount" | FlagKey;
+export type HitKind = "feePct" | "feeUsd" | "amount" | "cantRead" | FlagKey;
 
 export interface Hit {
   kind: HitKind;
@@ -33,9 +33,14 @@ const FEE_WORDS =
 const MONEY_WORDS =
   /\b(unclaimed|property|funds?|money|owed|owe|value|total|balance|held|holding|account|worth|dinero|fondos|propiedad|reclamar|reclamado|valor|saldo|cuenta|monto|suma)\b/i;
 
-const NUM = String.raw`\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|\d+(?:[.,]\d{1,2})?`;
-const PCT_RE = new RegExp(String.raw`(${NUM})\s?(?:%|percent\b|per cent\b|por ciento\b|por cien\b)`, "gi");
-const USD_RE = new RegExp(String.raw`(?:US?D\s?)?\$\s?(${NUM})|\b(${NUM})\s?(?:dollars|d[oó]lares|USD)\b`, "gi");
+// Take the whole run of digits, dots and commas first, then read it strictly. A shorter grab would turn "$12.400,00" into 12.40.
+const START = String.raw`(?<!\d[.,'’]?)`;
+const RUN = String.raw`\d+(?:[.,'’]\d+)*(?!\d)`;
+const MONEY_RUN = String.raw`(?:\d{1,3}(?:[ \u00a0\u2009\u202f]\d{3})+(?!\d)(?:[.,]\d+)*|${RUN})`;
+const SCALE = String.raw`(?:\s?(?:mil\s+millones|mil|thousand|millions?|mill[oó]n(?:es)?|billions?)\b|[km]\b)`;
+const PCT_RE = new RegExp(String.raw`${START}(${RUN})\s?(?:%|percent\b|per cent\b|por ciento\b|por cien\b)`, "gi");
+const USD_RE = new RegExp(
+  String.raw`(?:\bUSD\s?\$?|(?:\bUSD?\s?)?\$)\s?(${MONEY_RUN})(${SCALE})?|${START}(${MONEY_RUN})(${SCALE})?\s?(?:de\s)?(?:dollars|d[oó]lares|USD)\b`, "gi");
 
 interface PhraseRule { kind: FlagKey; re: RegExp }
 
@@ -69,13 +74,22 @@ function overlaps(a: { start: number; end: number }, b: { start: number; end: nu
   return a.start < b.end && b.start < a.end;
 }
 
-/** Number text → plain "1234.50" style number, or null when it is not a real amount. */
-function plainNumber(raw: string): number | null {
-  let s = raw.trim();
-  if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) s = s.replace(/,/g, "");
-  else if (/^\d+,\d{1,2}$/.test(s)) s = s.replace(",", ".");
-  const n = Number(s);
-  return Number.isFinite(n) ? n : null;
+/** "mil" → 1000, "M" → 1000000, nothing → 1. */
+function scaleOf(word: string): number {
+  const w = word.trim().toLowerCase();
+  if (w === "") return 1;
+  if (/^(mil|k|thousand)$/.test(w)) return 1e3;
+  return /^(mil\s+millones|billions?)$/.test(w) ? 1e9 : 1e6;
+}
+
+/** Dollars from a letter, or NaN when the text could mean two things. */
+function letterDollars(run: string, scaleWord: string, after: string): number {
+  const scale = scaleOf(scaleWord);
+  // "$12, 400" (a stray space) and "$12 mil 400" are more than the part we grabbed.
+  if (/^[.,]\s\d{3}(?!\d)/.test(after) || (scale > 1 && /^\s\d/.test(after))) return Number.NaN;
+  // "1.234 millones" is 1,234 million in Spanish and 1.234 million in English.
+  if (scale > 1 && /^\d{1,3}[.,]\d{3}$/.test(run)) return Number.NaN;
+  return Math.round((parseMoney(run) ?? Number.NaN) * scale * 100) / 100;
 }
 
 const asText = (n: number): string => (Number.isInteger(n) ? String(n) : n.toFixed(2));
@@ -103,16 +117,23 @@ function nearestKind(text: string, n: { start: number; end: number }): "fee" | "
   return fee < money ? "fee" : "money";
 }
 
+/** value is NaN when the number is there but can't be read for sure. */
 interface Num { start: number; end: number; text: string; value: number }
 
-function numbers(text: string, re: RegExp): Num[] {
+function numbers(text: string, re: RegExp, read: (m: RegExpMatchArray, after: string) => number): Num[] {
   const out: Num[] = [];
-  for (const m of text.matchAll(new RegExp(re.source, re.flags))) {
-    const value = plainNumber(m[1] ?? m[2] ?? "");
-    if (value !== null && value > 0 && m.index !== undefined) out.push({ start: m.index, end: m.index + m[0].length, text: m[0], value });
+  for (const m of text.matchAll(re)) {
+    if (m.index === undefined) continue;
+    const end = m.index + m[0].length;
+    const value = read(m, text.slice(end, end + 8));
+    if (Number.isNaN(value) || value > 0) out.push({ start: m.index, end, text: m[0], value });
   }
   return out;
 }
+
+const readPct = (m: RegExpMatchArray): number => parseNumber(m[1]) ?? Number.NaN;
+const readUsd = (m: RegExpMatchArray, after: string): number =>
+  letterDollars(m[1] ?? m[3] ?? "", m[2] ?? m[4] ?? "", after);
 
 /** Reads the letter. Pure: same text in, same answer out. */
 export function scanLetter(raw: string): LetterScan {
@@ -129,25 +150,34 @@ export function scanLetter(raw: string): LetterScan {
   }
 
   // Fee: a percent next to fee words; if the letter has exactly one percent, that one.
-  const pcts = numbers(text, PCT_RE).filter((n) => n.value <= 1000);
+  const allPcts = numbers(text, PCT_RE, readPct);
+  const pcts = allPcts.filter((n) => n.value <= 1000);
   const feePct = pcts.find((n) => windowAround(text, n.start, n.end, FEE_WORDS)) ?? (pcts.length === 1 ? pcts[0] : undefined);
   let fee = "";
   let unit: FeeUnit = "pct";
   if (feePct) {
     hits.push({ kind: "feePct", start: feePct.start, end: feePct.end, text: feePct.text });
-    fee = asText(feePct.value);
+    fee = String(feePct.value); // never rounded: 10.004% is over the cap
   }
 
   // Dollar amounts: one near fee words (and no percent found) is the fee; the one near money words (else the biggest) is the amount.
-  const usd = numbers(text, USD_RE);
-  const feeUsd = feePct ? undefined : usd.find((n) => nearestKind(text, n) === "fee");
+  const allUsd = numbers(text, USD_RE, readUsd);
+  const usd = allUsd.filter((n) => !Number.isNaN(n.value));
+  // A number I can't read is marked, and its box stays empty, so another number never takes its place.
+  const unread = allUsd.filter((n) => Number.isNaN(n.value));
+  for (const n of [...unread, ...allPcts.filter((p) => Number.isNaN(p.value))]) {
+    hits.push({ kind: "cantRead", start: n.start, end: n.end, text: n.text });
+  }
+  const unreadFee = unread.some((n) => nearestKind(text, n) === "fee");
+  const unreadAmount = unread.some((n) => nearestKind(text, n) !== "fee");
+  const feeUsd = feePct || unreadFee ? undefined : usd.find((n) => nearestKind(text, n) === "fee");
   if (feeUsd) {
     hits.push({ kind: "feeUsd", start: feeUsd.start, end: feeUsd.end, text: feeUsd.text });
     fee = asText(feeUsd.value);
     unit = "usd";
   }
   const rest = usd.filter((n) => n !== feeUsd);
-  const amountHit =
+  const amountHit = unreadAmount ? undefined :
     rest.find((n) => windowAround(text, n.start, n.end, MONEY_WORDS)) ??
     [...rest].sort((a, b) => b.value - a.value)[0];
   if (amountHit) hits.push({ kind: "amount", start: amountHit.start, end: amountHit.end, text: amountHit.text });

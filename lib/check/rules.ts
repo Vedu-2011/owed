@@ -18,7 +18,7 @@ export type FlagKey = (typeof FLAG_KEYS)[number];
 export type Flags = Readonly<Partial<Record<FlagKey, boolean>>>;
 
 export interface OfferInput {
-  /** Money the State holds for you, in dollars. Text like "$1,234.50" is fine. */
+  /** Money the State holds for you, in dollars. Text like "$1,234.50" or "$1.234,50" is fine. */
   amount?: number | string | null;
   /** The finder's fee, as a percent ("15", "15%") or dollars ("$500"), per feeUnit. */
   fee?: number | string | null;
@@ -68,6 +68,7 @@ export interface CheckResult {
 }
 
 /**
+ * Percents and plain numbers ("10.004" stays 10.004; dollars go through parseMoney).
  * "$1,234.50" / " 1234.5 " / 1234.5 → 1234.5. Empty → null. Anything else → NaN.
  * Commas: "2,500" and "1,234.56" are thousands; "12,5" or "2,50" (Spanish style) is a decimal comma.
  */
@@ -80,6 +81,28 @@ export function parseNumber(raw: number | string | null | undefined): number | n
   if (cleaned === "") return null;
   if (!/^-?(\d+\.?\d*|\.\d+)$/.test(cleaned)) return Number.NaN;
   return Number(cleaned);
+}
+
+/** Spaces that people type between thousands: plain, no-break, thin, narrow no-break. */
+const THOUSANDS_SPACE = /[ \u00a0\u2009\u202f]/g;
+
+/**
+ * Dollars as text → number. Reads the US way (12,400.00), the Spanish way (12.400,00) and spaces (12 400).
+ * Three digits after the only dot or comma are thousands ("12.400" is 12400), because money has two decimals.
+ * Empty → null. Anything that does not fit one of these shapes → NaN, never a guess.
+ */
+export function parseMoney(raw: number | string | null | undefined): number | null {
+  if (raw === null || raw === undefined) return null;
+  if (typeof raw === "number") return parseNumber(raw);
+  const s = raw.trim().replace(/^(-?)\$\s*/, "$1").trim();
+  if (s === "") return null;
+  if (/^-?[1-9]\d{0,2}(,\d{3})+(\.\d{1,2})?$/.test(s)) return Number(s.replace(/,/g, ""));
+  if (/^-?[1-9]\d{0,2}(\.\d{3})+(,\d{1,2})?$/.test(s)) return Number(s.replace(/\./g, "").replace(",", "."));
+  if (/^-?[1-9]\d{0,2}([ \u00a0\u2009\u202f]\d{3})+([.,]\d{1,2})?$/.test(s)) {
+    return Number(s.replace(THOUSANDS_SPACE, "").replace(",", "."));
+  }
+  if (/^-?(\d+([.,]\d{0,2})?|[.,]\d{1,2})$/.test(s)) return Number(s.replace(",", "."));
+  return Number.NaN;
 }
 
 // toFixed first so 1.005 → 101 cents, not 100 (1.005 * 100 = 100.49999…).
@@ -106,7 +129,7 @@ export function maxFinderFee(dollars: number): number {
 }
 
 function readAmount(raw: OfferInput["amount"]): { cents: number | null; error?: InputError } {
-  const n = parseNumber(raw);
+  const n = parseMoney(raw);
   if (n === null) return { cents: null };
   if (Number.isNaN(n)) return { cents: null, error: "amount_bad" };
   if (n < 0) return { cents: null, error: "amount_negative" };
@@ -117,7 +140,7 @@ function readAmount(raw: OfferInput["amount"]): { cents: number | null; error?: 
 interface FeeRead { value: number | null; error?: InputError }
 
 function readFee(raw: OfferInput["fee"], unit: FeeUnit): FeeRead {
-  const n = parseNumber(raw);
+  const n = unit === "usd" ? parseMoney(raw) : parseNumber(raw);
   if (n === null) return { value: null };
   if (Number.isNaN(n)) return { value: null, error: "fee_bad" };
   if (n < 0) return { value: null, error: "fee_negative" };
