@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { scanLetter, scanHref, segments } from "@/lib/check/letter";
+import { MAX_LETTER, scanLetter, scanHref, segments } from "@/lib/check/letter";
 import { letterWordsFor } from "@/lib/check/letter-words";
 import { checkOffer, type FlagKey } from "@/lib/check/rules";
 
@@ -175,6 +175,21 @@ describe("scan: money written in different ways", () => {
     ["We hold $5 hundred of unclaimed funds", "500.00", ""],
     ["We hold $2.5B in unclaimed funds", "2500000000.00", ""],
     ["We hold $2MM in unclaimed funds", "2000000.00", ""],
+    ["Unclaimed property: $12,400.00\nFee: $1,860.00", "12400.00", "1860"],
+    ["Saldo: $12,400.00\nComisión: $1,240.00", "12400.00", "1240"],
+    ["We found $12,400. Fee: $1,240.", "12400.00", "1240"],
+    ["Amount: $900\nFee: $90", "900.00", "90"],
+    ["Hemos recuperado más de 5 millones de dólares para nuestros clientes. Encontramos $6,700 en fondos no reclamados a su nombre. Cobramos 30%.", "6700.00", "30"],
+    ["California holds over $15 billion in unclaimed property. We found $6,700 in your organization's name, and our fee is 10%.", "6700.00", "10"],
+    ["You are owed $20,000 - 10% fee applies.", "20000.00", "10"],
+    ["Le deben $20,000 — 10% de comisión.", "20000.00", "10"],
+    ["Check 4471 - $318.40. Fee 10%", "318.40", "10"],
+    ["We found $12,400 - 3 separate accounts - held by the state.", "12400.00", ""],
+    ["You are owed $8,000. Our fee is $1,000 or 10%, whichever is greater.", "8000.00", "10"],
+    ["You keep 80%! We only take 20% as our fee.", "", "20"],
+    ["98% of our clients get paid. Our fee is 10%.", "", "10"],
+    ["98 percent of our clients get paid. Our fee is 10 percent.", "", "10"],
+    ["AT&T $500\nChase $700\nTotal $1,200\nFee $120", "1200.00", "120"],
   ])("reads the right numbers: %s", (letter, amount, fee) => {
     const s = scanLetter(letter);
     expect([s.amount, s.fee]).toEqual([amount, fee]);
@@ -183,18 +198,26 @@ describe("scan: money written in different ways", () => {
     "unclaimed funds $500 365 days a year", "On May 5 300 dollars of property", "tel 555 123 400 dollars in funds", "tel: 555 123 400 dollars in funds",
     "We found $2 mil in unclaimed funds", "We hold $2 M in unclaimed funds", "Usted tiene 12 mil 400 dólares en fondos", "Hay 1 millón 200 mil dólares en fondos",
     "You have $12  400 in funds", "You have $12\n400 in funds", "We hold $1 million and a half in funds", "Property worth $1,234-$5,678",
+    "Property worth $5,000 - $10,000", "Property valued between $5,000 and $10,000", "Property worth $5,000 to $10,000", "Fondos entre $5,000 y $10,000", "Fondos de $5,000 a $10,000",
     "We hold $5 hundred thousand in funds",
   ])("marks it and leaves the amount empty: %s", (letter) => {
     const s = scanLetter(letter);
     expect(s.amount).toBe("");
     expect(s.hits.map((h) => h.kind)).toContain("cantRead");
   });
-  it.each(["La comisión es del 10,125%", "Our fee is 33 1/3%", "Our fee is 10-15%", "Our fee is 10% to 15%", "Our fee is 10½%", "Our fee is 12.5.0%. 100% safe."])(
+  it.each(["La comisión es del 10,125%", "Our fee is 33 1/3%", "Our fee is 10-15%", "Our fee is 10% to 15%", "Our fee is between 10% and 15%", "Cobramos del 10 al 15 por ciento", "Our fee is 10 percent to 15 percent", "Our fee is 10½%", "Our fee is 12.5.0%. 100% safe."])(
     "marks a fee that can't be read and leaves it empty: %s", (letter) => {
       const s = scanLetter(letter);
       expect(s.fee).toBe("");
       expect(s.hits.map((h) => h.kind)).toContain("cantRead");
     });
+  it("stays quick on the longest, oddest letter", () => {
+    for (const bit of ["$1 fee ", "$1 mil ", "100 ", "$1 ", "1.1.1", "1", "10% to "]) {
+      const t0 = performance.now();
+      scanLetter(bit.repeat(Math.ceil(MAX_LETTER / bit.length)));
+      expect(performance.now() - t0, bit).toBeLessThan(5_000); // loose on purpose: slow computers run this too
+    }
+  }, 60_000);
   it("dates, years and phone numbers next to money stay out of it", () => {
     expect(scanLetter("En 2025 500 dólares en fondos.").amount).toBe("500.00");
     expect(scanLetter("You are owed $500, 2 days left.").amount).toBe("500.00");

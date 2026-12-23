@@ -30,8 +30,9 @@ const NEAR = 70;
 
 const FEE_WORDS =
   /\b(fees?|charges?|commissions?|percent|percentage|cut|retainer|share|tarifas?|comisi[oó]n|comisiones|cargos?|cobr(?:o|amos|aremos|ar)|porcentaje|honorarios|cuotas?)\b/i;
+const FEE_NOT_PERCENT = new RegExp(FEE_WORDS.source.replace("percent|", ""), "i");
 const MONEY_WORDS =
-  /\b(unclaimed|property|funds?|money|owed|owe|value|total|balance|held|holding|account|worth|dinero|fondos|propiedad|reclamar|reclamado|valor|saldo|cuenta|monto|suma)\b/i;
+  /\b(unclaimed|amount|property|funds?|money|owed|owe|value|total|balance|held|holding|account|worth|dinero|fondos|propiedad|reclamar|reclamado|valor|saldo|cuenta|monto|suma)\b/i;
 
 // Take the whole run of digits, dots and commas first, then read it strictly. A shorter grab would turn "$12.400,00" into 12.40.
 const START = String.raw`(?<!\d[.,'’]?)`;
@@ -98,12 +99,22 @@ const PHONE = /(?<![A-Za-zÀ-ÿ])(?:tel|tel[eé]fono|phone|call|llame|fax)(?![A-
 const SCALE_BEFORE = new RegExp(String.raw`\d${SCALE}\s+(?:(?:y|and)\s+)?$`, "i");
 const SCALE_AFTER = new RegExp(String.raw`^(?:\s+\d|\s+(?:y|and)\s+(?:a\s+half|half|medi[oa]|\d)|${SCALE})`, "i");
 
+// "$5,000-$10,000", "$5,000 to $10,000", "between $5,000 and $10,000" are ranges. "$20,000 - 10% fee" and "Check 4471 - $318" are not.
+const BETWEEN = /(?<![A-Za-zÀ-ÿ])(?:between|entre)\s(?:US)?\$?$/i;
+const USD_RANGE_AFTER = /^\s?[-–—]\s?(?:\$|\d{1,3}[.,]\d{3}|\d{4,})|^[-–—]\d|^\s(?:to|al?|or|o|hasta)\s(?:\$\s?\d|\d{1,3}[.,]\d{3})/i;
+const USD_RANGE_BEFORE = /(?:\$\s?\d[\d.,]*|\d[.,]\d{3})\s?(?:[-–—]\s?|\s(?:to|al?|or|o|hasta)\s)$|\d[-–—]$|(?<![A-Za-zÀ-ÿ])(?:between|entre)\s\$?\d[\d.,]*\s(?:and|y)\s$/i;
+const PCT_JOIN = String.raw`(?:\s?[-–—]\s?|\s(?:to|or|al?|o|hasta)\s)`;
+const PCT_RANGE_BEFORE = new RegExp(
+  String.raw`(?<![\d.,$]|\$\s)\d{1,3}(?:[.,]\d+)?\s?${PCT_MARK}?${PCT_JOIN}$|(?:between|entre)\s\d{1,3}(?:[.,]\d+)?\s?${PCT_MARK}?\s(?:and|y)\s$`, "i");
+const PCT_RANGE_AFTER = new RegExp(String.raw`^${PCT_JOIN}\d{1,3}(?:[.,]\d+)?\s?${PCT_MARK}`, "i");
+
 /** Dollars from a letter, or NaN when the text could mean two things. */
 function letterDollars(run: string, scaleWord: string, prefixed: boolean, before: string, after: string, milIsThousand: boolean): number {
   const scale = scaleOf(scaleWord, milIsThousand);
   // "12 mil 400 dólares", "$1 million and a half", "$1,234-$5,678": more than the part I grabbed.
   if (SCALE_BEFORE.test(before) || (scaleWord !== "" && SCALE_AFTER.test(after))) return Number.NaN;
-  if (/^\s?[-–—]\s?\$?\d/.test(after) || /\d\s?[-–—]\s?$/.test(before)) return Number.NaN;
+  if (USD_RANGE_AFTER.test(after) || USD_RANGE_BEFORE.test(before)) return Number.NaN;
+  if (BETWEEN.test(before) && /^\s(?:and|y)\s\$?\d/i.test(after)) return Number.NaN;
   if (/^[½⅓⅔¼¾]|^\s[½⅓⅔¼¾]/.test(after)) return Number.NaN;
   if (/\s/.test(run)) {
     if (!TAIL.test(after)) return Number.NaN;
@@ -121,14 +132,17 @@ function letterDollars(run: string, scaleWord: string, prefixed: boolean, before
 /** A percent from a letter, or NaN for "10-15%", "33 1/3%", "10½%" and "10,125%" (10.125 or 10125?). */
 function letterPct(run: string, before: string, after: string): number {
   if (/[½⅓⅔¼¾]/.test(run) || /^\d{1,3},\d{3}$/.test(run)) return Number.NaN;
-  if (/\/\s?$/.test(before) || /\d\s?%?\s?(?:[-–—]|\s(?:to|or|a|o)\s)\s?$/.test(before)) return Number.NaN;
-  if (/^\s?(?:[-–—]|\s?(?:to|or|a|o)\s)\s?\d+(?:[.,]\d+)?\s?%/.test(after)) return Number.NaN;
+  if (/\/\s?$/.test(before) || PCT_RANGE_BEFORE.test(before) || PCT_RANGE_AFTER.test(after)) return Number.NaN;
+  if (BETWEEN.test(before) && /^\s(?:and|y)\s\d/i.test(after)) return Number.NaN;
   const n = parseNumber(run) ?? Number.NaN;
   return n > 1000 ? Number.NaN : n;
 }
 
 /** "100% legal", "100% gratis": a slogan, not a fee. */
 const SLOGAN = /^\s*(?:guarante|legal|safe|free|risk|secure|legit|real|gratis|segur|garantiz|leg[ií]tim|confiable)/i;
+
+/** A number written in millions or more. */
+const HUGE = /mill|bill|trill|mln|mm|bn|\d[mb]\b/i;
 
 const asText = (n: number): string => (Number.isInteger(n) ? String(n) : n.toFixed(2));
 const asDollars = (n: number): string =>
@@ -138,19 +152,24 @@ function windowAround(text: string, start: number, end: number, re: RegExp): boo
   return re.test(text.slice(Math.max(0, start - NEAR), Math.min(text.length, end + NEAR)));
 }
 
+/** Letters between this number and the closest such word. A new line or sentence in between counts as further away. */
+function distance(text: string, n: { start: number; end: number }, re: RegExp): number {
+  const from = Math.max(0, n.start - NEAR - 20);
+  let best = Infinity;
+  for (const m of text.slice(from, n.end + NEAR + 20).matchAll(new RegExp(re.source, "gi"))) {
+    const a = from + m.index;
+    const b = a + m[0].length;
+    if (a < n.end && b > n.start) continue; // the "percent" in "98 percent" itself
+    const gap = a >= n.end ? text.slice(n.end, a) : text.slice(b, n.start);
+    best = Math.min(best, gap.length + (/\n|[.!?]\s/.test(gap) ? 35 : 0));
+  }
+  return best;
+}
+
 /** Which kind of word is closest to this number, and how far: a fee word or a money word (ties go to money). */
 function nearest(text: string, n: { start: number; end: number }): { kind: "fee" | "money" | null; far: number } {
-  const slice = (re: RegExp): number => {
-    let best = Infinity;
-    for (const m of text.matchAll(new RegExp(re.source, "gi"))) {
-      if (m.index === undefined) continue;
-      const d = m.index >= n.end ? m.index - n.end : Math.max(0, n.start - (m.index + m[0].length));
-      best = Math.min(best, d);
-    }
-    return best;
-  };
-  const fee = slice(FEE_WORDS);
-  const money = slice(MONEY_WORDS);
+  const fee = distance(text, n, FEE_WORDS);
+  const money = distance(text, n, MONEY_WORDS);
   const far = Math.min(fee, money);
   if (far > NEAR) return { kind: null, far };
   return { kind: fee < money ? "fee" : "money", far };
@@ -196,7 +215,12 @@ export function scanLetter(raw: string): LetterScan {
   const unreadPcts = allPcts.filter((n) => Number.isNaN(n.value));
   // An unreadable percent by the fee words leaves the fee box empty, so another number never takes its place.
   const unreadFeePct = unreadPcts.some((n) => windowAround(text, n.start, n.end, FEE_WORDS)) || (unreadPcts.length > 0 && pcts.length === 0);
-  const feePct = unreadFeePct ? undefined : pcts.find((n) => windowAround(text, n.start, n.end, FEE_WORDS)) ?? (pcts.length === 1 ? pcts[0] : undefined);
+  // "You keep 80%. We take 20% as our fee": the percent closest to a fee word is the fee.
+  const closestPct = pcts
+    .filter((n) => windowAround(text, n.start, n.end, FEE_WORDS))
+    .map((n) => ({ n, far: Math.min(distance(text, n, FEE_NOT_PERCENT), 999) }))
+    .sort((a, b) => a.far - b.far)[0]?.n;
+  const feePct = unreadFeePct ? undefined : closestPct ?? (pcts.length === 1 ? pcts[0] : undefined);
   let fee = "";
   let unit: FeeUnit = "pct";
   if (feePct) {
@@ -224,8 +248,12 @@ export function scanLetter(raw: string): LetterScan {
     fee = asText(feeUsd.value);
     unit = "usd";
   }
-  const rest = usd.filter((n) => n !== feeUsd);
+  const others = usd.filter((n) => n !== feeUsd);
+  // "The State holds $15 billion. We found $6,700": the huge number is a boast unless it is the only one.
+  const plain = others.filter((n) => !HUGE.test(n.text));
+  const rest = plain.length > 0 ? plain : others;
   const amountHit = unreadAmount ? undefined :
+    rest.find((n) => /\btotal\b[^\n\d.]{0,25}$/i.test(text.slice(Math.max(0, n.start - 35), n.start))) ??
     rest.find((n) => windowAround(text, n.start, n.end, MONEY_WORDS)) ??
     [...rest].sort((a, b) => b.value - a.value)[0];
   if (amountHit) hits.push({ kind: "amount", start: amountHit.start, end: amountHit.end, text: amountHit.text });
