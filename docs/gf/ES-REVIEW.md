@@ -34,7 +34,7 @@ A native speaker should check the terms marked with a star first.
 - Kinds of money ("Accounts payable") now show in Spanish on group pages, the random find and /es/explore. The Spanish names were already in the data (insights.json). If a code has no Spanish name, the State's English words still show.
 - /es/research: dates, income, age and field rows, table titles and the note under the tables are now in Spanish.
 - "1 grupo tienen" is fixed for one group ("A 1 grupo de 487 le deben...").
-- Cut-off text: two bar labels on /es/explore at 1440, and words broken in the middle in the notice table at 390.
+- Cut-off text: two bar labels on /es/explore at 1440, and row names broken in the middle of a word in the notice table at 390 (long group names there still break, in both languages).
 - The "English" link in the header now opens the same page on explore, the extension page and the printable notice.
 - The Chrome extension zip was rebuilt with the new words.
 

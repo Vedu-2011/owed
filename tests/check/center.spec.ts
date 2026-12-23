@@ -106,7 +106,7 @@ test.describe("/check round 2", () => {
     await expect(page.getByTestId("org-line")).toContainText("lo máximo que puede cobrar un buscador es");
     await page.getByTestId("sample-upfrontBank").click();
     await expect(page).toHaveURL(/\/es\/check\?go=1/);
-    await expect(page.getByTestId("verdict")).toHaveText("Alto. Lo que me contó rompe las reglas de California.");
+    await expect(page.getByTestId("verdict")).toHaveText("Alto. Lo que me contó va contra las reglas de California.");
     await expect(page.getByTestId("packet-link").first()).toHaveAttribute("href", `/es/check/packet?org=${ONE}`);
     await noSeriousAxe(page);
   });

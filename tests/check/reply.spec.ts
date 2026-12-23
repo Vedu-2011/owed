@@ -10,7 +10,7 @@ async function noSeriousAxe(page: Page) {
 
 for (const [lang, base, decline, idLine] of [
   ["en", "/check", "No thank you", "State property ID"],
-  ["es", "/es/check", "No, gracias", "número de propiedad"],
+  ["es", "/es/check", "No, gracias", "ID de propiedad"],
 ] as const) {
   test.describe(`reply writer (${lang})`, () => {
     test("fair offer: a reply with a toggle for the property-ID line, no network call", async ({ page }) => {
