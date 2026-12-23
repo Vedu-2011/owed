@@ -16,7 +16,11 @@ export interface ActionData {
   /** How many Confirmed properties make up that money. */
   count: number;
   /** The State's property IDs, biggest amount first. Only for Confirmed. */
-  ids: readonly { id: string; cents: number }[];
+  ids: readonly { id: string; cents: number; started?: boolean }[];
+  /** Part of confirmedCents where the State's file says someone already started a claim. */
+  startedCents: number;
+  /** Confirmed records the State lists with no dollar amount (company shares, for example). Only used when there is no Confirmed cash. */
+  noAmountCount: number;
   /** Likely records that are not paid yet (counted, never added to the money). */
   likelyCount: number;
   fileDate: string;
@@ -31,10 +35,15 @@ export function actionFrom(r: OrgResult): ActionData {
     r.matches.filter((m) => m.tier === "likely" && byId.get(m.propertyId)?.claimState !== "paid").map((m) => m.propertyId),
   );
   const state: ActionState = cash.confirmedCents > 0 ? "confirmed" : likely.size > 0 ? "likely" : "none";
-  const ids = state === "confirmed" ? cash.rows.map((x) => ({ id: x.id, cents: x.cents })) : [];
+  const ids = state === "confirmed" ? cash.rows.map((x) => ({
+    id: x.id, cents: x.cents, ...(byId.get(x.id)?.claimState === "pending" ? { started: true } : {}),
+  })) : [];
   return {
     ein: r.org.ein, name: r.org.name, city: r.org.city ?? "", state,
     confirmedCents: state === "confirmed" ? cash.confirmedCents : 0,
-    count: ids.length, ids, likelyCount: likely.size, fileDate: r.fileDate,
+    count: ids.length, ids,
+    startedCents: ids.reduce((s, x) => s + (x.started ? x.cents : 0), 0),
+    noAmountCount: state === "confirmed" ? 0 : cash.rows.length,
+    likelyCount: likely.size, fileDate: r.fileDate,
   };
 }

@@ -9,7 +9,7 @@ function readSecondCheck(): { pairs: number; percent: number; low: number; high:
   try {
     const r = JSON.parse(fs.readFileSync(path.join(process.cwd(), "analysis", "recall-v2", "results.json"), "utf8"));
     const { pointRecallConfirmed: p, recallConfirmed: c } = r.strict.recall;
-    return { pairs: r.pairs, percent: p * 100, low: c.low * 100, high: c.high * 100 };
+    return { pairs: r.countedSampled, percent: p * 100, low: c.low * 100, high: c.high * 100 };
   } catch {
     return null;
   }
@@ -24,7 +24,7 @@ const WORDS = {
       "A match can be wrong, and no result does not mean nothing is owed.",
     ],
     second: (n: string, p: string, lo: string, hi: string) =>
-      `A larger second check on Dec 23 (${n} pairs, same blind method) found ${p}% (95% range ${lo}% to ${hi}%). Both say the total is a floor.`,
+      `A larger second check on Dec 23 (${n} pairs, each read by two blind AI reviewers) found ${p}% (95% range ${lo}% to ${hi}%). Both say the total is a floor.`,
   },
   es: {
     title: "La versión corta",
@@ -34,7 +34,7 @@ const WORDS = {
       "Una coincidencia puede estar mal, y no encontrar nada no significa que no se deba nada.",
     ],
     second: (n: string, p: string, lo: string, hi: string) =>
-      `Una segunda revisión más grande, el 23 de diciembre (${n} pares, el mismo método a ciegas), encontró ${p}% (rango de 95%: ${lo}% a ${hi}%). Las dos dicen que el total es un mínimo.`,
+      `Una segunda revisión más grande, el 23 de diciembre (${n} pares, cada uno leído a ciegas por dos revisores de IA), encontró ${p}% (rango de 95%: ${lo}% a ${hi}%). Las dos dicen que el total es un mínimo.`,
   },
 } as const;
 

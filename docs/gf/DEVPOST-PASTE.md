@@ -9,11 +9,11 @@ Owed
 ## Field: Tagline (60 characters or less)
 $3.98M the State holds for 487 nonprofits: claim free
 
-## Field: About the project (paste everything between the two lines; 5556 characters)
+## Field: About the project (paste everything between the two lines; 5634 characters)
 -----
 **Aiming for: Best Practical Impact.**
 
-**Why this is fintech:** Owed checks a financial contract, a finder's fee, against California's 10% cap, flags up-front fees, and the free claim kit gets the money back without a finder.
+**Why this is fintech:** Owed checks a financial contract, a finder's fee, against California's 10% cap, flags up-front fees, and the free claim kit helps a group claim it free, without a finder.
 
 **Owed won Best Education & Social Impact at BUILD 4 ALL (Dec 2026).** 
 
@@ -35,7 +35,7 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 |---|---|
 | Confirmed money the State holds | **$3,977,248.02** for **487** groups (State file Dec 16, 2026) |
 | Accuracy | **100 of 100 right, 0 wrong** (two AI reviewers, not a person) |
-| Floor | The list finds only part of the real matches, so $3,977,248.02 is a floor. Confirmed holds only about 17% of the real matches I can find (95% range 3.5% to 23.5%). A larger second check on Dec 23 (2,046 pairs, same blind method) found 20.2% (95% range 13.0% to 25.4%). Both say the total is a floor. |
+| Floor | The list finds only part of the real matches, so $3,977,248.02 is a floor. Confirmed holds only about 17% of the real matches I can find (95% range 3.5% to 23.5%). A larger second check on Dec 23 (1,873 pairs, two blind AI reviewers) found 20.2% (95% range 13.0% to 25.4%). Both say the total is a floor. |
 | Second state, Oklahoma | $387,614.27 for 165 groups; 99 of 100 checked pairs right, 0 wrong. "Reported", not "unclaimed" (its file has no claim status) |
 
 **Before this competition:** I built Owed Dec 5–12, 2026 for BUILD 4 ALL: it matches the State's unclaimed-property file to the IRS nonprofit list, with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** an "Is this offer fair?" checker for finder fees, a letter scanner and reply writer, a claim packet, a money check-up, a Chrome extension, a page on where nonprofit money gets lost, fresh data, a new accuracy check, a research page, Oklahoma, Spanish pages. **AI:** Claude Code wrote the code; no AI in the money math.
@@ -77,12 +77,12 @@ John V. Orth (UNC Law, emeritus) said I may quote him: the state "should handle 
 ## Disclosure
 **Pre-existing work:** Owed from BUILD 4 ALL (Dec 5–12, 2026): https://devpost.com/software/owed-j7934s. **New for this event:** everything in "Built for this competition" above, from the git history after Dec 17, 5:30 PM PT (docs/gf/DISCLOSURE.md).
 **AI help:** Claude Code (Anthropic) wrote the code from my plans; blind Claude reviewers (not a person) labeled pairs; I recorded the voiceover myself. The site makes no AI call. **I made myself:** the idea, the rules, the safety wording.
-**Third party:** public State and IRS files; the tools in "Built with" plus Base UI and MiniSearch.
+**Third party:** public State and IRS files; the tools in "Built with" plus Base UI, MiniSearch, GSAP, Lenis, three.js, React Three Fiber and drei (motion and 3D).
 
 -----
 
 ## Field: Built with (tags, comma separated)
-Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Zod, DuckDB, Parquet, Vitest, Playwright, axe-core, Vercel, Upstash Redis
+Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Zod, GSAP, Lenis, three.js, DuckDB, Parquet, Vitest, Playwright, axe-core, Vercel, Upstash Redis
 
 ## Field: Try-it links
 - Live site: https://owed-ashen.vercel.app

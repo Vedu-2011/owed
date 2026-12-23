@@ -13,6 +13,7 @@ import { SampleNote } from "@/components/sample-note";
 import { SavingsLine } from "@/components/check/SavingsLine";
 import { ActionResult } from "@/components/home/ActionResult";
 import { actionFrom } from "@/lib/check/action";
+import { actionStrings } from "@/lib/ui/action-strings";
 import type { Match, OrgResult, Property, Tier } from "@/lib/schema";
 import { DATA_SOURCE, readAllOrgs, readOrg } from "@/lib/ui/data";
 import { OK_CLAIM_URL, readAllOkOrgs, readOkOrg } from "@/lib/ui/ok-data";
@@ -59,6 +60,7 @@ export function OrgView({ ein, lang, state = "ca" }: { ein: string; lang: Lang; 
   const group = kindGroupOf(org.kind);
   const started = claimStarted([result]).dollars;
   const action = actionFrom(result);
+  const a = actionStrings(lang);
   // Records in the order they show (strongest tier first); the first few show, the rest wait behind a button.
   const ordered = TIER_ORDER.flatMap((tier) => matches.filter((m) => m.tier === tier));
   const place = new Map(ordered.map((m, i) => [m, i]));
@@ -97,7 +99,7 @@ export function OrgView({ ein, lang, state = "ca" }: { ein: string; lang: Lang; 
                   {started > 0 ? <p className="text-base font-semibold text-amber-ink" data-testid="org-claim-started">{o.claimStarted(formatDollars(started, { cents: true }))}</p> : null}
                 </>
               ) : (
-                <p className="text-lg">{t.noStrong}</p>
+                <p className="text-lg" data-testid="org-no-cash">{action.noAmountCount > 0 ? `${a.noAmountTitle(action.noAmountCount)} ${a.noAmountBody}` : t.noStrong}</p>
               )}
               {likely > 0 && <p className="text-base text-quiet">{t.plusLikely(sure > 0, formatDollars(likely, { cents: true }))}</p>}
               <p className="text-base text-quiet">

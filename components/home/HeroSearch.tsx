@@ -6,6 +6,7 @@ import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent,
 import type { ActionData } from "@/lib/check/action";
 import { actionStrings } from "@/lib/ui/action-strings";
 import { kindGroupOf, type GroupRow } from "@/lib/ui/home-data";
+import { EARLY_DONE_EVENT } from "@/lib/ui/early-typing";
 import { HOME_STRINGS } from "@/lib/ui/home-strings";
 import { formatDollars } from "@/lib/ui/money";
 import { closeNames, searchOrgs } from "@/lib/ui/search";
@@ -46,7 +47,9 @@ export function HeroSearch({ rows: givenRows, defaultQuery, lang, orgBase, actio
   const [ready, setReady] = useState(false);
 
   // Text typed before the page finished loading lives only in the input box; pick it up once React is running.
+  // (The event first lets the early-typing script hand over anything typed into the loading shell's box, then switches it off.)
   useEffect(() => {
+    window.dispatchEvent(new Event(EARLY_DONE_EVENT));
     const early = inputRef.current?.value ?? "";
     if (early && early !== defaultQuery) { setQuery(early.slice(0, 100)); setTyped(true); }
     setReady(true);
@@ -72,7 +75,7 @@ export function HeroSearch({ rows: givenRows, defaultQuery, lang, orgBase, actio
 
   function onInputKey(e: KeyboardEvent<HTMLInputElement>) {
     if (e.key === "ArrowDown" && shown.length > 0) { e.preventDefault(); links()[0]?.focus(); }
-    if (e.key === "Escape") { setQuery(""); setPicked(null); if (inputRef.current) inputRef.current.value = ""; }
+    if (e.key === "Escape") { setQuery(""); setPicked(null); setAnnounce(""); if (inputRef.current) inputRef.current.value = ""; }
   }
 
   function onData(d: ActionData | null) {

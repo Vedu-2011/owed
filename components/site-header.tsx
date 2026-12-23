@@ -63,7 +63,7 @@ export function SiteHeader() {
   return (
     <header className="site-cap print:hidden" data-open={open ? "true" : undefined}>
       <div className="cap">
-        <Link href={es ? "/es" : "/"} prefetch={false} className="cap-name">Owed</Link>
+        <Link href={es ? "/es" : "/"} prefetch={false} className="cap-name" onClick={() => setOpen(false)}>Owed</Link>
         <nav ref={navRef} aria-label={es ? "Principal" : "Main"} id={LINKS_ID} className="cap-nav">
           <ul>
             {nav.map((item) => (
@@ -75,7 +75,7 @@ export function SiteHeader() {
             ))}
           </ul>
         </nav>
-        <a href={switchHref(pathname)} lang={es ? "en" : "es"} hrefLang={es ? "en" : "es"} className="cap-link cap-lang">
+        <a href={switchHref(pathname)} lang={es ? "en" : "es"} hrefLang={es ? "en" : "es"} className="cap-link cap-lang" onClick={() => setOpen(false)}>
           {es ? "English" : "Español"}
         </a>
         <button ref={menuButton} type="button" className="cap-link cap-menu" aria-expanded={open} aria-controls={LINKS_ID} onClick={() => setOpen(!open)}>

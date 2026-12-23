@@ -44,6 +44,8 @@ export function CheckSlot({ text }: { text: CheckFaceText }) {
     };
   }, []);
 
+  const backToStill = () => { setLive(false); setLoad(false); };
+
   return (
     <div className="fx-check" data-live={live ? "true" : undefined} aria-hidden="true">
       <div className="fx-check-still" data-intro="check">
@@ -52,8 +54,8 @@ export function CheckSlot({ text }: { text: CheckFaceText }) {
         <span className="fx-check-payee">{text.payee}</span>
       </div>
       {load ? (
-        <SceneBoundary onError={() => { setLive(false); setLoad(false); }}>
-          <div className="fx-check-live"><CheckScene text={text} onReady={() => setLive(true)} /></div>
+        <SceneBoundary onError={backToStill}>
+          <div className="fx-check-live"><CheckScene text={text} onReady={() => setLive(true)} onLost={backToStill} /></div>
         </SceneBoundary>
       ) : null}
     </div>

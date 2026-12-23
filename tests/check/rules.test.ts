@@ -128,7 +128,7 @@ describe("sources and words", () => {
     readIf(`${process.env.HOME}/Hackathons/_data/owed/gf/_notes/safety-and-framing.md`),
     readIf(`${process.env.HOME}/Hackathons/_data/owed/gf/RESEARCH-lanes.md`),
   ].join("\n");
-  const hasResearch = research.length > 0;
+  const hasResearch = research.trim().length > 0;
 
   it("every finding cites at least one source", () => {
     for (const row of T) for (const f of checkOffer(row.input).findings) expect(f.sources.length).toBeGreaterThan(0);

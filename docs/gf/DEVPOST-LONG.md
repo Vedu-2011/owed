@@ -12,7 +12,7 @@ $3.98M the State holds for 487 nonprofits: find it free
 -----
 **Aiming for: Best Practical Impact.**
 
-**Why this is fintech:** Owed checks a financial contract, a finder's fee, against California's 10% cap, flags up-front fees, and the free claim kit gets the money back without a finder.
+**Why this is fintech:** Owed checks a financial contract, a finder's fee, against California's 10% cap, flags up-front fees, and the free claim kit helps a group claim it free, without a finder.
 
 **Owed won Best Education & Social Impact at BUILD 4 ALL (Dec 2026).** 
 
@@ -34,7 +34,7 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 |---|---|
 | Confirmed money the State holds | **$3,977,248.02** for **487** groups (State file Dec 16, 2026) |
 | Accuracy | **100 of 100 right, 0 wrong** (two AI reviewers, not a person) |
-| Floor | The list finds only part of the real matches, so $3,977,248.02 is a floor. Confirmed holds only about 17% of the real matches I can find (95% range 3.5% to 23.5%). A larger second check on Dec 23 (2,046 pairs, same blind method) found 20.2% (95% range 13.0% to 25.4%). Both say the total is a floor. |
+| Floor | The list finds only part of the real matches, so $3,977,248.02 is a floor. Confirmed holds only about 17% of the real matches I can find (95% range 3.5% to 23.5%). A larger second check on Dec 23 (1,873 pairs, two blind AI reviewers) found 20.2% (95% range 13.0% to 25.4%). Both say the total is a floor. |
 | Second state, Oklahoma | $387,614.27 for 165 groups; 99 of 100 checked pairs right, 0 wrong. "Reported", not "unclaimed" (its file has no claim status) |
 
 **Before this competition:** I built Owed Dec 5–12, 2026 for BUILD 4 ALL: it matches the State's unclaimed-property file to the IRS nonprofit list, with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** an "Is this offer fair?" checker for finder fees, a letter scanner and reply writer, a claim packet, a money check-up, a Chrome extension, a page on where nonprofit money gets lost, fresh data, a new accuracy check, a research page, Oklahoma, Spanish pages. **AI:** Claude Code wrote the code; no AI in the money math.
@@ -117,7 +117,7 @@ A short video with a voiceover, plain words, Spanish pages, a "Try it in 60 seco
 **New for this event (from Dec 17, 2026):** the new parts under Creativity & Innovation and Execution & Functionality, from the git history after Dec 17, 5:30 PM PT. The full commit list is in docs/gf/DISCLOSURE.md.
 **AI help.** Claude Code (Anthropic) wrote the code from my plans. Claude chat helped me plan. Blind Claude reviewers (not a person) labeled name pairs in the accuracy checks. I recorded the video voiceover myself. There is no AI in the matcher or the money math, and the site makes no AI call.
 **What I made myself.** The idea, the rules and tiers, what to show and what to hold back, the safety wording, and the choice of what is new.
-**Third party.** Public State and IRS files; Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Zod, DuckDB, Parquet, Vitest, Playwright, axe-core, Vercel, Upstash Redis. Licenses: Method page credits.
+**Third party.** Public State and IRS files; Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Zod, DuckDB, Parquet, Vitest, Playwright, axe-core, Vercel, Upstash Redis, GSAP, Lenis, three.js, React Three Fiber and drei (motion and 3D). Licenses: Method page credits.
 
 ## Sources
 - State Controller, Download Unclaimed Property Records: https://sco.ca.gov/upd_download_property_records.html (file dated Dec 16, 2026)
@@ -130,7 +130,7 @@ A short video with a voiceover, plain words, Spanish pages, a "Try it in 60 seco
 -----
 
 ## Built with
-Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Zod, DuckDB, Parquet, Vitest, Playwright, axe-core, Vercel, Upstash Redis
+Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Zod, GSAP, Lenis, three.js, DuckDB, Parquet, Vitest, Playwright, axe-core, Vercel, Upstash Redis
 
 ## Try-it links
 - Live site: https://owed-ashen.vercel.app

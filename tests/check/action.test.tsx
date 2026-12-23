@@ -37,11 +37,20 @@ describe("actionFrom", () => {
   it("Confirmed records with no dollar amount do not make a money headline", () => {
     expect(actionFrom(result([prop("a", null)], [match("a", "confirmed")])).state).toBe("none");
   });
+  it("counts Confirmed records with no dollar amount, so the card does not say 'no match'", () => {
+    expect(actionFrom(result([prop("a", null)], [match("a", "confirmed")])).noAmountCount).toBe(1);
+    expect(actionFrom(result([prop("a", null), prop("b", 5)], [match("a", "confirmed"), match("b", "confirmed")])).noAmountCount).toBe(0);
+  });
+  it("adds up the part where a claim is already started and marks those IDs", () => {
+    const a = actionFrom(result([prop("a", 100, "pending"), prop("b", 40)], [match("a", "confirmed"), match("b", "confirmed")]));
+    expect(a).toMatchObject({ confirmedCents: 14_000, startedCents: 10_000 });
+    expect(a.ids).toEqual([{ id: "a", cents: 10_000, started: true }, { id: "b", cents: 4_000 }]);
+  });
 });
 
 const confirmed: ActionData = {
   ein: "123456789", name: "SOMIS TEST CHURCH", city: "Somis", state: "confirmed", confirmedCents: 131_420, count: 7,
-  ids: Array.from({ length: 7 }, (_, i) => ({ id: `100000000${i}`, cents: 1000 - i })), likelyCount: 0, fileDate: "2026-12-02",
+  ids: Array.from({ length: 7 }, (_, i) => ({ id: `100000000${i}`, cents: 1000 - i })), startedCents: 0, noAmountCount: 0, likelyCount: 0, fileDate: "2026-12-02",
 };
 const likely: ActionData = { ...confirmed, state: "likely", confirmedCents: 0, count: 0, ids: [], likelyCount: 2 };
 const none: ActionData = { ...likely, state: "none", likelyCount: 0 };
@@ -99,6 +108,18 @@ describe("ActionResult", () => {
     expect(html).toContain(lang === "en" ? "No match is not the same as owed nothing." : "Sin coincidencia no es lo mismo que no se le debe nada.");
     expect(html).not.toContain("check/packet");
     expect(html).not.toContain("Found it");
+  });
+  it.each([["en", "already started on"], ["es", "ya hay un reclamo iniciado por"]] as const)("a started claim is said on the card (%s)", (lang, words) => {
+    const all = renderToStaticMarkup(<ActionResult data={{ ...confirmed, startedCents: confirmed.confirmedCents }} lang={lang} headingId="t" />);
+    expect(all).toContain(`${words} ${lang === "en" ? "all of this money" : "todo este dinero"}`);
+    const some = renderToStaticMarkup(<ActionResult data={{ ...confirmed, startedCents: 5_000 }} lang={lang} headingId="t" />);
+    expect(some).toContain(`${words} $50.00`);
+    expect(renderToStaticMarkup(<ActionResult data={confirmed} lang={lang} headingId="t" />)).not.toContain("action-started");
+  });
+  it.each([["en", "no dollar amount (Confirmed)"], ["es", "sin una cantidad en dólares (Confirmado)"]] as const)("a Confirmed record with no amount is not called 'no match' (%s)", (lang, words) => {
+    const html = renderToStaticMarkup(<ActionResult data={{ ...none, noAmountCount: 1 }} lang={lang} headingId="t" />);
+    expect(html).toContain(words);
+    expect(html).not.toContain(lang === "en" ? "No match is not" : "Sin coincidencia");
   });
   it("English and Spanish strings have the same keys", () => {
     expect(Object.keys(ACTION_ES).sort()).toEqual(Object.keys(ACTION_EN).sort());

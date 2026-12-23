@@ -135,7 +135,7 @@ export function buildValues(): Record<string, string> {
     "skew.topShare": `${Math.round((topOrg.totalConfirmed / index.totals.confirmed.dollars) * 100)}%`,
     "skew.restCash": usd(Math.round(index.totals.confirmed.dollars - topOrg.totalConfirmed)).replace(/\.\d\d$/, ""),
     "skew.restOrgs": int(index.totals.confirmed.orgsWithCash - 1),
-    "recall2.pairs": int(json("analysis/recall-v2/results.json").pairs),
+    "recall2.pairs": int(json("analysis/recall-v2/results.json").countedSampled),
     "recall2.pct": pct1(r2.pointRecallConfirmed),
     "recall2.lo": pct1(r2.recallConfirmed.low),
     "recall2.hi": pct1(r2.recallConfirmed.high),

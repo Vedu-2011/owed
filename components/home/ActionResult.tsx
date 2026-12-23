@@ -38,7 +38,7 @@ function Step({ mark, children, testId }: { mark: string; children: ReactNode; t
   );
 }
 
-function IdRow({ id, cents, lang }: { id: string; cents: number; lang: Lang }) {
+function IdRow({ id, cents, started, lang }: { id: string; cents: number; started?: boolean; lang: Lang }) {
   const a = actionStrings(lang);
   return (
     <li className="flex items-center justify-between gap-3 rounded-lg bg-paper px-3 py-1.5" data-testid="action-id">
@@ -46,6 +46,7 @@ function IdRow({ id, cents, lang }: { id: string; cents: number; lang: Lang }) {
         <span className="sr-only">{a.idLabel} </span>
         <span className="font-mono tabular-nums" data-testid="action-id-value">{id}</span>
         {cents > 0 ? <span className="text-quiet"> · {money(cents)}</span> : null}
+        {started ? <span className="text-amber-ink"> · {a.startedTag}</span> : null}
       </span>
       <CopyButton text={id} label={a.copy} doneLabel={a.copied} failedLabel={a.copyFailed} ariaLabel={a.copyIdFor(id)} />
     </li>
@@ -60,6 +61,11 @@ function ConfirmedBody({ data, lang, fullPageHref }: { data: ActionData; lang: L
   const rest = data.ids.slice(IDS_FIRST);
   return (
     <>
+      {data.startedCents > 0 ? (
+        <p className="rounded-xl bg-amber-tint px-4 py-3 text-base font-semibold text-amber-ink" data-testid="action-started">
+          {data.startedCents >= data.confirmedCents ? a.startedAll : a.startedSome(money(data.startedCents))}
+        </p>
+      ) : null}
       <ol role="list" className="space-y-4">
         <Step mark="✓" testId="action-kit-step">
           <p className="text-lg"><span className="sr-only">{a.doneLabel} </span>{a.kitReady}</p>
@@ -73,13 +79,13 @@ function ConfirmedBody({ data, lang, fullPageHref }: { data: ActionData; lang: L
           <p className="text-lg"><span className="font-semibold">{a.nextLabel}</span> {a.nextTitle}</p>
           <p className="text-base text-quiet">{a.nextBody}</p>
           <ul role="list" className="space-y-1.5" data-testid="action-ids">
-            {first.map((r) => <IdRow key={r.id} id={r.id} cents={r.cents} lang={lang} />)}
+            {first.map((r) => <IdRow key={r.id} id={r.id} cents={r.cents} started={r.started} lang={lang} />)}
           </ul>
           {rest.length > 0 ? (
             <details>
               <summary className={`inline-flex min-h-11 cursor-pointer items-center ${LINK}`}>{a.moreIds(rest.length)}</summary>
               <ul role="list" className="mt-1.5 space-y-1.5">
-                {rest.map((r) => <IdRow key={r.id} id={r.id} cents={r.cents} lang={lang} />)}
+                {rest.map((r) => <IdRow key={r.id} id={r.id} cents={r.cents} started={r.started} lang={lang} />)}
               </ul>
             </details>
           ) : null}
@@ -106,7 +112,7 @@ function NotConfirmedBody({ data, lang, fullPageHref }: { data: ActionData; lang
   return (
     <div className="space-y-2" data-testid={likely ? "action-likely" : "action-none"}>
       <p className="text-lg font-semibold" lang="en" data-testid="action-name">{data.name}, {data.city}</p>
-      <p className="text-base">{likely ? a.likelyBody(data.likelyCount) : a.noneBody}</p>
+      <p className="text-base">{data.noAmountCount > 0 ? a.noAmountBody : likely ? a.likelyBody(data.likelyCount) : a.noneBody}</p>
       {likely ? <p className="text-base text-quiet">{a.likelyHow}</p> : null}
       <p className="flex flex-wrap gap-x-5">
         {fullPageHref ? <a href={fullPageHref} data-testid="action-full-page" className={`inline-flex min-h-11 items-center ${LINK}`}>{a.fullPage}</a> : null}
@@ -129,7 +135,7 @@ export function ActionResult({ data, lang, tone = "white", fullPageHref, heading
             {a.foundLead}<span className="text-money tabular-nums" data-testid="action-money">{money(data.confirmedCents)}</span>{a.foundMid}
             <span lang="en">{data.name}</span>{a.foundTail(data.count)}
           </>
-        ) : data.state === "likely" ? a.likelyTitle : a.noneTitle}
+        ) : data.noAmountCount > 0 ? a.noAmountTitle(data.noAmountCount) : data.state === "likely" ? a.likelyTitle : a.noneTitle}
       </h2>
       {confirmed ? <ConfirmedBody data={data} lang={lang} fullPageHref={fullPageHref} /> : <NotConfirmedBody data={data} lang={lang} fullPageHref={fullPageHref} />}
       <p className="rounded-xl bg-rose-tint px-4 py-3 text-base font-semibold text-rose-ink" data-testid="action-safety">{a.safety}</p>

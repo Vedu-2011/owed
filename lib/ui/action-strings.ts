@@ -11,6 +11,10 @@ export interface ActionStrings {
   foundLead: string;
   foundMid: string;
   foundTail: (count: number) => string;
+  /** Someone already started a claim on part (or all) of this money. */
+  startedSome: (money: string) => string;
+  startedAll: string;
+  startedTag: string;
   doneLabel: string;
   kitReady: string;
   kitButton: string;
@@ -39,6 +43,8 @@ export interface ActionStrings {
   likelyHow: string;
   likelyHowLink: string;
   claimHref: string;
+  noAmountTitle: (n: number) => string;
+  noAmountBody: string;
   noneTitle: string;
   noneBody: string;
   stateSearch: string;
@@ -51,6 +57,9 @@ export const ACTION_EN: ActionStrings = {
   foundLead: "Found it: the State is holding ",
   foundMid: " for ",
   foundTail: (n) => ` (${n} ${n === 1 ? "payment" : "payments"}, Confirmed).`,
+  startedSome: (m) => `The State's file says a claim is already started on ${m} of this. Ask your board who filed it before you claim those.`,
+  startedAll: "The State's file says a claim is already started on all of this money. Ask your board who filed it before you file again.",
+  startedTag: "claim started",
   doneLabel: "Done:",
   kitReady: "Your claim kit is ready.",
   kitButton: "Print / save the claim kit",
@@ -79,6 +88,8 @@ export const ACTION_EN: ActionStrings = {
   likelyHow: "Look at the records, then search the State's list yourself.",
   likelyHowLink: "How to check if this is yours",
   claimHref: "/claim",
+  noAmountTitle: (n) => `The State lists ${n} ${n === 1 ? "record" : "records"} for this group with no dollar amount (Confirmed).`,
+  noAmountBody: "It may be something other than cash, like company shares. I don't count it in the total. Search the State's list to see it. It's free.",
   noneTitle: "I couldn't confirm any money for this group.",
   noneBody: "No match is not the same as owed nothing. Search the State's list yourself. It's free.",
   stateSearch: "Search the State's list",
@@ -91,6 +102,9 @@ export const ACTION_ES: ActionStrings = {
   foundLead: "Lo encontré: el Estado tiene ",
   foundMid: " para ",
   foundTail: (n) => ` (${n} ${n === 1 ? "pago" : "pagos"}, Confirmado).`,
+  startedSome: (m) => `El archivo del Estado dice que ya hay un reclamo iniciado por ${m} de este dinero. Pregunte a su junta quién lo presentó antes de reclamar esa parte.`,
+  startedAll: "El archivo del Estado dice que ya hay un reclamo iniciado por todo este dinero. Pregunte a su junta quién lo presentó antes de presentar otro.",
+  startedTag: "reclamo iniciado",
   doneLabel: "Listo:",
   kitReady: "Su kit de reclamo está listo.",
   kitButton: "Imprimir / guardar el kit de reclamo",
@@ -119,6 +133,8 @@ export const ACTION_ES: ActionStrings = {
   likelyHow: "Mire los registros y luego busque usted mismo en la lista del Estado.",
   likelyHowLink: "Cómo comprobar si es suyo",
   claimHref: "/es/claim",
+  noAmountTitle: (n) => `El Estado tiene ${n} ${n === 1 ? "registro" : "registros"} de este grupo sin una cantidad en dólares (Confirmado).`,
+  noAmountBody: "Puede ser algo que no es efectivo, como acciones de una empresa. No lo cuento en el total. Búsquelo en la lista del Estado. Es gratis.",
   noneTitle: "No pude confirmar dinero para este grupo.",
   noneBody: "Sin coincidencia no es lo mismo que no se le debe nada. Busque usted mismo en la lista del Estado. Es gratis.",
   stateSearch: "Buscar en la lista del Estado",

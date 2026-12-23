@@ -89,7 +89,7 @@ function Coins() {
   );
 }
 
-export default function CheckScene({ text, onReady }: { text: CheckFaceText; onReady: () => void }) {
+export default function CheckScene({ text, onReady, onLost }: { text: CheckFaceText; onReady: () => void; onLost: () => void }) {
   const wrap = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
 
@@ -108,7 +108,11 @@ export default function CheckScene({ text, onReady }: { text: CheckFaceText; onR
         dpr={[1, 1.75]}
         frameloop={visible ? "always" : "never"}
         camera={{ position: [0, 0, 5.1], fov: 38 }}
-        onCreated={() => requestAnimationFrame(() => requestAnimationFrame(onReady))}
+        onCreated={({ gl }) => {
+          // The browser can take the 3D drawing away (low memory, driver reset): the slot then shows the still check again.
+          gl.domElement.addEventListener("webglcontextlost", onLost, { once: true });
+          requestAnimationFrame(() => requestAnimationFrame(onReady));
+        }}
         gl={{ antialias: true, alpha: true, powerPreference: "low-power" }}
         eventSource={typeof document === "undefined" ? undefined : document.documentElement}
         eventPrefix="client"

@@ -10,6 +10,26 @@ import { backgroundWord, hidingNav, howScene, reelScene, scrubStatement, sheetTo
 
 const PIN_QUERY = "(min-width: 1024px)";
 const LIGHT_FOLLOW_SECONDS = 0.9;
+const RESIZE_WAIT_MS = 200;
+const DRIFT_PX = 2;
+
+/** Search results and "near you" lists grow the page above the pinned scenes. When a pinned scene is no longer where it was
+ *  measured, measure again (after any scrolling stops), or it would pin too early. Returns a cleanup. */
+function remeasureOnGrowth(): () => void {
+  const main = document.getElementById("main");
+  if (!main) return () => {};
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const check = () => {
+    const moved = ScrollTrigger.getAll().some((t) => {
+      const spacer = t.pin?.parentElement;
+      return spacer?.classList.contains("pin-spacer") && Math.abs(spacer.getBoundingClientRect().top + window.scrollY - t.start) > DRIFT_PX;
+    });
+    if (moved) ScrollTrigger.refresh(true);
+  };
+  const ro = new ResizeObserver(() => { clearTimeout(timer); timer = setTimeout(check, RESIZE_WAIT_MS); });
+  ro.observe(main);
+  return () => { clearTimeout(timer); ro.disconnect(); };
+}
 
 /** Lenis smooth scroll, the load intro, hero parallax, the scrubbed statement, the pinned "how" scene, the clip reel,
  *  the background word and a soft light under the mouse. */
@@ -59,8 +79,10 @@ export function startHomeMotion(): () => void {
     offLight = () => window.removeEventListener("pointermove", move);
   }
   ScrollTrigger.refresh();
+  const offGrowth = remeasureOnGrowth();
 
   return () => {
+    offGrowth();
     offLight();
     offNav();
     after.revert();

@@ -42,7 +42,7 @@ const TOP_COUNTIES = 8;
 const TOP_GROUPS = 10;
 const SMALL_PICKS = 6;
 const SMALL_FIRST = 3;
-// SOMIS CHRISTIAN COMMUNITY CHURCH, Simi Valley: one savings account, near the typical size of a find.
+// One small church with one savings account, near the typical size of a find.
 const TYPICAL_FIND_EIN = "770039617";
 // The loading shell of "Money near you" sends no rows; its form falls back to a normal ?near= request.
 const NO_NEAR_DATA: NearData = { rows: [], towns: [], counties: [] };

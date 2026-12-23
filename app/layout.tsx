@@ -7,6 +7,7 @@ import { SiteHeader } from "@/components/site-header";
 import { HTML_LANG_SCRIPT, HtmlLang } from "@/components/html-lang";
 import { SkipLink } from "@/components/skip-link";
 import { INTRO_WAIT_SCRIPT } from "@/lib/motion/intro-wait";
+import { EARLY_TYPING_SCRIPT } from "@/lib/ui/early-typing";
 import { DATA_SOURCE, readIndex } from "@/lib/ui/data";
 import "./globals.css";
 import "./home.css";
@@ -33,6 +34,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: HTML_LANG_SCRIPT }} />
         {/* Home page, wide screens, motion allowed: hold the hero pieces until the load timeline shows them (lib/motion/intro-wait.ts). */}
         <script dangerouslySetInnerHTML={{ __html: INTRO_WAIT_SCRIPT }} />
+        {/* Keeps text typed into the home search before the page has finished loading (lib/ui/early-typing.ts). */}
+        <script dangerouslySetInnerHTML={{ __html: EARLY_TYPING_SCRIPT }} />
       </head>
       <body className="flex min-h-full flex-col bg-paper font-sans text-ink">
         <HtmlLang />
