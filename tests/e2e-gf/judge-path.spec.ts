@@ -75,7 +75,7 @@ for (const L of LANGS) {
       const form = page.getByTestId("check-form");
       await expect(form.locator("#amount")).toHaveValue(/1,?314\.20?/);
       await form.locator("#fee").fill(String(FEE_PCT));
-      await form.locator('input[name=unit][value="percent"], input[name=unit]').first().check();
+      await form.locator('input[name=unit][value="pct"]').check();
       await form.locator('button[type=submit]').click();
 
       // 4. Verdict: Stop, shows the 10% cap in dollars and what the church keeps
@@ -134,7 +134,10 @@ for (const L of LANGS) {
 for (const L of LANGS) {
   test(`search keeps text typed before the page is ready (${L.lang})`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto(L.prefix || "/", { waitUntil: "load" });
+    // A slow phone: 6x slower CPU, and type as soon as the first HTML arrives, before React is running.
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send("Emulation.setCPUThrottlingRate", { rate: 6 });
+    await page.goto(L.prefix || "/", { waitUntil: "commit" });
     await page.getByRole("searchbox").first().fill(L.search);
     await page.waitForLoadState("networkidle");
     await expect(page.getByRole("searchbox").first()).toHaveValue(L.search);
@@ -154,7 +157,7 @@ test("DEVPOST Try-it box has links", () => {
 for (const url of tryLinks) {
   test(`Try-it link 200: ${url}`, async ({ page }) => {
     const live = new URL(url);
-    const target = BASE + live.pathname + live.search; // same path on the site under test
+    const target = BASE + live.pathname + live.search; // same path on the site under test (production unless BASE_URL is set)
     const res = await page.goto(target);
     expect(res?.status()).toBe(200);
     await noErrorPage(page);

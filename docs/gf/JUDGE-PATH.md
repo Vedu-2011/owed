@@ -4,7 +4,10 @@ Site: https://owed-ashen.vercel.app (production, as deployed at test time).
 Test: `tests/e2e-gf/judge-path.spec.ts` · run with `npx playwright test -c tests/a11y judge-path`
 (BASE_URL defaults to production; set `BASE_URL=http://localhost:PORT` to test a local build).
 
-## Result: 8 of 10 PASS · 2 FAIL (one real bug, the same in English and Spanish)
+## Result: 8 of 10 tests PASS · 2 FAIL (one real bug, the same in English and Spanish)
+
+The 10 tests: 4 judge-path tests (EN/ES × 390/1440; each one does every row of the first table), 2 early-typing
+tests (EN, ES), 1 check that the Try-it box has links, 3 Try-it links. The 2 FAILs are the early-typing tests.
 
 | Check | EN 390 | EN 1440 | ES 390 | ES 1440 |
 |---|---|---|---|---|
@@ -23,7 +26,7 @@ Test: `tests/e2e-gf/judge-path.spec.ts` · run with `npx playwright test -c test
 The dollar amounts are not typed into the test: it reads $1,314.20 from `public-data/live/orgs/770039617.json`
 and works out 10% and 25% itself.
 
-"Try it" box in `docs/gf/DEVPOST.md` (each link opened on production):
+"Try it" box in `docs/gf/DEVPOST.md` (the test opens each link's path on the site under test; this run = production):
 
 | Link | Result |
 |---|---|
@@ -37,9 +40,10 @@ and works out 10% and 25% itself.
 - How to see it: open https://owed-ashen.vercel.app on a phone and type "somis" right away. When the page
   finishes loading, the box is empty and no result shows. Typing again works.
 - Test: `search keeps text typed before the page is ready (en)` and `(es)` FAIL on production.
-- I checked the same thing 4 ways (normal speed and 6× slower CPU): production loses the text every time.
-- The current `gf` branch (built locally at 3:15 AM PT, `next build` + `next start`) keeps the text every time,
-  normal and 6× slower CPU, and both tests PASS there. So the fix is already on `gf`; it is not live yet.
+- The test makes the browser 6× slower (like a cheap phone) and types as soon as the first HTML arrives.
+  Production loses the text every time. A separate quick script (not in the repo) also saw it at normal speed.
+- The current `gf` branch (`next build` + `next start` on my port 3057, 3:30 AM PT) keeps the text, and both
+  early-typing tests PASS there (10 of 10). So the fix is already on `gf`; it is not live yet.
 - FOR the planner (deploy step): the next production deploy of `gf` should fix it. Rerun this test right after.
 - A judge who reads the headline first (waits for the page) does not hit this: the main path passes.
 
