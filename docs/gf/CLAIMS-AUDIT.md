@@ -181,7 +181,7 @@ have one row per finding, not one per cell. Older checks, the plan docs and the 
 1. "A finder just offered to get it back for 25%": a made-up offer. The church and amount are real. The video labels it an example on screen.
 2. "Everything for this one is new": true of the four things named next, not of the whole app. The write-up's disclosure has the full split.
 3. "100 random matches": drawn at random from newly matched pairs, not from every match.
-4. "About 17%": the first recall check. The write-up and site lead with it too, then add the bigger check (about 20%).
+4. "About 17%": the first recall check. The write-up and site lead with it too. The write-up and /research then add the bigger check (about 20%); home and /method show only the 17% and its range.
 5. "All the data and code are free to download": my published data and code are. Raw State files and private label keys are not in the repo.
 6. "$1,182" and "$387,000" are cut short from $1,182.78 and $387,614.27. Not wrong for speech.
 

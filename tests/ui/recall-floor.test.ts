@@ -11,6 +11,6 @@ describe("recall floor", () => {
     expect(parseRecallFloor("about 30% of the real matches I can find (95% range 3% to 20%")).toBeNull();
   });
   it("finds the real report in this repo", () => {
-    expect(readRecallFloor()).not.toBeNull();
+    expect(readRecallFloor()).toEqual({ percent: 17, low: 3.5, high: 23.5 });
   });
 });

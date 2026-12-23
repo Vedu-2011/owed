@@ -100,7 +100,7 @@ export function pictures(): Picture[] {
     {
       file: "05-proof.png",
       kicker: "How sure am I?",
-      caption: `Two blind AI reviewers (not a person) called ${v["acc.right"]} of ${v["acc.pairs"]} new matches right (95% range ${v["acc.low"]} to 100%). The hard part: the Confirmed list holds only about ${v["recall.pct"]} of the real matches I can find in my first check; a bigger second check found about ${v["recall2.pct"]} (${v["recall2.lo"]} to ${v["recall2.hi"]}). So the headline is a floor.`,
+      caption: `Two blind AI reviewers (not a person) called ${v["acc.right"]} of ${v["acc.pairs"]} new matches right (95% range ${v["acc.low"]} to 100%). The hard part: the Confirmed list holds only about ${v["recall.pct"]} of the real matches I can find in my first recall check; a bigger second check found about ${v["recall2.pct"]} (${v["recall2.lo"]} to ${v["recall2.hi"]}). So the headline is a floor.`,
       url: "/research",
       cut: { from: "How often is Confirmed right?", to: "Newest file, new", fromTag: "h2", toTag: "tr", pad: 28, padBottom: 12 },
       mustShow: [`${v["acc.right"]} · 0 · 0`, v["acc.low"], "Two blind AI reviewers"],
