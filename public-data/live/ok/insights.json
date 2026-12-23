@@ -36,7 +36,7 @@
     {
       "code": "MS09",
       "label": "Credit Balance – Accounts Receivable",
-      "labelEs": "Saldo a favor – cuentas por cobrar",
+      "labelEs": "Saldo a favor del grupo en una cuenta",
       "properties": 31,
       "groups": 23,
       "cash": 23599.07
@@ -52,7 +52,7 @@
     {
       "code": "MS08",
       "label": "Accounts Payable",
-      "labelEs": "Cuentas por pagar",
+      "labelEs": "Pagos pendientes que le debían al grupo",
       "properties": 41,
       "groups": 27,
       "cash": 15840.05

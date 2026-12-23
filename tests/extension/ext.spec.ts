@@ -37,7 +37,7 @@ test("ProPublica page for a matched group shows the amount, holder, date and kit
   await page.goto(url);
   const card = page.getByTestId("owed-card");
   await expect(card).toContainText("$825.70 is waiting for this group at the State Controller");
-  await expect(card).toContainText("1 property held by THOMSON REUTERS");
+  await expect(card).toContainText("1 property sent to the State by THOMSON REUTERS");
   await expect(card).toContainText("file of December 16, 2026");
   await expect(card).toContainText("Never pay anyone to claim");
   await expect(card.getByRole("link", { name: "Make my claim kit" })).toHaveAttribute("href", "https://owed-ashen.vercel.app/check/packet?org=043091431");

@@ -84,7 +84,7 @@ export const KIT_ES: KitWords = {
   checklistHeading: "Su lista para reclamar",
   checklistLead: "Marque cada casilla en la copia impresa. Todo lo de abajo ya viene lleno con los datos de este grupo.",
   propertiesHeading: "Reclame cada una de estas en ClaimIt",
-  totalLine: (total, cap) => `Total: ${total}. Un buscador podría quedarse con hasta ${cap} (10%). Reclamarlo usted mismo es gratis.`,
+  totalLine: (total, cap) => `Total: ${total}. Un gestor que lo reclame por usted podría quedarse con hasta ${cap} (10%). Reclamarlo usted mismo es gratis.`,
   propertyLine: (id, amount, holder, reported) =>
     `ID de propiedad ${id} · ${amount} · de ${holder ?? "una entidad que el Estado no indica"} · ${reported ? `reportado el ${reported}` : "sin fecha de reporte en el archivo"}`,
   papersHeading: "Documentos que pide el Estado",
@@ -102,7 +102,7 @@ export const KIT_ES: KitWords = {
   fileHeading: "Dónde presentarlo",
   fileItems: [
     "ClaimIt, el sitio del Contralor del Estado: claimit.ca.gov. Reclamar es gratis.",
-    "Nunca le pague a nadie para reclamar. No necesita un buscador.",
+    "Nunca le pague a nadie para reclamar. No necesita un gestor.",
   ],
   noteHeading: "Nota para su junta directiva",
   noteDraftBadge: "BORRADOR. Edítela antes de usarla.",
@@ -111,7 +111,7 @@ export const KIT_ES: KitWords = {
     `A la junta directiva de ${v.name}:`,
     `La lista de propiedad no reclamada del Estado de California muestra ${v.total} para nuestro grupo, en ${v.count} ${plural(v.count, "propiedad", "propiedades")} (archivo del Estado del ${v.fileDate}).`,
     "Pido a la junta directiva que permita que una persona firme por nuestro grupo y reclame este dinero en ClaimIt, el sitio web del Estado.",
-    `Reclamar es gratis y no necesitamos un buscador. Un buscador podría quedarse con hasta ${v.cap} (10%) de este dinero.`,
+    `Reclamar es gratis y no necesitamos un gestor. Un gestor podría quedarse con hasta ${v.cap} (10%) de este dinero.`,
   ],
   signerBlank: "Nombre de quien firma: ______________________",
   titleBlank: "Cargo: ______________________",

@@ -123,7 +123,7 @@ export const ACTION_ES: ActionStrings = {
   copyIdFor: (id) => `Copiar el ID de propiedad ${id}`,
   moreIds: (n) => `Ver ${n} ID más`,
   claimButton: "Ir a ClaimIt, el sitio del Estado (gratis)",
-  offerLead: "¿Un buscador le hizo una oferta?",
+  offerLead: "¿Un gestor le hizo una oferta?",
   offerLink: "Revise la oferta",
   fullPage: "Ver la prueba en la página del grupo",
   back: "Volver a los resultados",

@@ -45,7 +45,7 @@ const ES: ReplyWords = {
     "Gracias por escribirnos sobre propiedad no reclamada. No, gracias. Reclamaremos directamente al Estado de California, lo cual es gratis.",
   askId:
     "Si cree que encontró dinero a nombre de nuestro grupo, envíenos el ID de propiedad del Estado para buscarlo nosotros mismos en el sitio del Contralor del Estado.",
-  cap: "Además, la ley de California (Código de Procedimiento Civil §1582) dice que un buscador no puede cobrar más del 10% de la propiedad recuperada.",
+  cap: "Además, la ley de California (Código de Procedimiento Civil §1582) dice que un gestor no puede cobrar más del 10% de la propiedad recuperada.",
   closing: "Gracias,",
   sign: ["[Su nombre]", "[Nombre del grupo]"],
   scamTitle: "Esto parece una estafa. Lo mejor es no responder.",

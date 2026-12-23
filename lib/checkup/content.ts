@@ -56,8 +56,8 @@ const QUESTIONS: readonly QuestionDef[] = [
     },
     source: null,
     data: (f) => line(
-      (p, g) => `${p} held by banks and payment apps for ${g}.`,
-      (p, g) => `${p} en manos de bancos y aplicaciones de pago para ${g}.`,
+      (p, g) => `${p} sent to the State by banks and payment apps, for ${g}.`,
+      (p, g) => `${p} que enviaron al Estado bancos y aplicaciones de pago, para ${g}.`,
       sum(f.kinds.bank, f.kinds.payments)),
   },
   {
@@ -97,7 +97,7 @@ const QUESTIONS: readonly QuestionDef[] = [
     source: null,
     data: (f) => line(
       (p, g) => `${p} that are unpaid bills owed to the group or other loose money, for ${g}.`,
-      (p, g) => `${p} que son cuentas por cobrar al grupo u otro dinero suelto, para ${g}.`,
+      (p, g) => `${p} que son pagos que le debían al grupo u otro dinero suelto, para ${g}.`,
       sum(f.types.MS08, f.types.MS17)),
   },
   {
@@ -156,15 +156,15 @@ const QUESTIONS: readonly QuestionDef[] = [
     },
     source: null,
     data: (f) => line(
-      (p, g) => `${p} held by insurance companies and health plans, for ${g}.`,
-      (p, g) => `${p} en manos de aseguradoras y planes de salud, para ${g}.`,
+      (p, g) => `${p} sent to the State by insurance companies and health plans, for ${g}.`,
+      (p, g) => `${p} que enviaron al Estado aseguradoras y planes de salud, para ${g}.`,
       sum(f.kinds.insurance, f.kinds.health_plan)),
   },
   {
     id: "fee",
     ask: {
       en: "If a finder offered to claim the group's money for a fee, would you know the most they may charge?",
-      es: "Si un buscador le ofreciera reclamar el dinero del grupo por una comisión, ¿sabría cuánto es lo máximo que puede cobrar?",
+      es: "Si un gestor le ofreciera reclamar el dinero del grupo por una comisión, ¿sabría cuánto es lo máximo que puede cobrar?",
     },
     todo: {
       en: "Learn the limit before anyone calls. Use the offer checker on this site, and never pay up front.",
@@ -172,12 +172,12 @@ const QUESTIONS: readonly QuestionDef[] = [
     },
     why: {
       en: "California law caps a finder's fee. Claiming on your own is free.",
-      es: "La ley de California pone un tope a la comisión de un buscador. Reclamar por su cuenta es gratis.",
+      es: "La ley de California pone un tope a la comisión de un gestor. Reclamar por su cuenta es gratis.",
     },
     source: "ccp1582_cap",
     data: (f) => ({
       en: (d) => `State law, checked ${d}: a finder may take no more than ${f.capPct}% of the money recovered.`,
-      es: (d) => `Ley estatal, revisada el ${d}: un buscador no puede quedarse con más del ${f.capPct}% del dinero recuperado.`,
+      es: (d) => `Ley estatal, revisada el ${d}: un gestor no puede quedarse con más del ${f.capPct}% del dinero recuperado.`,
     }),
   },
 ];
@@ -272,7 +272,7 @@ export const CHECKUP_ES: CheckupWords = {
   nextHeading: "Siguientes pasos",
   searchHere: "Encuentre su grupo en Owed",
   searchState: "Buscar en la lista del Estado (gratis)",
-  checkOffer: "¿Es justa la oferta de un buscador?",
+  checkOffer: "¿Es justa la oferta de un gestor?",
   safety: "Owed no es el Estado. Reclamar es gratis en el sitio del Contralor del Estado. Nunca le pague a nadie para reclamar.",
   learning: "Solo para aprender y revisar. No es consejo financiero ni legal.",
   printTitle: "Chequeo de dinero: mi lista de tareas",

@@ -12,7 +12,7 @@
     {
       "code": "MS08",
       "label": "Accounts Payable",
-      "labelEs": "Cuentas por pagar",
+      "labelEs": "Pagos pendientes que le debían al grupo",
       "properties": 14,
       "groups": 11,
       "cash": 18250.4

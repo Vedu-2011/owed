@@ -11,7 +11,7 @@ describe("SavingsLine", () => {
   });
   it("Spanish links to /es/check", () => {
     const html = renderToStaticMarkup(<SavingsLine confirmedDollars={1234.56} lang="es" />);
-    expect(html).toContain("Un buscador podría cobrar hasta $123.45 (10%)");
+    expect(html).toContain("Un gestor que lo reclame por usted podría cobrar hasta $123.45 (10%)");
     expect(html).toContain('href="/es/check?amount=1234.56"');
     expect(html).toContain('lang="es"');
   });

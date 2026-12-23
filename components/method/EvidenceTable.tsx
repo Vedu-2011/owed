@@ -68,7 +68,7 @@ const WORDS = {
       }
       if (m.street) {
         out.push([
-          "La regla de la calle subió propiedades a Confirmado sin error.",
+          "La regla de la calle pasó propiedades a Confirmado de forma confiable.",
           `${esDate(m.street.date)}: ${m.street.shown} propiedades sacadas solo de las que subió la regla de la calle. Es otro grupo de pares distinto de los sorteos de arriba.`,
           `${m.street.same} iguales, ${m.street.different} distintos, ${m.street.cantTell} no se pudieron decidir.`,
         ]);

@@ -11,7 +11,7 @@ const sample = (): Insights =>
 /** Two types: one huge single payment and many small ones (like the real MS02 case). */
 function skewed(topCash: number, topProps: number): Insights {
   const d = sample();
-  const small = { code: "MS08", label: "Accounts Payable", labelEs: "Cuentas por pagar", properties: 40, groups: 30, cash: 1000 };
+  const small = { code: "MS08", label: "Accounts Payable", labelEs: "Pagos pendientes que le debían al grupo", properties: 40, groups: 30, cash: 1000 };
   const big = { code: "MS02", label: "Commissions", labelEs: "Comisiones", properties: topProps, groups: 1, cash: topCash };
   const cash = topCash + 1000;
   return { ...d, totals: { groups: 31, properties: 40 + topProps, cash }, byPropertyType: [small, big] };
@@ -42,7 +42,7 @@ describe("bigSentence", () => {
 
   it("works in Spanish", () => {
     const s = bigSentence(skewed(3000, 1), "es")!;
-    expect(s.lead).toBe("Lo más común es cuentas por pagar: 40 de 41 pagos, $1,000 en total.");
+    expect(s.lead).toBe("Lo más común es pagos pendientes que le debían al grupo: 40 de 41 pagos, $1,000 en total.");
     expect(s.count).toBe("La mayor suma en dólares es comisiones: un solo pago de $3,000, de $4,000 (75%).");
   });
 
@@ -64,7 +64,7 @@ describe("pct", () => {
 describe("finderLine", () => {
   it("uses capPct and maxFeesAvoided from the file", () => {
     expect(finderLine(sample())).toBe("If every group used a finder at the 10% cap, finders could take up to $4,637. Claiming straight from the State is free.");
-    expect(finderLine(sample(), "es")).toContain("al límite del 10%, los buscadores podrían quedarse con hasta $4,637");
+    expect(finderLine(sample(), "es")).toContain("al límite del 10%, los gestores podrían quedarse con hasta $4,637");
     expect(finderLine(sample())).not.toMatch(/sav/i);
   });
 });
@@ -136,7 +136,7 @@ describe("spreadLines", () => {
     expect(s.middle).toBe("The middle group is owed $912. The average is $1,546, higher because a few big amounts pull it up.");
     expect(s.under500).toBe("13 groups of 30 are owed under $500.");
     expect(s.biggest).toBe("One single payment (accounts payable) is 26% of all the money.");
-    expect(spreadLines(sample(), "es")!.biggest).toBe("Un solo pago (cuentas por pagar) es el 26% de todo el dinero.");
+    expect(spreadLines(sample(), "es")!.biggest).toBe("Un solo pago (pagos pendientes que le debían al grupo) es el 26% de todo el dinero.");
     expect(spreadLines(sample(), "es")!.under500).toBe("A 13 grupos de 30 les deben menos de $500.");
   });
   it("adds 'one payment, not a pattern' when that type holds a single payment (EN + ES, under-1% grammar)", () => {

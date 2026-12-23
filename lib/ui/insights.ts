@@ -80,7 +80,7 @@ export function finderLine(d: Insights, lang: Lang = "en"): string {
   const fee = formatDollars(d.finderFee.maxFeesAvoided);
   const cap = `${d.finderFee.capPct}%`;
   return lang === "es"
-    ? `Si cada grupo usara un buscador al límite del ${cap}, los buscadores podrían quedarse con hasta ${fee}. Reclamar directamente con el Estado es gratis.`
+    ? `Si cada grupo usara un gestor al límite del ${cap}, los gestores podrían quedarse con hasta ${fee}. Reclamar directamente con el Estado es gratis.`
     : `If every group used a finder at the ${cap} cap, finders could take up to ${fee}. Claiming straight from the State is free.`;
 }
 

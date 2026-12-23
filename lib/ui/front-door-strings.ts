@@ -48,25 +48,25 @@ export const FRONT_DOOR_EN: FrontDoorStrings = {
 };
 
 export const FRONT_DOOR_ES: FrontDoorStrings = {
-  heroCheckButton: "Revise la oferta de un buscador",
+  heroCheckButton: "Revise la oferta de un gestor",
   heroSearchButton: "Busque su grupo",
-  heroLine: "Reclamar es gratis. Un buscador pagado puede cobrar hasta el 10%.",
+  heroLine: "Reclamar es gratis. Un gestor que recupera el dinero por usted puede cobrar hasta el 10%.",
   heroLink: "¿Le hicieron una oferta? Revísela",
   kicker: "Antes de firmar algo",
-  title: "Reclamar es gratis. Un buscador pagado puede cobrar hasta el 10%.",
+  title: "Reclamar es gratis. Un gestor que recupera el dinero por usted puede cobrar hasta el 10%.",
   body: (total, groups, fee) =>
-    `Algunas compañías ofrecen recuperar el dinero de un grupo a cambio de una parte. De los ${total} guardados para ${groups}, esa parte podría llegar a ${fee} en comisiones (un tope, no un ahorro: solo pasaría si cada grupo usara un buscador al límite del 10%). Reclamarlo usted mismo en el sitio del Estado cuesta $0.`,
-  lawNote: "California pone un límite del 10% a lo que cobra un buscador (Código de Procedimiento Civil §1582).",
+    `Algunas compañías (gestores) ofrecen recuperar el dinero de un grupo a cambio de una parte. De los ${total} guardados para ${groups}, esa parte podría llegar a ${fee} en comisiones (un tope, no un ahorro: solo pasaría si cada grupo usara un gestor al límite del 10%). Reclamarlo usted mismo en el sitio del Estado cuesta $0.`,
+  lawNote: "California pone un límite del 10% a lo que cobra un gestor (Código de Procedimiento Civil §1582).",
   cards: [
     { href: "/es/check", title: "¿Es justa esta oferta?", body: "Escriba lo que le quieren cobrar. Vea cuánto le queda y las señales de alerta.", testid: "door-check" },
-    { href: "/es/insights", title: "Dónde se pierde el dinero", body: "Qué tipo de dinero pierden los grupos y quién lo guarda.", testid: "door-insights" },
+    { href: "/es/insights", title: "Dónde se pierde el dinero", body: "Qué tipo de dinero pierden los grupos y quién lo tenía.", testid: "door-insights" },
     { href: "#start-here", title: "¿Es tesorero? Empiece aquí", body: "Tres pasos para recuperar el dinero de su grupo gratis.", testid: "door-start" },
   ],
   startTitle: "Tesorero: empiece aquí",
   startSub: "Tres pasos. Gratis, sin registrarse.",
   steps: [
     { title: "Busque el nombre de su grupo", body: "Use el cuadro de búsqueda al principio de esta página.", href: "#find", link: "Ir a la búsqueda" },
-    { title: "¿Le llamaron o le escribieron?", body: "Revise la oferta antes de firmar. Un buscador no puede cobrar más del 10%.", href: "/es/check", link: "Revisar una oferta" },
+    { title: "¿Le llamaron o le escribieron?", body: "Revise la oferta antes de firmar. Un gestor no puede cobrar más del 10%.", href: "/es/check", link: "Revisar una oferta" },
     { title: "Reclámelo usted, gratis", body: "En el propio sitio del Estado. Mi guía muestra cada paso.", href: "/es/claim", link: "Cómo reclamar" },
   ],
   realSite: "El sitio real del Estado es claimit.ca.gov. Escríbalo usted. No haga clic en enlaces de mensajes o correos que le pidan pagar.",

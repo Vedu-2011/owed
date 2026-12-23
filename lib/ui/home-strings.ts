@@ -254,7 +254,7 @@ export const HOME_ES: HomeStrings = {
   stateSearch: "Buscar en la lista del Estado",
   noMatchTitle: "Que no haya coincidencia no significa que no le deban nada.",
   closeNamesTitle: "¿Quiso decir alguno de estos?",
-  likelyHelp: "“Solo coincidencia probable” significa que está cerca, pero no es seguro. Lea los datos y compruebe usted mismo antes de reclamar.",
+  likelyHelp: "“Solo coincidencia probable” significa que se parece mucho, pero no estoy seguro de que sea el mismo grupo. Lea los datos y compruebe usted mismo antes de reclamar.",
   likelyHelpLink: "Cómo comprobar si es suyo",
   openGroup: "Abrir",
   confirmedShort: "confirmado",

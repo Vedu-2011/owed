@@ -76,7 +76,7 @@ export const NEAR_ES: NearStrings = {
   seeAll: (place) => `Ver todos los grupos de ${place}`,
   short: "Escriba los 5 dígitos del código postal.",
   none: (q) => `Ningún grupo de la lista de Owed está en "${q}".`,
-  noneHelp: "Eso no quiere decir que no haya dinero allí. Owed solo muestra organizaciones que pudo comparar. La lista del Estado tiene todo:",
+  noneHelp: "Eso no quiere decir que no haya dinero allí. Owed solo muestra organizaciones para las que encontró una coincidencia. La lista del Estado tiene todo:",
   stateSearch: "Buscar en la lista del Estado (gratis)",
   clear: "Borrar",
   groups: groupsEs,

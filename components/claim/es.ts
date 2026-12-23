@@ -60,7 +60,7 @@ export const CLAIM_ES: ClaimStrings = {
     "ClaimIt: cómo enviar documentos",
     "ClaimIt: cómo ver cómo va su reclamo",
     "ClaimIt: preguntas sobre reclamar",
-    "ClaimIt: sobre los buscadores que cobran",
+    "ClaimIt: sobre los gestores (quienes cobran por recuperar el dinero)",
     "Contralor del Estado: instrucciones para presentar un reclamo",
     "Contralor del Estado: reclamos de un negocio o de una organización sin fines de lucro (leí una copia guardada)",
   ].map((label, i) => ({ label, href: CLAIM_EN.sources[i].href })),

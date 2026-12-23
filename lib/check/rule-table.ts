@@ -48,7 +48,7 @@ const FEE_SAYS: Readonly<Record<Lang, Readonly<Record<string, string>>>> = {
     fee_zero: "Good to know. No fee is fine, and claiming yourself is free too.",
   },
   es: {
-    fee_over_cap: `Alto. Un buscador no puede cobrar más del ${CAP_PCT}%. Muestro por cuántos dólares se pasa la comisión.`,
+    fee_over_cap: `Alto. Un gestor no puede cobrar más del ${CAP_PCT}%. Muestro por cuántos dólares se pasa la comisión.`,
     fee_over_amount: "Alto. Usted se quedaría sin nada.",
     fee_at_cap: "Es bueno saberlo. Es lo máximo que permite la ley, y reclamarlo usted mismo es gratis.",
     fee_under_cap: "Es bueno saberlo. Está permitido, pero reclamarlo usted mismo sigue siendo gratis.",

@@ -8,7 +8,7 @@ const CASES = [
   { path: "/insights", lang: "en", h1: "Where nonprofit money gets lost", big: /The most common kind is/,
     finder: /If every group used a finder at the 10% cap, finders could take up to \$/, safety: "Owed is not the State.", learning: "For learning and checking only." },
   { path: "/es/insights", lang: "es", h1: "Dónde se pierde el dinero", big: /Lo más común es/,
-    finder: /Si cada grupo usara un buscador al límite del 10%/, safety: "Owed no es el Estado.", learning: "Solo para aprender y revisar." },
+    finder: /Si cada grupo usara un gestor al límite del 10%/, safety: "Owed no es el Estado.", learning: "Solo para aprender y revisar." },
 ];
 const SHOT_DIR = process.env.SHOT_DIR;
 

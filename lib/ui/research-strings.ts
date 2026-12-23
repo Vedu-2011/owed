@@ -240,7 +240,7 @@ export const RESEARCH_ES: ResearchStrings = {
     `Coincidencias confirmadas: ${cash} en ${properties} propiedades a nombre de ${groups} organizaciones. Archivo del Estado del ${fileDate}, lista del IRS del ${irsDate}.`,
   questionTitle: "La pregunta",
   question: "¿Cuánto del dinero no reclamado de California es de organizaciones sin fines de lucro que se podrían encontrar y avisar, y qué tipos de organizaciones se están quedando atrás?",
-  questionWhy: "Los grupos pequeños tienen poco dinero en caja. Unos cientos de dólares guardados por el Estado pueden importar a una PTA o a un banco de alimentos, y un buscador pagado puede quedarse con hasta el 10%.",
+  questionWhy: "Los grupos pequeños tienen poco dinero en caja. Unos cientos de dólares guardados por el Estado pueden importar a una PTA o a un banco de alimentos, y un gestor pagado puede quedarse con hasta el 10%.",
   dataTitle: "Los datos",
   dataSub: "Dos archivos públicos. Nada privado, nada comprado.",
   dataCaption: "Los dos archivos públicos que usa Owed, con sus fechas y tamaños",
@@ -336,7 +336,7 @@ export const RESEARCH_ES: ResearchStrings = {
   open: [
     { title: "¿Cuánto no encuentra Owed?", body: "Pedir a dos personas con experiencia en finanzas de organizaciones que etiqueten unos cientos de pares al azar, decir cada cuánto coinciden y estimar cobertura y precisión por tamaño del grupo, con rangos." },
     { title: "¿Quién se queda atrás, y por qué?", body: "Comparar los grupos con dinero en el Estado con todas las organizaciones por ingresos, antigüedad, condado y tipo, y probar si los grupos que se mudaron quedan sin contar." },
-    { title: "¿Cuánto cobran de verdad los buscadores?", body: "Comparar el tope legal del 10% con lo que los buscadores pagados cobraron de verdad, con registros de reclamos del Estado por tipo de reclamante si el Estado los comparte." },
+    { title: "¿Cuánto cobran de verdad los gestores?", body: "Comparar el tope legal del 10% con lo que los gestores pagados cobraron de verdad, con registros de reclamos del Estado por tipo de reclamante si el Estado los comparte." },
     { title: "¿De dónde viene el dinero?", body: "Seguir varias versiones del archivo del Estado en el tiempo: cuánto esperan las propiedades y si unas pocas entidades explican la mayor parte del dinero." },
     { title: "¿Ayuda avisarle a un grupo?", body: "Enviar avisos, con permiso, a una mitad al azar de los grupos encontrados y comparar los reclamos después. Esto necesita una revisión ética y un socio; no lo haría solo." },
   ],

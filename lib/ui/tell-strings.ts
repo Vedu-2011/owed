@@ -173,7 +173,7 @@ export const TELL_ES: TellStrings = {
       ? `El Contralor del Estado de California está guardando ${a.amount || "bienes"} para ${a.name} (${a.city}), según el archivo de propiedad no reclamada del Estado con fecha del ${a.date}.`
       : a.status === "likely"
         ? `Es posible que el Contralor del Estado de California esté guardando ${a.amount || "bienes"} para ${a.name} (${a.city}), según el archivo de propiedad no reclamada del Estado con fecha del ${a.date}. Es una coincidencia probable, no comprobada, así que revise los datos.`
-        : `El archivo de propiedad no reclamada del Contralor del Estado (con fecha del ${a.date}) tiene registros que podrían ser de ${a.name} (${a.city}). No es seguro.`;
+        : `El archivo de propiedad no reclamada del Contralor del Estado (con fecha del ${a.date}) tiene registros que podrían ser de ${a.name} (${a.city}). No hay certeza de que sean suyos.`;
     return [
       lead,
       "Reclamar es gratis en el sitio del propio Estado, claimit.ca.gov. Busque el nombre del grupo.",

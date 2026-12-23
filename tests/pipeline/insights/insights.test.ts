@@ -60,7 +60,7 @@ describe("buildInsights totals and sums", () => {
     const vendor = insights.byPropertyType.find((t) => t.code === "85");
     expect(vendor?.label).toBe("Vendor payments");
     expect(vendor?.labelEs).toBe("Pagos a proveedores");
-    expect(insights.byPropertyType.find((t) => t.code === "MS08")?.labelEs).toBe("Cuentas por pagar");
+    expect(insights.byPropertyType.find((t) => t.code === "MS08")?.labelEs).toBe("Pagos pendientes que le debían al grupo");
   });
   it("merges holder names that differ only by case or spaces", () => {
     const bank = insights.byHolderKind.find((k) => k.kind === "bank");

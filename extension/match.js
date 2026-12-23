@@ -119,7 +119,7 @@
       facts: function (p, g, data) {
         var props = p + (p === 1 ? " property" : " properties");
         var holders = g.h.join(", ") + (g.hm ? ", and " + g.hm + " more" : "");
-        return props + " held by " + holders + ".";
+        return props + " sent to the State by " + holders + ".";
       },
       asOf: function (d, data) { return "From the State Controller's file of " + d + (data.reported ? "; oldest report " + data.reported : "") + "."; },
       kit: "Make my claim kit",
@@ -142,7 +142,7 @@
       facts: function (p, g) {
         var props = p + (p === 1 ? " propiedad" : " propiedades");
         var holders = g.h.join(", ") + (g.hm ? " y " + g.hm + " más" : "");
-        return props + " en manos de " + holders + ".";
+        return props + (p === 1 ? " enviada" : " enviadas") + " al Estado por " + holders + ".";
       },
       asOf: function (d, data) { return "Del archivo del Contralor del " + d + (data.reported ? "; reporte más antiguo " + data.reported : "") + "."; },
       kit: "Preparar mi kit de reclamo",
@@ -154,7 +154,7 @@
       safety: "Owed no es el Estado. Reclamar es gratis. Nunca le pague a nadie para reclamar.",
       badge: function (amt) { return "Owed: " + amt + " esperando"; },
       several: "Owed: más de un grupo tiene este nombre. Revise el EIN en Owed antes de reclamar.",
-      fee: "En California un buscador puede cobrar como máximo el 10%, y reclamar usted mismo es gratis. Nunca pague por adelantado.",
+      fee: "En California un gestor que recupera el dinero por usted puede cobrar como máximo el 10%, y reclamar usted mismo es gratis. Nunca pague por adelantado.",
       free: "Reclame gratis en el Contralor del Estado",
       brand: "Owed",
       groupTotal: "Total del grupo en todas sus propiedades:",

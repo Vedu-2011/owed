@@ -12,7 +12,11 @@ A native speaker should check the terms marked with a star first.
 |---|---|---|
 | unclaimed property | propiedad no reclamada | |
 | Unclaimed Property Law | Ley de Propiedad No Reclamada (Unclaimed Property Law) | |
-| finder * | buscador | (the search box is now "cuadro de búsqueda", so the two do not mix) |
+| finder (someone paid to recover the money) * | gestor, explained in words where a page first uses it ("un gestor que recupera el dinero por usted") | the word for "searcher", which readers take to mean a search tool |
+| Accounts payable (the State's label, MS08) * | pagos pendientes que le debían al grupo | the literal accounting term, which reads as if the group owed the money |
+| Credit balance, accounts receivable (MS09) * | saldo a favor del grupo en una cuenta | the literal accounting term, same reason |
+| held by (the company that reported the money) | enviado al Estado por; quién lo tenía | en manos de; quién lo tiene (the State has the money now) |
+| not certain (a Likely match) | no hay certeza; no estoy seguro | "no es seguro", which can read as "not safe" |
 | claim kit * | kit de reclamo | paquete de reclamo |
 | claim | reclamo, reclamar | |
 | nonprofit | organización sin fines de lucro | |
@@ -45,3 +49,9 @@ A native speaker should check the terms marked with a star first.
 - The credits list and a few notes about single test errors on /es/method, which come straight from project files.
 - Exemption type and filing rows, and the model rows, in the full tables on /es/research (the page says some names are in English).
 - /ok (Oklahoma) has no Spanish version.
+
+## Second read (Dec 23, 2026, evening)
+
+Another AI reader found eight lines that could mislead, and all eight are fixed: the word for a finder, the two accounting labels, "no es seguro",
+"en manos de", a line that said a rule worked "sin error", and a line about which groups Owed shows. "Gestor" has no official source behind it, so a native speaker should check it first.
+**Still not read by a native speaker.**

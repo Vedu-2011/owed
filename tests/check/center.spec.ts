@@ -103,7 +103,7 @@ test.describe("/check round 2", () => {
 
   test("Spanish: org line + samples", async ({ page }) => {
     await page.goto(`/es/check?org=${ONE}`);
-    await expect(page.getByTestId("org-line")).toContainText("lo máximo que puede cobrar un buscador es");
+    await expect(page.getByTestId("org-line")).toContainText("lo máximo que puede cobrar un gestor es");
     await page.getByTestId("sample-upfrontBank").click();
     await expect(page).toHaveURL(/\/es\/check\?go=1/);
     await expect(page.getByTestId("verdict")).toHaveText("Alto. Lo que me contó va contra las reglas de California.");

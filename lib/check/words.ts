@@ -47,7 +47,7 @@ const EN: Readonly<Record<FindingId, Sentence>> = {
 
 const ES: Readonly<Record<FindingId, Sentence>> = {
   fee_over_cap: (v) =>
-    `Piden ${overPct(v.feePct, "es")}. En California un buscador no puede cobrar más del 10%.` + (v.overCents ? " " : "") +
+    `Piden ${overPct(v.feePct, "es")}. En California un gestor no puede cobrar más del 10%.` + (v.overCents ? " " : "") +
     (v.overCents ? `Eso es ${money(v.overCents)} más de lo que permite la ley.` : ""),
   fee_over_amount: () => "La comisión es más grande que el dinero mismo. Usted se quedaría sin nada.",
   fee_at_cap: (v) =>
@@ -71,7 +71,7 @@ const ES: Readonly<Record<FindingId, Sentence>> = {
   signFirst: () =>
     "Quieren que firme antes de decirle qué dinero es y quién lo tiene. En California primero deben decírselo, y usted firma después.",
   saysState: () =>
-    "Dijeron que son del Estado. Un buscador no es el Estado. El Contralor dice que ni los investigadores que contrata pueden hacerse pasar por su personal, y los estafadores suelen usar un nombre de agencia que suena real.",
+    "Dijeron que son del Estado. Un gestor no es el Estado. El Contralor dice que ni los investigadores que contrata pueden hacerse pasar por su personal, y los estafadores suelen usar un nombre de agencia que suena real.",
 };
 
 export function findingText(f: Finding, lang: Lang): string {
@@ -229,7 +229,7 @@ export const WORDS_ES: CheckWords = {
   title: "¿Es justa esta oferta?",
   description: "¿Alguien ofreció recuperar el dinero no reclamado de su grupo a cambio de una comisión? Revise la oferta con las reglas de California, gratis.",
   h1: "¿Es justa esta oferta?",
-  intro: "¿Alguien le llamó o escribió para decir que puede recuperar el dinero de su grupo a cambio de una comisión? Cuénteme de la oferta. La reviso con las reglas de California.",
+  intro: "¿Una persona o empresa (un gestor) le llamó o escribió para decir que puede recuperar el dinero de su grupo a cambio de una comisión? Cuénteme de la oferta. La reviso con las reglas de California.",
   amountLabel: "¿Cuánto dinero es?",
   amountHint: "En dólares, por ejemplo 2500. Déjelo vacío si no sabe.",
   feeLabel: "¿Qué comisión piden?",
@@ -259,15 +259,15 @@ export const WORDS_ES: CheckWords = {
   verdictLead: {
     stop: "No firme ni pague nada. Este es el porqué:",
     careful: "Puede que no sea una estafa, pero hay señales de alerta:",
-    ok: "Solo sé lo que me contó aquí, y una revisión rápida no es una promesa. Igual no necesita un buscador:",
+    ok: "Solo sé lo que me contó aquí, y una revisión rápida no es una promesa. Igual no necesita un gestor:",
     unknown: "Agregue la cantidad y la comisión, o marque lo que hicieron, y revise otra vez.",
   },
   severity: { stop: "Alto", warn: "Cuidado", info: "Es bueno saberlo" },
   sourceWord: "Fuente",
   keepHeading: "Lo que le queda a usted",
   keepYourself: "Reclamarlo usted mismo (gratis)",
-  keepWithFinder: "Con este buscador",
-  keepAtCap: "Con un buscador al límite del 10%",
+  keepWithFinder: "Con este gestor",
+  keepAtCap: "Con un gestor al límite del 10%",
   keepNoAmount: "Agregue la cantidad para ver cuánto le queda.",
   freeHeading: "Reclámelo usted mismo, gratis",
   freeBody: "El Contralor del Estado paga los reclamos gratis. Mi guía le muestra cada paso.",
@@ -283,7 +283,7 @@ export const WORDS_ES: CheckWords = {
   },
   errorsHeading: "Por favor corrija esto:",
   safety: "Owed no es el Estado. Reclamar es gratis en el sitio del Contralor del Estado. Nunca le pague a nadie para reclamar.",
-  finderNote: "La ley permite que un buscador cobre hasta el 10% del dinero, pero usted nunca tiene que contratar uno. Reclamarlo usted mismo es gratis.",
+  finderNote: "La ley permite que un gestor cobre hasta el 10% del dinero, pero usted nunca tiene que contratar uno. Reclamarlo usted mismo es gratis.",
   caveat: "Esta regla del 10% es para propiedad no reclamada común. El dinero que un condado tiene por una herencia (sucesión) puede seguir otras reglas, así que pregunte al Contralor del Estado si podría ser su caso.",
   estateLine: "Si este dinero viene de una herencia (sucesión), pueden aplicar otras reglas. Pregunte primero al Contralor del Estado.",
   exceptionLabel: "Una excepción: dinero de una herencia (sucesión)",
@@ -296,13 +296,13 @@ export const WORDS_ES: CheckWords = {
   rulesRounding: "El límite del 10% se calcula en centavos enteros y se redondea hacia abajo, así nunca pasa del 10%. Una comisión de exactamente el 10% está permitida, pero igual es dinero que no tiene que ceder.",
   rulesNoLawyer: "Ningún abogado revisó estas reglas. Las leí de las páginas del Estado y de la FTC. Solo para aprender y revisar.",
   exampleHeading: "Ejemplo: una oferta de 25% sobre $2,500",
-  exampleLine: (amount, fee, cap, keep) => `Sobre ${amount}, una comisión de ${fee} es más de lo máximo que puede cobrar un buscador (${cap}). Si lo reclama usted mismo, se queda con ${keep}, gratis.`,
+  exampleLine: (amount, fee, cap, keep) => `Sobre ${amount}, una comisión de ${fee} es más de lo máximo que puede cobrar un gestor (${cap}). Si lo reclama usted mismo, se queda con ${keep}, gratis.`,
   exampleLink: "Ver este resultado",
   verdictCap: "Alto. Esta comisión pasa del límite del 10% de California.",
   notAdvice: "Solo para aprender y revisar. No es consejo financiero ni legal.",
   howHeading: "Cómo funciona esta revisión",
   howBody: "Reglas simples escritas en código, sin IA. Cada resultado enlaza a la ley o página oficial de donde viene. El límite del 10% no cubre todos los casos (por ejemplo, herencias que maneja el condado), así que pregunte al Contralor del Estado si tiene dudas.",
-  savings: (capMoney) => `Un buscador podría cobrar hasta ${capMoney} (10%). Reclamarlo usted mismo es gratis.`,
+  savings: (capMoney) => `Un gestor que lo reclame por usted podría cobrar hasta ${capMoney} (10%). Reclamarlo usted mismo es gratis.`,
   savingsLink: "Revisar una oferta",
   checkHref: "/es/check",
 };

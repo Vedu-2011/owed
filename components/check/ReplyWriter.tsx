@@ -20,7 +20,7 @@ const UI = {
     note: "Replace the words in [brackets] with your own. Fill in nothing you are not sure about.",
   },
   es: {
-    heading: "Responder al buscador",
+    heading: "Responder al gestor",
     intro: "Una nota corta y amable que puede copiar. Owed no la envía. Usted la envía, si quiere.",
     askId: "Pedirle el ID de propiedad del Estado",
     copy: "Copiar la respuesta",
