@@ -33,8 +33,8 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 |---|---|
 | Confirmed money the State holds | **$3,977,248.02** for **487** groups (State file Dec 16, 2026). $753,010.61 has a claim started |
 | Accuracy | **100 of 100 right, 0 wrong** (two AI reviewers, not a person) from names, city and ZIP; 95% range 96.3% to 100%. Three checks after a bug fix: 0 wrong in 287 decided pairs (98.7% to 100%), 3 more unsure |
-| Plain name search | Exact legal names find 375 of Owed's 487 groups (84.0% of the dollars); Owed adds 112. It returns 2,330 more properties: 284 hit a wrong group or shared name; most others unchecked, not proven wrong |
-| Floor | Confirmed holds only about 20% (13% to 25%) of the real matches I can find (1,873 pairs, AI reviewers, 95% range), so the total is a floor. First, smaller check: 17% (303 counted pairs, 3.5% to 23.5%) |
+| Plain name search | Exact legal names find 375 of Owed's 487 groups (84.0% of the dollars); Owed adds 112. It returns 2,330 more properties: 284 hit a wrong group or shared name; most others unchecked |
+| Floor | The total's a floor: Confirmed holds only about 17% of the real matches I can find in my first check (303 pairs, 3.5% to 23.5%); a bigger second check (1,873 pairs) found about 20% (13% to 25%). AI reviewers, 95% ranges |
 | Second state, Oklahoma | $387,614.27 for 165 groups; one hospital holds 70% of it; 99 of 100 pairs right, 0 wrong, 1 unsure (95% range 94.6% to 99.8%). "Reported", not "unclaimed" (its file has no claim status) |
 
 **AI:** Claude Code wrote this event's app code, Codex some tests; no AI runs the matching or money math. **Before this competition:** I built Owed Dec 5–12, 2026 for BUILD 4 ALL: State-to-IRS matching with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** an offer checker, a letter scanner and reply writer, a claim packet, a money check-up, a Chrome extension, a money-loss page, fresh data, new accuracy checks, a research page, Oklahoma, more Spanish pages.

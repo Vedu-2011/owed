@@ -71,8 +71,8 @@ Labels come from two blind Claude reviewers, **not a person**. Samples are small
 - **Blind check:** 0 wrong matches in {{blind.pairs}} decided Confirmed pairs (range {{blind.low}}–100%): the two random draws above ({{fresh.right}} + {{acc.right}}, no pair counted twice) plus the Confirmed controls mixed into the recall check. The street-rule check is a different group of pairs and is not added in. The `/method` page has a table of which check backs which claim.
 - **First test (Dec 10):** found a real bug (a university matched to a student chapter). {{old.right}} of {{old.shown}}
   Confirmed pairs were right then (range {{old.low}}–{{old.high}}). Fixed without touching other rules.
-- **Recall floor:** Confirmed holds only about **{{recall2.pct}} ({{recall2.lo}} to {{recall2.hi}})** of the real matches I can find ({{recall2.pairs}} pairs,
-  Dec 23). A first, smaller check found {{recall.pct}} ({{recall.pairs}} counted pairs, range {{recall.lo}} to {{recall.hi}}). So the headline is a floor, not an estimate of all money owed.
+- **Recall floor:** Confirmed holds only about **{{recall.pct}}** of the real matches I can find in my first check ({{recall.pairs}} counted pairs, range
+  {{recall.lo}} to {{recall.hi}}); a bigger second check (Dec 23, {{recall2.pairs}} pairs) found about {{recall2.pct}} ({{recall2.lo}} to {{recall2.hi}}). So the headline is a floor, not an estimate of all money owed.
 - **Robustness:** the total is not stable to its biggest property. Without the single largest one it drops from
   ${{totals.confirmed.cents}} to {{robust.noTopCash}}; without the 10 largest, to {{robust.noTop10Cash}}.
 

@@ -48,7 +48,7 @@ describe("docs/gf/DEVPOST.md", () => {
       expect(row("Accuracy")).toContain(`95% range ${range95(100, 100).low} to 100%`);
       expect(row("Accuracy")).toContain(`287 decided pairs (${range95(287, 287).low} to 100%)`);
       expect(row("Second state, Oklahoma")).toContain(`99 of 100 pairs right, 0 wrong, 1 unsure (95% range ${range95(99, 100).low} to ${range95(99, 100).high})`);
-      expect(row("Floor")).toMatch(/about 20% \(13% to 25%\) of .*1,873 pairs, AI reviewers, 95% range.*17% \(303 counted pairs, 3\.5% to 23\.5%\)/);
+      expect(row("Floor")).toMatch(/holds only about 17% of .*first check \(303 pairs, 3\.5% to 23\.5%\); a bigger second check \(1,873 pairs\) found about 20% \(13% to 25%\)\. AI reviewers, 95% ranges/);
     }
     expect([range95(100, 100).low, range95(287, 287).low, range95(99, 100).low, range95(99, 100).high]).toEqual(["96.3%", "98.7%", "94.6%", "99.8%"]);
   });
@@ -87,7 +87,7 @@ describe("docs/gf/DEVPOST.md", () => {
     expect(words).toBeLessThanOrEqual(900);
     expect(text.indexOf("**Judge's map:**")).toBeLessThan(text.indexOf("## Creativity & Innovation"));
     expect(text).toContain("/research");
-    expect(text).toMatch(/holds only about 20% \(13% to 25%\) of the real matches/);
+    expect(text).toMatch(/holds only about 17% of the real matches I can find in my first check/);
   });
   it("opens with the builder line, the why line, the 60-second box, the results table and the judge's map, in that order", () => {
     const order = ["Why this is fintech", "One group holds", "**Why I built it:**", "### Try it in 60 seconds", "### Results", "**Judge's map:**"].map((m) => text.indexOf(m));

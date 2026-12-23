@@ -34,7 +34,7 @@ describe("write-up pictures", () => {
       "02-check-verdict.png": [v["example.cash"], keep, `${feePct}%`],
       "03-claim-packet.png": [v["example.cash"], v["example.cap"]],
       "04-insights.png": [v["topType.share"], v["topProperty.dollars"]],
-      "05-proof.png": [v["acc.right"], v["acc.low"], v["recall2.pct"], v["recall2.lo"], v["recall2.hi"]],
+      "05-proof.png": [v["acc.right"], v["acc.low"], `about ${v["recall.pct"]} of the real matches I can find in my first check`, `a bigger second check found about ${v["recall2.pct"]}`, v["recall2.lo"], v["recall2.hi"]],
     };
     for (const p of list) {
       for (const s of want[p.file]) expect(p.caption, `${p.file}: ${s}`).toContain(s);

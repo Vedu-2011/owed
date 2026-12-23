@@ -72,8 +72,8 @@ Labels come from two blind Claude reviewers, **not a person**. Samples are small
 - **Blind check:** 0 wrong matches in 287 decided Confirmed pairs (range 98.7%–100%): the two random draws above (147 + 100, no pair counted twice) plus the Confirmed controls mixed into the recall check. The street-rule check is a different group of pairs and is not added in. The `/method` page has a table of which check backs which claim.
 - **First test (Dec 10):** found a real bug (a university matched to a student chapter). 11 of 13
   Confirmed pairs were right then (range 57.8%–95.7%). Fixed without touching other rules.
-- **Recall floor:** Confirmed holds only about **20% (13% to 25%)** of the real matches I can find (1,873 pairs,
-  Dec 23). A first, smaller check found 17% (303 counted pairs, range 3.5% to 23.5%). So the headline is a floor, not an estimate of all money owed.
+- **Recall floor:** Confirmed holds only about **17%** of the real matches I can find in my first check (303 counted pairs, range
+  3.5% to 23.5%); a bigger second check (Dec 23, 1,873 pairs) found about 20% (13% to 25%). So the headline is a floor, not an estimate of all money owed.
 - **Robustness:** the total is not stable to its biggest property. Without the single largest one it drops from
   $3,977,248.02 to $2,448,386.87; without the 10 largest, to $1,933,682.58.
 
