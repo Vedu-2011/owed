@@ -57,5 +57,5 @@ Saved sources: `docs/gf/JUDGES.md:10–34`, `docs/gf/DEVPOST-FINAL-PACK.md:5–9
 **Priority fixes**
 
 1. Label the 25% offer a demo. Keep the matching method and dated snapshot beside the number. Label California 100/100 and Oklahoma 99/100 (one unsure) as two-AI-reviewer results. Correct the dollar floor (D 37, 74 and V clip 7), the payout promise (D 15), “all the data” (V clip 7) and “nothing stored” (D 50). The corresponding rows in [CLAIMS.md](CLAIMS.md) link the source evidence.
-2. Regenerate the upload pack, gallery and media against the chosen live ref. Show the 20.2% recall estimate and plain-name baseline alongside their limits. Drop the old test count. Publish a small real-case scoring set with the one-command replay.
+2. Regenerate the upload pack, gallery and media against the chosen live ref. The scratch rerun of `node scripts/gf/final-pack.mjs` pulled in the new Results text, while the generator’s separate production warning and owner slots still need attention. Show the 20.2% recall estimate and plain-name baseline alongside their limits. Drop the old test count. Publish a small real-case scoring set with the one-command replay.
 3. Clarify Dec 17–19 versus in-window work and confirm reuse and prize opt-ins in the signed-in rules. Fill the owner why line or remove it, upload the approved own-voice cut, and check logged-out playback.
