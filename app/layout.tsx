@@ -9,6 +9,7 @@ import { SkipLink } from "@/components/skip-link";
 import { INTRO_WAIT_SCRIPT } from "@/lib/motion/intro-wait";
 import { DATA_SOURCE, readIndex } from "@/lib/ui/data";
 import "./globals.css";
+import "./home.css";
 
 const sans = Public_Sans({ variable: "--font-public-sans", subsets: ["latin"] });
 const serif = Source_Serif_4({ variable: "--font-source-serif", subsets: ["latin"], weight: ["600"] });

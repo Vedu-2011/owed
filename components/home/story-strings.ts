@@ -5,6 +5,8 @@ import type { Lang } from "@/lib/ui/strings";
 export interface StoryStrings {
   /** The big statement under the headline. The middle part gets the marker. */
   say: readonly [string, string, string];
+  /** The label over the search box: the one way into the app on the first screen. */
+  wayIn: string;
   /** Same sentence as the top of /research, with the number read from the validation report. */
   recall: (percent: string, low: string, high: string) => string;
   reelTitle: string;
@@ -17,6 +19,7 @@ export interface StoryStrings {
 
 export const STORY: Record<Lang, StoryStrings> = {
   en: {
+    wayIn: "Type your nonprofit's name, and Owed gets your claim ready",
     say: ["Confirmed means the name and the town both matched.", "It is a floor.", "The real amount is probably higher."],
     recall: (p, lo, hi) => `Confirmed holds only about ${p}% of the real matches I can find (range ${lo}% to ${hi}%).`,
     reelTitle: "Look inside",
@@ -27,6 +30,7 @@ export const STORY: Record<Lang, StoryStrings> = {
     checkIssuer: (date) => `State Controller file of ${date}`,
   },
   es: {
+    wayIn: "Escriba el nombre de su organización y Owed le prepara el reclamo",
     say: ["Confirmado quiere decir que el nombre y la ciudad coinciden.", "Es un mínimo.", "Lo real probablemente es más."],
     recall: (p, lo, hi) => `Lo confirmado tiene solo alrededor del ${p}% de las coincidencias reales que puedo encontrar (rango de ${lo}% a ${hi}%).`,
     reelTitle: "Mira por dentro",

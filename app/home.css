@@ -1,0 +1,166 @@
+/* Owed: the floating capsule nav (every page) and the home page scroll story (MOTION-SYSTEM.md, fx- classes).
+   Look: the uncashed check. Money-green security paper, a cream check, one gold accent (DESIGN-GUIDE §6, Owed row).
+   Rule: nothing here animates opacity on text; motion is transform, blur, clip-path and text-fill-color only. */
+
+:root {
+  --o-deep: #073A26;      /* hero + how scene: deep check green */
+  --o-green: #0E5A3A;
+  --o-paper: #FBF8F2;
+  --o-mint: #B9E2C8;      /* the quiet half of two-tone lines on green (9:1 on --o-deep) */
+  --o-gold: #E9B85C;      /* the one accent: the stamp, the amount line, the glow */
+  --o-gold-ink: #3D2A00;
+  --o-display: var(--font-plex-condensed), "Arial Narrow", system-ui, sans-serif;
+  --cap-h: 76px;          /* the capsule bar's height in the page flow (12 + 52 + 12) */
+}
+
+/* ===== the capsule (components/site-header.tsx) ===== */
+.site-cap { position: sticky; top: 0; z-index: 40; height: var(--cap-h); padding: 12px clamp(12px, 2.4vw, 32px); pointer-events: none;
+  transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1); }
+.cap { pointer-events: auto; position: relative; margin-inline: auto; width: fit-content; max-width: 100%; min-height: 52px; display: flex; align-items: center; gap: 2px;
+  padding: 0 6px 0 8px; border-radius: 999px; background: rgb(251 248 242 / 0.92); color: var(--color-ink);
+  box-shadow: 0 10px 30px -12px rgb(7 58 38 / 0.45), 0 2px 6px rgb(7 58 38 / 0.08); backdrop-filter: blur(14px) saturate(1.2); }
+.cap-name { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; margin-right: 4px; border-radius: 999px;
+  font: 700 22px/1 var(--o-display); letter-spacing: -0.01em; color: var(--o-paper); background: var(--o-green); text-decoration: none; }
+.cap-name:focus-visible, .cap-link:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.cap-nav ul { display: flex; align-items: center; gap: 0; list-style: none; margin: 0; padding: 0; }
+.cap-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 999px; white-space: nowrap;
+  font-size: 15px; font-weight: 600; color: var(--color-ink); text-decoration: none; background: transparent; cursor: pointer; }
+.cap-link:hover { background: var(--color-green-tint); }
+.cap-link[aria-current="page"] { background: var(--color-green-tint); color: var(--color-green-ink); }
+.cap-lang { color: var(--o-green); }
+.cap-menu { display: none; font: inherit; font-size: 15px; font-weight: 600; border: 0; }
+html.nav-away .site-cap:not(:focus-within):not([data-open]) { transform: translateY(-120%); }
+
+@media (max-width: 1023px) {
+  .cap { width: 100%; justify-content: space-between; }
+  .cap-name { margin-right: auto; }
+  .cap-menu { display: inline-flex; background: var(--o-deep); color: var(--o-paper); }
+  .cap-menu:hover { background: var(--o-green); }
+  .cap-nav { display: none; position: absolute; left: 0; right: 0; top: calc(100% + 8px); padding: 8px; border-radius: 26px;
+    background: var(--o-paper); box-shadow: 0 24px 50px -20px rgb(7 58 38 / 0.5); }
+  .site-cap[data-open] .cap-nav { display: block; }
+  .cap-nav ul { flex-direction: column; align-items: stretch; }
+  .cap-nav .cap-link { width: 100%; min-height: 48px; font-size: 17px; padding: 0 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .site-cap { transition: none; } html.nav-away .site-cap { transform: none; } }
+
+/* ===== home: shared ===== */
+.fx-home { --fx-pad: clamp(16px, 3.4vw, 64px); }
+.fx-hero, .fx-sheet-wrap, .fx-say, .fx-how, .fx-reel, .fx-close { position: relative; }
+.fx-h2 { font: 700 clamp(40px, 7vw, 112px)/0.92 var(--o-display); letter-spacing: -0.02em; text-wrap: balance; }
+
+/* ===== 1. the first screen: name (capsule) + one huge headline + the way in ===== */
+.fx-hero { margin-inline: calc(50% - 50vw); margin-top: calc(-1 * (var(--cap-h) + 1.5rem)); padding: calc(var(--cap-h) + 3vh) var(--fx-pad) 6vh;
+  min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center;
+  background-color: var(--o-deep); color: var(--o-paper); isolation: isolate; overflow: clip; z-index: 1; }
+/* security paper: a faint woven line pattern, then a warm gold glow from the lower right and a green lift on the left */
+.fx-hero::before { content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    repeating-linear-gradient(115deg, rgb(185 226 200 / 0.045) 0 2px, transparent 2px 11px),
+    repeating-linear-gradient(65deg, rgb(185 226 200 / 0.03) 0 2px, transparent 2px 13px); }
+.fx-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(48% 52% at 86% 92%, rgb(233 184 92 / 0.34), rgb(233 184 92 / 0.08) 55%, transparent 75%),
+    radial-gradient(40% 50% at 6% 10%, rgb(67 209 143 / 0.16), transparent 70%); }
+.fx-hero-in { position: relative; width: 100%; max-width: 1560px; margin-inline: auto; container-type: inline-size; }
+.fx-claim { margin: 0; font-family: var(--o-display); font-weight: 700; }
+.fx-num { position: relative; display: block; width: fit-content; font-size: var(--fx-num, 21.5cqw); line-height: 0.86; letter-spacing: -0.025em;
+  color: var(--o-paper); padding-bottom: 0.07em; }
+.fx-rule { position: absolute; left: 0.02em; right: 0; bottom: 0; height: max(5px, 0.035em); border-radius: 99px; background: var(--o-gold); transform-origin: 0 50%; }
+.fx-lead { display: block; max-width: 22ch; margin-top: clamp(14px, 2.2cqw, 34px); font-size: clamp(30px, 4.7cqw, 84px); line-height: 1; letter-spacing: -0.01em;
+  color: var(--o-mint); text-wrap: balance; }
+.fx-hi { color: var(--o-paper); }
+.fx-stamp { display: inline-block; padding: 0.06em 0.2em 0.02em; margin-right: 0.04em; border-radius: 0.14em; background: var(--o-gold); color: var(--o-gold-ink);
+  text-transform: uppercase; font-size: 0.82em; letter-spacing: 0.02em; transform: rotate(-3deg); transform-origin: 30% 60%; }
+.fx-way { position: relative; z-index: 2; max-width: 640px; margin-top: clamp(22px, 3cqw, 48px); }
+.fx-way label { font-size: clamp(18px, 1.5cqw, 22px); }
+.fx-hero :focus-visible { outline-color: var(--o-gold); }
+
+/* the check (components/three/CheckSlot.tsx): wide screens only; still HTML first, live 3D after the intro */
+.fx-check { display: none; }
+@media (min-width: 768px) {
+  .fx-check { display: block; position: absolute; right: -1cqw; top: 24cqw; width: 38cqw; aspect-ratio: 1024 / 460; z-index: 1; pointer-events: none; }
+  .fx-check-still { position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr auto; padding: 5% 6%; border-radius: 3.5cqw / 3.5cqw;
+    background: linear-gradient(160deg, #F7F8F2, #E4EFE5); color: #0F1E17; transform: rotate(-7deg);
+    box-shadow: 0 40px 70px -30px rgb(0 0 0 / 0.55), 0 0 90px -10px rgb(233 184 92 / 0.35); font-family: var(--o-display); }
+  .fx-check-issuer { font-size: 1.15cqw; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #46574E; }
+  .fx-check-amount { align-self: center; justify-self: end; font-size: 4.6cqw; font-weight: 700; color: #0B5A3A; font-variant-numeric: tabular-nums; }
+  .fx-check-payee { font-size: 1.5cqw; font-weight: 700; color: #0F1E17; padding-top: 0.5cqw; box-shadow: 0 -3px 0 #0B5A3A; }
+  .fx-check-live { position: absolute; inset: -55% -22%; }
+  .fx-check[data-live] .fx-check-still { visibility: hidden; }
+  .fx-lead { max-width: 58cqw; }
+  .fx-way { max-width: min(640px, 56cqw); }
+}
+
+/* the load intro waits (lib/motion/intro-wait.ts adds "mw" before paint; a safety timer takes it off) */
+html.mw .fx-hero [data-intro] { visibility: hidden; }
+
+/* ===== 2a. first reveal: what Confirmed means (a paper sheet that rises over the green) ===== */
+.fx-sheet-wrap { margin-inline: calc(50% - 50vw); background: var(--o-deep); }
+.fx-say { background: var(--o-paper); border-radius: 56px 56px 0 0; padding: clamp(64px, 10vw, 180px) var(--fx-pad) clamp(56px, 8vw, 140px); container-type: inline-size; }
+.fx-say > * { max-width: 1400px; margin-inline: auto; }
+.fx-say-h { font: 700 clamp(36px, 6.6cqw, 128px)/0.98 var(--o-display); letter-spacing: -0.015em; color: var(--color-ink); text-wrap: pretty; }
+.fx-say-n { position: relative; display: inline-block; isolation: isolate; padding: 0 0.08em; color: var(--o-gold-ink); }
+.fx-say-n::before { content: ""; position: absolute; inset: 0.08em -0.02em 0.02em; z-index: -1; border-radius: 0.12em; background: var(--o-gold);
+  transform-origin: 0 50%; transform: scaleX(var(--mark, 1)); }
+.fx-say-p { margin-top: clamp(22px, 3cqw, 52px); max-width: 52ch; font-size: clamp(19px, 1.6cqw, 26px); line-height: 1.4; color: var(--color-quiet); }
+.fx-say-more { margin-top: clamp(28px, 3.4cqw, 56px); display: grid; gap: 14px; max-width: 760px; }
+
+/* ===== 2b. how Owed finds it (stacked; pinned at 1024 px+ by lib/motion/scenes.ts) ===== */
+.fx-how { background: var(--o-deep); color: var(--o-paper); padding-block: clamp(72px, 9vw, 150px); overflow: clip; isolation: isolate; }
+.fx-how::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(40% 50% at 78% 60%, rgb(233 184 92 / 0.22), transparent 72%); }
+.fx-how-in { container-type: inline-size; }
+.fx-how-line { display: block; width: min(420px, 60%); height: 6px; margin: 22px 0 40px; border-radius: 99px; background: var(--o-gold); transform-origin: 0 50%; }
+.fx-steps { list-style: none; margin: 0 0 32px; padding: 0; }
+.fx-step { display: grid; gap: 22px; margin-bottom: 64px; }
+.fx-step-n { font: 700 15px/1 var(--o-display); letter-spacing: 0.1em; text-transform: uppercase; color: var(--o-gold); }
+.fx-step-h { font: 700 clamp(34px, 8.6cqw, 60px)/0.95 var(--o-display); letter-spacing: -0.015em; margin: 12px 0 12px; text-wrap: balance; }
+.fx-step-p { color: var(--o-mint); max-width: 42ch; font-size: 19px; }
+.fx-step-panel { border-radius: 24px; overflow: hidden; background: var(--o-paper); box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.6), 0 0 0 6px rgb(251 248 242 / 0.06); }
+.fx-clip { display: block; width: 100%; height: auto; background: var(--color-field); }
+.fx-how :focus-visible { outline-color: var(--o-gold); }
+@media (min-width: 1024px) {
+  .fx-how.is-pinned { height: 100vh; height: 100svh; padding-block: calc(var(--cap-h) + 8px) 28px; }
+  .fx-how.is-pinned .fx-how-in, .fx-how.is-pinned .fx-how-copy { height: 100%; }
+  .fx-how.is-pinned .fx-how-copy { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; column-gap: 4cqw; }
+  .fx-how.is-pinned .fx-h2 { grid-column: 1; grid-row: 1; font-size: clamp(44px, 5.4cqw, 104px); }
+  .fx-how.is-pinned .fx-how-line { grid-column: 1; grid-row: 2; }
+  .fx-how.is-pinned .fx-steps { display: contents; }
+  .fx-how.is-pinned .fx-step { display: contents; }
+  .fx-how.is-pinned .fx-step-text { grid-column: 1; grid-row: 3; align-self: start; visibility: hidden; }
+  .fx-how.is-pinned .fx-step.is-on .fx-step-text { visibility: visible; }
+  .fx-how.is-pinned .fx-step-h { font-size: clamp(40px, 4.2cqw, 80px); }
+  .fx-how.is-pinned .fx-step-panel { grid-column: 2; grid-row: 1 / -1; align-self: center; will-change: transform; }
+  .fx-how.is-pinned .fx-how-copy > p { grid-column: 1; grid-row: 4; align-self: end; }
+}
+
+/* ===== 2c. the reel: recordings of the real pages ===== */
+.fx-reel { background: var(--color-field); padding-block: clamp(72px, 9vw, 150px); overflow: clip; container-type: inline-size; }
+.fx-reel-head { display: grid; gap: 14px; }
+.fx-reel-view { margin-top: clamp(28px, 4vw, 64px); margin-inline: calc(-1 * var(--fx-pad)); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.fx-reel-view::-webkit-scrollbar { display: none; }
+.fx-reel-track { display: flex; gap: clamp(14px, 1.8vw, 32px); list-style: none; margin: 0; padding: 0 var(--fx-pad) 24px; width: max-content; }
+.fx-card { flex: none; width: min(74vw, 400px); scroll-snap-align: center; }
+.fx-card-link { display: grid; gap: 14px; color: inherit; text-decoration: none; border-radius: 26px; }
+.fx-card-link .fx-clip { aspect-ratio: 4 / 5; object-fit: cover; border-radius: 24px; box-shadow: 0 34px 60px -34px rgb(7 58 38 / 0.55); }
+.fx-card-label { font: 700 clamp(24px, 2.2vw, 36px)/1.05 var(--o-display); letter-spacing: -0.01em; color: var(--o-green); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; text-decoration-color: rgb(14 90 58 / 0.3); }
+.fx-card-link:hover .fx-card-label { text-decoration-color: currentColor; }
+@media (min-width: 1024px) {
+  .fx-reel.is-pinned { height: 100vh; height: 100svh; padding-block: calc(var(--cap-h) + 10px) 24px; display: flex; flex-direction: column; justify-content: center; }
+  .fx-reel.is-pinned .fx-reel-view { overflow: visible; }
+  .fx-reel.is-pinned .fx-reel-track { will-change: transform; }
+  .fx-card { width: clamp(280px, min(26vw, 46vh), 520px); }
+}
+
+/* ===== 2d. closing: the claim over one giant pale word ===== */
+.fx-close { background: var(--color-green-tint); padding-block: clamp(110px, 15vw, 240px) clamp(64px, 8vw, 130px); overflow: clip; isolation: isolate; }
+.fx-bgword { position: absolute; z-index: -1; left: 4vw; top: 50%; translate: 0 -50%; white-space: nowrap; pointer-events: none; user-select: none;
+  font: 700 46vw/0.76 var(--o-display); letter-spacing: -0.04em; color: rgb(14 90 58 / 0.09); }
+.fx-close-in { position: relative; }
+
+/* ===== the soft light under the mouse (components/motion/HomeMotion.tsx) ===== */
+.fx-light { position: fixed; left: 0; top: 0; z-index: 30; width: 620px; height: 620px; margin: -310px 0 0 -310px; border-radius: 50%; pointer-events: none;
+  visibility: hidden; background: radial-gradient(closest-side, rgb(255 226 160 / 0.34), rgb(233 184 92 / 0.1) 55%, transparent); mix-blend-mode: soft-light; will-change: transform; }
+.fx-light.is-on { visibility: visible; }
+@media (prefers-reduced-motion: reduce) { .fx-light { display: none; } }

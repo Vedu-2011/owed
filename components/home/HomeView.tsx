@@ -80,7 +80,7 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
   const placeSlugs = places.map((p) => p.slug);
   const nearProps = { lang, orgBase: t.orgBase, action: t.home, placeSlugs };
   const searchProps = {
-    lang, orgBase: t.orgBase, action: t.home, label: h.findTitle, placeholder: t.searchPlaceholder, button: t.searchButton,
+    lang, orgBase: t.orgBase, action: t.home, label: s.wayIn, placeholder: t.searchPlaceholder, button: t.searchButton,
   };
 
   const total = formatDollars(facts.headline.dollars);
@@ -134,19 +134,21 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
             {s.say[0]} <span className="fx-say-n">{s.say[1]}</span> {s.say[2]}
           </h2>
           {recall ? <p className="fx-say-p" data-testid="floor-line">{s.recall(String(recall.percent), String(recall.low), String(recall.high))}</p> : null}
+          <div className="fx-say-more">
+            <HeroSafetyLine f={f} checkHref={checkHref} />
+            <AwardLine lang={lang} />
+          </div>
         </section>
       </div>
 
       <div className="bleed bg-money-dark py-12 text-paper" data-testid="hero-facts">
         <div className="grid gap-8">
           <div className="max-w-2xl space-y-5">
-            <HeroSafetyLine f={f} checkHref={checkHref} />
             <p className="flex flex-wrap gap-3">
               <a href={checkHref} data-testid="hero-check-button" className="inline-flex min-h-14 items-center rounded-xl bg-paper px-7 text-lg font-semibold text-money-dark hover:bg-green-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-paper">
                 {f.heroCheckButton}
               </a>
             </p>
-            <AwardLine lang={lang} tone="onGreen" />
             {kindWords.length > 0 || half !== null ? (
               <p className="max-w-xl text-xl text-paper" data-testid="hero-kinds">
                 {kindWords.length > 0 ? h.heroKinds(kindWords, otherKinds) : null} {half !== null ? <span data-testid="half-line">{h.halfBelow(formatDollars(half))}</span> : null}
