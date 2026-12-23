@@ -61,7 +61,12 @@ export function heroParallax() {
   const hero = document.querySelector<HTMLElement>(".fx-hero");
   if (!hero) return;
   const scrub = { trigger: hero, start: "top top", end: "bottom top", scrub: 0.4 };
-  gsap.to(".fx-hero .fx-num", { xPercent: -3, yPercent: -18, ease: "none", scrollTrigger: { ...scrub } });
-  gsap.to(".fx-hero .fx-lead", { yPercent: -10, ease: "none", scrollTrigger: { ...scrub } });
-  gsap.to(".fx-hero .fx-check", { yPercent: 22, rotate: 5, ease: "none", scrollTrigger: { ...scrub } });
+  // fromTo with a fixed start: these tweens are made while the intro still holds the total at yPercent 38, and a plain
+  // .to() would record that as its start, so the first scroll pushed the total about 100 px down onto the headline.
+  const still = { xPercent: 0, yPercent: 0, rotate: 0 };
+  const drift = (sel: string, to: gsap.TweenVars) =>
+    gsap.fromTo(sel, still, { ...to, ease: "none", immediateRender: false, scrollTrigger: { ...scrub } });
+  drift(".fx-hero .fx-num", { xPercent: -3, yPercent: -18, rotate: 0 });
+  drift(".fx-hero .fx-lead", { xPercent: 0, yPercent: -10, rotate: 0 });
+  drift(".fx-hero .fx-check", { xPercent: 0, yPercent: 22, rotate: 5 });
 }
