@@ -72,7 +72,7 @@ Not new, so I will not call it new: the matcher, the privacy rules, search, grou
 - **Blind Claude reviewers** (AI, not a person) labeled name pairs in the accuracy checks. I say "AI reviewers" everywhere. I have not had a person re-score the test.
 - **Claude subagents played mock judges** to find weak spots in my plan and pages. They are not real judges and their scores are not results.
 - **No AI in the matcher or the money math.** Plain code matches names and adds up dollars. The site makes no AI call and costs $0 to run.
-- If an AI voiceover is used in the video, the video says so.
+- The video voiceover is my own recording (no AI voice, rule Dec 22). I recorded the voiceover myself.
 
 ## Third-party resources
 - **Public data:** State Controller unclaimed-property file (Dec 2 and Dec 16, 2026) and the IRS Exempt Organizations Business Master File (Nov 10, 2026, and a newer one if refreshed). Both are public files. Sources with dates: docs/SOURCES.md.
