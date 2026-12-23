@@ -15,7 +15,9 @@ const HOW_CLIPS = ["read", "proof", "claim"] as const;
 /** (b) How Owed finds it: three steps, each with a recording of the real page. Pins on wide screens. */
 export function HowScene({ h, s }: { h: HomeStrings; s: StoryStrings }) {
   return (
-    <section aria-labelledby="how-title" data-how className="fx-how bleed">
+    // The full-width wrapper is the pin's parent, so the pinned scene keeps the whole screen width.
+    <div className="fx-pin-wrap">
+    <section aria-labelledby="how-title" data-how className="fx-how">
       <div className="fx-how-in">
         <div className="fx-how-copy">
           <h2 id="how-title" className="fx-h2 text-paper">{h.howTitle}</h2>
@@ -41,6 +43,7 @@ export function HowScene({ h, s }: { h: HomeStrings; s: StoryStrings }) {
         </div>
       </div>
     </section>
+    </div>
   );
 }
 
@@ -49,7 +52,8 @@ export interface ReelTile { clip: string; label: string; href: string }
 /** (c) A row of recordings of the real pages. Slides sideways on wide screens, swipes on phones. */
 export function ClipReel({ s, tiles }: { s: StoryStrings; tiles: readonly ReelTile[] }) {
   return (
-    <section aria-labelledby="reel-title" data-reel className="fx-reel bleed">
+    <div className="fx-pin-wrap">
+    <section aria-labelledby="reel-title" data-reel className="fx-reel">
       <div className="fx-reel-head">
         <h2 id="reel-title" className="fx-h2" data-reveal="lines">{s.reelTitle}</h2>
         <p className="text-lg text-quiet">{s.reelSub}</p>
@@ -67,6 +71,7 @@ export function ClipReel({ s, tiles }: { s: StoryStrings; tiles: readonly ReelTi
         </ul>
       </div>
     </section>
+    </div>
   );
 }
 

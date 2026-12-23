@@ -46,6 +46,10 @@ html.nav-away .site-cap:not(:focus-within):not([data-open]) { transform: transla
 
 /* ===== home: shared ===== */
 .fx-home { --fx-pad: clamp(16px, 3.4vw, 64px); }
+/* pinned scenes sit in a full-width wrapper (not negative margins) so GSAP's pin keeps the whole screen width */
+.fx-pin-wrap { margin-inline: calc(50% - 50vw); }
+.fx-how, .fx-reel { padding-inline: max(1rem, calc(50vw - 34rem)); }
+@media (min-width: 768px) { .fx-how, .fx-reel { padding-inline: max(2rem, calc(50vw - 34rem)); } }
 .fx-hero, .fx-sheet-wrap, .fx-say, .fx-how, .fx-reel, .fx-close { position: relative; }
 .fx-h2 { font: 700 clamp(40px, 7vw, 112px)/0.92 var(--o-display); letter-spacing: -0.02em; text-wrap: balance; }
 
@@ -79,7 +83,7 @@ html.nav-away .site-cap:not(:focus-within):not([data-open]) { transform: transla
 /* the check (components/three/CheckSlot.tsx): wide screens only; still HTML first, live 3D after the intro */
 .fx-check { display: none; }
 @media (min-width: 768px) {
-  .fx-check { display: block; position: absolute; right: -1cqw; top: 24cqw; width: 38cqw; aspect-ratio: 1024 / 460; z-index: 1; pointer-events: none; }
+  .fx-check { display: block; position: absolute; right: -1cqw; top: 26cqw; width: 38cqw; aspect-ratio: 1024 / 460; z-index: 1; pointer-events: none; }
   .fx-check-still { position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr auto; padding: 5% 6%; border-radius: 3.5cqw / 3.5cqw;
     background: linear-gradient(160deg, #F7F8F2, #E4EFE5); color: #0F1E17; transform: rotate(-7deg);
     box-shadow: 0 40px 70px -30px rgb(0 0 0 / 0.55), 0 0 90px -10px rgb(233 184 92 / 0.35); font-family: var(--o-display); }
@@ -87,7 +91,7 @@ html.nav-away .site-cap:not(:focus-within):not([data-open]) { transform: transla
   .fx-check-amount { align-self: center; justify-self: end; font-size: 4.6cqw; font-weight: 700; color: #0B5A3A; font-variant-numeric: tabular-nums; }
   .fx-check-payee { font-size: 1.5cqw; font-weight: 700; color: #0F1E17; padding-top: 0.5cqw; box-shadow: 0 -3px 0 #0B5A3A; }
   .fx-check-live { position: absolute; inset: -55% -22%; }
-  .fx-check[data-live] .fx-check-still { visibility: hidden; }
+  .fx-check[data-live] .fx-check-still { visibility: hidden !important; } /* beats the intro's inline visibility */
   .fx-lead { max-width: 58cqw; }
   .fx-way { max-width: min(640px, 56cqw); }
 }
