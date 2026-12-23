@@ -6,6 +6,7 @@ export interface BaselineOut {
   by: string; fileDate: string; irsDate: string;
   inputs: { stateRowsOwedReads: number; stateRowsWholeFile: number; irsOrgs: number; labelledPairs: number };
   rule: string; part1: Part1; part2: Part2;
+  publishedProperties: { published: number; withCash: number; withoutCash: number };
   wholeFile: WholeFile;
   rescore: { properties: number; sameTier: number; sameBestGroup: number };
   mostSharedLegalName: { name: string; irsOrgs: number };
@@ -23,13 +24,18 @@ const REASON_WORDS: Record<string, string> = {
   no_reason: "nothing wrong with the pair on its own (held back for another reason, e.g. a competing group)",
 };
 
+/** Why this table says 772 properties when Owed's headline says 782. Written only from the numbers. */
+export function publishedCountNote(pp: BaselineOut["publishedProperties"]): string {
+  return `**Property counts:** Owed's published headline counts ${n(pp.published)} Confirmed properties. This table counts the ${n(pp.withCash)} that have a cash amount and sit in a group with Confirmed dollars above $0. The other ${n(pp.withoutCash)} carry $0, so the dollars are the same either way.`;
+}
+
 /** The headline sentence, written only from the numbers. */
 export function headline(p1: Part1): string {
   return `A plain name search finds ${n(p1.foundGroups)} of Owed's ${n(p1.groups)} Confirmed groups `
     + `(${usd(p1.foundDollars)} of ${usd(p1.dollars)}); Owed finds the other ${n(p1.missedGroups)} (${usd(p1.missedGroupsDollars)}).`;
 }
 
-function part1Section(p: Part1): string {
+function part1Section(p: Part1, pp: BaselineOut["publishedProperties"]): string {
   const reasons = p.reasons.map((r) => `| ${r.label} | ${n(r.properties)} | ${usd(r.dollars)} | ${n(r.groups)} |`).join("\n");
   const examples = p.examples.map((e) => `| ${e.stateName} | ${e.irsName}${e.irsOtherName ? ` (other name: ${e.irsOtherName})` : ""} | ${p.reasons.find((r) => r.reason === e.reason)?.label ?? e.reason} |`).join("\n");
   return `## 1. How much of Owed's Confirmed list the plain search finds
@@ -39,6 +45,8 @@ function part1Section(p: Part1): string {
 | Owed Confirmed (published) | ${n(p.groups)} | ${n(p.properties)} | ${usd(p.dollars)} |
 | Plain search finds | **${n(p.foundGroups)}** (${pct(p.foundGroups, p.groups)}) | ${n(p.foundProperties)} | **${usd(p.foundDollars)}** (${pct(p.foundDollars, p.dollars)}) |
 | Plain search misses | **${n(p.missedGroups)}** (${pct(p.missedGroups, p.groups)}) | ${n(p.missedProperties)} | ${usd(p.missedDollars)} |
+
+${publishedCountNote(pp)}
 
 A group counts as found when at least one of its Confirmed properties comes up. ${n(p.foundGroupsAllProperties)} groups come up with every property; the other ${n(p.foundGroups - p.foundGroupsAllProperties)} found groups are missing at least one property, so the plain search finds only part of their money. All missed properties together are worth ${usd(p.missedDollars)}: ${usd(p.missedGroupsDollars)} in the ${n(p.missedGroups)} groups it misses entirely and ${usd(p.missedDollars - p.missedGroupsDollars)} in groups it finds only in part.
 
@@ -121,7 +129,7 @@ export function renderReport(out: BaselineOut): string {
 - **Same inputs:** State Controller file of ${out.fileDate} (${n(out.inputs.stateRowsOwedReads)} rows that Owed reads; ${n(out.inputs.stateRowsWholeFile)} rows in the whole file, used only in section 3) and the IRS California file of ${out.irsDate} (${n(out.inputs.irsOrgs)} nonprofits). Owed's numbers are the published ones in public-data/live.
 - Only unpaid properties with a cash amount count toward dollars, the same rule as Owed's headline.
 
-${part1Section(p1)}
+${part1Section(p1, out.publishedProperties)}
 ${part2Section(p2, out.mostSharedLegalName)}
 ${wholeSection(w, out.inputs)}
 ## 4. Checks

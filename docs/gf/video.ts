@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { buildValues } from "./fill.ts";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const json = (p: string) => JSON.parse(readFileSync(path.join(ROOT, p), "utf8"));
@@ -18,6 +19,12 @@ export function findings() {
   const pct = text.match(/about \*\*(\d+)% on top of the headline\*\*/);
   if (!money || !pct) throw new Error("Cannot find the looser-rules result in analysis/recall-variant/REPORT.md");
   return { county, looserMoney: money[1], looserPct: pct[1] };
+}
+
+/** The big opener caption (video v3/v4, P3/P14): the Confirmed total, its group count and the State file date. Used by _video/gf/make-video*.mjs. */
+export function bigCaption(): { big: string; small: string } {
+  const v = buildValues();
+  return { big: "$" + v["totals.confirmed.cents"] + " Confirmed", small: "held by California for " + v["totals.confirmed.orgsWithCash"] + " nonprofits · State file of " + v.fileDate };
 }
 
 /** The recording script Vedhanth reads in his own voice (planner file RECORDING-SCRIPT-GF.md, Dec 22). Numbers are spoken as words;

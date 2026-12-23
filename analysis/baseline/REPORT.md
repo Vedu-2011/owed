@@ -26,6 +26,8 @@
 | Plain search finds | **375** (77.0%) | 574 | **$3,339,982.73** (84.0%) |
 | Plain search misses | **112** (23.0%) | 198 | $637,265.29 |
 
+**Property counts:** Owed's published headline counts 782 Confirmed properties. This table counts the 772 that have a cash amount and sit in a group with Confirmed dollars above $0. The other 10 carry $0, so the dollars are the same either way.
+
 A group counts as found when at least one of its Confirmed properties comes up. 369 groups come up with every property; the other 6 found groups are missing at least one property, so the plain search finds only part of their money. All missed properties together are worth $637,265.29: $418,599.31 in the 112 groups it misses entirely and $218,665.98 in groups it finds only in part.
 
 ### Why it misses (counted by code, first reason that fits)
