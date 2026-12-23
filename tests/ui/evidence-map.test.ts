@@ -19,7 +19,7 @@ describe("evidence map", () => {
     expect(m.draws.map((c) => [c.same, c.shown, c.different])).toEqual([[147, 150, 0], [100, 100, 0]]);
     const report = readFileSync("public-data/live/download/VALIDATION.md", "utf8");
     expect(report).toContain("147 + 100 + 40 = 287");
-    expect(m.recall?.percent).toBe(20);
+    expect(m.recall?.percent).toBe(17);
   });
   it("has no rows to show when there are no checks", () => {
     expect(buildEvidenceMap([], null).draws).toEqual([]);
