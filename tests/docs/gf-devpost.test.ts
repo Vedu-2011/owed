@@ -38,9 +38,8 @@ describe("docs/gf/DEVPOST.md", () => {
     expect(first).toMatch(/\*\*AI:\*\*/);
   });
   it("says 'two AI reviewers, not a person' with a range next to every accuracy figure", () => {
-    expect(text).toMatch(/Two AI reviewers \(not a person\)/);
-    expect(text).toMatch(/95% range \d+\.\d%–100%/);
-    expect(text).toMatch(/range \d+\.\d%–\d+\.\d%/);
+    expect(text).toMatch(/\d+ of \d+ right, \d+ wrong\*\* \(two AI reviewers, not a person\)/);
+    expect(text).toMatch(/95% range \d+\.\d% to \d+\.\d%/);
   });
   it("mentions the public look-alike honestly and never claims 'first'", () => {
     expect(text).toContain("Owed is not the first");
@@ -55,12 +54,12 @@ describe("docs/gf/DEVPOST.md", () => {
     const words = text.trim().split(/\s+/).length;
     expect(words).toBeGreaterThanOrEqual(600);
     expect(words).toBeLessThanOrEqual(900);
-    expect(text.indexOf("### Judge's map")).toBeLessThan(text.indexOf("## Creativity & Innovation"));
+    expect(text.indexOf("**Judge's map:**")).toBeLessThan(text.indexOf("## Creativity & Innovation"));
     expect(text).toContain("/research");
     expect(text).toMatch(/holds only about \d+% of the real matches/);
   });
   it("opens with the builder line, the why slot, the 60-second box, the results table and the judge's map, in that order", () => {
-    const order = ["Earlier: Second Look", "[VEDHANTH:", "### Try it in 60 seconds", "### Results", "### Judge's map"].map((m) => text.indexOf(m));
+    const order = ["Why this is fintech", "One group holds", "[VEDHANTH:", "### Try it in 60 seconds", "### Results", "**Judge's map:**"].map((m) => text.indexOf(m));
     expect(order.every((i) => i >= 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
     for (const k of ["Creativity", "Execution", "Practical Impact", "Presentation"]) expect(text).toContain(`**${k}`);

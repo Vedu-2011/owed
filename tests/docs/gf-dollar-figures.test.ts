@@ -79,6 +79,11 @@ function allowed(): Set<string> {
   for (const c of [cap, exCents - cap, ask, ask - cap]) set.add(usd(c / 100));
   set.add(`$${Math.floor(ins.totals.cash).toLocaleString("en-US")}`); // "$3,977,248" without cents
 
+  // The skew line: the biggest group and the rest, in whole dollars (fill.ts).
+  const topCash = Math.max(...index.orgs.map((o: { totalConfirmed: number }) => o.totalConfirmed));
+  set.add("$" + Math.round(topCash).toLocaleString("en-US"));
+  set.add("$" + Math.round(index.totals.confirmed.dollars - topCash).toLocaleString("en-US"));
+
   // The tagline's rounded headline ("$3.98M"): the Confirmed total in millions, 2 places.
   set.add(`$${(index.totals.confirmed.dollars / 1e6).toFixed(2)}`);
 

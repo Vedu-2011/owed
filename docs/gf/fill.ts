@@ -69,6 +69,8 @@ export function buildValues(): Record<string, string> {
   const strictAll = sens("All three");
   const noTop = sens("Without the largest 1 property");
   const noTop10 = sens("Without the largest 10 properties");
+  const r2 = json("analysis/recall-v2/results.json").strict.recall;
+  const topOrg = index.orgs.reduce((a: any, b: any) => (b.totalConfirmed > a.totalConfirmed ? b : a));
   const holders = json("public-data/live/research/holders.json");
   const hc = holders.concentration.cash;
   const hTop = holders.topHolders[0];
@@ -129,6 +131,14 @@ export function buildValues(): Record<string, string> {
     "fresh.unsure": String(fresh.cantTell),
     "fresh.low": `${fresh.rangeLow}%`,
     "fresh.high": `${fresh.rangeHigh}%`,
+    "skew.topCash": usd(Math.round(topOrg.totalConfirmed)).replace(/\.\d\d$/, ""),
+    "skew.topShare": `${Math.round((topOrg.totalConfirmed / index.totals.confirmed.dollars) * 100)}%`,
+    "skew.restCash": usd(Math.round(index.totals.confirmed.dollars - topOrg.totalConfirmed)).replace(/\.\d\d$/, ""),
+    "skew.restOrgs": int(index.totals.confirmed.orgsWithCash - 1),
+    "recall2.pairs": int(json("analysis/recall-v2/results.json").pairs),
+    "recall2.pct": pct1(r2.pointRecallConfirmed),
+    "recall2.lo": pct1(r2.recallConfirmed.low),
+    "recall2.hi": pct1(r2.recallConfirmed.high),
     "recall.pct": `${rec[1]}%`,
     "recall.lo": `${rec[2]}%`,
     "recall.hi": `${rec[3]}%`,
