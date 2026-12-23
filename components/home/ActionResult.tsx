@@ -105,6 +105,7 @@ function NotConfirmedBody({ data, lang, fullPageHref }: { data: ActionData; lang
   const likely = data.state === "likely";
   return (
     <div className="space-y-2" data-testid={likely ? "action-likely" : "action-none"}>
+      <p className="text-lg font-semibold" lang="en" data-testid="action-name">{data.name}, {data.city}</p>
       <p className="text-base">{likely ? a.likelyBody(data.likelyCount) : a.noneBody}</p>
       {likely ? <p className="text-base text-quiet">{a.likelyHow}</p> : null}
       <p className="flex flex-wrap gap-x-5">

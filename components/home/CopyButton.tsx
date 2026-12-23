@@ -29,7 +29,7 @@ export function CopyButton({ text, label, doneLabel, ariaLabel, testId }: CopyBu
     <>
       <span role="status" className="sr-only">{done ? doneLabel : ""}</span>
       <button
-        type="button" onClick={copy} data-testid={testId} aria-label={ariaLabel}
+        type="button" onClick={copy} data-testid={testId} aria-label={done ? undefined : ariaLabel}
         className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg bg-green-tint px-4 text-base font-semibold text-green-ink hover:bg-paper print:hidden ${FOCUS}`}
       >
         {done ? doneLabel : label}

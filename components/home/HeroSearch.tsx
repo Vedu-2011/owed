@@ -54,7 +54,8 @@ export function HeroSearch({ rows: givenRows, defaultQuery, lang, orgBase, actio
   const found = query.trim() ? searchOrgs(rows, query) : [];
   const shown = found.slice(0, SHOWN);
   const close = query.trim() && found.length === 0 ? closeNames(rows, query) : [];
-  const activeEin = picked && found.some((g) => g.ein === picked) ? picked : found.length === 1 ? found[0].ein : null;
+  // The card needs the browser to load its facts, so before the page is running the plain list shows (it links to the group page, which has the card).
+  const activeEin = !ready ? null : picked && found.some((g) => g.ein === picked) ? picked : found.length === 1 ? found[0].ein : null;
   const manyResults = found.length > 1;
 
   const links = () => Array.from(listRef.current?.querySelectorAll<HTMLAnchorElement>("a[data-result]") ?? []);
@@ -101,7 +102,7 @@ export function HeroSearch({ rows: givenRows, defaultQuery, lang, orgBase, actio
         <div className="flex flex-col gap-3 sm:flex-row">
           <input
             ref={inputRef} id={ids.input} name="q" type="search" defaultValue={defaultQuery} maxLength={100} autoComplete="off" spellCheck={false}
-            placeholder={placeholder} aria-describedby={ids.hint} aria-controls={shown.length ? ids.list : undefined}
+            placeholder={placeholder} aria-describedby={ids.hint} aria-controls={shown.length && !activeEin ? ids.list : undefined}
             onChange={(e) => { setQuery(e.target.value.slice(0, 100)); setTyped(true); setPicked(null); setAnnounce(""); }}
             onKeyDown={onInputKey}
             className="min-h-14 flex-1 rounded-xl bg-white px-4 text-lg text-ink shadow-[0_2px_10px_rgb(0_0_0/.15)] placeholder:text-quiet focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#F5B060]"
