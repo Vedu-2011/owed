@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export interface NavItem { label: string; href: string }
 
@@ -40,12 +40,22 @@ export function SiteHeader() {
   const pathname = usePathname();
   const es = pathname === "/es" || pathname.startsWith("/es/");
   const nav = es ? NAV_ES : NAV_EN;
-  const [open, setOpen] = useState(false);
+  // The menu remembers the page it was opened on, so going to another page closes it.
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === pathname;
+  const setOpen = (next: boolean) => setOpenOn(next ? pathname : null);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const navRef = useRef<HTMLElement>(null);
 
-  useEffect(() => { setOpen(false); }, [pathname]);
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    // The links come before the Menu button in the page, so opening it moves focus to the first link.
+    navRef.current?.querySelector<HTMLElement>("a")?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpenOn(null);
+      menuButton.current?.focus();
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
@@ -54,7 +64,7 @@ export function SiteHeader() {
     <header className="site-cap print:hidden" data-open={open ? "true" : undefined}>
       <div className="cap">
         <Link href={es ? "/es" : "/"} prefetch={false} className="cap-name">Owed</Link>
-        <nav aria-label={es ? "Principal" : "Main"} id={LINKS_ID} className="cap-nav">
+        <nav ref={navRef} aria-label={es ? "Principal" : "Main"} id={LINKS_ID} className="cap-nav">
           <ul>
             {nav.map((item) => (
               <li key={item.href}>
@@ -68,12 +78,12 @@ export function SiteHeader() {
         <a href={switchHref(pathname)} lang={es ? "en" : "es"} hrefLang={es ? "en" : "es"} className="cap-link cap-lang">
           {es ? "English" : "Español"}
         </a>
-        <button type="button" className="cap-link cap-menu" aria-expanded={open} aria-controls={LINKS_ID} onClick={() => setOpen((v) => !v)}>
+        <button ref={menuButton} type="button" className="cap-link cap-menu" aria-expanded={open} aria-controls={LINKS_ID} onClick={() => setOpen(!open)}>
           {open ? (es ? "Cerrar" : "Close") : (es ? "Menú" : "Menu")}
         </button>
       </div>
       {/* Without JavaScript the Menu button cannot open, so the links simply show. */}
-      <noscript><style>{".cap-nav{display:block!important}.cap-menu{display:none!important}"}</style></noscript>
+      <noscript><style>{".cap-nav{display:block!important}.cap-menu{display:none!important}@media(max-width:1023px){.cap{flex-wrap:wrap}.cap-nav{position:static!important;order:3;width:100%;box-shadow:none!important;padding:0 0 8px!important;background:transparent!important}}"}</style></noscript>
     </header>
   );
 }

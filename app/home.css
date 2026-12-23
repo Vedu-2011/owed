@@ -134,8 +134,9 @@ html.mw .fx-hero [data-intro] { visibility: hidden; }
   .fx-how.is-pinned .fx-how-line { grid-column: 1; grid-row: 2; }
   .fx-how.is-pinned .fx-steps { display: contents; }
   .fx-how.is-pinned .fx-step { display: contents; }
-  .fx-how.is-pinned .fx-step-text { grid-column: 1; grid-row: 3; align-self: start; visibility: hidden; }
-  .fx-how.is-pinned .fx-step.is-on .fx-step-text { visibility: visible; }
+  /* clipped, not visibility:hidden, so screen readers still read all three steps */
+  .fx-how.is-pinned .fx-step-text { grid-column: 1; grid-row: 3; align-self: start; clip-path: inset(0 0 100% 0); }
+  .fx-how.is-pinned .fx-step.is-on .fx-step-text { clip-path: none; }
   .fx-how.is-pinned .fx-step-h { font-size: clamp(40px, 4.2cqw, 80px); }
   .fx-how.is-pinned .fx-step-panel { grid-column: 2; grid-row: 1 / -1; align-self: center; will-change: transform; }
   .fx-how.is-pinned .fx-how-copy > p { grid-column: 1; grid-row: 4; align-self: end; }

@@ -101,9 +101,18 @@ export function reelScene(sec: HTMLElement): () => void {
   const cards = gsap.utils.toArray<HTMLElement>(".fx-card", track);
   gsap.from(cards, { y: 120, rotate: 4, duration: 0.9, ease: EASE.out, stagger: 0.07, clearProps: "transform",
     scrollTrigger: { trigger: sec, start: "top 55%", once: true } });
-  gsap.to(track, { x: () => -distance(), ease: "none",
+  const slide = gsap.to(track, { x: () => -distance(), ease: "none",
     scrollTrigger: { trigger: sec, start: "top top", end: () => `+=${distance()}`, pin: true, scrub: 0.6, invalidateOnRefresh: true } });
-  return () => sec.classList.remove("is-pinned");
+  // Tabbing onto a card that is still off to the side scrolls the page to the point where that card is in view.
+  const onFocus = (e: FocusEvent) => {
+    const st = slide.scrollTrigger;
+    const card = (e.target as HTMLElement).closest<HTMLElement>(".fx-card");
+    if (!st || !card) return;
+    const share = distance() ? Math.min(1, Math.max(0, (card.offsetLeft + card.offsetWidth - view.clientWidth) / distance())) : 0;
+    st.scroll(st.start + (st.end - st.start) * share);
+  };
+  track.addEventListener("focusin", onFocus);
+  return () => { track.removeEventListener("focusin", onFocus); sec.classList.remove("is-pinned"); };
 }
 
 /** (d) The giant pale word behind the closing screen drifts sideways at its own speed. */

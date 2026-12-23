@@ -25,12 +25,14 @@ const COINS: { pos: [number, number, number]; color: string; size: number; speed
 ];
 
 function useFaceTexture(draw: () => HTMLCanvasElement) {
-  return useMemo(() => {
-    const tex = new THREE.CanvasTexture(draw());
-    tex.colorSpace = THREE.SRGBColorSpace;
-    tex.anisotropy = 4;
-    return tex;
+  const tex = useMemo(() => {
+    const t = new THREE.CanvasTexture(draw());
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 4;
+    return t;
   }, [draw]);
+  useEffect(() => () => tex.dispose(), [tex]); // free the GPU copy when the home page is left
+  return tex;
 }
 
 function Check({ text }: { text: CheckFaceText }) {

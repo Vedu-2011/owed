@@ -6,6 +6,7 @@
 // Decorative: it shows the biggest group, which the page lists in text further down, so it is hidden from screen readers.
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
+import { SceneBoundary } from "@/components/three/SceneBoundary";
 import type { CheckFaceText } from "@/components/three/textures";
 import { INTRO_DONE_EVENT, introIsDone, prefersReducedMotion } from "@/lib/motion/flags";
 
@@ -50,7 +51,11 @@ export function CheckSlot({ text }: { text: CheckFaceText }) {
         <span className="fx-check-amount">{text.amount}</span>
         <span className="fx-check-payee">{text.payee}</span>
       </div>
-      {load ? <div className="fx-check-live"><CheckScene text={text} onReady={() => setLive(true)} /></div> : null}
+      {load ? (
+        <SceneBoundary onError={() => { setLive(false); setLoad(false); }}>
+          <div className="fx-check-live"><CheckScene text={text} onReady={() => setLive(true)} /></div>
+        </SceneBoundary>
+      ) : null}
     </div>
   );
 }
