@@ -232,7 +232,7 @@ export const HOME_ES: HomeStrings = {
   bucketLabel: (low, high) => (low === null ? `Menos de ${high}` : high === null ? `${low} o más` : `De ${low} a menos de ${high}`),
   bucketDollars: (d) => `${d} en total`,
   bucketsCaption: "Grupos según cuánto les guarda el Estado",
-  smallCardsTitle: "Algunos cerca de la cantidad del medio",
+  smallCardsTitle: "Algunos cerca de la mediana",
   smallFirstTitle: "Grupos a los que les deben cantidades como estas",
   smallFirstSub: (u) => `No todos los hallazgos son grandes. A cada uno de estos grupos le deben menos de ${u}. ¿Conoce a alguien ahí? Cada uno tiene un mensaje para copiar y un aviso para imprimir.`,
   tellThem: "Avísele a este grupo",

@@ -21,7 +21,7 @@ $3.98M sits with the State. 487 nonprofits may not know it
 ## 3. Thumbnail (project image)
 Upload docs/gf/thumbnail.jpg (1500×1000; same picture as gallery card 1's number, top-left corner kept empty for Devpost's ribbon).
 
-## 4. About the project (6527 characters; paste everything between the two lines)
+## 4. About the project (6531 characters; paste everything between the two lines)
 Pictures and doc links are full GitHub links on the `gf` branch so they show on Devpost. Check the Devpost preview: every picture should appear.
 -----
 **Aiming for: Best Practical Impact.**
@@ -83,7 +83,7 @@ John V. Orth (UNC Law, emeritus; quoted with permission): the state "should hand
 ## The plain limit
 **A match can be wrong.** The reviewers saw only names, city and ZIP, which my rule also uses. Only the State decides who gets paid. "Up to $397,724.80 in fees" is a ceiling (every group pays 10%), not money anyone saved. **For learning and checking only. Not financial or legal advice.** California only. No native speaker has read the Spanish.
 
-**Similar work.** Owed is not the first. [ca-unclaimed-nonprofits](https://github.com/zaydmulani09/ca-unclaimed-nonprofits) reports $14.2 million: it counts a matching name plus ZIP or city, and smaller payments. Owed needs name, city, and ZIP or street, so its total is smaller. [New York State](https://ag.ny.gov/press-release/2026/attorney-general-james-and-comptroller-dinapoli-encourage-charities-and) searched for its charities.
+**Similar work.** Owed isn't the first. [ca-unclaimed-nonprofits](https://github.com/zaydmulani09/ca-unclaimed-nonprofits) reports $14.2 million: it counts a matching name plus ZIP or city, and smaller payments. Owed needs name, city, and ZIP or street, so its total is smaller. [New York State](https://ag.ny.gov/press-release/2026/attorney-general-james-and-comptroller-dinapoli-encourage-charities-and) searched its list for charities.
 
 ## Disclosure
 **Pre-existing work:** Owed from BUILD 4 ALL: https://devpost.com/software/owed-j7934s. **New for this event:** the "Built for this competition" list (git, after Dec 17, 5:30 PM PT; https://github.com/Vedu-2011/owed/blob/gf/docs/gf/DISCLOSURE.md).

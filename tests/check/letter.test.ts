@@ -133,7 +133,7 @@ describe("scan: money written in different ways", () => {
     ["$12.400,00", "12400.00"], ["$12.400", "12400.00"], ["$1.234.567,89", "1234567.89"], ["US$ 12.400,00", "12400.00"], ["$7,50", "7.50"],
     ["$12 400", "12400.00"], ["$12\u00a0400,50", "12400.50"], ["USD 12,400", "12400.00"],
     ["12.400 dólares", "12400.00"], ["12.400,00 dólares", "12400.00"], ["12 400 dólares", "12400.00"], ["12,400.00 dollars", "12400.00"], ["12,400 USD", "12400.00"],
-    ["$15 mil", "15000.00"], ["15 mil dólares", "15000.00"], ["$1.5 million", "1500000.00"], ["2,5 millones de dólares", "2500000.00"], ["$15k", "15000.00"],
+    ["15 mil dólares", "15000.00"], ["$1.5 million", "1500000.00"], ["2,5 millones de dólares", "2500000.00"], ["$15k", "15000.00"],
   ])("%s is read as %s", (money, want) => {
     for (const t of [`Usted tiene ${money} en propiedad no reclamada.`, `The total is ${money}.`, `Valor: ${money}, a su nombre`]) {
       const s = scanLetter(t);
@@ -162,6 +162,39 @@ describe("scan: money written in different ways", () => {
     expect(r.amountCents).toBe(1_240_000);
     expect(r.findings[0].id).toBe("fee_over_cap");
   });
+  it.each([
+    ["You have $500 100% guaranteed in unclaimed funds. Our fee is 10%.", "500.00", "10"],
+    ["Usted tiene $800 100% gratis en fondos", "800.00", ""],
+    ["You are owed $1,250.00. 100% legal.", "1250.00", ""],
+    ["You are owed $500. 365 days a year we help.", "500.00", ""],
+    ["Amount owed: $500\n123 Main Street", "500.00", ""],
+    ["Reclame 12.400,00 $ de fondos. Cuota de $90 por adelantado.", "12400.00", "90"],
+    ["Usted tiene $15 mil en propiedad no reclamada", "15000.00", ""],
+    ["Tiene $12.400,00 y la comisión es $1.240,00", "12400.00", "1240"],
+    ["Property A $2,000 and property B $9,000. Fee $300", "2000.00", "300"],
+    ["We hold $5 hundred of unclaimed funds", "500.00", ""],
+    ["We hold $2.5B in unclaimed funds", "2500000000.00", ""],
+    ["We hold $2MM in unclaimed funds", "2000000.00", ""],
+  ])("reads the right numbers: %s", (letter, amount, fee) => {
+    const s = scanLetter(letter);
+    expect([s.amount, s.fee]).toEqual([amount, fee]);
+  });
+  it.each([
+    "unclaimed funds $500 365 days a year", "On May 5 300 dollars of property", "tel 555 123 400 dollars in funds", "tel: 555 123 400 dollars in funds",
+    "We found $2 mil in unclaimed funds", "We hold $2 M in unclaimed funds", "Usted tiene 12 mil 400 dólares en fondos", "Hay 1 millón 200 mil dólares en fondos",
+    "You have $12  400 in funds", "You have $12\n400 in funds", "We hold $1 million and a half in funds", "Property worth $1,234-$5,678",
+    "We hold $5 hundred thousand in funds",
+  ])("marks it and leaves the amount empty: %s", (letter) => {
+    const s = scanLetter(letter);
+    expect(s.amount).toBe("");
+    expect(s.hits.map((h) => h.kind)).toContain("cantRead");
+  });
+  it.each(["La comisión es del 10,125%", "Our fee is 33 1/3%", "Our fee is 10-15%", "Our fee is 10% to 15%", "Our fee is 10½%", "Our fee is 12.5.0%. 100% safe."])(
+    "marks a fee that can't be read and leaves it empty: %s", (letter) => {
+      const s = scanLetter(letter);
+      expect(s.fee).toBe("");
+      expect(s.hits.map((h) => h.kind)).toContain("cantRead");
+    });
   it("dates, years and phone numbers next to money stay out of it", () => {
     expect(scanLetter("En 2025 500 dólares en fondos.").amount).toBe("500.00");
     expect(scanLetter("You are owed $500, 2 days left.").amount).toBe("500.00");

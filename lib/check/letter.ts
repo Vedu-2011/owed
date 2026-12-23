@@ -29,18 +29,20 @@ export const MAX_LETTER = 20_000;
 const NEAR = 70;
 
 const FEE_WORDS =
-  /\b(fees?|charges?|commissions?|percent|percentage|cut|retainer|share|tarifas?|comisi[oó]n|comisiones|cargos?|cobr(?:o|amos|aremos|ar)|porcentaje|honorarios)\b/i;
+  /\b(fees?|charges?|commissions?|percent|percentage|cut|retainer|share|tarifas?|comisi[oó]n|comisiones|cargos?|cobr(?:o|amos|aremos|ar)|porcentaje|honorarios|cuotas?)\b/i;
 const MONEY_WORDS =
   /\b(unclaimed|property|funds?|money|owed|owe|value|total|balance|held|holding|account|worth|dinero|fondos|propiedad|reclamar|reclamado|valor|saldo|cuenta|monto|suma)\b/i;
 
 // Take the whole run of digits, dots and commas first, then read it strictly. A shorter grab would turn "$12.400,00" into 12.40.
 const START = String.raw`(?<!\d[.,'’]?)`;
 const RUN = String.raw`\d+(?:[.,'’]\d+)*(?!\d)`;
-const MONEY_RUN = String.raw`(?:\d{1,3}(?:[ \u00a0\u2009\u202f]\d{3})+(?!\d)(?:[.,]\d+)*|${RUN})`;
-const SCALE = String.raw`(?:\s?(?:mil\s+millones|mil|thousand|millions?|mill[oó]n(?:es)?|billions?)\b|[km]\b)`;
-const PCT_RE = new RegExp(String.raw`${START}(${RUN})\s?(?:%|percent\b|per cent\b|por ciento\b|por cien\b)`, "gi");
+const PCT_MARK = String.raw`(?:%|percent\b|per cent\b|por ciento\b|por cien\b)`;
+// "$12 400" is one number, but "$500 100% guaranteed" is not: a group that belongs to a percent is never joined on.
+const MONEY_RUN = String.raw`(?:\d{1,3}(?:[ \u00a0\u2009\u202f]\d{3}(?!\d)(?!\s?${PCT_MARK}))+(?:[.,]\d+)*|${RUN})`;
+const SCALE = String.raw`(?:\s?(?:mil\s+millones|mil|thousand|hundred|millions?|mill[oó]n(?:es)?|mill|mln|mm|billions?|bn|trillions?|[kmb])\b)`;
+const PCT_RE = new RegExp(String.raw`${START}(${RUN}(?:\s?[½⅓⅔¼¾])?)\s?${PCT_MARK}`, "gi");
 const USD_RE = new RegExp(
-  String.raw`(?:\bUSD\s?\$?|(?:\bUSD?\s?)?\$)\s?(${MONEY_RUN})(${SCALE})?|${START}(${MONEY_RUN})(${SCALE})?\s?(?:de\s)?(?:dollars|d[oó]lares|USD)\b`, "gi");
+  String.raw`(?:\bUSD\s?\$?|(?:\bUSD?\s?)?\$)\s?(${MONEY_RUN})(${SCALE})?|${START}(${MONEY_RUN})(${SCALE})?\s?(?:(?:de\s)?(?:dollars|d[oó]lares|USD)\b|\$(?!\s?\d))`, "gi");
 
 interface PhraseRule { kind: FlagKey; re: RegExp }
 
@@ -74,23 +76,59 @@ function overlaps(a: { start: number; end: number }, b: { start: number; end: nu
   return a.start < b.end && b.start < a.end;
 }
 
-/** "mil" → 1000, "M" → 1000000, nothing → 1. */
-function scaleOf(word: string): number {
+/** "thousand" → 1000, "M" → 1000000, nothing → 1. NaN when the word can mean two things. */
+function scaleOf(word: string, milIsThousand: boolean): number {
   const w = word.trim().toLowerCase();
   if (w === "") return 1;
-  if (/^(mil|k|thousand)$/.test(w)) return 1e3;
-  return /^(mil\s+millones|billions?)$/.test(w) ? 1e9 : 1e6;
+  if (/^\s[kmb]$/i.test(word)) return Number.NaN; // "$500 B Street" or "$2 M"
+  if (w === "hundred") return 100;
+  if (w === "mil") return milIsThousand ? 1e3 : Number.NaN; // English "2 mil" is often 2 million
+  if (/^(k|thousand)$/.test(w)) return 1e3;
+  if (/^trillions?$/.test(w)) return 1e12;
+  return /^(mil\s+millones|billions?|bn|b)$/.test(w) ? 1e9 : 1e6;
 }
 
+const SPANISH = /(?<![A-Za-zÀ-ÿ])(?:usted|tiene|dinero|propiedad|fondos|comisi[oó]n|reclam(?:ar|e|o)|nuestra|nombre|para|cuota|estado|d[oó]lares)(?![A-Za-zÀ-ÿ])/i;
+const ENGLISH = /\b(?:the|you|your|our|unclaimed|property|money|funds)\b/i;
+
+// Words that can follow or lead an amount. "$12 400 en propiedad" is one number; "$500 365 days" and "May 5 300 dollars" may be two.
+const TAIL = /^\s*(?:$|[.,;:!?)\]"”']|\$|(?:dollars|d[oó]lares|USD|en|de|del|in|of|for|from|to|at|is|are|was|que|that|y|and|al|por|para|held|waiting|unclaimed|on|as|con|es|est[aá]n?|a(?!\s+(?:year|month|week|day)))(?![A-Za-zÀ-ÿ]))/i;
+const LEAD = /(?:^|[.:;,!?(“"¿¡\n]|(?<![A-Za-zÀ-ÿ])(?:tienen?|de|es|son|por|hay|total|valor|suma|monto|a|le|con|deben?|guarda|recibir|cobrar|reclamar|reclame|unos|casi|of|is|are|have|has|owed|worth|holds?|holding|for|claim|about|approximately|over|nearly))\s*$/i;
+const PHONE = /(?<![A-Za-zÀ-ÿ])(?:tel|tel[eé]fono|phone|call|llame|fax)(?![A-Za-zÀ-ÿ])[^\n]{0,12}$/i;
+const SCALE_BEFORE = new RegExp(String.raw`\d${SCALE}\s+(?:(?:y|and)\s+)?$`, "i");
+const SCALE_AFTER = new RegExp(String.raw`^(?:\s+\d|\s+(?:y|and)\s+(?:a\s+half|half|medi[oa]|\d)|${SCALE})`, "i");
+
 /** Dollars from a letter, or NaN when the text could mean two things. */
-function letterDollars(run: string, scaleWord: string, after: string): number {
-  const scale = scaleOf(scaleWord);
-  // "$12, 400" (a stray space) and "$12 mil 400" are more than the part we grabbed.
-  if (/^[.,]\s\d{3}(?!\d)/.test(after) || (scale > 1 && /^\s\d/.test(after))) return Number.NaN;
+function letterDollars(run: string, scaleWord: string, prefixed: boolean, before: string, after: string, milIsThousand: boolean): number {
+  const scale = scaleOf(scaleWord, milIsThousand);
+  // "12 mil 400 dólares", "$1 million and a half", "$1,234-$5,678": more than the part I grabbed.
+  if (SCALE_BEFORE.test(before) || (scaleWord !== "" && SCALE_AFTER.test(after))) return Number.NaN;
+  if (/^\s?[-–—]\s?\$?\d/.test(after) || /\d\s?[-–—]\s?$/.test(before)) return Number.NaN;
+  if (/^[½⅓⅔¼¾]|^\s[½⅓⅔¼¾]/.test(after)) return Number.NaN;
+  if (/\s/.test(run)) {
+    if (!TAIL.test(after)) return Number.NaN;
+    if (!prefixed && (!LEAD.test(before) || PHONE.test(before))) return Number.NaN;
+  } else if (/^\d{1,3}$/.test(run) && scaleWord === "") {
+    // "$12, 400" or a line break in the middle: a loose group of three that reads like the rest of the amount.
+    const loose = after.match(/^(?:[.,]\s|\s+)\d{3}(?!\d)/);
+    if (loose && TAIL.test(after.slice(loose[0].length))) return Number.NaN;
+  }
   // "1.234 millones" is 1,234 million in Spanish and 1.234 million in English.
-  if (scale > 1 && /^\d{1,3}[.,]\d{3}$/.test(run)) return Number.NaN;
+  if (scaleWord !== "" && /^\d{1,3}[.,]\d{3}$/.test(run)) return Number.NaN;
   return Math.round((parseMoney(run) ?? Number.NaN) * scale * 100) / 100;
 }
+
+/** A percent from a letter, or NaN for "10-15%", "33 1/3%", "10½%" and "10,125%" (10.125 or 10125?). */
+function letterPct(run: string, before: string, after: string): number {
+  if (/[½⅓⅔¼¾]/.test(run) || /^\d{1,3},\d{3}$/.test(run)) return Number.NaN;
+  if (/\/\s?$/.test(before) || /\d\s?%?\s?(?:[-–—]|\s(?:to|or|a|o)\s)\s?$/.test(before)) return Number.NaN;
+  if (/^\s?(?:[-–—]|\s?(?:to|or|a|o)\s)\s?\d+(?:[.,]\d+)?\s?%/.test(after)) return Number.NaN;
+  const n = parseNumber(run) ?? Number.NaN;
+  return n > 1000 ? Number.NaN : n;
+}
+
+/** "100% legal", "100% gratis": a slogan, not a fee. */
+const SLOGAN = /^\s*(?:guarante|legal|safe|free|risk|secure|legit|real|gratis|segur|garantiz|leg[ií]tim|confiable)/i;
 
 const asText = (n: number): string => (Number.isInteger(n) ? String(n) : n.toFixed(2));
 const asDollars = (n: number): string =>
@@ -100,8 +138,8 @@ function windowAround(text: string, start: number, end: number, re: RegExp): boo
   return re.test(text.slice(Math.max(0, start - NEAR), Math.min(text.length, end + NEAR)));
 }
 
-/** Which kind of word is closest to this number: a fee word or a money word (ties go to money). */
-function nearestKind(text: string, n: { start: number; end: number }): "fee" | "money" | null {
+/** Which kind of word is closest to this number, and how far: a fee word or a money word (ties go to money). */
+function nearest(text: string, n: { start: number; end: number }): { kind: "fee" | "money" | null; far: number } {
   const slice = (re: RegExp): number => {
     let best = Infinity;
     for (const m of text.matchAll(new RegExp(re.source, "gi"))) {
@@ -113,27 +151,24 @@ function nearestKind(text: string, n: { start: number; end: number }): "fee" | "
   };
   const fee = slice(FEE_WORDS);
   const money = slice(MONEY_WORDS);
-  if (Math.min(fee, money) > NEAR) return null;
-  return fee < money ? "fee" : "money";
+  const far = Math.min(fee, money);
+  if (far > NEAR) return { kind: null, far };
+  return { kind: fee < money ? "fee" : "money", far };
 }
 
 /** value is NaN when the number is there but can't be read for sure. */
 interface Num { start: number; end: number; text: string; value: number }
 
-function numbers(text: string, re: RegExp, read: (m: RegExpMatchArray, after: string) => number): Num[] {
+function numbers(text: string, re: RegExp, read: (m: RegExpMatchArray, before: string, after: string) => number): Num[] {
   const out: Num[] = [];
   for (const m of text.matchAll(re)) {
     if (m.index === undefined) continue;
     const end = m.index + m[0].length;
-    const value = read(m, text.slice(end, end + 8));
+    const value = read(m, text.slice(Math.max(0, m.index - 40), m.index), text.slice(end, end + 40));
     if (Number.isNaN(value) || value > 0) out.push({ start: m.index, end, text: m[0], value });
   }
   return out;
 }
-
-const readPct = (m: RegExpMatchArray): number => parseNumber(m[1]) ?? Number.NaN;
-const readUsd = (m: RegExpMatchArray, after: string): number =>
-  letterDollars(m[1] ?? m[3] ?? "", m[2] ?? m[4] ?? "", after);
 
 /** Reads the letter. Pure: same text in, same answer out. */
 export function scanLetter(raw: string): LetterScan {
@@ -149,10 +184,19 @@ export function scanLetter(raw: string): LetterScan {
     }
   }
 
+  const milIsThousand = SPANISH.test(text) && !ENGLISH.test(text);
+  const readPct = (m: RegExpMatchArray, before: string, after: string): number => letterPct(m[1], before, after);
+  const readUsd = (m: RegExpMatchArray, before: string, after: string): number =>
+    letterDollars(m[1] ?? m[3] ?? "", m[2] ?? m[4] ?? "", m[1] !== undefined, before, after,
+      milIsThousand || /d[oó]lares/i.test(m[0]));
+
   // Fee: a percent next to fee words; if the letter has exactly one percent, that one.
   const allPcts = numbers(text, PCT_RE, readPct);
-  const pcts = allPcts.filter((n) => n.value <= 1000);
-  const feePct = pcts.find((n) => windowAround(text, n.start, n.end, FEE_WORDS)) ?? (pcts.length === 1 ? pcts[0] : undefined);
+  const pcts = allPcts.filter((n) => n.value <= 1000 && !(n.value === 100 && SLOGAN.test(text.slice(n.end, n.end + 20))));
+  const unreadPcts = allPcts.filter((n) => Number.isNaN(n.value));
+  // An unreadable percent by the fee words leaves the fee box empty, so another number never takes its place.
+  const unreadFeePct = unreadPcts.some((n) => windowAround(text, n.start, n.end, FEE_WORDS)) || (unreadPcts.length > 0 && pcts.length === 0);
+  const feePct = unreadFeePct ? undefined : pcts.find((n) => windowAround(text, n.start, n.end, FEE_WORDS)) ?? (pcts.length === 1 ? pcts[0] : undefined);
   let fee = "";
   let unit: FeeUnit = "pct";
   if (feePct) {
@@ -165,12 +209,16 @@ export function scanLetter(raw: string): LetterScan {
   const usd = allUsd.filter((n) => !Number.isNaN(n.value));
   // A number I can't read is marked, and its box stays empty, so another number never takes its place.
   const unread = allUsd.filter((n) => Number.isNaN(n.value));
-  for (const n of [...unread, ...allPcts.filter((p) => Number.isNaN(p.value))]) {
+  for (const n of [...unread, ...unreadPcts]) {
     hits.push({ kind: "cantRead", start: n.start, end: n.end, text: n.text });
   }
-  const unreadFee = unread.some((n) => nearestKind(text, n) === "fee");
-  const unreadAmount = unread.some((n) => nearestKind(text, n) !== "fee");
-  const feeUsd = feePct || unreadFee ? undefined : usd.find((n) => nearestKind(text, n) === "fee");
+  const unreadFee = unreadFeePct || unread.some((n) => nearest(text, n).kind === "fee");
+  const unreadAmount = unread.some((n) => nearest(text, n).kind !== "fee");
+  // The dollar number closest to a fee word: in "$12,400 and the fee is $1,240" both are near it.
+  const feeUsd = feePct || unreadFee ? undefined : usd
+    .map((n) => ({ n, ...nearest(text, n) }))
+    .filter((c) => c.kind === "fee")
+    .sort((a, b) => a.far - b.far)[0]?.n;
   if (feeUsd) {
     hits.push({ kind: "feeUsd", start: feeUsd.start, end: feeUsd.end, text: feeUsd.text });
     fee = asText(feeUsd.value);
