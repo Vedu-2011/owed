@@ -21,7 +21,7 @@ $3.98M sits with the State. 487 nonprofits may not know it
 ## 3. Thumbnail (project image)
 Upload docs/gf/thumbnail.jpg (1500×1000; same picture as gallery card 1's number, top-left corner kept empty for Devpost's ribbon).
 
-## 4. About the project (6093 characters; paste everything between the two lines)
+## 4. About the project (6085 characters; paste everything between the two lines)
 Pictures and doc links are full GitHub links on the `gf` branch so they show on Devpost. Check the Devpost preview: every picture should appear.
 -----
 **Aiming for: Best Practical Impact.**
@@ -45,7 +45,7 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 ### Results
 | What | Result |
 |---|---|
-| Confirmed money the State holds | **$3,977,248.02** for **487** groups (State file Dec 16, 2026). $753,010.61 of that has a claim started |
+| Confirmed money the State holds | **$3,977,248.02** for **487** groups (State file Dec 16, 2026). $753,010.61 has a claim started |
 | Accuracy | **100 of 100 right, 0 wrong** (two AI reviewers, not a person) from names, city and ZIP; 95% range 96.3% to 100%. Three checks after a bug fix: 0 wrong in 287 decided pairs (98.7% to 100%), 3 more unsure |
 | Plain name search | Exact legal names find 375 of Owed's 487 groups (84.0% of the dollars); Owed adds 112. It returns 2,330 more properties: 284 hit a wrong group or shared name; most others are unchecked, not proven wrong |
 | Floor | Confirmed holds only about 20.2% of the real matches I can find (1,873 pairs, AI reviewers, 95% range 13.0% to 25.4%), so the total is a floor. First, smaller check: 17% (303 counted pairs, 3.5% to 23.5%) |
