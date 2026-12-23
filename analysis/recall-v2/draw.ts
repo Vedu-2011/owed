@@ -63,7 +63,9 @@ async function main() {
   for (const p of all) {
     if (p.status === "confirmed" || p.status === "likely") continue;
     const key = stratumKey(p);
-    groups.set(key, [...(groups.get(key) ?? []), p]);
+    const list = groups.get(key);
+    if (list) list.push(p);
+    else groups.set(key, [p]);
   }
   const allocation: Record<string, number> = {};
   for (const [key, pool] of [...groups].sort(([a], [b]) => a.localeCompare(b))) {
