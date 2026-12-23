@@ -59,7 +59,8 @@ Pipeline diagram: [docs/ARCHITECTURE-GF.md](docs/ARCHITECTURE-GF.md).
 4. **Privacy pass.** A second check holds back any group whose name looks like a person's.
 5. **Publish.** One small JSON file per group, town and county under `public-data/live/`, checked with Zod. Money is
    added up in code, in cents. The same input gives the same rows (a second run from scratch differed in 0 rows). The run key is a hash of
-   the matcher code and its two input tables. From commit `ff33337`, reloading the same file gives the same key.
+   the matcher code and its two input tables. From commit `ff33337`, reloading the same file with the same code and
+   DuckDB version gives the same key.
 
 ## Validation
 
@@ -96,8 +97,8 @@ Associations, not causes. Compared: the {{lb.confirmed}} groups with Confirmed m
 
 Exact input files (sizes and SHA-256), commit, run key and commands:
 [public-data/live/download/REPRODUCE.md](public-data/live/download/REPRODUCE.md). From commit `ff33337`,
-reloading the same file (with the same DuckDB version) gives the same run key. The published Dec 16 key was made before this fix, so
-rerunning it gives the same rows, not the same key. Rerun on a second computer: [docs/gf/REPRODUCE-MINI.md](docs/gf/REPRODUCE-MINI.md).
+reloading the same file with the same code and DuckDB version gives the same run key. The published Dec 16 key was made before this fix, so
+rerunning it should give the same rows, not the same key. Rerun on a second computer: [docs/gf/REPRODUCE-MINI.md](docs/gf/REPRODUCE-MINI.md).
 
 You need Node 22.18 or newer. The site runs without DuckDB, but the full test suite and the data rerun need its command-line tool:
 

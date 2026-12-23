@@ -10,7 +10,7 @@ All 835 published matches (782 Confirmed + 53 Likely) got the same group, tier, 
 official link. So this run used the State's Dec 23 file and the same IRS file. Exact Dec 16 rerun: **NOT RUN**.
 
 **Update, later on Dec 23, 2026: the run key now repeats.** From commit `ff33337`, reloading the same file gives the same key; the
-published Dec 16 key was made before this fix, so rerunning it gives the same rows, not the same key. Proof: [the run key fix](#the-run-key-fix).
+published Dec 16 key was made before this fix, so rerunning it should give the same rows, not the same key. Proof: [the run key fix](#the-run-key-fix).
 Everything else on this page describes the first rerun, made before the fix.
 
 ## Machine and code
