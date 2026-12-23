@@ -97,7 +97,8 @@ export async function buildPack({ checkLinks = false } = {}) {
   const aboutRaw = dp.match(/-----\n([\s\S]*?)\n-----/)?.[1];
   if (!aboutRaw) throw new Error("No About text between ----- lines in DEVPOST.md");
   const about = absolutize(aboutRaw);
-  const disclosure = section(about, "Disclosure").replace(/\n\nFull version:[\s\S]*$/, "").trim();
+  // Plain-text boxes on the form do not render Markdown, so the bold markers are dropped there.
+  const disclosure = section(about, "Disclosure").replace(/\n\nFull version:[\s\S]*$/, "").replace(/\*\*/g, "").trim();
   const aiBox = section(paste, "Field: AI disclosure").trim();
   const tryLinks = section(dp, "Try-it links").replace(/\[VIDEO URL[^\]]*\]/, VIDEO_SLOT);
   const prizes = section(dp, "Prize picks");
@@ -127,7 +128,8 @@ export async function buildPack({ checkLinks = false } = {}) {
       ? `1. **Your "why" line.** The About text still has ${placeholders.map((p) => `\`${p}\``).join(", ")}. Write 1–2 true sentences (a real person + a number), or delete that line. Never paste the brackets.`
       : `1. Your "why" line is filled in.`,
     `2. **Video.** Upload the final cut to YouTube and paste its link where it says ${VIDEO_SLOT} (field 7 and the Try-it links). Newest cut in the worktree: _video/gf/owed-gf-v4.mp4 (your own voice).`,
-    `3. **Optional prize: Most Secure Build (ArgosX).** Decided only by the ArgosX leaderboard. It needs a team account (yours, a parent's OK under 18) and a Pro scan started before Dec 26, 11:45 PM PT (scans take 60–90 min). Skip it if you don't want an account.`,
+    `3. **Production must match the pack (planner, before you paste).** owed-ashen.vercel.app still runs the build from before round 160 (its home page says "we"). The About text and video show the newer site, so the merge + deploy has to land first. Then re-run \`node scripts/gf/final-pack.mjs --check-links\`.`,
+    `4. **Optional prize: Most Secure Build (ArgosX).** Decided only by the ArgosX leaderboard. It needs a team account (yours, a parent's OK under 18) and a Pro scan started before Dec 26, 11:45 PM PT (scans take 60–90 min). Skip it if you don't want an account.`,
     ``,
     `## 1. Project name`,
     "```",
@@ -171,7 +173,7 @@ export async function buildPack({ checkLinks = false } = {}) {
     ``,
     `## 9. Prize picks (submission form)`,
     prizes,
-    `1st, 2nd and 3rd place are judged from every entry. Most Secure Build is not picked on Devpost (see "Before you paste" #3).`,
+    `1st, 2nd and 3rd place are judged from every entry. Most Secure Build is not picked on Devpost (see "Before you paste" #4).`,
     ``,
     `## 10. Disclosure (the rules ask for pre-existing work, AI help and third-party resources)`,
     `Already inside the About text (last section). If the form has its own boxes, paste these:`,
@@ -204,5 +206,6 @@ export async function buildPack({ checkLinks = false } = {}) {
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   const pack = await buildPack({ checkLinks: process.argv.includes("--check-links") });
   writeFileSync(path.join(ROOT, OUT), pack);
+  if (/\[VEDHANTH:/.test(pack.split("-----\n")[1] ?? "")) console.error("WARNING: the About text still has a [VEDHANTH: ...] placeholder. Fill it or delete it before pasting.");
   console.log(`wrote ${OUT}`);
 }

@@ -16,6 +16,6 @@ gf10 job 190, Dec 23, 2026. I read the pack top to bottom as a judge would, with
 **Still open (only Vedhanth or the planner can do these)**
 - The `[VEDHANTH: ...]` "why" line must be written or deleted before pasting.
 - The video link slot.
-- Production (owed-ashen.vercel.app) still runs the build from before round 160. The home page there says "These are confirmed matches we checked" ("we", not "I"). Judges will click the live site, so the planned merge + deploy should land before submitting. This job does not deploy.
+- (Also "Before you paste" #3.) Production (owed-ashen.vercel.app) still runs the build from before round 160. The home page there says "These are confirmed matches we checked" ("we", not "I"). Judges will click the live site, so the planned merge + deploy should land before submitting. This job does not deploy.
 - Pictures and doc links point to the `gf` branch on GitHub. Keep that branch until judging ends (Dec 30), or re-run this script with BRANCH = "main" after the merge.
 - DEVPOST.md still has "TODO(baseline)" (not pasted). analysis/baseline/results.json is on gf now, so the planner can decide whether to add the baseline comparison.

@@ -5,7 +5,8 @@ Made by `node scripts/gf/final-pack.mjs --check-links` from docs/gf/DEVPOST.md (
 ## Before you paste: what only Vedhanth can do
 1. **Your "why" line.** The About text still has `[VEDHANTH: your 1–2 sentence why — a real person + a number]`. Write 1–2 true sentences (a real person + a number), or delete that line. Never paste the brackets.
 2. **Video.** Upload the final cut to YouTube and paste its link where it says [YOUTUBE LINK FROM VEDHANTH] (field 7 and the Try-it links). Newest cut in the worktree: _video/gf/owed-gf-v4.mp4 (your own voice).
-3. **Optional prize: Most Secure Build (ArgosX).** Decided only by the ArgosX leaderboard. It needs a team account (yours, a parent's OK under 18) and a Pro scan started before Dec 26, 11:45 PM PT (scans take 60–90 min). Skip it if you don't want an account.
+3. **Production must match the pack (planner, before you paste).** owed-ashen.vercel.app still runs the build from before round 160 (its home page says "we"). The About text and video show the newer site, so the merge + deploy has to land first. Then re-run `node scripts/gf/final-pack.mjs --check-links`.
+4. **Optional prize: Most Secure Build (ArgosX).** Decided only by the ArgosX leaderboard. It needs a team account (yours, a parent's OK under 18) and a Pro scan started before Dec 26, 11:45 PM PT (scans take 60–90 min). Skip it if you don't want an account.
 
 ## 1. Project name
 ```
@@ -20,7 +21,7 @@ $3.98M the State holds for 487 nonprofits: claim free
 ## 3. Thumbnail (project image)
 Upload docs/gf/thumbnail.jpg (1500×1000; same picture as gallery card 1's number, top-left corner kept empty for Devpost's ribbon).
 
-## 4. About the project (6017 characters; paste everything between the two lines)
+## 4. About the project (6036 characters; paste everything between the two lines)
 Pictures and doc links are full GitHub links on the `gf` branch so they show on Devpost. Check the Devpost preview: every picture should appear.
 -----
 **Aiming for: Best Practical Impact.**
@@ -92,7 +93,7 @@ John V. Orth (UNC Law, emeritus) said I may quote him: the state "should handle 
 ## Disclosure
 **Pre-existing work:** Owed from BUILD 4 ALL (Dec 5–12, 2026): https://devpost.com/software/owed-j7934s. **New for this event:** everything in "Built for this competition" above, from the git history after Dec 17, 5:30 PM PT (https://github.com/Vedu-2011/owed/blob/gf/docs/gf/DISCLOSURE.md).
 **AI help:** Claude Code (Anthropic) wrote the code from my plans; blind Claude reviewers (not a person) labeled pairs; I recorded the voiceover myself. The site makes no AI call. **I made myself:** the idea, the rules, the safety wording.
-**Third party:** public State and IRS files; Next.js, React, Tailwind, shadcn/ui, Base UI, Zod, MiniSearch, DuckDB, Vitest, Playwright, Vercel, Upstash Redis.
+**Third party:** public State and IRS files; Next.js, React, Tailwind, shadcn/ui, Base UI, Zod, MiniSearch, DuckDB, Parquet, Vitest, Playwright, axe-core, Vercel, Upstash Redis.
 
 Full version: https://github.com/Vedu-2011/owed/blob/gf/docs/gf/DEVPOST-LONG.md. Sources: https://github.com/Vedu-2011/owed/blob/gf/docs/SOURCES.md.
 -----
@@ -134,16 +135,16 @@ Do not upload docs/gf/gallery/ (old raw screenshots) or docs/gf/writeup/ (those 
 
 ## 9. Prize picks (submission form)
 Best Practical Impact and Best Innovation.
-1st, 2nd and 3rd place are judged from every entry. Most Secure Build is not picked on Devpost (see "Before you paste" #3).
+1st, 2nd and 3rd place are judged from every entry. Most Secure Build is not picked on Devpost (see "Before you paste" #4).
 
 ## 10. Disclosure (the rules ask for pre-existing work, AI help and third-party resources)
 Already inside the About text (last section). If the form has its own boxes, paste these:
 
 **Pre-existing work / what is new:**
 ```
-**Pre-existing work:** Owed from BUILD 4 ALL (Dec 5–12, 2026): https://devpost.com/software/owed-j7934s. **New for this event:** everything in "Built for this competition" above, from the git history after Dec 17, 5:30 PM PT (https://github.com/Vedu-2011/owed/blob/gf/docs/gf/DISCLOSURE.md).
-**AI help:** Claude Code (Anthropic) wrote the code from my plans; blind Claude reviewers (not a person) labeled pairs; I recorded the voiceover myself. The site makes no AI call. **I made myself:** the idea, the rules, the safety wording.
-**Third party:** public State and IRS files; Next.js, React, Tailwind, shadcn/ui, Base UI, Zod, MiniSearch, DuckDB, Vitest, Playwright, Vercel, Upstash Redis.
+Pre-existing work: Owed from BUILD 4 ALL (Dec 5–12, 2026): https://devpost.com/software/owed-j7934s. New for this event: everything in "Built for this competition" above, from the git history after Dec 17, 5:30 PM PT (https://github.com/Vedu-2011/owed/blob/gf/docs/gf/DISCLOSURE.md).
+AI help: Claude Code (Anthropic) wrote the code from my plans; blind Claude reviewers (not a person) labeled pairs; I recorded the voiceover myself. The site makes no AI call. I made myself: the idea, the rules, the safety wording.
+Third party: public State and IRS files; Next.js, React, Tailwind, shadcn/ui, Base UI, Zod, MiniSearch, DuckDB, Parquet, Vitest, Playwright, axe-core, Vercel, Upstash Redis.
 ```
 
 **AI disclosure box:**
@@ -193,6 +194,6 @@ gf10 job 190, Dec 23, 2026. I read the pack top to bottom as a judge would, with
 **Still open (only Vedhanth or the planner can do these)**
 - The `[VEDHANTH: ...]` "why" line must be written or deleted before pasting.
 - The video link slot.
-- Production (owed-ashen.vercel.app) still runs the build from before round 160. The home page there says "These are confirmed matches we checked" ("we", not "I"). Judges will click the live site, so the planned merge + deploy should land before submitting. This job does not deploy.
+- (Also "Before you paste" #3.) Production (owed-ashen.vercel.app) still runs the build from before round 160. The home page there says "These are confirmed matches we checked" ("we", not "I"). Judges will click the live site, so the planned merge + deploy should land before submitting. This job does not deploy.
 - Pictures and doc links point to the `gf` branch on GitHub. Keep that branch until judging ends (Dec 30), or re-run this script with BRANCH = "main" after the merge.
 - DEVPOST.md still has "TODO(baseline)" (not pasted). analysis/baseline/results.json is on gf now, so the planner can decide whether to add the baseline comparison.

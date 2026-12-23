@@ -66,6 +66,8 @@ export function spoken(n) {
   return `${spoken(Math.floor(n / 1000))} thousand${n % 1000 ? ` ${spoken(n % 1000)}` : ""}`;
 }
 
+// Limit: only the "almost N million dollars" phrase and the spoken group count are checked here; the other spoken
+// figures are checked one by one in scripts/video/script-check.mjs.
 // The spoken total must be true for today's figure: "almost N million dollars" only if the total is in [N-0.5M, N M).
 export function checkSpoken(name, text, index) {
   const { dollars, orgsWithCash } = index.totals.confirmed;
