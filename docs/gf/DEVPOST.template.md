@@ -17,7 +17,7 @@ Owed
 
 ## Execution & Functionality
 - **Fresh data:** IRS list {{irsDate}}; State rows added since the {{newSince.prev}} file hold {{newSince.cash}} for {{newSince.groups}} groups.
-- **Run again:** on a second computer, with the State's Dec 23 file, it found the same {{totals.confirmed.orgsWithCash}} groups and ${{totals.confirmed.cents}} (docs/gf/REPRODUCE-MINI.md).
+- **Run again:** on a second computer, with the State's Dec 23 file: same {{totals.confirmed.orgsWithCash}} groups and ${{totals.confirmed.cents}} (docs/gf/REPRODUCE-MINI.md).
 
 ![A match with its proof](docs/gf/writeup/05-proof.png)
 

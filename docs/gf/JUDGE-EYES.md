@@ -53,6 +53,9 @@ through needs about 4 s plus typing.
 
 ## Fixes made on branch judge-eyes
 
+**Changed later on Dec 23 (job 630):** the recall parts of this page are out of date. 17% (first check) leads again on the site, the write-up
+and picture 05, and the bigger check (about 20%, 13% to 25%) comes second, because the recorded video says 17%.
+
 1. /research, home, /method: recall leads with the larger check, 20% (13% to 25%); 17% named as the first, smaller check. EN + ES.
 2. Home hero (all sizes, worst at laptop): parallax recorded the intro's start pose, so the first scroll dropped the
    total onto the headline. Now uses a fixed start.

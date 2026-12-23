@@ -21,7 +21,7 @@ The treasurer of {{example.name}} in {{example.city}} can open Owed, search its 
 |---|---|
 | Confirmed money the State holds | **${{totals.confirmed.cents}}** for **{{totals.confirmed.orgsWithCash}}** groups (State file {{fileDate}}). {{claim.started}} has a claim started |
 | Accuracy | **{{acc.right}} of {{acc.pairs}} right, {{acc.wrong}} wrong** (two AI reviewers, not a person) from names, city and ZIP; 95% range {{acc.low}} to 100%. Three checks after a bug fix: 0 wrong in {{blind.pairs}} decided pairs ({{blind.low}} to 100%), {{fresh.unsure}} more unsure |
-| Plain name search | Exact legal names find {{base.found}} of Owed's {{base.groups}} groups ({{base.dollarShare}} of the dollars); Owed adds {{base.missed}}. It returns {{base.extra}} more properties: {{base.extraBad}} hit a wrong group or shared name; most others unchecked |
+| Plain name search | Exact legal names find {{base.found}} of Owed's {{base.groups}} groups ({{base.dollarShare}} of the dollars); Owed adds {{base.missed}}. It returns {{base.extra}} more properties: {{base.extraBad}} hit a wrong group or shared name; most others unchecked, not proven wrong |
 | Floor | The total's a floor: Confirmed holds only about {{recall.pct}} of the real matches I can find in my first check ({{recall.pairs}} pairs, {{recall.lo}} to {{recall.hi}}); a bigger second check ({{recall2.pairs}} pairs) found about {{recall2.pct}} ({{recall2.lo}} to {{recall2.hi}}). AI reviewers, 95% ranges |
 | Second state, Oklahoma | {{ok.cash}} for {{ok.groups}} groups; one hospital holds {{ok.topShare}} of it; {{ok.right}} of {{ok.pairs}} pairs right, {{ok.wrong}} wrong, {{ok.unsure}} unsure (95% range {{ok.low}} to {{ok.high}}). "Reported", not "unclaimed" (its file has no claim status) |
 

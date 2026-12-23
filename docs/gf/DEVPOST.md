@@ -33,7 +33,7 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 |---|---|
 | Confirmed money the State holds | **$3,977,248.02** for **487** groups (State file Dec 16, 2026). $753,010.61 has a claim started |
 | Accuracy | **100 of 100 right, 0 wrong** (two AI reviewers, not a person) from names, city and ZIP; 95% range 96.3% to 100%. Three checks after a bug fix: 0 wrong in 287 decided pairs (98.7% to 100%), 3 more unsure |
-| Plain name search | Exact legal names find 375 of Owed's 487 groups (84.0% of the dollars); Owed adds 112. It returns 2,330 more properties: 284 hit a wrong group or shared name; most others unchecked |
+| Plain name search | Exact legal names find 375 of Owed's 487 groups (84.0% of the dollars); Owed adds 112. It returns 2,330 more properties: 284 hit a wrong group or shared name; most others unchecked, not proven wrong |
 | Floor | The total's a floor: Confirmed holds only about 17% of the real matches I can find in my first check (303 pairs, 3.5% to 23.5%); a bigger second check (1,873 pairs) found about 20% (13% to 25%). AI reviewers, 95% ranges |
 | Second state, Oklahoma | $387,614.27 for 165 groups; one hospital holds 70% of it; 99 of 100 pairs right, 0 wrong, 1 unsure (95% range 94.6% to 99.8%). "Reported", not "unclaimed" (its file has no claim status) |
 
@@ -51,7 +51,7 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 
 ## Execution & Functionality
 - **Fresh data:** IRS list Dec 7, 2026; State rows added since the Dec 2 file hold $168,848.71 for 33 groups.
-- **Run again:** on a second computer, with the State's Dec 23 file, it found the same 487 groups and $3,977,248.02 (docs/gf/REPRODUCE-MINI.md).
+- **Run again:** on a second computer, with the State's Dec 23 file: same 487 groups and $3,977,248.02 (docs/gf/REPRODUCE-MINI.md).
 
 ![A match with its proof](docs/gf/writeup/05-proof.png)
 
