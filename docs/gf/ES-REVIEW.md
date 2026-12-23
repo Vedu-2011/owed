@@ -1,0 +1,47 @@
+# Spanish review (Dec 23, 2026)
+
+I (Claude Code, an AI tool) read every Spanish string on the site and in the Chrome extension, then looked at the /es pages at 390 and 1440 pixels wide.
+**No native speaker has read it yet.** The yellow note that says so is still at the top of the Spanish pages, unchanged.
+
+No Spanish text from the State Controller is saved in this repo (I searched docs/ and data/), so these are plain, neutral Spanish words, not official State wording.
+A native speaker should check the terms marked with a star first.
+
+## One word for each thing
+
+| English | Spanish used everywhere | Not used any more |
+|---|---|---|
+| unclaimed property | propiedad no reclamada | |
+| Unclaimed Property Law | Ley de Propiedad No Reclamada (Unclaimed Property Law) | |
+| finder * | buscador | (the search box is now "cuadro de búsqueda", so the two do not mix) |
+| claim kit * | kit de reclamo | paquete de reclamo |
+| claim | reclamo, reclamar | |
+| nonprofit | organización sin fines de lucro | |
+| charity | organización benéfica | |
+| State Controller | Contralor del Estado | Contralora (kept only when it means Malia Cohen) |
+| fee | comisión | tarifa |
+| board | junta directiva | |
+| property ID | ID de propiedad | |
+| Can't tell | No se sabe | |
+| Never pay anyone to claim. | Nunca le pague a nadie para reclamar. | Nunca pague a nadie por reclamar. |
+| odds, odds ratio * | probabilidades (odds), razón de probabilidades (odds ratio) | razón de momios |
+| high school | preparatoria (high school) | |
+| state charity registry | registro estatal de organizaciones benéficas (Registry of Charitable Trusts) | |
+
+## What changed
+
+- Grammar and wrong words across the home page, check, packet, board note, checkup, insights, research, method, explore and extension. The reader is always "usted"; I speak as "I", never "we".
+- "límite de 10%" is now "límite del 10%". No number changed.
+- Kinds of money ("Accounts payable") now show in Spanish on group pages, the random find and /es/explore. The Spanish names were already in the data (insights.json). If a code has no Spanish name, the State's English words still show.
+- /es/research: dates, income, age and field rows, table titles and the note under the tables are now in Spanish.
+- "1 grupo tienen" is fixed for one group ("A 1 grupo de 487 le deben...").
+- Cut-off text: two bar labels on /es/explore at 1440, and words broken in the middle in the notice table at 390.
+- The "English" link in the header now opens the same page on explore, the extension page and the printable notice.
+- The Chrome extension zip was rebuilt with the new words.
+
+## Still in English on purpose
+
+- Names of groups, companies and counties, and the State's own record text.
+- Quotes from the law, the State's site and the professor. The page says they are in English.
+- The credits list and a few notes about single test errors on /es/method, which come straight from project files.
+- Exemption type and filing rows, and the model rows, in the full tables on /es/research (the page says some names are in English).
+- /ok (Oklahoma) has no Spanish version.

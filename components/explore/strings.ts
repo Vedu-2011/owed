@@ -227,5 +227,5 @@ export const EXPLORE_ES: ExploreStrings = {
   learningLine: "Solo para aprender y revisar. No es consejo financiero ni legal.",
   labelFor: (view, id, fallback) => (view === "size" ? SIZE_ES[id] : view === "age" ? AGE_ES[id] : view === "field" ? FIELD_ES[id] : undefined) ?? fallback,
   holderKind: (id, fallback) => HOLDER_KIND_ES[id] ?? fallback,
-  typesEnglishNote: "Los nombres de los tipos de propiedad son los del Estado, en inglés.",
+  typesEnglishNote: "",
 };
