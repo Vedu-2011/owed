@@ -63,14 +63,14 @@ export const EXT_ES: ExtensionWords = {
   description: "Una extensión gratuita de Chrome que muestra cuándo el Estado de California tiene dinero de una organización sin fines de lucro, en las páginas que los tesoreros ya leen.",
   h1: "Owed para Chrome",
   intro:
-    "Los tesoreros buscan a su grupo en ProPublica y en la búsqueda del Contralor del Estado. Esta extensión pequeña agrega Owed a esas páginas. Si el Estado tiene dinero del grupo, usted ve cuánto, quién lo tiene y un botón para preparar su paquete de reclamo.",
+    "Los tesoreros buscan a su grupo en ProPublica y en la búsqueda del Contralor del Estado. Esta extensión pequeña agrega Owed a esas páginas. Si el Estado tiene dinero del grupo, usted ve cuánto, quién lo tiene y un botón para preparar su kit de reclamo.",
   download: "Descargar la extensión (zip)",
   downloadHint: "Hecha para Chrome. Todavía no está en la Chrome Web Store, así que se carga sin empaquetar. Toma unos 2 minutos: los pasos están abajo.",
   seeHeading: "Lo que verá",
-  shot1Alt: "Una página de ProPublica Nonprofit Explorer de un grupo de California con una tarjeta de Owed debajo del nombre que dice que hay $825.70 esperando en el Contralor del Estado, y un botón para preparar el paquete de reclamo.",
-  shot1Caption: "En la página de un grupo en ProPublica: el monto, quién lo tiene, la fecha del archivo y el botón del paquete de reclamo.",
+  shot1Alt: "Una página de ProPublica Nonprofit Explorer de un grupo de California con una tarjeta de Owed debajo del nombre que dice que hay $825.70 esperando en el Contralor del Estado, y un botón para preparar el kit de reclamo.",
+  shot1Caption: "En la página de un grupo en ProPublica: el monto, quién lo tiene, la fecha del archivo y el botón del kit de reclamo.",
   shot2Alt: "Una tabla de resultados de la búsqueda del Contralor del Estado donde una fila tiene una nota de Owed: el monto, una advertencia de que un buscador puede cobrar como máximo 10 por ciento y un enlace para reclamar gratis.",
-  shot2Caption: "En los resultados: las filas que Owed encontró reciben una nota con la advertencia del 10 % y el enlace para reclamar gratis. Las demás filas no se tocan.",
+  shot2Caption: "En los resultados: las filas que Owed encontró reciben una nota con la advertencia del 10% y el enlace para reclamar gratis. Las demás filas no se tocan.",
   installHeading: "Instalarla en Chrome (unos 2 minutos)",
   steps: [
     "Descargue el zip de arriba y ábralo. Obtendrá una carpeta llamada owed-extension.",
@@ -82,7 +82,7 @@ export const EXT_ES: ExtensionWords = {
   privacyHeading: "Qué hace con sus datos",
   privacy: [
     "Nada sale de su computadora. No hace llamadas de red, no guarda nada y no rastrea.",
-    "No pide cuenta ni clave. Solo funciona en cuatro sitios: las páginas de grupos de ProPublica Nonprofit Explorer, el Registro de Fideicomisos de Caridad y la búsqueda de reclamos del Contralor del Estado (claimit.ca.gov y ucpi.sco.ca.gov). Chrome avisará que puede leer esos sitios; no lee nada más.",
+    "No pide cuenta ni clave. Solo funciona en cuatro sitios: las páginas de grupos de ProPublica Nonprofit Explorer, el registro estatal de organizaciones benéficas (Registry of Charitable Trusts) y la búsqueda de reclamos del Contralor del Estado (claimit.ca.gov y ucpi.sco.ca.gov). Chrome avisará que puede leer esos sitios; no lee nada más.",
     "La lista que revisa está dentro de la extensión. Por eso solo es tan reciente como la fecha del archivo de abajo.",
   ],
   limitsHeading: "Límites, con honestidad",

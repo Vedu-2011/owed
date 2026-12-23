@@ -19,7 +19,7 @@ describe("buildReply", () => {
   });
   it("adds the property-ID line only when asked", () => {
     expect(buildReply("fair", "en", true)).toContain("State property ID");
-    expect(buildReply("fair", "es", true)).toContain("número de propiedad");
+    expect(buildReply("fair", "es", true)).toContain("ID de propiedad");
   });
   it("over-cap variant names the 10% law", () => {
     expect(buildReply("overCap", "en", false)).toContain("10%");

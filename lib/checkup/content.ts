@@ -84,7 +84,7 @@ const QUESTIONS: readonly QuestionDef[] = [
     id: "handoff",
     ask: {
       en: "When the treasurer or president changes, does the new person get the mail, the email and the account details?",
-      es: "Cuando cambia el tesorero o el presidente, ¿la persona nueva recibe el correo, el email y los datos de las cuentas?",
+      es: "Cuando cambia el tesorero o el presidente, ¿la persona nueva recibe la correspondencia, el correo electrónico y los datos de las cuentas?",
     },
     todo: {
       en: "Write a hand-off list: every bank, every company that pays you, and who gets the mail. Pass it on each time.",
@@ -164,7 +164,7 @@ const QUESTIONS: readonly QuestionDef[] = [
     id: "fee",
     ask: {
       en: "If a finder offered to claim the group's money for a fee, would you know the most they may charge?",
-      es: "Si un buscador le ofreciera reclamar el dinero del grupo por una tarifa, ¿sabría cuánto es lo máximo que puede cobrar?",
+      es: "Si un buscador le ofreciera reclamar el dinero del grupo por una comisión, ¿sabría cuánto es lo máximo que puede cobrar?",
     },
     todo: {
       en: "Learn the limit before anyone calls. Use the offer checker on this site, and never pay up front.",
@@ -172,7 +172,7 @@ const QUESTIONS: readonly QuestionDef[] = [
     },
     why: {
       en: "California law caps a finder's fee. Claiming on your own is free.",
-      es: "La ley de California pone un tope a la tarifa de un buscador. Reclamar por su cuenta es gratis.",
+      es: "La ley de California pone un tope a la comisión de un buscador. Reclamar por su cuenta es gratis.",
     },
     source: "ccp1582_cap",
     data: (f) => ({
@@ -273,7 +273,7 @@ export const CHECKUP_ES: CheckupWords = {
   searchHere: "Encuentre su grupo en Owed",
   searchState: "Buscar en la lista del Estado (gratis)",
   checkOffer: "¿Es justa la oferta de un buscador?",
-  safety: "Owed no es el Estado. Reclamar es gratis en el sitio del Contralor del Estado. Nunca le pague a nadie por reclamar.",
+  safety: "Owed no es el Estado. Reclamar es gratis en el sitio del Contralor del Estado. Nunca le pague a nadie para reclamar.",
   learning: "Solo para aprender y revisar. No es consejo financiero ni legal.",
   printTitle: "Chequeo de dinero: mi lista de tareas",
 };

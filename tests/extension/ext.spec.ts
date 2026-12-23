@@ -95,5 +95,5 @@ test("Spanish browser gets the Spanish card and the /es kit link", async () => {
   const page = await ctx.newPage();
   await page.goto(url);
   await expect(page.getByTestId("owed-card")).toContainText("esperando a este grupo");
-  await expect(page.getByTestId("owed-card").getByRole("link", { name: /paquete de reclamo/ })).toHaveAttribute("href", /\/es\/check\/packet\?org=043091431/);
+  await expect(page.getByTestId("owed-card").getByRole("link", { name: /kit de reclamo/ })).toHaveAttribute("href", /\/es\/check\/packet\?org=043091431/);
 });

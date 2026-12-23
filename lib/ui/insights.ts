@@ -100,7 +100,7 @@ export function otherHolderNote(d: Insights, lang: Lang = "en"): string | null {
   const amount = formatDollars(other.cash);
   const n = countWord(other.properties, lang, ["payment", "payments"], ["pago", "pagos"]);
   return lang === "es"
-    ? `${share} del dinero (${amount}, ${n}) viene de quienes tienen un nombre que no dice qué son. Por eso salen como «Otros». No adivinamos.`
+    ? `${share} del dinero (${amount}, ${n}) viene de quienes tienen un nombre que no dice qué son. Por eso salen como «Otros». No adivino.`
     : `${share} of the money (${amount}, ${n}) comes from holders whose name doesn't say what they are. That's why they show as "Other". I don't guess.`;
 }
 
@@ -210,7 +210,7 @@ export function treasurerTips(d: Insights, lang: Lang = "en", lookAt = 6, max = 
     const label = lang === "es" ? t.labelEs : t.label;
     const n = t.properties.toLocaleString("en-US");
     const because = lang === "es"
-      ? `Por qué: ${n} ${t.properties === 1 ? "pago" : "pagos"} (${formatDollars(t.cash)}) en «${label}».`
+      ? `El porqué: ${n} ${t.properties === 1 ? "pago" : "pagos"} (${formatDollars(t.cash)}) en «${label}».`
       : `Why: ${n} ${t.properties === 1 ? "payment" : "payments"} (${formatDollars(t.cash)}) in "${label}".`;
     out.push({ id: tip.id, text: lang === "es" ? tip.es : tip.en, because });
   }

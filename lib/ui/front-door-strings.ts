@@ -65,7 +65,7 @@ export const FRONT_DOOR_ES: FrontDoorStrings = {
   startTitle: "Tesorero: empiece aquí",
   startSub: "Tres pasos. Gratis, sin registrarse.",
   steps: [
-    { title: "Busque el nombre de su grupo", body: "Use el buscador al principio de esta página.", href: "#find", link: "Ir al buscador" },
+    { title: "Busque el nombre de su grupo", body: "Use el cuadro de búsqueda al principio de esta página.", href: "#find", link: "Ir a la búsqueda" },
     { title: "¿Le llamaron o le escribieron?", body: "Revise la oferta antes de firmar. Un buscador no puede cobrar más de 10%.", href: "/es/check", link: "Revisar una oferta" },
     { title: "Reclámelo usted, gratis", body: "En el propio sitio del Estado. Mi guía muestra cada paso.", href: "/es/claim", link: "Cómo reclamar" },
   ],

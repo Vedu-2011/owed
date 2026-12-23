@@ -29,7 +29,7 @@ describe("claim checklist", () => {
     expect(kitProperties(o, "en", fmt)[1].line).toBe("State ID b2 · $306.90 · from a holder the State does not list · no report date in the file");
   });
   it("Spanish line has the same facts", () => {
-    expect(kitProperties(o, "es", fmt)[0].line).toBe("ID del Estado a1 · $567.10 · de Citibank · reportado D(2024-05-01)");
+    expect(kitProperties(o, "es", fmt)[0].line).toBe("ID de propiedad a1 · $567.10 · de Citibank · reportado el D(2024-05-01)");
   });
   it("papers: only the State's own quote; anything else points to claimit.ca.gov", () => {
     expect(papersQuote()).toBe(SOURCES.claimit_papers.quote);
@@ -78,7 +78,7 @@ describe("verdict wording (mock judges 4 fix 6)", () => {
   });
   it("green verdict reads 'Nothing I checked breaks the rules' (mock judges 5 fix 3)", () => {
     expect(WORDS_EN.verdict.ok).toBe("Nothing I checked breaks the rules.");
-    expect(WORDS_ES.verdict.ok).toBe("Nada de lo que revisé rompe las reglas.");
+    expect(WORDS_ES.verdict.ok).toBe("Nada de lo que revisé va contra las reglas.");
     expect(WORDS_EN.okScope).toMatch(/other conditions/);
     expect(WORDS_ES.okScope).toMatch(/otras condiciones/);
   });

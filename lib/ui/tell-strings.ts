@@ -133,7 +133,7 @@ export const TELL_ES: TellStrings = {
   noticeTitle: "Aviso",
   noticeFor: "Para",
   printButton: "Imprimir este aviso",
-  printHint: "Cabe en una página. Entrégueselo al tesorero del grupo o llévelo a una reunión de la mesa directiva.",
+  printHint: "Cabe en una página. Entrégueselo al tesorero del grupo o llévelo a una reunión de la junta directiva.",
   backToGroup: "← Volver a la página del grupo",
   lead: (a) => {
     if (a.status === "confirmed") return a.amount

@@ -23,11 +23,11 @@ const FEE_LOOK: Readonly<Record<Lang, Readonly<Record<string, string>>>> = {
     fee_zero: "No fee",
   },
   es: {
-    fee_over_cap: `Una tarifa de más del ${CAP_PCT}% del dinero`,
-    fee_over_amount: "Una tarifa más grande que el dinero",
-    fee_at_cap: `Una tarifa de exactamente ${CAP_PCT}%`,
-    fee_under_cap: `Una tarifa de menos del ${CAP_PCT}%`,
-    fee_zero: "Sin tarifa",
+    fee_over_cap: `Una comisión de más del ${CAP_PCT}% del dinero`,
+    fee_over_amount: "Una comisión más grande que el dinero",
+    fee_at_cap: `Una comisión de exactamente el ${CAP_PCT}%`,
+    fee_under_cap: `Una comisión de menos del ${CAP_PCT}%`,
+    fee_zero: "Sin comisión",
   },
 };
 
@@ -48,11 +48,11 @@ const FEE_SAYS: Readonly<Record<Lang, Readonly<Record<string, string>>>> = {
     fee_zero: "Good to know. No fee is fine, and claiming yourself is free too.",
   },
   es: {
-    fee_over_cap: `Alto. Un buscador no puede cobrar más del ${CAP_PCT}%. Muestro cuántos dólares se pasa la tarifa.`,
+    fee_over_cap: `Alto. Un buscador no puede cobrar más del ${CAP_PCT}%. Muestro por cuántos dólares se pasa la comisión.`,
     fee_over_amount: "Alto. Usted se quedaría sin nada.",
-    fee_at_cap: "Bueno saber. Es lo máximo que permite la ley, y reclamarlo usted mismo es gratis.",
-    fee_under_cap: "Bueno saber. Está permitido, pero reclamarlo usted mismo sigue siendo gratis.",
-    fee_zero: "Bueno saber. Sin tarifa está bien, y reclamarlo usted mismo también es gratis.",
+    fee_at_cap: "Es bueno saberlo. Es lo máximo que permite la ley, y reclamarlo usted mismo es gratis.",
+    fee_under_cap: "Es bueno saberlo. Está permitido, pero reclamarlo usted mismo sigue siendo gratis.",
+    fee_zero: "Es bueno saberlo. Sin comisión está bien, y reclamarlo usted mismo también es gratis.",
   },
 };
 

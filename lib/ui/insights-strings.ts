@@ -125,7 +125,7 @@ export const INSIGHTS_ES: InsightsStrings = {
   claimLink: { href: "/es/claim", label: "Cómo reclamar gratis" },
   datesTitle: "De dónde vienen estos números",
   datesLine: (sco, irs) => `Archivo del Contralor del Estado con fecha del ${sco}. Lista de organizaciones del IRS con fecha del ${irs}.`,
-  countedOn: (when) => `Contado con programa de computadora el ${when}.`,
+  countedOn: (when) => `Contado con un programa de computadora el ${when}.`,
   newSince: (prev, properties, groups, cash) =>
     `Nuevo desde el archivo del ${prev}: ${pluralEs(properties, "pago", "pagos")} para ${pluralEs(groups, "grupo", "grupos")}, ${cash}.`,
   groupsWord: (n) => pluralEs(n, "grupo", "grupos"),

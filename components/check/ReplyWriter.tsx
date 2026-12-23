@@ -22,7 +22,7 @@ const UI = {
   es: {
     heading: "Responder al buscador",
     intro: "Una nota corta y amable que puede copiar. Owed no la envía. Usted la envía, si quiere.",
-    askId: "Pedirle el número de propiedad del Estado",
+    askId: "Pedirle el ID de propiedad del Estado",
     copy: "Copiar la respuesta",
     copied: "Copiado",
     print: "Imprimir la respuesta",

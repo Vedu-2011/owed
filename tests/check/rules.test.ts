@@ -103,7 +103,7 @@ describe("what you keep", () => {
   it("a fee just over 10% never reads as plain 10%", () => {
     const f = checkOffer({ amount: 1000, fee: "10.004" }).findings[0];
     expect(findingText(f, "en")).toContain("a bit more than 10%");
-    expect(findingText(f, "es")).toContain("un poco más de 10%");
+    expect(findingText(f, "es")).toContain("un poco más del 10%");
   });
   it("over-cap finding says how much over", () => {
     const f = checkOffer({ amount: 2000, fee: 15 }).findings[0];

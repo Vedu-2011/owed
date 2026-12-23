@@ -119,7 +119,7 @@ describe("/method facts", () => {
     expect(en).toContain("That moved 145 more properties up to Confirmed");
     expect(en).toContain("119 same group, 0 different, 1 could not be called");
     const es = pageText(renderToStaticMarkup(<MethodPage t={METHOD_ES} lang="es" bench={loadBench(real)} fresh={loadFresh(real)} streetFold={sf} credits={credits} />));
-    expect(es).toContain("Pliegue de calles");
+    expect(es).toContain("Unificación de calles");
     expect(es).toContain("119 el mismo grupo, 0 distinto");
     const none = pageText(renderToStaticMarkup(<MethodPage bench={loadBench(real)} fresh={loadFresh(real)} credits={credits} />));
     expect(none).not.toContain("Street fold");

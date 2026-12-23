@@ -105,7 +105,7 @@ describe("ActionResult", () => {
   it.each([["en"], ["es"]] as const)("none (%s): plain 'no match is not owed nothing' and a way to search the State", (lang) => {
     const html = renderToStaticMarkup(<ActionResult data={none} lang={lang} headingId="t" />);
     expect(html).toContain('data-state="none"');
-    expect(html).toContain(lang === "en" ? "No match is not the same as owed nothing." : "Sin coincidencia no es lo mismo que no se le debe nada.");
+    expect(html).toContain(lang === "en" ? "No match is not the same as owed nothing." : "Que no haya coincidencia no significa que no le deban nada.");
     expect(html).not.toContain("check/packet");
     expect(html).not.toContain("Found it");
   });
@@ -119,7 +119,7 @@ describe("ActionResult", () => {
   it.each([["en", "no dollar amount (Confirmed)"], ["es", "sin una cantidad en dólares (Confirmado)"]] as const)("a Confirmed record with no amount is not called 'no match' (%s)", (lang, words) => {
     const html = renderToStaticMarkup(<ActionResult data={{ ...none, noAmountCount: 1 }} lang={lang} headingId="t" />);
     expect(html).toContain(words);
-    expect(html).not.toContain(lang === "en" ? "No match is not" : "Sin coincidencia");
+    expect(html).not.toContain(lang === "en" ? "No match is not" : "Que no haya coincidencia");
   });
   it("English and Spanish strings have the same keys", () => {
     expect(Object.keys(ACTION_ES).sort()).toEqual(Object.keys(ACTION_EN).sort());

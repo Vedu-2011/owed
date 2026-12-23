@@ -82,11 +82,11 @@ export const KIT_EN: KitWords = {
 
 export const KIT_ES: KitWords = {
   checklistHeading: "Su lista para reclamar",
-  checklistLead: "Marque cada casilla en la copia impresa. Todo lo de abajo está llenado para este grupo.",
+  checklistLead: "Marque cada casilla en la copia impresa. Todo lo de abajo ya viene lleno con los datos de este grupo.",
   propertiesHeading: "Reclame cada una de estas en ClaimIt",
   totalLine: (total, cap) => `Total: ${total}. Un buscador podría quedarse con hasta ${cap} (10%). Reclamarlo usted mismo es gratis.`,
   propertyLine: (id, amount, holder, reported) =>
-    `ID del Estado ${id} · ${amount} · de ${holder ?? "un titular que el Estado no indica"} · ${reported ? `reportado ${reported}` : "sin fecha de reporte en el archivo"}`,
+    `ID de propiedad ${id} · ${amount} · de ${holder ?? "una entidad que el Estado no indica"} · ${reported ? `reportado el ${reported}` : "sin fecha de reporte en el archivo"}`,
   papersHeading: "Documentos que pide el Estado",
   papersItems: [
     "La lista de documentos. El anexo del formulario de reclamo del Estado la incluye.",
@@ -104,13 +104,13 @@ export const KIT_ES: KitWords = {
     "ClaimIt, el sitio del Contralor del Estado: claimit.ca.gov. Reclamar es gratis.",
     "Nunca le pague a nadie para reclamar. No necesita un buscador.",
   ],
-  noteHeading: "Nota para su junta",
-  noteDraftBadge: "BORRADOR. Edítelo antes de usarlo.",
-  noteHint: "Cópielo o imprímalo. Llene los espacios a mano.",
+  noteHeading: "Nota para su junta directiva",
+  noteDraftBadge: "BORRADOR. Edítela antes de usarla.",
+  noteHint: "Cópiela o imprímala. Llene los espacios a mano.",
   noteLines: (v) => [
-    `A la junta de ${v.name}:`,
+    `A la junta directiva de ${v.name}:`,
     `La lista de propiedad no reclamada del Estado de California muestra ${v.total} para nuestro grupo, en ${v.count} ${plural(v.count, "propiedad", "propiedades")} (archivo del Estado del ${v.fileDate}).`,
-    "Pido a la junta que deje a una persona firmar por nuestro grupo y reclamarlo en ClaimIt, el sitio web del Estado.",
+    "Pido a la junta directiva que permita que una persona firme por nuestro grupo y reclame este dinero en ClaimIt, el sitio web del Estado.",
     `Reclamar es gratis y no necesitamos un buscador. Un buscador podría quedarse con hasta ${v.cap} (10%) de este dinero.`,
   ],
   signerBlank: "Nombre de quien firma: ______________________",

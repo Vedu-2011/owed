@@ -93,7 +93,7 @@ describe("treasurer tips", () => {
     expect(tips[0].because).toBe('Why: 40 payments ($1,000) in "Accounts Payable".');
     expect(tips[1].id).toBe("payouts");
     expect(tips[1].because).toBe('Why: 1 payment ($1,528,861) in "Commissions".');
-    expect(treasurerTips(d, "es")[1].because).toBe("Por qué: 1 pago ($1,528,861) en «Comisiones».");
+    expect(treasurerTips(d, "es")[1].because).toBe("El porqué: 1 pago ($1,528,861) en «Comisiones».");
   });
 });
 

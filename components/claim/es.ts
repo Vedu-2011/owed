@@ -44,7 +44,7 @@ export const CLAIM_ES: ClaimStrings = {
   needsHeading: "Lo que va a necesitar",
   needs: [...KIT_ES.signItems, ...KIT_ES.papersItems],
   needsNote: KIT_ES.papersQuoteLead,
-  goodHeading: "Bueno saber",
+  goodHeading: "Es bueno saberlo",
   good: [
     "No hay fecha límite. Puede reclamar en cualquier momento.",
     "Cuando el Estado tiene todos sus documentos, puede tardar hasta 180 días en decidir. El dinero llega por correo en un cheque.",
@@ -65,5 +65,5 @@ export const CLAIM_ES: ClaimStrings = {
     "Contralor del Estado: reclamos de un negocio o de una organización sin fines de lucro (leí una copia guardada)",
   ].map((label, i) => ({ label, href: CLAIM_EN.sources[i].href })),
   printLabel: "Imprimir esta lista",
-  printHint: "Una página con los pasos y casillas para marcar lo que ya hizo. Llévela a la reunión de su mesa directiva.",
+  printHint: "Una página con los pasos y casillas para marcar lo que ya hizo. Llévela a la reunión de su junta directiva.",
 };

@@ -40,7 +40,7 @@ const SHORT_VERSION = {
     title: "La versión corta",
     lines: [
       "El código hace cada coincidencia. Ninguna IA decide una.",
-      "Solo las coincidencias Confirmadas se suman al total de dinero. Las Probables y las que no se pueden saber nunca.",
+      "Solo las coincidencias Confirmadas se suman al total de dinero. Las Probables y las marcadas No se sabe, nunca.",
       "Las personas, no las computadoras, hacen el reclamo. Owed solo le indica el sitio gratuito del Estado.",
     ],
   },

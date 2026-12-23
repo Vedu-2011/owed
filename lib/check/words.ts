@@ -12,7 +12,7 @@ const pct = (n: number | undefined, lang: Lang) =>
   n === undefined ? "?" : `${n.toLocaleString(lang === "es" ? "es-US" : "en-US", { maximumFractionDigits: 2 })}%`;
 /** An over-cap fee that rounds to 10% still reads as "over". */
 const overPct = (n: number | undefined, lang: Lang) =>
-  n !== undefined && n <= 10 ? (lang === "es" ? "un poco más de 10%" : "a bit more than 10%") : pct(n, lang);
+  n !== undefined && n <= 10 ? (lang === "es" ? "un poco más del 10%" : "a bit more than 10%") : pct(n, lang);
 
 type Sentence = (v: Finding["values"]) => string;
 
@@ -52,14 +52,14 @@ const ES: Readonly<Record<FindingId, Sentence>> = {
   fee_over_amount: () => "La comisión es más grande que el dinero mismo. Usted se quedaría sin nada.",
   fee_at_cap: (v) =>
     "Piden 10%, lo máximo que permite la ley." +
-    (v.feeCents !== undefined ? ` Son ${money(v.feeCents)} que usted guardaría si lo reclama usted mismo, gratis.` : " Reclamarlo usted mismo es gratis."),
+    (v.feeCents !== undefined ? ` Son ${money(v.feeCents)} con los que usted se quedaría si lo reclama usted mismo, gratis.` : " Reclamarlo usted mismo es gratis."),
   fee_under_cap: (v) =>
     `Piden ${pct(v.feePct, "es")}, menos del límite de 10% de California.` +
     (v.feeCents !== undefined ? ` Aun así perdería ${money(v.feeCents)} que puede reclamar gratis usted mismo.` : " Reclamarlo usted mismo sigue siendo gratis."),
   fee_zero: () => "Sin comisión. Está bien, y reclamarlo usted mismo también es gratis.",
   fee_unknown: () => "Pida la comisión por escrito, como porcentaje del dinero. En California no puede pasar del 10%.",
   upfront: () =>
-    "Quieren dinero antes de que el Estado le pague. La ley de California dice que un acuerdo que le hace pagar antes de aprobar su reclamo no es válido. La FTC dice que cobrar por adelantado es una estafa.",
+    "Quieren dinero antes de que el Estado le pague. La ley de California dice que un acuerdo que le obliga a pagar antes de que se apruebe su reclamo no es válido. La FTC dice que cobrar por adelantado es una estafa.",
   bank: () =>
     "Le pidieron su usuario o contraseña del banco. Nunca se los dé. La FTC dice que pedir información personal es señal de estafa.",
   ssn: () =>
@@ -240,7 +240,7 @@ export const WORDS_ES: CheckWords = {
   flagsLegend: "¿Hicieron alguna de estas cosas?",
   flagsHint: "Marque todas las que pasaron.",
   flags: {
-    upfront: "Pidieron dinero por adelantado, antes de que le paguen",
+    upfront: "Pidieron dinero por adelantado, antes de que a usted le paguen",
     bank: "Pidieron su usuario o contraseña del banco",
     ssn: "Pidieron un número de Seguro Social",
     rush: "Dijeron que debe apurarse o que hay fecha límite",
@@ -251,24 +251,24 @@ export const WORDS_ES: CheckWords = {
   submit: "Revisar esta oferta",
   resultHeading: "Lo que encontré",
   verdict: {
-    stop: "Alto. Lo que me contó rompe las reglas de California.",
+    stop: "Alto. Lo que me contó va contra las reglas de California.",
     careful: "Tenga cuidado con esta oferta.",
-    ok: "Nada de lo que revisé rompe las reglas.",
+    ok: "Nada de lo que revisé va contra las reglas.",
     unknown: "Cuénteme un poco más.",
   },
   verdictLead: {
-    stop: "No firme ni pague nada. Por qué:",
+    stop: "No firme ni pague nada. Este es el porqué:",
     careful: "Puede que no sea una estafa, pero hay señales de alerta:",
     ok: "Solo sé lo que me contó aquí, y una revisión rápida no es una promesa. Igual no necesita un buscador:",
     unknown: "Agregue la cantidad y la comisión, o marque lo que hicieron, y revise otra vez.",
   },
-  severity: { stop: "Alto", warn: "Cuidado", info: "Bueno saber" },
+  severity: { stop: "Alto", warn: "Cuidado", info: "Es bueno saberlo" },
   sourceWord: "Fuente",
-  keepHeading: "Lo que usted guarda",
+  keepHeading: "Lo que le queda a usted",
   keepYourself: "Reclamarlo usted mismo (gratis)",
   keepWithFinder: "Con este buscador",
   keepAtCap: "Con un buscador al límite de 10%",
-  keepNoAmount: "Agregue la cantidad para ver lo que guarda.",
+  keepNoAmount: "Agregue la cantidad para ver cuánto le queda.",
   freeHeading: "Reclámelo usted mismo, gratis",
   freeBody: "El Contralor del Estado paga los reclamos gratis. Mi guía le muestra cada paso.",
   freeButton: "Cómo reclamarlo usted mismo",
@@ -289,16 +289,16 @@ export const WORDS_ES: CheckWords = {
   exceptionLabel: "Una excepción: dinero de una herencia (sucesión)",
   exampleBadge: "Ejemplo",
   exampleNotYours: "Es una oferta inventada, no su resultado.",
-  okScope: "Solo reviso la tarifa, el límite de 10% y las señales de alerta que usted marca. La ley tiene otras condiciones que no reviso.",
+  okScope: "Solo reviso la comisión, el límite de 10% y las señales de alerta que usted marca. La ley tiene otras condiciones que no reviso.",
   rulesHeading: "Las reglas que usa esta revisión",
   rulesIntro: "Estas son todas las reglas, en palabras sencillas. Cada una enlaza a la ley o página de donde viene. El código las aplica igual cada vez.",
   rulesCols: { rule: "Qué busco", says: "Qué digo", level: "Qué tan grave", source: "De dónde viene" },
-  rulesRounding: "El límite de 10% se calcula en centavos enteros y se redondea hacia abajo, así nunca pasa del 10%. Una tarifa de exactamente 10% está permitida, pero igual es dinero que no tiene que ceder.",
+  rulesRounding: "El límite de 10% se calcula en centavos enteros y se redondea hacia abajo, así nunca pasa del 10%. Una comisión de exactamente el 10% está permitida, pero igual es dinero que no tiene que ceder.",
   rulesNoLawyer: "Ningún abogado revisó estas reglas. Las leí de las páginas del Estado y de la FTC. Solo para aprender y revisar.",
   exampleHeading: "Ejemplo: una oferta de 25% sobre $2,500",
-  exampleLine: (amount, fee, cap, keep) => `Sobre ${amount}, una tarifa de ${fee} es más de lo máximo que puede cobrar un buscador (${cap}). Si lo reclama usted mismo, guarda ${keep}, gratis.`,
+  exampleLine: (amount, fee, cap, keep) => `Sobre ${amount}, una comisión de ${fee} es más de lo máximo que puede cobrar un buscador (${cap}). Si lo reclama usted mismo, se queda con ${keep}, gratis.`,
   exampleLink: "Ver este resultado",
-  verdictCap: "Alto. Esta tarifa pasa del límite de 10% de California.",
+  verdictCap: "Alto. Esta comisión pasa del límite de 10% de California.",
   notAdvice: "Solo para aprender y revisar. No es consejo financiero ni legal.",
   howHeading: "Cómo funciona esta revisión",
   howBody: "Reglas simples escritas en código, sin IA. Cada resultado enlaza a la ley o página oficial de donde viene. El límite de 10% no cubre todos los casos (por ejemplo, herencias que maneja el condado), así que pregunte al Contralor del Estado si tiene dudas.",

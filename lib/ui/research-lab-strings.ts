@@ -118,7 +118,7 @@ export const LAB_ES: LabStrings = {
   author: "Vedhanth Mellamputi",
   affiliation: "Irvington High School, Fremont, CA",
   oneSentence: (n, f) =>
-    `De ${f.int(n.all.orgs)} organizaciones sin fines de lucro de California, ${f.int(n.all.confirmed)} (${f.pct(n.all.rate)}) tienen dinero Confirmado esperando en el Estado, y las más grandes tienen unas ${f.times(n.size.timesAll)} más probabilidad que el promedio (tasas sin ajustar).`,
+    `De ${f.int(n.all.orgs)} organizaciones sin fines de lucro de California, ${f.int(n.all.confirmed)} (${f.pct(n.all.rate)}) tienen dinero Confirmado esperando en el Estado, y las más grandes tienen una probabilidad de unas ${f.times(n.size.timesAll)} la del promedio (tasas sin ajustar).`,
   dataLine: (state, irs) => `Datos: archivo del Contralor del Estado del ${state}, lista del IRS del ${irs}.`,
   statusLine: "Documento de trabajo, v1. Trabajo de estudiante, sin revisión de pares. Puede tener errores, y digo dónde.",
   headerLinks: { paper: "Leer el documento (PDF, en inglés)", report: "Leer el informe (en inglés)", data: "Descargar los datos", cite: "Cómo citar" },
@@ -129,21 +129,21 @@ export const LAB_ES: LabStrings = {
   tablesLabel: "Ver las tablas completas y el modelo de probabilidades (odds)",
   findings: (n, f) => [
     {
-      plain: `Las organizaciones grandes tienen mucha más probabilidad de tener dinero esperando: el ${f.pct(n.size.top.value)} de las que tienen ingresos de $50 millones o más (rango de ${f.pct(n.size.top.lo)} a ${f.pct(n.size.top.hi)}), frente al ${f.pct(n.size.bottomRate)} de las que no tenían ingresos en su declaración más reciente. Tasas sin ajustar: unas ${f.times(n.size.timesAll)} el promedio. Con edad, área y tipo iguales, las probabilidades (odds) son ${f.odds(n.size.odds)} veces las del grupo sin ingresos. El archivo lista pagos de unos $500 o más, así que parte de la diferencia viene de eso.`,
+      plain: `Las organizaciones grandes tienen mucha más probabilidad de tener dinero esperando: el ${f.pct(n.size.top.value)} de las que tienen ingresos de $50 millones o más (rango de ${f.pct(n.size.top.lo)} a ${f.pct(n.size.top.hi)}), frente al ${f.pct(n.size.bottomRate)} de las que no tenían ingresos en su declaración más reciente. Tasas sin ajustar: unas ${f.times(n.size.timesAll)} la del promedio. Con antigüedad, área y tipo iguales, las probabilidades (odds) son ${f.odds(n.size.odds)} veces las del grupo sin ingresos. El archivo lista pagos de unos $500 o más, así que parte de la diferencia viene de eso.`,
       title: "Tamaño: las organizaciones grandes tienen mucha más probabilidad de tener dinero esperando.",
-      body: `El ${f.pct(n.size.top.value)} de las ${f.int(n.size.topOrgs)} organizaciones con ingresos de $50 millones o más tiene dinero Confirmado (rango de ${f.pct(n.size.top.lo)} a ${f.pct(n.size.top.hi)}), frente al ${f.pct(n.size.bottomRate)} de las del grupo de ingresos 0. Tasas sin ajustar: unas ${f.times(n.size.timesAll)} la tasa de todas y unas ${f.times(n.size.timesBottom)} la tasa del grupo 0. Ajustado: con edad, área y tipo iguales, las probabilidades (odds) son ${f.odds(n.size.odds)} veces las del grupo 0.`,
+      body: `El ${f.pct(n.size.top.value)} de las ${f.int(n.size.topOrgs)} organizaciones con ingresos de $50 millones o más tiene dinero Confirmado (rango de ${f.pct(n.size.top.lo)} a ${f.pct(n.size.top.hi)}), frente al ${f.pct(n.size.bottomRate)} de las del grupo de ingresos 0. Tasas sin ajustar: unas ${f.times(n.size.timesAll)} la tasa de todas y unas ${f.times(n.size.timesBottom)} la tasa del grupo 0. Ajustado: con antigüedad, área y tipo iguales, las probabilidades (odds) son ${f.odds(n.size.odds)} veces las del grupo 0.`,
       caution: "El grupo 0 significa sin ingresos en la declaración más reciente: sobre todo organizaciones pequeñas que presentan el Formulario 990-N e iglesias, no solo las que declararon $0. Parte de la diferencia viene incluida, porque mi archivo solo lista montos de unos $500 o más.",
     },
     {
-      plain: `La edad solo importa en los extremos: el ${f.pct(n.age.oldRate)} de las organizaciones exentas desde antes de 1950 tiene dinero esperando, y el ${f.pct(n.age.newRate)} de las reconocidas de 2020 a 2026.`,
-      title: "Edad: solo destacan las más antiguas y las más nuevas.",
-      body: `De las organizaciones exentas de impuestos desde antes de 1950, el ${f.pct(n.age.oldRate)} tiene dinero Confirmado. De las reconocidas de 2020 a 2026, el ${f.pct(n.age.newRate)}. Frente a la década de 1990, con tamaño, área y tipo iguales, las probabilidades son ${f.odds(n.age.oldOdds)} veces para antes de 1950, ${f.odds(n.age.oddsTeens)} veces para la década de 2010 y ${f.odds(n.age.oddsNew)} veces para 2020 a 2026. Las décadas de en medio no son claramente distintas.`,
+      plain: `La antigüedad solo importa en los extremos: el ${f.pct(n.age.oldRate)} de las organizaciones exentas desde antes de 1950 tiene dinero esperando, y el ${f.pct(n.age.newRate)} de las reconocidas de 2020 a 2026.`,
+      title: "Antigüedad: solo destacan las más antiguas y las más nuevas.",
+      body: `De las organizaciones exentas de impuestos desde antes de 1950, el ${f.pct(n.age.oldRate)} tiene dinero Confirmado. De las reconocidas de 2020 a 2026, el ${f.pct(n.age.newRate)}. Frente a la década de 1990, con tamaño, área y tipo iguales, las probabilidades (odds) son ${f.odds(n.age.oldOdds)} veces para antes de 1950, ${f.odds(n.age.oddsTeens)} veces para la década de 2010 y ${f.odds(n.age.oddsNew)} veces para 2020 a 2026. Las décadas de en medio no son claramente distintas.`,
       caution: "Es una asociación. Una razón probable es el tiempo: el dinero tiene que enviarse, quedar sin reclamar y reportarse antes de aparecer aquí.",
     },
     {
       plain: `La salud destaca: el ${f.pct(n.health.rate)} de las organizaciones de salud (${f.int(n.health.confirmed)} de ${f.int(n.health.orgs)}) tiene dinero esperando${n.health.topOrgShare === null ? "" : ", y una sola tiene gran parte de ese dinero, así que sus montos son muy inciertos"}.`,
       title: "Área: la salud destaca.",
-      body: `El ${f.pct(n.health.rate)} de las organizaciones de salud (${f.int(n.health.confirmed)} de ${f.int(n.health.orgs)}) tiene dinero Confirmado${n.health.isHighest ? `, el más alto de mis ${n.health.groups} grupos de áreas` : ""}. Con tamaño, edad y tipo iguales, las probabilidades son ${f.odds(n.health.odds)} veces las de desarrollo juvenil y servicios humanos.`,
+      body: `El ${f.pct(n.health.rate)} de las organizaciones de salud (${f.int(n.health.confirmed)} de ${f.int(n.health.orgs)}) tiene dinero Confirmado${n.health.isHighest ? `, el más alto de mis ${n.health.groups} grupos de áreas` : ""}. Con tamaño, antigüedad y tipo iguales, las probabilidades (odds) son ${f.odds(n.health.odds)} veces las de desarrollo juvenil y servicios humanos.`,
       caution: n.health.topOrgShare === null
         ? "Los montos en dólares de este grupo son muy inciertos."
         : `Una sola organización tiene el ${f.pct(n.health.topOrgShare).replace(/[.,]\d+%/, "%")} del dinero Confirmado de este grupo, así que sus montos en dólares son muy inciertos.`,
@@ -157,10 +157,10 @@ export const LAB_ES: LabStrings = {
   detection: (n, f) => [
     "Confirmado necesita que coincidan el nombre y un dato de la dirección, y no elige entre nombres parecidos. Cualquiera de las dos reglas podría esconder a dueños reales, así que probé las dos.",
     n.detection.movedOdds
-      ? `Las organizaciones cuya dirección del IRS cambió entre los archivos de noviembre y diciembre no están subcontadas: probabilidades ${f.odds(n.detection.movedOdds)} veces, ya ajustadas. Es una prueba débil y no descarta un efecto moderado.`
+      ? `Las organizaciones cuya dirección del IRS cambió entre los archivos de noviembre y diciembre no están subcontadas: probabilidades (odds) de ${f.odds(n.detection.movedOdds)} veces, ya ajustadas. Es una prueba débil y no descarta un efecto moderado.`
       : "",
     n.detection.sharedNameOdds
-      ? `Las organizaciones que comparten el nombre exacto con otra de California tienen casi la mitad de probabilidad de ser Confirmadas (probabilidades ${f.odds(n.detection.sharedNameOdds)} veces). Eso encaja con que el método no elige entre nombres parecidos; su tasa real probablemente es más alta de lo que veo.`
+      ? `Las organizaciones que comparten el nombre exacto con otra de California tienen casi la mitad de probabilidad de ser Confirmadas (odds de ${f.odds(n.detection.sharedNameOdds)} veces). Eso encaja con que el método no elige entre nombres parecidos; su tasa real probablemente es más alta de lo que veo.`
       : "",
     n.detection.upperBoundOrgs !== null
       ? `Límite superior: si cada coincidencia de nombre exacto con dirección en conflicto fuera real, ${f.int(n.detection.publishedOrgs)} organizaciones serían ${f.int(n.detection.upperBoundOrgs)}. Nunca las verifiqué, y el patrón de tamaño se mantiene.`

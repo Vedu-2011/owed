@@ -156,8 +156,8 @@ function spanish(p: PipelineStats | null): PipelineStrings {
       label: ["Archivos publicados"],
       value: p && n(p.published.confirmedProperties),
       detail: p
-        ? [`confirmados, en ${n(p.published.confirmedGroups)} grupos`, `${p.published.megabytes} MB en total`, `${p.published.people} personas privadas`]
-        : ["archivos chicos, uno por grupo", "ninguna persona privada", "sin cuenta ni contraseña"],
+        ? [`confirmados, en ${n(p.published.confirmedGroups)} grupos`, `${p.published.megabytes} MB en total`, `${p.published.people} personas particulares`]
+        : ["archivos chicos, uno por grupo", "ninguna persona particular", "sin cuenta ni contraseña"],
     },
   };
   const twiceOk = p ? sameBothWays(p) : false;
@@ -170,10 +170,10 @@ function spanish(p: PipelineStats | null): PipelineStrings {
     stages,
     strip: p
       ? [
-          twiceOk ? `Igual dos veces: ${n(p.twice.rows)} filas` : "Corrido dos veces y comparado",
+          twiceOk ? `Igual dos veces: ${n(p.twice.rows)} filas` : "Ejecutado dos veces y comparado",
           `${minutes(p.run.seconds)} minutos en una laptop`,
           `${n(p.tests.passed)} pruebas pasan`,
-          `${p.published.people} personas privadas halladas`,
+          `${p.published.people} personas particulares halladas`,
         ]
       : [],
     reconcile: p && confirmedAddsUp(p)
@@ -185,16 +185,16 @@ function spanish(p: PipelineStats | null): PipelineStrings {
           {
             title: "El mismo resultado dos veces",
             body: twiceOk
-              ? `Corrí toda la comparación otra vez desde cero, con el mismo código y los mismos archivos. Las ${n(p.twice.rows)} filas salieron iguales, revisadas en las dos direcciones con DuckDB (0 diferencias). Las dos corridas tuvieron la misma huella (${p.runKey}), un SHA-256 del código y de los dos archivos de entrada.`
-              : `Corrí toda la comparación otra vez desde cero. Las dos corridas tuvieron ${n(p.twice.onlyInFirst + p.twice.onlyInSecond)} filas distintas.`,
+              ? `Ejecuté toda la comparación otra vez desde cero, con el mismo código y los mismos archivos. Las ${n(p.twice.rows)} filas salieron iguales, revisadas en las dos direcciones con DuckDB (0 diferencias). Las dos ejecuciones tuvieron la misma huella (${p.runKey}), un SHA-256 del código y de los dos archivos de entrada.`
+              : `Ejecuté toda la comparación otra vez desde cero. Las dos ejecuciones tuvieron ${n(p.twice.onlyInFirst + p.twice.onlyInSecond)} filas distintas.`,
           },
           {
-            title: "Corre en una laptop",
+            title: "Funciona en una laptop",
             body: `Toda la comparación tarda unos ${minutes(p.run.seconds)} minutos (${seconds(p.run.seconds)} segundos) en mi laptop y usa menos de ${underGb(p.run.peakMiB)} GB de memoria. Cada paso guarda su trabajo, así que si se detiene, sigue donde quedó.`,
           },
           {
             title: "Pruebas",
-            body: `${n(p.tests.passed)} pruebas automáticas pasan. Algunas leen los archivos publicados reales y revisan que el dinero cuadre y que no haya ninguna persona privada, correo ni teléfono.`,
+            body: `${n(p.tests.passed)} pruebas automáticas pasan. Algunas leen los archivos publicados reales y revisan que el dinero cuadre y que no haya ninguna persona particular, correo ni teléfono.`,
           },
           {
             title: "Un error que encontré y arreglé",

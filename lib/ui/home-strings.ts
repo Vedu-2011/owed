@@ -211,7 +211,7 @@ export const HOME_EN: HomeStrings = {
 
 export const HOME_ES: HomeStrings = {
   heroLead: (n) => `confirmados, que el Estado guarda para ${n} organizaciones sin fines de lucro de California`,
-  kindNouns: { health: "grupos de salud", faith: "grupos de fe", youth: "grupos juveniles", schools: "grupos escolares", food: "bancos de comida", other: "otras organizaciones" },
+  kindNouns: { health: "grupos de salud", faith: "grupos de fe", youth: "grupos juveniles", schools: "grupos escolares", food: "bancos de alimentos", other: "otras organizaciones" },
   heroKinds: (nouns, other) => {
     const words = nouns.map((w, i) => (i === 0 ? w[0].toUpperCase() + w.slice(1) : w));
     if (other > 0) return `${words.join(", ")} y ${other} ${other === 1 ? "otro tipo" : "otros tipos"} de grupos.`;
@@ -264,7 +264,7 @@ export const HOME_ES: HomeStrings = {
     properties: "propiedades en la lista del Estado",
     nonprofits: "organizaciones sin fines de lucro de California en la lista del IRS",
     pairs: "pares de nombres comparados por código",
-    people: "personas privadas en este sitio",
+    people: "personas particulares en este sitio",
   },
   scaleNote: (sco, irs) => `Contado con un programa de computadora, usando el archivo del Contralor del Estado del ${sco} y el archivo del IRS del ${irs}.`,
   peopleNote: "Owed solo muestra grupos. Los registros que parecen de una persona se dejan fuera.",
@@ -272,7 +272,7 @@ export const HOME_ES: HomeStrings = {
   quoteWho: "Malia Cohen, Contralora del Estado de California, marzo de 2026",
   quoteTranslation: "Traducción: «más de 15 mil millones de dólares en propiedad no reclamada, que son más de 84 millones de propiedades distintas».",
   quoteSource: "citada por Patch",
-  whyBody: "La mayor parte de ese dinero es de personas. Owed busca la parte que es de grupos que sirven a niños y vecinos: iglesias, clínicas, grupos juveniles, grupos escolares y bancos de comida que quizá no saben que está ahí.",
+  whyBody: "La mayor parte de ese dinero es de personas. Owed busca la parte que es de grupos que sirven a niños y vecinos: iglesias, clínicas, grupos juveniles, grupos escolares y bancos de alimentos que quizá no saben que está ahí.",
   topTitle: "Los hallazgos más grandes",
   topSub: "Efectivo confirmado que guarda el Estado, por grupo. Las barras están a escala.",
   seeProof: "Ver la prueba",

@@ -50,15 +50,15 @@ export const CENTER_EN: CenterWords = {
 
 export const CENTER_ES: CenterWords = {
   keepLine: (yourself, withFinder, lost) =>
-    `Si lo reclama usted mismo, guarda ${yourself}, gratis.` +
-    (withFinder && lost ? ` Con esta oferta guarda ${withFinder}. Son ${lost} menos.` : withFinder ? ` Con esta oferta guarda ${withFinder}.` : ""),
+    `Si lo reclama usted mismo, se queda con ${yourself}, gratis.` +
+    (withFinder && lost ? ` Con esta oferta se queda con ${withFinder}. Son ${lost} menos.` : withFinder ? ` Con esta oferta se queda con ${withFinder}.` : ""),
   lawHeading: "Lo que dice la ley",
   lawCapLead: "El Código de Procedimiento Civil de California §1582 dice que la comisión de un buscador debe ser (en inglés)",
   lawUpfrontLead: "También dice que un acuerdo no es válido si (en inglés)",
   lawLink: "Leer la ley (libro de leyes del Contralor, feb. 2026, en inglés)",
   examplesHeading: "El límite de 10% en dólares",
   examplesNote: "Cantidades de ejemplo. El límite se redondea hacia abajo al centavo, así nunca pasa del 10%.",
-  exampleCols: { amount: "Dinero que tiene el Estado", cap: "Lo máximo que puede cobrar un buscador", keep: "Lo que usted guarda con esa comisión" },
+  exampleCols: { amount: "Dinero que tiene el Estado", cap: "Lo máximo que puede cobrar un buscador", keep: "Lo que le queda a usted con esa comisión" },
   samplesHeading: "Pruebe una oferta de ejemplo",
   samplesHint: (amount) => `Un clic llena el formulario con ${amount} y la revisa.`,
   samples: {
@@ -133,14 +133,14 @@ export const PACKET_EN: PacketWords = {
 };
 
 export const PACKET_ES: PacketWords = {
-  title: "Paquete de reclamo",
+  title: "Kit de reclamo",
   description: "Una página con el dinero que el Estado tiene para un grupo, y cómo reclamarlo gratis.",
-  h1: "Paquete de reclamo",
+  h1: "Kit de reclamo",
   intro: (city) => (city ? `Dinero que el Estado de California tiene para este grupo de ${city}.` : "Dinero que el Estado de California tiene para este grupo."),
   ein: "Número de identificación fiscal (EIN)",
   fileDate: (date) => `Del archivo del Estado del ${date}. Solo se muestran las coincidencias confirmadas.`,
   moneyHeading: "El dinero",
-  cols: { id: "ID del Estado", amount: "Cantidad", type: "Qué es", holder: "Quién lo envió al Estado" },
+  cols: { id: "ID de propiedad", amount: "Cantidad", type: "Qué es", holder: "Quién lo envió al Estado" },
   noCash: "Sin cantidad en efectivo",
   noHolder: "No aparece",
   total: "Total",
@@ -152,11 +152,11 @@ export const PACKET_ES: PacketWords = {
   papersLead: "El sitio de reclamos del Estado dice (en inglés):",
   papersCheck: "Así que revise la página de reclamos del Estado y el correo que el Estado le envía para ver la lista exacta.",
   papersLink: "La página del Estado sobre enviar documentos",
-  missingHeading: "No hay paquete para este grupo",
-  missingBody: "No encontré un grupo con ese ID. Busque su grupo primero y luego abra su paquete desde la página de revisión.",
+  missingHeading: "No hay kit para este grupo",
+  missingBody: "No encontré un grupo con ese ID. Busque su grupo primero y luego abra su kit desde la página de revisión.",
   missingLink: "Buscar un grupo",
   noMoneyBody: "Ahora no tengo dinero confirmado para este grupo, así que no hay nada que mostrar.",
-  printLabel: "Imprimir este paquete",
-  printHint: "Una página. Llévela a la reunión de su junta.",
+  printLabel: "Imprimir este kit",
+  printHint: "Una página. Llévela a la reunión de su junta directiva.",
   backToCheck: "Volver a la revisión de ofertas",
 };

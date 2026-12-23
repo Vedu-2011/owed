@@ -69,7 +69,7 @@ const EN: LetterWords = {
 
 const ES: LetterWords = {
   heading: "Pegue la carta o el correo que recibió",
-  intro: "Péguelo aquí y marco lo importante: la tarifa, el dinero y las palabras que usan los estafadores. Luego lleno el verificador de abajo.",
+  intro: "Péguelo aquí y marco lo importante: la comisión, el dinero y las palabras que usan los estafadores. Luego lleno el verificador de abajo.",
   privacy: "Nada de lo que pegue se guarda ni se envía a ningún lado. La lectura ocurre en su navegador, solo en esta página.",
   label: "La carta o el correo",
   placeholder: "Pegue aquí el mensaje completo",
@@ -90,10 +90,10 @@ const ES: LetterWords = {
       "Firme el acuerdo hoy y le diremos los detalles después de que firme. Envíe su número de Seguro Social y la contraseña de su banca en línea para verificarlo." },
   ],
   foundHeading: "Lo que encontré en su carta",
-  nothing: "No encontré una tarifa, un monto en dólares ni palabras de alerta. Aun así puede llenar el verificador de abajo a mano.",
+  nothing: "No encontré una comisión, un monto en dólares ni palabras de alerta. Aun así puede llenar el verificador de abajo a mano.",
   why: {
-    feePct: "La tarifa que piden, en porcentaje. California permite que un buscador cobre no más de 10%.",
-    feeUsd: "La tarifa que piden, en dólares. El verificador calcula qué porcentaje es.",
+    feePct: "La comisión que piden, en porcentaje. En California un buscador no puede cobrar más del 10%.",
+    feeUsd: "La comisión que piden, en dólares. El verificador calcula qué porcentaje es.",
     amount: "El dinero que dicen que le deben. El verificador lo usa para calcular los dólares.",
     upfront: "Pide dinero antes de pagarle. California dice que un trato así no es válido, y la FTC lo llama señal de estafa.",
     bank: "Pide datos del banco o de la tarjeta. Nunca los dé.",
@@ -106,7 +106,7 @@ const ES: LetterWords = {
   useLink: "Llenar el verificador y mostrar el resultado",
   useHint: "Solo los números y las casillas van en el enlace. La carta no.",
   amountFound: (a) => `Dinero encontrado: $${a}`,
-  feeFound: (fee, usd) => `Tarifa encontrada: ${usd ? `$${fee}` : `${fee}%`}`,
+  feeFound: (fee, usd) => `Comisión encontrada: ${usd ? `$${fee}` : `${fee}%`}`,
   tooLong: "La carta es muy larga. Leí los primeros 20,000 caracteres.",
 };
 

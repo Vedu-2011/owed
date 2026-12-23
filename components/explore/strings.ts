@@ -220,7 +220,7 @@ export const EXPLORE_ES: ExploreStrings = {
   oneProperty: (percent, dollars) => `Un solo pago de ${dollars} es ${percent} de esta fila.`,
   csvButton: "Descargar esta tabla como CSV",
   csvNote: "Se abre en Excel, Numbers o Sheets. Las columnas tienen nombres en inglés para que otras herramientas las lean.",
-  asOf: (d) => `Archivo del Estado con fecha ${d}.`,
+  asOf: (d) => `Archivo del Estado con fecha del ${d}.`,
   missing: "Esta vista todavía no está lista. Pruebe otra.",
   rowsWord: (n) => (n === 1 ? "1 fila" : `${n} filas`),
   safetyLine: "Owed no es el Estado. Reclamar es gratis en el sitio del Contralor del Estado. Nunca le pague a nadie para reclamar.",
