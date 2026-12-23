@@ -38,8 +38,11 @@ async function shoot(page: Page, file: string, locator?: string, pad = 24) {
   console.log("wrote", file);
 }
 
-// Just the first verdict box (CSS pixels at 1280 wide). Production shows a second "Stop" box under it (being merged into one).
-const THUMB_SHOT_HEIGHT = 300;
+// The top of the one verdict box (CSS pixels at 1280 wide): label, "Stop", what you keep, and the first bullet
+// ("They want 25% … $197.13 more than the law allows"). It stops right above that bullet's source line.
+const THUMB_SHOT_HEIGHT = 284;
+// Space above the verdict box in the phone picture (CSS pixels).
+const PHONE_TOP_PAD = 16;
 
 // Picture of the top part of an element (the verdict section is very long; the thumbnail needs only its top).
 async function shootTop(page: Page, file: string, locator: string, height: number, pad = 24) {
@@ -98,7 +101,14 @@ async function main() {
     await shoot(phone, "phone-org.png");
     await phone.goto(`${BASE}/check?org=${EXAMPLE_EIN}`, { waitUntil: "networkidle" });
     await phone.getByTestId("sample-overCap").click();
-    await phone.getByTestId("verdict").scrollIntoViewIfNeeded();
+    await phone.getByTestId("verdict").waitFor();
+    // Start the picture at the top of the verdict box, so the card shows the label, "Stop", what you keep and the
+    // first bullet ("They want 25% … $197.13 more than the law allows") above its bottom fade (MOCK-JUDGES-6 #5).
+    await phone.evaluate((pad) => {
+      const box = document.querySelector("[data-testid=check-result]");
+      if (!box) throw new Error("No check-result box on /check");
+      window.scrollTo(0, box.getBoundingClientRect().top + window.scrollY - pad);
+    }, PHONE_TOP_PAD);
     // Drop the keyboard focus ring the click leaves, so the picture shows what a reader sees.
     await phone.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
     await shoot(phone, "phone-check.png");

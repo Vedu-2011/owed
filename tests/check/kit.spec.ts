@@ -23,8 +23,8 @@ for (const width of [375, 1440]) {
     const name = await groupName();
     await page.goto("/");
     await page.getByRole("searchbox").first().fill(name);
-    await page.locator("[data-result]").first().click();
-    await page.getByTestId("savings-kit-link").first().click();
+    // The exact name opens the action card, whose button opens the kit.
+    await page.getByTestId("packet-link").first().click();
     await expect(page).toHaveURL(new RegExp(`/check/packet\\?org=${FOUR}`));
 
     // Filled checklist: one box line per property, with ID, amount and holder.

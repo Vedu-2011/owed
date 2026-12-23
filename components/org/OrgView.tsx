@@ -11,8 +11,8 @@ import { ShareButton } from "@/components/org/ShareButton";
 import { TellGroup } from "@/components/org/TellGroup";
 import { SampleNote } from "@/components/sample-note";
 import { SavingsLine } from "@/components/check/SavingsLine";
-import { PacketLink } from "@/components/check/CheckParts";
-import { CENTER_EN, CENTER_ES } from "@/lib/check/words-center";
+import { ActionResult } from "@/components/home/ActionResult";
+import { actionFrom } from "@/lib/check/action";
 import type { Match, OrgResult, Property, Tier } from "@/lib/schema";
 import { DATA_SOURCE, readAllOrgs, readOrg } from "@/lib/ui/data";
 import { OK_CLAIM_URL, readAllOkOrgs, readOkOrg } from "@/lib/ui/ok-data";
@@ -58,6 +58,7 @@ export function OrgView({ ein, lang, state = "ca" }: { ein: string; lang: Lang; 
   const proof = proofMatch(result);
   const group = kindGroupOf(org.kind);
   const started = claimStarted([result]).dollars;
+  const action = actionFrom(result);
   // Records in the order they show (strongest tier first); the first few show, the rest wait behind a button.
   const ordered = TIER_ORDER.flatMap((tier) => matches.filter((m) => m.tier === tier));
   const place = new Map(ordered.map((m, i) => [m, i]));
@@ -104,7 +105,7 @@ export function OrgView({ ein, lang, state = "ca" }: { ein: string; lang: Lang; 
               </p>
             </div>
             {ok ? null : <SavingsLine confirmedDollars={sure} lang={lang} orgId={org.ein} className="text-base" />}
-            {sure > 0 && !ok ? <PacketLink c={lang === "es" ? CENTER_ES : CENTER_EN} lang={lang} org={org.ein} /> : null}
+            {!ok && action.state !== "none" ? <ActionResult data={action} lang={lang} tone="green" headingId="org-action-title" /> : null}
             {sure > 0 && !ok ? (
               <p className="print:hidden text-base text-quiet" lang={lang}>
                 <a href={lang === "es" ? "/es/extension" : "/extension"} data-testid="savings-ext-link" className="inline-flex min-h-11 items-center rounded font-semibold underline decoration-2 underline-offset-4 hover:text-money-dark focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus">

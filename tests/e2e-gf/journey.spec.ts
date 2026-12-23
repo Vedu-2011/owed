@@ -25,9 +25,10 @@ for (const L of LANGS) {
       await box.focus();
       await focusIsVisible(page);
       await box.fill(groupName());
-      await expect(page.getByTestId("search-results")).toBeVisible();
-      await box.press("ArrowDown");
-      const first = page.locator("[data-result]").first();
+      // The exact name opens the action card in place; Tab to its proof link and press Enter.
+      await expect(page.getByTestId("action-card")).toBeVisible();
+      const first = page.getByTestId("action-full-page");
+      for (let i = 0; i < 20 && !(await first.evaluate((el) => el === document.activeElement)); i++) await page.keyboard.press("Tab");
       await expect(first).toBeFocused();
       await focusIsVisible(page);
       await page.keyboard.press("Enter");

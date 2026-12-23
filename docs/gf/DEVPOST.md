@@ -12,9 +12,11 @@ $3.98M the State holds for 487 nonprofits: claim free
 -----
 **Aiming for: Best Practical Impact.**
 
-**Owed won Best Education & Social Impact at BUILD 4 ALL (Dec 2026).** Earlier: Second Look (IceHacks Best AI Hack), Wattch (STEM2Connect Honorable Mention).
+**Why this is fintech:** Owed checks a financial contract, a finder's fee, against California's 10% cap, flags up-front fees, and the free claim kit gets the money back without a finder.
 
-The treasurer of Somis Christian Community Church in Simi Valley can open Owed, search the group's name and see $1,314.20 that the State holds for it, with the proof. Then check a finder's offer on that money, print the claim kit and file for free on the State's site. Owed does this for **487 nonprofits: $3,977,248.02**.
+**Owed won Best Education & Social Impact at BUILD 4 ALL (Dec 2026).** 
+
+The treasurer of Somis Christian Community Church in Simi Valley can open Owed, search the group's name and see $1,314.20 that the State holds for it, with the proof. Then check a finder's offer on that money, print the claim kit and file for free on the State's site. Owed does this for **487 nonprofits: $3,977,248.02**. One group holds $1,551,911 (39%); without it, $2,425,337 for 486 groups.
 
 [VEDHANTH: your 1–2 sentence why — a real person + a number]
 
@@ -31,17 +33,13 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 | What | Result |
 |---|---|
 | Confirmed money the State holds | **$3,977,248.02** for **487** groups (State file Dec 16, 2026) |
-| Accuracy checks (two AI reviewers, not a person) | 100 of 100 new pairs right, 0 wrong (95% range 96.3%–100%); 147 of 150 earlier pairs right (range 97.5%–100.0%). With 40 recall-test pairs: 0 wrong in 287 decided (147 + 100 + 40); the other 3 of 150 were "can't tell" |
-| Recall floor | Confirmed holds only about 17% of the real matches I can find (95% range 3.5% to 23.5%), so the total is a floor |
+| Accuracy | **100 of 100 right, 0 wrong** (two AI reviewers, not a person) |
+| Floor | The list finds only part of the real matches, so $3,977,248.02 is a floor. Confirmed holds only about 17% of the real matches I can find (95% range 3.5% to 23.5%). A larger second check on Dec 23 (2,046 pairs, same blind method) found 20.2% (95% range 13.0% to 25.4%). Both say the total is a floor. |
 | Second state, Oklahoma | $387,614.27 for 165 groups; 99 of 100 checked pairs right, 0 wrong. "Reported", not "unclaimed" (its file has no claim status) |
 
 **Before this competition:** I built Owed Dec 5–12, 2026 for BUILD 4 ALL: it matches the State's unclaimed-property file to the IRS nonprofit list, with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** an "Is this offer fair?" checker for finder fees, a letter scanner and reply writer, a claim packet, a money check-up, a Chrome extension, a page on where nonprofit money gets lost, fresh data, a new accuracy check, a research page, Oklahoma, Spanish pages. **AI:** Claude Code wrote the code; no AI in the money math.
 
-### Judge's map
-- **Creativity & Innovation:** `/check`, `/research`.
-- **Execution & Functionality:** `/method`, the live site.
-- **Practical Impact & Relevance:** `/check/packet`.
-- **Presentation & Clarity:** the video, Spanish pages.
+**Judge's map:** **Creativity:** `/check`, `/research`. **Execution:** `/method`, the live site. **Practical Impact:** `/check/packet`. **Presentation:** the video, Spanish pages.
 
 
 ## Creativity & Innovation
@@ -49,16 +47,15 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 
 ![The checker's verdict on a real group](docs/gf/writeup/02-check-verdict.png)
 
-`/check` (also in Spanish) takes the amount and the fee, and asks about money up front, a bank login or a Social Security number. It checks California's 10 percent cap (Code of Civil Procedure §1582) and says "Stop", "Be careful" or "Nothing you told me breaks the rules". On $1,314.20 a finder may charge at most $131.42; the group keeps at least $1,182.78. Plain rules, no AI, nothing stored. Claiming is free. Never pay anyone to claim.
+`/check` (also in Spanish) takes the amount and the fee, and asks about money up front, a bank login or a Social Security number. It checks California's 10 percent cap (Code of Civil Procedure §1582) and says "Stop", "Be careful" or "Nothing you told me breaks the rules". On $1,314.20 a finder may charge at most $131.42; the group keeps at least $1,182.78. Plain rules, no AI, nothing stored. Never pay anyone to claim.
 
 ![Where nonprofit money gets lost (/insights)](docs/gf/writeup/04-insights.png)
 
-- **Who is left behind** (`/research`): gaps by size, age and field. Not causes.
+- **Who is left behind** (`/research`): gaps by size, age and field.
 
 ## Execution & Functionality
 - **Fresh data:** I re-ran the match on the State file of Dec 16, 2026 and the IRS list of Dec 7, 2026: 33 groups and $168,848.71 are new State rows since the Dec 2 file.
 - **A new accuracy check** on 100 pairs. Two AI reviewers (not a person), blind, saw only names, city and ZIP. They called 100 right and 0 wrong.
-- 1,179 tests pass.
 
 ![A match with its proof](docs/gf/writeup/05-proof.png)
 
@@ -68,7 +65,7 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 ![A printable claim packet](docs/gf/writeup/03-claim-packet.png)
 
 ## Presentation & Clarity
-A short video, plain words, Spanish pages and a 60-second try-it box.
+A short video, plain words, Spanish pages, a 60-second try-it box.
 
 ## What experts told me, and what I changed
 John V. Orth (UNC Law, emeritus) said I may quote him: the state "should handle their unclaimed property the same way it handles unclaimed property belonging to anyone." He did not review Owed, so nothing here is an endorsement. I added a /method law note.
@@ -79,9 +76,8 @@ John V. Orth (UNC Law, emeritus) said I may quote him: the state "should handle 
 ## Disclosure
 **Pre-existing work:** Owed from BUILD 4 ALL (Dec 5–12, 2026): https://devpost.com/software/owed-j7934s. **New for this event:** everything in "Built for this competition" above, from the git history after Dec 17, 5:30 PM PT (docs/gf/DISCLOSURE.md).
 **AI help:** Claude Code (Anthropic) wrote the code from my plans; blind Claude reviewers (not a person) labeled pairs; I recorded the voiceover myself. The site makes no AI call. **I made myself:** the idea, the rules, the safety wording.
-**Third party:** public State and IRS files; Next.js, React, Tailwind, shadcn/ui, Base UI, Zod, MiniSearch, DuckDB, Parquet, Vitest, Playwright, axe-core, Vercel, Upstash Redis.
+**Third party:** public State and IRS files; the tools in "Built with" plus Base UI and MiniSearch.
 
-Full version: docs/gf/DEVPOST-LONG.md. Sources: docs/SOURCES.md.
 -----
 
 ## Built with

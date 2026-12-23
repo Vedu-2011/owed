@@ -64,7 +64,7 @@ export function BoardNote({ o, lang }: { o: Org; lang: Lang }) {
   const lines = boardNote(o, lang, (d) => formatDate(d, lang));
   const plain = [...lines, k.signerBlank, k.titleBlank, k.dateBlank].join("\n\n");
   return (
-    <section aria-labelledby="note-h" className={`${PRINT_CARD} flex flex-col gap-3 print:break-before-page`} data-testid="board-note">
+    <section id="board-note" aria-labelledby="note-h" className={`${PRINT_CARD} flex flex-col gap-3 scroll-mt-4 print:break-before-page`} data-testid="board-note">
       <div className="flex flex-wrap items-center gap-3">
         <h2 id="note-h" className="text-xl font-semibold">{k.noteHeading}</h2>
         <span className="rounded-full bg-amber-tint px-3 py-1 text-sm font-semibold text-amber-ink" data-testid="note-draft">{k.noteDraftBadge}</span>
