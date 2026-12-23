@@ -57,5 +57,23 @@ Skipped: Mark Hager (address script-hidden, emeritus), Elizabeth Searing (only a
 ### Follow-ups for the Dec 17 three (if no reply; job said ~Dec 24, but the ledger holiday rule moves them to Tue Jan 5, 2027)
 F1 Matveyev · F2 Breyault · F3 Frayer, each ≤80 words, adds the Irvington/parents line and the /research link. LEDGER.md lists Breyault (johnb@nclnet.org) as out of office until Jan 3, follow up Jan 5.
 
+## Round 5 (gf9, job 190, Wed Dec 23, 2026) — NOT SENT
+Drafts: `~/Hackathons/_coord/outreach/DRAFTS-gf-round5.md` (each ≤140 words, one question each, school + parents line, live link + repo).
+Every address was re-opened on the official page with curl on Dec 23 and found printed in the page text. Every paper was opened on its DOI record or journal page.
+Links checked Dec 23: https://owed-ashen.vercel.app, /research and /check all return 200 (round 4's /research 404 is fixed).
+
+| # | Who | Topic | Official page | Printed address | Paper (opened) |
+|---|---|---|---|---|---|
+| N1 | Alejandro Zentner, UT Dallas | unclaimed property policy | https://www.nber.org/people/alejandro_zentner | azentner@utdallas.edu | "Frictions in recovering unclaimed property" (J. of Public Economics, 2025), doi 10.1016/j.jpubeco.2025.105449 |
+| N2 | Reid Kress Weisbord, Rutgers Law | heir hunters / finders | https://www.law.rutgers.edu/bio/weisbord | weisbord@law.rutgers.edu | "Heir Hunting" (169 U. Pa. L. Rev., 2021) |
+| N3 | Dalié Jiménez, UC Irvine Law | California offsets on unclaimed property payouts | https://law.uci.edu/faculty/full-time/jimenez/index.html | djimenez@law.uci.edu | "Public Power, Private Debts" (SSRN, 2026), doi 10.2139/ssrn.6749618 |
+| N4 | David Burnes, U. of Toronto | stranger fraud and scams | https://socialwork.utoronto.ca/profiles/david-burnes/ | david.burnes@utoronto.ca | AJPH meta-analysis (2017), doi 10.2105/AJPH.2017.303821 |
+| N5 | Peter A. Lichtenberg, Wayne State | fraud and who is most at risk | https://iog.wayne.edu/profile/aa2275 | p.lichtenberg@wayne.edu | Clinical Gerontologist (2013), doi 10.1080/07317115.2012.749323 |
+| N6 | Mirae Kim, George Mason | nonprofit reserves | https://content.gmu.edu/profiles/mkim216 | mkim216@gmu.edu | "Are You Ready" (NVSQ, 2020), doi 10.1177/0899764020964584 |
+| N7 | Daniel Neely, UW–Milwaukee | Form 990 data quality | https://uwm.edu/business/people/neely-daniel/ | neely@uwm.edu | "Form 990 Data Quality and Reliability" (NVSQ, 2026), doi 10.1177/08997640261434934 |
+| N8 | Peter Christen, ANU | record linkage evaluation | https://comp.anu.edu.au/people/peter-christen/ | peter.christen@anu.edu.au | "Consistently Evaluating Record Linkage Classifiers" (JDIQ, 2026), doi 10.1145/3786768 |
+| N5-alt | Ashlyn Aiko Nelson, Indiana O'Neill | PTAs / school-supporting nonprofits | https://oneill.indiana.edu/faculty-research/directory/profiles/faculty/full-time/nelson-ashlyn.html | ashlyn@iu.edu | "The Rise of School-Supporting Nonprofits" (EFP, 2014). **Check Gmail first:** an Owed draft to her is in DRAFTS-main-chat.md (Dec 6); no record it was sent. |
+Skipped (no printed address): David Horton (UC Davis), Andee Kaplan, Jared Murray, Mauricio Sadinle, Grace Chikoto-Schultz, Cassandra Cross, Stacey Wood.
+
 ## Replied
 - **John V. Orth** (UNC Law, emeritus), replied Dec 22, 2026. Quote permission YES (his words: "My email message is a public record so you may quote me if you wish."). Not a review or endorsement of Owed. Details and what changed: docs/gf/FEEDBACK.md. He suggested NAUPA's state pages (naupa.org).
