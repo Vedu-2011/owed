@@ -137,8 +137,8 @@ describe("/method facts", () => {
 
   it("every number on the real two-test page appears in a cited source or the results file", () => {
     const real = path.join(root, "bench/results.json");
-    // The validation report and the larger recall report are cited sources too: the which-check-backs-which-claim table shows the recall range.
-    const source = `${cited}\n${readFileSync(real, "utf8")}\n${read("public-data/live/download/VALIDATION.md")}\n${read("analysis/recall-v2/REPORT.md")}\n${confirmedAccuracy(loadBench(real)!)}`;
+    // The validation report is a cited source too: the which-check-backs-which-claim table reads the recall range from it.
+    const source = `${cited}\n${readFileSync(real, "utf8")}\n${read("public-data/live/download/VALIDATION.md")}\n${confirmedAccuracy(loadBench(real)!)}`;
     for (const [lang, html] of [
       ["en", renderToStaticMarkup(<MethodPage bench={loadBench(real)} fresh={loadFresh(real)} streetFold={loadStreetFold(real)} credits={credits} />)],
       ["es", renderToStaticMarkup(<MethodPage t={METHOD_ES} lang="es" bench={loadBench(real)} fresh={loadFresh(real)} streetFold={loadStreetFold(real)} credits={credits} />)],

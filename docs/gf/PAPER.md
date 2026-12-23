@@ -75,7 +75,7 @@ California limits what a paid finder (an "investigator") may take: "not in exces
 ## 7. Limits
 
 - The dollar totals are California only. The State file has no EIN for owners, so Confirmed relies on name + city + ZIP or street.
-- Confirmed is conservative; recall is low (about 20% by my own check, with a wide range).
+- Confirmed is conservative; recall is low (about 20% by my larger AI-labeled check, with a wide range).
 - All accuracy labels are from AI reviewers. No person has checked them.
 - Amounts are what the State listed on the file date. Claims already paid are counted as $0 only where the file shows it.
 - "Right match" does not mean a group is entitled to the money. The State decides claims.

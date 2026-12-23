@@ -3,7 +3,7 @@
 Every number and factual claim a judge can read, where it is, where it comes from, and whether they agree.
 Checked on branch `gf-audit` (built from `gf`) against a local live-data build, page by page.
 
-**Result:** 96 claim rows: 78 PASS, 18 FIXED, 0 MISMATCH. FIXED means it was wrong, missing or too strong, and is now corrected (the last 2, on cards 3 and 5, later on Dec 23).
+**Result:** 98 claim rows: 80 PASS, 18 FIXED, 0 MISMATCH. FIXED means it was wrong, missing or too strong, and is now corrected (the last 2, on cards 3 and 5, later on Dec 23).
 No claim is left with no source at all. What I could not fix is in the video and production sections.
 
 Line numbers are from the audit. The baseline row added to the write-ups later on Dec 23 (job 500) moved the lines below it by one or two.
@@ -65,8 +65,8 @@ have one row per finding, not one per cell. Older checks, the plan docs and the 
 | Street check: 119 of 120 same, 0 different | `/insights` `/research` `/method` `/ok` `/es/insights` `/es/research` `/es/method` | `bench/results.json` `streetFold.same`; `bench/results.json` `streetFold.checked` | PASS |
 | First test: 11 of 13 right (57.8% to 95.7%), a real bug found and fixed | `/research` `/method` `/es/research` `/es/method` · DL 84 · RM 73 | `bench/results.json` `previous.confirmedRight`; `bench/results.json` `previous.context.rangeLow`; `docs/DATA-NOTES.md:92` | PASS |
 | 0 wrong in 287 decided pairs (147 + 100 + 40), 95% range 98.7% to 100% | DP 34 · DL 34 · FP 48,127 · GC 27 · RM 72 | `docs/VALIDATION.md:7`; range computed by `range95` in `docs/gf/fill.ts` | PASS |
-| First, smaller recall check: 17% (3.5% to 23.5%), 303 counted pairs | the Floor row of DP, DL and FP; GC card 12; RM; PAPER.md section 4; `docs/VALIDATION.md`; V 7 | `docs/VALIDATION.md:100`; `analysis/recall-v2/results.json` `original.recallConfirmed.high` | PASS. True for the first check only, and named once in each write-up. The video says only this one |
-| **Recall headline:** Confirmed holds only about 20% (13% to 25%) of the real matches I can find, 1,873 pairs | `/` `/es` `/research` `/method` `/es/research` `/es/method`; DP, DL, FP, GC card 12, RM, PAPER.md | `analysis/recall-v2/results.json` `strict.recall` (20.2%, 13.0% to 25.4%, rounded by the scripts), `countedSampled`; `analysis/recall-v2/REPORT.md:25` | FIXED Dec 23 (job 620): the larger check now leads everywhere, by the planner's decision. `/research` also shows the unrounded numbers |
+| First, smaller recall check: 17% (3.5% to 23.5%), 303 counted pairs | `/` `/es` `/research` `/method` `/es/research` `/es/method` · the Floor row of DP, DL and FP; GC card 12; RM; PAPER.md section 4; `docs/VALIDATION.md`; V 7 | `docs/VALIDATION.md:100`; `analysis/recall-v2/results.json` `original.recallConfirmed.high` | PASS. True for the first check only, and named once in each write-up. The site still leads with it (branch `judge-read-app` changes that); the video says only this one |
+| **Recall headline:** Confirmed holds only about 20% (13% to 25%) of the real matches I can find, 1,873 pairs | `/research` `/es/research` (as the second check); DP, DL, FP, GC card 12, RM, PAPER.md | `analysis/recall-v2/results.json` `strict.recall` (20.2%, 13.0% to 25.4%, rounded by the scripts), `countedSampled`; `analysis/recall-v2/REPORT.md:25` | FIXED Dec 23 (job 620): the larger check now leads in the write-ups, README, paper and card 12, by the planner's decision. The site is the open part |
 | A second computer, with the State's Dec 23 file, found the same 487 groups and $3,977,248.02 | DP, FP (Execution) | `docs/gf/REPRODUCE-MINI.md:6` | PASS. Not an exact rerun of the Dec 16 file; the write-up names the Dec 23 file |
 | The reviewers saw only names, city and ZIP, which my rule also uses | DP, FP (The plain limit) | `docs/VALIDATION.md` sections 1 and 2 | PASS |
 | 491 pairs drawn for the first recall check, 100 random IRS groups | DL 109 | `docs/VALIDATION.md:52` | PASS |

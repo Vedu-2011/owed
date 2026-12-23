@@ -1,5 +1,5 @@
 // "Which check backs which claim" for /method. Every count comes from accuracyChecks() (bench/results.json + the
-// Dec 17 check in lib/ui/research.ts), and the recall floor from the larger Dec 23 check. Nothing is typed twice.
+// Dec 17 check in lib/ui/research.ts), and the recall floor from the validation report. Nothing is typed twice.
 import { accuracyChecks, type AccuracyCheck } from "@/lib/ui/research";
 import { readRecallFloor, type RecallFloor } from "@/lib/ui/recall-floor";
 

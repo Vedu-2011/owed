@@ -17,7 +17,7 @@
 | 3 | **DONE Dec 23.** Put the name-search comparison in the write-up: "An exact legal-name search finds 375 of the 487 groups. Owed finds 112 more." Then delete the old `TODO(baseline)` note in DEVPOST.template.md. It says the results don't exist, and they do. | "Why not just search by name?" is the first technical question, and the write-up doesn't answer it. | Write-up lane | 20 min | Q6 |
 | 4 | Hand-check 50 random Confirmed pairs (names, city, ZIP: same / different / can't tell). Publish the result, good or bad. | Every accuracy label today is from AI. | **Vedhanth** labels; a builder draws the 50 and adds up | 30 min | Q3 |
 | 5 | **DONE Dec 23.** In the write-up, change "it finds small nonprofits' money" to "it finds nonprofits' money, often small amounts". | The list includes a big hospital, Kaiser and USC. | Write-up lane | 5 min | Q2 |
-| 6 | **DONE Dec 23 in the write-up.** Card 12, README.md and the app now lead with it too (job 620). Lead with the bigger recall check: "about 1 in 5 (13% to 25%)". Put the first check (about 17%) second. | Two numbers in a row look unsure. The bigger check is the better one. | Write-up lane | 10 min | Q4 |
+| 6 | **DONE Dec 23 in the write-up.** Card 12 and README.md now lead with it too (job 620). Still open: the site's home page, /research and /method lead with 17%. Lead with the bigger recall check: "about 1 in 5 (13% to 25%)". Put the first check (about 17%) second. | Two numbers in a row look unsure. The bigger check is the better one. | Write-up lane | 10 min | Q4 |
 | 7 | **DONE Dec 23.** Add to the Oklahoma row: "one hospital holds 70% of it". | California's big payment was disclosed there and Oklahoma's wasn't. | Write-up lane | 5 min | Q17 |
 | 8 | **DONE Dec 23.** Change "Half of the groups are owed less than $1,450" to "$1,450 or less". | 243 of 487 are under $1,450. That is just short of half. | Write-up lane | 2 min | Q1 |
 | 9 | Ask one real treasurer to try Owed for 5 minutes and write down what confused them. | Nobody outside the project is shown using it. | **Vedhanth** | 15 min | Q10 |
@@ -50,7 +50,7 @@ Source: `docs/VALIDATION.md` sections 1 and 2 (147 + 100 + 40 = 287; 3 can't tel
 ### 4. You find only 1 in 5 real matches. Isn't that bad?
 It is low, and I picked that trade on purpose. In my bigger check, Confirmed held about 20% of the real matches I could find (95% range 13% to 25%). Telling a church it has money that belongs to someone else is worse than saying "can't tell". So the total is a floor, and "no result" on Owed never means nothing is owed.
 
-Source: `analysis/recall-v2/REPORT.md` (1,873 pairs in the counted groups, two blind AI reviewers). The first, smaller check found 16.8% (3.5% to 23.5%): `docs/VALIDATION.md` section 3. Both count matches, not dollars.
+Source: `analysis/recall-v2/REPORT.md` (1,873 pairs in the counted groups, two blind AI reviewers). The first, smaller check (3.5% to 23.5%) is in `docs/VALIDATION.md` section 3. Both count matches, not dollars.
 
 ### 5. Could you find more without getting more wrong?
 Probably. I tested a looser rule (nearly the same name and the same city, but a different ZIP), and the AI reviewers called 50 of 50 sampled pairs right. It would add 91 properties worth $934,459.25. I didn't add it to the total, because one unchecked property is about a third of that money and I want a person to check it first.
