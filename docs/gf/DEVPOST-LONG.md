@@ -16,7 +16,7 @@ $3.98M is with the State, and 487 nonprofits may not know it
 
 **Owed won Best Education & Social Impact at BUILD 4 ALL.**
 
-The treasurer of Somis Christian Community Church in Simi Valley can open Owed, search its name and see the $1,314.20 the State holds, with proof. Owed does this for **487 nonprofits: $3,977,248.02**. One group holds $1,551,911 (39%), and the other 486 have $2,425,337.
+The treasurer of Somis Christian Community Church in Simi Valley can open Owed, search its name and see the $1,314.20 the State holds, with proof. Owed does this for **487 nonprofits: $3,977,248.02**. One group holds $1,551,911 (39%), and the other 486 share $2,425,337.
 
 **Why I built it:** In November 2026 I read that California is holding [more than $15 billion](https://patch.com/california/across-ca/ca-has-15-billion-unclaimed-property-could-some-it-be-yours) in unclaimed property, some of it for food banks and children's hospitals, and I wondered if one person with a laptop could check it for every nonprofit. So I built Owed, which finds nonprofits' money, often small amounts, shows proof, and checks whether a finder's offer is fair.
 

@@ -239,7 +239,7 @@ export function cards(): Card[] {
     },
     {
       file: "11-left-behind.png",
-      caption: `Who is left behind. Of ${v["lb.orgs"]} California nonprofits, big ones (income of 50 million dollars or more) are far more likely to have Confirmed money (${v["lb.bigRate"]}) than groups reporting no income (${v["lb.zeroRate"]}). Adjusted odds ratio ${v["lb.bigOdds"]}. Part of the reason is that the file only lists payments of about 500 dollars and up. These numbers show a link, but they don't show a cause.`,
+      caption: `Who is left behind. Of ${v["lb.orgs"]} California nonprofits, big ones (income of 50 million dollars or more) are far more likely to have Confirmed money (${v["lb.bigRate"]}) than groups reporting no income (${v["lb.zeroRate"]}). Adjusted odds ratio ${v["lb.bigOdds"]}. Part of the reason is that the file only lists payments of about 500 dollars and up. These numbers show a pattern, but they don't show a cause.`,
       html: page(`${kick(11, "Who is left behind")}
 <h1>The State only lists payments of about $500 and up, so small groups barely show.</h1>
 <div class="row">

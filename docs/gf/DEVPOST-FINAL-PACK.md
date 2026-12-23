@@ -21,7 +21,7 @@ $3.98M is with the State, and 487 nonprofits may not know it
 ## 3. Thumbnail (project image)
 Upload docs/gf/thumbnail.jpg (1500×1000; same picture as gallery card 1's number, top-left corner kept empty for Devpost's ribbon).
 
-## 4. About the project (6542 characters; paste everything between the two lines)
+## 4. About the project (6543 characters; paste everything between the two lines)
 Pictures and doc links are full GitHub links on the `gf` branch so they show on Devpost. Check the Devpost preview: every picture should appear.
 -----
 **Aiming for: Best Practical Impact.**
@@ -30,7 +30,7 @@ Pictures and doc links are full GitHub links on the `gf` branch so they show on 
 
 **Owed won Best Education & Social Impact at BUILD 4 ALL.**
 
-The treasurer of Somis Christian Community Church in Simi Valley can open Owed, search its name and see the $1,314.20 the State holds, with proof. Owed does this for **487 nonprofits: $3,977,248.02**. One group holds $1,551,911 (39%), and the other 486 have $2,425,337.
+The treasurer of Somis Christian Community Church in Simi Valley can open Owed, search its name and see the $1,314.20 the State holds, with proof. Owed does this for **487 nonprofits: $3,977,248.02**. One group holds $1,551,911 (39%), and the other 486 share $2,425,337.
 
 **Why I built it:** In November 2026 I read that California is holding [more than $15 billion](https://patch.com/california/across-ca/ca-has-15-billion-unclaimed-property-could-some-it-be-yours) in unclaimed property, some of it for food banks and children's hospitals, and I wondered if one person with a laptop could check it for every nonprofit. So I built Owed, which finds nonprofits' money, often small amounts, shows proof, and checks whether a finder's offer is fair.
 
@@ -123,7 +123,7 @@ Do not upload docs/gf/gallery/ (old raw screenshots) or docs/gf/writeup/ (those 
 | 8 | docs/gf/gallery-cards/08-checkup.png | The money check-up (/checkup) for treasurers. Seven yes / no / not sure questions turn into a short to-do list, each tip with a number from the State's file and a source. English and Spanish, no AI, nothing stored. |
 | 9 | docs/gf/gallery-cards/09-phone.png | Every page is built for a 375-pixel phone screen. Here is the offer checker on a phone: the verdict says the fee is over California's 10% limit and shows what you keep if you claim it yourself ($1,314.20). A treasurer can check an offer while the finder is still on the line. |
 | 10 | docs/gf/gallery-cards/10-where-lost.png | Where the money gets lost. One single commission payment ($1,528,861.15, to one group) is 38.4% of Confirmed dollars. The most common kind is Accounts Payable: 149 payments, $540,099. One holder kind called "other" is 25.1%, and the top 10 holders have 62.5% (range 41.4% to 83.0%). |
-| 11 | docs/gf/gallery-cards/11-left-behind.png | Who is left behind. Of 205,183 California nonprofits, big ones (income of 50 million dollars or more) are far more likely to have Confirmed money (6.1%) than groups reporting no income (0.11%). Adjusted odds ratio 22 (range 13 to 37). Part of the reason is that the file only lists payments of about 500 dollars and up. These numbers show a link, but they don't show a cause. |
+| 11 | docs/gf/gallery-cards/11-left-behind.png | Who is left behind. Of 205,183 California nonprofits, big ones (income of 50 million dollars or more) are far more likely to have Confirmed money (6.1%) than groups reporting no income (0.11%). Adjusted odds ratio 22 (range 13 to 37). Part of the reason is that the file only lists payments of about 500 dollars and up. These numbers show a pattern, but they don't show a cause. |
 | 12 | docs/gf/gallery-cards/12-accuracy-recall.png | How accurate it is, and how much it misses. Two AI reviewers (not a person) called 100 of 100 new matches right (95% range 96.3% to 100%). But the Confirmed list holds only about 17% of the real matches I can find in my first check (95% range 3.5% to 23.5%); a bigger second check (1,873 pairs) found about 20% (13% to 25%). So the headline is a floor. The 287 decided pairs with 0 wrong = 147 + 100 + 40 from three checks; the 3 of 150 not counted were "Can't tell", not wrong. |
 | 13 | docs/gf/gallery-cards/13-oklahoma.png | A second state (/ok). The same code ran on Oklahoma's file: $387,614.27 in Confirmed matches for 165 groups. A blind check found 99 right, 0 wrong and 1 unsure out of 100. Oklahoma's file has no claim status, so the page says "reported", and it is never added to the California number. |
 
