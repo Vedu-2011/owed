@@ -26,7 +26,7 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 1. **Check a finder's offer** (made-up: 25% fee, money up front): https://owed-ashen.vercel.app/check?amount=1314.20&org=770039617&fee=25&upfront=1&ex=1
 2. **Print a claim packet:** https://owed-ashen.vercel.app/check/packet?org=770039617
 3. **See where money gets lost:** https://owed-ashen.vercel.app/insights
-4. **Chrome extension** (2 minutes to install): https://owed-ashen.vercel.app/extension puts a group's money on its ProPublica page
+4. **Chrome extension** (2-minute install): https://owed-ashen.vercel.app/extension puts a group's money on its ProPublica page
 
 ### Results
 | What | Result |

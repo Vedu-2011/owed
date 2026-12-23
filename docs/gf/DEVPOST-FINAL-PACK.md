@@ -21,7 +21,7 @@ $3.98M sits with the State. 487 nonprofits may not know it
 ## 3. Thumbnail (project image)
 Upload docs/gf/thumbnail.jpg (1500×1000; same picture as gallery card 1's number, top-left corner kept empty for Devpost's ribbon).
 
-## 4. About the project (6298 characters; paste everything between the two lines)
+## 4. About the project (6294 characters; paste everything between the two lines)
 Pictures and doc links are full GitHub links on the `gf` branch so they show on Devpost. Check the Devpost preview: every picture should appear.
 -----
 **Aiming for: Best Practical Impact.**
@@ -40,7 +40,7 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 1. **Check a finder's offer** (made-up: 25% fee, money up front): https://owed-ashen.vercel.app/check?amount=1314.20&org=770039617&fee=25&upfront=1&ex=1
 2. **Print a claim packet:** https://owed-ashen.vercel.app/check/packet?org=770039617
 3. **See where money gets lost:** https://owed-ashen.vercel.app/insights
-4. **Chrome extension** (2 minutes to install): https://owed-ashen.vercel.app/extension puts a group's money on its ProPublica page
+4. **Chrome extension** (2-minute install): https://owed-ashen.vercel.app/extension puts a group's money on its ProPublica page
 
 ### Results
 | What | Result |
