@@ -170,6 +170,8 @@ function prefillAmount(form: CheckForm, org: OrgCash | null): string | undefined
 
 /** Reads the address bar and runs the check on the server, so the verdict is in the first HTML. */
 async function FormAndResult({ searchParams, w, lang }: { searchParams: Promise<SearchParams>; w: CheckWords; lang: Lang }) {
+  // With a filled offer the verdict comes first under the title; the intro and safety lines follow it (still on the page).
+  const notes = <IntroNotes w={w} lang={lang} />;
   const form = readCheckForm(await searchParams);
   const org = orgCash(form.org);
   const known = org && org.confirmedCents > 0 ? form.org : null;
@@ -177,9 +179,17 @@ async function FormAndResult({ searchParams, w, lang }: { searchParams: Promise<
   const c = centerFor(lang);
   return (
     <>
-      {result ? <Result r={result} w={w} lang={lang} org={known} example={form.example} /> : (
-        <FirstExample lang={lang} amountCents={SAMPLE_AMOUNT_CENTS} fee={SAMPLES[1].fee}
-          href={sampleHref(w.checkHref, SAMPLES[1], SAMPLE_AMOUNT_CENTS, null)} />
+      {result ? (
+        <>
+          <Result r={result} w={w} lang={lang} org={known} example={form.example} />
+          {notes}
+        </>
+      ) : (
+        <>
+          {notes}
+          <FirstExample lang={lang} amountCents={SAMPLE_AMOUNT_CENTS} fee={SAMPLES[1].fee}
+            href={sampleHref(w.checkHref, SAMPLES[1], SAMPLE_AMOUNT_CENTS, null)} />
+        </>
       )}
       <div className="flex flex-col gap-8 print:hidden">
         {form.org ? <OrgCard c={c} lang={lang} orgId={form.org} org={org} showPacket={!result} /> : null}
@@ -191,16 +201,23 @@ async function FormAndResult({ searchParams, w, lang }: { searchParams: Promise<
   );
 }
 
+function IntroNotes({ w, lang }: { w: CheckWords; lang: Lang }) {
+  return (
+    <div className="flex flex-col gap-3 print:hidden" data-testid="check-intro">
+      <p className="max-w-prose text-lg xl:text-xl">{w.intro}</p>
+      {lang === "en" ? <p className="font-semibold" data-testid="check-safety">{w.safety}</p> : null}
+      <p className="font-semibold" data-testid="check-finder-note">{w.finderNote}</p>
+      <p className="text-quiet" data-testid="check-learning-top">{w.notAdvice}</p>
+    </div>
+  );
+}
+
 export function CheckView({ searchParams, lang }: { searchParams: Promise<SearchParams>; lang: Lang }) {
   const w = wordsFor(lang);
   return (
     <div lang={lang} className="mx-auto flex w-full max-w-3xl flex-col gap-8 py-4 text-[17px] leading-relaxed xl:text-[19px]">
       <header className="flex flex-col gap-3 print:hidden">
         <h1 className="font-heading text-[32px] leading-tight sm:text-5xl">{w.h1}</h1>
-        <p className="max-w-prose text-lg xl:text-xl">{w.intro}</p>
-        {lang === "en" ? <p className="font-semibold" data-testid="check-safety">{w.safety}</p> : null}
-        <p className="font-semibold" data-testid="check-finder-note">{w.finderNote}</p>
-        <p className="text-quiet" data-testid="check-learning-top">{w.notAdvice}</p>
       </header>
 
       <FormAndResult searchParams={searchParams} w={w} lang={lang} />
