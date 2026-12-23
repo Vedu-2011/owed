@@ -20,24 +20,25 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 
 **Why I built it:** In November 2026 I read that California is holding [more than $15 billion](https://patch.com/california/across-ca/ca-has-15-billion-unclaimed-property-could-some-it-be-yours) in unclaimed property, some of it for food banks and churches, and I wondered if one person with a laptop could check it for every nonprofit. **So I built Owed: it finds small nonprofits' money, shows proof, and checks whether a finder's offer is fair.**
 
-![Owed home page: the big number and the search box](docs/gf/writeup/01-home.png)
+![Owed home page: big number and search box](docs/gf/writeup/01-home.png)
 
 ### Try it in 60 seconds
 1. **Check a finder's offer** (made-up example: 25% fee, money up front): https://owed-ashen.vercel.app/check?amount=1314.20&org=770039617&fee=25&upfront=1&ex=1
-2. **Print a claim packet** for the same group: https://owed-ashen.vercel.app/check/packet?org=770039617
+2. **Print a claim packet:** https://owed-ashen.vercel.app/check/packet?org=770039617
 3. **See where nonprofit money gets lost:** https://owed-ashen.vercel.app/insights
 
 ### Results
 | What | Result |
 |---|---|
-| Confirmed money the State holds | **$3,977,248.02** for **487** groups (State file Dec 16, 2026). $753,010.61 of it already has a claim started |
-| Accuracy | **100 of 100 right, 0 wrong** (two AI reviewers, not a person) |
-| Floor | Confirmed holds only about 17% of the real matches I can find (95% range 3.5% to 23.5%), so $3,977,248.02 is a floor. A larger Dec 23 check (1,873 pairs, two blind AI reviewers) found 20.2% (95% range 13.0% to 25.4%). |
-| Second state, Oklahoma | $387,614.27 for 165 groups; 99 of 100 checked pairs right, 0 wrong. "Reported", not "unclaimed" (its file has no claim status) |
+| Confirmed money the State holds | **$3,977,248.02** for **487** groups (State file Dec 16, 2026). $753,010.61 already has a claim started |
+| Accuracy | **100 of 100 right, 0 wrong** (two AI reviewers, not a person) from names, city and ZIP; 95% range 96.3% to 100%. Three checks after a bug fix: 0 wrong in 287 decided pairs (98.7% to 100%) |
+| Plain name search | Exact legal names find 375 of the 487 groups (84.0% of the dollars); Owed finds the other 112 (full count). It also returns 2,330 more properties: 284 hit a wrong group or a shared name; most were not proven wrong |
+| Floor | Confirmed holds only about 17% of the real matches I can find (303 counted pairs, 95% range 3.5% to 23.5%), so the total is a floor. A larger Dec 23 check (1,873 pairs, AI reviewers) found 20.2% (13.0% to 25.4%) |
+| Second state, Oklahoma | $387,614.27 for 165 groups; 99 of 100 pairs right, 0 wrong, 1 unsure (95% range 94.6% to 99.8%). "Reported", not "unclaimed" (its file has no claim status) |
 
-**Before this competition:** I built Owed Dec 5–12, 2026 for BUILD 4 ALL: it matches the State's unclaimed-property file to the IRS nonprofit list, with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** an "Is this offer fair?" checker for finder fees, a letter scanner and reply writer, a claim packet, a money check-up, a Chrome extension, a page on where nonprofit money gets lost, fresh data, a new accuracy check, a research page, Oklahoma, more Spanish pages. **AI:** Claude Code and Codex wrote the code; no AI in the money math.
+**AI:** Claude Code and Codex wrote the code; no AI in the money math. **Before this competition:** I built Owed Dec 5–12, 2026 for BUILD 4 ALL: State file matched to the IRS nonprofit list, with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** an "Is this offer fair?" checker, a letter scanner and reply writer, a claim packet, a money check-up, a Chrome extension, a page on where nonprofit money gets lost, fresh data, a new accuracy check, a research page, Oklahoma, more Spanish pages.
 
-**Judge's map:** **Creativity:** `/check`, `/research`. **Execution:** `/method`, the live site. **Practical Impact:** `/check/packet`. **Presentation:** the video, Spanish pages.
+**Judge's map:** **Creativity:** `/check`, `/research`. **Execution:** `/method`. **Practical Impact:** `/check/packet`. **Presentation:** the video, Spanish pages.
 
 
 **In short:** California is holding **$3,977,248.02** that Owed matched to **487** nonprofits (782 payments, State file dated Dec 16, 2026). $753,010.61 of it already has a claim started. Money ends up there when an account goes quiet or a check is never cashed. Then someone offers to "recover" it for a cut. Owed finds the money, shows the proof, and checks whether a finder's offer is fair, so a treasurer keeps more of what is theirs.

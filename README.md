@@ -68,11 +68,11 @@ Pipeline diagram: [docs/ARCHITECTURE-GF.md](docs/ARCHITECTURE-GF.md).
 Labels come from two blind Claude reviewers, **not a person**. Samples are small. Ranges are 95% intervals.
 
 - **Fresh Confirmed pairs:** 147 right, 0 wrong, 3 unsure (range 97.5%–100.0%).
-- **Newly matched pairs (Dec 16 file):** 100 of 100 right, 0 wrong (lower bound 96.3%).
-- **Blind check:** 0 wrong matches in 287 decided Confirmed pairs: the two random draws above (147 + 100, no pair counted twice) plus the Confirmed controls mixed into the recall check. The street-rule check is a different group of pairs and is not added in. The `/method` page has a table of which check backs which claim.
+- **Newly matched pairs (Dec 16 file):** 100 of 100 right, 0 wrong (range 96.3%–100%).
+- **Blind check:** 0 wrong matches in 287 decided Confirmed pairs (range 98.7%–100%): the two random draws above (147 + 100, no pair counted twice) plus the Confirmed controls mixed into the recall check. The street-rule check is a different group of pairs and is not added in. The `/method` page has a table of which check backs which claim.
 - **First test (Dec 10):** found a real bug (a university matched to a student chapter). 11 of 13
   Confirmed pairs were right then (range 57.8%–95.7%). Fixed without touching other rules.
-- **Recall floor:** Confirmed holds only about **17%** of the real matches I can find (range 3.5% to
+- **Recall floor:** Confirmed holds only about **17%** of the real matches I can find (303 counted pairs, range 3.5% to
   23.5%). A larger check on Dec 23 (1,873 pairs) found 20.2%
   (range 13.0% to 25.4%). So the headline is a floor, not an estimate of all money owed.
 - **Robustness:** the total is not stable to its biggest property. Without the single largest one it drops from

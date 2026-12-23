@@ -8,21 +8,22 @@ The treasurer of {{example.name}} in {{example.city}} can open Owed, search the 
 
 **Why I built it:** In November 2026 I read that California is holding [{{state.total}}]({{state.totalUrl}}) in unclaimed property, some of it for food banks and churches, and I wondered if one person with a laptop could check it for every nonprofit. **So I built Owed: it finds small nonprofits' money, shows proof, and checks whether a finder's offer is fair.**
 
-![Owed home page: the big number and the search box](docs/gf/writeup/01-home.png)
+![Owed home page: big number and search box](docs/gf/writeup/01-home.png)
 
 ### Try it in 60 seconds
 1. **Check a finder's offer** (made-up example: 25% fee, money up front): https://owed-ashen.vercel.app/check?amount={{example.amount}}&org={{example.ein}}&fee=25&upfront=1&ex=1
-2. **Print a claim packet** for the same group: https://owed-ashen.vercel.app/check/packet?org={{example.ein}}
+2. **Print a claim packet:** https://owed-ashen.vercel.app/check/packet?org={{example.ein}}
 3. **See where nonprofit money gets lost:** https://owed-ashen.vercel.app/insights
 
 ### Results
 | What | Result |
 |---|---|
-| Confirmed money the State holds | **${{totals.confirmed.cents}}** for **{{totals.confirmed.orgsWithCash}}** groups (State file {{fileDate}}). {{claim.started}} of it already has a claim started |
-| Accuracy | **{{acc.right}} of {{acc.pairs}} right, {{acc.wrong}} wrong** (two AI reviewers, not a person) |
-| Floor | Confirmed holds only about {{recall.pct}} of the real matches I can find (95% range {{recall.lo}} to {{recall.hi}}), so ${{totals.confirmed.cents}} is a floor. A larger Dec 23 check ({{recall2.pairs}} pairs, two blind AI reviewers) found {{recall2.pct}} (95% range {{recall2.lo}} to {{recall2.hi}}). |
-| Second state, Oklahoma | {{ok.cash}} for {{ok.groups}} groups; {{ok.right}} of {{ok.pairs}} checked pairs right, {{ok.wrong}} wrong. "Reported", not "unclaimed" (its file has no claim status) |
+| Confirmed money the State holds | **${{totals.confirmed.cents}}** for **{{totals.confirmed.orgsWithCash}}** groups (State file {{fileDate}}). {{claim.started}} already has a claim started |
+| Accuracy | **{{acc.right}} of {{acc.pairs}} right, {{acc.wrong}} wrong** (two AI reviewers, not a person) from names, city and ZIP; 95% range {{acc.low}} to 100%. Three checks after a bug fix: 0 wrong in {{blind.pairs}} decided pairs ({{blind.low}} to 100%) |
+| Plain name search | Exact legal names find {{base.found}} of the {{base.groups}} groups ({{base.dollarShare}} of the dollars); Owed finds the other {{base.missed}} (full count). It also returns {{base.extra}} more properties: {{base.extraBad}} hit a wrong group or a shared name; most were not proven wrong |
+| Floor | Confirmed holds only about {{recall.pct}} of the real matches I can find ({{recall.pairs}} counted pairs, 95% range {{recall.lo}} to {{recall.hi}}), so the total is a floor. A larger Dec 23 check ({{recall2.pairs}} pairs, AI reviewers) found {{recall2.pct}} ({{recall2.lo}} to {{recall2.hi}}) |
+| Second state, Oklahoma | {{ok.cash}} for {{ok.groups}} groups; {{ok.right}} of {{ok.pairs}} pairs right, {{ok.wrong}} wrong, {{ok.unsure}} unsure (95% range {{ok.low}} to {{ok.high}}). "Reported", not "unclaimed" (its file has no claim status) |
 
-**Before this competition:** I built Owed Dec 5–12, 2026 for BUILD 4 ALL: it matches the State's unclaimed-property file to the IRS nonprofit list, with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** an "Is this offer fair?" checker for finder fees, a letter scanner and reply writer, a claim packet, a money check-up, a Chrome extension, a page on where nonprofit money gets lost, fresh data, a new accuracy check, a research page, Oklahoma, more Spanish pages. **AI:** Claude Code and Codex wrote the code; no AI in the money math.
+**AI:** Claude Code and Codex wrote the code; no AI in the money math. **Before this competition:** I built Owed Dec 5–12, 2026 for BUILD 4 ALL: State file matched to the IRS nonprofit list, with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** an "Is this offer fair?" checker, a letter scanner and reply writer, a claim packet, a money check-up, a Chrome extension, a page on where nonprofit money gets lost, fresh data, a new accuracy check, a research page, Oklahoma, more Spanish pages.
 
-**Judge's map:** **Creativity:** `/check`, `/research`. **Execution:** `/method`, the live site. **Practical Impact:** `/check/packet`. **Presentation:** the video, Spanish pages.
+**Judge's map:** **Creativity:** `/check`, `/research`. **Execution:** `/method`. **Practical Impact:** `/check/packet`. **Presentation:** the video, Spanish pages.

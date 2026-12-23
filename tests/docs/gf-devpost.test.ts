@@ -3,7 +3,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { buildDevpost, buildDevpostLong, buildPaste, buildValues } from "../../docs/gf/fill";
+import { buildDevpost, buildDevpostLong, buildPaste, buildValues, range95 } from "../../docs/gf/fill";
 
 const ROOT = process.cwd();
 const read = (p: string) => readFileSync(path.join(ROOT, p), "utf8");
@@ -41,6 +41,24 @@ describe("docs/gf/DEVPOST.md", () => {
   it("says 'two AI reviewers, not a person' with a range next to every accuracy figure", () => {
     expect(text).toMatch(/\d+ of \d+ right, \d+ wrong\*\* \(two AI reviewers, not a person\)/);
     expect(text).toMatch(/95% range \d+\.\d% to \d+\.\d%/);
+  });
+  it("gives every checked-pairs row in the results table a count and a computed 95% range", () => {
+    for (const t of [text, body(buildDevpostLong())]) {
+      const row = (name: string) => t.split("\n").find((l) => l.startsWith(`| ${name}`)) ?? "";
+      expect(row("Accuracy")).toContain(`95% range ${range95(100, 100).low} to 100%`);
+      expect(row("Accuracy")).toContain(`287 decided pairs (${range95(287, 287).low} to 100%)`);
+      expect(row("Second state, Oklahoma")).toContain(`99 of 100 pairs right, 0 wrong, 1 unsure (95% range ${range95(99, 100).low} to ${range95(99, 100).high})`);
+      expect(row("Floor")).toMatch(/303 counted pairs, 95% range 3\.5% to 23\.5%.*1,873 pairs.*20\.2% \(13\.0% to 25\.4%\)/);
+    }
+    expect([range95(100, 100).low, range95(287, 287).low, range95(99, 100).low, range95(99, 100).high]).toEqual(["96.3%", "98.7%", "94.6%", "99.8%"]);
+  });
+  it("states the plain name search fairly: what it finds, what it adds, and that most extras were not proven wrong", () => {
+    const b = JSON.parse(read("analysis/baseline/results.json"));
+    const row = text.split("\n").find((l) => l.startsWith("| Plain name search")) ?? "";
+    expect(row).toContain(`${b.part1.foundGroups} of the ${b.part1.groups} groups`);
+    expect(row).toContain(`the other ${b.part1.missedGroups}`);
+    expect(row).toContain(`${b.part2.extraProperties.toLocaleString("en-US")} more properties`);
+    expect(row).toContain("most were not proven wrong");
   });
   it("mentions the public look-alike honestly and never claims 'first'", () => {
     expect(text).toContain("Owed is not the first");

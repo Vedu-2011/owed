@@ -4,6 +4,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { wilson } from "../../bench/tally.ts";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const read = (p: string) => readFileSync(path.join(ROOT, p), "utf8");
@@ -12,6 +13,11 @@ const json = (p: string) => JSON.parse(read(p));
 const usd = (n: number) => `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 const int = (n: number) => n.toLocaleString("en-US");
 const pct1 = (n: number) => `${(n * 100).toFixed(1)}%`;
+/** 95% Wilson range for "k right of n", computed here so no range is typed by hand. */
+export const range95 = (k: number, n: number) => {
+  const w = must(wilson(k, n), `range for ${k} of ${n}`);
+  return { low: pct1(w.low), high: pct1(w.high) };
+};
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const day = (iso: string) => {
   const [y, m, d] = iso.split("-").map(Number);
@@ -53,6 +59,9 @@ export function buildValues(): Record<string, string> {
 
   const acc = must(notes.match(/Result: right (\d+), wrong (\d+), unsure (\d+)\./), "fresh accuracy result in DATA-NOTES.md");
   const low = must(notes.match(/95% lower bound on precision (\d+\.\d)%/)?.[1], "95% lower bound in DATA-NOTES.md");
+  const accPairs = Number(acc[1]) + Number(acc[2]) + Number(acc[3]);
+  const accLow = range95(Number(acc[1]), accPairs).low;
+  if (accLow !== `${low}%`) throw new Error(`Accuracy range: DATA-NOTES.md says ${low}%, the formula says ${accLow}`);
   const nff = must(sources.match(/Over half \((\d+%)\) of respondents/)?.[1], "NFF 52% quote in SOURCES.md");
 
   // The State's own total, for the why line: the Controller's words as SOURCES.md quotes them. Never Owed's number.
@@ -83,6 +92,13 @@ export function buildValues(): Record<string, string> {
   const or = (name: string, d = 1) => `${term(name).oddsRatio.toFixed(d)} (range ${term(name).oddsLo.toFixed(d)} to ${term(name).oddsHi.toFixed(d)})`;
   const okIdx = json("public-data/live/ok/index.json");
   const okBlind = must(notes.match(/(\d+) new random Confirmed pairs[\s\S]*?\*\*(\d+) wrong, (\d+) right/), "Oklahoma blind check in DATA-NOTES.md");
+  const okRange = range95(Number(okBlind[3]), Number(okBlind[1]));
+  // The plain name search (analysis/baseline): a count of every group, not a sample, so it has no range.
+  const base = json("analysis/baseline/results.json");
+  if (base.part1.groups !== index.totals.confirmed.orgsWithCash) throw new Error("The baseline study is on a different set of groups; re-run analysis/baseline/run.ts.");
+  const extra = (id: string): number => must(base.part2.categories.find((c: any) => c.category === id)?.properties, `baseline category ${id}`);
+  const extraBad = extra("published_for_other_group") + extra("name_shared_by_several_groups");
+  if (extraBad * 2 >= base.part2.extraProperties) throw new Error("Most extra results are now wrong or shared names; reword the baseline row.");
   // Confirmed money where the State's own file says a claim is already started (claimState "pending").
   let startedCents = 0, startedCount = 0;
   for (const f of readdirSync(path.join(ROOT, "public-data/live/orgs")).filter((n) => n.endsWith(".json"))) {
@@ -109,6 +125,15 @@ export function buildValues(): Record<string, string> {
     "ok.pairs": okBlind[1],
     "ok.wrong": okBlind[2],
     "ok.right": okBlind[3],
+    "ok.unsure": String(Number(okBlind[1]) - Number(okBlind[2]) - Number(okBlind[3])),
+    "ok.low": okRange.low,
+    "ok.high": okRange.high,
+    "base.found": int(base.part1.foundGroups),
+    "base.groups": int(base.part1.groups),
+    "base.missed": int(base.part1.missedGroups),
+    "base.dollarShare": pct1(base.part1.foundDollars / base.part1.dollars),
+    "base.extra": int(base.part2.extraProperties),
+    "base.extraBad": int(extraBad),
     fileDate: day(ins.fileDate),
     irsDate: day(ins.irsDate),
     halfBelow: usd(median).replace(".00", ""),
@@ -127,10 +152,10 @@ export function buildValues(): Record<string, string> {
     "newSince.groups": int(ins.newSince.newGroups),
     "newSince.cash": usd(ins.newSince.newCash),
     "newSince.prev": day(ins.newSince.prevFileDate).replace(/, \d+$/, ""),
-    "acc.pairs": String(Number(acc[1]) + Number(acc[2]) + Number(acc[3])),
+    "acc.pairs": String(accPairs),
     "acc.right": acc[1],
     "acc.wrong": acc[2],
-    "acc.low": `${low}%`,
+    "acc.low": accLow,
     stateRows: int(pipe.stateRows),
     irsOrgs: int(pipe.irsGroups),
     pairs: int(pipe.pairsScored),
@@ -157,7 +182,9 @@ export function buildValues(): Record<string, string> {
     "recall.pct": `${rec[1]}%`,
     "recall.lo": `${rec[2]}%`,
     "recall.hi": `${rec[3]}%`,
+    "recall.pairs": int(json("analysis/recall-v2/results.json").original.countedSampled),
     "blind.pairs": blind,
+    "blind.low": range95(Number(blind), Number(blind)).low,
     "robust.allProps": strictAll[1],
     "robust.allCash": strictAll[2],
     "robust.noTopCash": noTop[2],

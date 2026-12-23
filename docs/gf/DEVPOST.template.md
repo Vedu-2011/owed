@@ -13,20 +13,19 @@ Owed
 
 ![The checker's verdict on a real group](docs/gf/writeup/02-check-verdict.png)
 
-`/check` (also in Spanish) takes the amount and the fee, and asks about money up front, a bank login or a Social Security number. It checks California's 10 percent cap (Code of Civil Procedure §1582) and says "Stop", "Be careful" or "Nothing you told me breaks the rules". On {{example.cash}} a finder may charge at most {{example.cap}}; the group keeps at least {{example.keep}}. Plain rules, no AI. Never pay anyone to claim.
+`/check` (also in Spanish) asks for the amount, the fee, and any money up front, bank login or Social Security number. It checks California's 10 percent cap (Code of Civil Procedure §1582) and says "Stop", "Be careful" or "Nothing you told me breaks the rules". On {{example.cash}} a finder may charge at most {{example.cap}}. Never pay anyone to claim.
 
 ![Where nonprofit money gets lost (/insights)](docs/gf/writeup/04-insights.png)
 
 - **Who is left behind** (`/research`): gaps by size, age and field.
 
 ## Execution & Functionality
-- **Fresh data:** I re-ran the match on the State file of {{fileDate}} and the IRS list of {{irsDate}}: {{newSince.groups}} groups and {{newSince.cash}} are new State rows since the {{newSince.prev}} file.
-- **A new accuracy check** on {{acc.pairs}} pairs. Two AI reviewers (not a person), blind, saw only names, city and ZIP.
+- **Fresh data:** State file {{fileDate}}, IRS list {{irsDate}}: {{newSince.groups}} groups and {{newSince.cash}} are new since the {{newSince.prev}} file.
 
 ![A match with its proof](docs/gf/writeup/05-proof.png)
 
 ## Practical Impact & Relevance
-**Half of the groups are owed {{halfBelow}} or less.** {{nff.share}} of nonprofits surveyed hold about three months of cash or less (Nonprofit Finance Fund, 2025).
+**Half the groups are owed {{halfBelow}} or less.** {{nff.share}} of nonprofits surveyed hold about three months of cash or less (Nonprofit Finance Fund, 2025).
 
 ![A printable claim packet](docs/gf/writeup/03-claim-packet.png)
 
@@ -37,10 +36,10 @@ Short video, plain words, Spanish pages.
 John V. Orth (UNC Law, emeritus) said I may quote him: the state "should handle their unclaimed property the same way it handles unclaimed property belonging to anyone." He did not review Owed, so nothing here is an endorsement. I added a /method law note.
 
 ## The plain limit
-**The big number is a floor, and a match can be wrong.** "Up to {{feeCeiling}} in fees" is a ceiling (every group pays a finder 10%), not money anyone saved. Owed is not the first to try this match (a public GitHub project, Nov 16, 2026). **For learning and checking only. Not financial or legal advice.** California only (Oklahoma is separate). Spanish pages not read by a native speaker.
+**A match can be wrong.** "Up to {{feeCeiling}} in fees" is a ceiling (every group pays 10%), not money anyone saved. Owed is not the first to try this match (a public GitHub project, Nov 16, 2026). **For learning and checking only. Not financial or legal advice.** California only (Oklahoma is separate). Spanish pages not read by a native speaker.
 
 ## Disclosure
-**Pre-existing work:** Owed from BUILD 4 ALL (Dec 5–12, 2026): https://devpost.com/software/owed-j7934s. **New for this event:** everything in "Built for this competition" above, from the git history after Dec 17, 5:30 PM PT (docs/gf/DISCLOSURE.md).
+**Pre-existing work:** Owed from BUILD 4 ALL (Dec 5–12, 2026): https://devpost.com/software/owed-j7934s. **New for this event:** everything under "Built for this competition" (commits: docs/gf/DISCLOSURE.md).
 **AI help:** Claude Code (Anthropic) and Codex (OpenAI) wrote the code from my plans; blind Claude reviewers (not a person) labeled pairs; I recorded the voiceover myself. The site makes no AI call. **I made myself:** the idea, the rules, the safety wording.
 **Third party:** public State and IRS files; the tools in "Built with" plus Base UI, MiniSearch, React Three Fiber and drei.
 
@@ -56,6 +55,3 @@ Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Zod, GSAP, Lenis, three.js,
 
 ## Prize picks
 Best Practical Impact and Best Innovation.
-
-## TODO (not pasted)
-TODO(baseline): analysis/baseline/results.json is on gf now (gf6 job 170). Planner's choice: add the baseline comparison to the Results table and, only if strong and true, to the tagline (60 characters or less). Re-run `node docs/gf/fill.ts`.
