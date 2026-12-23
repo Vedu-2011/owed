@@ -90,10 +90,6 @@ function allowed(): Set<string> {
   set.add("$" + Math.round(topCash).toLocaleString("en-US"));
   set.add("$" + Math.round(index.totals.confirmed.dollars - topCash).toLocaleString("en-US"));
 
-  // The why line's "more than $15 billion" is the Controller's number: allowed only while SOURCES.md quotes it.
-  const stateTotal = read("docs/SOURCES.md").match(/“more than (\$\d+) billion in unclaimed property/)?.[1];
-  if (stateTotal) set.add(stateTotal);
-
   // The tagline's rounded headline ("$3.98M"): the Confirmed total in millions, 2 places.
   set.add(`$${(index.totals.confirmed.dollars / 1e6).toFixed(2)}`);
 
@@ -109,7 +105,10 @@ function allowed(): Set<string> {
   return set;
 }
 
-const figuresIn = (text: string) => text.match(/\$\d{1,3}(?:,\d{3})*(?:\.\d{2})?/g) ?? [];
+/** The why line's one outside amount: the Controller's words, exactly as docs/SOURCES.md quotes them. */
+const STATE_TOTAL = read("docs/SOURCES.md").match(/“(more than \$\d+ billion) in unclaimed property/)?.[1] ?? "(no State total quoted)";
+
+const figuresIn = (text: string) => text.replaceAll(STATE_TOTAL, "").match(/\$\d{1,3}(?:,\d{3})*(?:\.\d{2})?/g) ?? [];
 
 describe("dollar figures in the story docs equal the data files", () => {
   const ok = allowed();
