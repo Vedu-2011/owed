@@ -50,7 +50,7 @@ export const KIT_EN: KitWords = {
   papersHeading: "Papers the State asks for",
   papersItems: [
     "The list of papers. The State's claim form attachment lists them.",
-    "Each paper on that list. I can't tell you what is on it: check claimit.ca.gov.",
+    "Each paper on that list. I don't guess what is on it: check claimit.ca.gov.",
   ],
   papersQuoteLead: "The State's claim site says:",
   signHeading: "Who signs",
@@ -90,7 +90,7 @@ export const KIT_ES: KitWords = {
   papersHeading: "Documentos que pide el Estado",
   papersItems: [
     "La lista de documentos. El anexo del formulario de reclamo del Estado la incluye.",
-    "Cada documento de esa lista. No puedo decirle qué incluye: revise claimit.ca.gov.",
+    "Cada documento de esa lista. No adivino qué incluye: revise claimit.ca.gov.",
   ],
   papersQuoteLead: "El sitio de reclamos del Estado dice (en inglés):",
   signHeading: "Quién firma",

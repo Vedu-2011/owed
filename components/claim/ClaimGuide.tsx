@@ -1,3 +1,4 @@
+import { papersQuote } from "@/lib/check/kit";
 import { CLAIM_EN, type ClaimStrings } from "./content";
 import { PrintButton } from "./PrintButton";
 
@@ -64,7 +65,7 @@ function Needs({ t }: { t: ClaimStrings }) {
             <li key={item}>{TICK}{item}</li>
           ))}
         </ul>
-        <p className="mt-4 rounded-xl bg-[#FBEFD3] p-4 text-[#6B4200]">{t.needsNote}</p>
+        <p className="mt-4 rounded-xl bg-[#FBEFD3] p-4 text-[#6B4200]">{t.needsNote} <q lang="en" className="font-semibold">{papersQuote()}</q></p>
       </div>
     </section>
   );

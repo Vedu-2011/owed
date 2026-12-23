@@ -1,5 +1,6 @@
 // Spanish words for /es/claim. Same keys and same meaning as CLAIM_EN in content.ts.
 // Translated by AI, checked by code tests only (every English key has a Spanish key; links are the same).
+import { KIT_ES } from "@/lib/check/kit";
 import { CHECKED_ON_ES } from "./dates";
 import { CLAIM_EN, type ClaimStrings } from "./content";
 
@@ -41,16 +42,8 @@ export const CLAIM_ES: ClaimStrings = {
     },
   ],
   needsHeading: "Lo que va a necesitar",
-  needs: [
-    "Una persona con permiso para firmar por su grupo, como un directivo.",
-    "La identificación con foto de esa persona, como una licencia de conducir.",
-    "Documentos que muestren que esa persona puede firmar por el grupo, como una resolución de la junta o la Declaración de Información (Statement of Information) más reciente del Secretario de Estado.",
-    "Prueba del número de identificación fiscal (EIN) de su grupo, como la carta del IRS que se lo dio. Las declaraciones de impuestos y los formularios W-9 no sirven para esto.",
-    "Prueba de la dirección actual de su grupo, como una factura de servicios o un estado de cuenta del banco.",
-    "Prueba de que su grupo usó la dirección que el Estado tiene registrada. Si se mudaron, esa es la dirección anterior.",
-  ],
-  needsNote:
-    "Esta lista le ayuda a prepararse. El correo del Estado le dice los documentos exactos para su reclamo. Algunos reclamos también necesitan un notario. Haga lo que diga el formulario del Estado.",
+  needs: [...KIT_ES.signItems, ...KIT_ES.papersItems],
+  needsNote: KIT_ES.papersQuoteLead,
   goodHeading: "Bueno saber",
   good: [
     "No hay fecha límite. Puede reclamar en cualquier momento.",
@@ -60,7 +53,7 @@ export const CLAIM_ES: ClaimStrings = {
   ],
   claimitHome: { label: "Ir a ClaimIt, el sitio de reclamos del Estado", href: CLAIM_EN.claimitHome.href },
   sourcesHeading: "De dónde sale esto",
-  sourcesIntro: `Leímos estas páginas del Estado el ${CHECKED_ON_ES}. Si el sitio del Estado dice otra cosa, siga lo que dice el Estado.`,
+  sourcesIntro: `Leí estas páginas del Estado el ${CHECKED_ON_ES}. Si el sitio del Estado dice otra cosa, siga lo que dice el Estado.`,
   sources: [
     "ClaimIt: cómo buscar",
     "ClaimIt: cómo presentar un reclamo",
@@ -69,7 +62,7 @@ export const CLAIM_ES: ClaimStrings = {
     "ClaimIt: preguntas sobre reclamar",
     "ClaimIt: sobre los buscadores que cobran",
     "Contralor del Estado: instrucciones para presentar un reclamo",
-    "Contralor del Estado: reclamos de un negocio o de una organización sin fines de lucro",
+    "Contralor del Estado: reclamos de un negocio o de una organización sin fines de lucro (leí una copia guardada)",
   ].map((label, i) => ({ label, href: CLAIM_EN.sources[i].href })),
   printLabel: "Imprimir esta lista",
   printHint: "Una página con los pasos y una casilla para marcar cada cosa que necesita. Llévela a la reunión de su mesa directiva.",

@@ -27,6 +27,7 @@ Claiming is free. [CI-INV] There is no deadline. [CI-FAQ]
   include it, and then more papers are needed. [BIZ-PAGE]
 
 ## Papers you may be asked for
+(Dec 23, 2026: /claim and the claim kit no longer show this list. Both only quote the State: its claim form attachment lists the papers.)
 The exact list for each claim comes in the State's email after you file. [CI-DOCS] The lists below come from the
 State's older business guide (marked "REV 1/11/2018"), which is no longer at its link on the State's site (see
 "What we could not read"). Use them to get ready, not as the final word.

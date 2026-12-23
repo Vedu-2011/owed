@@ -1,6 +1,8 @@
 // Words for the /claim page. Every fact here comes from docs/CLAIM.md, and every link is listed in docs/SOURCES.md
 // (tests/claim checks both). Checked against the State's pages on Dec 5, 2026.
 
+import { KIT_EN } from "@/lib/check/kit";
+
 export interface SourceLink {
   label: string;
   href: string;
@@ -22,6 +24,7 @@ export interface ClaimStrings {
   stepWord: string;
   needsHeading: string;
   needs: readonly string[];
+  /** Goes right before the State's own words (sources.ts "claimit_papers"). */
   needsNote: string;
   goodHeading: string;
   good: readonly string[];
@@ -73,17 +76,11 @@ export const STEPS: readonly ClaimStep[] = [
   },
 ];
 
-export const NEEDS: readonly string[] = [
-  "A person who is allowed to sign for your group, like an officer.",
-  "That person's photo ID, like a driver's license.",
-  "Papers that show this person can sign for the group, like a board resolution or the group's latest Statement of Information from the Secretary of State.",
-  "Proof of your group's tax ID number (EIN), like the IRS letter that gave it to you. Tax returns and W-9 forms don't count for this.",
-  "Proof of your group's address today, like a utility bill or a bank statement.",
-  "Proof that your group used the address the State has on file. If you moved, that is your old address.",
-];
+// The same words the claim kit (/check/packet) prints, so the two can never disagree. The State's older list of papers
+// (docs/CLAIM.md) is gone from its site, so it is not shown.
+export const NEEDS: readonly string[] = [...KIT_EN.signItems, ...KIT_EN.papersItems];
 
-export const NEEDS_NOTE =
-  "This list helps you get ready. The State's email tells you the exact papers for your claim. Some claims also need a notary. Do what the State's form says.";
+export const NEEDS_NOTE = KIT_EN.papersQuoteLead;
 
 export const GOOD_TO_KNOW: readonly string[] = [
   "There is no deadline. You can claim at any time.",
@@ -104,7 +101,7 @@ export const SOURCES: readonly SourceLink[] = [
     href: "https://www.sco.ca.gov/upd_claim_property_filing_instruction.html",
   },
   {
-    label: "State Controller: filing for a business or nonprofit",
+    label: "State Controller: filing for a business or nonprofit (I read a saved copy)",
     href: "https://www.sco.ca.gov/upd_claim_filinginstr_business.html",
   },
 ];
@@ -125,7 +122,7 @@ export const CLAIM_EN: ClaimStrings = {
   steps: STEPS,
   claimitHome: CLAIMIT_HOME,
   sourcesHeading: "Where this comes from",
-  sourcesIntro: `We read these State pages on ${CHECKED_ON}. If the State's site says something different, follow the State.`,
+  sourcesIntro: `I read these State pages on ${CHECKED_ON}. If the State's site says something different, follow the State.`,
   sources: SOURCES,
   printLabel: "Print this checklist",
   printHint: "One page with the steps and a box to tick for each thing you need. Bring it to your board meeting.",
