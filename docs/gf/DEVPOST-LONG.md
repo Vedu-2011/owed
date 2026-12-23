@@ -35,7 +35,7 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 | Recall floor | Confirmed holds only about 17% of the real matches I can find (95% range 3.5% to 23.5%), so the total is a floor |
 | Second state, Oklahoma | $387,614.27 for 165 groups; 99 of 100 checked pairs right, 0 wrong. "Reported", not "unclaimed" (its file has no claim status) |
 
-**Before this competition:** Owed already existed. I built it Dec 5–12, 2026 for BUILD 4 ALL: it matches the State's unclaimed-property file to the IRS nonprofit list, with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** an "Is this offer fair?" checker for finder fees, a claim packet, a page on where nonprofit money gets lost, fresh data, a new accuracy check, a research page, Oklahoma, Spanish pages. **AI:** Claude Code wrote the code; the matcher, money math and checker use no AI.
+**Before this competition:** I built Owed Dec 5–12, 2026 for BUILD 4 ALL: it matches the State's unclaimed-property file to the IRS nonprofit list, with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** an "Is this offer fair?" checker for finder fees, a letter scanner and reply writer, a claim packet, a money check-up, a Chrome extension, a page on where nonprofit money gets lost, fresh data, a new accuracy check, a research page, Oklahoma, Spanish pages. **AI:** Claude Code wrote the code; no AI in the money math.
 
 ### Judge's map
 - **Creativity & Innovation:** `/check`, `/research`.
@@ -117,7 +117,7 @@ A short video with a voiceover, plain words, Spanish pages, a "Try it in 60 seco
 ## Disclosure
 **Pre-existing work.** Owed (BUILD 4 ALL, Dec 5–12, 2026; it won Best Education & Social Impact there): the matcher, privacy rules, search, group pages, claim steps, map, "how it decides", Method page and first Spanish pages. https://devpost.com/software/owed-j7934s
 **New for this event (from Dec 17, 2026):** the new parts under Creativity & Innovation and Execution & Functionality, from the git history after Dec 17, 5:30 PM PT. The full commit list is in docs/gf/DISCLOSURE.md.
-**AI help.** Claude Code (Anthropic) wrote the code from my plans. Claude chat helped me plan. Blind Claude reviewers (not a person) labeled name pairs in the accuracy checks. The video voiceover is AI (macOS text-to-speech). There is no AI in the matcher or the money math, and the site makes no AI call.
+**AI help.** Claude Code (Anthropic) wrote the code from my plans. Claude chat helped me plan. Blind Claude reviewers (not a person) labeled name pairs in the accuracy checks. I recorded the video voiceover myself. There is no AI in the matcher or the money math, and the site makes no AI call.
 **What I made myself.** The idea, the rules and tiers, what to show and what to hold back, the safety wording, and the choice of what is new.
 **Third party.** Public State and IRS files; Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Zod, DuckDB, Parquet, Vitest, Playwright, axe-core, Vercel, Upstash Redis. Licenses: Method page credits.
 
@@ -137,7 +137,7 @@ Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Zod, DuckDB, Parquet, Vites
 ## Try-it links
 - Live site: https://owed-ashen.vercel.app
 - Code repo: https://github.com/Vedu-2011/owed (public)
-- Video (2:30 or less): [VIDEO URL: Vedhanth adds it after upload] (AI voiceover, macOS text-to-speech)
+- Video (2:30 or less): [VIDEO URL: Vedhanth adds it after upload] (I recorded the voiceover myself)
 
 ## Prize picks
 Best Practical Impact and Best Innovation. (Prizes are 1st, 2nd, 3rd, Best Innovation, Best Practical Impact.)

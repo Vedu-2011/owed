@@ -1,12 +1,11 @@
-California is holding money that belongs to nonprofits.
-A church in Simi Valley, California. The State is holding $1,314.20 for it.
-It is one of 487 nonprofits I matched, owed $3,977,248.02 together. Half are owed $1,450 or less. And some people who offer to help take a cut.
-I built Owed to find this money, and the voice you hear is AI. Where does the money get lost? One commission payment is 38.4% of the dollars. Finders could take up to $397,724.80, if every group hired one.
-New here: the offer checker. A finder asks for twenty-five percent of $1,314.20. California allows ten at most. At ten percent the group keeps $1,182.78.
-Finders also send letters. I paste one in and Owed marks risky words, like a fee over ten percent or money up front. Then it writes a reply I can copy. Fixed rules, no AI, and nothing leaves my browser.
-It works on a phone.
-How sure am I? Two AI reviewers, not a person, read 100 random matches: 100 same group, 0 different. But Confirmed holds only about 17% of the real matches I can find, so the total is a floor. Among all 205,183 California nonprofits, the biggest are the most likely to be on the list. The data and code are free to download.
-Two more checks. Rural and urban counties show no clear difference. Looser matching rules point to about a million dollars more, but one property is a third of it, so I do not add it.
-I also ran Oklahoma: $387,614.27 for 165 groups. 99 of 100 checked pairs right, none wrong. Its file has no claim status, so it says reported, not unclaimed.
+This is a small church in Simi Valley. The State of California is holding one thousand three hundred fourteen dollars for it. And a finder just offered to get it back, for twenty-five percent.
+Owed checks that offer. California caps finder fees at ten percent, so this one is too much. Even at ten percent, the church keeps one thousand one hundred eighty-two dollars.
+That church is one of four hundred eighty-seven California nonprofits I matched. Together the State is holding almost four million dollars for them. And half of them are owed less than fifteen hundred dollars each. I built Owed so they can find it, for free.
+So where does the money get lost? One single commission payment is thirty-eight percent of all the dollars. If every group hired a finder at the max fee, finders could take up to almost four hundred thousand dollars.
+Finders send letters too. I paste one in, and Owed highlights the risky parts, like a fee over ten percent or money up front. Then it writes a polite reply you can copy. It's all fixed rules, no AI, and nothing leaves your browser.
+And it works on a phone.
+How sure am I? Two AI reviewers, not a person, checked one hundred random matches, and all one hundred were right. But I'm honest about the limit: I only catch about seventeen percent of the real matches, so almost four million dollars is a floor, not the full amount. All the data and code are free to download.
+I ran the same code on Oklahoma too: three hundred eighty-seven thousand dollars for one hundred sixty-five groups. Oklahoma's file doesn't say what's been claimed, so I call it reported, not unclaimed.
 It works in Spanish too.
-Owed began at an earlier hackathon. The checker, letter scanner, loss page and research checks are new here. AI helped me write the code; the matching and money math are plain code. This is not legal advice. Check the group. Check the offer. Keep what's yours.
+Owed started at an earlier hackathon, where it won Best Education and Social Impact. Everything for this one is new: the offer checker, the letter scanner, the loss page, and the research checks. AI helped me write the code, but the matching and the money math are plain code. This isn't legal advice.
+Check your group. Check the offer. Keep what's yours. It's free, at the link on screen.

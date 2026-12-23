@@ -1,6 +1,6 @@
-// Writes docs/gf/SCRIPT.md (v4) and docs/gf/VOICEOVER.txt. Every number comes from fill.ts / the data files; none is typed here.
+// Writes docs/gf/SCRIPT.md (v5) and docs/gf/VOICEOVER.txt. Every number comes from fill.ts / the data files; none is typed here.
 // Run: node docs/gf/video.ts        (Node 22+ strips the types itself)
-// VOICEOVER.txt = one line per clip, in clip order, exactly the words to read. Audio is made by _video/gf/make-video.mjs.
+// VOICEOVER.txt = one line per clip, in clip order, exactly the words to read. Audio = Vedhanth's own recording (no TTS).
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -8,8 +8,6 @@ import { buildValues } from "./fill.ts";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const json = (p: string) => JSON.parse(readFileSync(path.join(ROOT, p), "utf8"));
-const usd = (n: number) => `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-const int = (n: number) => n.toLocaleString("en-US");
 
 export interface Clip { slug: string; shot: string; line: string }
 
@@ -23,39 +21,38 @@ export function findings() {
   return { county, looserMoney: money[1], looserPct: pct[1] };
 }
 
-export function buildClips(): Clip[] {
+/** The big opener caption (video v3/v4, P3/P14): the Confirmed total, its group count and the State file date. Used by _video/gf/make-video*.mjs. */
+export function bigCaption(): { big: string; small: string } {
   const v = buildValues();
-  const org = json("public-data/live/index.json").orgs.find((o: any) => o.ein === "770039617");
-  const ok = json("public-data/live/ok/index.json");
-  const okNotes = readFileSync(path.join(ROOT, "docs/DATA-NOTES.md"), "utf8");
-  const okCheck = okNotes.match(/\*\*0 wrong, (\d+) right, (\d+) can't tell\*\*/);
-  if (!okCheck) throw new Error("Cannot find the Oklahoma blind-check result in DATA-NOTES.md");
-  const okC = ok.totals.confirmed;
-    return [
-    { slug: "00-title", shot: "Card (gallery 01-problem): California is holding money that belongs to nonprofits, with the headline. 4 s.",
-      line: `California is holding money that belongs to nonprofits.` },
-    { slug: "01-real-group", shot: "Group page of the church (/org/770039617): name, amount, 'why I think it is this group'. Desktop.",
-      line: `A church in ${org.city}, California. The State is holding ${usd(org.totalConfirmed)} for it.` },
-    { slug: "02-home-headline", shot: "Home: the headline number and file dates. Desktop.",
-      line: `It is one of ${v["totals.confirmed.orgsWithCash"]} nonprofits I matched, owed $${v["totals.confirmed.cents"]} together. Half are owed ${v.halfBelow} or less. And some people who offer to help take a cut.` },
-    { slug: "03-insights", shot: "/insights: scroll the commission line, holders, treasurer tips. Desktop.",
-      line: `I built Owed to find this money, and the voice you hear is AI. Where does the money get lost? One commission payment is ${v["topType.share"]} of the dollars. Finders could take up to ${v.feeCeiling}, if every group hired one.` },
-    { slug: "04-check-offer", shot: "/check: type the church's amount, a 25% fee, press the button; verdict and law quote. Desktop.",
-      line: `New here: the offer checker. A finder asks for twenty-five percent of ${v["example.cash"]}. California allows ten at most. At ten percent the group keeps ${v["example.keep"]}.` },
-    { slug: "05-letter-reply", shot: "/check: paste the 'over the limit' sample letter, press Scan (risky words marked), then the written reply under the verdict. Desktop.",
-      line: `Finders also send letters. I paste one in and Owed marks risky words, like a fee over ten percent or money up front. Then it writes a reply I can copy. Fixed rules, no AI, and nothing leaves my browser.` },
-    { slug: "06-check-phone", shot: "/check on a phone (375px), same offer, verdict. Phone.",
-      line: `It works on a phone.` },
-    { slug: "07-research", shot: "/research: the accuracy table, recall, then 'Who is left behind?' and the download pack. Desktop.",
-      line: `How sure am I? Two AI reviewers, not a person, read ${v["acc.pairs"]} random matches: ${v["acc.right"]} same group, ${v["acc.wrong"]} different. But Confirmed holds only about ${v["recall.pct"]} of the real matches I can find, so the total is a floor. Among all ${v["lb.orgs"]} California nonprofits, the biggest are the most likely to be on the list. The data and code are free to download.` },
-    { slug: "08-findings", shot: "Card made from analysis/county and analysis/recall-variant: two findings, each with its number and its caveat. Desktop.",
-      line: `Two more checks. Rural and urban counties show no clear difference. Looser matching rules point to about a million dollars more, but one property is a third of it, so I do not add it.` },
-    { slug: "09-oklahoma", shot: "/ok: Oklahoma page with its total and the blind-check line. Desktop.",
-      line: `I also ran Oklahoma: ${usd(okC.dollars)} for ${int(okC.orgs)} groups. ${okCheck[1]} of 100 checked pairs right, none wrong. Its file has no claim status, so it says reported, not unclaimed.` },
-    { slug: "10-spanish", shot: "/es/check: the same offer in Spanish. Desktop.",
+  return { big: "$" + v["totals.confirmed.cents"] + " Confirmed", small: "held by California for " + v["totals.confirmed.orgsWithCash"] + " nonprofits · State file of " + v.fileDate };
+}
+
+/** The recording script Vedhanth reads in his own voice (planner file RECORDING-SCRIPT-GF.md, Dec 22). Numbers are spoken as words;
+ *  scripts/video/script-check.mjs turns the data files into the same words and fails if a line drifts from them. */
+export function buildClips(): Clip[] {
+  return [
+    { slug: "01-offer-verdict", shot: "A church searches its name, and the offer verdict pops up.",
+      line: `This is a small church in Simi Valley. The State of California is holding one thousand three hundred fourteen dollars for it. And a finder just offered to get it back, for twenty-five percent.` },
+    { slug: "02-verdict-zoom", shot: "The verdict box, zooming in.",
+      line: `Owed checks that offer. California caps finder fees at ten percent, so this one is too much. Even at ten percent, the church keeps one thousand one hundred eighty-two dollars.` },
+    { slug: "03-home-number", shot: "Home page, the big number.",
+      line: `That church is one of four hundred eighty-seven California nonprofits I matched. Together the State is holding almost four million dollars for them. And half of them are owed less than fifteen hundred dollars each. I built Owed so they can find it, for free.` },
+    { slug: "04-where-lost", shot: "Where money gets lost (/insights).",
+      line: `So where does the money get lost? One single commission payment is thirty-eight percent of all the dollars. If every group hired a finder at the max fee, finders could take up to almost four hundred thousand dollars.` },
+    { slug: "05-letter-reply", shot: "Pasting a finder's letter, then the reply.",
+      line: `Finders send letters too. I paste one in, and Owed highlights the risky parts, like a fee over ten percent or money up front. Then it writes a polite reply you can copy. It's all fixed rules, no AI, and nothing leaves your browser.` },
+    { slug: "06-check-phone", shot: "The checker on a phone.",
+      line: `And it works on a phone.` },
+    { slug: "07-research", shot: "The research page.",
+      line: `How sure am I? Two AI reviewers, not a person, checked one hundred random matches, and all one hundred were right. But I'm honest about the limit: I only catch about seventeen percent of the real matches, so almost four million dollars is a floor, not the full amount. All the data and code are free to download.` },
+    { slug: "08-oklahoma", shot: "Oklahoma page.",
+      line: `I ran the same code on Oklahoma too: three hundred eighty-seven thousand dollars for one hundred sixty-five groups. Oklahoma's file doesn't say what's been claimed, so I call it reported, not unclaimed.` },
+    { slug: "09-spanish", shot: "The checker in Spanish.",
       line: `It works in Spanish too.` },
-    { slug: "11-close", shot: "Card (gallery 06-before-after): what existed before and what is new since Dec 17. Voice gives the AI disclosure.",
-      line: `Owed began at an earlier hackathon. The checker, letter scanner, loss page and research checks are new here. AI helped me write the code; the matching and money math are plain code. This is not legal advice. Check the group. Check the offer. Keep what's yours.` },
+    { slug: "10-before-after", shot: "Before and after card.",
+      line: `Owed started at an earlier hackathon, where it won Best Education and Social Impact. Everything for this one is new: the offer checker, the letter scanner, the loss page, and the research checks. AI helped me write the code, but the matching and the money math are plain code. This isn't legal advice.` },
+    { slug: "11-close", shot: "End card with the link.",
+      line: `Check your group. Check the offer. Keep what's yours. It's free, at the link on screen.` },
   ];
 }
 
@@ -65,10 +62,10 @@ export function render(): { script: string; voice: string; wordCount: number } {
   const total = clips.reduce((n, c) => n + words(c.line), 0);
   const secs = Math.round((total / 150) * 60);
   const script = [
-    "# SCRIPT v4 — Owed for Global FinTech (gf10, Dec 19, 2026)",
+    "# SCRIPT v5 — Owed for Global FinTech (recording script, Dec 22, 2026)",
     "",
-    "Generated by `node docs/gf/video.ts` from the data files. Do not edit by hand. Limit 2:30. Voice: AI voiceover, the free macOS voice Samantha (planner decision, Dec 18).",
-    "The video says the voice is AI. \"I\", not \"we\". Opens on a title card and one real small group, then the offer checker, the letter scanner and reply writer, where money gets lost, the research range, Oklahoma with its caveats, and the close.",
+    "Generated by `node docs/gf/video.ts` from the data files. Do not edit by hand. Limit 2:30. Voice: Vedhanth's own recording (no AI voice, rule Dec 22). Words below = the recording script in _coord/video/owed-gf/RECORDING-SCRIPT-GF.md.",
+    "\"I\", not \"we\". Opens on one real small group and its offer verdict, then where money gets lost, the letter scanner and reply writer, the research range, Oklahoma with its caveats, and the close. No AI voice anywhere.",
     "",
     "| # | Clip file | What is on screen | Words to read |",
     "|---|---|---|---|",

@@ -32,7 +32,7 @@ What really shipped, from `git log gf --since="2026-12-17 17:30 -0800" --no-merg
 - **A new accuracy check**: 100 newly matched pairs, labeled by two AI reviewers (not a person).
 - **Tests** for all of the above, including Playwright and axe checks on the new pages.
 - **Story files**: this disclosure, the Devpost text filled from the data files by `docs/gf/fill.ts`, the 2:30 video script, the gallery, two rounds of mock judges.
-- Not built: a second state. Only California.
+- Added after that first list (dates from `git log --diff-filter=A`, gf10 job 190, Dec 23): the claim packet (`/check/packet`, Dec 17), Oklahoma (`/ok`, data Dec 17, page Dec 18; shown apart and never added to the California number), the research page (`/research`, Dec 18), the money check-up (`/checkup`, Dec 19), the Chrome extension (`extension/`, Dec 20), and the letter scanner and reply writer on `/check` (`lib/check/letter.ts`, `lib/check/reply.ts`, Dec 18).
 
 Every commit (newest first):
 
@@ -72,7 +72,7 @@ Not new, so I will not call it new: the matcher, the privacy rules, search, grou
 - **Blind Claude reviewers** (AI, not a person) labeled name pairs in the accuracy checks. I say "AI reviewers" everywhere. I have not had a person re-score the test.
 - **Claude subagents played mock judges** to find weak spots in my plan and pages. They are not real judges and their scores are not results.
 - **No AI in the matcher or the money math.** Plain code matches names and adds up dollars. The site makes no AI call and costs $0 to run.
-- If an AI voiceover is used in the video, the video says so.
+- The video voiceover is my own recording (no AI voice, rule Dec 22). I recorded the voiceover myself.
 
 ## Third-party resources
 - **Public data:** State Controller unclaimed-property file (Dec 2 and Dec 16, 2026) and the IRS Exempt Organizations Business Master File (Nov 10, 2026, and a newer one if refreshed). Both are public files. Sources with dates: docs/SOURCES.md.
