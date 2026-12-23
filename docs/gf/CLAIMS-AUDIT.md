@@ -64,7 +64,7 @@ have one row per finding, not one per cell. Older checks, the plan docs and the 
 | First test: 11 of 13 right (57.8% to 95.7%), a real bug found and fixed | `/research` `/method` `/es/research` `/es/method` · DL 84 · RM 73 | `bench/results.json` `previous.confirmedRight`; `bench/results.json` `previous.context.rangeLow`; `docs/DATA-NOTES.md:92` | PASS |
 | 0 wrong in 287 decided pairs (147 + 100 + 40) | FP 127 · GC 27 · RM 72 | `docs/VALIDATION.md:7` | PASS |
 | Finds only about 17% of the real matches (3.5% to 23.5%) | `/` `/es` `/research` `/method` `/es/research` `/es/method` · DP 35 · DL 35,56,109 · FP 49,127 · GC 27 · V 7 · RM 75 | `docs/VALIDATION.md:100`; `analysis/recall-v2/results.json` `original.recallConfirmed.high` | PASS. True for the first check; the newer figure is the next row. Card 12 now shows both; the video has only this one |
-| Second recall check: 20.2% (13.0% to 25.4%), 1,873 pairs | `/research` `/es/research` · DP 35 · DL 35 · FP 49 · GC 27 · RM 76 | `analysis/recall-v2/results.json` `countedSampled`; `analysis/recall-v2/REPORT.md:20` | FIXED. Was missing from the README; added |
+| Second recall check: 20.2% (13.0% to 25.4%), 1,873 pairs | `/research` `/es/research` · DP 35 · DL 35 · FP 49,127 · GC 27 · RM 76 | `analysis/recall-v2/results.json` `countedSampled`; `analysis/recall-v2/REPORT.md:20` | FIXED. Was missing from the README; added |
 | 491 pairs drawn for the first recall check, 100 random IRS groups | DL 109 | `docs/VALIDATION.md:52` | PASS |
 | The headline is a floor | `/` `/es` `/research` `/method` `/es/research` `/es/method` · DP 35,72 · DL 35,56 · FP 49,86,127 · GC 27 · V 7 · RM 75,77,133 | `docs/VALIDATION.md:10` | PASS in plain words: matches are missed, so the total is probably low. The study counted matches, not missed dollars; no text gives a dollar guess |
 | Plain name search finds 375 of 487; Owed finds 112 more ($418,599) | `/research` `/es/research` · FP 124 · GC 24 | `analysis/baseline/results.json` `part1.foundGroups`; `analysis/baseline/results.json` `part1.missedGroupsDollars` | PASS |
@@ -167,8 +167,9 @@ have one row per finding, not one per cell. Older checks, the plan docs and the 
 - README: second recall check added. Credits: Upstash is used and the repo is public.
 
 ## Cards (fixed and redrawn Dec 23, branch `cards-refresh`)
-1. **Card 3** now says 1,327 tests, from a full run on Dec 23. To refresh: change `docs/gf/run-facts.json`,
-   run `node scripts/gallery-cards/render.ts`, then change "passed on Dec 23" in `DEVPOST-LONG.template.md`.
+1. **Card 3** now says 1,327 tests, from a full run on Dec 23. To refresh: change `docs/gf/run-facts.json`
+   and "passed on Dec 23" in `DEVPOST-LONG.template.md`, then run `node docs/gf/fill.ts`, `node scripts/gallery-cards/render.ts`
+   and `node scripts/gf/final-pack.mjs --check-links`.
 2. **Card 5** now says "no extra permissions; it runs on four sites only".
 3. **Card 12** keeps about 17% as the big number and adds 20.2% (13.0% to 25.4%) on a larger check.
 
