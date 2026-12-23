@@ -4,7 +4,7 @@ Made by `node scripts/gf/final-pack.mjs --check-links` from docs/gf/DEVPOST.md (
 
 ## Before you paste: what only Vedhanth can do
 1. **Your "why" line** is filled in, from your BUILD 4 ALL text. Read it once and check it sounds like you.
-2. **Video.** Upload the final cut to YouTube and paste its link where it says [YOUTUBE LINK FROM VEDHANTH] (field 7 and the Try-it links). Newest cut in the worktree: _video/gf/owed-gf-v5.mp4 (your own voice).
+2. **Video.** Already on YouTube (unlisted, 2:17, your own voice). Just paste https://youtu.be/pB50a5Devnc into field 7; the Try-it links have it too.
 3. **Production must match the pack (planner, before you paste).** owed-ashen.vercel.app still runs an older build than the gf branch (what differs: docs/gf/CLAIMS-AUDIT.md, "Production"). The About text and video show the newer site, so the merge + deploy has to land first. Then re-run `node scripts/gf/final-pack.mjs --check-links`.
 4. **Optional prize: Most Secure Build (ArgosX).** Decided only by the ArgosX leaderboard. It needs a team account (yours, a parent's OK under 18) and a Pro scan started before Dec 26, 11:45 PM PT (scans take 60–90 min). Skip it if you don't want an account.
 
@@ -100,11 +100,11 @@ Proof each one is really used: Next.js (package.json next 16.5) · React (packag
 ## 6. "Try it out" links
 - Live site: https://owed-ashen.vercel.app
 - Code repo: https://github.com/Vedu-2011/owed (public)
-- Video (2:30 or less): [YOUTUBE LINK FROM VEDHANTH]
+- Video (2:30 or less): https://youtu.be/pB50a5Devnc
 
 ## 7. Video demo link
 ```
-[YOUTUBE LINK FROM VEDHANTH]
+https://youtu.be/pB50a5Devnc
 ```
 
 ## 8. Image gallery (13 files, upload in this order; paste each caption under its image)
@@ -166,6 +166,7 @@ Claude Code (Anthropic) wrote the app code for this event from my plans. Codex (
 | 200 | https://github.com/Vedu-2011/owed/blob/gf/docs/gf/DISCLOSURE.md |
 | 200 | https://owed-ashen.vercel.app |
 | 200 | https://github.com/Vedu-2011/owed |
+| 200 | https://youtu.be/pB50a5Devnc |
 | 200 in a browser (Cloudflare blocks scripts) | https://global-fintech-2026.devpost.com/ |
 
 ## 12. Read top to bottom as a judge
@@ -186,7 +187,6 @@ gf10 job 190, Dec 23, 2026. I read the pack top to bottom as a judge would, with
 
 **Still open (only Vedhanth or the planner can do these)**
 - The "why" line is written now (gfm1 job 040), from the BUILD 4 ALL Inspiration text. Vedhanth can swap in his own words in docs/gf/DEVPOST-TOP.template.md.
-- The video link slot.
 - (Also "Before you paste" #3.) Production (owed-ashen.vercel.app) still runs an older build than the `gf` branch, with some older wording (listed in docs/gf/CLAIMS-AUDIT.md, "Production"; re-read Dec 23 by gf10 job 050). Judges will click the live site, so the planned merge + deploy should land before submitting. This job does not deploy.
 - Pictures and doc links point to the `gf` branch on GitHub. Keep that branch until judging ends (Dec 30), or re-run this script with BRANCH = "main" after the merge.
 - Gate fixes (gfm1 job 600, Dec 23): the AI help sentence is the same in DISCLOSURE.md, the About text and the AI box (docs/gf/fill.ts copies it); "Try it" has the Chrome extension; the bigger recall check leads; the Oklahoma row says one hospital holds 70% of the money.

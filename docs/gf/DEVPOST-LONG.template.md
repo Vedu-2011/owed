@@ -101,7 +101,7 @@ Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Zod, GSAP, Lenis, three.js,
 ## Try-it links
 - Live site: https://owed-ashen.vercel.app
 - Code repo: https://github.com/Vedu-2011/owed (public)
-- Video (2:30 or less): [VIDEO URL: Vedhanth adds it after upload] (I recorded the voiceover myself)
+- Video (2:30 or less): https://youtu.be/pB50a5Devnc (I recorded the voiceover myself)
 
 ## Prize picks
 Best Practical Impact and Best Innovation. (Prizes are 1st, 2nd, 3rd, Best Innovation, Best Practical Impact.)

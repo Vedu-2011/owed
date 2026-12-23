@@ -36,9 +36,12 @@ describe("the pack", async () => {
     const pkg = readFileSync("package.json", "utf8");
     for (const [tag, proof] of BUILT_WITH) if (proof.startsWith("package.json")) expect(pkg, tag).toContain(`"${proof.split(" ")[1].replace(";", "")}"`);
   });
-  it("lists 13 gallery files and the video slot", () => {
+  it("lists 13 gallery files and the real video link", () => {
     expect(pack.match(/^\| \d+ \| docs\/gf\/gallery-cards\//gm)).toHaveLength(13);
-    expect(pack).toContain(VIDEO_SLOT);
+    expect(VIDEO_SLOT).toMatch(/^https:\/\/youtu\.be\/[\w-]{11}$/);
+    expect(pack.split("## 7. Video demo link")[1].split("```")[1].trim()).toBe(VIDEO_SLOT);
+    expect(pack.split("## 6. ")[1].split("## 7. ")[0]).toContain(VIDEO_SLOT);
+    expect(pack).not.toMatch(/YOUTUBE LINK|VIDEO URL|video link slot/i);
   });
   it("has no repo-relative picture paths in the About text", () => {
     const about = pack.split("-----\n")[1];

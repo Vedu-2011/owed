@@ -17,7 +17,7 @@ export const REPO = "https://github.com/Vedu-2011/owed";
 export const BRANCH = "gf";
 export const RAW = `https://raw.githubusercontent.com/Vedu-2011/owed/${BRANCH}/`;
 export const BLOB = `${REPO}/blob/${BRANCH}/`;
-export const VIDEO_SLOT = "[YOUTUBE LINK FROM VEDHANTH]";
+export const VIDEO_SLOT = "https://youtu.be/pB50a5Devnc";
 export const TAGLINE_MAX = 60;
 // Devpost pages sit behind Cloudflare, which answers scripts with 403. They were opened in a real (Playwright) browser instead.
 const BROWSER_ONLY = new Set(["https://devpost.com/software/owed-j7934s", "https://global-fintech-2026.devpost.com/"]);
@@ -104,7 +104,8 @@ export async function buildPack({ checkLinks = false } = {}) {
   // Plain-text boxes on the form do not render Markdown, so the bold markers are dropped there.
   const disclosure = section(about, "Disclosure").replace(/\n\nFull version:[\s\S]*$/, "").replace(/\*\*/g, "").trim();
   const aiBox = section(paste, "Field: AI disclosure").trim();
-  const tryLinks = section(dp, "Try-it links").replace(/\[VIDEO URL[^\]]*\]/, VIDEO_SLOT);
+  const tryLinks = section(dp, "Try-it links");
+  if (!tryLinks.includes(VIDEO_SLOT)) throw new Error(`The Try-it links in DEVPOST.md do not have the video link ${VIDEO_SLOT}`);
   const prizes = section(dp, "Prize picks");
   const cards = gallery(read("docs/gf/GALLERY-CARDS.md"));
   const missing = cards.filter((c) => !existsSync(path.join(ROOT, c.file))).map((c) => c.file);
@@ -131,7 +132,7 @@ export async function buildPack({ checkLinks = false } = {}) {
     placeholders.length
       ? `1. **Your "why" line.** The About text still has ${placeholders.map((p) => `\`${p}\``).join(", ")}. Write 1–2 true sentences (a real person + a number), or delete that line. Never paste the brackets.`
       : `1. **Your "why" line** is filled in, from your BUILD 4 ALL text. Read it once and check it sounds like you.`,
-    `2. **Video.** Upload the final cut to YouTube and paste its link where it says ${VIDEO_SLOT} (field 7 and the Try-it links). Newest cut in the worktree: _video/gf/owed-gf-v5.mp4 (your own voice).`,
+    `2. **Video.** Already on YouTube (unlisted, 2:17, your own voice). Just paste ${VIDEO_SLOT} into field 7; the Try-it links have it too.`,
     `3. **Production must match the pack (planner, before you paste).** owed-ashen.vercel.app still runs an older build than the gf branch (what differs: docs/gf/CLAIMS-AUDIT.md, "Production"). The About text and video show the newer site, so the merge + deploy has to land first. Then re-run \`node scripts/gf/final-pack.mjs --check-links\`.`,
     `4. **Optional prize: Most Secure Build (ArgosX).** Decided only by the ArgosX leaderboard. It needs a team account (yours, a parent's OK under 18) and a Pro scan started before Dec 26, 11:45 PM PT (scans take 60–90 min). Skip it if you don't want an account.`,
     ``,
