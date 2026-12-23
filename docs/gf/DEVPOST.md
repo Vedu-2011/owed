@@ -32,10 +32,10 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 |---|---|
 | Confirmed money the State holds | **$3,977,248.02** for **487** groups (State file Dec 16, 2026). $753,010.61 of it already has a claim started |
 | Accuracy | **100 of 100 right, 0 wrong** (two AI reviewers, not a person) |
-| Floor | Confirmed holds only about 17% of the real matches I can find (95% range 3.5% to 23.5%), so $3,977,248.02 is a floor. A larger check on Dec 23 (1,873 pairs, two blind AI reviewers) found 20.2% (95% range 13.0% to 25.4%). |
+| Floor | Confirmed holds only about 17% of the real matches I can find (95% range 3.5% to 23.5%), so $3,977,248.02 is a floor. A larger Dec 23 check (1,873 pairs, two blind AI reviewers) found 20.2% (95% range 13.0% to 25.4%). |
 | Second state, Oklahoma | $387,614.27 for 165 groups; 99 of 100 checked pairs right, 0 wrong. "Reported", not "unclaimed" (its file has no claim status) |
 
-**Before this competition:** I built Owed Dec 5–12, 2026 for BUILD 4 ALL: it matches the State's unclaimed-property file to the IRS nonprofit list, with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** an "Is this offer fair?" checker for finder fees, a letter scanner and reply writer, a claim packet, a money check-up, a Chrome extension, a page on where nonprofit money gets lost, fresh data, a new accuracy check, a research page, Oklahoma, Spanish pages. **AI:** Claude Code wrote the code; no AI in the money math.
+**Before this competition:** I built Owed Dec 5–12, 2026 for BUILD 4 ALL: it matches the State's unclaimed-property file to the IRS nonprofit list, with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** an "Is this offer fair?" checker for finder fees, a letter scanner and reply writer, a claim packet, a money check-up, a Chrome extension, a page on where nonprofit money gets lost, fresh data, a new accuracy check, a research page, Oklahoma, more Spanish pages. **AI:** Claude Code and Codex wrote the code; no AI in the money math.
 
 **Judge's map:** **Creativity:** `/check`, `/research`. **Execution:** `/method`, the live site. **Practical Impact:** `/check/packet`. **Presentation:** the video, Spanish pages.
 
@@ -45,7 +45,7 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 
 ![The checker's verdict on a real group](docs/gf/writeup/02-check-verdict.png)
 
-`/check` (also in Spanish) takes the amount and the fee, and asks about money up front, a bank login or a Social Security number. It checks California's 10 percent cap (Code of Civil Procedure §1582) and says "Stop", "Be careful" or "Nothing you told me breaks the rules". On $1,314.20 a finder may charge at most $131.42; the group keeps at least $1,182.78. Plain rules, no AI, nothing stored. Never pay anyone to claim.
+`/check` (also in Spanish) takes the amount and the fee, and asks about money up front, a bank login or a Social Security number. It checks California's 10 percent cap (Code of Civil Procedure §1582) and says "Stop", "Be careful" or "Nothing you told me breaks the rules". On $1,314.20 a finder may charge at most $131.42; the group keeps at least $1,182.78. Plain rules, no AI. Never pay anyone to claim.
 
 ![Where nonprofit money gets lost (/insights)](docs/gf/writeup/04-insights.png)
 
@@ -58,22 +58,22 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 ![A match with its proof](docs/gf/writeup/05-proof.png)
 
 ## Practical Impact & Relevance
-**Half of the groups are owed less than $1,450.** 52% of nonprofits hold about three months of cash or less (Nonprofit Finance Fund, 2025).
+**Half of the groups are owed $1,450 or less.** 52% of nonprofits surveyed hold about three months of cash or less (Nonprofit Finance Fund, 2025).
 
 ![A printable claim packet](docs/gf/writeup/03-claim-packet.png)
 
 ## Presentation & Clarity
-A short video, plain words and Spanish pages.
+Short video, plain words, Spanish pages.
 
 ## What experts told me, and what I changed
 John V. Orth (UNC Law, emeritus) said I may quote him: the state "should handle their unclaimed property the same way it handles unclaimed property belonging to anyone." He did not review Owed, so nothing here is an endorsement. I added a /method law note.
 
 ## The plain limit
-**The big number is a floor, and a match can be wrong.** "Up to $397,724.80 in fees" is a ceiling (every group pays a finder 10%), not money anyone saved. Owed is not the first to try this match (a public GitHub project, Nov 16, 2026). **For learning and checking only. Not financial or legal advice.** Only California (Oklahoma is a separate page). Spanish pages not read by a native speaker.
+**The big number is a floor, and a match can be wrong.** "Up to $397,724.80 in fees" is a ceiling (every group pays a finder 10%), not money anyone saved. Owed is not the first to try this match (a public GitHub project, Nov 16, 2026). **For learning and checking only. Not financial or legal advice.** California only (Oklahoma is separate). Spanish pages not read by a native speaker.
 
 ## Disclosure
 **Pre-existing work:** Owed from BUILD 4 ALL (Dec 5–12, 2026): https://devpost.com/software/owed-j7934s. **New for this event:** everything in "Built for this competition" above, from the git history after Dec 17, 5:30 PM PT (docs/gf/DISCLOSURE.md).
-**AI help:** Claude Code (Anthropic) wrote the code from my plans; blind Claude reviewers (not a person) labeled pairs; I recorded the voiceover myself. The site makes no AI call. **I made myself:** the idea, the rules, the safety wording.
+**AI help:** Claude Code (Anthropic) and Codex (OpenAI) wrote the code from my plans; blind Claude reviewers (not a person) labeled pairs; I recorded the voiceover myself. The site makes no AI call. **I made myself:** the idea, the rules, the safety wording.
 **Third party:** public State and IRS files; the tools in "Built with" plus Base UI, MiniSearch, React Three Fiber and drei.
 
 -----
@@ -90,4 +90,4 @@ Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Zod, GSAP, Lenis, three.js,
 Best Practical Impact and Best Innovation.
 
 ## TODO (not pasted)
-TODO(baseline): analysis/baseline/results.json does not exist on gf yet (gf6 job 170). When it lands, add the baseline comparison to the Results table and, only if strong and true, to the tagline (60 characters or less). Re-run `node docs/gf/fill.ts`.
+TODO(baseline): analysis/baseline/results.json is on gf now (gf6 job 170). Planner's choice: add the baseline comparison to the Results table and, only if strong and true, to the tagline (60 characters or less). Re-run `node docs/gf/fill.ts`.

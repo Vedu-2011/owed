@@ -100,6 +100,8 @@ export interface CountyFacts {
   counties: CountyTotal[];
   /** Groups whose IRS record has no county: they are in the headline but not on the map. */
   noCounty: { dollars: number; orgCount: number };
+  /** Groups inside the county counts whose Confirmed records have no dollar amount (they are not in the headline count). */
+  noAmount: number;
 }
 
 /**
@@ -109,7 +111,7 @@ export interface CountyFacts {
  */
 export function countyTotals(results: readonly OrgResult[]): CountyFacts {
   const byName = new Map<string, { cents: number; orgCount: number }>();
-  let noCents = 0, noOrgs = 0;
+  let noCents = 0, noOrgs = 0, noAmount = 0;
   for (const r of results) {
     const c = toCents(tierTotal(r, "confirmed"));
     const county = r.org.county?.trim();
@@ -118,13 +120,14 @@ export function countyTotals(results: readonly OrgResult[]): CountyFacts {
       continue;
     }
     if (!r.matches.some((m) => m.tier === "confirmed")) continue;
+    if (c === 0) noAmount += 1;
     const hit = byName.get(county) ?? { cents: 0, orgCount: 0 };
     byName.set(county, { cents: hit.cents + c, orgCount: hit.orgCount + 1 });
   }
   const counties = [...byName.entries()]
     .map(([name, v]) => ({ slug: placeSlug(name), name, dollars: v.cents / 100, orgCount: v.orgCount }))
     .sort((a, b) => toCents(b.dollars) - toCents(a.dollars) || a.name.localeCompare(b.name));
-  return { counties, noCounty: { dollars: noCents / 100, orgCount: noOrgs } };
+  return { counties, noCounty: { dollars: noCents / 100, orgCount: noOrgs }, noAmount };
 }
 
 /** "AC01: CHECKING ACCOUNTS" → "Checking accounts". The State's code stays on the group page for anyone who needs it. */

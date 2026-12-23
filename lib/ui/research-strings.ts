@@ -220,7 +220,7 @@ export const RESEARCH_EN: ResearchStrings = {
   cite: (fileDate) => `Mellamputi, V. (2026). Owed: California unclaimed property matched to nonprofits (State file of ${fileDate}) [Data set and code]. ${REPO_URL}`,
   safetyLine: UI_EN.safetyLine,
   learningLine: "For learning and checking only. Not financial or legal advice.",
-  disclosure: "Built by a high-school student. Claude Code (an AI tool) wrote the code from my plans; I chose the questions, the rules and the limits.",
+  disclosure: "Built by a high-school student. Claude Code and Codex (AI tools) wrote the code from my plans; I chose the questions, the rules and the limits.",
 };
 
 export const RESEARCH_ES: ResearchStrings = {
@@ -342,5 +342,5 @@ export const RESEARCH_ES: ResearchStrings = {
   citeTitle: "Cómo citar",
   safetyLine: UI_ES.safetyLine,
   learningLine: "Solo para aprender y revisar. No es consejo financiero ni legal.",
-  disclosure: "Hecho por un estudiante de secundaria. Claude Code (una herramienta de IA) escribió el código según mis planes; yo elegí las preguntas, las reglas y los límites.",
+  disclosure: "Hecho por un estudiante de secundaria. Claude Code y Codex (herramientas de IA) escribieron el código según mis planes; yo elegí las preguntas, las reglas y los límites.",
 };

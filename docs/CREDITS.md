@@ -31,8 +31,8 @@ the made-up sample data. The AI coding tools listed under "AI tools" wrote code 
 | Tool | Use |
 |---|---|
 | Vercel | Hosts the site |
-| Upstash Redis (through Vercel Marketplace) | Will store "not us" clicks and daily limits (connected Dec 5, not used yet) |
-| GitHub | Code hosting (private repo during the event) |
+| Upstash Redis (through Vercel Marketplace) | Stores "this is not us" reports and their daily limits (`app/api/not-us/route.ts`, `lib/notus/`) |
+| GitHub | Code hosting (public repo) |
 | create-next-app | Made the first app files |
 
 ## Data

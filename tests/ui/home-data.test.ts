@@ -103,6 +103,7 @@ describe("county totals", () => {
     const G = org("Gorse Garden Club", "other", "Moss County", [{ amount: 7, tier: "likely" }]);
     const c = countyTotals([D, F, G]);
     expect(c.counties).toEqual([{ slug: "moss-county", name: "Moss County", dollars: 20, orgCount: 2 }]);
+    expect(c.noAmount).toBe(1); // F: counted in its county, but not in the headline group count
   });
   it("map counties + no-county = headline", () => {
     const c = countyTotals(ALL);
@@ -163,6 +164,9 @@ describe("active data set (sample or live)", () => {
       expect({ slug: p.slug, cents: Math.round((h?.dollars ?? 0) * 100), groups: h?.orgCount ?? 0 })
         .toEqual({ slug: p.slug, cents: Math.round(p.confirmedDollars * 100), groups: p.confirmedOrgCount });
     }
+    // County counts + no-county groups = the headline count + the groups with no dollar amount (what the home note says).
+    const c = countyTotals(all);
+    expect(c.counties.reduce((s, x) => s + x.orgCount, 0) + c.noCounty.orgCount).toBe(homeFacts(all).headline.orgCount + c.noAmount);
   });
   it("stats file is readable and has whole numbers", () => {
     const s = readStats();

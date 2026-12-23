@@ -79,6 +79,7 @@ export interface HomeStrings {
   mapNone: string;
   topCounties: string;
   noCounty: (groups: string, dollars: string) => string;
+  noAmount: (groups: string) => string;
   allPlaces: string;
   kindTitle: string;
   kindSub: string;
@@ -184,6 +185,7 @@ export const HOME_EN: HomeStrings = {
   mapNone: "No confirmed money found here yet.",
   topCounties: "Top counties",
   noCounty: (g, d) => `${g} (${d}) have no county in the IRS file, so they are not on the map. They are still in the total.`,
+  noAmount: (g) => `The county counts include ${g} with a Confirmed record but no dollar amount in the State's file.`,
   allPlaces: "See every county and town",
   kindTitle: "What kind of groups",
   kindSub: "Confirmed cash by the kind of group, from the IRS type code.",
@@ -290,6 +292,7 @@ export const HOME_ES: HomeStrings = {
   mapNone: "Aún no hay dinero confirmado aquí.",
   topCounties: "Condados principales",
   noCounty: (g, d) => `${g} (${d}) no tienen condado en el archivo del IRS, así que no están en el mapa. Sí están en el total.`,
+  noAmount: (g) => `Los números por condado incluyen ${g} con un registro Confirmado pero sin cantidad de dinero en el archivo del Estado.`,
   allPlaces: "Ver todos los condados y ciudades",
   kindTitle: "Qué tipo de grupos",
   kindSub: "Efectivo confirmado según el tipo de grupo, del código del IRS.",

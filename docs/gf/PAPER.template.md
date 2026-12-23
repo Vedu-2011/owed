@@ -95,7 +95,7 @@ Public data, deterministic code, and the same run twice gives the same rows. The
 
 ## 10. Disclosure
 
-Owed was built Dec 5–12, 2026 for BUILD 4 ALL and improved for the Global FinTech Innovation Challenge. Claude Code (Anthropic) wrote the code from my plans and helped draft this paper; I chose the questions, the rules and the limits. Two AI reviewers labeled the accuracy checks.
+Owed was built Dec 5–12, 2026 for BUILD 4 ALL and improved for the Global FinTech Innovation Challenge. Claude Code (Anthropic) and Codex (OpenAI) wrote the code from my plans; Claude helped draft this paper; I chose the questions, the rules and the limits. Two AI reviewers labeled the accuracy checks.
 
 ## References
 

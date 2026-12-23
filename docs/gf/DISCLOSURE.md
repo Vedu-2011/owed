@@ -67,7 +67,7 @@ Every commit (newest first):
 Not new, so I will not call it new: the matcher, the privacy rules, search, group pages, the claim steps, the map, and the first Spanish pages.
 
 ## AI help (disclosed)
-- **Claude Code (Anthropic) wrote the code**, from my plans and rules. Earlier, in BUILD 4 ALL, Codex (OpenAI) also wrote code. For this event I used Claude Code only.
+- **Claude Code (Anthropic) wrote the app code for this event**, from my plans and rules. **Codex (OpenAI)** wrote some of the Chrome extension's tests (tests/extension/) and reviewed code and claims. Earlier, in BUILD 4 ALL, Codex also wrote part of the matcher and data code.
 - **Claude chat helped me plan** and write drafts. I decided what to build, what to hold back, and the words on the site.
 - **Blind Claude reviewers** (AI, not a person) labeled name pairs in the accuracy checks. I say "AI reviewers" everywhere. I have not had a person re-score the test.
 - **Claude subagents played mock judges** to find weak spots in my plan and pages. They are not real judges and their scores are not results.

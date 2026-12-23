@@ -94,7 +94,7 @@ export const METHOD_ES: MethodStrings = {
   notItems: [
     "Personas. Owed solo mira grupos. Un nombre que parece de una persona se deja fuera, y una prueba lo revisa.",
     "Distritos escolares y otras agencias de gobierno. El Estado se ocupa de ellos por su cuenta.",
-    "Otros estados. Solo California.",
+    "Otros estados. El número grande es solo de California. Oklahoma tiene su propia página y nunca se suma.",
     "Cantidades menores. Solo se usa el archivo del Estado de “$500 en adelante”.",
     "El segundo número de dinero del archivo del Estado, el “saldo en efectivo actual” (current cash balance). No encontré un significado oficial del Estado para él, así que no se muestra ni se suma. Owed muestra la cantidad que el Estado dice que se reportó.",
     "Propiedades que ya tienen un reclamo pagado. Owed no las cuenta en ningún total.",

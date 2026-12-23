@@ -76,7 +76,7 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
   const namedKindList = namedKinds(results);
   const kindWords = namedKindList.map((k) => h.kindNouns[k]);
   const otherKinds = otherKindCount(results, namedKindList);
-  const { counties, noCounty } = countyTotals(results);
+  const { counties, noCounty, noAmount } = countyTotals(results);
   const places = readPlaces().places;
   const countyHrefs = new Set(places.filter((p) => p.kind === "county").map((p) => p.slug));
   const placeSlugs = places.map((p) => p.slug);
@@ -250,6 +250,7 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
           {noCounty.orgCount > 0 ? (
             <p className="max-w-3xl text-base text-quiet" data-testid="no-county">{h.noCounty(h.kindGroups(noCounty.orgCount), formatDollars(noCounty.dollars))}</p>
           ) : null}
+          {noAmount > 0 ? <p className="max-w-3xl text-base text-quiet" data-testid="no-amount">{h.noAmount(h.kindGroups(noAmount))}</p> : null}
           <a href={h.placesHref} className={`inline-flex min-h-12 items-center text-lg ${LINK}`}>{h.allPlaces}</a>
         </div>
       </section>

@@ -166,7 +166,7 @@ export const METHOD_EN: MethodStrings = {
   notItems: [
     "People. Owed only looks at groups. A name that looks like a person is left out, and a test checks this.",
     "School districts and other government agencies. The State handles those itself.",
-    "Other states. This is California only.",
+    "Other states. The big number is California only. Oklahoma has its own page and is never added in.",
     "Smaller amounts. Only the State's “$500 and up” file is used.",
     "The State file's second money number, “current cash balance.” I could not find an official State meaning for it, so it is not shown or added. Owed shows the amount the State says was reported.",
     "Properties that already have a paid claim. Owed does not count them in any total.",

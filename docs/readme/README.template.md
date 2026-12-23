@@ -26,7 +26,7 @@ From `public-data/live/` (State file dated {{fileDate}}, IRS file dated {{irsDat
 | Part with no claim yet | {{claim.open}} |
 | Groups owed it | **{{totals.confirmed.orgsWithCash}}** |
 | State properties behind it | {{totals.confirmed.properties}} |
-| Half of those groups are owed less than | {{halfBelow}} |
+| Half of those groups are owed this much or less | {{halfBelow}} |
 | State rows read | {{stateRows}} |
 | IRS organizations checked | {{irsOrgs}} |
 | Name pairs scored (blocked, not all pairs) | {{pairs}} |
@@ -72,7 +72,8 @@ Labels come from two blind Claude reviewers, **not a person**. Samples are small
 - **First test (Dec 10):** found a real bug (a university matched to a student chapter). {{old.right}} of {{old.shown}}
   Confirmed pairs were right then (range {{old.low}}–{{old.high}}). Fixed without touching other rules.
 - **Recall floor:** Confirmed holds only about **{{recall.pct}}** of the real matches I can find (range {{recall.lo}} to
-  {{recall.hi}}). So the headline is a floor, not an estimate of all money owed.
+  {{recall.hi}}). A larger check on Dec 23 ({{recall2.pairs}} pairs) found {{recall2.pct}}
+  (range {{recall2.lo}} to {{recall2.hi}}). So the headline is a floor, not an estimate of all money owed.
 - **Robustness:** the total is not stable to its biggest property. Without the single largest one it drops from
   ${{totals.confirmed.cents}} to {{robust.noTopCash}}; without the 10 largest, to {{robust.noTop10Cash}}.
 
@@ -129,7 +130,7 @@ The "this is not us" button needs Upstash Redis (`KV_REST_API_URL`, `KV_REST_API
 ## Limits
 
 - Strict on purpose: a smaller number I can defend beats a bigger one I can't. The total is a floor (recall above).
-- California only, and only State payments of about $500 and up.
+- The big number is California only (Oklahoma is a separate page, never added in), and only State payments of about $500 and up.
 - Accuracy labels are from AI reviewers on small samples; no person has checked them or the statistics.
 - A match is not a claim. Only the State decides who gets paid.
 - Spanish pages were written with AI help and have not had a native-speaker check.
@@ -141,7 +142,7 @@ Raw State data stays outside the repo. No emails or phone numbers anywhere.
 
 ## AI disclosure
 
-Claude Code (Anthropic) wrote the code from my plans; Claude chat helped me plan; two blind Claude reviewers labeled
+Claude Code (Anthropic) and Codex (OpenAI) wrote the code from my plans; Claude chat helped me plan; two blind Claude reviewers labeled
 name pairs in the accuracy checks (not a person). There is no AI in the matcher, the money math or the offer checker,
 and the site makes no AI calls. Third-party code, data and tools: [docs/CREDITS.md](docs/CREDITS.md).
 

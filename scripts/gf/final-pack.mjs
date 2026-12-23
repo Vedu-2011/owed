@@ -43,7 +43,8 @@ export const BUILT_WITH = [
   ["Vercel", "hosts owed-ashen.vercel.app"],
   ["Upstash Redis", "package.json @upstash/redis; lib/notus/redis.ts"],
   ["Chrome Extensions", "extension/ (load unpacked)"],
-  ["Claude Code", "wrote the code from my plans (disclosed)"],
+  ["Claude Code", "wrote the app code from my plans (disclosed)"],
+  ["Codex", "tests/extension/; docs/gf/CODEX-EXT-REVIEW.md (disclosed)"],
 ];
 
 export function section(md, heading) {
@@ -130,8 +131,8 @@ export async function buildPack({ checkLinks = false } = {}) {
     placeholders.length
       ? `1. **Your "why" line.** The About text still has ${placeholders.map((p) => `\`${p}\``).join(", ")}. Write 1–2 true sentences (a real person + a number), or delete that line. Never paste the brackets.`
       : `1. **Your "why" line** is filled in, from your BUILD 4 ALL text. Read it once and check it sounds like you.`,
-    `2. **Video.** Upload the final cut to YouTube and paste its link where it says ${VIDEO_SLOT} (field 7 and the Try-it links). Newest cut in the worktree: _video/gf/owed-gf-v4.mp4 (your own voice).`,
-    `3. **Production must match the pack (planner, before you paste).** owed-ashen.vercel.app still runs the build from before round 160 (its home page says "we"). The About text and video show the newer site, so the merge + deploy has to land first. Then re-run \`node scripts/gf/final-pack.mjs --check-links\`.`,
+    `2. **Video.** Upload the final cut to YouTube and paste its link where it says ${VIDEO_SLOT} (field 7 and the Try-it links). Newest cut in the worktree: _video/gf/owed-gf-v5.mp4 (your own voice).`,
+    `3. **Production must match the pack (planner, before you paste).** owed-ashen.vercel.app still runs an older build than the gf branch (what differs: docs/gf/CLAIMS-AUDIT.md, "Production"). The About text and video show the newer site, so the merge + deploy has to land first. Then re-run \`node scripts/gf/final-pack.mjs --check-links\`.`,
     `4. **Optional prize: Most Secure Build (ArgosX).** Decided only by the ArgosX leaderboard. It needs a team account (yours, a parent's OK under 18) and a Pro scan started before Dec 26, 11:45 PM PT (scans take 60–90 min). Skip it if you don't want an account.`,
     ``,
     `## 1. Project name`,
