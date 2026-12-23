@@ -30,6 +30,8 @@ Every card keeps its footer at least 12% above the bottom edge (Devpost crops th
 ## Video thumbnail
 
 docs/gf/thumbnail.png (1500×1000, THUMBNAIL-STANDARD) and docs/gf/thumbnail.jpg (upload copy): "$3,977,248: California is holding it for 487 nonprofits. Confirmed matches only. Find yours. (State file of Dec 16, 2026)"
-Picture inside it: the live /check verdict (`ONLY=thumb BASE_URL=https://owed-ashen.vercel.app node scripts/gallery-cards/shots.ts`).
+Picture inside it: the /check verdict (one box, bullets, collapsed "One exception"), shot Dec 23 from a local `OWED_DATA=live` build of gf
+because production is behind gf (`ONLY=thumb BASE_URL=http://localhost:3039 node scripts/gallery-cards/shots.ts`). After the production deploy it can be
+re-shot from https://owed-ashen.vercel.app with the same command; the page is the same code.
 Use it as the Devpost project image and, cropped to 1280×720, the YouTube thumbnail. Top-left corner is left empty for Devpost's WINNER ribbon.
 It matches card 1: same green (#0E5A3A), same huge serif number, same cream text.

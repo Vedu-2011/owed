@@ -23,6 +23,30 @@ describe("gallery cards", () => {
     expect(list[0].html).toContain(v["totals.confirmed.cents"]);
     expect(list[0].html).toContain(v["totals.confirmed.orgsWithCash"]);
   });
+  it("card 01 puts the skew next to the big number, from the org files (MOCK-JUDGES-6 #4)", () => {
+    const { skew } = cardData();
+    const orgs: { totalConfirmed: number }[] = JSON.parse(read("public-data/live/index.json")).orgs.filter((o: { totalConfirmed: number }) => o.totalConfirmed > 0);
+    const cents = orgs.map((o) => Math.round(o.totalConfirmed * 100));
+    const max = Math.max(...cents);
+    const sum = cents.reduce((a, b) => a + b, 0);
+    const whole = (c: number) => "$" + Math.round(c / 100).toLocaleString("en-US");
+    expect(skew).toEqual({ biggest: whole(max), pct: `${Math.round((max / sum) * 100)}%`, rest: whole(sum - max), restGroups: (cents.length - 1).toLocaleString("en-US") });
+    const line = `One group holds ${skew.biggest} (${skew.pct}). Without it: ${skew.rest} for ${skew.restGroups} groups.`;
+    expect(list[0].html).toContain(line);
+    expect(list[0].caption).toContain(line);
+  });
+  it("card 10 calls the biggest share one payment to one group and names the common case (MOCK-JUDGES-6 #3)", () => {
+    const { common } = cardData();
+    expect(list[9].html).toContain("one single commission payment");
+    expect(list[9].html).toContain("to one group");
+    expect(list[9].caption).toContain("One single commission payment");
+    expect(list[9].html).toContain(`${common.label}, ${common.payments} payments`);
+    expect(list[9].html).not.toContain("A few kinds of payment");
+  });
+  it("thumbnail chip names the prize, not a plain \"Winner\" (MOCK-JUDGES-6 #5)", () => {
+    expect(thumb.html).toContain("Best Education &amp; Social Impact, BUILD 4 ALL");
+    expect(thumb.html).not.toContain("Winner, BUILD 4 ALL");
+  });
   it("shows the disclaimer on every card and uses no borders", () => {
     for (const c of list) {
       expect(c.html).toContain("Not financial or legal advice");

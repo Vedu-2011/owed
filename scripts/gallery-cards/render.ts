@@ -113,7 +113,13 @@ li{font-size:28px;line-height:1.35;margin-top:12px}
 .pic.fit{flex:1;align-self:center;height:auto}
 .pic.fit img{height:auto;display:block}
 .tallphone{flex:0 0 440px;margin:0 auto;height:100%;border-radius:48px;background:#1C2420;padding:13px;box-shadow:0 18px 48px rgba(28,36,32,.18)}
-.tallphone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:36px;display:block}
+.tallphone .scr{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden}
+.tallphone img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+/* Cropped app pictures fade out at the bottom, so no sentence looks cut mid-line (MOCK-JUDGES-6 #5). */
+.pic{position:relative}
+.fade{position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(to bottom,rgba(251,248,242,0),#FBF8F2 85%);pointer-events:none}
+.pic.fit .fade{display:none}
+.tallphone .fade{height:90px}
 /* how it works */
 .flow{display:flex;align-items:stretch;gap:18px;margin-top:56px}
 .step{flex:1;border-radius:24px;padding:32px 30px;box-shadow:0 6px 24px rgba(28,36,32,.06)}
@@ -133,8 +139,8 @@ const kick = (n: number, text: string) => `<div class="kick"><span class="num">$
 // "screen" fills the frame (cropped from the top), "fit" shows the whole picture, "phone" puts it in a phone.
 function pictureCard(n: number, k: string, title: string, body: string, img: string, foot: string, frame: "screen" | "fit" | "phone" = "screen") {
   const picture = frame === "phone"
-    ? `<div class="tallphone"><img alt="" src="${shot(img)}"></div>`
-    : `<div class="pic${frame === "fit" ? " fit" : ""}"><img alt="" src="${shot(img)}"></div>`;
+    ? `<div class="tallphone"><div class="scr"><img alt="" src="${shot(img)}"><div class="fade"></div></div></div>`
+    : `<div class="pic${frame === "fit" ? " fit" : ""}"><img alt="" src="${shot(img)}"><div class="fade"></div></div>`;
   return page(`${kick(n, k)}<div class="split"><div class="say"><h1>${title}</h1><p>${body}</p></div>${picture}</div>`, foot);
 }
 
@@ -345,7 +351,9 @@ async function main() {
     "## Video thumbnail",
     "",
     `docs/gf/thumbnail.png (1500×1000, THUMBNAIL-STANDARD) and docs/gf/thumbnail.jpg (upload copy): "${thumb.text}"`,
-    "Picture inside it: the live /check verdict (`ONLY=thumb BASE_URL=https://owed-ashen.vercel.app node scripts/gallery-cards/shots.ts`).",
+    "Picture inside it: the /check verdict (one box, bullets, collapsed \"One exception\"), shot Dec 23 from a local `OWED_DATA=live` build of gf",
+    "because production is behind gf (`ONLY=thumb BASE_URL=http://localhost:3039 node scripts/gallery-cards/shots.ts`). After the production deploy it can be",
+    "re-shot from https://owed-ashen.vercel.app with the same command; the page is the same code.",
     "Use it as the Devpost project image and, cropped to 1280×720, the YouTube thumbnail. Top-left corner is left empty for Devpost's WINNER ribbon.",
     "It matches card 1: same green (#0E5A3A), same huge serif number, same cream text.",
     "",
