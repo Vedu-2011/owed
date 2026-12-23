@@ -41,11 +41,12 @@ function csvFields(line: string): string[] {
 }
 
 /** Sum of a money column, added in cents so it is exact. A property row never spans lines in these files. */
-function csvSumCents(file: string, column: string): number {
+function csvSumCents(file: string, column: string, keep: (row: string[], cols: string[]) => boolean = () => true): number {
   const [head, ...rows] = read(file).trim().split("\n");
-  const col = csvFields(head).indexOf(column);
+  const cols = csvFields(head);
+  const col = cols.indexOf(column);
   if (col < 0) throw new Error(`no column ${column} in ${file}`);
-  return rows.reduce((s, r) => s + Math.round(Number(csvFields(r)[col]) * 100), 0);
+  return rows.map(csvFields).filter((r) => keep(r, cols)).reduce((s, r) => s + Math.round(Number(r[col]) * 100), 0);
 }
 
 /** Amounts that are not from our data: zero, the State's $500 band, the $2,000 / $10,000 law thresholds. */
@@ -64,6 +65,11 @@ function allowed(): Set<string> {
   for (const o of index.orgs) dollarsIn(o.totalConfirmed, set);
   set.add(usd(Math.floor(ins.totals.cash * 10) / 100)); // the 10% finder ceiling
   for (const [f, c] of [["confirmed.csv", "cash_usd"], ["likely.csv", "cash_usd"]]) set.add(usd(csvSumCents(`public-data/live/download/${f}`, c) / 100));
+
+  // Confirmed money with a claim already started, and the rest, from the claim_status column of the public CSV.
+  const started = csvSumCents("public-data/live/download/confirmed.csv", "cash_usd", (row, cols) => row[cols.indexOf("claim_status")] === "pending");
+  set.add(usd(started / 100));
+  set.add(usd((csvSumCents("public-data/live/download/confirmed.csv", "cash_usd") - started) / 100));
 
   // Group-size sums quoted in the paper, from the same per-group totals.
   const amounts: number[] = index.orgs.map((o: { totalConfirmed: number }) => o.totalConfirmed).filter((x: number) => x > 0);

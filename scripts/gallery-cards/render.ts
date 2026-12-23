@@ -153,7 +153,7 @@ export function cards(): Card[] {
   return [
     {
       file: "01-hook.png",
-      caption: `California is holding ${total} for ${groups} nonprofits that never claimed it (Confirmed matches only). Half of them are owed ${v.halfBelow} or less. One group holds ${skew.biggest} (${skew.pct}). Without it: ${skew.rest} for ${skew.restGroups} groups. Owed finds the money, checks finder offers and shows how to claim it for free.`,
+      caption: `California is holding ${total} for ${groups} nonprofits (Confirmed matches only). ${v["claim.started"]} of it already has a claim started, says the State's file. Half of them are owed ${v.halfBelow} or less. One group holds ${skew.biggest} (${skew.pct}). Without it: ${skew.rest} for ${skew.restGroups} groups. Owed finds the money, checks finder offers and shows how to claim it for free.`,
       html: page(`${kick(1, "Owed · money the State is holding for nonprofits")}
 <div class="mega">${esc(wholeDollars)}</div>
 <h1>held for ${esc(groups)} California nonprofits.</h1>

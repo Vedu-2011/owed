@@ -21,7 +21,7 @@ $3.98M the State holds for 487 nonprofits: claim free
 ## 3. Thumbnail (project image)
 Upload docs/gf/thumbnail.jpg (1500×1000; same picture as gallery card 1's number, top-left corner kept empty for Devpost's ribbon).
 
-## 4. About the project (5897 characters; paste everything between the two lines)
+## 4. About the project (5914 characters; paste everything between the two lines)
 Pictures and doc links are full GitHub links on the `gf` branch so they show on Devpost. Check the Devpost preview: every picture should appear.
 -----
 **Aiming for: Best Practical Impact.**
@@ -30,7 +30,7 @@ Pictures and doc links are full GitHub links on the `gf` branch so they show on 
 
 **Owed won Best Education & Social Impact at BUILD 4 ALL (Dec 2026).** 
 
-The treasurer of Somis Christian Community Church in Simi Valley can open Owed, search the group's name and see $1,314.20 that the State holds for it, with the proof. Then check a finder's offer on that money, print the claim kit and file for free on the State's site. Owed does this for **487 nonprofits: $3,977,248.02**. One group holds $1,551,911 (39%); without it, $2,425,337 for 486 groups.
+The treasurer of Somis Christian Community Church in Simi Valley can open Owed, search the group's name and see $1,314.20 that the State holds for it, with the proof. Then check a finder's offer, print the claim kit and file for free on the State's site. Owed does this for **487 nonprofits: $3,977,248.02**. One group holds $1,551,911 (39%); without it, $2,425,337 for 486 groups.
 
 [VEDHANTH: your 1–2 sentence why — a real person + a number]
 
@@ -39,16 +39,16 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 ![Owed home page: the big number and the search box](https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/01-home.png)
 
 ### Try it in 60 seconds
-1. **Check a finder's offer** (25% fee, money up front): https://owed-ashen.vercel.app/check?amount=1314.20&org=770039617&fee=25&upfront=1
+1. **Check a finder's offer** (made-up example: 25% fee, money up front): https://owed-ashen.vercel.app/check?amount=1314.20&org=770039617&fee=25&upfront=1&ex=1
 2. **Print a claim packet** for the same group: https://owed-ashen.vercel.app/check/packet?org=770039617
 3. **See where nonprofit money gets lost:** https://owed-ashen.vercel.app/insights
 
 ### Results
 | What | Result |
 |---|---|
-| Confirmed money the State holds | **$3,977,248.02** for **487** groups (State file Dec 16, 2026) |
+| Confirmed money the State holds | **$3,977,248.02** for **487** groups (State file Dec 16, 2026). $753,010.61 of it already has a claim started |
 | Accuracy | **100 of 100 right, 0 wrong** (two AI reviewers, not a person) |
-| Floor | The list finds only part of the real matches, so $3,977,248.02 is a floor. Confirmed holds only about 17% of the real matches I can find (95% range 3.5% to 23.5%). A larger second check on Dec 23 (1,873 pairs, two blind AI reviewers) found 20.2% (95% range 13.0% to 25.4%). Both say the total is a floor. |
+| Floor | The list finds only part of the real matches, so $3,977,248.02 is a floor. Confirmed holds only about 17% of the real matches I can find (95% range 3.5% to 23.5%). A larger check on Dec 23 (1,873 pairs, two blind AI reviewers) found 20.2% (95% range 13.0% to 25.4%). |
 | Second state, Oklahoma | $387,614.27 for 165 groups; 99 of 100 checked pairs right, 0 wrong. "Reported", not "unclaimed" (its file has no claim status) |
 
 **Before this competition:** I built Owed Dec 5–12, 2026 for BUILD 4 ALL: it matches the State's unclaimed-property file to the IRS nonprofit list, with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** an "Is this offer fair?" checker for finder fees, a letter scanner and reply writer, a claim packet, a money check-up, a Chrome extension, a page on where nonprofit money gets lost, fresh data, a new accuracy check, a research page, Oklahoma, Spanish pages. **AI:** Claude Code wrote the code; no AI in the money math.
@@ -115,7 +115,7 @@ Do not upload docs/gf/gallery/ (old raw screenshots) or docs/gf/writeup/ (those 
 
 | # | File | Caption |
 |---|---|---|
-| 1 | docs/gf/gallery-cards/01-hook.png | California is holding $3,977,248.02 for 487 nonprofits that never claimed it (Confirmed matches only). Half of them are owed $1,450 or less. One group holds $1,551,911 (39%). Without it: $2,425,337 for 486 groups. Owed finds the money, checks finder offers and shows how to claim it for free. |
+| 1 | docs/gf/gallery-cards/01-hook.png | California is holding $3,977,248.02 for 487 nonprofits (Confirmed matches only). $753,010.61 of it already has a claim started, says the State's file. Half of them are owed $1,450 or less. One group holds $1,551,911 (39%). Without it: $2,425,337 for 486 groups. Owed finds the money, checks finder offers and shows how to claim it for free. |
 | 2 | docs/gf/gallery-cards/02-how-it-works.png | How it works. The State's file (3,938,391 rows, 3,397,770 distinct properties, because one property can list several owners) is matched to the IRS list of 205,183 nonprofits. 61,369,488 name pairs are scored by plain code, and only matches with proof are called Confirmed. Then Owed shows the free way to claim. |
 | 3 | docs/gf/gallery-cards/03-before-after.png | Before and after. Owed was built Dec 5–12, 2026 for BUILD 4 ALL ($3,674,775.50 for 469 groups in the State file of Dec 2, 2026, 581 tests). For this competition I added the offer checker, the letter scanner and reply writer, the claim packet, the money check-up, the "where money gets lost" page, the "who is left behind" study, Oklahoma, fresh data ($3,977,248.02 for 487 groups in the State file of Dec 16, 2026) and 1,179 tests. |
 | 4 | docs/gf/gallery-cards/04-offer-checker.png | The offer checker. A finder asks for 25% of $1,314.20. California caps finder fees at 10%, so the most they may take is $131.42. Plain rules with sources, no AI. |
@@ -156,7 +156,7 @@ Claude Code (Anthropic) wrote the code from my plans; Claude chat helped me plan
 | Status | Link |
 |---|---|
 | 200 | https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/01-home.png |
-| 200 | https://owed-ashen.vercel.app/check?amount=1314.20&org=770039617&fee=25&upfront=1 |
+| 200 | https://owed-ashen.vercel.app/check?amount=1314.20&org=770039617&fee=25&upfront=1&ex=1 |
 | 200 | https://owed-ashen.vercel.app/check/packet?org=770039617 |
 | 200 | https://owed-ashen.vercel.app/insights |
 | 200 | https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/02-check-verdict.png |

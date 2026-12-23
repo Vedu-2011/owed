@@ -68,16 +68,16 @@ export function pictures(): Picture[] {
     {
       file: "01-home.png",
       kicker: "The first screen",
-      caption: `California is holding ${total} for ${v["totals.confirmed.orgsWithCash"]} nonprofits that never claimed it (State file of ${v.fileDate}). A treasurer can search for their group or check a finder's offer right away.`,
+      caption: `California is holding ${total} for ${v["totals.confirmed.orgsWithCash"]} nonprofits (State file of ${v.fileDate}). ${v["claim.started"]} of it already has a claim started. A treasurer can search for their group or check a finder's offer right away.`,
       url: "/",
-      cut: { from: "that the State is holding", to: "Search for your group", fromTag: "section", toTag: "a", full: true, pad: 0, padBottom: 0 },
-      mustShow: [wholeDollars(total), v["totals.confirmed.orgsWithCash"], "Check a finder's offer", "Search for your group"],
+      cut: { from: "by the State for", to: "Pick a result to see the proof", fromTag: "section", toTag: "p", full: true, pad: 0, padBottom: 48 },
+      mustShow: [wholeDollars(total), v["totals.confirmed.orgsWithCash"], "Is this offer fair?", "Type your nonprofit's name"],
     },
     {
       file: "02-check-verdict.png",
       kicker: "Is this offer fair?",
       caption: `A finder wants ${feePct}% of ${v["example.cash"]}, paid up front. Owed says Stop: California caps finder fees at 10%, and paying before the claim is approved isn't allowed. Claim it yourself and keep ${v["example.cash"]}. Take the offer and keep ${keep}.`,
-      url: `/check?amount=${(toCents(v["example.cash"]) / 100).toFixed(2)}&org=${EXAMPLE_EIN}&fee=${feePct}&upfront=1`,
+      url: `/check?amount=${(toCents(v["example.cash"]) / 100).toFixed(2)}&org=${EXAMPLE_EIN}&fee=${feePct}&upfront=1&ex=1`,
       cut: { from: "Stop.", to: "With a finder at the 10% limit", fromTag: "h2,h3,p,div", toTag: "li,div,p,span" },
       mustShow: ["Stop.", v["example.cash"], keep, "10%", `${feePct}%`, "before your claim is approved"],
     },
@@ -186,9 +186,9 @@ async function main() {
   const foot = `${DEFAULT_BASE.replace(/^https?:\/\//, "")} · State file ${v.fileDate} · IRS file ${v.irsDate}`;
   const browser = await chromium.launch();
   try {
-    const ctx = await browser.newContext({ viewport: { width: WIDTH, height: 1000 }, deviceScaleFactor: SCALE });
-    const page = await ctx.newPage();
+    const ctx = await browser.newContext({ viewport: { width: WIDTH, height: 1000 }, deviceScaleFactor: SCALE, reducedMotion: "reduce" }); // reduced motion: the big number is settled, not mid-count
     for (const p of list) {
+      const page = await ctx.newPage(); // a fresh tab each time, so one page's 3D scene can't slow the next
       await page.goto(base + p.url, { waitUntil: "networkidle" });
       await page.evaluate(() => document.fonts.ready);
       const box = await findBox(page, p.cut);
@@ -208,6 +208,7 @@ async function main() {
       await comp.setContent(compose(p, shot, w, foot), { waitUntil: "load" });
       await comp.screenshot({ path: path.join(OUT, p.file), fullPage: true });
       await comp.close();
+      await page.close();
       console.log("wrote", p.file, `${w}x${height} cut from ${base}${p.url}`);
     }
   } finally {

@@ -80,12 +80,22 @@ export function buildValues(): Record<string, string> {
   const or = (name: string, d = 1) => `${term(name).oddsRatio.toFixed(d)} (range ${term(name).oddsLo.toFixed(d)} to ${term(name).oddsHi.toFixed(d)})`;
   const okIdx = json("public-data/live/ok/index.json");
   const okBlind = must(notes.match(/(\d+) new random Confirmed pairs[\s\S]*?\*\*(\d+) wrong, (\d+) right/), "Oklahoma blind check in DATA-NOTES.md");
+  // Confirmed money where the State's own file says a claim is already started (claimState "pending").
+  let startedCents = 0, startedCount = 0;
+  for (const f of readdirSync(path.join(ROOT, "public-data/live/orgs")).filter((n) => n.endsWith(".json"))) {
+    const o = json(`public-data/live/orgs/${f}`);
+    const confirmed = new Set(o.matches.filter((m: any) => m.tier === "confirmed").map((m: any) => m.propertyId));
+    for (const p of o.properties) if (confirmed.has(p.id) && p.claimState === "pending") { startedCents += cents(p.amount ?? 0); startedCount += 1; }
+  }
   const old = bench.previous;
   const fresh = bench.fresh.confirmed;
   return {
     "totals.confirmed.cents": usd(index.totals.confirmed.dollars).slice(1),
     "totals.confirmed.orgsWithCash": int(index.totals.confirmed.orgsWithCash),
     "totals.confirmed.properties": int(index.totals.confirmed.properties),
+    "claim.started": usd(startedCents / 100),
+    "claim.startedCount": int(startedCount),
+    "claim.open": usd((cents(index.totals.confirmed.dollars) - startedCents) / 100),
     "tagline.money": `$${(index.totals.confirmed.dollars / 1e6).toFixed(2)}M`,
     "example.ein": EXAMPLE_EIN,
     "example.name": String(example.org.name).toLowerCase().replace(/\b\w/g, (c: string) => c.toUpperCase()),
