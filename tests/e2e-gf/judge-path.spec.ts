@@ -82,10 +82,11 @@ for (const L of LANGS) {
       const verdict = page.getByTestId("verdict");
       await expect(verdict).toBeVisible();
       await expect(verdict).toHaveAttribute("data-verdict", "stop");
-      await expect(verdict).toContainText("10");
-      const verdictArea = await page.locator("main").innerText();
-      expect(verdictArea, `cap ${CAP} on the page`).toContain(CAP);
-      expect(verdictArea, `group keeps ${KEEPS} on the page`).toContain(KEEPS);
+      await expect(verdict).toContainText("10%");
+      await expect(page.getByTestId("org-line"), `cap ${CAP} for this group`).toContainText(CAP);
+      await expect(page.getByTestId("keep-cap"), `group keeps at least ${KEEPS}`).toContainText(KEEPS);
+      const offerKeeps = usd(Math.round(amount * 100) - Math.round(amount * FEE_PCT)); // what is left after a 25% fee
+      expect(await page.locator("main").innerText(), `with this offer the group keeps ${offerKeeps}`).toContain(offerKeeps);
       await verdict.scrollIntoViewIfNeeded();
       await shot(page, `${tag}-04-verdict`);
 
