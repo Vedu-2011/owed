@@ -33,12 +33,14 @@ Written Dec 17–18, 2026 by the lane that built the download pack. Data: State 
 | 5 | Dec 17 (this report, controls) | 40 random Confirmed pairs mixed into the recall check | 40 of 40 "same" by both | 91.2–100.0% | 40 / 40 |
 | 6 | Dec 17 (this report, Likely) | 44 Likely pairs (of 56) the recall search could see | 37 same by both (84.1%); the rest "different" or "can't tell" | 70.6–92.1% | see section 3 |
 | ok | Dec 17 | Oklahoma (second state), 100 random Confirmed | 99 same, 0 different, 1 can't tell | 94.6–99.8% | 99 / 100 |
+| 7 | Dec 23 (`analysis/accuracy-300/REPORT.md`) | 300 Confirmed from the Dec 16 file (seed 20261224): all 148 never-checked pairs + 152 re-checked, now with street addresses. Labels are AI only (Claude Opus lane + Claude Sonnet subagents, tie-break subagent), no person | 298 same, 1 different (school vs its booster club), 1 can't tell: **99.7% of 299 decided** (99.3% if can't-tell counts as a miss: 97.6–99.8%) | 98.1–99.9% | 298 / 300 |
 
 How to read it:
 - Check 2 was before a real bug was fixed (a hospital campus name matched the wrong org). That is why it is lower. It is shown as history.
 - Checks 3, 4 and 5 are independent draws, so they can be added: **0 wrong in 147 + 100 + 40 = 287 decided Confirmed pairs** (the three draws overlap only by chance and the later ones excluded earlier pairs where the code says so). The 95% lower bound for 287 of 287 is about 98.7%.
 - 100% means "no wrong match was visible from name, city and ZIP". It does not prove no wrong match exists. A reviewer cannot see a shared name that belongs to two unrelated groups in the same city.
 - "Likely" is lower (84.1% in check 6) and is **not added to the headline**.
+- Check 7 must **not** be added to the 287: 152 of its 300 pairs were shown in earlier checks. Only its 148 never-checked pairs are new (147 same, 1 different: 99.3%, 96.3–99.9%).
 
 ## 3. Recall: how many real matches does Owed miss?
 
