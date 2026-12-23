@@ -48,6 +48,8 @@ test("home page and top nav link to /insights", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 900 });
   await page.goto("/");
   await expect(page.getByTestId("insights-link")).toHaveAttribute("href", "/insights");
+  // Under 1024px the capsule nav sits behind its Menu button (ui2 050).
+  await page.getByRole("button", { name: "Menu" }).click();
   await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Where money gets lost" }).click();
   await expect(page).toHaveURL(/\/insights$/);
   await page.goto("/es");
