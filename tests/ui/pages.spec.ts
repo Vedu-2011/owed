@@ -53,8 +53,8 @@ test("home headline is built by code and search finds a group", async ({ page })
   await expect(page.getByTestId("headline")).toHaveText(/^\$[\d,]+ confirmed, held by the State for [\d,]+ California nonprofits$/);
   await page.locator("form[data-ready]").waitFor();
   await page.getByRole("searchbox").fill(EX.confirmed.name);
-  // Results show while typing; a tap on one opens the group page.
-  await page.getByTestId("search-results").locator(`a[href="/org/${EX.confirmed.ein}"]`).click();
+  // An exact name shows the action card in place; its proof link opens the group page.
+  await page.getByTestId("action-full-page").click();
   await expect(page).toHaveURL(new RegExp(`/org/${esc(EX.confirmed.ein)}$`));
   await expect(page.getByText(/property ID/).first()).toBeVisible();
   await page.getByRole("link", { name: "See the 3 steps to claim" }).click();
@@ -83,18 +83,17 @@ test("keyboard only: home → search → group → claim, focus is visible", asy
   await page.locator("form[data-ready]").waitFor();
   await page.getByRole("searchbox").focus();
   await page.keyboard.type(EX.confirmed.name);
-  await expect(page.getByTestId("search-results").locator(`a[href="/org/${EX.confirmed.ein}"]`)).toBeVisible();
+  await expect(page.getByTestId("action-card")).toBeVisible();
   const outline = async () => page.evaluate(() => {
     const el = document.activeElement as HTMLElement;
     const cs = getComputedStyle(el);
     return { w: parseFloat(cs.outlineWidth), style: cs.outlineStyle, tag: el.tagName };
   });
-  // Arrow down / Tab until the group link has focus (max 15 presses), then it must show an outline.
-  await page.keyboard.press("ArrowDown");
+  // Tab until the card's proof link has focus (max 15 presses), then it must show an outline.
   let reached = false;
   for (let i = 0; i < 15 && !reached; i++) {
-    reached = await page.evaluate((href) => document.activeElement?.tagName === "A" && document.activeElement.getAttribute("href") === href, `/org/${EX.confirmed.ein}`);
-    if (!reached) await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Tab");
+    reached = await page.evaluate(() => document.activeElement?.getAttribute("data-testid") === "action-full-page");
   }
   expect(reached).toBe(true);
   const o = await outline();
@@ -114,7 +113,7 @@ test("Spanish path: home → search → group → claim stays in Spanish", async
   await expect(page.locator("main [lang=es]").first()).toBeVisible();
   await page.locator("form[data-ready]").waitFor();
   await page.getByRole("searchbox").fill(EX.confirmed.name);
-  await page.getByTestId("search-results").locator(`a[href="/es/org/${EX.confirmed.ein}"]`).click();
+  await page.getByTestId("action-full-page").click();
   await expect(page).toHaveURL(new RegExp(`/es/org/${esc(EX.confirmed.ein)}$`));
   await page.getByRole("link", { name: "Vea los 3 pasos para reclamar" }).click();
   await expect(page).toHaveURL(/\/es\/claim$/);
@@ -131,11 +130,13 @@ for (const path of ["/", `/org/${EX.confirmed.ein}`, "/claim", "/es"]) {
   });
 }
 
-test("search button opens the group when the name is typed in full", async ({ page }) => {
+test("search button opens the action card when the name is typed in full, and its proof link opens the group", async ({ page }) => {
   await page.goto("/");
   await page.locator("form[data-ready]").waitFor();
   await page.getByRole("searchbox").fill(EX.confirmed.name);
   await page.getByRole("button", { name: "Search" }).click();
+  await expect(page.getByTestId("action-card")).toBeVisible();
+  await page.getByTestId("action-full-page").click();
   await expect(page).toHaveURL(new RegExp(`/org/${esc(EX.confirmed.ein)}$`));
   await expect(page.getByTestId("proof-panel")).toBeVisible();
 });
@@ -207,5 +208,5 @@ test("a misspelled search offers close names", async ({ page }) => {
 test("a likely-only result explains how to check it", async ({ page }) => {
   await page.goto(`/?q=${encodeURIComponent(EX.likely.name)}`);
   await page.locator("form[data-ready]").waitFor();
-  await expect(page.getByTestId("likely-help").getByRole("link", { name: "How to check if this is yours" })).toHaveAttribute("href", "/claim");
+  await expect(page.getByTestId("action-likely").getByRole("link", { name: "How to check if this is yours" })).toHaveAttribute("href", "/claim");
 });

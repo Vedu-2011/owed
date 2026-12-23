@@ -36,6 +36,8 @@ export interface ActionStrings {
   likelyTitle: string;
   likelyBody: (count: number) => string;
   likelyHow: string;
+  likelyHowLink: string;
+  claimHref: string;
   noneTitle: string;
   noneBody: string;
   stateSearch: string;
@@ -73,6 +75,8 @@ export const ACTION_EN: ActionStrings = {
   likelyTitle: "I couldn't confirm this group's money.",
   likelyBody: (n) => `The State's list has ${n} ${n === 1 ? "record" : "records"} that may be this group's (Likely). I don't count them, and I can't say they are yours.`,
   likelyHow: "Look at the records, then search the State's list yourself.",
+  likelyHowLink: "How to check if this is yours",
+  claimHref: "/claim",
   noneTitle: "I couldn't confirm any money for this group.",
   noneBody: "No match is not the same as owed nothing. Search the State's list yourself. It's free.",
   stateSearch: "Search the State's list",
@@ -110,6 +114,8 @@ export const ACTION_ES: ActionStrings = {
   likelyTitle: "No pude confirmar el dinero de este grupo.",
   likelyBody: (n) => `La lista del Estado tiene ${n} ${n === 1 ? "registro" : "registros"} que podrían ser de este grupo (Probable). No los cuento, y no puedo decir que sean suyos.`,
   likelyHow: "Mire los registros y luego busque usted mismo en la lista del Estado.",
+  likelyHowLink: "Cómo comprobar si es suyo",
+  claimHref: "/es/claim",
   noneTitle: "No pude confirmar dinero para este grupo.",
   noneBody: "Sin coincidencia no es lo mismo que no se le debe nada. Busque usted mismo en la lista del Estado. Es gratis.",
   stateSearch: "Buscar en la lista del Estado",

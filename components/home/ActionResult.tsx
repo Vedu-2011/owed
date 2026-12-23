@@ -110,6 +110,7 @@ function NotConfirmedBody({ data, lang, fullPageHref }: { data: ActionData; lang
       {likely ? <p className="text-base text-quiet">{a.likelyHow}</p> : null}
       <p className="flex flex-wrap gap-x-5">
         {fullPageHref ? <a href={fullPageHref} data-testid="action-full-page" className={`inline-flex min-h-11 items-center ${LINK}`}>{a.fullPage}</a> : null}
+        {likely ? <a href={a.claimHref} data-testid="action-claim-help" className={`inline-flex min-h-11 items-center ${LINK}`}>{a.likelyHowLink}</a> : null}
         <a href={STATE_SEARCH_URL} data-testid="action-state-search" className={`inline-flex min-h-11 items-center ${LINK}`}>{a.stateSearch}</a>
       </p>
     </div>
