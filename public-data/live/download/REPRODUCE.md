@@ -19,9 +19,9 @@ The State and the IRS replace these files often. If a file now has a different h
 
 ## 2. Code and run key
 
-- Code: this repo. The matcher run of the published numbers was made at commit **`2d85c6f`** (Dec 17, 2026, "fresh-file support"). Check out that commit to get the exact run key.
+- Code: this repo. The matcher run of the published numbers was made at commit **`2d85c6f`** (Dec 17, 2026, "fresh-file support"). Check out that commit to get the same rows. Do not expect the same run key: the State loader saves its rows in no fixed order, so the Parquet file's hash, and the run key made from it, can change between loads while the rows stay the same.
 - **Run key `e3eea5f42495`** (full: `e3eea5f42495fe217237cdc684cc8bb6934bfca5ac980a042185fe61450dc87f`). It is the SHA-256 of every `.ts` file in `engine/` and `scripts/match/` plus the two input Parquet files (`controller_orgs.parquet`, `irs_ca_orgs.parquet`), in sorted order (`runKey()` in `scripts/match/run.ts`).
-  I recomputed it from git for this report: commit `2d85c6f` + the Dec 16 Parquet files give `e3eea5f42495`. The later commit `ebfc9be` (adds the `OWED_STATE` setting for Oklahoma) gives a **different** key, `4916aa1c15e1`, because the key hashes the matcher source files. The California rows were not re-run after that change, so the claim "same rows" for later commits is untested; use `2d85c6f` to reproduce exactly.
+  I recomputed it from git for this report: commit `2d85c6f` + the Dec 16 Parquet files give `e3eea5f42495`. The later commit `ebfc9be` (adds the `OWED_STATE` setting for Oklahoma) gives a **different** key, `4916aa1c15e1`, because the key hashes the matcher source files. The California rows were not re-run after that change, so the claim "same rows" for later commits is untested; use `2d85c6f` to get the same rows.
 - Parquet inputs of that run: `controller_orgs.parquet` SHA-256 `bb4a487bc5a224984516c83fc21f59897928d5ab0c2c84222b9522aee4eef532`, `irs_ca_orgs.parquet` SHA-256 `34139549a73700323af3ada654f01739dbc5f760adc19220b0de2187cd34f1ff`.
 
 ## 3. Commands
@@ -39,7 +39,7 @@ mkdir -p "$DATA_DIR/raw"
 node pipeline/load/controller.ts
 # 2. IRS file -> nonprofits  (set IRS_EXPECTED_SHA256 to the eo_ca.csv hash above, or the loader refuses a changed file)
 IRS_EXPECTED_SHA256=69543ad800c718db67bc168ccdb8209d8972efd7186fc821279eb1c771975e56 node pipeline/orgs/load.mts
-# 3. Match (about 28 minutes, 16 shards, peak 553 MiB). Prints the run key.
+# 3. Match (about 28 minutes, 16 shards, peak 553 MiB). Prints a run key; yours can differ.
 npx --offline tsx scripts/match/run.ts
 # 4. Publish the site files (people check inside; refuses to write if it fails)
 npx --offline tsx scripts/publish/build-public-data.ts

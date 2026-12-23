@@ -123,12 +123,14 @@ describe("parseNumber", () => {
 });
 
 describe("sources and words", () => {
-  const research = [
+  const notes = [
     readIf(`${process.env.HOME}/Hackathons/_data/owed/gf/RESEARCH.md`),
     readIf(`${process.env.HOME}/Hackathons/_data/owed/gf/_notes/safety-and-framing.md`),
     readIf(`${process.env.HOME}/Hackathons/_data/owed/gf/RESEARCH-lanes.md`),
-  ].join("\n");
-  const hasResearch = research.trim().length > 0;
+  ];
+  const research = notes.join("\n");
+  // The private notes live on one computer only. Every file has to be there, or the check is skipped.
+  const hasResearch = notes.every((n) => n.trim().length > 0);
 
   it("every finding cites at least one source", () => {
     for (const row of T) for (const f of checkOffer(row.input).findings) expect(f.sources.length).toBeGreaterThan(0);

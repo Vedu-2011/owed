@@ -22,6 +22,8 @@ From `public-data/live/` (State file dated {{fileDate}}, IRS file dated {{irsDat
 | What | Number |
 |---|---:|
 | Confirmed money waiting | **${{totals.confirmed.cents}}** |
+| Part of that with a claim already started, says the State's file | {{claim.started}} ({{claim.startedCount}} properties) |
+| Part with no claim yet | {{claim.open}} |
 | Groups owed it | **{{totals.confirmed.orgsWithCash}}** |
 | State properties behind it | {{totals.confirmed.properties}} |
 | Half of those groups are owed less than | {{halfBelow}} |
@@ -52,10 +54,12 @@ Pipeline diagram: [docs/ARCHITECTURE-GF.md](docs/ARCHITECTURE-GF.md).
 2. **Block.** Clean the names and build a short list of possible partners for each name, so only {{pairs}} pairs are
    scored instead of every pair.
 3. **Score and tier.** Plain code, no AI: name and address scores set a tier, Confirmed, Likely or Can't tell.
-   Rules: [docs/MATCHING-SPEC.md](docs/MATCHING-SPEC.md).
+   Confirmed needs the same cleaned-up name, the same city, and the same ZIP code or street, with nothing that
+   disagrees and one clear best match. Rules: [docs/MATCHING-SPEC.md](docs/MATCHING-SPEC.md).
 4. **Privacy pass.** A second check holds back any group whose name looks like a person's.
 5. **Publish.** One small JSON file per group, town and county under `public-data/live/`, checked with Zod. Money is
-   added up in code, in cents. The same input gives the same output (a second run from scratch differed in 0 rows).
+   added up in code, in cents. The same input gives the same rows (a second run from scratch differed in 0 rows). The run key, a hash of the
+   input files, can still change between runs, because the State loader saves its rows in no fixed order.
 
 ## Validation
 
@@ -91,13 +95,21 @@ Associations, not causes. Compared: the {{lb.confirmed}} groups with Confirmed m
 ## Reproduce it
 
 Exact input files (sizes and SHA-256), commit, run key and commands:
-[public-data/live/download/REPRODUCE.md](public-data/live/download/REPRODUCE.md).
+[public-data/live/download/REPRODUCE.md](public-data/live/download/REPRODUCE.md). Expect the same rows, not the same run key.
+
+You need Node 22 or newer. The site runs without DuckDB, but the full test suite and the data rerun need its command-line tool:
+
+```bash
+uv tool install duckdb-cli==2.0.1   # or, on a Mac: brew install duckdb
+duckdb --version
+```
 
 ```bash
 npm ci
 npm run dev                  # http://localhost:3000 with made-up sample data, no downloads
 OWED_DATA=live npm run dev   # the real published data (already in the repo)
-npm run typecheck && npm test && npx playwright test
+npm run typecheck && npm test
+npx playwright install chromium && npx playwright test   # needs the site already running on port 3000, or set BASE_URL
 npm run audit                # scans published data for anything that looks like a private person
 ```
 
