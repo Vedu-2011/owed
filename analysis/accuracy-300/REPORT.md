@@ -4,7 +4,9 @@
 Claude Sonnet subagents. No person looked at any pair. All the reviewers are the same kind of AI, so they can share blind spots.
 
 Data: State file of **Dec 16, 2026**, IRS list of Dec 7, matcher run `e3eea5f42495` (the same run as checks 4–6 in
-`docs/VALIDATION.md`). All numbers below print from `score.ts`:
+`docs/VALIDATION.md`). Every precision number below prints from `score.ts` (it needs only the committed `labels.json`).
+The draw counts (522 / 374 / 148 pairs, 71 earlier files) come from the private draw output (`key.json`), and the whole-file
+sort-name counts come from a query on the private `matches.parquet` (SQL in step 5 below); those are marked where used.
 
 ```
 npx tsx analysis/accuracy-300/score.ts      # reads labels.json, prints everything, writes results.json
@@ -12,7 +14,8 @@ npx tsx analysis/accuracy-300/score.ts      # reads labels.json, prints everythi
 
 ## Result
 
-**298 of 300 Confirmed matches were judged the same organization, 1 was a different one, 1 could not be told.**
+**The AI reviewers judged 298 of 300 Confirmed matches the same organization, 1 a different one, and 1 could not be told.**
+The one wrong match was found by every reviewer, including a re-run with neutral instructions (see "Sensitivity").
 
 | Rule | Same | Different | Can't tell | Precision, can't tell left out | Precision, can't tell counted as wrong |
 |---|---|---|---|---|---|
@@ -39,7 +42,32 @@ Reviewers 1 and 2 agreed on **298 of 300** pairs.
 | $25,000 and up | 14 | 14 | 0 | 0 | 100.0% (78.5–100.0%) | 100.0% (78.5–100.0%) |
 
 Weighted (main rule, can't tell counted as wrong): **99.4% of 539 property rows** and **99.9% of $3,144,370.92** sit on pairs
-judged "same". These are point values only, with no range.
+judged "same". These are point values only, with no range. Caveat: a pair's rows and dollars cover every Confirmed row with
+that owner name and EIN, but reviewers saw the owner address of only one of those rows. Other rows of the same pair can carry
+other owner addresses nobody looked at, so the weighted figures assume they are right too.
+
+### By how the name matched (main rule)
+
+| Name matched | Pairs | Same | Different | Can't tell | Can't tell left out | Counted as wrong |
+|---|---|---|---|---|---|---|
+| IRS sort name | 10 | 8 | 1 | 1 | 88.9% (56.5–98.0%) | 80.0% (49.0–94.3%) |
+| IRS legal name | 290 | 290 | 0 | 0 | 100.0% (98.7–100.0%) | 100.0% (98.7–100.0%) |
+
+### Sensitivity: reviewer 2 re-run with neutral instructions
+
+The instructions given to the four reviewer-2 subagents listed examples of hard cases, and two of those examples ("The
+Refuge", "a school vs its booster club") came from pairs in this sample (A156 and A282). That nudged reviewer 2 on exactly the
+two pairs that ended up doubtful. To test this, reviewer 2 was re-run on A151–A300 (the half holding both pairs) by two fresh
+Sonnet subagents whose instructions name no example at all, and a fresh blind tie-break subagent labelled the new
+disagreements (A156, A259).
+
+| Version | Same | Different | Can't tell | Can't tell left out | Counted as wrong |
+|---|---|---|---|---|---|
+| Main rule, neutral reviewer 2 on A151–A300 | 299 | 1 | 0 | 99.7% (98.1–99.9%) | 99.7% (98.1–99.9%) |
+| Strict rule, neutral reviewer 2 on A151–A300 | 296 | 1 | 3 | 99.7% (98.1–99.9%) | 98.7% (96.6–99.5%) |
+
+The neutral re-run still called A282 different on its own. It called A156 same (tie-break: same) and A259 can't tell
+(tie-break: same). The headline range does not move. The reported result keeps the original reviewer 2.
 
 ## Every pair that was not a clean "same"
 
@@ -50,6 +78,12 @@ judged "same". These are point values only, with no range.
 | A063 | same / can't tell | PARK VILLAGE ELEMENTARY PTA | PTA CALIFORNIA CONGRESS OF PARENTS TEACHERS & STUDENTS INC / sort name PARK VILLAGE ELEMENTARY PTA | R1 same, R2 can't tell (legal name is the state PTA umbrella), R3 same (its own EIN with that sort name is the local unit; same street and ZIP) | Exact name match with the IRS **sort name**, PTA short form expanded, same ZIP and city |
 | A188 | same / can't tell | SOCIETY OF WOMEN ENGINEERS (no street) | SOCIETY OF WOMEN ENGINEERS / sort name UNIVERSITY OF CALIFORNIA SAN DIEGO | R1 same, R2 can't tell (no owner street; could be the national body), R3 same (same name, owner ZIP 92093 is the UC San Diego campus where this chapter sits) | Exact name match with the IRS legal name, same ZIP, same city |
 
+In the neutral sensitivity run A156 became "same" and one more pair became a strict-rule can't tell:
+
+| Id | Final (neutral main / strict) | Owner | IRS organization | Why | Why the app matched it |
+|---|---|---|---|---|---|
+| A259 | same / can't tell | LITTLE LEAGUE BASEBALL INC (Calistoga) | LITTLE LEAGUE BASEBALL INC / sort name 4055332 CALISTOGA LL | R1 and original R2 same; neutral R2 can't tell (national name, street differs); tie-break same (local Calistoga league, same city and ZIP, PO box vs street) | Exact name match with the IRS legal name, same ZIP, same city |
+
 Full reasons from every reviewer are in `labels.json` and `results.json`.
 
 ## Repeated error pattern (step 5): below the 3-alike bar, written up as a watch item
@@ -58,9 +92,11 @@ Three of the four doubtful pairs (A282, A156, A063) were matched **only through 
 lists for an EIN). Under the main rule that is **2 errors** (1 different, 1 can't tell), so no pattern reaches 3 alike and no
 rule fix is required. Under the strict rule it is 3. Sort-name matches are rare but much weaker in this sample:
 
-- Sample: 10 of 300 pairs rested on a sort-name match. 8 same, 1 different, 1 can't tell (2 doubtful in 10). The other 290
-  pairs, all legal-name matches, had **0 different and 0 can't tell** under the main rule.
-- Whole Dec 16 file: **26 of 806 Confirmed rows** (20 EINs) rest on a sort-name match.
+- Sample (prints from `score.ts`): 10 of 300 pairs rested on a sort-name match. 8 same, 1 different, 1 can't tell (2
+  doubtful in 10). The other 290 pairs, all legal-name matches, had **0 different and 0 can't tell** under the main rule.
+- Whole Dec 16 file (from the private `matches.parquet`): **26 of 806 Confirmed rows** (20 EINs) rest on a sort-name match:
+  `SELECT count(*), count(DISTINCT ein) FROM 'matches.parquet' WHERE tier = 'confirmed' AND list_contains(why, 'Exact name match with IRS SORT_NAME')`.
+  The candidate rule below was counted by listing those 26 rows with owner name, IRS legal name, sort name and the "Same street" line.
 
 Candidate rule, for the planner to weigh (**not applied; the matcher was not changed**): when the name matched **only** the IRS
 sort name, the street does **not** match, and the legal name is not a group-exemption parent (the California PTA congress or
@@ -91,6 +127,10 @@ the California Teachers Association), move the pair from Confirmed to Likely.
    - Reviewer 2: four fresh Claude Sonnet subagents, 75 pairs each, who saw only their own pairs.
    - Reviewer 3 (tie-break): one fresh Claude Sonnet subagent that saw only the 2 pairs reviewers 1 and 2 disagreed on, and not
      their answers.
+   - What they were told: reviewers 2 and 3 were told the pairs come from a record-matching / data-quality check and asked to
+     find mistakes ("a lazy all-same answer is useless"). They were not told the pairs were Confirmed by the app or what share
+     is usually right. Reviewer 2's instructions asked "did the match rely only on the sort name?", which tells it a matcher
+     made the pair. Its instructions also named two examples from this sample (see "Sensitivity").
 5. **Score** (`tally.ts`, `score.ts`): main and strict rules above, precision two ways, Wilson 95% ranges, by group and band.
 
 ### A first reviewer-2 run was thrown out (disclosed)
@@ -99,16 +139,20 @@ The first reviewer-2 run used two subagents of 150 pairs each. One gave all 150 
 the other used 5 reasons in total. That is not a real review, so both files were set aside (kept, not deleted, as
 `run1-rejected-*` in the private folder) and reviewer 2 was re-run as four 75-pair subagents with stricter instructions. The
 re-run gave 269 distinct reasons over 300 pairs. Honest caveat: reviewer 1 (this lane) saw the first run's counts, including
-that it called A282 different, before writing its own 300 labels. Reviewer 1 had already marked A282 and A156 while reading
-the pairs, but the labels are not fully independent of that first run.
+that it called A282 different, before writing its own 300 labels. So reviewer 1's labels are not fully independent of that
+first run.
 
 ## Limits
 
 - **AI labels, not a person.** Same-model reviewers can share blind spots; agreement (298 / 300) is not proof of correctness.
+- **Reviewer 1 was the lane that ran the draw.** It wrote `key.json` (matcher scores, "why" lines, the never-checked flag and
+  dollars) into the same private folder it then labelled from, and it saw the draw's summary counts. It labelled from the
+  blind files, but it could have read the key, so reviewer 1 is not as blind as reviewers 2 and 3. Reviewers 2 and 3 were told
+  to open only their own blind file.
 - "Same" means no wrong match was visible from names and addresses. Two unrelated groups with the same name in the same ZIP
   would look the same to every reviewer.
-- 152 of the 300 pairs were also in earlier checks, so this check and checks 3–5 are **not** independent and must not be added
-  together. The 148 never-shown pairs are new evidence on their own (99.3%, 96.3–99.9%).
+- 152 of the 300 pairs were also shown in earlier checks (any of the 71 earlier CA label files: dev/frozen sets, checks 3–5,
+  recall, Likely and variant batches), so this check is **not** independent of them and must not be added to their totals. The 148 never-shown pairs are new evidence on their own (99.3%, 96.3–99.9%).
 - Reviewer 1 labelled every pair and many of its reasons were filled from a template (name and street comparison) once a pair
   was clearly the same; reviewer 2 also templated some. The hand-written reasons are on the hard pairs.
 - 14 pairs in the $25,000+ band is too few for a tight range (78.5–100.0%).
@@ -121,7 +165,7 @@ the pairs, but the labels are not fully independent of that first run.
 | `PLAN.md` | Plan and seeds, committed before any label |
 | `bands.ts`, `draw.ts` | Dollar bands; the seeded draw (needs the private data folder) |
 | `build.ts` | Joins the private key and the AI label files into `labels.json` |
-| `labels.json` | Every pair: group, band, rows, dollars, answers a / b / c; names, reasons and matcher "why" for the non-clean pairs |
+| `labels.json` | Every pair: group, band, rows, dollars, sort-name flag, answers a / b / c (and the neutral re-run for A151–A300); names, reasons and matcher "why" for the non-clean pairs |
 | `tally.ts`, `score.ts` | Scoring; prints every number in this report and writes `results.json` |
 | `tests/analysis/accuracy-300.test.ts` | Tests for the draw, the blind check, the rules and the Wilson ranges |
 

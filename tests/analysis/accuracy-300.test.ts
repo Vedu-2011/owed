@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { bandOf } from "@/analysis/accuracy-300/bands";
 import { assertBlind, drawPairs } from "@/analysis/accuracy-300/draw";
 import type { Candidate } from "@/analysis/accuracy-300/draw";
-import { finalAnswer, precision, scoreAll } from "@/analysis/accuracy-300/tally";
+import { finalAnswer, precision, scoreAll, withNeutral } from "@/analysis/accuracy-300/tally";
 import type { LabelRow } from "@/analysis/accuracy-300/tally";
 
 const row = (over: Partial<LabelRow>): LabelRow => ({
@@ -31,6 +31,27 @@ describe("finalAnswer", () => {
   });
   it("throws when a disagreement has no tie-break", () => {
     expect(() => finalAnswer(row({ a: "same", b: "different" }), "main")).toThrow();
+  });
+});
+
+describe("withNeutral", () => {
+  it("leaves rows without a neutral re-run alone", () => {
+    const r = row({ a: "same", b: "cant_tell", c: "same" });
+    expect(withNeutral(r)).toEqual(r);
+  });
+  it("drops the tie-break when the re-run agrees with reviewer 1", () => {
+    const r = withNeutral({ ...row({ a: "same", b: "cant_tell", c: "same" }), neutral: { b: "same", c: null } });
+    expect(r.c).toBeNull();
+    expect(finalAnswer(r, "strict")).toBe("same");
+  });
+  it("uses the neutral tie-break for a new disagreement", () => {
+    const r = withNeutral({ ...row({ a: "same", b: "same" }), neutral: { b: "cant_tell", c: "different" } });
+    expect(finalAnswer(r, "main")).toBe("different");
+    expect(finalAnswer(r, "strict")).toBe("cant_tell");
+  });
+  it("keeps the original tie-break when the re-run repeats reviewer 2", () => {
+    const r = withNeutral({ ...row({ a: "same", b: "cant_tell", c: "different" }), neutral: { b: "cant_tell", c: null } });
+    expect(finalAnswer(r, "main")).toBe("different");
   });
 });
 
@@ -99,11 +120,14 @@ describe("assertBlind", () => {
 
 describe("committed labels.json", () => {
   it("has 300 pairs, a tie-break for every disagreement and a reason for every non-same pair", () => {
-    const file = JSON.parse(readFileSync(join(__dirname, "../../analysis/accuracy-300/labels.json"), "utf8")) as { pairs: (LabelRow & { reasons?: unknown })[] };
+    type Row = LabelRow & { reasons?: unknown; neutral?: { b: "same" | "different" | "cant_tell"; c: null } };
+    const file = JSON.parse(readFileSync(join(__dirname, "../../analysis/accuracy-300/labels.json"), "utf8")) as { pairs: Row[] };
     expect(file.pairs).toHaveLength(300);
+    expect(file.pairs.filter((r) => r.neutral)).toHaveLength(150);
     for (const r of file.pairs) {
       if (r.a !== r.b) expect(r.c).not.toBeNull();
-      if (finalAnswer(r, "strict") !== "same") expect(r.reasons).toBeTruthy();
+      expect(() => finalAnswer(withNeutral(r), "main")).not.toThrow();
+      if (finalAnswer(r, "strict") !== "same" || finalAnswer(withNeutral(r), "strict") !== "same") expect(r.reasons).toBeTruthy();
     }
   });
 });

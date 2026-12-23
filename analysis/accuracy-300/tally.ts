@@ -18,6 +18,23 @@ export interface LabelRow {
   c: Answer | null;
 }
 
+/** Reviewer 2's neutral re-run on A151–A300 (sensitivity) and its tie-break, if one was needed. */
+export interface NeutralLabels {
+  b: Answer;
+  c: Answer | null;
+}
+
+/**
+ * The same row with reviewer 2 swapped for its neutral re-run, where one exists. The tie-break is the neutral one when the
+ * re-run disagrees with reviewer 1 in a new way, else the original one.
+ */
+export function withNeutral<R extends LabelRow & { neutral?: NeutralLabels }>(row: R): LabelRow {
+  if (!row.neutral) return row;
+  const b = row.neutral.b;
+  const c = row.a === b ? null : row.neutral.c ?? (row.a !== row.b && row.b === b ? row.c : null);
+  return { ...row, b, c };
+}
+
 /** Main rule: A and B agree → that; else the tie-break C. Strict rule: any A/B disagreement → cant_tell. */
 export function finalAnswer(row: Pick<LabelRow, "a" | "b" | "c">, rule: "main" | "strict"): Answer {
   if (row.a === row.b) return row.a;

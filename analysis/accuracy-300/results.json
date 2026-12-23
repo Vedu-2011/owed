@@ -188,6 +188,149 @@
     "rows": 539,
     "dollars": 3144370.92
   },
+  "byNameSource": {
+    "sortName": {
+      "pairs": 10,
+      "same": 8,
+      "different": 1,
+      "cantTell": 1,
+      "excluded": {
+        "value": 0.8889,
+        "low": 0.565,
+        "high": 0.9801
+      },
+      "asWrong": {
+        "value": 0.8,
+        "low": 0.4902,
+        "high": 0.9433
+      }
+    },
+    "legalName": {
+      "pairs": 290,
+      "same": 290,
+      "different": 0,
+      "cantTell": 0,
+      "excluded": {
+        "value": 1,
+        "low": 0.9869,
+        "high": 1
+      },
+      "asWrong": {
+        "value": 1,
+        "low": 0.9869,
+        "high": 1
+      }
+    }
+  },
+  "sensitivityNeutralReviewer2": {
+    "agreementAB": {
+      "agree": 297,
+      "of": 300,
+      "value": 0.99,
+      "low": 0.971,
+      "high": 0.9966
+    },
+    "main": {
+      "all": {
+        "pairs": 300,
+        "same": 299,
+        "different": 1,
+        "cantTell": 0,
+        "excluded": {
+          "value": 0.9967,
+          "low": 0.9814,
+          "high": 0.9994
+        },
+        "asWrong": {
+          "value": 0.9967,
+          "low": 0.9814,
+          "high": 0.9994
+        }
+      },
+      "fresh": {
+        "pairs": 148,
+        "same": 147,
+        "different": 1,
+        "cantTell": 0,
+        "excluded": {
+          "value": 0.9932,
+          "low": 0.9627,
+          "high": 0.9988
+        },
+        "asWrong": {
+          "value": 0.9932,
+          "low": 0.9627,
+          "high": 0.9988
+        }
+      },
+      "rechecked": {
+        "pairs": 152,
+        "same": 152,
+        "different": 0,
+        "cantTell": 0,
+        "excluded": {
+          "value": 1,
+          "low": 0.9753,
+          "high": 1
+        },
+        "asWrong": {
+          "value": 1,
+          "low": 0.9753,
+          "high": 1
+        }
+      }
+    },
+    "strict": {
+      "all": {
+        "pairs": 300,
+        "same": 296,
+        "different": 1,
+        "cantTell": 3,
+        "excluded": {
+          "value": 0.9966,
+          "low": 0.9812,
+          "high": 0.9994
+        },
+        "asWrong": {
+          "value": 0.9867,
+          "low": 0.9662,
+          "high": 0.9948
+        }
+      },
+      "fresh": {
+        "pairs": 148,
+        "same": 146,
+        "different": 1,
+        "cantTell": 1,
+        "excluded": {
+          "value": 0.9932,
+          "low": 0.9625,
+          "high": 0.9988
+        },
+        "asWrong": {
+          "value": 0.9865,
+          "low": 0.9521,
+          "high": 0.9963
+        }
+      },
+      "rechecked": {
+        "pairs": 152,
+        "same": 150,
+        "different": 0,
+        "cantTell": 2,
+        "excluded": {
+          "value": 1,
+          "low": 0.975,
+          "high": 1
+        },
+        "asWrong": {
+          "value": 0.9868,
+          "low": 0.9533,
+          "high": 0.9964
+        }
+      }
+    }
+  },
   "notSame": [
     {
       "id": "A063",
@@ -202,6 +345,8 @@
       "ein": "330611197",
       "band": "under $1,000",
       "fresh": false,
+      "neutralMain": "same",
+      "neutralStrict": "cant_tell",
       "reasons": {
         "a": "PTA unit name matches the IRS sort name for this PTA unit at the same school address",
         "b": "Owner name matches only the IRS sort name; the IRS legal name is the state PTA umbrella, so local unit vs parent body is unclear despite matching street and ZIP.",
@@ -228,10 +373,18 @@
       "ein": "943357670",
       "band": "$1,000 to $4,999",
       "fresh": false,
+      "neutral": {
+        "b": "same",
+        "c": "same"
+      },
+      "neutralMain": "same",
+      "neutralStrict": "cant_tell",
       "reasons": {
         "a": "\"The Refuge\" is a common name; IRS org only uses REFUGE as an acronym sort name, street differs, only the ZIP agrees",
         "b": "Owner 'The Refuge Inc' is a generic name; IRS legal name differs entirely and matches only via sort name 'REFUGE'; same Oakland ZIP but PO box vs street.",
-        "c": null
+        "c": null,
+        "neutralB": "Owner \"The Refuge\" matches IRS sort name REFUGE, an acronym of the legal name; same city and ZIP",
+        "neutralC": "The IRS sort name is exactly REFUGE, the owner is THE REFUGE INC, and both are in Oakland 94619 (PO box vs street address), so it is very likely the same entity, though the legal name is an acronym expansion."
       },
       "matcherWhy": [
         "Exact name match with IRS SORT_NAME",
@@ -253,10 +406,51 @@
       "ein": "830731555",
       "band": "$1,000 to $4,999",
       "fresh": false,
+      "neutral": {
+        "b": "same",
+        "c": null
+      },
+      "neutralMain": "same",
+      "neutralStrict": "same",
       "reasons": {
         "a": "Same name; owner ZIP 92093 is the UC San Diego campus where this chapter's IRS record sits",
         "b": "Owner 'Society of Women Engineers' has no street; IRS record is the UCSD chapter (sort name) in same ZIP 92093, could be national or the chapter.",
-        "c": "The legal name matches exactly, and ZIP 92093 is the UCSD campus (the sort name and 9500 Gilman Drive point to the UCSD student section), so the missing owner street does not change that it is the same UCSD section of the Society of Women Engineers."
+        "c": "The legal name matches exactly, and ZIP 92093 is the UCSD campus (the sort name and 9500 Gilman Drive point to the UCSD student section), so the missing owner street does not change that it is the same UCSD section of the Society of Women Engineers.",
+        "neutralB": "Name identical; ZIP 92093 and city match the UCSD campus chapter; owner street missing",
+        "neutralC": null
+      },
+      "matcherWhy": [
+        "Exact name match with IRS NAME",
+        "Same ZIP",
+        "Same city",
+        "The name and a strong address detail agree"
+      ]
+    },
+    {
+      "id": "A259",
+      "main": "same",
+      "strict": "same",
+      "a": "same",
+      "b": "same",
+      "c": null,
+      "ownerName": "LITTLE LEAGUE BASEBALL INC",
+      "orgName": "LITTLE LEAGUE BASEBALL INC",
+      "orgSortName": "4055332 CALISTOGA LL",
+      "ein": "942741076",
+      "band": "under $1,000",
+      "fresh": true,
+      "neutral": {
+        "b": "cant_tell",
+        "c": "same"
+      },
+      "neutralMain": "same",
+      "neutralStrict": "cant_tell",
+      "reasons": {
+        "a": "National name used by the local Calistoga league; same city and ZIP, IRS sort name is the Calistoga league",
+        "b": "Generic name but sort name is Calistoga LL and city/ZIP match; owner street differs from org PO box.",
+        "c": null,
+        "neutralB": "Owner uses the national league name; IRS record is a local Calistoga league under it, street differs",
+        "neutralC": "The legal name matches exactly and the IRS record is a Calistoga local league (sort name 4055332 CALISTOGA LL) in the same city and zip as the owner, with the owner street vs PO Box being a normal mailing difference."
       },
       "matcherWhy": [
         "Exact name match with IRS NAME",
@@ -278,10 +472,18 @@
       "ein": "562533621",
       "band": "$1,000 to $4,999",
       "fresh": true,
+      "neutral": {
+        "b": "different",
+        "c": null
+      },
+      "neutralMain": "different",
+      "neutralStrict": "different",
       "reasons": {
         "a": "Owner is the high school itself; the IRS org is a runners booster club that only lists the school as its sort name",
         "b": "Owner is the high school itself; org is its Runners Booster Club, matched only through the sort name.",
-        "c": null
+        "c": null,
+        "neutralB": "Owner is a high school; IRS org is a booster club that merely lists the school as sort name",
+        "neutralC": null
       },
       "matcherWhy": [
         "Exact name match with IRS SORT_NAME",
