@@ -7,12 +7,18 @@ import { HomeMap, type MapCounty } from "@/components/home/HomeMap";
 import { MoneyNearYou } from "@/components/home/MoneyNearYou";
 import { RandomFind } from "@/components/home/RandomFind";
 import { ScaleLine } from "@/components/home/ScaleLine";
-import { ClaimBand, HowSteps, KindBars, ScaleStrip, SectionTitle, WhyItMatters } from "@/components/home/sections";
+import { ClaimBand, KindBars, ScaleStrip, SectionTitle, WhyItMatters } from "@/components/home/sections";
 import { SmallFirst } from "@/components/home/SmallFirst";
 import { SmallGroups } from "@/components/home/SmallGroups";
 import { TopFinds, type TopLists } from "@/components/home/TopFinds";
 import { MAP_COUNTIES, SHADE_FILLS, readPlaces, shadeStep } from "@/components/place/data";
+import { ClipReel, Closing, HowScene, type ReelTile } from "@/components/home/story";
+import { STORY, leadParts } from "@/components/home/story-strings";
+import { HomeMotion } from "@/components/motion/HomeMotion";
 import { SampleNote } from "@/components/sample-note";
+import { SpanishNote } from "@/components/spanish-note";
+import { CheckSlot } from "@/components/three/CheckSlot";
+import { readRecallFloor } from "@/lib/ui/recall-floor";
 import { DATA_SOURCE, readAllOrgs, readIndex } from "@/lib/ui/data";
 import { biggestStandsOut, countyTotals, findPool, groupRows, kindTotals, shareFacts, topGroups } from "@/lib/ui/home-data";
 import { homeLines } from "@/lib/ui/home-lines";
@@ -45,6 +51,7 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
   const t = UI_STRINGS[lang];
   const h = HOME_STRINGS[lang];
   const f = FRONT_DOOR[lang];
+  const s = STORY[lang];
   const index = readIndex();
   const results = readAllOrgs();
   const facts = homeFacts(results);
@@ -76,29 +83,38 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
     lang, orgBase: t.orgBase, action: t.home, label: h.findTitle, placeholder: t.searchPlaceholder, button: t.searchButton,
   };
 
+  const total = formatDollars(facts.headline.dollars);
+  const groupCount = facts.headline.orgCount.toLocaleString("en-US");
+  const lead = h.heroLead(groupCount);
+  const parts = leadParts(lead, groupCount);
+  const recall = readRecallFloor();
+  const checkHref = f.cards[0].href;
+  const reel: ReelTile[] = [
+    { clip: "check", label: f.heroCheckButton, href: checkHref },
+    { clip: "insights", label: h.insightsLink, href: h.insightsHref },
+    { clip: "places", label: h.allPlaces, href: h.placesHref },
+    { clip: "research", label: h.researchLink, href: h.researchHref },
+  ];
+
   return (
-    <div lang={lang} className="-mt-6">
-      <section id="find" aria-labelledby="hero-title" className="bleed bg-money pt-8 pb-12 text-paper sm:pt-12 sm:pb-16">
-        <div className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:items-start">
-          <div className="space-y-5">
-            <SampleNote lang={lang} />
-            <h1 id="hero-title" data-testid="headline" className="space-y-2">
-              <span className="block font-heading text-6xl leading-none tracking-tight sm:text-7xl xl:text-8xl">
-                {/* No count-up: a paused video frame or a screenshot must always show the real total. */}
-                <span className="tabular-nums">{formatDollars(facts.headline.dollars)}</span>
-              </span>{" "}
-              <span className="block max-w-xl text-2xl font-semibold leading-snug sm:text-3xl">
-                {h.heroLead(facts.headline.orgCount.toLocaleString("en-US"))}
-              </span>
-            </h1>
-            <p className="flex flex-wrap gap-3">
-              <a href={f.cards[0].href} data-testid="hero-check-button" className="inline-flex min-h-14 items-center rounded-xl bg-paper px-7 text-lg font-semibold text-money-dark hover:bg-green-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-paper">
-                {f.heroCheckButton}
-              </a>
-            </p>
-            <AwardLine lang={lang} tone="onGreen" />
-          </div>
-          <div id="hero-search" className="min-w-0 scroll-mt-24 space-y-8">
+    <div lang={lang} className="fx-home">
+      <HomeMotion />
+      {/* First screen: the name (capsule), the headline and the search. Everything else is one scroll down. */}
+      <section id="find" aria-labelledby="hero-title" className="fx-hero">
+        <div className="fx-hero-in">
+          <SampleNote lang={lang} />
+          <h1 id="hero-title" data-testid="headline" className="fx-claim">
+            {/* The real total is in the HTML. On wide screens it counts up for about a second, then this exact text is put back. */}
+            <span className="fx-num" data-intro="num">
+              <span className="tabular-nums" data-count>{total}</span>
+              <span className="fx-rule" aria-hidden="true" />
+            </span>{" "}
+            <span className="fx-lead" data-intro="lead">
+              {parts ? (<><span className="fx-stamp">{parts.stamp}</span>{parts.middle}<span className="fx-hi">{parts.bright}</span></>) : lead}
+            </span>
+          </h1>
+          <CheckSlot text={{ issuer: s.checkIssuer(fileDate), amount: total, payee: `${s.payTo} ${parts ? parts.bright : groupCount}` }} />
+          <div id="hero-search" className="fx-way" data-intro="way">
             <Suspense fallback={<HeroSearch rows={[]} defaultQuery="" {...searchProps} />}>
               {searchParams.then((sp) => {
                 // Only a ?q= link gets the rows in the HTML (so it works without JavaScript); others fetch them once.
@@ -106,20 +122,31 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
                 return <HeroSearch rows={q.trim() ? groupRows(results) : []} defaultQuery={q} {...searchProps} />;
               })}
             </Suspense>
-            <Suspense fallback={<MoneyNearYou {...nearProps} data={NO_NEAR_DATA} defaultQuery="" />}>
-              {searchParams.then((sp) => {
-                const q = firstString(sp.near);
-                return <MoneyNearYou {...nearProps} data={q.trim() ? nearData(results, places) : NO_NEAR_DATA} defaultQuery={q} />;
-              })}
-            </Suspense>
           </div>
         </div>
       </section>
 
-      <div className="bleed bg-money-dark py-10 text-paper" data-testid="hero-facts">
+      {/* First reveal: what "Confirmed" means, and that the total is a floor. */}
+      <div className="fx-sheet-wrap">
+        <section aria-labelledby="floor-title" data-sheet className="fx-say">
+          <SpanishNote place="home" />
+          <h2 id="floor-title" className="fx-say-h" data-scrub-fill>
+            {s.say[0]} <span className="fx-say-n">{s.say[1]}</span> {s.say[2]}
+          </h2>
+          {recall ? <p className="fx-say-p" data-testid="floor-line">{s.recall(String(recall.percent), String(recall.low), String(recall.high))}</p> : null}
+        </section>
+      </div>
+
+      <div className="bleed bg-money-dark py-12 text-paper" data-testid="hero-facts">
         <div className="grid gap-8">
           <div className="max-w-2xl space-y-5">
-            <HeroSafetyLine f={f} checkHref={f.cards[0].href} />
+            <HeroSafetyLine f={f} checkHref={checkHref} />
+            <p className="flex flex-wrap gap-3">
+              <a href={checkHref} data-testid="hero-check-button" className="inline-flex min-h-14 items-center rounded-xl bg-paper px-7 text-lg font-semibold text-money-dark hover:bg-green-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-paper">
+                {f.heroCheckButton}
+              </a>
+            </p>
+            <AwardLine lang={lang} tone="onGreen" />
             {kindWords.length > 0 || half !== null ? (
               <p className="max-w-xl text-xl text-paper" data-testid="hero-kinds">
                 {kindWords.length > 0 ? h.heroKinds(kindWords, otherKinds) : null} {half !== null ? <span data-testid="half-line">{h.halfBelow(formatDollars(half))}</span> : null}
@@ -148,6 +175,17 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
         </div>
       </div>
 
+      <div className="bleed bg-money py-12">
+        <div className="max-w-2xl">
+          <Suspense fallback={<MoneyNearYou {...nearProps} data={NO_NEAR_DATA} defaultQuery="" />}>
+            {searchParams.then((sp) => {
+              const q = firstString(sp.near);
+              return <MoneyNearYou {...nearProps} data={q.trim() ? nearData(results, places) : NO_NEAR_DATA} defaultQuery={q} />;
+            })}
+          </Suspense>
+        </div>
+      </div>
+
       <div className="bleed bg-amber-tint/60 py-14">
         <SafetyBand
           f={f}
@@ -159,6 +197,8 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
       </div>
 
       <div className="bleed bg-white py-14"><StartHere f={f} /></div>
+
+      <HowScene h={h} s={s} />
 
       {stats ? (
         <div className="bleed bg-paper py-14">
@@ -175,6 +215,8 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
       <div className="bleed bg-white py-14"><WhyItMatters h={h} /></div>
 
       <SmallFirst picks={firstSmall} under={SMALL_FIRST_UNDER} h={h} orgBase={t.orgBase} />
+
+      <ClipReel s={s} tiles={reel} />
 
       <section aria-labelledby="top-title" className="bleed space-y-8 bg-field py-14">
         <SectionTitle id="top-title" title={h.topTitle} sub={h.topSub} />
@@ -211,9 +253,7 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
         </p>
       </section>
 
-      <div className="bleed bg-paper py-14"><HowSteps h={h} /></div>
-
-      <div className="bleed bg-white py-14"><ClaimBand h={h} safety={t.safetyLine} lang={lang} /></div>
+      <Closing><ClaimBand h={h} safety={t.safetyLine} lang={lang} /></Closing>
     </div>
   );
 }

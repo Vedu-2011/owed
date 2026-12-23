@@ -1,16 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Public_Sans, Source_Serif_4 } from "next/font/google";
+import { IBM_Plex_Sans_Condensed, Public_Sans, Source_Serif_4 } from "next/font/google";
 import { readOkIndex } from "@/lib/ui/ok-data";
 import { SpanishNote } from "@/components/spanish-note";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { HTML_LANG_SCRIPT, HtmlLang } from "@/components/html-lang";
 import { SkipLink } from "@/components/skip-link";
+import { INTRO_WAIT_SCRIPT } from "@/lib/motion/intro-wait";
 import { DATA_SOURCE, readIndex } from "@/lib/ui/data";
 import "./globals.css";
 
 const sans = Public_Sans({ variable: "--font-public-sans", subsets: ["latin"] });
 const serif = Source_Serif_4({ variable: "--font-source-serif", subsets: ["latin"], weight: ["600"] });
+// The one display face: the huge home headline and the name in the header capsule.
+const display = IBM_Plex_Sans_Condensed({ variable: "--font-plex-condensed", subsets: ["latin"], weight: ["700"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://owed-ashen.vercel.app"),
@@ -23,10 +26,12 @@ export const viewport: Viewport = { themeColor: "#FBF8F2" };
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const index = readIndex();
   return (
-    <html lang="en" suppressHydrationWarning className={`${sans.variable} ${serif.variable} h-full antialiased`}>
+    <html lang="en" suppressHydrationWarning className={`${sans.variable} ${serif.variable} ${display.variable} h-full antialiased`}>
       <head>
         {/* Sets lang="es" on /es pages before paint (see components/html-lang.tsx). */}
         <script dangerouslySetInnerHTML={{ __html: HTML_LANG_SCRIPT }} />
+        {/* Home page, wide screens, motion allowed: hold the hero pieces until the load timeline shows them (lib/motion/intro-wait.ts). */}
+        <script dangerouslySetInnerHTML={{ __html: INTRO_WAIT_SCRIPT }} />
       </head>
       <body className="flex min-h-full flex-col bg-paper font-sans text-ink">
         <HtmlLang />
