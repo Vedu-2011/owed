@@ -99,7 +99,7 @@ function english(p: PipelineStats | null): PipelineStrings {
           twiceOk ? `Same answer twice: ${n(p.twice.rows)} rows` : "Run twice and compared",
           `${minutes(p.run.seconds)} minutes on a laptop`,
           `${n(p.tests.passed)} tests pass`,
-          `${p.published.people} private people published`,
+          `${p.published.people} private people found`,
         ]
       : [],
     reconcile: p && confirmedAddsUp(p)
@@ -173,7 +173,7 @@ function spanish(p: PipelineStats | null): PipelineStrings {
           twiceOk ? `Igual dos veces: ${n(p.twice.rows)} filas` : "Corrido dos veces y comparado",
           `${minutes(p.run.seconds)} minutos en una laptop`,
           `${n(p.tests.passed)} pruebas pasan`,
-          `${p.published.people} personas privadas`,
+          `${p.published.people} personas privadas halladas`,
         ]
       : [],
     reconcile: p && confirmedAddsUp(p)

@@ -534,7 +534,7 @@ Read every dollar figure in these rows as "one payment", not as a pattern.
 - **Many groups are small.** A group with fewer than 5 Confirmed organizations is hidden. Groups with 5 to 20 have very wide ranges: do not rank them.
 - **Many tests, one data set.** We show many groups (see the tables) and about 30 model terms per model. Some ranges that exclude 1 will be luck. We chose the size measure (income band) before looking at results; the asset-band model is shown as a check.
 - **Association, not cause.** We did not test why larger or older organizations hold more money at the State.
-- **Organizations only.** No private person is in any number here.
+- **Organizations only.** Rows that look like a private person are left out by rules, and rules can miss one.
 - **Finding 4 is about the top of a list, not about blame.** A big total does not make a holder careless. Without each company's total payouts we cannot rank carelessness, and this data cannot show why one holder sends more than another.
 
 ## 8. What a real study could test next

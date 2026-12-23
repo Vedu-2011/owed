@@ -3,7 +3,7 @@
 **Working paper, v1 · Vedhanth Mellamputi · high-school student, Irvington High School, Fremont, California · {{fileDate}} data**
 Status: not peer reviewed. Student work; it can be wrong. For learning and checking only. Not financial or legal advice.
 Award: Winner: Best Education & Social Impact, BUILD 4 ALL (December 2026), https://devpost.com/software/owed-j7934s
-Live tool: https://owed-ashen.vercel.app · Research page: https://owed-ashen.vercel.app/research (live after the Dec 19 merge)
+Live tool: https://owed-ashen.vercel.app · Research page: https://owed-ashen.vercel.app/research
 
 ## Abstract
 
@@ -11,7 +11,7 @@ California's State Controller publishes a file of unclaimed property. The IRS pu
 
 ## 1. Motivation
 
-Small nonprofits run close to the edge. The Nonprofit Finance Fund's 2025 survey summary says "Over half (52%) of respondents reported having 3 months or less of cash on hand" (Nonprofit Finance Fund, 2025 survey executive summary, https://nff.org/wp-content/uploads/NFF-2025-Survey-Executive-Summary-1.pdf). For a group like that, a check of a few hundred dollars that sits in a state account is not small.
+Many nonprofits run on thin cash. The Nonprofit Finance Fund's 2025 survey summary says "Over half (52%) of respondents reported having 3 months or less of cash on hand" (Nonprofit Finance Fund, 2025 survey executive summary, https://nff.org/wp-content/uploads/NFF-2025-Survey-Executive-Summary-1.pdf). For a group like that, a check of a few hundred dollars that sits in a state account is not small.
 
 California says it holds "more than $15 billion in unclaimed property, representing over 84 million individual properties" (Controller Malia Cohen, quoted by Patch, Mar 2026: https://patch.com/california/across-ca/ca-has-15-billion-unclaimed-property-could-some-it-be-yours). Searching and claiming is free on the State's site. The law lets a paid "investigator" or finder take at most "10 percent of the recovered property" and forbids asking the owner to pay before the claim is approved (Controller, Unclaimed Property Law and Regulations, Feb 2026, CCP §1582: https://www.sco.ca.gov/files-upd/guide_upd_updlaw.pdf).
 
@@ -74,7 +74,7 @@ California limits what a paid finder (an "investigator") may take: "not in exces
 
 ## 7. Limits
 
-- Only California. The State file has no EIN for owners, so Confirmed relies on name + city + ZIP or street.
+- The dollar totals are California only. The State file has no EIN for owners, so Confirmed relies on name + city + ZIP or street.
 - Confirmed is conservative; recall is unknown and is probably low.
 - All accuracy labels are from AI reviewers. No person has checked them.
 - Amounts are what the State listed on the file date. Claims already paid are counted as $0 only where the file shows it.

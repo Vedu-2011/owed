@@ -100,7 +100,7 @@ Each finding gives the **estimate**, its **95% range**, **n** (how many organiza
 - **Looser matching rules:** the matcher's own output for the same State and IRS files (run e3eea5f42495) and the wide recall search from docs/VALIDATION.md. Labels come from two blind AI reviewers. Names, labels and the key stay outside the repo; only aggregates are in [recall-variant/results.json](recall-variant/results.json).
 - **Counties:** the county comes from Owed's lookup of each 5-digit ZIP in HUD's ZIP-to-county list; 188,744 organizations have one. Rural or urban: USDA ERS Rural-Urban Continuum Codes 2023 (codes 1 to 3 metro, 4 to 9 nonmetro; 58 counties, 21 nonmetro).
 - **Unit:** one organization (one EIN) for findings 1 to 4 and 7 to 9; one property or one organization-holder pair for finding 5; one State property for finding 6.
-- **Organizations only.** No private person is in any number here.
+- **Organizations only.** Rows that look like a private person are left out by rules, and rules can miss one.
 
 ## 3. Methods
 

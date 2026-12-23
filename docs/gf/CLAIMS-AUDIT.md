@@ -162,6 +162,7 @@ have one row per finding, not one per cell. Older checks, the plan docs and the 
 - README: "nobody tells them" was false (CCP §1531 makes the State mail a notice for $50 or more). Now: the State mails a notice to
   the last address on file, and that is easy to miss. Group pages no longer say "most groups don't know".
 - Privacy: README, paper and home page no longer promise that no private person can ever slip through.
+- `PAPER.pdf` was behind `PAPER.md`; rebuilt with the new `node scripts/gf/paper-pdf.mjs`.
 - Credits: AI tools wrote the code, pages, motion and 3D. "I built everything myself" is gone.
 - README: second recall check added. Credits: Upstash is used and the repo is public.
 
@@ -197,5 +198,4 @@ old files as they were submitted; the planner can decide whether to edit the liv
 
 ## Not checked
 - The FTC page and the two Devpost event pages block scripts. Their quotes and dates come from `docs/SOURCES.md` (opened in a browser Dec 17).
-- `docs/gf/PAPER.pdf` is one sentence behind `PAPER.md` (the AI-help line should name Codex). I found no script in the repo that builds it.
 - Whether each group is legally owed the money. Only the State decides that.
