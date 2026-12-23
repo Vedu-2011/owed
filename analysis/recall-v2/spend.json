@@ -1,0 +1,1056 @@
+{
+ "model": "claude-sonnet-5-5",
+ "price": {
+  "inputPerMTok": 2,
+  "outputPerMTok": 10,
+  "cacheReadPerMTok": 0.1,
+  "cacheWritePerMTok": 2.5
+ },
+ "hardStopUsd": 8,
+ "calls": 104,
+ "inputTokens": 495176,
+ "outputTokens": 32258,
+ "totalUsd": 1.3129,
+ "rows": [
+  {
+   "at": "2026-12-23T08:24:43.457Z",
+   "reviewer": "a",
+   "batch": 1,
+   "attempt": 1,
+   "inputTokens": 4813,
+   "outputTokens": 319,
+   "usd": 0.012816,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:24:52.998Z",
+   "reviewer": "a",
+   "batch": 3,
+   "attempt": 1,
+   "inputTokens": 4704,
+   "outputTokens": 311,
+   "usd": 0.012518,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:24:53.015Z",
+   "reviewer": "b",
+   "batch": 1,
+   "attempt": 1,
+   "inputTokens": 4813,
+   "outputTokens": 303,
+   "usd": 0.012656,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:24:53.313Z",
+   "reviewer": "b",
+   "batch": 2,
+   "attempt": 1,
+   "inputTokens": 4839,
+   "outputTokens": 335,
+   "usd": 0.013028,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:24:53.890Z",
+   "reviewer": "a",
+   "batch": 2,
+   "attempt": 1,
+   "inputTokens": 4839,
+   "outputTokens": 327,
+   "usd": 0.012948,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:24:55.255Z",
+   "reviewer": "a",
+   "batch": 4,
+   "attempt": 1,
+   "inputTokens": 4872,
+   "outputTokens": 315,
+   "usd": 0.012894,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:24:55.721Z",
+   "reviewer": "b",
+   "batch": 4,
+   "attempt": 1,
+   "inputTokens": 4872,
+   "outputTokens": 319,
+   "usd": 0.012934,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:24:55.721Z",
+   "reviewer": "b",
+   "batch": 3,
+   "attempt": 1,
+   "inputTokens": 4704,
+   "outputTokens": 319,
+   "usd": 0.012598,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:24:56.031Z",
+   "reviewer": "a",
+   "batch": 5,
+   "attempt": 1,
+   "inputTokens": 4749,
+   "outputTokens": 303,
+   "usd": 0.012528,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:24:57.863Z",
+   "reviewer": "a",
+   "batch": 7,
+   "attempt": 1,
+   "inputTokens": 4779,
+   "outputTokens": 315,
+   "usd": 0.012708,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:24:58.041Z",
+   "reviewer": "a",
+   "batch": 6,
+   "attempt": 1,
+   "inputTokens": 4958,
+   "outputTokens": 311,
+   "usd": 0.013026,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:24:58.131Z",
+   "reviewer": "b",
+   "batch": 6,
+   "attempt": 1,
+   "inputTokens": 4958,
+   "outputTokens": 307,
+   "usd": 0.012986,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:24:58.132Z",
+   "reviewer": "b",
+   "batch": 5,
+   "attempt": 1,
+   "inputTokens": 4749,
+   "outputTokens": 311,
+   "usd": 0.012608,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:00.129Z",
+   "reviewer": "b",
+   "batch": 7,
+   "attempt": 1,
+   "inputTokens": 4779,
+   "outputTokens": 319,
+   "usd": 0.012748,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:00.330Z",
+   "reviewer": "b",
+   "batch": 8,
+   "attempt": 1,
+   "inputTokens": 4947,
+   "outputTokens": 327,
+   "usd": 0.013164,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:00.370Z",
+   "reviewer": "a",
+   "batch": 9,
+   "attempt": 1,
+   "inputTokens": 4940,
+   "outputTokens": 307,
+   "usd": 0.01295,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:00.721Z",
+   "reviewer": "a",
+   "batch": 8,
+   "attempt": 1,
+   "inputTokens": 4947,
+   "outputTokens": 299,
+   "usd": 0.012884,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:02.226Z",
+   "reviewer": "b",
+   "batch": 10,
+   "attempt": 1,
+   "inputTokens": 4797,
+   "outputTokens": 307,
+   "usd": 0.012664,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:02.587Z",
+   "reviewer": "b",
+   "batch": 9,
+   "attempt": 1,
+   "inputTokens": 4940,
+   "outputTokens": 315,
+   "usd": 0.01303,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:02.748Z",
+   "reviewer": "a",
+   "batch": 10,
+   "attempt": 1,
+   "inputTokens": 4797,
+   "outputTokens": 323,
+   "usd": 0.012824,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:03.275Z",
+   "reviewer": "a",
+   "batch": 11,
+   "attempt": 1,
+   "inputTokens": 4828,
+   "outputTokens": 331,
+   "usd": 0.012966,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:04.426Z",
+   "reviewer": "b",
+   "batch": 11,
+   "attempt": 1,
+   "inputTokens": 4828,
+   "outputTokens": 323,
+   "usd": 0.012886,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:05.080Z",
+   "reviewer": "b",
+   "batch": 12,
+   "attempt": 1,
+   "inputTokens": 4975,
+   "outputTokens": 331,
+   "usd": 0.01326,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:05.561Z",
+   "reviewer": "a",
+   "batch": 12,
+   "attempt": 1,
+   "inputTokens": 4975,
+   "outputTokens": 315,
+   "usd": 0.0131,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:05.894Z",
+   "reviewer": "a",
+   "batch": 13,
+   "attempt": 1,
+   "inputTokens": 4832,
+   "outputTokens": 319,
+   "usd": 0.012854,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:06.717Z",
+   "reviewer": "b",
+   "batch": 13,
+   "attempt": 1,
+   "inputTokens": 4832,
+   "outputTokens": 311,
+   "usd": 0.012774,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:07.763Z",
+   "reviewer": "b",
+   "batch": 14,
+   "attempt": 1,
+   "inputTokens": 4887,
+   "outputTokens": 315,
+   "usd": 0.012924,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:08.052Z",
+   "reviewer": "a",
+   "batch": 14,
+   "attempt": 1,
+   "inputTokens": 4887,
+   "outputTokens": 311,
+   "usd": 0.012884,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:08.143Z",
+   "reviewer": "a",
+   "batch": 15,
+   "attempt": 1,
+   "inputTokens": 4812,
+   "outputTokens": 299,
+   "usd": 0.012614,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:09.116Z",
+   "reviewer": "b",
+   "batch": 15,
+   "attempt": 1,
+   "inputTokens": 4812,
+   "outputTokens": 319,
+   "usd": 0.012814,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:10.138Z",
+   "reviewer": "a",
+   "batch": 17,
+   "attempt": 1,
+   "inputTokens": 4811,
+   "outputTokens": 315,
+   "usd": 0.012772,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:10.380Z",
+   "reviewer": "b",
+   "batch": 16,
+   "attempt": 1,
+   "inputTokens": 4784,
+   "outputTokens": 327,
+   "usd": 0.012838,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:10.612Z",
+   "reviewer": "a",
+   "batch": 16,
+   "attempt": 1,
+   "inputTokens": 4784,
+   "outputTokens": 311,
+   "usd": 0.012678,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:11.732Z",
+   "reviewer": "b",
+   "batch": 17,
+   "attempt": 1,
+   "inputTokens": 4811,
+   "outputTokens": 303,
+   "usd": 0.012652,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:12.711Z",
+   "reviewer": "b",
+   "batch": 18,
+   "attempt": 1,
+   "inputTokens": 4703,
+   "outputTokens": 327,
+   "usd": 0.012676,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:12.797Z",
+   "reviewer": "a",
+   "batch": 19,
+   "attempt": 1,
+   "inputTokens": 4860,
+   "outputTokens": 323,
+   "usd": 0.01295,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:12.994Z",
+   "reviewer": "a",
+   "batch": 18,
+   "attempt": 1,
+   "inputTokens": 4703,
+   "outputTokens": 327,
+   "usd": 0.012676,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:14.282Z",
+   "reviewer": "b",
+   "batch": 19,
+   "attempt": 1,
+   "inputTokens": 4860,
+   "outputTokens": 311,
+   "usd": 0.01283,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:14.994Z",
+   "reviewer": "a",
+   "batch": 20,
+   "attempt": 1,
+   "inputTokens": 4721,
+   "outputTokens": 315,
+   "usd": 0.012592,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:15.348Z",
+   "reviewer": "b",
+   "batch": 20,
+   "attempt": 1,
+   "inputTokens": 4721,
+   "outputTokens": 299,
+   "usd": 0.012432,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:15.513Z",
+   "reviewer": "a",
+   "batch": 21,
+   "attempt": 1,
+   "inputTokens": 4863,
+   "outputTokens": 307,
+   "usd": 0.012796,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:15.988Z",
+   "reviewer": "b",
+   "batch": 21,
+   "attempt": 1,
+   "inputTokens": 4863,
+   "outputTokens": 303,
+   "usd": 0.012756,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:17.266Z",
+   "reviewer": "b",
+   "batch": 22,
+   "attempt": 1,
+   "inputTokens": 4815,
+   "outputTokens": 299,
+   "usd": 0.01262,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:17.624Z",
+   "reviewer": "a",
+   "batch": 22,
+   "attempt": 1,
+   "inputTokens": 4815,
+   "outputTokens": 319,
+   "usd": 0.01282,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:17.996Z",
+   "reviewer": "a",
+   "batch": 23,
+   "attempt": 1,
+   "inputTokens": 4650,
+   "outputTokens": 319,
+   "usd": 0.01249,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:19.001Z",
+   "reviewer": "b",
+   "batch": 23,
+   "attempt": 1,
+   "inputTokens": 4650,
+   "outputTokens": 327,
+   "usd": 0.01257,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:20.052Z",
+   "reviewer": "a",
+   "batch": 24,
+   "attempt": 1,
+   "inputTokens": 5025,
+   "outputTokens": 323,
+   "usd": 0.01328,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:20.052Z",
+   "reviewer": "a",
+   "batch": 25,
+   "attempt": 1,
+   "inputTokens": 4901,
+   "outputTokens": 319,
+   "usd": 0.012992,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:20.243Z",
+   "reviewer": "b",
+   "batch": 24,
+   "attempt": 1,
+   "inputTokens": 5025,
+   "outputTokens": 323,
+   "usd": 0.01328,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:21.243Z",
+   "reviewer": "b",
+   "batch": 25,
+   "attempt": 1,
+   "inputTokens": 4901,
+   "outputTokens": 315,
+   "usd": 0.012952,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:21.731Z",
+   "reviewer": "b",
+   "batch": 26,
+   "attempt": 1,
+   "inputTokens": 4786,
+   "outputTokens": 303,
+   "usd": 0.012602,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:21.963Z",
+   "reviewer": "a",
+   "batch": 26,
+   "attempt": 1,
+   "inputTokens": 4786,
+   "outputTokens": 319,
+   "usd": 0.012762,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:22.694Z",
+   "reviewer": "a",
+   "batch": 27,
+   "attempt": 1,
+   "inputTokens": 4895,
+   "outputTokens": 303,
+   "usd": 0.01282,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:23.797Z",
+   "reviewer": "a",
+   "batch": 28,
+   "attempt": 1,
+   "inputTokens": 4850,
+   "outputTokens": 303,
+   "usd": 0.01273,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:23.830Z",
+   "reviewer": "b",
+   "batch": 27,
+   "attempt": 1,
+   "inputTokens": 4895,
+   "outputTokens": 307,
+   "usd": 0.01286,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:24.351Z",
+   "reviewer": "b",
+   "batch": 28,
+   "attempt": 1,
+   "inputTokens": 4850,
+   "outputTokens": 299,
+   "usd": 0.01269,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:24.824Z",
+   "reviewer": "a",
+   "batch": 29,
+   "attempt": 1,
+   "inputTokens": 4794,
+   "outputTokens": 327,
+   "usd": 0.012858,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:25.825Z",
+   "reviewer": "a",
+   "batch": 30,
+   "attempt": 1,
+   "inputTokens": 4808,
+   "outputTokens": 315,
+   "usd": 0.012766,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:25.975Z",
+   "reviewer": "b",
+   "batch": 29,
+   "attempt": 1,
+   "inputTokens": 4794,
+   "outputTokens": 311,
+   "usd": 0.012698,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:26.881Z",
+   "reviewer": "b",
+   "batch": 30,
+   "attempt": 1,
+   "inputTokens": 4808,
+   "outputTokens": 327,
+   "usd": 0.012886,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:27.104Z",
+   "reviewer": "a",
+   "batch": 31,
+   "attempt": 1,
+   "inputTokens": 4854,
+   "outputTokens": 319,
+   "usd": 0.012898,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:28.076Z",
+   "reviewer": "b",
+   "batch": 31,
+   "attempt": 1,
+   "inputTokens": 4854,
+   "outputTokens": 303,
+   "usd": 0.012738,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:28.611Z",
+   "reviewer": "a",
+   "batch": 32,
+   "attempt": 1,
+   "inputTokens": 4939,
+   "outputTokens": 327,
+   "usd": 0.013148,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:28.960Z",
+   "reviewer": "b",
+   "batch": 32,
+   "attempt": 1,
+   "inputTokens": 4939,
+   "outputTokens": 311,
+   "usd": 0.012988,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:29.421Z",
+   "reviewer": "a",
+   "batch": 33,
+   "attempt": 1,
+   "inputTokens": 4963,
+   "outputTokens": 315,
+   "usd": 0.013076,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:30.120Z",
+   "reviewer": "b",
+   "batch": 33,
+   "attempt": 1,
+   "inputTokens": 4963,
+   "outputTokens": 311,
+   "usd": 0.013036,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:30.821Z",
+   "reviewer": "a",
+   "batch": 34,
+   "attempt": 1,
+   "inputTokens": 4750,
+   "outputTokens": 303,
+   "usd": 0.01253,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:31.393Z",
+   "reviewer": "b",
+   "batch": 34,
+   "attempt": 1,
+   "inputTokens": 4750,
+   "outputTokens": 315,
+   "usd": 0.01265,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:31.430Z",
+   "reviewer": "a",
+   "batch": 35,
+   "attempt": 1,
+   "inputTokens": 4880,
+   "outputTokens": 323,
+   "usd": 0.01299,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:32.642Z",
+   "reviewer": "b",
+   "batch": 35,
+   "attempt": 1,
+   "inputTokens": 4880,
+   "outputTokens": 315,
+   "usd": 0.01291,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:33.161Z",
+   "reviewer": "a",
+   "batch": 36,
+   "attempt": 1,
+   "inputTokens": 4764,
+   "outputTokens": 311,
+   "usd": 0.012638,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:33.707Z",
+   "reviewer": "b",
+   "batch": 36,
+   "attempt": 1,
+   "inputTokens": 4764,
+   "outputTokens": 327,
+   "usd": 0.012798,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:33.749Z",
+   "reviewer": "a",
+   "batch": 37,
+   "attempt": 1,
+   "inputTokens": 4849,
+   "outputTokens": 315,
+   "usd": 0.012848,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:35.254Z",
+   "reviewer": "b",
+   "batch": 37,
+   "attempt": 1,
+   "inputTokens": 4849,
+   "outputTokens": 323,
+   "usd": 0.012928,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:35.776Z",
+   "reviewer": "a",
+   "batch": 38,
+   "attempt": 1,
+   "inputTokens": 4817,
+   "outputTokens": 311,
+   "usd": 0.012744,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:35.798Z",
+   "reviewer": "a",
+   "batch": 39,
+   "attempt": 1,
+   "inputTokens": 4670,
+   "outputTokens": 311,
+   "usd": 0.01245,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:36.304Z",
+   "reviewer": "b",
+   "batch": 38,
+   "attempt": 1,
+   "inputTokens": 4817,
+   "outputTokens": 307,
+   "usd": 0.012704,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:37.455Z",
+   "reviewer": "b",
+   "batch": 39,
+   "attempt": 1,
+   "inputTokens": 4670,
+   "outputTokens": 323,
+   "usd": 0.01257,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:37.906Z",
+   "reviewer": "b",
+   "batch": 40,
+   "attempt": 1,
+   "inputTokens": 4756,
+   "outputTokens": 319,
+   "usd": 0.012702,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:38.161Z",
+   "reviewer": "a",
+   "batch": 40,
+   "attempt": 1,
+   "inputTokens": 4756,
+   "outputTokens": 323,
+   "usd": 0.012742,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:38.507Z",
+   "reviewer": "a",
+   "batch": 41,
+   "attempt": 1,
+   "inputTokens": 4692,
+   "outputTokens": 311,
+   "usd": 0.012494,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:40.034Z",
+   "reviewer": "b",
+   "batch": 41,
+   "attempt": 1,
+   "inputTokens": 4692,
+   "outputTokens": 315,
+   "usd": 0.012534,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:40.341Z",
+   "reviewer": "a",
+   "batch": 42,
+   "attempt": 1,
+   "inputTokens": 4712,
+   "outputTokens": 307,
+   "usd": 0.012494,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:40.683Z",
+   "reviewer": "a",
+   "batch": 43,
+   "attempt": 1,
+   "inputTokens": 4817,
+   "outputTokens": 307,
+   "usd": 0.012704,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:40.868Z",
+   "reviewer": "b",
+   "batch": 42,
+   "attempt": 1,
+   "inputTokens": 4712,
+   "outputTokens": 303,
+   "usd": 0.012454,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:42.595Z",
+   "reviewer": "b",
+   "batch": 43,
+   "attempt": 1,
+   "inputTokens": 4817,
+   "outputTokens": 315,
+   "usd": 0.012784,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:43.325Z",
+   "reviewer": "a",
+   "batch": 45,
+   "attempt": 1,
+   "inputTokens": 4811,
+   "outputTokens": 315,
+   "usd": 0.012772,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:43.382Z",
+   "reviewer": "b",
+   "batch": 44,
+   "attempt": 1,
+   "inputTokens": 4744,
+   "outputTokens": 339,
+   "usd": 0.012878,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:43.474Z",
+   "reviewer": "a",
+   "batch": 44,
+   "attempt": 1,
+   "inputTokens": 4744,
+   "outputTokens": 315,
+   "usd": 0.012638,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:44.896Z",
+   "reviewer": "b",
+   "batch": 45,
+   "attempt": 1,
+   "inputTokens": 4811,
+   "outputTokens": 319,
+   "usd": 0.012812,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:45.214Z",
+   "reviewer": "b",
+   "batch": 46,
+   "attempt": 1,
+   "inputTokens": 4970,
+   "outputTokens": 311,
+   "usd": 0.01305,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:45.374Z",
+   "reviewer": "a",
+   "batch": 46,
+   "attempt": 1,
+   "inputTokens": 4970,
+   "outputTokens": 323,
+   "usd": 0.01317,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:46.055Z",
+   "reviewer": "a",
+   "batch": 47,
+   "attempt": 1,
+   "inputTokens": 4864,
+   "outputTokens": 311,
+   "usd": 0.012838,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:46.976Z",
+   "reviewer": "b",
+   "batch": 47,
+   "attempt": 1,
+   "inputTokens": 4864,
+   "outputTokens": 311,
+   "usd": 0.012838,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:47.839Z",
+   "reviewer": "b",
+   "batch": 48,
+   "attempt": 1,
+   "inputTokens": 4786,
+   "outputTokens": 319,
+   "usd": 0.012762,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:47.934Z",
+   "reviewer": "a",
+   "batch": 48,
+   "attempt": 1,
+   "inputTokens": 4786,
+   "outputTokens": 339,
+   "usd": 0.012962,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:48.889Z",
+   "reviewer": "a",
+   "batch": 49,
+   "attempt": 1,
+   "inputTokens": 4827,
+   "outputTokens": 315,
+   "usd": 0.012804,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:49.658Z",
+   "reviewer": "b",
+   "batch": 49,
+   "attempt": 1,
+   "inputTokens": 4827,
+   "outputTokens": 319,
+   "usd": 0.012844,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:49.777Z",
+   "reviewer": "b",
+   "batch": 50,
+   "attempt": 1,
+   "inputTokens": 5150,
+   "outputTokens": 295,
+   "usd": 0.01325,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:50.459Z",
+   "reviewer": "a",
+   "batch": 50,
+   "attempt": 1,
+   "inputTokens": 5150,
+   "outputTokens": 303,
+   "usd": 0.01333,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:50.987Z",
+   "reviewer": "a",
+   "batch": 52,
+   "attempt": 1,
+   "inputTokens": 1009,
+   "outputTokens": 58,
+   "usd": 0.002598,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:51.167Z",
+   "reviewer": "b",
+   "batch": 52,
+   "attempt": 1,
+   "inputTokens": 1009,
+   "outputTokens": 58,
+   "usd": 0.002598,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:51.510Z",
+   "reviewer": "a",
+   "batch": 51,
+   "attempt": 1,
+   "inputTokens": 4966,
+   "outputTokens": 311,
+   "usd": 0.013042,
+   "complete": true
+  },
+  {
+   "at": "2026-12-23T08:25:52.038Z",
+   "reviewer": "b",
+   "batch": 51,
+   "attempt": 1,
+   "inputTokens": 4966,
+   "outputTokens": 335,
+   "usd": 0.013282,
+   "complete": true
+  }
+ ]
+}
