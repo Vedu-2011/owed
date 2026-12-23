@@ -186,6 +186,12 @@ describe("scan: money written in different ways", () => {
     ["Check 4471 - $318.40. Fee 10%", "318.40", "10"],
     ["We found $12,400 - 3 separate accounts - held by the state.", "12400.00", ""],
     ["You are owed $8,000. Our fee is $1,000 or 10%, whichever is greater.", "8000.00", "10"],
+    ["Unclaimed funds: $1,200.00\nProcessing fee: $120.00\nTotal due now: $120.00", "1200.00", "120"],
+    ["Amount held: $1,200.00\nFee: $120.00\nTotal to you: $1,080.00", "1200.00", "120"],
+    ["Monto: $1,200.00\nComisión: $120.00\nTotal a recibir: $1,080.00", "1200.00", "120"],
+    ["The state holds $1.2 million for you, including $40,000 from Wells Fargo. Fee 10%.", "1200000.00", "10"],
+    ["We have returned a total of $850,000 to schools. We found $2,400 in your name. Fee 10%.", "2400.00", "10"],
+    ["We have helped groups recover $3 million. You are owed $2,400. Fee 10%.", "2400.00", "10"],
     ["You keep 80%! We only take 20% as our fee.", "", "20"],
     ["98% of our clients get paid. Our fee is 10%.", "", "10"],
     ["98 percent of our clients get paid. Our fee is 10 percent.", "", "10"],
@@ -211,6 +217,9 @@ describe("scan: money written in different ways", () => {
       expect(s.fee).toBe("");
       expect(s.hits.map((h) => h.kind)).toContain("cantRead");
     });
+  it("a real amount in millions is not lost to a small number", () => {
+    expect(scanLetter("Your foundation is owed $1.2 million. Send $99 today to begin.").amount).toBe("1200000.00");
+  });
   it("stays quick on the longest, oddest letter", () => {
     for (const bit of ["$1 fee ", "$1 mil ", "100 ", "$1 ", "1.1.1", "1", "10% to "]) {
       const t0 = performance.now();

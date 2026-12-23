@@ -141,8 +141,19 @@ function letterPct(run: string, before: string, after: string): number {
 /** "100% legal", "100% gratis": a slogan, not a fee. */
 const SLOGAN = /^\s*(?:guarante|legal|safe|free|risk|secure|legit|real|gratis|segur|garantiz|leg[ií]tim|confiable)/i;
 
-/** A number written in millions or more. */
-const HUGE = /mill|bill|trill|mln|mm|bn|\d[mb]\b/i;
+/** Billions or more: always the whole State's money, never one group's. */
+const HUGE = /bill|trill|bn|mil\s+mill|\db\b/i;
+/** "We have recovered $5 million for our clients": a boast, not this group's money. */
+const BOAST = /\b(?:we|have|has|hemos|ha)\s+(?:already\s+)?(?:recovered|returned|recuperado|devuelto)|recoveries|\bhelped\b.{0,30}\brecover|ayudado a .{0,30}recuperar/i;
+/** "Total $1,200", but not "Total due now $120" or "Total to you $1,080" (what is left after the fee). */
+const TOTAL = /\btotal\b(?!\s+(?:to\s+you|you|due|fees?|costs?|payable|a\s+(?:recibir|pagar)))[^\n\d.]{0,25}$/i;
+
+/** The part of the sentence around a number, without the sentences next to it. */
+function sentenceAround(text: string, n: Num): string {
+  const stop = /[.!?]\s|\n/;
+  const before = text.slice(Math.max(0, n.start - 60), n.start).split(stop).pop() ?? "";
+  return before + n.text + text.slice(n.end, n.end + 30).split(stop)[0];
+}
 
 const asText = (n: number): string => (Number.isInteger(n) ? String(n) : n.toFixed(2));
 const asDollars = (n: number): string =>
@@ -249,11 +260,11 @@ export function scanLetter(raw: string): LetterScan {
     unit = "usd";
   }
   const others = usd.filter((n) => n !== feeUsd);
-  // "The State holds $15 billion. We found $6,700": the huge number is a boast unless it is the only one.
-  const plain = others.filter((n) => !HUGE.test(n.text));
+  // "The State holds $15 billion. We found $6,700": skip the big talk unless it is the only number.
+  const plain = others.filter((n) => !HUGE.test(n.text) && !BOAST.test(sentenceAround(text, n)));
   const rest = plain.length > 0 ? plain : others;
   const amountHit = unreadAmount ? undefined :
-    rest.find((n) => /\btotal\b[^\n\d.]{0,25}$/i.test(text.slice(Math.max(0, n.start - 35), n.start))) ??
+    rest.find((n) => TOTAL.test(text.slice(Math.max(0, n.start - 35), n.start))) ??
     rest.find((n) => windowAround(text, n.start, n.end, MONEY_WORDS)) ??
     [...rest].sort((a, b) => b.value - a.value)[0];
   if (amountHit) hits.push({ kind: "amount", start: amountHit.start, end: amountHit.end, text: amountHit.text });
