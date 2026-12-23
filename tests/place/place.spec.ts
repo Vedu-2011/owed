@@ -41,5 +41,5 @@ test("table rows are reachable by keyboard and open a place", async ({ page }) =
 
 test("a place that does not exist is a friendly 404", async ({ page }) => {
   await page.goto("/place/not-a-real-place");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("We couldn\u2019t find that page");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("I couldn\u2019t find that page");
 });

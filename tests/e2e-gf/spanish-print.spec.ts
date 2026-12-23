@@ -160,7 +160,7 @@ test.describe("slow 3G", () => {
 });
 
 test.describe("404 and empty states", () => {
-  for (const L of [{ lang: "en", prefix: "", h1: /couldn.t find/i, home: "/" }, { lang: "es", prefix: "/es", h1: /no encontramos/i, home: "/es" }] as const) {
+  for (const L of [{ lang: "en", prefix: "", h1: /couldn.t find/i, home: "/" }, { lang: "es", prefix: "/es", h1: /no encontré/i, home: "/es" }] as const) {
     test(`${L.lang}: unknown group page is a friendly 404 with a way back`, async ({ page }) => {
       // The group page streams (partial prerender), so in a production build the browser can get 200 before
       // notFound() runs; curl gets 404. The page itself must still be the friendly not-found page.
