@@ -45,6 +45,16 @@ export function cardData() {
   const cashCents = Math.round(Number(v["example.cash"].replace(/[$,]/g, "")) * 100);
   const askCents = Math.round((cashCents * EXAMPLE_FEE_PCT) / 100);
   const ok = JSON.parse(read("public-data/live/ok/index.json")).totals.confirmed;
+  // The skew next to the headline (same math as the home page's "One group holds …" line, lib/ui/home-data.ts shareFacts).
+  const orgCents: number[] = JSON.parse(read("public-data/live/index.json")).orgs.filter((o: any) => o.totalConfirmed > 0).map((o: any) => Math.round(o.totalConfirmed * 100));
+  const sumCents = orgCents.reduce((a, b) => a + b, 0);
+  const maxCents = Math.max(...orgCents);
+  const dollars0 = (c: number) => (c / 100).toLocaleString("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 0, maximumFractionDigits: 0 });
+  // The most common payment kind by count (the common case next to the one huge commission payment on card 10).
+  const kinds: any[] = JSON.parse(read("public-data/live/insights.json")).byPropertyType;
+  const topByCash = kinds.reduce((a, b) => (b.cash > a.cash ? b : a));
+  if (topByCash.properties !== 1 || topByCash.groups !== 1) throw new Error("The biggest payment kind is no longer one payment to one group; reword card 10.");
+  const common = kinds.reduce((a, b) => (b.properties > a.properties ? b : a));
   const okCheck = must(read("docs/DATA-NOTES.md").match(/\*\*0 wrong, (\d+) right, (\d+) can't tell\*\*/), "Oklahoma blind check in DATA-NOTES.md");
   return {
     v,
@@ -56,6 +66,8 @@ export function cardData() {
     feePct: EXAMPLE_FEE_PCT,
     ok: { cash: usd(Math.round(ok.dollars * 100)), groups: int(ok.orgsWithCash), right: okCheck[1], unsure: okCheck[2], checked: String(Number(okCheck[1]) + Number(okCheck[2])) },
     // The whole-dollar headline the home page shows (cents dropped, never rounded up).
+    skew: { biggest: dollars0(maxCents), pct: `${Math.round((maxCents / sumCents) * 100)}%`, rest: dollars0(sumCents - maxCents), restGroups: int(orgCents.length - 1) },
+    common: { label: String(common.label), payments: int(common.properties), cash: dollars0(Math.round(common.cash * 100)) },
     wholeDollars: `$${v["totals.confirmed.cents"].replace(/\.\d\d$/, "")}`,
   };
 }
@@ -89,6 +101,7 @@ li{font-size:28px;line-height:1.35;margin-top:12px}
 .hook .mega{font-family:"Source Serif 4",Georgia,serif;font-size:250px;font-weight:700;line-height:1;margin-top:40px;letter-spacing:-.02em}
 .hook h1{font-size:68px;margin-top:22px}
 .hook p{color:#D7EBDF}
+.hook .skew{font-size:27px;margin-top:14px;color:#FFD9C2;font-weight:600}
 .hook .foot{color:#BFE3CD}.hook .brand{color:#FBF8F2}
 /* picture cards: caption left, app picture right */
 .split{display:flex;gap:56px;flex:1;min-height:0;margin-top:8px}
@@ -126,18 +139,19 @@ function pictureCard(n: number, k: string, title: string, body: string, img: str
 }
 
 export function cards(): Card[] {
-  const { v, then, stop, ask, feePct, ok, wholeDollars, blind, stateProps } = cardData();
+  const { v, then, stop, ask, feePct, ok, wholeDollars, blind, stateProps, skew, common } = cardData();
   const total = `$${v["totals.confirmed.cents"]}`;
   const groups = v["totals.confirmed.orgsWithCash"];
   const dated = `State file ${v.fileDate} · IRS file ${v.irsDate}`;
   return [
     {
       file: "01-hook.png",
-      caption: `California is holding ${total} for ${groups} nonprofits that never claimed it (Confirmed matches only). Half of them are owed ${v.halfBelow} or less. Owed finds the money, checks finder offers and shows how to claim it for free.`,
+      caption: `California is holding ${total} for ${groups} nonprofits that never claimed it (Confirmed matches only). Half of them are owed ${v.halfBelow} or less. One group holds ${skew.biggest} (${skew.pct}). Without it: ${skew.rest} for ${skew.restGroups} groups. Owed finds the money, checks finder offers and shows how to claim it for free.`,
       html: page(`${kick(1, "Owed · money the State is holding for nonprofits")}
 <div class="mega">${esc(wholeDollars)}</div>
 <h1>held for ${esc(groups)} California nonprofits.</h1>
-<p>Exactly ${esc(total)}, Confirmed matches only, so this is a floor. Half are owed ${esc(v.halfBelow)} or less. Claiming is free on the State Controller's site. Owed is not the State.</p>`, dated, "hook"),
+<p>Exactly ${esc(total)}, Confirmed matches only, so this is a floor. Half are owed ${esc(v.halfBelow)} or less. Claiming is free on the State Controller's site. Owed is not the State.</p>
+<p class="skew">One group holds ${esc(skew.biggest)} (${esc(skew.pct)}). Without it: ${esc(skew.rest)} for ${esc(skew.restGroups)} groups.</p>`, dated, "hook"),
     },
     {
       file: "02-how-it-works.png",
@@ -206,15 +220,15 @@ export function cards(): Card[] {
     },
     {
       file: "10-where-lost.png",
-      caption: `Where the money gets lost. ${v["topType.label"]} are ${v["topType.share"]} of Confirmed dollars, one holder kind called "other" is ${v["holderOther.share"]}, and the top 10 holders have ${v["hold.top10"]} (range ${v["hold.top10Lo"]} to ${v["hold.top10Hi"]}).`,
+      caption: `Where the money gets lost. One single ${v["topType.label"].toLowerCase().replace(/s$/, "")} payment (${v["topProperty.dollars"]}, to one group) is ${v["topType.share"]} of Confirmed dollars. The most common kind is ${common.label}: ${common.payments} payments, ${common.cash}. One holder kind called "other" is ${v["holderOther.share"]}, and the top 10 holders have ${v["hold.top10"]} (range ${v["hold.top10Lo"]} to ${v["hold.top10Hi"]}).`,
       html: page(`${kick(10, "Where the money gets lost")}
-<h1>A few kinds of payment and a few companies hold most of it.</h1>
+<h1>One payment and a few companies hold most of it.</h1>
 <div class="row">
-<div class="box green"><div class="n">${esc(v["topType.share"])}</div><div class="l">of dollars are ${esc(v["topType.label"].toLowerCase())}. One single payment is ${esc(v["topProperty.dollars"])}.</div></div>
+<div class="box green"><div class="n">${esc(v["topType.share"])}</div><div class="l">of dollars is one single ${esc(v["topType.label"].toLowerCase().replace(/s$/, ""))} payment (${esc(v["topProperty.dollars"])}) to one group</div></div>
 <div class="box amber"><div class="n">${esc(v["hold.top10"])}</div><div class="l">of dollars sit with the top 10 of ${esc(v["hold.n"])} holders (range ${esc(v["hold.top10Lo"])} to ${esc(v["hold.top10Hi"])})</div></div>
 <div class="box gray"><div class="n">${esc(v["hold.top1"])}</div><div class="l">with the single biggest holder, a health plan</div></div>
 </div>
-<p>Because one payment is so big, the page shows counts next to dollars.</p>`, dated),
+<p>The common case: ${esc(common.label)}, ${esc(common.payments)} payments, ${esc(common.cash)}. Because one payment is so big, the page shows counts next to dollars.</p>`, dated),
     },
     {
       file: "11-left-behind.png",
@@ -254,7 +268,7 @@ export function cards(): Card[] {
 // Owed is a BUILD 4 ALL winner, so the top-left 500x430 stays empty (Devpost puts its WINNER ribbon there).
 export const THUMB_W = 1500;
 export const THUMB_H = 1000;
-const THUMB_AWARD = "Winner, BUILD 4 ALL";
+const THUMB_AWARD = "Best Education & Social Impact, BUILD 4 ALL";
 const THUMB_CSS = `
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:${THUMB_W}px;height:${THUMB_H}px;overflow:hidden}
