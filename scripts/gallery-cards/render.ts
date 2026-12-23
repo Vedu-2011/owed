@@ -177,7 +177,7 @@ export function cards(): Card[] {
     },
     {
       file: "03-before-after.png",
-      caption: `Before and after. Owed was built Dec 5–12, 2026 for BUILD 4 ALL (${then.cash} for ${then.groups} groups in the State file of ${then.fileDate}, ${then.tests} tests). For this competition I added the offer checker, the letter scanner and reply writer, the claim packet, the money check-up, the "where money gets lost" page, the "who is left behind" study, Oklahoma, fresh data (${total} for ${groups} groups in the State file of ${v.fileDate}) and ${v.tests} tests.`,
+      caption: `Before and after. Owed was built Dec 5–12, 2026 for BUILD 4 ALL (${then.cash} for ${then.groups} groups in the State file of ${then.fileDate}, ${then.tests} tests). For this competition I added the offer checker, the letter scanner and reply writer, the claim packet, the money check-up, the "where money gets lost" page, the "who is left behind" study, Oklahoma, fresh data (${total} for ${groups} groups in the State file of ${v.fileDate}) and more tests (${v.tests} in total now).`,
       html: page(`${kick(3, "What is new for this competition")}
 <h1>Owed existed. What I built since Dec 17:</h1>
 <p style="margin-top:14px">Money compared State file to State file: ${esc(then.fileDate)} (BUILD 4 ALL) vs ${esc(v.fileDate)} (now).</p>
@@ -185,7 +185,7 @@ export function cards(): Card[] {
 <div class="box gray" style="flex:0 0 540px"><div class="l"><b>Before (BUILD 4 ALL, Dec 5–12)</b></div>
 <ul><li>${esc(then.cash)} for ${esc(then.groups)} groups (file of ${esc(then.fileDate)})</li><li>Matching, privacy filter, search, claim steps</li><li>${esc(then.tests)} automated tests</li></ul></div>
 <div class="box green"><div class="l"><b>Built for this competition</b></div>
-<ul><li>${esc(total)} for ${esc(groups)} groups (file of ${esc(v.fileDate)})</li><li>Offer checker · letter scanner · reply writer</li><li>Claim packet · money check-up for treasurers</li><li>Where money gets lost · who is left behind · Oklahoma</li><li>${esc(v.tests)} automated tests</li></ul></div>
+<ul><li>${esc(total)} for ${esc(groups)} groups (file of ${esc(v.fileDate)})</li><li>Offer checker · letter scanner · reply writer</li><li>Claim packet · money check-up for treasurers</li><li>Where money gets lost · who is left behind · Oklahoma</li><li>${esc(v.tests)} automated tests in total</li></ul></div>
 </div>`, "Full list: DISCLOSURE.md"),
     },
     {
@@ -202,8 +202,8 @@ export function cards(): Card[] {
     },
     {
       file: "05-extension.png",
-      caption: `The Chrome extension. Owed shows up where treasurers already look: on a ProPublica Nonprofit Explorer page for a California group, a card says how much the State is holding, who holds it, the file date, and gives a "Make my claim kit" button. It also adds the 10% finder-fee warning to State Controller search results. Free, no sign-up, no network calls, no permissions. Load unpacked (not in the Chrome Web Store yet). Picture: the real ProPublica page for one matched group.`,
-      html: pictureCard(5, "Chrome extension", "Owed shows up on the page you are already reading.", "Open a California group on ProPublica and a card tells you if the State is holding money for it, who holds it, and how to claim it free. No sign-up, nothing sent anywhere.", "ext-card.png", "Owed for Chrome · a real ProPublica page", "fit"),
+      caption: `The Chrome extension. Owed shows up where treasurers already look: on a ProPublica Nonprofit Explorer page for a California group, a card says how much the State is holding, who holds it, the file date, and gives a "Make my claim kit" button. It also adds the 10% finder-fee warning to State Controller search results. Free, no sign-up, no network calls, no extra permissions; it runs on four sites only. Load unpacked (not in the Chrome Web Store yet). Picture: the real ProPublica page for one matched group.`,
+      html: pictureCard(5, "Chrome extension", "Owed shows up on the page you are already reading.", "Open a California group on ProPublica and a card tells you if the State is holding money for it, who holds it, and how to claim it free. No sign-up, nothing sent anywhere. No extra permissions; it runs on four sites only.", "ext-card.png", "Owed for Chrome · a real ProPublica page", "fit"),
     },
     {
       file: "06-reply-writer.png",
@@ -251,13 +251,13 @@ export function cards(): Card[] {
     },
     {
       file: "12-accuracy-recall.png",
-      caption: `Accuracy and recall, honestly. Two AI reviewers (not a person) called ${v["acc.right"]} of ${v["acc.pairs"]} new matches right (95% range ${v["acc.low"]} to 100%). But the Confirmed list holds only about ${v["recall.pct"]} of the real matches I can find, so the headline is a floor. The ${blind.total} decided pairs with 0 wrong = ${blind.a} + ${blind.b} + ${blind.c} from three checks; the ${blind.unsure} of 150 not counted were "Can't tell", not wrong.`,
+      caption: `Accuracy and recall, honestly. Two AI reviewers (not a person) called ${v["acc.right"]} of ${v["acc.pairs"]} new matches right (95% range ${v["acc.low"]} to 100%). But the Confirmed list holds only about ${v["recall.pct"]} of the real matches I can find (95% range ${v["recall.lo"]} to ${v["recall.hi"]}); ${v["recall2.pct"]} (${v["recall2.lo"]} to ${v["recall2.hi"]}) on a larger check of ${v["recall2.pairs"]} pairs. So the headline is a floor. The ${blind.total} decided pairs with 0 wrong = ${blind.a} + ${blind.b} + ${blind.c} from three checks; the ${blind.unsure} of 150 not counted were "Can't tell", not wrong.`,
       html: page(`${kick(12, "How sure am I?")}
-<h1>The matches look right. The list misses a lot.</h1>
+<h1 style="font-size:60px">The matches look right. The list misses a lot.</h1>
 <div class="row">
 <div class="box green"><div class="n">${esc(v["acc.right"])} of ${esc(v["acc.pairs"])}</div><div class="l">new matches called right by two blind AI reviewers, not a person (95% range ${esc(v["acc.low"])} to 100%)</div></div>
 <div class="box green"><div class="n">${esc(v["blind.pairs"])}</div><div class="l">decided Confirmed pairs in three blind checks, 0 wrong</div></div>
-<div class="box rose"><div class="n">~${esc(v["recall.pct"])}</div><div class="l">of real matches I can find are in the Confirmed list (95% range ${esc(v["recall.lo"])} to ${esc(v["recall.hi"])})</div></div>
+<div class="box rose"><div class="n">~${esc(v["recall.pct"])}</div><div class="l">of real matches I can find are in the Confirmed list (95% range ${esc(v["recall.lo"])} to ${esc(v["recall.hi"])}). <b>${esc(v["recall2.pct"])} (${esc(v["recall2.lo"])} to ${esc(v["recall2.hi"])})</b> on a larger check</div></div>
 </div>
 <p>${esc(blind.total)} = ${esc(blind.a)} + ${esc(blind.b)} + ${esc(blind.c)}. The ${esc(blind.unsure)} of 150 not counted were "Can't tell", not wrong. The big number is a floor: no result does not mean nothing is owed.</p>`, "Small samples, not a statewide rate"),
     },

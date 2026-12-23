@@ -1,1 +1,1 @@
-{ "testsPassed": 1179, "note": "last full npx vitest run on gf-j after merging gf 2c50aa5 (1179 passed, 2 skipped, 89 files), Dec 19 2026; update after each full run" }
+{ "testsPassed": 1327, "note": "full npx vitest run on cards-refresh (from gf 1b68ba6): 1327 passed, 3 skipped, 102 files, Dec 23 2026; update after each full run, with the date in DEVPOST-LONG.template.md" }

@@ -3,8 +3,8 @@
 Every number and factual claim a judge can read, where it is, where it comes from, and whether they agree.
 Checked on branch `gf-audit` (built from `gf`) against a local live-data build, page by page.
 
-**Result:** 96 claim rows: 78 PASS, 16 FIXED, 2 MISMATCH. FIXED means it was wrong, missing or too strong, and is corrected on this branch.
-No claim is left with no source at all. What I could not fix is in the last three sections: cards, video, production.
+**Result:** 96 claim rows: 78 PASS, 18 FIXED, 0 MISMATCH. FIXED means it was wrong, missing or too strong, and is now corrected (the last 2, on cards 3 and 5, later on Dec 23).
+No claim is left with no source at all. What I could not fix is in the video and production sections.
 
 How to read "Where": site pages by path. **DP** = docs/gf/DEVPOST.md, **DL** = docs/gf/DEVPOST-LONG.md,
 **FP** = docs/gf/DEVPOST-FINAL-PACK.md, **GC** = docs/gf/GALLERY-CARDS.md, **V** = _video/gf/his/VOICEOVER-HIS.txt (video v5),
@@ -63,8 +63,8 @@ have one row per finding, not one per cell. Older checks, the plan docs and the 
 | Street check: 119 of 120 same, 0 different | `/insights` `/research` `/method` `/ok` `/es/insights` `/es/research` `/es/method` | `bench/results.json` `streetFold.same`; `bench/results.json` `streetFold.checked` | PASS |
 | First test: 11 of 13 right (57.8% to 95.7%), a real bug found and fixed | `/research` `/method` `/es/research` `/es/method` · DL 84 · RM 73 | `bench/results.json` `previous.confirmedRight`; `bench/results.json` `previous.context.rangeLow`; `docs/DATA-NOTES.md:92` | PASS |
 | 0 wrong in 287 decided pairs (147 + 100 + 40) | FP 127 · GC 27 · RM 72 | `docs/VALIDATION.md:7` | PASS |
-| Finds only about 17% of the real matches (3.5% to 23.5%) | `/` `/es` `/research` `/method` `/es/research` `/es/method` · DP 35 · DL 35,56,109 · FP 49,127 · GC 27 · V 7 · RM 75 | `docs/VALIDATION.md:100`; `analysis/recall-v2/results.json` `original.recallConfirmed.high` | PASS. True for the first check; the newer figure is the next row. Card 12 and the video have only this one |
-| Second recall check: 20.2% (13.0% to 25.4%), 1,873 pairs | `/research` `/es/research` · DP 35 · DL 35 · FP 49 · RM 76 | `analysis/recall-v2/results.json` `countedSampled`; `analysis/recall-v2/REPORT.md:20` | FIXED. Was missing from the README; added |
+| Finds only about 17% of the real matches (3.5% to 23.5%) | `/` `/es` `/research` `/method` `/es/research` `/es/method` · DP 35 · DL 35,56,109 · FP 49,127 · GC 27 · V 7 · RM 75 | `docs/VALIDATION.md:100`; `analysis/recall-v2/results.json` `original.recallConfirmed.high` | PASS. True for the first check; the newer figure is the next row. Card 12 now shows both; the video has only this one |
+| Second recall check: 20.2% (13.0% to 25.4%), 1,873 pairs | `/research` `/es/research` · DP 35 · DL 35 · FP 49 · GC 27 · RM 76 | `analysis/recall-v2/results.json` `countedSampled`; `analysis/recall-v2/REPORT.md:20` | FIXED. Was missing from the README; added |
 | 491 pairs drawn for the first recall check, 100 random IRS groups | DL 109 | `docs/VALIDATION.md:52` | PASS |
 | The headline is a floor | `/` `/es` `/research` `/method` `/es/research` `/es/method` · DP 35,72 · DL 35,56 · FP 49,86,127 · GC 27 · V 7 · RM 75,77,133 | `docs/VALIDATION.md:10` | PASS in plain words: matches are missed, so the total is probably low. The study counted matches, not missed dollars; no text gives a dollar guess |
 | Plain name search finds 375 of 487; Owed finds 112 more ($418,599) | `/research` `/es/research` · FP 124 · GC 24 | `analysis/baseline/results.json` `part1.foundGroups`; `analysis/baseline/results.json` `part1.missedGroupsDollars` | PASS |
@@ -132,10 +132,10 @@ have one row per finding, not one per cell. Older checks, the plan docs and the 
 | "more Spanish pages" are new; first Spanish pages are not | DP 38 · DL 38,114 · FP 52 | `docs/gf/DISCLOSURE.md:20` | FIXED. Listed "Spanish pages" as new |
 | Claude Code and Codex wrote the code | `/research` `/method` `/es/research` `/es/method` · DP 38,76 · DL 38,116 · FP 52,90,97,99,140,146 · RM 146 | `docs/gf/DISCLOSURE.md:70`; `docs/CREDITS.md:47` | FIXED. Codex was missing from the Devpost, README, paper and /research |
 | No AI in matching, money math or the checker; the site makes no AI call | `/research` `/method` · DP 38,76 · DL 38,116 · FP 52,90,140,146 · RM 147,148 | `engine/`, `lib/check/rules.ts`: no AI package in `package.json` | PASS |
-| 1,179 automated tests | DL 79 · FP 118 · GC 18 | `docs/gf/run-facts.json` `testsPassed` | MISMATCH on card 3 (count is from Dec 19; Dec 23 run: 1,327). The long write-up is FIXED: it gives the date |
+| 1,327 automated tests | DL 79 · FP 118 · GC 18 | `docs/gf/run-facts.json` `testsPassed` | FIXED. Card 3 and the long write-up said 1,179 (Dec 19); both now have the Dec 23 count |
 | 888 automated tests (/method) | `/method` `/es/method` | `public-data/live/pipeline.json` `tests.passed` | PASS for the Dec 16 file's run; lower than today's count |
 | Two-minute install; four sites; no network calls | `/extension` `/es/extension` · FP 120 · GC 20 | `extension/manifest.json:10`; `extension/manifest.json:13` | FIXED. The page said both "2 minutes" and "about a minute" |
-| Extension: "no permissions" | FP 120 · GC 20 | `extension/manifest.json:10` | MISMATCH on card 5. No `permissions` field, but Chrome will say it can read four sites |
+| Extension: "no extra permissions; it runs on four sites only" | FP 120 · GC 20 | `extension/manifest.json:10` | FIXED. Card 5 said "no permissions". There is no `permissions` field, but Chrome will say it can read four sites |
 | Extension data: 487 groups, $3,977,248, Dec 16 file | `/extension` | extension data file, checked by `tests/extension/` | PASS |
 | Offer answers are not saved | DL 52 · FP 123 · GC 23 | `components/check/CheckView.tsx` is a GET form, so the answers sit in the link | FIXED in both write-ups ("nothing stored" was too strong). Card 8 says it about /checkup, where it is true |
 | Pasted letter and check-up answers never leave the browser | `/check (example)` `/check` `/checkup` `/es/check` `/es/checkup` · FP 121 · GC 21 · V 5 | `components/check/`, `components/checkup/`: read in the browser, no request sent | PASS |
@@ -166,11 +166,11 @@ have one row per finding, not one per cell. Older checks, the plan docs and the 
 - Credits: AI tools wrote the code, pages, motion and 3D. "I built everything myself" is gone.
 - README: second recall check added. Credits: Upstash is used and the repo is public.
 
-## Cards (for the planner; not re-rendered)
-1. **Card 3** (image and caption) says 1,179 tests. That was Dec 19. Dec 23: 1,327 passed. To refresh: change `docs/gf/run-facts.json`,
-   run `node scripts/gallery-cards/render.ts`, then change "passed on Dec 19" in `DEVPOST-LONG.template.md`.
-2. **Card 5** says "no permissions". Safer: "no extra permissions; it runs on four sites only".
-3. **Card 12** shows only the 17% recall. The newer check is 20.2% (13.0% to 25.4%). Both are true; the write-up gives both.
+## Cards (fixed and redrawn Dec 23, branch `cards-refresh`)
+1. **Card 3** now says 1,327 tests, from a full run on Dec 23. To refresh: change `docs/gf/run-facts.json`,
+   run `node scripts/gallery-cards/render.ts`, then change "passed on Dec 23" in `DEVPOST-LONG.template.md`.
+2. **Card 5** now says "no extra permissions; it runs on four sites only".
+3. **Card 12** keeps about 17% as the big number and adds 20.2% (13.0% to 25.4%) on a larger check.
 
 ## Video (v5, cannot be re-recorded)
 1. "A finder just offered to get it back for 25%": a made-up offer. The church and amount are real. The video labels it an example on screen.
