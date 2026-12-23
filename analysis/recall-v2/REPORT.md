@@ -8,7 +8,8 @@ model Claude Sonnet 5.5), not a person. No person has checked these labels or th
 
 **Report only.** No site page, Devpost file, card, video, matcher rule or `public-data/` file was changed. The planner
 decides whether any site number changes. The plan was written and committed first: [PLAN.md](PLAN.md) (commit `953d4cf`,
-before any pair was drawn or labelled). Numbers: [results.json](results.json). Spend: [spend.json](spend.json).
+before any pair was drawn or labelled; the one later code change, `c7c0747`, only made the draw build its lists faster
+and picks the same pairs). Numbers: [results.json](results.json). Spend: [spend.json](spend.json).
 
 ## The short answer
 
@@ -100,13 +101,16 @@ Plain reading:
 | Recall of Confirmed + Likely | (mid 21.8%) | 13.8% to 26.9% |
 | Recall of Confirmed, allowing for matches the wide search cannot see (÷ 0.986) | (mid 20.4%) | 12.8% to 25.1% |
 
+"Point" is the observed-share estimate, as in the original check. "Mid" is the middle of the simulation, which runs a
+little higher (20.6% for the first row). Only the "mid" value was computed for the other two rows.
+
 ## Why not half as wide
 
 The plan's sizing assumed the zero-hit groups would stay at zero. They did not: the biggest group found 1 in 400 and
 the second 2 in 400. A few hits in a group of 200,000 pairs move the total a lot (1 in 400 of 204,698 ≈ 512 missed
-pairs), so the high end of "missed" (and the low end of recall) stays wider than the sizing run. Reaching half would need
-roughly 1,000+ pairs in the biggest group alone. At the measured $0.013 per 40-pair call that would cost well under $1 more; this job did not do it, because the
-plan fixed the sample size before labeling.
+pairs), so the high end of "missed" (and the low end of recall) stays wider than the sizing run. I did not size what
+half would take; it would need a much bigger sample of the biggest groups (a guess, not checked). Labeling is cheap
+(about $0.013 per 40-pair call), but this job added no pairs, because the plan fixed the sample size before labeling.
 
 ## Honest limits
 
