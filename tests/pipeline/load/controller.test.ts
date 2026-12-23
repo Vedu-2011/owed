@@ -255,6 +255,31 @@ describe.runIf(haveDuckDB || process.env.REQUIRE_CONTROLLER_DUCKDB === "1")("Duc
     expect(exportedRows(parquet).map((row) => row.ownerName)).toEqual(["Moon Moth PTA"]);
   });
 
+  it("writes the same bytes every time, whatever order the rows and parts arrive in", () => {
+    const { csv, parquet } = testPaths();
+    const partTwo = join(dirname(csv), "part2.csv");
+    const again = join(dirname(csv), "again.parquet");
+    const shuffled = join(dirname(csv), "shuffled.parquet");
+    const org = { PROPERTY_ID: "0900", OWNER_NAME: "Moon Moth PTA", CASH_REPORTED: "10" };
+    // Rows that tie on the property number and differ in only one later column, blanks and an exact repeat included.
+    const rows: Fixture[] = [
+      { ...org, NUMBER_OF_PENDING_CLAIMS: "1" }, { ...org, HOLDER_NAME: "Velvet Kite Inc." }, { ...org, OWNER_CITY: "Larkspur Vale" },
+      { ...org, OWNER_ZIP: "00235" }, { ...org, OWNER_STREET_1: "7 Other Road" }, { ...org, PROPERTY_TYPE: "Uncashed check" },
+      { ...org, OWNER_NAME: "Glass Finch Fndn" }, org, org,
+      ...Array.from({ length: 40 }, (_, i) => ({ ...org, PROPERTY_ID: String(1000 + ((i * 7) % 40)) })),
+    ];
+    const [first, second] = [rows.slice(0, 20), rows.slice(20)];
+    writeCsv(csv, first);
+    writeCsv(partTwo, second);
+    loadController([csv, partTwo], parquet);
+    loadController([csv, partTwo], again);
+    writeCsv(csv, first.toReversed());
+    writeCsv(partTwo, second.toReversed());
+    loadController([partTwo, csv], shuffled);
+    expect(readFileSync(again).equals(readFileSync(parquet))).toBe(true);
+    expect(readFileSync(shuffled).equals(readFileSync(parquet))).toBe(true);
+  });
+
   it("keeps the prior Parquet if a replacement fails to parse", () => {
     const { csv, parquet } = testPaths();
     writeCsv(csv, [{ PROPERTY_ID: "0020", OWNER_NAME: "Moon Moth PTA" }]);

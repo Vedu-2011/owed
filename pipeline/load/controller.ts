@@ -195,6 +195,9 @@ export function loadController(csvPaths: readonly string[], parquetPath: string)
         CASE WHEN d.id IS NULL THEN amount END AS amount, type, holder,
         NULL::VARCHAR AS "reportedOn", "claimState"
       FROM owners o LEFT JOIN disputed d ON o.id = d.id WHERE kept
+      -- Sorted by every column, so rows that tie are identical and the same input always gives the same bytes. The matcher's
+      -- run key hashes this file.
+      ORDER BY ALL ASC NULLS LAST
     ) TO ${sqlString(resolve(partial))} (FORMAT PARQUET, COMPRESSION ZSTD);
   `;
 
