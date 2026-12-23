@@ -23,7 +23,7 @@ const pic = f => `<body style="margin:0;background:#0A4A30;height:100vh;display:
 const END = `<body style="margin:0;background:#0A4A30;color:#fff;font-family:Helvetica,Arial,sans-serif;height:100vh;display:flex;align-items:center;justify-content:center"><div style="text-align:center"><p style="font-size:44px;margin:0 0 28px;color:#FBEFD3;font-weight:600">Owed</p><p style="font-size:112px;font-weight:700;margin:0;letter-spacing:-1px">owed-ashen.vercel.app</p><p style="font-size:40px;margin:36px 0 0">Free. No sign-up. English and Spanish.</p><p style="display:inline-block;margin-top:56px;font-size:34px;font-weight:600;background:#FBEFD3;color:#0A4A30;padding:16px 34px;border-radius:999px">Winner: Best Education &amp; Social Impact, BUILD 4 ALL</p></div></body>`;
 const SLUGS = buildClips().map(c => c.slug);
 const CLIPS = [
-  // Home (Dec 23 look): type "somis" → the action card (money + claim kit ready) → "Got a finder's offer? Check it" → 25% → Stop. Must stay under ~14 s raw.
+  // Home (Dec 23 look): type "somis" → the action card (money + claim kit ready) → "Got a finder's offer? Check it" → 25% → Stop. About 16.5 s raw; make-video speeds it up about 1.3x to fit his 12 s line (cap 2x).
   ["00-open", D, async p => {
     await p.goto(`${BASE}/`); await p.locator('form[data-ready="true"]').waitFor(); await w(p, 1300); // the total counts up first
     await glide(p, 'input[name="q"]', true, 12);
