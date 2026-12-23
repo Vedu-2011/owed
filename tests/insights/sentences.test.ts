@@ -81,9 +81,19 @@ describe("treasurer tips", () => {
 
   it("follows the biggest types, no repeats, ends with the yearly check", () => {
     const tips = treasurerTips(sample());
-    expect(tips.map((t) => t.id)).toEqual(["owedByBusiness", "accounts", "uncashed", "insurance", "yearly"]);
-    expect(tips[0].because).toBe('Why: $18,250 is in "Accounts Payable".');
+    expect(tips.map((t) => t.id)).toEqual(["owedByBusiness", "uncashed", "accounts", "mail", "yearly"]);
+    expect(tips[0].because).toMatch(/^Why: \d+ payments \(\$[\d,]+\) in "Accounts Payable"\.$/);
     expect(tips.at(-1)!.because).toBeNull();
+  });
+
+  it("ranks by number of payments: one huge commission payment does not lead (EN + ES)", () => {
+    const d = skewed(1_528_861, 1);
+    const tips = treasurerTips(d);
+    expect(tips[0].id).toBe("owedByBusiness");
+    expect(tips[0].because).toBe('Why: 40 payments ($1,000) in "Accounts Payable".');
+    expect(tips[1].id).toBe("payouts");
+    expect(tips[1].because).toBe('Why: 1 payment ($1,528,861) in "Commissions".');
+    expect(treasurerTips(d, "es")[1].because).toBe("Por qué: 1 pago ($1,528,861) en «Comisiones».");
   });
 });
 
@@ -125,7 +135,8 @@ describe("spreadLines", () => {
     const s = spreadLines(sample())!;
     expect(s.middle).toBe("The middle group is owed $912. The average is $1,546, higher because a few big amounts pull it up.");
     expect(s.under500).toBe("13 groups of 30 are owed under $500.");
-    expect(s.biggest).toBe("The biggest single payment is 26% of all the money (accounts payable).");
+    expect(s.biggest).toBe("One single payment (accounts payable) is 26% of all the money. It is one payment, not a pattern.");
+    expect(spreadLines(sample(), "es")!.biggest).toBe("Un solo pago (accounts payable) es el 26% de todo el dinero. Es un pago, no un patrón.");
     expect(spreadLines(sample(), "es")!.under500).toBe("13 grupos de 30 tienen menos de $500.");
   });
   it("leaves out the biggest-payment line when its share is 0", () => {

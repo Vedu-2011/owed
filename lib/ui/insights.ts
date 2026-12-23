@@ -126,13 +126,13 @@ export function spreadLines(d: Insights, lang: Lang = "en"): SpreadLines | null 
     return {
       middle: `El grupo del medio tiene ${median}. El promedio es ${mean}${pulled ? ", más alto porque unas pocas cantidades grandes lo suben" : ""}.`,
       under500: `${small} de ${of} tienen menos de $500.`,
-      biggest: st.topPropertyShare > 0 ? `El pago más grande es el ${share} de todo el dinero (${label}).` : null,
+      biggest: st.topPropertyShare > 0 ? `Un solo pago (${label}) es el ${share} de todo el dinero. Es un pago, no un patrón.` : null,
     };
   }
   return {
     middle: `The middle group is owed ${median}. The average is ${mean}${pulled ? ", higher because a few big amounts pull it up" : ""}.`,
     under500: `${small} of ${of} ${st.groupsUnder500 === 1 ? "is" : "are"} owed under $500.`,
-    biggest: st.topPropertyShare > 0 ? `The biggest single payment is ${share} of all the money (${label}).` : null,
+    biggest: st.topPropertyShare > 0 ? `One single payment (${label}) is ${share} of all the money. It is one payment, not a pattern.` : null,
   };
 }
 
@@ -193,16 +193,22 @@ export function tipFor(code: string): Tip | null {
 
 export interface ShownTip { id: TipId; text: string; because: string | null }
 
-/** Tips for the biggest property types (by dollars), no repeats, at most `max`, always ending with the yearly check. */
+/**
+ * Tips for the most common property types (by number of payments, then dollars), no repeats, at most `max`, always ending
+ * with the yearly check. Ranked by count so one huge payment (one group's commission) never leads as if it were a pattern.
+ */
 export function treasurerTips(d: Insights, lang: Lang = "en", lookAt = 6, max = 4): ShownTip[] {
   const out: ShownTip[] = [];
-  for (const t of byCashDesc(d.byPropertyType).slice(0, lookAt)) {
+  const byCount = [...d.byPropertyType].filter((t) => t.properties > 0)
+    .sort((a, b) => b.properties - a.properties || b.cash - a.cash);
+  for (const t of byCount.slice(0, lookAt)) {
     const tip = tipFor(t.code);
     if (!tip || out.some((o) => o.id === tip.id) || out.length >= max) continue;
     const label = lang === "es" ? t.labelEs : t.label;
+    const n = t.properties.toLocaleString("en-US");
     const because = lang === "es"
-      ? `Por qué: ${formatDollars(t.cash)} están en «${label}».`
-      : `Why: ${formatDollars(t.cash)} is in "${label}".`;
+      ? `Por qué: ${n} ${t.properties === 1 ? "pago" : "pagos"} (${formatDollars(t.cash)}) en «${label}».`
+      : `Why: ${n} ${t.properties === 1 ? "payment" : "payments"} (${formatDollars(t.cash)}) in "${label}".`;
     out.push({ id: tip.id, text: lang === "es" ? tip.es : tip.en, because });
   }
   out.push({ id: YEARLY.id, text: lang === "es" ? YEARLY.es : YEARLY.en, because: null });
