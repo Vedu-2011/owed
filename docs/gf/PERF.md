@@ -4,15 +4,16 @@ Lighthouse 13.9.1 on a local production build (`OWED_DATA=live npm run build`, `
 
 | Page | Phone before (perf/a11y/best) | Phone after | Laptop before | Laptop after |
 |---|---|---|---|---|
-| / | 89 / 100 / 100 (LCP 1.1s, TBT 457ms, CLS 0.00) | same (not re-run) | 100 / 100 / 100 (LCP 0.3s, TBT 19ms, CLS 0.00) | same (not re-run) |
-| /check (example verdict link) | 86 / 100 / 100 (LCP 0.8s, TBT 571ms, CLS 0.00) | same (not re-run) | 100 / 100 / 100 (LCP 0.2s, TBT 0ms, CLS 0.00) | same (not re-run) |
-| /check/packet?org=770039617 | 100 / 100 / 100 (LCP 0.8s, TBT 12ms, CLS 0.00) | same (not re-run) | 100 / 100 / 100 (LCP 0.2s, TBT 0ms, CLS 0.00) | same (not re-run) |
-| /insights | 100 / 100 / 100 (LCP 0.8s, TBT 57ms, CLS 0.00) | same (not re-run) | 100 / 100 / 100 (LCP 0.2s, TBT 0ms, CLS 0.00) | same (not re-run) |
-| /research | 100 / 100 / 100 (LCP 0.9s, TBT 0ms, CLS 0.00) | same (not re-run) | 100 / 100 / 100 (LCP 0.2s, TBT 0ms, CLS 0.00) | same (not re-run) |
+| / | 89 / 100 / 100 (LCP 1.1s, TBT 457ms, CLS 0.00) | unchanged (not re-run) | 100 / 100 / 100 (LCP 0.3s, TBT 19ms, CLS 0.00) | unchanged (not re-run) |
+| /check (example verdict link) | 86 / 100 / 100 (LCP 0.8s, TBT 571ms, CLS 0.00) | unchanged (not re-run) | 100 / 100 / 100 (LCP 0.2s, TBT 0ms, CLS 0.00) | unchanged (not re-run) |
+| /check/packet?org=770039617 | 100 / 100 / 100 (LCP 0.8s, TBT 12ms, CLS 0.00) | unchanged (not re-run) | 100 / 100 / 100 (LCP 0.2s, TBT 0ms, CLS 0.00) | unchanged (not re-run) |
+| /insights | 100 / 100 / 100 (LCP 0.8s, TBT 57ms, CLS 0.00) | unchanged (not re-run) | 100 / 100 / 100 (LCP 0.2s, TBT 0ms, CLS 0.00) | unchanged (not re-run) |
+| /research | 100 / 100 / 100 (LCP 0.9s, TBT 0ms, CLS 0.00) | unchanged (not re-run) | 100 / 100 / 100 (LCP 0.2s, TBT 0ms, CLS 0.00) | unchanged (not re-run) |
 | /extension | 98 / 100 / 100 (LCP 2.4s, TBT 0ms, CLS 0.00) | 100 / 100 / 100 (LCP 1.9s, TBT 19ms, CLS 0.00) | 100 / 100 / 100 (LCP 0.5s, TBT 0ms, CLS 0.00) | 100 / 100 / 100 (LCP 0.4s, TBT 0ms, CLS 0.00) |
-| /es | 100 / 100 / 100 (LCP 1.1s, TBT 0ms, CLS 0.00) | same (not re-run) | 100 / 100 / 100 (LCP 0.3s, TBT 0ms, CLS 0.00) | same (not re-run) |
+| /es | 100 / 100 / 100 (LCP 1.1s, TBT 0ms, CLS 0.00) | unchanged (not re-run) | 100 / 100 / 100 (LCP 0.3s, TBT 0ms, CLS 0.00) | unchanged (not re-run) |
+| /es/extension | not measured before | 100 / 100 / 100 (LCP 0.8s, TBT 0ms, CLS 0.00) | not measured before | 100 / 100 / 100 (LCP 0.4s, TBT 0ms, CLS 0.00) |
 
-("/es" and "/es/extension" are the Spanish pages; /es/extension was only measured after.)
+("/es" is the Spanish home. /es/extension was only measured after.)
 
 ## What I found
 - Accessibility was already 100 and best practices 100 on every page I measured, on phone and laptop. Nothing to fix there.
