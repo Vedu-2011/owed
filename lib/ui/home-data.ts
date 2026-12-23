@@ -138,7 +138,10 @@ export function plainType(type: string): string {
 
 export interface FindCard {
   ein: string; name: string; city: string; county: string | null; kind: OrgKind;
-  amount: number; type: string; holder: string; ownerName: string; why: string[];
+  amount: number; type: string;
+  /** The State's own text, with its code ("AC01: CHECKING ACCOUNTS"). */
+  rawType: string;
+  holder: string; ownerName: string; why: string[];
 }
 
 /**
@@ -157,7 +160,7 @@ export function findPool(results: readonly OrgResult[], n = 40): FindCard[] {
     if (!best?.p) continue;
     cards.push({
       ein: r.org.ein, name: r.org.name, city: r.org.city, county: r.org.county, kind: r.org.kind,
-      amount: best.p.amount ?? 0, type: plainType(best.p.type), holder: best.p.holder, ownerName: best.p.ownerName, why: best.m.why,
+      amount: best.p.amount ?? 0, type: plainType(best.p.type), rawType: best.p.type, holder: best.p.holder, ownerName: best.p.ownerName, why: best.m.why,
     });
   }
   if (cards.length <= n) return cards;

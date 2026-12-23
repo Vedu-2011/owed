@@ -92,7 +92,7 @@ describe("ActionResult", () => {
     expect(html).toContain('href="/es/check/packet?org=123456789"');
     expect(html).toContain("Siguiente paso:");
     expect(html).toContain('href="/es/check?amount=1314.20&amp;org=123456789"');
-    expect(html).toContain("Nunca pague a nadie por reclamar.");
+    expect(html).toContain("Nunca le pague a nadie para reclamar.");
   });
   it.each([["en"], ["es"]] as const)("Likely (%s): says it could not confirm, no kit, no money, no ClaimIt claim button", (lang) => {
     const html = renderToStaticMarkup(<ActionResult data={likely} lang={lang} headingId="t" />);

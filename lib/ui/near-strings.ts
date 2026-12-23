@@ -59,7 +59,7 @@ export const NEAR_EN: NearStrings = {
 export const NEAR_ES: NearStrings = {
   title: "Dinero cerca de usted",
   label: "Escriba un código postal o una ciudad",
-  placeholder: "Como 95814 o Fresno",
+  placeholder: "95814 o Fresno",
   button: "Mostrar",
   hint: "Usa la ciudad y el código postal del registro del IRS de cada grupo.",
   zipHere: (zip, town) => `Código postal ${zip}, ${town}`,

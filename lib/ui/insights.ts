@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { InsightsSchema, type Insights } from "@/lib/schema/insights";
 import { DATA_DIR } from "@/lib/ui/data";
+import { plainType } from "@/lib/ui/home-data";
 import { formatDollars } from "@/lib/ui/money";
 
 type Lang = "en" | "es";
@@ -79,7 +80,7 @@ export function finderLine(d: Insights, lang: Lang = "en"): string {
   const fee = formatDollars(d.finderFee.maxFeesAvoided);
   const cap = `${d.finderFee.capPct}%`;
   return lang === "es"
-    ? `Si cada grupo usara un buscador al límite de ${cap}, los buscadores podrían quedarse con hasta ${fee}. Reclamar directamente con el Estado es gratis.`
+    ? `Si cada grupo usara un buscador al límite del ${cap}, los buscadores podrían quedarse con hasta ${fee}. Reclamar directamente con el Estado es gratis.`
     : `If every group used a finder at the ${cap} cap, finders could take up to ${fee}. Claiming straight from the State is free.`;
 }
 
@@ -127,8 +128,8 @@ export function spreadLines(d: Insights, lang: Lang = "en"): SpreadLines | null 
   const shareEs = share.startsWith("menos") ? share : `el ${share}`;
   if (lang === "es") {
     return {
-      middle: `El grupo del medio tiene ${median}. El promedio es ${mean}${pulled ? ", más alto porque unas pocas cantidades grandes lo suben" : ""}.`,
-      under500: `${small} de ${of} tienen menos de $500.`,
+      middle: `Al grupo del medio le deben ${median}. El promedio es ${mean}${pulled ? ", más alto porque unas pocas cantidades grandes lo suben" : ""}.`,
+      under500: `A ${small} de ${of} ${st.groupsUnder500 === 1 ? "le" : "les"} deben menos de $500.`,
       biggest: st.topPropertyShare > 0 ? `Un solo pago (${label}) es ${shareEs} de todo el dinero.${alone ? " Es un pago, no un patrón." : ""}` : null,
     };
   }
@@ -216,4 +217,14 @@ export function treasurerTips(d: Insights, lang: Lang = "en", lookAt = 6, max = 
   }
   out.push({ id: YEARLY.id, text: lang === "es" ? YEARLY.es : YEARLY.en, because: null });
   return out;
+}
+
+/**
+ * The kind of money in the page's language: the Spanish label from insights.json when the code has one,
+ * otherwise the State's own English words. `lang` is the language of the text, for the lang attribute.
+ */
+export function typeName(type: string, lang: Lang, d: Insights | null = readInsights()): { text: string; lang: Lang } {
+  const code = type.split(":")[0].trim();
+  const es = lang === "es" ? d?.byPropertyType.find((t) => t.code === code)?.labelEs : undefined;
+  return es ? { text: es, lang: "es" } : { text: plainType(type), lang: "en" };
 }

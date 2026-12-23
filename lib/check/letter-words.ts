@@ -81,7 +81,7 @@ const ES: LetterWords = {
       "Estimado propietario:\n\nNuestros registros muestran $1,250.00 en propiedad no reclamada que el Estado de California tiene a su nombre. " +
       "Podemos ayudarle a presentar el reclamo por una comisión de 8% del monto recuperado, que se cobra solo después de que el Estado le pague. " +
       "Usted también puede reclamarlo gratis. Escríbanos con sus preguntas. Le diremos qué propiedad es antes de que firme algo." },
-    { id: "overCap", label: "Más del límite de 10%", text:
+    { id: "overCap", label: "Más del límite del 10%", text:
       "Hola:\n\nEncontramos $4,800.00 en fondos no reclamados para usted. Nuestra comisión es 25% del dinero que recuperemos, que se paga cuando lo reciba. " +
       "Responda a este correo para empezar." },
     { id: "scam", label: "Una estafa", text:

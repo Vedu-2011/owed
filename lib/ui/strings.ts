@@ -109,7 +109,7 @@ export const UI_ES: UiStrings = {
   liveBefore: "California guarda este dinero para ellos. Solo cuento coincidencias confirmadas. Del archivo del Contralor del Estado con fecha del",
   searchTitle: "¿A su grupo le deben dinero?",
   searchLabel: "Organización benéfica, PTA, club de apoyo o ciudad",
-  searchPlaceholder: "Escriba el nombre de un grupo o una ciudad",
+  searchPlaceholder: "Nombre de un grupo o ciudad",
   searchButton: "Buscar",
   none: (q) => `No encontré nada para "${q}". Pruebe con una palabra del nombre, o con la ciudad.`,
   found: (n, q) => `${n} ${n === 1 ? "grupo encontrado" : "grupos encontrados"} para "${q}".`,

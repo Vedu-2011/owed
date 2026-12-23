@@ -32,7 +32,7 @@ describe("homeMetaText", () => {
   it("says 'other kinds of groups' when more kinds remain, in both languages", () => {
     const many = [org("health", 500), org("faith", 400), org("youth", 300), org("food", 200), org("pta", 100)];
     expect(homeMetaText(many, "en").description).toContain("Health groups, faith groups, youth groups and 2 other kinds of groups.");
-    expect(homeMetaText(many, "es").description).toContain("y 2 otros tipos de grupos.");
+    expect(homeMetaText(many, "es").description).toContain("y otros 2 tipos de grupos.");
   });
   it("falls back to plain words with no money", () => {
     expect(homeMetaText([], "en").description).not.toMatch(/\$/);

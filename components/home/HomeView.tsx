@@ -30,7 +30,7 @@ import {
   amountBuckets, claimStarted, halfBelow, hasRecordDates, mostRecords, owedUnder, namedKinds, newestRecords, otherKindCount, SMALL_FIRST_UNDER,
   smallFirstPicks, smallGroupPicks,
 } from "@/lib/ui/small-groups";
-import { readInsights } from "@/lib/ui/insights";
+import { readInsights, typeName } from "@/lib/ui/insights";
 import { readStats } from "@/lib/ui/stats";
 import { FRONT_DOOR } from "@/lib/ui/front-door-strings";
 import { maxFinderFee } from "@/lib/check/rules";
@@ -236,7 +236,7 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
             <ShareLines lines={lines} share={share} h={h} />
           </div>
           <div className="lg:sticky lg:top-32">
-            <RandomFind pool={findPool(results)} orgBase={t.orgBase} lang={lang} />
+            <RandomFind pool={findPool(results).map((c) => ({ ...c, type: typeName(c.rawType, lang).text }))} orgBase={t.orgBase} lang={lang} />
           </div>
         </div>
       </section>

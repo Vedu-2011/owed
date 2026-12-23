@@ -214,7 +214,7 @@ export const HOME_ES: HomeStrings = {
   kindNouns: { health: "grupos de salud", faith: "grupos de fe", youth: "grupos juveniles", schools: "grupos escolares", food: "bancos de alimentos", other: "otras organizaciones" },
   heroKinds: (nouns, other) => {
     const words = nouns.map((w, i) => (i === 0 ? w[0].toUpperCase() + w.slice(1) : w));
-    if (other > 0) return `${words.join(", ")} y ${other} ${other === 1 ? "otro tipo" : "otros tipos"} de grupos.`;
+    if (other > 0) return `${words.join(", ")} y ${other === 1 ? "otro tipo" : `otros ${other} tipos`} de grupos.`;
     return words.length > 1 ? `${words.slice(0, -1).join(", ")} y ${words[words.length - 1]}.` : `${words.join(", ")}.`;
   },
   halfBelow: (d) => `Al grupo del medio le deben ${d}. A la mitad le deben eso o menos.`,

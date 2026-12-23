@@ -56,7 +56,7 @@ export const CENTER_ES: CenterWords = {
   lawCapLead: "El Código de Procedimiento Civil de California §1582 dice que la comisión de un buscador debe ser (en inglés)",
   lawUpfrontLead: "También dice que un acuerdo no es válido si (en inglés)",
   lawLink: "Leer la ley (libro de leyes del Contralor, feb. 2026, en inglés)",
-  examplesHeading: "El límite de 10% en dólares",
+  examplesHeading: "El límite del 10% en dólares",
   examplesNote: "Cantidades de ejemplo. El límite se redondea hacia abajo al centavo, así nunca pasa del 10%.",
   exampleCols: { amount: "Dinero que tiene el Estado", cap: "Lo máximo que puede cobrar un buscador", keep: "Lo que le queda a usted con esa comisión" },
   samplesHeading: "Pruebe una oferta de ejemplo",

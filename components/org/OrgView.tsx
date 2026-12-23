@@ -20,6 +20,7 @@ import { OK_CLAIM_URL, readAllOkOrgs, readOkOrg } from "@/lib/ui/ok-data";
 import { groupRows, kindGroupOf, plainType } from "@/lib/ui/home-data";
 import { HOME_STRINGS } from "@/lib/ui/home-strings";
 import { formatDate, formatDollars, tierTotal } from "@/lib/ui/money";
+import { typeName } from "@/lib/ui/insights";
 import { ORG_STRINGS } from "@/lib/ui/org-strings";
 import { UI_STRINGS, type Lang, type UiStrings } from "@/lib/ui/strings";
 import { EXTRA_RECORD } from "@/lib/ui/more-records";
@@ -200,6 +201,7 @@ function PropertyCard({ match, property, t, lang, extra, firstExtra, sameWhyAs }
   const style = TIER_STYLE[match.tier];
   const claim = t.claim[property.claimState];
   const plain = plainType(property.type);
+  const kind = typeName(property.type, lang);
   return (
     <li
       className={`space-y-3 p-5 ${CARD} ${extra ? EXTRA_RECORD : ""} focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus`}
@@ -211,10 +213,10 @@ function PropertyCard({ match, property, t, lang, extra, firstExtra, sameWhyAs }
         </p>
         <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[15px] font-semibold ${style.badge}`}><span aria-hidden>{style.icon}</span>{tier.label}</span>
       </div>
-      {property.amount === null && <p className="text-base text-quiet">{t.notCash(plain)}</p>}
+      {property.amount === null && <p className="text-base text-quiet">{t.notCash(kind.text)}</p>}
       <dl className="grid grid-cols-1 gap-x-6 gap-y-1 text-base sm:grid-cols-[auto_1fr] sm:gap-y-2">
         <dt className="font-semibold text-quiet">{t.kind}</dt>
-        <dd><span lang="en">{plain}</span>{plain !== property.type ? <span className="text-quiet"> ({o.stateCode}: <span lang="en">{property.type.split(/\s*[:-]\s*/)[0]}</span>)</span> : null}</dd>
+        <dd><span lang={kind.lang}>{kind.text}</span>{plain !== property.type ? <span className="text-quiet"> ({o.stateCode}: <span lang="en">{property.type.split(/\s*[:-]\s*/)[0]}</span>)</span> : null}</dd>
         <dt className="font-semibold text-quiet">{t.reportedBy}</dt><dd lang="en">{property.holder}</dd>
         {/* The State's file leaves this blank on most records; an empty row on every card is just noise. */}
         {property.reportedOn ? <><dt className="font-semibold text-quiet">{t.reportedOn}</dt><dd>{formatDate(property.reportedOn, lang)}</dd></> : null}

@@ -68,6 +68,8 @@ export interface ResearchStrings {
   oddsCell: (or: string, lo: string, hi: string) => string;
   comparedTo: (ref: string) => string;
   labelsInEnglish: string | null;
+  /** The data file's own note, in the page's language. Null = print the file's English note. */
+  leftNote: string | null;
   leftReproduce: (command: string, seed: string) => string;
   downloadsTitle: string;
   downloadsSub: string;
@@ -176,6 +178,7 @@ export const RESEARCH_EN: ResearchStrings = {
   oddsCell: (or, lo, hi) => `${or} (${lo} to ${hi})`,
   comparedTo: (ref) => `vs ${ref}`,
   labelsInEnglish: null,
+  leftNote: null,
   leftReproduce: (command, seed) => `Rebuild it: ${command} (fixed seed ${seed}).`,
   downloadsTitle: "Download the data",
   downloadsSub: "Plain CSV and text files. Organizations only. Free to use; please cite.",
@@ -297,10 +300,11 @@ export const RESEARCH_ES: ResearchStrings = {
   rangeCell: (pct, lo, hi) => `${pct} (${lo} a ${hi})`,
   modelTitle: (n, events) => `Modelo: probabilidades (odds) de tener dinero Confirmado, todo a la vez (${n} organizaciones, ${events} con dinero)`,
   colTerm: "Comparado con",
-  colOdds: "Razón de momios (rango 95%)",
+  colOdds: "Razón de probabilidades (odds ratio, rango 95%)",
   oddsCell: (or, lo, hi) => `${or} (${lo} a ${hi})`,
   comparedTo: (ref) => `frente a ${ref}`,
-  labelsInEnglish: "Los nombres de los grupos están en inglés, como en los códigos del IRS.",
+  labelsInEnglish: "Algunos nombres de las tablas están en inglés, como en los códigos del IRS.",
+  leftNote: "Solo totales. Aquí no aparece ninguna organización, dirección ni persona. Los conteos Confirmados de 1 a 4 están ocultos, y cuando solo una celda de una tabla está oculta, también se oculta la siguiente más pequeña. Los conteos de 0 sí se muestran. Solo para aprender y revisar. No es consejo financiero ni legal.",
   leftReproduce: (command, seed) => `Para rehacerlo: ${command} (semilla fija ${seed}).`,
   downloadsTitle: "Descargar los datos",
   downloadsSub: "Archivos CSV y de texto simples. Solo organizaciones. Libres de usar; por favor cite.",
@@ -332,7 +336,7 @@ export const RESEARCH_ES: ResearchStrings = {
   open: [
     { title: "¿Cuánto no encuentra Owed?", body: "Pedir a dos personas con experiencia en finanzas de organizaciones que etiqueten unos cientos de pares al azar, decir cada cuánto coinciden y estimar cobertura y precisión por tamaño del grupo, con rangos." },
     { title: "¿Quién se queda atrás, y por qué?", body: "Comparar los grupos con dinero en el Estado con todas las organizaciones por ingresos, antigüedad, condado y tipo, y probar si los grupos que se mudaron quedan sin contar." },
-    { title: "¿Cuánto cobran de verdad los buscadores?", body: "Comparar el tope legal de 10% con lo que los buscadores pagados cobraron de verdad, con registros de reclamos del Estado por tipo de reclamante si el Estado los comparte." },
+    { title: "¿Cuánto cobran de verdad los buscadores?", body: "Comparar el tope legal del 10% con lo que los buscadores pagados cobraron de verdad, con registros de reclamos del Estado por tipo de reclamante si el Estado los comparte." },
     { title: "¿De dónde viene el dinero?", body: "Seguir varias versiones del archivo del Estado en el tiempo: cuánto esperan las propiedades y si unas pocas entidades explican la mayor parte del dinero." },
     { title: "¿Ayuda avisarle a un grupo?", body: "Enviar avisos, con permiso, a una mitad al azar de los grupos encontrados y comparar los reclamos después. Esto necesita una revisión ética y un socio; no lo haría solo." },
   ],

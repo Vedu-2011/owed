@@ -72,7 +72,7 @@ function Chart({ table, rows, t, lang }: { table: ExploreTable; rows: ExploreRow
       <ul className="space-y-3" aria-hidden="true">
         {shown.map((r) => (
           <li key={r.id} className="grid grid-cols-1 gap-x-4 gap-y-1 sm:grid-cols-[14rem_1fr_auto] sm:items-center">
-            <span className="truncate text-base font-semibold" title={labelOf(table, r, t)}>{labelOf(table, r, t)}</span>
+            <span className="min-w-0 text-base font-semibold" title={labelOf(table, r, t)}>{labelOf(table, r, t)}</span>
             <span className="relative block h-4 rounded-full bg-field">
               <span className="absolute inset-y-0 left-0 block rounded-full bg-money" style={{ width: `${value(r) > 0 ? Math.max(0.5, pct(value(r))) : 0}%` }} />
               {r.lo !== null && r.hi !== null ? (

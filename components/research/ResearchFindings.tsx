@@ -2,7 +2,7 @@
 // Server components. Everything here is words + numbers from the data files; the chart also writes every value as text.
 import type { BandRow, Citation, FindingNumbers } from "@/lib/ui/research-findings";
 import type { LabStrings, Fmt } from "@/lib/ui/research-lab-strings";
-import { CARD, int, num2, pct, type Lang } from "./ResearchTables";
+import { CARD, bandLabel, int, num2, pct, type Lang } from "./ResearchTables";
 
 export function makeFmt(lang: Lang): Fmt {
   const one = (x: number) => new Intl.NumberFormat(lang === "es" ? "es-US" : "en-US", { maximumFractionDigits: 1 }).format(x);
@@ -64,7 +64,7 @@ export function SizeChart({ rows, lab, lang }: { rows: BandRow[]; lab: LabString
       <ul className="space-y-3">
         {rows.map((r) => (
           <li key={r.id} className="space-y-1" data-testid={`band-${r.id}`}>
-            <span className="block text-base font-semibold">{r.label}</span>
+            <span className="block text-base font-semibold">{bandLabel("size-income", r.id, r.label, lang)}</span>
             <span className="relative block h-5 w-full rounded-md bg-field" aria-hidden="true">
               <span className="absolute inset-y-0 left-0 rounded-md bg-money" style={{ width: at(r.rate) }} />
               <span className="absolute top-1/2 h-1 -translate-y-1/2 bg-ink" style={{ left: at(r.lo), width: `calc(${at(r.hi)} - ${at(r.lo)})` }} />

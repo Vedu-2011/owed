@@ -3,6 +3,8 @@ import type { AccuracyCheck, LeftBehind, ResearchFacts } from "@/lib/ui/research
 import { precision } from "@/lib/ui/research";
 import type { ResearchStrings } from "@/lib/ui/research-strings";
 import { formatDate } from "@/lib/ui/money";
+import type { ViewId } from "@/components/explore/model";
+import { EXPLORE_ES } from "@/components/explore/strings";
 
 export type Lang = "en" | "es";
 
@@ -16,6 +18,28 @@ export const int = (n: number, lang: Lang) => n.toLocaleString(locale(lang));
 export const pct = (x: number, lang: Lang, digits = 1) =>
   new Intl.NumberFormat(locale(lang), { style: "percent", minimumFractionDigits: digits, maximumFractionDigits: digits }).format(x);
 export const num2 = (x: number, lang: Lang) => new Intl.NumberFormat(locale(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(x);
+
+/** The accuracy files write dates in English ("December 10, 2026"); the Spanish page writes them in Spanish. */
+function checkDate(date: string, lang: Lang): string {
+  const ms = Date.parse(`${date} UTC`);
+  return lang === "en" || Number.isNaN(ms) ? date : formatDate(new Date(ms).toISOString(), lang);
+}
+
+const VIEW_OF: Record<string, ViewId> = { "size-income": "size", "size-asset": "size", age: "age", field: "field" };
+
+/** A row's name in the page's language, with the same words as /explore. The file's English name when there is no Spanish. */
+export const bandLabel = (partition: string, id: string, label: string, lang: Lang): string =>
+  lang === "es" && VIEW_OF[partition] ? EXPLORE_ES.labelFor(VIEW_OF[partition], id, label) : label;
+
+const TITLE_ES: Record<string, string> = {
+  all: "Todas las organizaciones de California en el archivo del IRS",
+  "size-income": "Por ingresos (IRS INCOME_CD, última declaración)",
+  "size-asset": "Por bienes (IRS ASSET_CD, última declaración)",
+  age: "Por año de la decisión del IRS (IRS RULING, el año en que el IRS reconoció la exención)",
+  field: "Por área (código NTEE del IRS, primera letra; mis 14 grupos)",
+  subsection: "Por tipo de exención (IRS SUBSECTION)",
+  filing: "Por obligación de declarar (IRS FILING_REQ_CD; mis 4 grupos)",
+};
 
 function TableCard({ caption, testId, children }: { caption: string; testId: string; children: React.ReactNode }) {
   return (
@@ -75,7 +99,7 @@ export function ChecksTable({ checks, t, lang }: { checks: AccuracyCheck[]; t: R
             <tr key={c.id} className="odd:bg-paper" data-testid={`check-${c.id}`}>
               <th scope="row" className={`${TD} font-normal`}>
                 <span className="block font-semibold">{t.checkNames[c.id]}</span>
-                <span className="block text-sm text-quiet">{c.date}{c.beforeFix ? ` · ${t.beforeFix}` : ""}</span>
+                <span className="block text-sm text-quiet">{checkDate(c.date, lang)}{c.beforeFix ? ` · ${t.beforeFix}` : ""}</span>
               </th>
               <td className={`${TD} text-right tabular-nums`}>{int(c.shown, lang)}</td>
               <td className={`${TD} whitespace-nowrap tabular-nums`}>{t.result(c.same, c.different, c.cantTell)}</td>
@@ -105,7 +129,7 @@ export function LeftBehindBlock({ d, t, lang, tablesLabel }: { d: LeftBehind; t:
       <summary className="inline-flex min-h-12 cursor-pointer items-center text-lg font-semibold text-money underline underline-offset-4 hover:no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus">{tablesLabel}</summary>
       <div className="mt-4 space-y-6">
       {d.partitions.map((p) => (
-        <TableCard key={p.id} caption={p.title} testId={`partition-${p.id}`}>
+        <TableCard key={p.id} caption={lang === "es" ? TITLE_ES[p.id] ?? p.title : p.title} testId={`partition-${p.id}`}>
           <thead>
             <tr className="text-quiet">
               <th scope="col" className={TH}>{t.colGroup}</th>
@@ -117,7 +141,7 @@ export function LeftBehindBlock({ d, t, lang, tablesLabel }: { d: LeftBehind; t:
           <tbody>
             {p.cells.map((c) => (
               <tr key={c.id} className="odd:bg-paper">
-                <th scope="row" className={`${TD} font-semibold`}>{c.label}</th>
+                <th scope="row" className={`${TD} font-semibold`}>{bandLabel(p.id, c.id, c.label, lang)}</th>
                 <td className={`${TD} text-right tabular-nums`}>{int(c.orgs, lang)}</td>
                 <td className={`${TD} text-right tabular-nums`}>{c.suppressed || c.confirmed === null ? t.hidden : int(c.confirmed, lang)}</td>
                 <td className={`${TD} tabular-nums`}>
@@ -156,7 +180,7 @@ export function LeftBehindBlock({ d, t, lang, tablesLabel }: { d: LeftBehind; t:
       ) : null}
       </div>
       </details>
-      <p className="text-base text-quiet" lang="en">{d.disclosure}</p>
+      <p className="text-base text-quiet" lang={t.leftNote ? lang : "en"}>{t.leftNote ?? d.disclosure}</p>
       <p className="text-base text-quiet">{t.leftReproduce(d.reproduce.command, String(d.reproduce.seed))}</p>
     </div>
   );

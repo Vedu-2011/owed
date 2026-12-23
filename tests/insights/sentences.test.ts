@@ -64,7 +64,7 @@ describe("pct", () => {
 describe("finderLine", () => {
   it("uses capPct and maxFeesAvoided from the file", () => {
     expect(finderLine(sample())).toBe("If every group used a finder at the 10% cap, finders could take up to $4,637. Claiming straight from the State is free.");
-    expect(finderLine(sample(), "es")).toContain("al límite de 10%, los buscadores podrían quedarse con hasta $4,637");
+    expect(finderLine(sample(), "es")).toContain("al límite del 10%, los buscadores podrían quedarse con hasta $4,637");
     expect(finderLine(sample())).not.toMatch(/sav/i);
   });
 });
@@ -137,7 +137,7 @@ describe("spreadLines", () => {
     expect(s.under500).toBe("13 groups of 30 are owed under $500.");
     expect(s.biggest).toBe("One single payment (accounts payable) is 26% of all the money.");
     expect(spreadLines(sample(), "es")!.biggest).toBe("Un solo pago (cuentas por pagar) es el 26% de todo el dinero.");
-    expect(spreadLines(sample(), "es")!.under500).toBe("13 grupos de 30 tienen menos de $500.");
+    expect(spreadLines(sample(), "es")!.under500).toBe("A 13 grupos de 30 les deben menos de $500.");
   });
   it("adds 'one payment, not a pattern' when that type holds a single payment (EN + ES, under-1% grammar)", () => {
     const d = skewed(1_528_861, 1);

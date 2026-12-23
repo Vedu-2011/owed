@@ -69,7 +69,7 @@ export function NoticeView({ ein, lang }: { ein: string; lang: Lang }) {
               <table className="w-full text-left text-sm [overflow-wrap:anywhere] sm:text-base print:text-sm" data-testid="notice-proof">
                 <thead>
                   <tr className="bg-field">
-                    <th scope="col" className="px-1 py-1 sm:px-2 print:py-0.5">{o.partCol}</th>
+                    <th scope="col" className="px-1 [overflow-wrap:normal] py-1 sm:px-2 print:py-0.5">{o.partCol}</th>
                     <th scope="col" className="px-1 py-1 sm:px-2 print:py-0.5">{o.stateRecord}</th>
                     <th scope="col" className="px-1 py-1 sm:px-2 print:py-0.5">{o.irsRecord}</th>
                     <th scope="col" className="px-1 py-1 sm:px-2 print:py-0.5">{o.matchCol}</th>
@@ -78,7 +78,7 @@ export function NoticeView({ ein, lang }: { ein: string; lang: Lang }) {
                 <tbody>
                   {rows.map((r) => (
                     <tr key={r.field} className="align-top even:bg-paper">
-                      <th scope="row" className="px-1 py-1 font-semibold sm:px-2">{o.fields[r.field]}</th>
+                      <th scope="row" className="px-1 [overflow-wrap:normal] py-1 font-semibold sm:px-2">{o.fields[r.field]}</th>
                       <td className="px-1 py-1 sm:px-2" lang="en">{r.state ?? o.empty}</td>
                       <td className="px-1 py-1 sm:px-2" lang="en">{r.irs ?? o.empty}</td>
                       <td className="px-1 py-1 sm:px-2">{o.verdicts[r.verdict]}</td>

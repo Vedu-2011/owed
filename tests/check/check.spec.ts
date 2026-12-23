@@ -73,7 +73,7 @@ test.describe("/es/check (Spanish)", () => {
     await page.getByLabel("Pidieron su usuario o contraseña del banco").check();
     await page.getByRole("button", { name: "Revisar esta oferta" }).click();
     await expect(page).toHaveURL(/\/es\/check\?go=1/);
-    await expect(page.getByTestId("verdict")).toHaveText("Alto. Esta tarifa pasa del límite de 10% de California.");
+    await expect(page.getByTestId("verdict")).toHaveText("Alto. Esta comisión pasa del límite del 10% de California.");
     await expect(page.locator('[data-testid=finding][data-id=fee_over_cap]')).toContainText("Piden 20%");
     await expect(page.locator('[data-testid=finding][data-id=bank]')).toContainText("Nunca se los dé");
     await expect(page.getByTestId("keep-finder")).toHaveText("$400.00");
