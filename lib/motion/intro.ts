@@ -3,6 +3,8 @@ import { SplitText } from "gsap/SplitText";
 import { EASE, countUpDollars, endIntroWait, setupGsap } from "./gsap";
 
 const START = 0.05;
+// short enough that a screenshot taken 1 s after load already shows the real total
+const HERO_COUNT_SECONDS = 0.6;
 
 /**
  * The first 2.5 s of the home page, as ONE master timeline:
@@ -21,7 +23,7 @@ export function heroIntro(splits: SplitText[]) {
     show(num, START);
     tl.from(num, { yPercent: 38, filter: "blur(18px)", duration: 0.9, ease: EASE.rise, clearProps: "transform,filter" }, START);
     const digits = num.querySelector<HTMLElement>("[data-count]");
-    const count = digits ? countUpDollars(digits, { duration: 1.15 }) : null;
+    const count = digits ? countUpDollars(digits, { duration: HERO_COUNT_SECONDS }) : null;
     if (count) tl.add(count, START + 0.1);
   }
 
