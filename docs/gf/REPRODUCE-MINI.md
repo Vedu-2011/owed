@@ -9,6 +9,10 @@ All 835 published matches (782 Confirmed + 53 Likely) got the same group, tier, 
 **This was not an exact rerun of the same input.** The State replaced its file that morning, and the Dec 16 file is no longer at the
 official link. So this run used the State's Dec 23 file and the same IRS file. Exact Dec 16 rerun: **NOT RUN**.
 
+**Update, later on Dec 23, 2026: the run key now repeats.** From commit `ff33337`, reloading the same file gives the same key; the
+published Dec 16 key was made before this fix, so rerunning it gives the same rows, not the same key. Proof: [the run key fix](#the-run-key-fix).
+Everything else on this page describes the first rerun, made before the fix.
+
 ## Machine and code
 
 | | |
@@ -89,7 +93,30 @@ I set `OWED_FILE_DATE=2026-12-23` so the output carries the right date.
 9. **The published run key cannot be reproduced, even with the right input.** The State loader saves its rows in no fixed order, so the
    file's hash changes every time. Four loads of the same Dec 23 file gave four different hashes. Three of those files were
    compared row by row and had 0 differences. The run key hashes that file, so it changes too, while the answers do not.
-   Adding an `ORDER BY` to the loader's last step should fix it (not tested).
+   **Fixed in `ff33337`**, see the next section.
+
+Problems 1, 2 and 7 were also fixed later that day: the test now skips without the notes, and the README names Node, DuckDB and the running server.
+
+## The run key fix
+
+The State loader now sorts its rows by every column before saving them. Tested on the same computer with the same Dec 23 State file
+(ZIP hash above) and DuckDB 2.0.1:
+
+| Loader | Loads | `controller_orgs.parquet` SHA-256 |
+|---|---:|---|
+| Before the fix | 2 | two different hashes: `0ea0f207d87c3bd5…`, `04db3a36e18b14bc…` |
+| From `ff33337` | 5 | the same hash all five times: `003092abf361856952e9183c97ba18f2d931d7d72738ab913ddd0e210a9979ed` |
+
+- Two of the five loads were plain repeats. One read the four State CSVs in reverse order, one used 3 threads and one used 1 thread.
+- The fix changes only the order. Old and new files both have 287,482 rows, with 0 differences in either direction, repeats counted.
+- The IRS loader needed no change: two loads gave the published hash `34139549a7370032…` both times.
+- Run key for these two files with the matcher code at `ff33337`: `dece24869d1e`, the same for two separate loads. I started the
+  matcher only far enough to make its key, so **the 40-minute match was not rerun after the fix**.
+- A test (`tests/pipeline/load/controller.test.ts`) loads made-up rows twice, then shuffled, and needs identical files. It fails on the old loader.
+- Use the same DuckDB version. Another version may save the same rows as different bytes, which changes the key.
+- The key also covers the matcher code, so a later change to `engine/` or `scripts/match/` changes it too.
+- [REPRODUCE.md](../../public-data/live/download/REPRODUCE.md) uses the older commit `2d85c6f`, which does not have this fix. Its advice,
+  same rows but not the same key, is still right.
 
 ## What this does not prove
 
