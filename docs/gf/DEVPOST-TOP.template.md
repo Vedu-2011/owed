@@ -8,7 +8,7 @@ The treasurer of {{example.name}} in {{example.city}} can open Owed, search the 
 
 **Why I built it:** In November 2026 I read that California is holding [{{state.total}}]({{state.totalUrl}}) in unclaimed property, some of it for food banks and churches, and I wondered if one person with a laptop could check it for every nonprofit. **So I built Owed: it finds small nonprofits' money, shows proof, and checks whether a finder's offer is fair.**
 
-![Owed home page: big number and search box](docs/gf/writeup/01-home.png)
+![Owed home page: big number, search box](docs/gf/writeup/01-home.png)
 
 ### Try it in 60 seconds
 1. **Check a finder's offer** (made-up example: 25% fee, money up front): https://owed-ashen.vercel.app/check?amount={{example.amount}}&org={{example.ein}}&fee=25&upfront=1&ex=1
