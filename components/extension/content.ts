@@ -82,13 +82,13 @@ export const EXT_ES: ExtensionWords = {
   privacyHeading: "Qué hace con sus datos",
   privacy: [
     "Nada sale de su computadora. No hace llamadas de red, no guarda nada y no rastrea.",
-    "No pide cuenta ni clave. Solo funciona en cuatro sitios: las páginas de grupos de ProPublica Nonprofit Explorer, el registro estatal de organizaciones benéficas (Registry of Charitable Trusts) y la búsqueda de reclamos del Contralor del Estado (claimit.ca.gov y ucpi.sco.ca.gov). Chrome avisará que puede leer esos sitios; no lee nada más.",
+    "No pide cuenta ni contraseña. Solo funciona en cuatro sitios: las páginas de grupos de ProPublica Nonprofit Explorer, el registro estatal de organizaciones benéficas (Registry of Charitable Trusts) y la búsqueda de reclamos del Contralor del Estado (claimit.ca.gov y ucpi.sco.ca.gov). Chrome avisará que puede leer esos sitios; no lee nada más.",
     "La lista que revisa está dentro de la extensión. Por eso solo es tan reciente como la fecha del archivo de abajo.",
   ],
   limitsHeading: "Límites, con honestidad",
   limits: [
     "Solo muestra coincidencias Confirmadas, las mismas que cuenta Owed. Un grupo que Owed marcó como Probable aquí aparece sin coincidencia.",
-    "En los resultados busca por el ID de la propiedad, o por el nombre exacto del grupo en la misma ciudad. Con solo el nombre muestra el total del grupo, no el monto de una propiedad. Si dos grupos tienen el mismo nombre, lo dice y lo envía a Owed. Nunca adivina.",
+    "En los resultados busca por el ID de propiedad, o por el nombre exacto del grupo en la misma ciudad. Con solo el nombre muestra el total del grupo, no el monto de una propiedad. Si dos grupos tienen el mismo nombre, lo dice y lo envía a Owed. Nunca adivina.",
     "La búsqueda del Contralor del Estado tiene una verificación contra robots, así que no pude guardar una página real de resultados para probar. La nota en las filas se probó con una tabla inventada que funciona como una; la tarjeta de ProPublica se probó con páginas reales guardadas.",
     "Sin coincidencia no significa que no haya dinero. Busque usted mismo en el sitio del Contralor. Es gratis.",
   ],

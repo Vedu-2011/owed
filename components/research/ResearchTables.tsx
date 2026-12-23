@@ -141,7 +141,7 @@ export function LeftBehindBlock({ d, t, lang, tablesLabel }: { d: LeftBehind; t:
           <tbody>
             {p.cells.map((c) => (
               <tr key={c.id} className="odd:bg-paper">
-                <th scope="row" className={`${TD} font-semibold`}>{bandLabel(p.id, c.id, c.label, lang)}</th>
+                <th scope="row" lang={lang === "es" && !VIEW_OF[p.id] ? "en" : undefined} className={`${TD} font-semibold`}>{bandLabel(p.id, c.id, c.label, lang)}</th>
                 <td className={`${TD} text-right tabular-nums`}>{int(c.orgs, lang)}</td>
                 <td className={`${TD} text-right tabular-nums`}>{c.suppressed || c.confirmed === null ? t.hidden : int(c.confirmed, lang)}</td>
                 <td className={`${TD} tabular-nums`}>
@@ -166,7 +166,7 @@ export function LeftBehindBlock({ d, t, lang, tablesLabel }: { d: LeftBehind; t:
             {model.terms.map((m) => (
               <tr key={`${m.label}-${m.reference}`} className="odd:bg-paper">
                 <th scope="row" className={`${TD} font-normal`}>
-                  <span className="block font-semibold">{m.label}</span>
+                  <span className="block font-semibold" lang={lang === "es" ? "en" : undefined}>{m.label}</span>
                   <span className="block text-sm text-quiet">{t.comparedTo(m.reference)}</span>
                 </th>
                 <td className={`${TD} tabular-nums`}>

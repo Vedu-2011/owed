@@ -50,10 +50,10 @@ export const FRONT_DOOR_EN: FrontDoorStrings = {
 export const FRONT_DOOR_ES: FrontDoorStrings = {
   heroCheckButton: "Revise la oferta de un buscador",
   heroSearchButton: "Busque su grupo",
-  heroLine: "Reclamar es gratis. Un buscador pagado puede cobrar hasta 10%.",
+  heroLine: "Reclamar es gratis. Un buscador pagado puede cobrar hasta el 10%.",
   heroLink: "¿Le hicieron una oferta? Revísela",
   kicker: "Antes de firmar algo",
-  title: "Reclamar es gratis. Un buscador pagado puede cobrar hasta 10%.",
+  title: "Reclamar es gratis. Un buscador pagado puede cobrar hasta el 10%.",
   body: (total, groups, fee) =>
     `Algunas compañías ofrecen recuperar el dinero de un grupo a cambio de una parte. De los ${total} guardados para ${groups}, esa parte podría llegar a ${fee} en comisiones (un tope, no un ahorro: solo pasaría si cada grupo usara un buscador al límite del 10%). Reclamarlo usted mismo en el sitio del Estado cuesta $0.`,
   lawNote: "California pone un límite del 10% a lo que cobra un buscador (Código de Procedimiento Civil §1582).",

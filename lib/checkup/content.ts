@@ -72,7 +72,7 @@ const QUESTIONS: readonly QuestionDef[] = [
     },
     why: {
       en: "Checks nobody cashes are one of the most common kinds of lost money.",
-      es: "Los cheques que nadie cobra son de las clases más comunes de dinero perdido.",
+      es: "Los cheques que nadie cobra son una de las clases más comunes de dinero perdido.",
     },
     source: null,
     data: (f) => line(
@@ -92,7 +92,7 @@ const QUESTIONS: readonly QuestionDef[] = [
     },
     why: {
       en: "Money is often owed to the group but sent to a person or an address that is no longer there.",
-      es: "A menudo el dinero se le debe al grupo pero se manda a una persona o dirección que ya no existe.",
+      es: "A menudo el dinero se le debe al grupo, pero se manda a una persona o a una dirección que ya no está ahí.",
     },
     source: null,
     data: (f) => line(
@@ -177,7 +177,7 @@ const QUESTIONS: readonly QuestionDef[] = [
     source: "ccp1582_cap",
     data: (f) => ({
       en: (d) => `State law, checked ${d}: a finder may take no more than ${f.capPct}% of the money recovered.`,
-      es: (d) => `Ley estatal, revisada ${d}: un buscador no puede quedarse con más del ${f.capPct}% del dinero recuperado.`,
+      es: (d) => `Ley estatal, revisada el ${d}: un buscador no puede quedarse con más del ${f.capPct}% del dinero recuperado.`,
     }),
   },
 ];

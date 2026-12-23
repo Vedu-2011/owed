@@ -211,7 +211,7 @@ export function treasurerTips(d: Insights, lang: Lang = "en", lookAt = 6, max = 
     const label = lang === "es" ? t.labelEs : t.label;
     const n = t.properties.toLocaleString("en-US");
     const because = lang === "es"
-      ? `El porqué: ${n} ${t.properties === 1 ? "pago" : "pagos"} (${formatDollars(t.cash)}) en «${label}».`
+      ? `Motivo: ${n} ${t.properties === 1 ? "pago" : "pagos"} (${formatDollars(t.cash)}) en «${label}».`
       : `Why: ${n} ${t.properties === 1 ? "payment" : "payments"} (${formatDollars(t.cash)}) in "${label}".`;
     out.push({ id: tip.id, text: lang === "es" ? tip.es : tip.en, because });
   }

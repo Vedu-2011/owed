@@ -56,7 +56,7 @@ export const LABELS_ES: Record<string, string> = {
   "70": "Cheques de intereses",
   MS15: "Disolución o liquidación",
   TR03: "Fondos en custodia fiduciaria",
-  CK04: "Cheques del tesorero",
+  CK04: "Cheques de tesorería",
   CK07: "Giros postales o transferencias electrónicas con instrumento escrito",
   SC20: "Saldos a favor",
   IN03: "Ingresos adeudados a beneficiarios",

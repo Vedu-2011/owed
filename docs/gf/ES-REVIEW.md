@@ -18,7 +18,7 @@ A native speaker should check the terms marked with a star first.
 | nonprofit | organización sin fines de lucro | |
 | charity | organización benéfica | |
 | State Controller | Contralor del Estado | Contralora (kept only when it means Malia Cohen) |
-| fee | comisión | tarifa |
+| fee | comisión | tarifa (kept only in the made-up scam letter, "tarifa de proceso") |
 | board | junta directiva | |
 | property ID | ID de propiedad | |
 | Can't tell | No se sabe | |
@@ -35,7 +35,7 @@ A native speaker should check the terms marked with a star first.
 - /es/research: dates, income, age and field rows, table titles and the note under the tables are now in Spanish.
 - "1 grupo tienen" is fixed for one group ("A 1 grupo de 487 le deben...").
 - Cut-off text: two bar labels on /es/explore at 1440, and row names broken in the middle of a word in the notice table at 390 (long group names there still break, in both languages).
-- The "English" link in the header now opens the same page on explore, the extension page and the printable notice.
+- The "Español" link on the English explore, extension and printable notice pages now opens the same page in Spanish.
 - The Chrome extension zip was rebuilt with the new words.
 
 ## Still in English on purpose

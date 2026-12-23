@@ -283,7 +283,7 @@ export const WORDS_ES: CheckWords = {
   },
   errorsHeading: "Por favor corrija esto:",
   safety: "Owed no es el Estado. Reclamar es gratis en el sitio del Contralor del Estado. Nunca le pague a nadie para reclamar.",
-  finderNote: "La ley permite que un buscador cobre hasta 10% del dinero, pero usted nunca tiene que contratar uno. Reclamarlo usted mismo es gratis.",
+  finderNote: "La ley permite que un buscador cobre hasta el 10% del dinero, pero usted nunca tiene que contratar uno. Reclamarlo usted mismo es gratis.",
   caveat: "Esta regla del 10% es para propiedad no reclamada común. El dinero que un condado tiene por una herencia (sucesión) puede seguir otras reglas, así que pregunte al Contralor del Estado si podría ser su caso.",
   estateLine: "Si este dinero viene de una herencia (sucesión), pueden aplicar otras reglas. Pregunte primero al Contralor del Estado.",
   exceptionLabel: "Una excepción: dinero de una herencia (sucesión)",
