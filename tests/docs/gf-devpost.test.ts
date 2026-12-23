@@ -18,7 +18,8 @@ describe("docs/gf/DEVPOST.md", () => {
     expect(read("docs/gf/DEVPOST-LONG.md")).toBe(buildDevpostLong());
   });
   it("has no placeholder or typed-in marker left", () => {
-    expect(filled).not.toMatch(/\{\{|\}\}|\[IF |\[PAGE/);
+    expect(filled).not.toMatch(/\{\{|\}\}|\[IF |\[PAGE|\[VEDHANTH/);
+    expect(buildDevpostLong()).not.toContain("[VEDHANTH");
   });
   it("headline numbers equal the live index to the cent", () => {
     const idx = JSON.parse(read("public-data/live/index.json"));
@@ -58,8 +59,8 @@ describe("docs/gf/DEVPOST.md", () => {
     expect(text).toContain("/research");
     expect(text).toMatch(/holds only about \d+% of the real matches/);
   });
-  it("opens with the builder line, the why slot, the 60-second box, the results table and the judge's map, in that order", () => {
-    const order = ["Why this is fintech", "One group holds", "[VEDHANTH:", "### Try it in 60 seconds", "### Results", "**Judge's map:**"].map((m) => text.indexOf(m));
+  it("opens with the builder line, the why line, the 60-second box, the results table and the judge's map, in that order", () => {
+    const order = ["Why this is fintech", "One group holds", "**Why I built it:**", "### Try it in 60 seconds", "### Results", "**Judge's map:**"].map((m) => text.indexOf(m));
     expect(order.every((i) => i >= 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
     for (const k of ["Creativity", "Execution", "Practical Impact", "Presentation"]) expect(text).toContain(`**${k}`);

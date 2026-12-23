@@ -21,7 +21,7 @@ Owed
 
 ## Execution & Functionality
 - **Fresh data:** I re-ran the match on the State file of {{fileDate}} and the IRS list of {{irsDate}}: {{newSince.groups}} groups and {{newSince.cash}} are new State rows since the {{newSince.prev}} file.
-- **A new accuracy check** on {{acc.pairs}} pairs. Two AI reviewers (not a person), blind, saw only names, city and ZIP. They called {{acc.right}} right and {{acc.wrong}} wrong.
+- **A new accuracy check** on {{acc.pairs}} pairs. Two AI reviewers (not a person), blind, saw only names, city and ZIP.
 
 ![A match with its proof](docs/gf/writeup/05-proof.png)
 
@@ -31,7 +31,7 @@ Owed
 ![A printable claim packet](docs/gf/writeup/03-claim-packet.png)
 
 ## Presentation & Clarity
-A short video, plain words, Spanish pages, a 60-second try-it box.
+A short video, plain words and Spanish pages.
 
 ## What experts told me, and what I changed
 John V. Orth (UNC Law, emeritus) said I may quote him: the state "should handle their unclaimed property the same way it handles unclaimed property belonging to anyone." He did not review Owed, so nothing here is an endorsement. I added a /method law note.

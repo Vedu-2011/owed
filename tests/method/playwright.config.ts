@@ -6,6 +6,6 @@ export default defineConfig({
   testDir: "..",
   testMatch: ["method/**/*.spec.ts"],
   workers: 1,
-  use: { baseURL: process.env.BASE_URL ?? "http://localhost:3002", channel: "chrome" },
+  use: { baseURL: process.env.BASE_URL ?? "http://localhost:3002" },
   reporter: "list",
 });

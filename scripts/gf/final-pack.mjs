@@ -129,7 +129,7 @@ export async function buildPack({ checkLinks = false } = {}) {
     `## Before you paste: what only Vedhanth can do`,
     placeholders.length
       ? `1. **Your "why" line.** The About text still has ${placeholders.map((p) => `\`${p}\``).join(", ")}. Write 1–2 true sentences (a real person + a number), or delete that line. Never paste the brackets.`
-      : `1. Your "why" line is filled in.`,
+      : `1. **Your "why" line** is filled in, from your BUILD 4 ALL text. Read it once and check it sounds like you.`,
     `2. **Video.** Upload the final cut to YouTube and paste its link where it says ${VIDEO_SLOT} (field 7 and the Try-it links). Newest cut in the worktree: _video/gf/owed-gf-v4.mp4 (your own voice).`,
     `3. **Production must match the pack (planner, before you paste).** owed-ashen.vercel.app still runs the build from before round 160 (its home page says "we"). The About text and video show the newer site, so the merge + deploy has to land first. Then re-run \`node scripts/gf/final-pack.mjs --check-links\`.`,
     `4. **Optional prize: Most Secure Build (ArgosX).** Decided only by the ArgosX leaderboard. It needs a team account (yours, a parent's OK under 18) and a Pro scan started before Dec 26, 11:45 PM PT (scans take 60–90 min). Skip it if you don't want an account.`,

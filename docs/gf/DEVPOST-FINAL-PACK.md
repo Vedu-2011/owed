@@ -3,7 +3,7 @@
 Made by `node scripts/gf/final-pack.mjs --check-links` from docs/gf/DEVPOST.md (filled from the data files by docs/gf/fill.ts), docs/gf/GALLERY-CARDS.md and package.json. Do not edit by hand: fix the source file and re-run. Fields are in the order Devpost shows them. Submit only after Vedhanth says so (target Sat Dec 26, 12 PM PT; Devpost closes Dec 26, 11:45 PM PT; feature freeze Thu Dec 24, 8 PM PT).
 
 ## Before you paste: what only Vedhanth can do
-1. **Your "why" line.** The About text still has `[VEDHANTH: your 1–2 sentence why — a real person + a number]`. Write 1–2 true sentences (a real person + a number), or delete that line. Never paste the brackets.
+1. **Your "why" line** is filled in, from your BUILD 4 ALL text. Read it once and check it sounds like you.
 2. **Video.** Upload the final cut to YouTube and paste its link where it says [YOUTUBE LINK FROM VEDHANTH] (field 7 and the Try-it links). Newest cut in the worktree: _video/gf/owed-gf-v4.mp4 (your own voice).
 3. **Production must match the pack (planner, before you paste).** owed-ashen.vercel.app still runs the build from before round 160 (its home page says "we"). The About text and video show the newer site, so the merge + deploy has to land first. Then re-run `node scripts/gf/final-pack.mjs --check-links`.
 4. **Optional prize: Most Secure Build (ArgosX).** Decided only by the ArgosX leaderboard. It needs a team account (yours, a parent's OK under 18) and a Pro scan started before Dec 26, 11:45 PM PT (scans take 60–90 min). Skip it if you don't want an account.
@@ -21,20 +21,18 @@ $3.98M the State holds for 487 nonprofits: claim free
 ## 3. Thumbnail (project image)
 Upload docs/gf/thumbnail.jpg (1500×1000; same picture as gallery card 1's number, top-left corner kept empty for Devpost's ribbon).
 
-## 4. About the project (5914 characters; paste everything between the two lines)
+## 4. About the project (6037 characters; paste everything between the two lines)
 Pictures and doc links are full GitHub links on the `gf` branch so they show on Devpost. Check the Devpost preview: every picture should appear.
 -----
 **Aiming for: Best Practical Impact.**
 
-**Why this is fintech:** Owed checks a financial contract, a finder's fee, against California's 10% cap, flags up-front fees, and the free claim kit helps a group claim it free, without a finder.
+**Why this is fintech:** Owed checks a financial contract, a finder's fee, against California's 10% cap, flags up-front fees, and helps a group claim free.
 
 **Owed won Best Education & Social Impact at BUILD 4 ALL (Dec 2026).** 
 
 The treasurer of Somis Christian Community Church in Simi Valley can open Owed, search the group's name and see $1,314.20 that the State holds for it, with the proof. Then check a finder's offer, print the claim kit and file for free on the State's site. Owed does this for **487 nonprofits: $3,977,248.02**. One group holds $1,551,911 (39%); without it, $2,425,337 for 486 groups.
 
-[VEDHANTH: your 1–2 sentence why — a real person + a number]
-
-**Owed finds the money California is holding for small nonprofits, shows the proof, and checks whether a finder's offer is fair.**
+**Why I built it:** In November 2026 I read that California is holding [more than $15 billion](https://patch.com/california/across-ca/ca-has-15-billion-unclaimed-property-could-some-it-be-yours) in unclaimed property, some of it owed to food banks and churches, and I wondered if one person with a laptop could check it for every nonprofit. **So I built Owed: it finds small nonprofits' money, shows the proof, and checks whether a finder's offer is fair.**
 
 ![Owed home page: the big number and the search box](https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/01-home.png)
 
@@ -48,7 +46,7 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 |---|---|
 | Confirmed money the State holds | **$3,977,248.02** for **487** groups (State file Dec 16, 2026). $753,010.61 of it already has a claim started |
 | Accuracy | **100 of 100 right, 0 wrong** (two AI reviewers, not a person) |
-| Floor | The list finds only part of the real matches, so $3,977,248.02 is a floor. Confirmed holds only about 17% of the real matches I can find (95% range 3.5% to 23.5%). A larger check on Dec 23 (1,873 pairs, two blind AI reviewers) found 20.2% (95% range 13.0% to 25.4%). |
+| Floor | Confirmed holds only about 17% of the real matches I can find (95% range 3.5% to 23.5%), so $3,977,248.02 is a floor. A larger check on Dec 23 (1,873 pairs, two blind AI reviewers) found 20.2% (95% range 13.0% to 25.4%). |
 | Second state, Oklahoma | $387,614.27 for 165 groups; 99 of 100 checked pairs right, 0 wrong. "Reported", not "unclaimed" (its file has no claim status) |
 
 **Before this competition:** I built Owed Dec 5–12, 2026 for BUILD 4 ALL: it matches the State's unclaimed-property file to the IRS nonprofit list, with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** an "Is this offer fair?" checker for finder fees, a letter scanner and reply writer, a claim packet, a money check-up, a Chrome extension, a page on where nonprofit money gets lost, fresh data, a new accuracy check, a research page, Oklahoma, Spanish pages. **AI:** Claude Code wrote the code; no AI in the money math.
@@ -69,7 +67,7 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 
 ## Execution & Functionality
 - **Fresh data:** I re-ran the match on the State file of Dec 16, 2026 and the IRS list of Dec 7, 2026: 33 groups and $168,848.71 are new State rows since the Dec 2 file.
-- **A new accuracy check** on 100 pairs. Two AI reviewers (not a person), blind, saw only names, city and ZIP. They called 100 right and 0 wrong.
+- **A new accuracy check** on 100 pairs. Two AI reviewers (not a person), blind, saw only names, city and ZIP.
 
 ![A match with its proof](https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/05-proof.png)
 
@@ -79,7 +77,7 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 ![A printable claim packet](https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/03-claim-packet.png)
 
 ## Presentation & Clarity
-A short video, plain words, Spanish pages, a 60-second try-it box.
+A short video, plain words and Spanish pages.
 
 ## What experts told me, and what I changed
 John V. Orth (UNC Law, emeritus) said I may quote him: the state "should handle their unclaimed property the same way it handles unclaimed property belonging to anyone." He did not review Owed, so nothing here is an endorsement. I added a /method law note.
@@ -155,6 +153,7 @@ Claude Code (Anthropic) wrote the code from my plans; Claude chat helped me plan
 
 | Status | Link |
 |---|---|
+| 200 | https://patch.com/california/across-ca/ca-has-15-billion-unclaimed-property-could-some-it-be-yours |
 | 200 | https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/01-home.png |
 | 200 | https://owed-ashen.vercel.app/check?amount=1314.20&org=770039617&fee=25&upfront=1&ex=1 |
 | 200 | https://owed-ashen.vercel.app/check/packet?org=770039617 |
@@ -186,7 +185,7 @@ gf10 job 190, Dec 23, 2026. I read the pack top to bottom as a judge would, with
 - Repo paths in the About text (pictures, DISCLOSURE.md, DEVPOST-LONG.md, SOURCES.md) are now full GitHub links. Devpost can't open repo paths.
 
 **Still open (only Vedhanth or the planner can do these)**
-- The `[VEDHANTH: ...]` "why" line must be written or deleted before pasting.
+- The "why" line is written now (gfm1 job 040), from the BUILD 4 ALL Inspiration text. Vedhanth can swap in his own words in docs/gf/DEVPOST-TOP.template.md.
 - The video link slot.
 - (Also "Before you paste" #3.) Production (owed-ashen.vercel.app) still runs the build from before round 160. The home page there says "These are confirmed matches we checked" ("we", not "I"). Judges will click the live site, so the planned merge + deploy should land before submitting. This job does not deploy.
 - Pictures and doc links point to the `gf` branch on GitHub. Keep that branch until judging ends (Dec 30), or re-run this script with BRANCH = "main" after the merge.

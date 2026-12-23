@@ -90,6 +90,10 @@ function allowed(): Set<string> {
   set.add("$" + Math.round(topCash).toLocaleString("en-US"));
   set.add("$" + Math.round(index.totals.confirmed.dollars - topCash).toLocaleString("en-US"));
 
+  // The why line's "more than $15 billion" is the Controller's number: allowed only while SOURCES.md quotes it.
+  const stateTotal = read("docs/SOURCES.md").match(/“more than (\$\d+) billion in unclaimed property/)?.[1];
+  if (stateTotal) set.add(stateTotal);
+
   // The tagline's rounded headline ("$3.98M"): the Confirmed total in millions, 2 places.
   set.add(`$${(index.totals.confirmed.dollars / 1e6).toFixed(2)}`);
 

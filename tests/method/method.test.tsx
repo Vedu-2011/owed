@@ -54,6 +54,16 @@ describe("/method facts", () => {
     }
   });
 
+  it("shows the why line in both languages, with the State's total only as SOURCES.md quotes it", () => {
+    const billions = read("docs/SOURCES.md").match(/“more than \$(\d+) billion in unclaimed property/)?.[1];
+    expect(billions).toBeTruthy();
+    expect(METHOD_EN.law.whySlot).toContain(`more than $${billions} billion`);
+    expect(METHOD_ES.law.whySlot).toContain(`más de ${billions} mil millones de dólares`);
+    expect(pageText(pages.en)).toContain(METHOD_EN.law.whySlot);
+    expect(pageText(pages.es)).toContain(METHOD_ES.law.whySlot);
+    for (const html of Object.values(pages)) expect(html).not.toContain("[VEDHANTH");
+  });
+
   it("says the pending note until bench results exist, and never shows a score then", () => {
     expect(pageText(pages.en)).toContain("The full result is not on this page yet.");
     expect(pageText(pages.en)).not.toContain("Owed said Confirmed");

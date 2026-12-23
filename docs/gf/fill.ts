@@ -55,6 +55,9 @@ export function buildValues(): Record<string, string> {
   const low = must(notes.match(/95% lower bound on precision (\d+\.\d)%/)?.[1], "95% lower bound in DATA-NOTES.md");
   const nff = must(sources.match(/Over half \((\d+%)\) of respondents/)?.[1], "NFF 52% quote in SOURCES.md");
 
+  // The State's own total, for the why line: the Controller's words as SOURCES.md quotes them. Never Owed's number.
+  const stateTotal = must(sources.match(/\]\((https:\/\/patch\.com\/[^)]+)\)[^\n]*?“(more than \$\d+ billion) in unclaimed property/), "the State's total in SOURCES.md");
+
   // The group page only gets this sentence if a group-page file really uses the SavingsLine.
   const groupFiles = [...walk("app/org"), ...walk("components").filter((f) => /components\/(org|group)/i.test(f))];
   const savingsSentence = groupFiles.some((f) => /SavingsLine/.test(read(f))) ? "Each group page also shows the most a finder could take from that group." : "";
@@ -110,6 +113,8 @@ export function buildValues(): Record<string, string> {
     irsDate: day(ins.irsDate),
     halfBelow: usd(median).replace(".00", ""),
     "nff.share": nff,
+    "state.total": stateTotal[2],
+    "state.totalUrl": stateTotal[1],
     "topType.label": topType.label,
     "topType.share": pct1(topType.cash / total),
     "topProperty.dollars": usd(topType.cash),

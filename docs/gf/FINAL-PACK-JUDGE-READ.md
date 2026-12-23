@@ -14,7 +14,7 @@ gf10 job 190, Dec 23, 2026. I read the pack top to bottom as a judge would, with
 - Repo paths in the About text (pictures, DISCLOSURE.md, DEVPOST-LONG.md, SOURCES.md) are now full GitHub links. Devpost can't open repo paths.
 
 **Still open (only Vedhanth or the planner can do these)**
-- The `[VEDHANTH: ...]` "why" line must be written or deleted before pasting.
+- The "why" line is written now (gfm1 job 040), from the BUILD 4 ALL Inspiration text. Vedhanth can swap in his own words in docs/gf/DEVPOST-TOP.template.md.
 - The video link slot.
 - (Also "Before you paste" #3.) Production (owed-ashen.vercel.app) still runs the build from before round 160. The home page there says "These are confirmed matches we checked" ("we", not "I"). Judges will click the live site, so the planned merge + deploy should land before submitting. This job does not deploy.
 - Pictures and doc links point to the `gf` branch on GitHub. Keep that branch until judging ends (Dec 30), or re-run this script with BRANCH = "main" after the merge.
