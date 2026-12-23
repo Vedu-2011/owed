@@ -195,7 +195,7 @@ export function render(template: string, values: Record<string, string>): string
   return out;
 }
 
-const STAMP = "Filled from public-data/live/*.json, bench/results.json, docs/DATA-NOTES.md and docs/SOURCES.md by `node docs/gf/fill.ts`. Do not edit by hand: edit docs/gf/DEVPOST.template.md and re-run. `npx vitest run tests/docs` checks it.";
+const STAMP = "Filled from public-data/live/*.json, bench/results.json, docs/DATA-NOTES.md and docs/SOURCES.md by `node docs/gf/fill.ts`. Do not edit by hand: edit the matching docs/gf/*.template.md and re-run. `npx vitest run tests/docs` checks it.";
 
 export function buildDevpost(): string {
   const body = render(read("docs/gf/DEVPOST.template.md"), withTop(buildValues()));

@@ -132,7 +132,7 @@ export const UI_ES: UiStrings = {
   whyCant: "Lo que encontré", whyOther: "Por qué creo que es usted",
   notUsTitle: "¿Este no es su grupo?", notUsBody: "Si estas coincidencias son de otro grupo, avíseme. Solo guardo un conteo.",
   notUsButton: "Este no es mi grupo", notUsThanks: "Gracias. Lo conté. No guardo quién es usted.",
-  notUsFail: "Algo salió mal. Inténtelo de nuevo.", notUsNet: "No pudimos conectar con el sitio. Inténtelo de nuevo.",
+  notUsFail: "Algo salió mal. Inténtelo de nuevo.", notUsNet: "No se pudo conectar con el sitio. Inténtelo de nuevo.",
   notUsCount: (n) => `${n.toLocaleString("en-US")} ${n === 1 ? "persona dijo" : "personas dijeron"} que este no es su grupo.`,
   skip: "Saltar al contenido principal",
   howTitle: "Cómo recibir este dinero",

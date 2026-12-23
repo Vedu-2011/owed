@@ -3,8 +3,8 @@ The event asks us to credit every third-party library, tool, API, dataset and AI
 Add a line here the same day something new is added. Lead owns this file; other lanes ask on BOARD.
 
 ## What I built myself
-Everything in this repo that is not a package below: the matching rules, the data contracts, the pages, the tests, and
-the made-up sample data. The AI coding tools listed under "AI tools" wrote code from my plans.
+The idea, the matching rules, what to show and what to hold back, and the safety wording. The AI coding tools listed under
+"AI tools" wrote the code, the pages and the tests from my plans.
 
 ## Libraries (from package.json, added Dec 5, 2026)
 | Library | What it does in Owed | License |
@@ -68,6 +68,6 @@ license outside the named packages below.
 
 Home page motion and 3D (ui2 job 050, Dec 23, 2026): GSAP (ScrollTrigger, SplitText), Lenis (MIT, darkroom.engineering),
 three.js (MIT), @react-three/fiber and @react-three/drei (MIT, Poimandres). Display font: IBM Plex Sans Condensed
-(SIL Open Font License 1.1, IBM, served by next/font). I wrote the motion, scenes and 3D check myself on top of these.
+(SIL Open Font License 1.1, IBM, served by next/font). The motion, scenes and 3D check on top of these were written for Owed with Claude Code.
 
 No GPL, AGPL or unlicensed package. My own code: MIT (LICENSE). Owed's data: CC BY 4.0.

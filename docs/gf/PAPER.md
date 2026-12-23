@@ -19,7 +19,7 @@ The research question that started this: how much of the State's file belongs to
 
 ## 2. Data
 
-All data are public. No private person is in any output: rows with a person's name are dropped at load, and a second check holds back groups that look like a person (21 groups held back).
+All data are public. Rows that look like a private person are dropped at load, and a second check holds back groups that look like a person (21 groups held back). A scan of the published files found no private person, but rules can miss one.
 
 | Source | Date | Size used here |
 |---|---|---|

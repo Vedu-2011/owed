@@ -110,7 +110,7 @@ export const HOME_EN: HomeStrings = {
     if (other > 0) return `${words.join(", ")} and ${other} ${other === 1 ? "other kind" : "other kinds"} of groups.`;
     return words.length > 1 ? `${words.slice(0, -1).join(", ")} and ${words[words.length - 1]}.` : `${words.join(", ")}.`;
   },
-  halfBelow: (d) => `The middle group is owed ${d}. Half are owed less.`,
+  halfBelow: (d) => `The middle group is owed ${d}. Half are owed that much or less.`,
   claimStartedLine: (d, o) => `${d} of this already has a claim started, says the State's file. ${o} has no claim yet.`,
   sortLabel: "Sort by",
   sorts: { biggest: "Biggest", records: "Most records", newest: "Newest file date" },
@@ -160,7 +160,7 @@ export const HOME_EN: HomeStrings = {
     people: "private people shown on this site",
   },
   scaleNote: (sco, irs) => `Counted by code from the State Controller's file of ${sco} and the IRS file of ${irs}.`,
-  peopleNote: "Owed only shows groups. Records in a person's name are never published.",
+  peopleNote: "Owed only shows groups. Records that look like a person's are left out.",
   whyTitle: "Why this matters",
   quoteWho: "California State Controller Malia Cohen, March 2026",
   quoteTranslation: null,
@@ -217,7 +217,7 @@ export const HOME_ES: HomeStrings = {
     if (other > 0) return `${words.join(", ")} y ${other} ${other === 1 ? "otro tipo" : "otros tipos"} de grupos.`;
     return words.length > 1 ? `${words.slice(0, -1).join(", ")} y ${words[words.length - 1]}.` : `${words.join(", ")}.`;
   },
-  halfBelow: (d) => `Al grupo del medio le deben ${d}. A la mitad le deben menos.`,
+  halfBelow: (d) => `Al grupo del medio le deben ${d}. A la mitad le deben eso o menos.`,
   claimStartedLine: (d, o) => `${d} de esto ya tiene un reclamo iniciado, según el archivo del Estado. ${o} todavía no tiene reclamo.`,
   sortLabel: "Ordenar por",
   sorts: { biggest: "Más grandes", records: "Más registros", newest: "Archivo más nuevo" },
@@ -267,7 +267,7 @@ export const HOME_ES: HomeStrings = {
     people: "personas privadas en este sitio",
   },
   scaleNote: (sco, irs) => `Contado con un programa de computadora, usando el archivo del Contralor del Estado del ${sco} y el archivo del IRS del ${irs}.`,
-  peopleNote: "Owed solo muestra grupos. Los registros a nombre de una persona nunca se publican.",
+  peopleNote: "Owed solo muestra grupos. Los registros que parecen de una persona se dejan fuera.",
   whyTitle: "Por qué importa",
   quoteWho: "Malia Cohen, Contralora del Estado de California, marzo de 2026",
   quoteTranslation: "Traducción: «más de 15 mil millones de dólares en propiedad no reclamada, que son más de 84 millones de propiedades distintas».",

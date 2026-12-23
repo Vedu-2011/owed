@@ -3,7 +3,7 @@
 Every number and factual claim a judge can read, where it is, where it comes from, and whether they agree.
 Checked on branch `gf-audit` (built from `gf`) against a local live-data build, page by page.
 
-**Result:** 87 claim rows: 73 PASS, 12 FIXED, 2 MISMATCH. FIXED means it was wrong, missing or too strong, and is corrected on this branch.
+**Result:** 96 claim rows: 78 PASS, 16 FIXED, 2 MISMATCH. FIXED means it was wrong, missing or too strong, and is corrected on this branch.
 No claim is left with no source at all. What I could not fix is in the last three sections: cards, video, production.
 
 How to read "Where": site pages by path. **DP** = docs/gf/DEVPOST.md, **DL** = docs/gf/DEVPOST-LONG.md,
@@ -26,7 +26,7 @@ have one row per finding, not one per cell. Older checks, the plan docs and the 
 | $228,481 more may belong to 44 groups (Likely, not counted) | `/` `/es` | `public-data/live/index.json` `totals.likely.cents`; `public-data/live/index.json` `totals.likely.orgsWithCash` | PASS |
 | Half are owed $1,450 or less / "less than $1,500 each" / the middle group is owed $1,450 | `/` `/es` `/insights` `/es/insights` · DP 61 · DL 92 · FP 75,116 · GC 16 · V 3 · RM 30 | `public-data/live/insights.json` `stats.medianGroupCash`; recounted from `public-data/live/download/confirmed.csv` (sum of `cash_usd` per `ein`): 244 of 487 at or below $1,450, 249 under $1,500 | FIXED in the Devpost text and README ("or less"). Home still says "Half are owed less": 243 of 487 are strictly below (49.9%), fine in plain words |
 | Average is $8,167 | `/insights` `/es/insights` | `public-data/live/insights.json` `stats.meanGroupCash` | PASS |
-| 297 of 487 are owed less than $2,000; size bands; 8 groups of $50,000+ hold 55% | `/` `/es` `/insights` `/es/insights` | `public-data/live/insights.json` `bySize.0.cash`; recounted from `public-data/live/download/confirmed.csv` (sum of `cash_usd` per `ein`) | PASS |
+| 297 of 487 are owed less than $2,000; size bands; 8 groups of $50,000+ hold 55% | `/` `/es` `/insights` `/es/insights` | `public-data/live/insights.json` `bySize` (all bands); recounted from `public-data/live/download/confirmed.csv` (sum of `cash_usd` per `ein`) | PASS |
 | Santa Clara County: 21 groups, $1,624,307 (biggest county) | `/` `/es` | `public-data/live/places/` county file, recounted by `lib/ui/home-data.ts`; `lib/ui/home-data.ts:104` | FIXED. County counts include 6 groups with no dollar amount, so they add up past 487; a note on the page now says so |
 | State file dated Dec 16, 2026; IRS list dated Dec 7, 2026 | `/` `/es` `/check (example)` `/check` `/check/packet` `/org/770039617` `/checkup` `/insights` `/research` `/method` `/extension` `/es/insights` `/es/research` `/es/method` `/es/check` `/es/checkup` `/es/extension` `/es/org` `/es/check/packet` · DP 33,55 · DL 33,43,68,79,121 · FP 47,69,118 · GC 18,32 · RM 20,44,71,102 | `public-data/live/insights.json` `fileDate`; `public-data/live/insights.json` `irsDate` | PASS |
 | New since the Dec 2 file: 34 payments, 33 groups, $168,848.71 | `/insights` `/es/insights` · DP 55 · DL 68 · FP 69 · RM 35 | `public-data/live/insights.json` `newSince.newCash`; `public-data/live/insights.json` `newSince.newGroups`; `public-data/live/insights.json` `newSince.newProperties` | PASS |
@@ -45,7 +45,7 @@ have one row per finding, not one per cell. Older checks, the plan docs and the 
 | 287,207 group-looking rows; 287,063 go into the matcher | `/research` `/method` `/es/research` `/es/method` | `public-data/live/pipeline.json` `groupRows`; `public-data/live/pipeline.json` `ownerRowsMatched` | PASS |
 | 806 Confirmed, 56 Likely, 253,574 Can't tell | `/research` `/method` `/es/research` `/es/method` | `public-data/live/pipeline.json` `tiers.confirmed`; `public-data/live/pipeline.json` `tiers.likely`; `public-data/live/pipeline.json` `tiers.cantTell` | PASS |
 | 24 records in 21 groups held back for privacy | `/` `/es` `/insights` `/research` `/method` `/es/insights` `/es/research` `/es/method` · DL 79 · RM 34 | `public-data/live/pipeline.json` `heldBack.groups`; `public-data/live/pipeline.json` `heldBack.confirmed` | PASS |
-| 0 private people published | `/` `/es` `/method` `/es/method` · RM 36 | `public-data/live/pipeline.json` `published.people`; `npm run audit` and `tests/` scan the published files | PASS as "0 found by the scan". FIXED in the long write-up: it now says rules can miss one |
+| 0 private people published | `/` `/es` `/method` `/es/method` · DL 79,111 · RM 36,118,141 | `public-data/live/pipeline.json` `published.people`; `npm run audit` and `tests/` scan the published files | PASS as "0 found by the scan". FIXED in the long write-up, README, paper and home page: they now say rules can miss one, or "left out" |
 | Same rows when run twice: 254,436 rows, 0 differences, key e3eea5f42495 | `/method` `/es/method` · DL 68 · RM 62 | `public-data/live/pipeline.json` `twice.rows`; `public-data/live/pipeline.json` `twice.onlyInSecond`; `public-data/live/pipeline.json` `runKey` | PASS |
 | Full match takes about 28 minutes and under 1 GB | `/method` `/es/method` | `public-data/live/pipeline.json` `run.seconds`; `public-data/live/pipeline.json` `run.peakMiB`; `public-data/live/pipeline.json` `twice.peakMiB` | PASS |
 | File sizes 168,938,775 and 35,547,799 bytes | `/method` `/es/method` | `docs/DATA-NOTES.md:309`; `docs/DATA-NOTES.md:316` | PASS |
@@ -99,6 +99,10 @@ have one row per finding, not one per cell. Older checks, the plan docs and the 
 | A deal that asks for a fee before the claim is approved is not valid | `/check (example)` `/check` `/es/check` · DL 61 | `docs/SOURCES.md:91` | PASS |
 | FTC: an upfront "processing" fee is a scam | `/check (example)` `/es/check` · DL 94 | `docs/SOURCES.md:95` | PASS. Quote read Dec 17; the FTC site blocks scripts, so it was not re-read today |
 | Claiming is free; no time limit | `/` `/es` `/check (example)` `/check` `/check/packet` `/org/770039617` `/checkup` `/insights` `/research` `/method` `/ok` `/extension` `/es/insights` `/es/research` `/es/method` `/es/check` `/es/checkup` `/es/extension` `/es/org` `/es/check/packet` · DP 19 · DL 19,94,106 · FP 33 · RM 7,13 | `docs/SOURCES.md:92`; `lib/check/sources.ts:68` | PASS, brochure read again Dec 23 |
+| A finder must disclose what the property is, that the Controller holds it, and where to claim | DL 62 | `docs/SOURCES.md:101` | PASS. Read in the State law PDF Dec 23; the quote was missing from SOURCES.md, now added |
+| The State mails a notice to the last address on file, easy to miss | RM 5 | `docs/SOURCES.md:102` | FIXED. README said "nobody tells them". That was false: the law makes the Controller mail a notice for $50 or more. "Easy to miss" is my judgment |
+| A group may not know about this money | `/org/770039617` `/es/org` | no study; worded as a possibility | FIXED. Group pages said "Most groups do not know this money exists", which had no source |
+| Money ends up at the State when an account goes quiet or a check is never cashed | DL 43 | `docs/SOURCES.md:102` | FIXED. Said "Small groups lose money this way", which had no source |
 | Cap does not cover county probate estates | `/check (example)` · DL 63 | `docs/SOURCES.md:93` | PASS |
 | Church example: $1,314.20, Simi Valley, State ID 958044643 | `/check (example)` `/check/packet` `/org/770039617` `/es/check` `/es/org` `/es/check/packet` · DP 19,48 · DL 19,52 · FP 33,62,119,122,124,175 · GC 19,22,24 · V 1 | `public-data/live/orgs/770039617.json:1` | PASS |
 | On $1,314.20: at most $131.42, keep $1,182.78; at 25% keep $985.65, $328.55 less, $197.13 over | `/check (example)` `/check/packet` `/org/770039617` `/es/check` `/es/org` `/es/check/packet` · DP 48 · DL 52 · FP 62,119,122 · GC 19,22 · V 2 | arithmetic; `lib/check/rules.ts`, tests in `tests/check/` | PASS |
@@ -137,6 +141,11 @@ have one row per finding, not one per cell. Older checks, the plan docs and the 
 | Pasted letter and check-up answers never leave the browser | `/check (example)` `/check` `/checkup` `/es/check` `/es/checkup` · FP 121 · GC 21 · V 5 | `components/check/`, `components/checkup/`: read in the browser, no request sent | PASS |
 | Another project tried this match first (Nov 16, 2026) | DP 72 · DL 85 · FP 86 | `docs/SOURCES.md:99` | PASS |
 | Spanish not checked by a native speaker | `/method` `/es/method` · DP 72 · DL 110 · FP 86 · RM 137 | `docs/CREDITS.md` and the site's Spanish note; no reviewer is on file | PASS |
+| Check-up has seven questions, each tip with a source | `/checkup` `/es/checkup` · FP 123 · GC 23 | `lib/checkup/content.ts:231` | PASS for the count; tips carry their own source links on the page |
+| Extension is not in the Chrome Web Store yet | `/extension` `/es/extension` · FP 120 · GC 20 | `components/extension/content.ts:68` | PASS |
+| Every page is built for a 375-pixel phone | FP 124 · GC 24 | `docs/gf/PERF.md` (phone Lighthouse 86 to 100 on the pages measured) | PASS as a design aim; not every page was measured |
+| Licenses: code MIT, data CC BY 4.0 | RM 126 | `docs/CREDITS.md:73` | PASS |
+| What I made myself: the idea, the rules, the safety wording; AI tools wrote the code | `/method` `/es/method` · DP 76 · DL 117 · FP 90,140 | `docs/CREDITS.md:6`; `docs/gf/DISCLOSURE.md:70` | FIXED in the credits: they said I built "everything" and wrote the motion and 3D myself |
 | Data and code are free to download | DP 86 · DL 56,135 · FP 103 · V 7 · RM 45 | public repo (GitHub API, `private: false`); `public-data/live/download/` | PASS, with a video note below |
 | Download file sizes and SHA-256 on /research | `/research` `/es/research` | `public-data/live/download/SHA256SUMS.txt:3` | PASS, all 7 recomputed |
 
@@ -150,6 +159,10 @@ have one row per finding, not one per cell. Older checks, the plan docs and the 
 - /extension: one install time, 2 minutes.
 - Long write-up: dated test count, cause of the 92/39 change, privacy wording, answers sit in the link, "no quick way" softened,
   "load on a slow phone" softened (`docs/PERF.md` says that speed was not proven).
+- README: "nobody tells them" was false (CCP §1531 makes the State mail a notice for $50 or more). Now: the State mails a notice to
+  the last address on file, and that is easy to miss. Group pages no longer say "most groups don't know".
+- Privacy: README, paper and home page no longer promise that no private person can ever slip through.
+- Credits: AI tools wrote the code, pages, motion and 3D. "I built everything myself" is gone.
 - README: second recall check added. Credits: Upstash is used and the repo is public.
 
 ## Cards (for the planner; not re-rendered)
@@ -177,6 +190,10 @@ https://owed-ashen.vercel.app is behind `gf`. The numbers match; some wording is
 - /org, /checkup and /ok read the same as `gf`.
 
 **"a person labeled the pairs" is the one to fix first:** the reviewers were AI, and the write-up says so. Deploy `gf` before judges look.
+
+## Old write-up (BUILD 4 ALL, already judged)
+`docs/DEVPOST.md`, `docs/DEVPOST-PASTE.md` and maybe its live Devpost page still say "Nobody tells the group". Same false line. I left the
+old files as they were submitted; the planner can decide whether to edit the live page.
 
 ## Not checked
 - The FTC page and the two Devpost event pages block scripts. Their quotes and dates come from `docs/SOURCES.md` (opened in a browser Dec 17).

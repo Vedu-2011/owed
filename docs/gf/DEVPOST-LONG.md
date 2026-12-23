@@ -1,6 +1,6 @@
 # DEVPOST (long version) — Owed for Global FinTech Innovation Challenge 2026
 
-The short version in DEVPOST.md is what gets pasted. This long one keeps every number, the law quotes and the challenges. Filled from public-data/live/*.json, bench/results.json, docs/DATA-NOTES.md and docs/SOURCES.md by `node docs/gf/fill.ts`. Do not edit by hand: edit docs/gf/DEVPOST.template.md and re-run. `npx vitest run tests/docs` checks it.
+The short version in DEVPOST.md is what gets pasted. This long one keeps every number, the law quotes and the challenges. Filled from public-data/live/*.json, bench/results.json, docs/DATA-NOTES.md and docs/SOURCES.md by `node docs/gf/fill.ts`. Do not edit by hand: edit the matching docs/gf/*.template.md and re-run. `npx vitest run tests/docs` checks it.
 
 ## Project name
 Owed
@@ -40,7 +40,7 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 **Judge's map:** **Creativity:** `/check`, `/research`. **Execution:** `/method`, the live site. **Practical Impact:** `/check/packet`. **Presentation:** the video, Spanish pages.
 
 
-**In short:** California is holding **$3,977,248.02** that Owed matched to **487** nonprofits (782 payments, State file dated Dec 16, 2026). $753,010.61 of it already has a claim started. Small groups lose money this way when an account closes or a check is never cashed. Then someone offers to "recover" it for a cut. Owed finds the money, shows the proof, and checks whether a finder's offer is fair, so a treasurer keeps more of what is theirs.
+**In short:** California is holding **$3,977,248.02** that Owed matched to **487** nonprofits (782 payments, State file dated Dec 16, 2026). $753,010.61 of it already has a claim started. Money ends up there when an account goes quiet or a check is never cashed. Then someone offers to "recover" it for a cut. Owed finds the money, shows the proof, and checks whether a finder's offer is fair, so a treasurer keeps more of what is theirs.
 
 ## Creativity & Innovation
 **An offer checker and a research page, built from the State's own files.**
@@ -89,7 +89,7 @@ Two public files: the State Controller's unclaimed-property download (dated Dec 
 
 ![The problem and the home page](docs/gf/writeup/01-home.png)
 
-A small nonprofit often has about three months of cash or less. In the Nonprofit Finance Fund's 2025 survey, 52% of groups said so. When the State is holding a few hundred or a few thousand dollars for them, it matters. Half of the groups Owed found are owed $1,450 or less.
+Many nonprofits run on thin cash. In the Nonprofit Finance Fund's 2025 survey, 52% of the groups that answered had three months of cash or less. When the State is holding a few hundred or a few thousand dollars for them, it matters. Half of the groups Owed found are owed $1,450 or less.
 
 Claiming is free on the State Controller's site. But the State's own brochure says a "finder" may charge up to 10 percent, and the FTC warns that an upfront "processing" fee is a scam. The rules are public, but a busy treasurer may not know where to look.
 

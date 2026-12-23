@@ -89,7 +89,7 @@ export const EXT_ES: ExtensionWords = {
   limits: [
     "Solo muestra coincidencias Confirmadas, las mismas que cuenta Owed. Un grupo que Owed marcó como Probable aquí aparece sin coincidencia.",
     "En los resultados busca por el ID de la propiedad, o por el nombre exacto del grupo en la misma ciudad. Con solo el nombre muestra el total del grupo, no el monto de una propiedad. Si dos grupos tienen el mismo nombre, lo dice y lo envía a Owed. Nunca adivina.",
-    "La búsqueda del Contralor del Estado tiene una verificación contra robots, así que no pudimos guardar una página real de resultados para probar. La nota en las filas se probó con una tabla inventada que funciona como una; la tarjeta de ProPublica se probó con páginas reales guardadas.",
+    "La búsqueda del Contralor del Estado tiene una verificación contra robots, así que no pude guardar una página real de resultados para probar. La nota en las filas se probó con una tabla inventada que funciona como una; la tarjeta de ProPublica se probó con páginas reales guardadas.",
     "Sin coincidencia no significa que no haya dinero. Busque usted mismo en el sitio del Contralor. Es gratis.",
   ],
   dataLine: (date, groups, dollars) => `Datos en esta versión: archivo del Contralor del ${date}, ${groups} grupos, ${dollars} confirmados.`,

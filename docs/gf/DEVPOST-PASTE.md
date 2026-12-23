@@ -1,6 +1,6 @@
 # DEVPOST-PASTE — Owed for Global FinTech: paste each block into its Devpost field
 
-Filled from public-data/live/*.json, bench/results.json, docs/DATA-NOTES.md and docs/SOURCES.md by `node docs/gf/fill.ts`. Do not edit by hand: edit docs/gf/DEVPOST.template.md and re-run. `npx vitest run tests/docs` checks it.
+Filled from public-data/live/*.json, bench/results.json, docs/DATA-NOTES.md and docs/SOURCES.md by `node docs/gf/fill.ts`. Do not edit by hand: edit the matching docs/gf/*.template.md and re-run. `npx vitest run tests/docs` checks it.
 <ANGLE BRACKETS> are filled in at submit.
 
 ## Field: Project name

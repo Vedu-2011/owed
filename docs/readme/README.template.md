@@ -1,7 +1,7 @@
 # Owed
 
 California's State Controller is holding unclaimed money that belongs to nonprofits: forgotten refunds, uncashed checks,
-commissions, insurance payouts. Most of these groups are small, and nobody tells them. Owed reads the State's whole
+commissions, insurance payouts. The State mails a notice to the last address on file, and that is easy to miss. Owed reads the State's whole
 unclaimed-property file, matches it to every California nonprofit on the IRS list with rules a person can read, and shows
 each group what the State is holding, with the proof, in plain English and Spanish. Claiming is free on the State's site.
 
@@ -32,7 +32,7 @@ From `public-data/live/` (State file dated {{fileDate}}, IRS file dated {{irsDat
 | Name pairs scored (blocked, not all pairs) | {{pairs}} |
 | Groups held back because the name looked like a person's | {{heldBack}} |
 | New groups since the {{newSince.prev}} file | {{newSince.groups}} ({{newSince.cash}}) |
-| Private people published | 0 |
+| Private people found in the published data by the privacy scan | 0 |
 
 `tests/docs/readme-numbers.test.ts` fails if any number here stops matching the data files.
 
@@ -137,7 +137,7 @@ The "this is not us" button needs Upstash Redis (`KV_REST_API_URL`, `KV_REST_API
 
 ## Privacy
 
-Organizations only. A private person's row is never kept, shown or committed. "Care of" parts of names are cut off.
+Organizations only. Rows that look like a private person are removed by rules and are not published. Rules can miss one. "Care of" parts of names are cut off.
 Raw State data stays outside the repo. No emails or phone numbers anywhere.
 
 ## AI disclosure
