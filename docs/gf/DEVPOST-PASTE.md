@@ -9,7 +9,7 @@ Owed
 ## Field: Tagline (60 characters or less)
 $3.98M the State holds for 487 nonprofits: claim free
 
-## Field: About the project (paste everything between the two lines; 5621 characters)
+## Field: About the project (paste everything between the two lines; 5631 characters)
 -----
 **Aiming for: Best Practical Impact.**
 
@@ -36,7 +36,7 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 | Recall floor | Confirmed holds only about 17% of the real matches I can find (95% range 3.5% to 23.5%), so the total is a floor |
 | Second state, Oklahoma | $387,614.27 for 165 groups; 99 of 100 checked pairs right, 0 wrong. "Reported", not "unclaimed" (its file has no claim status) |
 
-**Before this competition:** Owed already existed. I built it Dec 5–12, 2026 for BUILD 4 ALL: it matches the State's unclaimed-property file to the IRS nonprofit list, with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** an "Is this offer fair?" checker for finder fees, a claim packet, a page on where nonprofit money gets lost, fresh data, a new accuracy check, a research page, Oklahoma, Spanish pages. **AI:** Claude Code wrote the code; the matcher, money math and checker use no AI.
+**Before this competition:** I built Owed Dec 5–12, 2026 for BUILD 4 ALL: it matches the State's unclaimed-property file to the IRS nonprofit list, with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** an "Is this offer fair?" checker for finder fees, a letter scanner and reply writer, a claim packet, a money check-up, a Chrome extension, a page on where nonprofit money gets lost, fresh data, a new accuracy check, a research page, Oklahoma, Spanish pages. **AI:** Claude Code wrote the code; no AI in the money math.
 
 ### Judge's map
 - **Creativity & Innovation:** `/check`, `/research`.
@@ -50,7 +50,7 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 
 ![The checker's verdict on a real group](docs/gf/writeup/02-check-verdict.png)
 
-`/check` (also in Spanish) takes the amount and the fee, and asks about money up front, a bank login or a Social Security number. It checks California's 10 percent cap (Code of Civil Procedure §1582) and says "Stop", "Be careful" or "Nothing you told me breaks the rules". On $1,314.20 a finder may charge at most $131.42; the group keeps at least $1,182.78. Plain code rules, no AI, nothing stored. Claiming is free. Never pay anyone to claim.
+`/check` (also in Spanish) takes the amount and the fee, and asks about money up front, a bank login or a Social Security number. It checks California's 10 percent cap (Code of Civil Procedure §1582) and says "Stop", "Be careful" or "Nothing you told me breaks the rules". On $1,314.20 a finder may charge at most $131.42; the group keeps at least $1,182.78. Plain rules, no AI, nothing stored. Claiming is free. Never pay anyone to claim.
 
 ![Where nonprofit money gets lost (/insights)](docs/gf/writeup/04-insights.png)
 
@@ -58,13 +58,13 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 
 ## Execution & Functionality
 - **Fresh data:** I re-ran the match on the State file of Dec 16, 2026 and the IRS list of Dec 7, 2026: 33 groups and $168,848.71 are new State rows since the Dec 2 file.
-- **A new accuracy check** on 100 pairs. Two AI reviewers (not a person), blind, saw only names, city and ZIP. They called 100 right and 0 wrong (95% range 96.3%–100%).
+- **A new accuracy check** on 100 pairs. Two AI reviewers (not a person), blind, saw only names, city and ZIP. They called 100 right and 0 wrong.
 - 1,179 tests pass.
 
 ![A match with its proof](docs/gf/writeup/05-proof.png)
 
 ## Practical Impact & Relevance
-**Half of the groups are owed less than $1,450. That is real cash.** 52% of nonprofits hold about three months of cash or less (Nonprofit Finance Fund, 2025).
+**Half of the groups are owed less than $1,450.** 52% of nonprofits hold about three months of cash or less (Nonprofit Finance Fund, 2025).
 
 ![A printable claim packet](docs/gf/writeup/03-claim-packet.png)
 
@@ -80,7 +80,7 @@ John V. Orth (UNC Law, emeritus) said I may quote him: the state "should handle 
 ## Disclosure
 **Pre-existing work:** Owed from BUILD 4 ALL (Dec 5–12, 2026): https://devpost.com/software/owed-j7934s. **New for this event:** everything in "Built for this competition" above, from the git history after Dec 17, 5:30 PM PT (docs/gf/DISCLOSURE.md).
 **AI help:** Claude Code (Anthropic) wrote the code from my plans; blind Claude reviewers (not a person) labeled pairs; I recorded the voiceover myself. The site makes no AI call. **I made myself:** the idea, the rules, the safety wording.
-**Third party:** public State and IRS files; Next.js, React, Tailwind, shadcn/ui, DuckDB, Vitest, Playwright, Vercel, Upstash Redis.
+**Third party:** public State and IRS files; Next.js, React, Tailwind, shadcn/ui, Base UI, Zod, MiniSearch, DuckDB, Vitest, Playwright, Vercel, Upstash Redis.
 
 Full version: docs/gf/DEVPOST-LONG.md. Sources: docs/SOURCES.md.
 -----
