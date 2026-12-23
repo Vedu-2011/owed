@@ -126,7 +126,7 @@ export function HeroSearch({ rows: givenRows, defaultQuery, lang, orgBase, actio
           {activeEin ? (
             <div data-testid="search-action">
               {picked && manyResults ? (
-                <button type="button" onClick={() => { setPicked(null); setAnnounce(""); requestAnimationFrame(() => links()[0]?.focus()); }} data-testid="action-back"
+                <button type="button" onClick={() => { const was = picked; setPicked(null); setAnnounce(""); requestAnimationFrame(() => (links().find((l) => l.getAttribute("href")?.endsWith(`/${was}`)) ?? links()[0])?.focus()); }} data-testid="action-back"
                   className="inline-flex min-h-12 items-center rounded-lg px-3 font-semibold text-money underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-focus">
                   ← {a.back}
                 </button>

@@ -121,14 +121,17 @@ test("several results: a tap picks one, 'Back to the results' returns to the lis
   await typeInto(page, "church");
   const results = page.locator("[data-result]");
   expect(await results.count()).toBeGreaterThan(1);
-  const name = (await results.first().locator("span.font-semibold").first().innerText()).trim();
-  await results.first().click();
+  const picked = results.nth(1);
+  const name = (await picked.locator("span.font-semibold").first().innerText()).trim();
+  const href = await picked.getAttribute("href");
+  await picked.click();
   await expect(page).toHaveURL(/\/$/);
   await expect(page.getByTestId("action-card")).toBeVisible();
   await expect(page.getByTestId("action-title")).toBeFocused();
   await expect(page.getByTestId("action-card")).toContainText(name);
   await page.getByTestId("action-back").click();
   await expect(page.getByTestId("action-card")).toHaveCount(0);
+  await expect(page.locator(`[data-result][href="${href}"]`)).toBeFocused(); // focus goes back to the one I picked
   expect(await page.locator("[data-result]").count()).toBeGreaterThan(1);
 });
 

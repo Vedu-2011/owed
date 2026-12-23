@@ -23,6 +23,7 @@ export interface ActionStrings {
   idLabel: string;
   copy: string;
   copied: string;
+  copyFailed: string;
   copyAll: string;
   copyAllDone: string;
   copyIdFor: (id: string) => string;
@@ -62,6 +63,7 @@ export const ACTION_EN: ActionStrings = {
   idLabel: "State ID",
   copy: "Copy",
   copied: "Copied",
+  copyFailed: "Select it",
   copyAll: "Copy all IDs",
   copyAllDone: "All IDs copied",
   copyIdFor: (id) => `Copy State ID ${id}`,
@@ -101,6 +103,7 @@ export const ACTION_ES: ActionStrings = {
   idLabel: "Número del Estado",
   copy: "Copiar",
   copied: "Copiado",
+  copyFailed: "Selecciónelo",
   copyAll: "Copiar todos los números",
   copyAllDone: "Todos copiados",
   copyIdFor: (id) => `Copiar el número del Estado ${id}`,

@@ -47,13 +47,15 @@ export function ActionPicker({ ein, lang, groupHref, focusOnShow, onData }: Acti
 
   const ready = state?.ein === ein ? state : null;
   useEffect(() => {
-    if (ready?.data && focusOnShow) box.current?.querySelector<HTMLElement>("[data-testid=action-title]")?.focus();
+    if (!focusOnShow) return;
+    const target = ready?.data ? box.current?.querySelector<HTMLElement>("[data-testid=action-title]") : box.current;
+    target?.focus();
   }, [ready, focusOnShow]);
 
-  if (!ready) return <p className="px-3 py-4 text-base text-quiet" data-testid="action-loading" role="status">{a.loading}</p>;
+  if (!ready) return <div ref={box} tabIndex={-1} className="outline-none"><p className="px-3 py-4 text-base text-quiet" data-testid="action-loading" role="status">{a.loading}</p></div>;
   if (!ready.data) {
     return (
-      <div className="space-y-2 p-3" data-testid="action-failed">
+      <div ref={box} tabIndex={-1} className="space-y-2 p-3 outline-none" data-testid="action-failed">
         <p className="text-base">{a.failed}</p>
         <a href={groupHref} className="inline-flex min-h-12 items-center font-semibold text-money underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-focus">{a.fullPage}</a>
       </div>

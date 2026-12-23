@@ -47,7 +47,7 @@ function IdRow({ id, cents, lang }: { id: string; cents: number; lang: Lang }) {
         <span className="font-mono tabular-nums" data-testid="action-id-value">{id}</span>
         {cents > 0 ? <span className="text-quiet"> · {money(cents)}</span> : null}
       </span>
-      <CopyButton text={id} label={a.copy} doneLabel={a.copied} ariaLabel={a.copyIdFor(id)} />
+      <CopyButton text={id} label={a.copy} doneLabel={a.copied} failedLabel={a.copyFailed} ariaLabel={a.copyIdFor(id)} />
     </li>
   );
 }
@@ -60,7 +60,7 @@ function ConfirmedBody({ data, lang, fullPageHref }: { data: ActionData; lang: L
   const rest = data.ids.slice(IDS_FIRST);
   return (
     <>
-      <ol className="space-y-4">
+      <ol role="list" className="space-y-4">
         <Step mark="✓" testId="action-kit-step">
           <p className="text-lg"><span className="sr-only">{a.doneLabel} </span>{a.kitReady}</p>
           <a href={kit} data-testid="packet-link" className={`${BTN} bg-money text-white hover:bg-money-dark`}>{a.kitButton}</a>
@@ -84,7 +84,7 @@ function ConfirmedBody({ data, lang, fullPageHref }: { data: ActionData; lang: L
             </details>
           ) : null}
           {data.ids.length > 1 ? (
-            <div><CopyButton text={data.ids.map((r) => r.id).join("\n")} label={a.copyAll} doneLabel={a.copyAllDone} testId="action-copy-all" /></div>
+            <div><CopyButton text={data.ids.map((r) => r.id).join("\n")} label={a.copyAll} doneLabel={a.copyAllDone} failedLabel={a.copyFailed} testId="action-copy-all" /></div>
           ) : null}
           <a href={STATE_SEARCH_URL} data-testid="action-claimit" className={`${BTN} bg-money text-white hover:bg-money-dark`}>{a.claimButton}</a>
         </Step>
