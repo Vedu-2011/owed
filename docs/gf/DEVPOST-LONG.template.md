@@ -80,7 +80,7 @@ A short video with a voiceover, plain words, Spanish pages, a "Try it in 60 seco
 
 ## Disclosure
 **Pre-existing work.** Owed (BUILD 4 ALL, Dec 5–12, 2026; it won Best Education & Social Impact there): the matcher, privacy rules, search, group pages, claim steps, map, "how it decides", Method page and first Spanish pages. https://devpost.com/software/owed-j7934s
-**New for this event (from Dec 17, 2026):** the new parts under Creativity & Innovation and Execution & Functionality, from the git history after Dec 17, 5:30 PM PT. The full commit list is in docs/gf/DISCLOSURE.md.
+**New for this event (from Dec 17, 2026):** the new parts under Creativity & Innovation and Execution & Functionality, from the git history after Dec 17, 5:30 PM PT. A commit list, not complete, is in docs/gf/DISCLOSURE.md; the git history has every one.
 **AI help.** Claude Code (Anthropic) wrote the app code for this event from my plans; Codex (OpenAI) wrote some extension tests and reviewed code, and wrote part of the BUILD 4 ALL code. Claude chat helped me plan. Blind Claude reviewers (not a person) labeled name pairs in the accuracy checks. I recorded the video voiceover myself. There is no AI in the matcher or the money math, and the site makes no AI call.
 **What I made myself.** The idea, the rules and tiers, what to show and what to hold back, the safety wording, and the choice of what is new.
 **Third party.** Public State and IRS files; Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Zod, DuckDB, Parquet, Vitest, Playwright, axe-core, Vercel, Upstash Redis, GSAP, Lenis, three.js, React Three Fiber and drei (motion and 3D). Licenses: Method page credits.

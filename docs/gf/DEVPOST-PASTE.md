@@ -9,7 +9,7 @@ Owed
 ## Field: Tagline (60 characters or less)
 $3.98M the State holds for 487 nonprofits: claim free
 
-## Field: About the project (paste everything between the two lines; 5720 characters)
+## Field: About the project (paste everything between the two lines; 5754 characters)
 -----
 **Aiming for: Best Practical Impact.**
 
@@ -31,15 +31,15 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 ### Results
 | What | Result |
 |---|---|
-| Confirmed money the State holds | **$3,977,248.02** for **487** groups (State file Dec 16, 2026). $753,010.61 already has a claim started |
-| Accuracy | **100 of 100 right, 0 wrong** (two AI reviewers, not a person) from names, city and ZIP; 95% range 96.3% to 100%. Three checks after a bug fix: 0 wrong in 287 decided pairs (98.7% to 100%) |
-| Plain name search | Exact legal names find 375 of the 487 groups (84.0% of the dollars); Owed finds the other 112 (full count). It also returns 2,330 more properties: 284 hit a wrong group or a shared name; most were not proven wrong |
+| Confirmed money the State holds | **$3,977,248.02** for **487** groups (State file Dec 16, 2026). $753,010.61 of that has a claim started |
+| Accuracy | **100 of 100 right, 0 wrong** (two AI reviewers, not a person) from names, city and ZIP; 95% range 96.3% to 100%. Three checks after a bug fix: 0 wrong in 287 decided pairs (98.7% to 100%), 3 more unsure |
+| Plain name search | Exact legal names find 375 of Owed's 487 groups (84.0% of the dollars); Owed adds 112 (full count). It returns 2,330 more properties: 284 hit a wrong group or shared name; most others are unchecked, not proven wrong |
 | Floor | Confirmed holds only about 17% of the real matches I can find (303 counted pairs, 95% range 3.5% to 23.5%), so the total is a floor. A larger Dec 23 check (1,873 pairs, AI reviewers) found 20.2% (13.0% to 25.4%) |
 | Second state, Oklahoma | $387,614.27 for 165 groups; 99 of 100 pairs right, 0 wrong, 1 unsure (95% range 94.6% to 99.8%). "Reported", not "unclaimed" (its file has no claim status) |
 
 **AI:** Claude Code and Codex wrote the code; no AI in the money math. **Before this competition:** I built Owed Dec 5–12, 2026 for BUILD 4 ALL: State file matched to the IRS nonprofit list, with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** an "Is this offer fair?" checker, a letter scanner and reply writer, a claim packet, a money check-up, a Chrome extension, a page on where nonprofit money gets lost, fresh data, a new accuracy check, a research page, Oklahoma, more Spanish pages.
 
-**Judge's map:** **Creativity:** `/check`, `/research`. **Execution:** `/method`. **Practical Impact:** `/check/packet`. **Presentation:** the video, Spanish pages.
+**Judge's map:** **Creativity:** `/check`, `/research`. **Execution:** `/method`. **Practical Impact:** `/check/packet`. **Presentation:** the video.
 
 
 ## Creativity & Innovation
@@ -47,14 +47,14 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 
 ![The checker's verdict on a real group](docs/gf/writeup/02-check-verdict.png)
 
-`/check` (also in Spanish) asks for the amount, the fee, and any money up front, bank login or Social Security number. It checks California's 10 percent cap (Code of Civil Procedure §1582) and says "Stop", "Be careful" or "Nothing you told me breaks the rules". On $1,314.20 a finder may charge at most $131.42. Never pay anyone to claim.
+`/check` (also in Spanish) asks for the amount and fee, and whether the finder wants money up front, your bank login or Social Security number. It checks California's 10 percent cap (Code of Civil Procedure §1582) and says "Stop", "Be careful" or "Nothing you told me breaks the rules". On $1,314.20 a finder may charge at most $131.42. Never pay anyone to claim.
 
 ![Where nonprofit money gets lost (/insights)](docs/gf/writeup/04-insights.png)
 
 - **Who is left behind** (`/research`): gaps by size, age and field.
 
 ## Execution & Functionality
-- **Fresh data:** State file Dec 16, 2026, IRS list Dec 7, 2026: 33 groups and $168,848.71 are new since the Dec 2 file.
+- **Fresh data:** IRS list Dec 7, 2026; State rows added since the Dec 2 file hold $168,848.71 for 33 groups.
 
 ![A match with its proof](docs/gf/writeup/05-proof.png)
 
@@ -73,7 +73,7 @@ John V. Orth (UNC Law, emeritus) said I may quote him: the state "should handle 
 **A match can be wrong.** "Up to $397,724.80 in fees" is a ceiling (every group pays 10%), not money anyone saved. Owed is not the first to try this match (a public GitHub project, Nov 16, 2026). **For learning and checking only. Not financial or legal advice.** California only (Oklahoma is separate). Spanish pages not read by a native speaker.
 
 ## Disclosure
-**Pre-existing work:** Owed from BUILD 4 ALL (Dec 5–12, 2026): https://devpost.com/software/owed-j7934s. **New for this event:** everything under "Built for this competition" (commits: docs/gf/DISCLOSURE.md).
+**Pre-existing work:** Owed from BUILD 4 ALL: https://devpost.com/software/owed-j7934s. **New for this event:** everything under "Built for this competition" in the git history after Dec 17, 5:30 PM PT (docs/gf/DISCLOSURE.md).
 **AI help:** Claude Code (Anthropic) and Codex (OpenAI) wrote the code from my plans; blind Claude reviewers (not a person) labeled pairs; I recorded the voiceover myself. The site makes no AI call. **I made myself:** the idea, the rules, the safety wording.
 **Third party:** public State and IRS files; the tools in "Built with" plus Base UI, MiniSearch, React Three Fiber and drei.
 

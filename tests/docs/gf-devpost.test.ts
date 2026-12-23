@@ -55,10 +55,12 @@ describe("docs/gf/DEVPOST.md", () => {
   it("states the plain name search fairly: what it finds, what it adds, and that most extras were not proven wrong", () => {
     const b = JSON.parse(read("analysis/baseline/results.json"));
     const row = text.split("\n").find((l) => l.startsWith("| Plain name search")) ?? "";
-    expect(row).toContain(`${b.part1.foundGroups} of the ${b.part1.groups} groups`);
-    expect(row).toContain(`the other ${b.part1.missedGroups}`);
+    expect(row).toContain(`${b.part1.foundGroups} of Owed's ${b.part1.groups} groups (${((b.part1.foundDollars / b.part1.dollars) * 100).toFixed(1)}% of the dollars)`);
+    expect(row).toContain(`Owed adds ${b.part1.missedGroups}`);
     expect(row).toContain(`${b.part2.extraProperties.toLocaleString("en-US")} more properties`);
-    expect(row).toContain("most were not proven wrong");
+    const cat = (id: string) => b.part2.categories.find((c: { category: string }) => c.category === id).properties;
+    expect(row).toContain(`${cat("published_for_other_group") + cat("name_shared_by_several_groups")} hit a wrong group or shared name`);
+    expect(row).toContain("not proven wrong");
   });
   it("mentions the public look-alike honestly and never claims 'first'", () => {
     expect(text).toContain("Owed is not the first");

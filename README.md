@@ -42,7 +42,7 @@ From `public-data/live/` (State file dated Dec 16, 2026, IRS file dated Dec 7, 2
 Owed was first built Dec 5–12, 2026 for BUILD 4 ALL. Work on the `gf` branch after Dec 17, 2026, 5:30 PM PT is new
 for the Global FinTech Innovation Challenge: the "Where nonprofit money gets lost" page, the "Is this offer fair?" checker
 (California's 10% finder cap), the Dec 16 State file with a "new since" count, new accuracy and recall checks, the
-"Who is left behind" research page and download pack, and the paper. The full list, with every commit:
+"Who is left behind" research page and download pack, and the paper. The full list, with commits:
 [docs/gf/DISCLOSURE.md](docs/gf/DISCLOSURE.md).
 
 ## Method in 5 steps
@@ -67,7 +67,7 @@ Pipeline diagram: [docs/ARCHITECTURE-GF.md](docs/ARCHITECTURE-GF.md).
 
 Labels come from two blind Claude reviewers, **not a person**. Samples are small. Ranges are 95% intervals.
 
-- **Fresh Confirmed pairs:** 147 right, 0 wrong, 3 unsure (range 97.5%–100.0%).
+- **Fresh Confirmed pairs:** 147 right, 0 wrong, 3 unsure (range 97.5%–100.0% for the 147 decided).
 - **Newly matched pairs (Dec 16 file):** 100 of 100 right, 0 wrong (range 96.3%–100%).
 - **Blind check:** 0 wrong matches in 287 decided Confirmed pairs (range 98.7%–100%): the two random draws above (147 + 100, no pair counted twice) plus the Confirmed controls mixed into the recall check. The street-rule check is a different group of pairs and is not added in. The `/method` page has a table of which check backs which claim.
 - **First test (Dec 10):** found a real bug (a university matched to a student chapter). 11 of 13

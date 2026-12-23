@@ -34,7 +34,7 @@ What really shipped, from `git log gf --since="2026-12-17 17:30 -0800" --no-merg
 - **Story files**: this disclosure, the Devpost text filled from the data files by `docs/gf/fill.ts`, the 2:30 video script, the gallery, two rounds of mock judges.
 - Added after that first list (dates from `git log --diff-filter=A`, gf10 job 190, Dec 23): the claim packet (`/check/packet`, Dec 17), Oklahoma (`/ok`, data Dec 17, page Dec 18; shown apart and never added to the California number), the research page (`/research`, Dec 18), the money check-up (`/checkup`, Dec 19), the Chrome extension (`extension/`, Dec 20), and the letter scanner and reply writer on `/check` (`lib/check/letter.ts`, `lib/check/reply.ts`, Dec 18).
 
-Every commit (newest first):
+Commits when this list was made (newest first; later ones are in the git history of `gf`):
 
 - 929b672 feat: insights schema round 2 — optional stats, health_plan + payments holder kinds, sample + contract tests
 - a9c166c feat: pipeline.json for the Dec 16 run (from-scratch second run: 0 rows differ)
