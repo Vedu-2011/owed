@@ -123,6 +123,8 @@ html.mw .fx-hero [data-intro] { visibility: hidden; }
 .fx-step-p { color: var(--o-mint); max-width: 42ch; font-size: 19px; }
 .fx-step-panel { border-radius: 24px; overflow: hidden; background: var(--o-paper); box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.6), 0 0 0 6px rgb(251 248 242 / 0.06); }
 .fx-clip { display: block; width: 100%; height: auto; background: var(--color-field); }
+.fx-clip-wrap { position: relative; display: block; }
+.fx-clip-wrap .fx-clip-video { position: absolute; inset: 0; height: 100%; object-fit: cover; background: transparent; box-shadow: none; }
 .fx-how :focus-visible { outline-color: var(--o-gold); }
 @media (min-width: 1024px) {
   .fx-how.is-pinned { height: 100vh; height: 100svh; padding-block: calc(var(--cap-h) + 8px) 28px; }

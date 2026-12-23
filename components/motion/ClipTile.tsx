@@ -1,11 +1,12 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { prefersReducedMotion } from "@/lib/motion/gsap";
+import { prefersReducedMotion } from "@/lib/motion/flags";
 
 const IN_VIEW_SHARE = 0.25;
 
-/** A short, silent, looping recording of the real app (made by scripts/record-clips.mjs).
- *  The still poster paints first; the clip only downloads and plays while it is on screen.
+/** A short, silent, looping recording of the real app (made by scripts/record-home-clips.mjs).
+ *  The still is a lazy <img> under the video (a video poster would download with the page and slow the headline);
+ *  the clip only downloads and plays while it is on screen, on top of the still.
  *  Reduced motion: the poster stays, nothing plays. Decorative, so hidden from screen readers. */
 export function ClipTile({ name, width, height }: { name: string; width: number; height: number }) {
   const ref = useRef<HTMLVideoElement>(null);
@@ -21,8 +22,12 @@ export function ClipTile({ name, width, height }: { name: string; width: number;
     return () => io.disconnect();
   }, []);
   return (
-    <video ref={ref} className="fx-clip" width={width} height={height} muted loop playsInline preload="none" poster={`/clips/${name}.jpg`} aria-hidden="true" tabIndex={-1}>
-      <source src={`/clips/${name}.mp4`} type="video/mp4" />
-    </video>
+    <span className="fx-clip-wrap">
+      {/* eslint-disable-next-line @next/next/no-img-element -- a plain lazy still; next/image would add a loader for one fixed size */}
+      <img className="fx-clip" src={`/clips/${name}.jpg`} width={width} height={height} loading="lazy" decoding="async" alt="" />
+      <video ref={ref} className="fx-clip fx-clip-video" width={width} height={height} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1}>
+        <source src={`/clips/${name}.mp4`} type="video/mp4" />
+      </video>
+    </span>
   );
 }

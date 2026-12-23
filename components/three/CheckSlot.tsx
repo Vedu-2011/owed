@@ -7,7 +7,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import type { CheckFaceText } from "@/components/three/textures";
-import { INTRO_DONE_EVENT, introIsDone, prefersReducedMotion } from "@/lib/motion/gsap";
+import { INTRO_DONE_EVENT, introIsDone, prefersReducedMotion } from "@/lib/motion/flags";
 
 const CheckScene = dynamic(() => import("@/components/three/CheckScene"), { ssr: false });
 const WIDE = "(min-width: 768px)";
