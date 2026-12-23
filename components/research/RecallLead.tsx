@@ -1,20 +1,8 @@
-// Three short sentences at the top of /research and /method: the honest floor first. The lead number comes from the
-// larger Dec 23 check (lib/ui/recall-floor.ts, analysis/recall-v2/results.json); the line under it names the first,
-// smaller check from the validation report. Server component.
-import fs from "node:fs";
-import path from "node:path";
+// Three short sentences at the top of /research: the honest floor first. The lead number comes from the larger Dec 23
+// check (lib/ui/recall-floor.ts, analysis/recall-v2/results.json, imported so it is in the server bundle); the line
+// under it names the first, smaller check from the validation report. Server component.
+import recallV2 from "@/analysis/recall-v2/results.json";
 import { readFirstRecall, readRecallFloor } from "@/lib/ui/recall-floor";
-
-// The larger second check (analysis/recall-v2/results.json). Null if the file is missing, so the line just hides.
-function readSecondCheck(): { pairs: number; percent: number; low: number; high: number } | null {
-  try {
-    const r = JSON.parse(fs.readFileSync(path.join(process.cwd(), "analysis", "recall-v2", "results.json"), "utf8"));
-    const { pointRecallConfirmed: p, recallConfirmed: c } = r.strict.recall;
-    return { pairs: r.countedSampled, percent: p * 100, low: c.low * 100, high: c.high * 100 };
-  } catch {
-    return null;
-  }
-}
 
 const WORDS = {
   en: {
@@ -24,8 +12,8 @@ const WORDS = {
       "So the dollar total is a floor. The real amount is probably higher.",
       "A match can be wrong, and no result does not mean nothing is owed.",
     ],
-    second: (n: string, p: string, lo: string, hi: string) =>
-      `That is from my larger check on Dec 23 (${n} pairs, each read by two blind AI reviewers). A first, smaller check found ${p}% (95% range ${lo}% to ${hi}%).`,
+    second: (lead: string, n: string, p: string, lo: string, hi: string) =>
+      `The ${lead}% comes from my larger check on Dec 23 (${n} pairs, each read by two blind AI reviewers). A first, smaller check found ${p}% (range ${lo}% to ${hi}%).`,
   },
   es: {
     title: "La versión corta",
@@ -34,8 +22,8 @@ const WORDS = {
       "Por eso el total en dólares es un mínimo. Lo real probablemente es más.",
       "Una coincidencia puede estar mal, y no encontrar nada no significa que no se deba nada.",
     ],
-    second: (n: string, p: string, lo: string, hi: string) =>
-      `Eso viene de mi revisión más grande, el 23 de diciembre (${n} pares, cada uno leído a ciegas por dos revisores de IA). Una primera revisión, más pequeña, encontró ${p}% (rango de 95%: ${lo}% a ${hi}%).`,
+    second: (lead: string, n: string, p: string, lo: string, hi: string) =>
+      `El ${lead}% viene de mi revisión más grande, el 23 de diciembre (${n} pares, cada uno leído a ciegas por dos revisores de IA). Una primera revisión, más pequeña, encontró ${p}% (rango de ${lo}% a ${hi}%).`,
   },
 } as const;
 
@@ -44,7 +32,7 @@ export function RecallLead({ lang }: { lang: "en" | "es" }) {
   if (!floor) return null;
   const w = WORDS[lang];
   const fmt = (n: number) => n.toLocaleString(lang === "es" ? "es-US" : "en-US", { maximumFractionDigits: 1 });
-  const second = readSecondCheck();
+  const pairs = recallV2.countedSampled.toLocaleString(lang === "es" ? "es-US" : "en-US");
   const first = readFirstRecall();
   return (
     <section aria-labelledby="short-version" className="max-w-3xl space-y-3 rounded-2xl bg-amber-tint p-5 text-amber-ink" data-testid="recall-lead">
@@ -54,9 +42,9 @@ export function RecallLead({ lang }: { lang: "en" | "es" }) {
           <li key={i} data-testid={`recall-lead-${i + 1}`}>{l}</li>
         ))}
       </ol>
-      {second && first ? (
+      {first ? (
         <p className="text-base sm:text-lg" data-testid="recall-lead-second">
-          {w.second(second.pairs.toLocaleString(lang === "es" ? "es-US" : "en-US"), fmt(first.percent), fmt(first.low), fmt(first.high))}
+          {w.second(fmt(floor.percent), pairs, fmt(first.percent), fmt(first.low), fmt(first.high))}
         </p>
       ) : null}
     </section>
