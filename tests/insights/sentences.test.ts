@@ -135,9 +135,18 @@ describe("spreadLines", () => {
     const s = spreadLines(sample())!;
     expect(s.middle).toBe("The middle group is owed $912. The average is $1,546, higher because a few big amounts pull it up.");
     expect(s.under500).toBe("13 groups of 30 are owed under $500.");
-    expect(s.biggest).toBe("One single payment (accounts payable) is 26% of all the money. It is one payment, not a pattern.");
-    expect(spreadLines(sample(), "es")!.biggest).toBe("Un solo pago (accounts payable) es el 26% de todo el dinero. Es un pago, no un patrón.");
+    expect(s.biggest).toBe("One single payment (accounts payable) is 26% of all the money.");
+    expect(spreadLines(sample(), "es")!.biggest).toBe("Un solo pago (cuentas por pagar) es el 26% de todo el dinero.");
     expect(spreadLines(sample(), "es")!.under500).toBe("13 grupos de 30 tienen menos de $500.");
+  });
+  it("adds 'one payment, not a pattern' when that type holds a single payment (EN + ES, under-1% grammar)", () => {
+    const d = skewed(1_528_861, 1);
+    const stats = { ...d.stats!, topPropertyTypeLabel: "Commissions", topPropertyShare: 0.384 };
+    const one = { ...d, stats };
+    expect(spreadLines(one)!.biggest).toBe("One single payment (commissions) is 38% of all the money. It is one payment, not a pattern.");
+    expect(spreadLines(one, "es")!.biggest).toBe("Un solo pago (comisiones) es el 38% de todo el dinero. Es un pago, no un patrón.");
+    const tiny = { ...one, stats: { ...stats, topPropertyShare: 0.004 } };
+    expect(spreadLines(tiny, "es")!.biggest).toContain("es menos del 1% de todo");
   });
   it("leaves out the biggest-payment line when its share is 0", () => {
     const d = sample();

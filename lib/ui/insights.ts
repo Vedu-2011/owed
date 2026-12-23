@@ -121,18 +121,21 @@ export function spreadLines(d: Insights, lang: Lang = "en"): SpreadLines | null 
   const share = st.topPropertyShare > 0 && st.topPropertyShare < 0.01
     ? (lang === "es" ? "menos del 1%" : "less than 1%")
     : `${Math.round(st.topPropertyShare * 100)}%`;
-  const label = softLower(st.topPropertyTypeLabel);
+  const row = d.byPropertyType.find((t) => t.label === st.topPropertyTypeLabel);
+  const label = softLower(lang === "es" && row ? row.labelEs : st.topPropertyTypeLabel);
+  const alone = row?.properties === 1;
+  const shareEs = share.startsWith("menos") ? share : `el ${share}`;
   if (lang === "es") {
     return {
       middle: `El grupo del medio tiene ${median}. El promedio es ${mean}${pulled ? ", más alto porque unas pocas cantidades grandes lo suben" : ""}.`,
       under500: `${small} de ${of} tienen menos de $500.`,
-      biggest: st.topPropertyShare > 0 ? `Un solo pago (${label}) es el ${share} de todo el dinero. Es un pago, no un patrón.` : null,
+      biggest: st.topPropertyShare > 0 ? `Un solo pago (${label}) es ${shareEs} de todo el dinero.${alone ? " Es un pago, no un patrón." : ""}` : null,
     };
   }
   return {
     middle: `The middle group is owed ${median}. The average is ${mean}${pulled ? ", higher because a few big amounts pull it up" : ""}.`,
     under500: `${small} of ${of} ${st.groupsUnder500 === 1 ? "is" : "are"} owed under $500.`,
-    biggest: st.topPropertyShare > 0 ? `One single payment (${label}) is ${share} of all the money. It is one payment, not a pattern.` : null,
+    biggest: st.topPropertyShare > 0 ? `One single payment (${label}) is ${share} of all the money.${alone ? " It is one payment, not a pattern." : ""}` : null,
   };
 }
 
