@@ -54,6 +54,7 @@ export function cardData() {
   const kinds: any[] = JSON.parse(read("public-data/live/insights.json")).byPropertyType;
   const topByCash = kinds.reduce((a, b) => (b.cash > a.cash ? b : a));
   if (topByCash.properties !== 1 || topByCash.groups !== 1) throw new Error("The biggest payment kind is no longer one payment to one group; reword card 10.");
+  if (topByCash.label !== v["topType.label"]) throw new Error("Card 10's biggest payment kind does not match fill.ts topType.");
   const common = kinds.reduce((a, b) => (b.properties > a.properties ? b : a));
   const okCheck = must(read("docs/DATA-NOTES.md").match(/\*\*0 wrong, (\d+) right, (\d+) can't tell\*\*/), "Oklahoma blind check in DATA-NOTES.md");
   return {
@@ -66,7 +67,7 @@ export function cardData() {
     feePct: EXAMPLE_FEE_PCT,
     ok: { cash: usd(Math.round(ok.dollars * 100)), groups: int(ok.orgsWithCash), right: okCheck[1], unsure: okCheck[2], checked: String(Number(okCheck[1]) + Number(okCheck[2])) },
     // The whole-dollar headline the home page shows (cents dropped, never rounded up).
-    skew: { biggest: dollars0(maxCents), pct: `${Math.round((maxCents / sumCents) * 100)}%`, rest: dollars0(sumCents - maxCents), restGroups: int(orgCents.length - 1) },
+    skew: { biggest: dollars0(maxCents), pct: `${Math.round((maxCents / sumCents) * 1000) / 10}%`, rest: dollars0(sumCents - maxCents), restGroups: int(orgCents.length - 1) },
     common: { label: String(common.label), payments: int(common.properties), cash: dollars0(Math.round(common.cash * 100)) },
     wholeDollars: `$${v["totals.confirmed.cents"].replace(/\.\d\d$/, "")}`,
   };
