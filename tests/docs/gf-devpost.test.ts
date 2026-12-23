@@ -68,7 +68,7 @@ describe("docs/gf/DEVPOST.md", () => {
     expect(read("docs/gf/DISCLOSURE.md").replace(/\*\*/g, "")).toContain(said);
     for (const t of [text, buildDevpostLong(), buildPaste().split("## Field: AI disclosure")[1]]) expect(t).toContain(said);
   });
-  it("discloses the one big Oklahoma payment and offers the Chrome extension in the 60-second box", () => {
+  it("says one hospital holds most of the Oklahoma money, and offers the Chrome extension in the 60-second box", () => {
     expect(text.split("\n").find((l) => l.startsWith("| Second state, Oklahoma"))).toContain("one hospital holds 70% of it");
     expect(text.slice(text.indexOf("### Try it"), text.indexOf("### Results"))).toContain("https://owed-ashen.vercel.app/extension");
   });

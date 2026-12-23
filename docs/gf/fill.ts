@@ -33,7 +33,8 @@ const must = <T>(v: T | null | undefined, what: string): T => {
   return v;
 };
 
-/** Who wrote what with AI: the first "AI help" bullet of DISCLOSURE.md, so the write-ups can never say something else. */
+/** Who wrote what with AI: the first "AI help" bullet of DISCLOSURE.md, copied word for word into both write-ups and the AI box.
+ * The short "**AI:**" line in DEVPOST-TOP.template.md is typed by hand: keep it in step. */
 export const aiHelp = (): string =>
   must(read("docs/gf/DISCLOSURE.md").match(/^## AI help[^\n]*\n- (.+)$/m)?.[1], "first AI help bullet in DISCLOSURE.md").replace(/\*\*/g, "");
 

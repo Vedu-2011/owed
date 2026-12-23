@@ -28,16 +28,16 @@ Owed
 ![A claim packet](docs/gf/writeup/03-claim-packet.png)
 
 ## Presentation & Clarity
-Short video, plain words, Spanish.
+Short video, plain words.
 
 ## What experts told me, and what I changed
 John V. Orth (UNC Law, emeritus; quoted with permission): the state "should handle their unclaimed property the same way it handles unclaimed property belonging to anyone." He did not review Owed; nothing here is an endorsement. I added a law note.
 
 ## The plain limit
-**A match can be wrong.** "Up to {{feeCeiling}} in fees" is a ceiling (every group pays 10%), not money anyone saved. Owed is not the first to try this match (a GitHub project, Nov 16, 2026). **For learning and checking only. Not financial or legal advice.** California only. No native speaker has read the Spanish pages.
+**A match can be wrong.** "Up to {{feeCeiling}} in fees" is a ceiling (every group pays 10%), not money anyone saved. Owed is not the first to try this match (a GitHub project, Nov 16, 2026). **For learning and checking only. Not financial or legal advice.** The total is California only. No native speaker has read the Spanish pages.
 
 ## Disclosure
-**Pre-existing work:** Owed from BUILD 4 ALL: https://devpost.com/software/owed-j7934s. **New for this event:** the "Built for this competition" list, in git after Dec 17, 5:30 PM PT (docs/gf/DISCLOSURE.md).
+**Pre-existing work:** Owed from BUILD 4 ALL: https://devpost.com/software/owed-j7934s. **New for this event:** the "Built for this competition" list (git, after Dec 17, 5:30 PM PT; docs/gf/DISCLOSURE.md).
 **AI help:** {{aiHelp}} Blind Claude reviewers (not a person) labeled pairs. I recorded the voiceover myself. The site makes no AI call. **I made myself:** the idea, the rules, the safety wording.
 **Third party:** public State and IRS files; the "Built with" tools plus Base UI, MiniSearch, React Three Fiber and drei.
 

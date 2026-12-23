@@ -18,5 +18,5 @@ gf10 job 190, Dec 23, 2026. I read the pack top to bottom as a judge would, with
 - The video link slot.
 - (Also "Before you paste" #3.) Production (owed-ashen.vercel.app) still runs an older build than the `gf` branch, with some older wording (listed in docs/gf/CLAIMS-AUDIT.md, "Production"; re-read Dec 23 by gf10 job 050). Judges will click the live site, so the planned merge + deploy should land before submitting. This job does not deploy.
 - Pictures and doc links point to the `gf` branch on GitHub. Keep that branch until judging ends (Dec 30), or re-run this script with BRANCH = "main" after the merge.
-- Gate fixes (gfm1 job 600, Dec 23): the AI help sentence is the same in DISCLOSURE.md, the About text and the AI box (docs/gf/fill.ts copies it); "Try it" has the Chrome extension; the bigger recall check leads; the Oklahoma row names its one big hospital payment.
+- Gate fixes (gfm1 job 600, Dec 23): the AI help sentence is the same in DISCLOSURE.md, the About text and the AI box (docs/gf/fill.ts copies it); "Try it" has the Chrome extension; the bigger recall check leads; the Oklahoma row says one hospital holds 70% of the money.
 - The plain name search comparison is now a row in the Results table (Dec 23), from analysis/baseline/results.json.

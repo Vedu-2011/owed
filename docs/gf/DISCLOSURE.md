@@ -67,7 +67,7 @@ Commits when this list was made (newest first; later ones are in the git history
 Not new, so I will not call it new: the matcher, the privacy rules, search, group pages, the claim steps, the map, and the first Spanish pages.
 
 ## AI help (disclosed)
-- **Claude Code (Anthropic) wrote the app code for this event** from my plans. **Codex (OpenAI)** wrote some of the Chrome extension's tests and reviewed code and claims; earlier, in BUILD 4 ALL, it wrote part of the matcher and data code. **Claude chat** helped me plan and draft text.
+- **Claude Code (Anthropic) wrote the app code for this event** from my plans. **Codex (OpenAI)** wrote some of the Chrome extension's tests and reviewed code and claims; earlier, in BUILD 4 ALL, it wrote part of the matcher and data code. **Claude chat and Claude Code** helped me plan and draft text.
 - Where to see it: Codex's tests are in tests/extension/ and its extension review is docs/gf/CODEX-EXT-REVIEW.md. The bullet above is copied word for word into the Devpost text by docs/gf/fill.ts.
 - I decided what to build, what to hold back, and the words on the site.
 - **Blind Claude reviewers** (AI, not a person) labeled name pairs in the accuracy checks. I say "AI reviewers" everywhere. I have not had a person re-score the test.
