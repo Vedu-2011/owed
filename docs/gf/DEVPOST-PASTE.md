@@ -100,4 +100,4 @@ Best Practical Impact and Best Innovation.
 Files and captions: docs/gf/GALLERY-CARDS.md (the 13 designed cards in docs/gf/gallery-cards/, upload in file order). Project image: docs/gf/thumbnail.jpg. Do not upload docs/gf/gallery/ (old raw shots).
 
 ## Field: AI disclosure (if the form has a box)
-Claude Code (Anthropic) wrote the code from my plans; Claude chat helped me plan; two blind Claude reviewers labeled name pairs in the accuracy checks (not a person). No AI in the matcher, the money math or the offer checker; the site makes no AI call.
+Claude Code (Anthropic) wrote the code from my plans; Claude chat helped me plan; two blind Claude reviewers labeled name pairs in the accuracy checks (not a person). No AI in the matcher, the money math or the offer checker; the site makes no AI call. I recorded the video voiceover myself; there is no AI voice.
