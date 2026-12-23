@@ -3,7 +3,7 @@
 // - Everyone first gets the still check (plain HTML drawn by the server: no script, no download, never stale).
 // - Wide screen + WebGL + motion allowed: after the load intro, on a free moment, the live 3D check loads and takes
 //   the still's place. It turns in and settles at a steady tilt.
-// Decorative: it shows the biggest group, which the page lists in text further down, so it is hidden from screen readers.
+// Decorative: it shows one typical find, which the page lists in text further down, so it is hidden from screen readers.
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { SceneBoundary } from "@/components/three/SceneBoundary";

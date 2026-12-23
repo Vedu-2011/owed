@@ -15,6 +15,8 @@ export interface StoryStrings {
   stepOf: (n: number, of: number) => string;
   payTo: string;
   checkIssuer: (date: string) => string;
+  /** Top line of the check when it shows the typical find (a small, ordinary amount, not the outlier). */
+  typicalFind: string;
 }
 
 export const STORY: Record<Lang, StoryStrings> = {
@@ -28,6 +30,7 @@ export const STORY: Record<Lang, StoryStrings> = {
     stepOf: (n, of) => `Step ${n} of ${of}`,
     payTo: "Held for",
     checkIssuer: (date) => `State Controller file of ${date}`,
+    typicalFind: "A typical find",
   },
   es: {
     wayIn: "Escriba el nombre de su organización y Owed le prepara el reclamo",
@@ -39,6 +42,7 @@ export const STORY: Record<Lang, StoryStrings> = {
     stepOf: (n, of) => `Paso ${n} de ${of}`,
     payTo: "Guardado para",
     checkIssuer: (date) => `Archivo del Contralor del ${date}`,
+    typicalFind: "Un hallazgo típico",
   },
 };
 

@@ -1,6 +1,6 @@
 "use client";
 // The 3D signature object (VEDHANTH-TASTE rule 4): a soft, satin check that floats, shows the
-// biggest group's amount, settles at a steady tilt, leans toward the cursor and turns a little as you scroll. Three small clay coins drift around it.
+// typical find's amount, settles at a steady tilt, leans toward the cursor and turns a little as you scroll. Three small clay coins drift around it.
 // Loaded only on wide screens with WebGL and motion allowed, after the load intro (see CheckSlot.tsx).
 import { Environment, Float, Lightformer, RoundedBox } from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";

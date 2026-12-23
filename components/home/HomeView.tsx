@@ -42,6 +42,8 @@ const TOP_COUNTIES = 8;
 const TOP_GROUPS = 10;
 const SMALL_PICKS = 6;
 const SMALL_FIRST = 3;
+// SOMIS CHRISTIAN COMMUNITY CHURCH, Simi Valley: one savings account, near the typical size of a find.
+const TYPICAL_FIND_EIN = "770039617";
 // The loading shell of "Money near you" sends no rows; its form falls back to a normal ?near= request.
 const NO_NEAR_DATA: NearData = { rows: [], towns: [], counties: [] };
 const HERO_LINK = "inline-flex min-h-12 items-center text-lg font-semibold text-paper underline underline-offset-4 hover:no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-paper";
@@ -89,10 +91,11 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
   const parts = leadParts(lead, groupCount);
   const recall = readRecallFloor();
   const checkHref = f.cards[0].href;
-  // The check shows one real group (the biggest Confirmed one), so it adds a fact instead of repeating the headline.
-  const topOne = topGroups(results, 1)[0];
-  const checkText = topOne
-    ? { issuer: s.checkIssuer(fileDate), amount: formatDollars(topOne.dollars), payee: `${s.payTo} ${topOne.name}, ${topOne.city}` }
+  // The check shows one typical find (a small church's savings account), not the outlier, so judges see an ordinary
+  // amount. Name, town and amount are read from that group's published file by its org id, never typed.
+  const typical = groupRows(results).find((g) => g.ein === TYPICAL_FIND_EIN && g.dollars > 0);
+  const checkText = typical
+    ? { issuer: s.typicalFind, amount: formatDollars(typical.dollars), payee: `${s.payTo} ${typical.name}, ${typical.city}` }
     : { issuer: s.checkIssuer(fileDate), amount: total, payee: `${s.payTo} ${parts ? parts.bright : groupCount}` };
   const reel: ReelTile[] = [
     { clip: "check", label: f.heroCheckButton, href: checkHref },
