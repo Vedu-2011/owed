@@ -3,11 +3,11 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { EASE, setupGsap } from "./gsap";
 
-/** Word fills only change -webkit-text-fill-color. `color` stays full contrast, so axe and screen readers always
- *  see the real color. */
+/** Word fills only change -webkit-text-fill-color. `color` stays full contrast. The dim step still passes 3:1 for
+ *  large text (axe reads the fill color): ink at 52% on paper ≈ 3.3:1, paper at 60% on the green scene ≈ 3.9:1. */
 const FILL = {
-  dark: { dim: "rgb(251 248 242 / 0.3)", lit: "rgb(251 248 242 / 1)" }, // paper words on the green scene
-  light: { dim: "rgb(28 36 32 / 0.16)", lit: "rgb(28 36 32 / 1)" }, // ink words on paper
+  dark: { dim: "rgb(251 248 242 / 0.6)", lit: "rgb(251 248 242 / 1)" }, // paper words on the green scene
+  light: { dim: "rgb(28 36 32 / 0.52)", lit: "rgb(28 36 32 / 1)" }, // ink words on paper
 } as const;
 
 const PIN_SCREENS = 2.6; // scroll length of the pinned "how" scene, in screen heights
