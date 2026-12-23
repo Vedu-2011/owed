@@ -89,7 +89,7 @@ html.nav-away .site-cap:not(:focus-within):not([data-open]) { transform: transla
     box-shadow: 0 40px 70px -30px rgb(0 0 0 / 0.55), 0 0 90px -10px rgb(233 184 92 / 0.35); font-family: var(--o-display); }
   .fx-check-issuer { font-size: 1.15cqw; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #46574E; }
   .fx-check-amount { align-self: center; justify-self: end; font-size: 4.6cqw; font-weight: 700; color: #0B5A3A; font-variant-numeric: tabular-nums; }
-  .fx-check-payee { font-size: 1.5cqw; font-weight: 700; color: #0F1E17; padding-top: 0.5cqw; box-shadow: 0 -3px 0 #0B5A3A; }
+  .fx-check-payee { font-size: 1.5cqw; font-weight: 700; color: #0F1E17; padding-top: 0.5cqw; box-shadow: 0 -3px 0 #0B5A3A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .fx-check-live { position: absolute; inset: -55% -22%; }
   .fx-check[data-live] .fx-check-still { visibility: hidden !important; } /* beats the intro's inline visibility */
   .fx-lead { max-width: 58cqw; }

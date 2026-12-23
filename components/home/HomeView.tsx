@@ -89,6 +89,11 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
   const parts = leadParts(lead, groupCount);
   const recall = readRecallFloor();
   const checkHref = f.cards[0].href;
+  // The check shows one real group (the biggest Confirmed one), so it adds a fact instead of repeating the headline.
+  const topOne = topGroups(results, 1)[0];
+  const checkText = topOne
+    ? { issuer: s.checkIssuer(fileDate), amount: formatDollars(topOne.dollars), payee: `${s.payTo} ${topOne.name}, ${topOne.city}` }
+    : { issuer: s.checkIssuer(fileDate), amount: total, payee: `${s.payTo} ${parts ? parts.bright : groupCount}` };
   const reel: ReelTile[] = [
     { clip: "check", label: f.heroCheckButton, href: checkHref },
     { clip: "insights", label: h.insightsLink, href: h.insightsHref },
@@ -113,7 +118,7 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
               {parts ? (<><span className="fx-stamp">{parts.stamp}</span>{parts.middle}<span className="fx-hi">{parts.bright}</span></>) : lead}
             </span>
           </h1>
-          <CheckSlot text={{ issuer: s.checkIssuer(fileDate), amount: total, payee: `${s.payTo} ${parts ? parts.bright : groupCount}` }} />
+          <CheckSlot text={checkText} />
           <div id="hero-search" className="fx-way" data-intro="way">
             <Suspense fallback={<HeroSearch rows={[]} defaultQuery="" {...searchProps} />}>
               {searchParams.then((sp) => {
