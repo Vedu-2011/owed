@@ -9,7 +9,7 @@ Owed
 ## Field: Tagline (60 characters or less)
 $3.98M sits with the State. 487 nonprofits may not know it
 
-## Field: About the project (paste everything between the two lines; 5961 characters)
+## Field: About the project (paste everything between the two lines; 6183 characters)
 -----
 **Aiming for: Best Practical Impact.**
 
@@ -27,7 +27,7 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 1. **Check a finder's offer** (made-up: 25% fee, money up front): https://owed-ashen.vercel.app/check?amount=1314.20&org=770039617&fee=25&upfront=1&ex=1
 2. **Print a claim packet:** https://owed-ashen.vercel.app/check/packet?org=770039617
 3. **See where money gets lost:** https://owed-ashen.vercel.app/insights
-4. **Chrome extension** (2-minute install): https://owed-ashen.vercel.app/extension puts a group's money on its ProPublica page
+4. **Chrome extension** (2-minute install): https://owed-ashen.vercel.app/extension shows a group's money on ProPublica
 
 ### Results
 | What | Result |
@@ -46,13 +46,13 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 ## Creativity & Innovation
 ![The checker's verdict](docs/gf/writeup/02-check-verdict.png)
 
-`/check` asks for the amount, the fee, and any request for up-front money, a bank login or Social Security number. It checks California's 10% cap (Code of Civil Procedure §1582), then says "Stop", "Be careful" or "Nothing you told me breaks the rules". Never pay anyone to claim.
+`/check` takes the amount, the fee and any warning signs, checks California's 10% cap (Code of Civil Procedure §1582) and says "Stop", "Be careful" or "Nothing you told me breaks the rules". Never pay anyone to claim.
 
 ![Where money gets lost](docs/gf/writeup/04-insights.png)
 
 ## Execution & Functionality
-- **Fresh data:** IRS list Dec 7, 2026; State rows added since the Dec 2 file hold $168,848.71 for 33 groups.
-- **Run again:** on a second computer, with the State's Dec 23 file: same 487 groups and $3,977,248.02 (docs/gf/REPRODUCE-MINI.md).
+- **Fresh data:** IRS list Dec 7, 2026; State rows new since Dec 2 hold $168,848.71 for 33 groups.
+- **Run again:** second computer, State's Dec 23 file: same 487 groups and $3,977,248.02 (docs/gf/REPRODUCE-MINI.md).
 
 ![A match with its proof](docs/gf/writeup/05-proof.png)
 
@@ -62,17 +62,19 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 ![A claim packet](docs/gf/writeup/03-claim-packet.png)
 
 ## Presentation & Clarity
-A script fills most numbers from my data files.
+A script fills most numbers.
 
 ## What experts told me, and what I changed
 John V. Orth (UNC Law, emeritus; quoted with permission): the state "should handle their unclaimed property the same way it handles unclaimed property belonging to anyone." He did not review Owed; nothing here is an endorsement. I added a law note.
 
 ## The plain limit
-**A match can be wrong.** The reviewers saw only names, city and ZIP, which my rule also uses. Only the State decides who gets paid. "Up to $397,724.80 in fees" is a ceiling (every group pays 10%), not money anyone saved. Owed is not the first to try this match (a GitHub project, Nov 16, 2026). **For learning and checking only. Not financial or legal advice.** The total is California only. No native speaker has read the Spanish pages.
+**A match can be wrong.** The reviewers saw only names, city and ZIP, which my rule also uses. Only the State decides who gets paid. "Up to $397,724.80 in fees" is a ceiling (every group pays 10%), not money anyone saved. **For learning and checking only. Not financial or legal advice.** California only. No native speaker has read the Spanish.
+
+**Similar work.** Owed is not the first. [ca-unclaimed-nonprofits](https://github.com/zaydmulani09/ca-unclaimed-nonprofits) reports $14.2 million: it counts a matching name plus ZIP or city, and smaller payments. Owed needs name, city, and ZIP or street, so its total is smaller. [New York State](https://ag.ny.gov/press-release/2026/attorney-general-james-and-comptroller-dinapoli-encourage-charities-and) searched for its charities.
 
 ## Disclosure
 **Pre-existing work:** Owed from BUILD 4 ALL: https://devpost.com/software/owed-j7934s. **New for this event:** the "Built for this competition" list (git, after Dec 17, 5:30 PM PT; docs/gf/DISCLOSURE.md).
-**AI help:** Claude Code (Anthropic) wrote the app code for this event from my plans. Codex (OpenAI) wrote some of the Chrome extension's tests and reviewed code and claims; earlier, in BUILD 4 ALL, it wrote part of the matcher and data code. Claude chat and Claude Code helped me plan and draft text. Blind Claude reviewers (not a person) labeled pairs. I recorded the voiceover myself. **I made myself:** the idea, the rules, the safety wording.
+**AI help:** Claude Code (Anthropic) wrote the app code for this event from my plans. Codex (OpenAI) wrote some of the Chrome extension's tests and reviewed code and claims; earlier, in BUILD 4 ALL, it wrote part of the matcher and data code. Claude chat and Claude Code helped me plan and draft text. Blind Claude reviewers (not a person) labeled pairs. I recorded the voiceover. **I made myself:** the idea, the rules, the safety wording.
 **Third party:** public State and IRS files; the "Built with" tools plus Base UI, MiniSearch, React Three Fiber and drei.
 
 -----

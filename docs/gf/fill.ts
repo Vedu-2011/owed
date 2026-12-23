@@ -73,6 +73,9 @@ export function buildValues(): Record<string, string> {
   // The State's own total, for the why line: the Controller's words as SOURCES.md quotes them. Never Owed's number.
   const stateTotal = must(sources.match(/\]\((https:\/\/patch\.com\/[^)]+)\)[^\n]*?“(more than \$\d+ billion) in unclaimed property/), "the State's total in SOURCES.md");
 
+  // The closest other project's own total, from its README as SOURCES.md quotes it. Never Owed's number.
+  const peer = must(sources.match(/ca-unclaimed-nonprofits\][^\n]*?groups, \$([\d,]+), State file/)?.[1], "the other project's total in SOURCES.md");
+
   // The group page only gets this sentence if a group-page file really uses the SavingsLine.
   const groupFiles = [...walk("app/org"), ...walk("components").filter((f) => /components\/(org|group)/i.test(f))];
   const savingsSentence = groupFiles.some((f) => /SavingsLine/.test(read(f))) ? "Each group page also shows the most a finder could take from that group." : "";
@@ -151,6 +154,7 @@ export function buildValues(): Record<string, string> {
     "nff.share": nff,
     "state.total": stateTotal[2],
     "state.totalUrl": stateTotal[1],
+    "peer.total": "$" + (Number(peer.replace(/,/g, "")) / 1e6).toFixed(1) + " million",
     "topType.label": topType.label,
     "topType.share": pct1(topType.cash / total),
     "topProperty.dollars": usd(topType.cash),

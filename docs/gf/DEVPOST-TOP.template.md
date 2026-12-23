@@ -14,7 +14,7 @@ The treasurer of {{example.name}} in {{example.city}} can open Owed, search its 
 1. **Check a finder's offer** (made-up: 25% fee, money up front): https://owed-ashen.vercel.app/check?amount={{example.amount}}&org={{example.ein}}&fee=25&upfront=1&ex=1
 2. **Print a claim packet:** https://owed-ashen.vercel.app/check/packet?org={{example.ein}}
 3. **See where money gets lost:** https://owed-ashen.vercel.app/insights
-4. **Chrome extension** (2-minute install): https://owed-ashen.vercel.app/extension puts a group's money on its ProPublica page
+4. **Chrome extension** (2-minute install): https://owed-ashen.vercel.app/extension shows a group's money on ProPublica
 
 ### Results
 | What | Result |

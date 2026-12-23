@@ -74,6 +74,8 @@ describe("docs/gf/DEVPOST.md", () => {
   });
   it("mentions the public look-alike honestly and never claims 'first'", () => {
     expect(text).toContain("Owed is not the first");
+    expect(text).toContain("github.com/zaydmulani09/ca-unclaimed-nonprofits");
+    expect(text).toContain("New York State");
     expect(text).not.toMatch(/the first (tool|app|checker)/i);
   });
   it("keeps the safety lines and the finder-ceiling wording", () => {

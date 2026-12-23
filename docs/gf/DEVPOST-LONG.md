@@ -26,7 +26,7 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 1. **Check a finder's offer** (made-up: 25% fee, money up front): https://owed-ashen.vercel.app/check?amount=1314.20&org=770039617&fee=25&upfront=1&ex=1
 2. **Print a claim packet:** https://owed-ashen.vercel.app/check/packet?org=770039617
 3. **See where money gets lost:** https://owed-ashen.vercel.app/insights
-4. **Chrome extension** (2-minute install): https://owed-ashen.vercel.app/extension puts a group's money on its ProPublica page
+4. **Chrome extension** (2-minute install): https://owed-ashen.vercel.app/extension shows a group's money on ProPublica
 
 ### Results
 | What | Result |
@@ -84,7 +84,7 @@ Two public files: the State Controller's unclaimed-property download (dated Dec 
 - One payment is 38.4% of all the dollars, so a chart of dollars alone would be one bar. I show counts too.
 - Being strict makes the number small. I chose a smaller true number over a bigger guess.
 - My first accuracy test (Dec 10, 300 pairs, two AI reviewers) found a real bug in my rules: a university matched to a student honor-society chapter. 11 of 13 Confirmed pairs were right (range 57.8%–95.7%). I fixed it without touching other rules. A later test of 150 fresh Confirmed pairs found 147 right, 0 wrong, 3 unsure (range 97.5%–100.0%). The reviewers are AI, not a person.
-- A public GitHub project from Nov 16, 2026 also matches the State's file to the IRS list (a data file and write-up, no app or checker as far as I could see on Dec 17). Owed is not the first to try this match. What I add is the proof on each match, the privacy rules, the claim steps and the offer checker.
+- Owed is not the first to try this match. A public GitHub project, [ca-unclaimed-nonprofits](https://github.com/zaydmulani09/ca-unclaimed-nonprofits) (Nov 16, 2026), reports $14.2 million for 5,055 California groups. It counts the same name plus the same ZIP or city, on payments of $100 and up. Owed is stricter: the name, the city, and the ZIP or street must all agree, and it reads only the State's "$500 and up" file. So Owed's total is smaller, and probably too low. New York State also [searched its own list for charities](https://ag.ny.gov/press-release/2026/attorney-general-james-and-comptroller-dinapoli-encourage-charities-and) in November 2026: more than 4,000 groups, about $10.8 million. What I add is the proof on each match, the privacy rules, the claim steps and the offer checker.
 
 ## Practical Impact & Relevance
 **It is hard for a busy treasurer to tell a fair offer from a bad one.**

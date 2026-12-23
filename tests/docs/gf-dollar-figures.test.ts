@@ -108,7 +108,10 @@ function allowed(): Set<string> {
 /** The why line's one outside amount: the Controller's words, exactly as docs/SOURCES.md quotes them. */
 const STATE_TOTAL = read("docs/SOURCES.md").match(/“(more than \$\d+ billion) in unclaimed property/)?.[1] ?? "(no State total quoted)";
 
-const figuresIn = (text: string) => text.replaceAll(STATE_TOTAL, "").match(/\$\d{1,3}(?:,\d{3})*(?:\.\d{2})?/g) ?? [];
+/** The closest other project's total, rounded from its README figure as docs/SOURCES.md records it. */
+const PEER_DOLLARS = read("docs/SOURCES.md").match(/ca-unclaimed-nonprofits\][^\n]*?groups, \$([\d,]+), State file/)?.[1] ?? "0";
+const PEER_TOTAL = "$" + (Number(PEER_DOLLARS.replace(/,/g, "")) / 1e6).toFixed(1) + " million";
+const figuresIn = (text: string) => text.replaceAll(STATE_TOTAL, "").replaceAll(PEER_TOTAL, "").match(/\$\d{1,3}(?:,\d{3})*(?:\.\d{2})?/g) ?? [];
 
 describe("dollar figures in the story docs equal the data files", () => {
   const ok = allowed();
