@@ -74,7 +74,7 @@ export function render(): { script: string; voice: string; wordCount: number } {
     `Spoken words: ${total}. About ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")} at 150 words a minute (limit 2:30 = 375 words). Time a real read-through before recording.`,
     "",
     "## Rules",
-    "- Say \"up to\" for finder fees; never \"saved\". Never \"first\": a look-alike GitHub data project exists (docs/gf/JUDGES.md).",
+    "- Say \"up to\" for finder fees; never \"saved\". Never \"first\": a look-alike GitHub data project exists (planner notes (private)).",
     "- Oklahoma is a separate page (/ok), never added to the California number. Never call Oklahoma money \"unclaimed\".",
     "- The offer check runs from the link (the verdict is in the page).",
     "- Recheck every number against public-data/live/**.json the day of recording.",

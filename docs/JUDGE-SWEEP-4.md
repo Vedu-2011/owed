@@ -1,6 +1,6 @@
 # JUDGE SWEEP 4 — "What gets +3 points?" (Dec 11, 2026, job HH)
 
-Four fresh Sonnet judges (not real judges; a guide only). Each got the criteria wording (docs/JUDGES.md), the live production build
+Four fresh Sonnet judges (not real judges; a guide only). Each got the criteria wording (planner notes (private)), the live production build
 (`OWED_DATA=live`, :3005, Playwright at 375 and 1440) and docs/SCRIPT.md v4 as "the video". Personas: senior distributed-systems
 engineer, senior engineer at a big social network, forward-deployed AI engineer, high-school CS student.
 Round 3 averaged 74.7 (75/72/77); this round is a different mix of judges, so the averages are not a clean before/after.

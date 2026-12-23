@@ -9,7 +9,7 @@ Each judge got the first screens, the full pages cut into tiles, phone contact s
 and `docs/gf/DEVPOST.md`. Screenshots are outside the repo: `~/Hackathons/_data/owed/gf/gf5/mock5/` (folds, `tiles/`, `sheets/`, `BRIEF.md`).
 
 Judges: 5 fresh Sonnet personas (A–E) + 1 professor (F, left out of the average, same as round 4).
-A = fintech engineer · B = high-school student organizer (closest to the real judges, see JUDGES.md) · C = volunteer PTA / food-pantry
+A = fintech engineer · B = high-school student organizer (closest to the real judges, see planner notes (private)) · C = volunteer PTA / food-pantry
 treasurer · D = senior product designer · E = consumer-protection lawyer turned data journalist · F = professor of nonprofit finance.
 
 ## Scores (1–10, real rubric names)
@@ -102,7 +102,7 @@ named the honesty as a top strength.
 
 | Topic | One side | Other side | My call |
 |---|---|---|---|
-| Is it "fintech"? | A, B: consumer protection + civic data, thin fintech | E, C, D: finance relevance is clearer than most | Lead the write-up with the fee-cap / scam check (JUDGES.md point 3). gf4 can add one line: "a fee and fraud check for unclaimed-money finders". |
+| Is it "fintech"? | A, B: consumer protection + civic data, thin fintech | E, C, D: finance relevance is clearer than most | Lead the write-up with the fee-cap / scam check (planner notes (private), point 3). gf4 can add one line: "a fee and fraud check for unclaimed-money finders". |
 | Research cards 08–10 | B: jargon ("odds ratio", "recall"), feels like an add-on | F: the most original part | Keep them, but plain words on the cards (B's wording: "about 22 times as likely"). |
 | Winner badge on every page | C: reads as bragging in a stressful moment | others did not mention it | Keep on home and /research, drop from /check and /packet if gf1 has time. Low priority. |
 | Headline size | A: $3.98M is small and 39% is one group | D, E: it is honest and consistent | Keep the number; add "confirmed" (#8). The "without the biggest group: $2,425,337" line is already on home. |

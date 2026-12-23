@@ -1,8 +1,8 @@
 # JUDGE SWEEP 3 — mock judges modeled on the real panel (Dec 10, 2026, job W)
 
-Three fresh Sonnet judges, each given the criteria wording (CLAUDE.md "Judging" line + docs/JUDGES.md), the live production
+Three fresh Sonnet judges, each given the criteria wording (CLAUDE.md "Judging" line + planner notes (private)), the live production
 build on :3000 (OWED_DATA=live, via Playwright at 375 and 1440) and docs/SCRIPT.md as the "video". Not real judges; a guide only.
-Personas follow docs/JUDGES.md: a senior distributed-systems engineer, a senior engineer at a big social network, a
+Personas follow planner notes (private): a senior distributed-systems engineer, a senior engineer at a big social network, a
 forward-deployed AI engineer.
 
 Note: the judges may have read SCRIPT v2 (it still said "$3,029,681.92 … 363 groups"). SCRIPT v3 landed on `next` during the

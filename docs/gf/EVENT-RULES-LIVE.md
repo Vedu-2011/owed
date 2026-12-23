@@ -5,9 +5,9 @@ Saved Wed Dec 23, 2026 by lane gf3 (job 240).
 **STATUS: the live page could NOT be read by this job.** Devpost answers every script with a Cloudflare "Just a moment" 403
 (tried: curl, Playwright headless, the web-fetch tool; Dec 23, about 11:10 AM PT). The text below is the last real browser
 read: gf1 opened https://global-fintech-2026.devpost.com/, /rules and /details/dates in a normal tab on Dec 17, 2026 (quoted in
-docs/gf/JUDGES.md), plus gf10 job 190's judge-read on Dec 23 with the live page open (docs/gf/DEVPOST-FINAL-PACK.md section 12).
+planner notes (private)), plus gf10 job 190's judge-read on Dec 23 with the live page open (docs/gf/DEVPOST-FINAL-PACK.md section 12).
 It is a SAVED COPY, not a Dec 23 re-read. **Before submit, a person opens the three pages once and compares** (the planner's
-logged-in browser can; scripts cannot). Quotes are 15 words or fewer, as in JUDGES.md.
+logged-in browser can; scripts cannot). Quotes are 15 words or fewer, as in the planner notes (private).
 
 ## Judging criteria (names exact; the page gives no weights)
 | # | Criterion | Words from the page |

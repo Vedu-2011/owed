@@ -3,7 +3,7 @@
 Written Dec 10, 2026; v5 Dec 11 from docs/JUDGE-SWEEP-4.md (open small, fewer numbers aloud, limits said out loud); v6 Dec 11 adds the "Tell this group" kit + printable notice (next 57283f4) and "Money near you", and trims words elsewhere to pay for them.
 
 **Written for BUILD 4 ALL. Numbers refreshed Dec 17, 2026 from the Dec 16 State file (Confirmed $3,977,248.02 · 487 groups).** The Global FinTech script is docs/gf/SCRIPT.md. NOTE: `npm run script:check` still has the Dec 2 values typed in (scripts/video/script-check.mjs, not my lane) and will print FAIL until gf2 updates it; the numbers here were checked by hand against the data files. **If the data is republished again, re-run the number check (`npm run script:check`) before recording.** It prints every number this script says aloud next to the value in public-data/live and says PASS or FAIL.
- For the real judging rubric (docs/JUDGES.md). Voice: Vedhanth's own, "I" voice. Ask before using an AI voice.
+ For the real judging rubric (planner notes (private)). Voice: Vedhanth's own, "I" voice. Ask before using an AI voice.
 The organizer's order is the video order: PROBLEM → DEMO → TECH → IMPACT AND INCLUSION. Most criteria are judged FROM this video.
 Record on the live preview (live data on) at 1440 px wide, except the one phone moment. Every number said out loud must match the screen
 at that second. Numbers were read on Dec 10 from public-data/live (`<!-- src -->` tells where; the Devpost check is `npx vitest run tests/docs`).

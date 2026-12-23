@@ -1,6 +1,6 @@
 # JUDGE SWEEP 5 — after the street fold (Dec 11, 2026, job NN)
 
-Four fresh Sonnet judges (not real judges; a guide only). Each got the criteria wording (docs/JUDGES.md), a production build of
+Four fresh Sonnet judges (not real judges; a guide only). Each got the criteria wording (planner notes (private)), a production build of
 `next` b18493f with live data (`OWED_DATA=live`, build and start, :3006, Playwright at 375 and 1440) and docs/SCRIPT.md v6 as
 "the video". Personas: senior distributed-systems engineer, senior engineer at a big social network, forward-deployed AI engineer,
 high-school CS student. Same method as round 4 (docs/JUDGE-SWEEP-4.md, avg 73.0). Different judge runs, so the change is a guide,

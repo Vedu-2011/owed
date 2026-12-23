@@ -1,6 +1,6 @@
 # Mock judges, round 2 (Dec 17, 2026)
 
-Five fresh AI personas read docs/gf/JUDGES.md and the Devpost text, then checked the BUILT pages
+Five fresh AI personas read planner notes (private) and the Devpost text, then checked the BUILT pages
 (`next build && next start -p 3034`, OWED_DATA=live, Dec 16 data). They used curl, so they did not run JavaScript.
 These are AI judges, not people. Scores are 1–10.
 

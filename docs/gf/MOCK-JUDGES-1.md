@@ -2,7 +2,7 @@
 
 Five fresh Claude subagent personas read the live site https://owed-ashen.vercel.app (home, /method, /claim, /how, /places, /es)
 and `prompts/gf-plan.md` + `gf-rules.md`. **They are AI, not real judges. Scores are for finding weak spots, not a forecast.**
-/insights and /check do not exist yet (both 404 on the live site), so those were judged as plans. Criteria: docs/gf/JUDGES.md.
+/insights and /check do not exist yet (both 404 on the live site), so those were judged as plans. Criteria: planner notes (private).
 
 ## Scores (1–10)
 | Persona | Creativity & Innovation | Execution & Functionality | Practical Impact & Relevance | Presentation & Clarity |

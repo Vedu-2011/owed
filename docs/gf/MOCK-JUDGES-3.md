@@ -1,6 +1,6 @@
 # Mock judges, round 3 (Dec 18, 2026)
 
-Six fresh AI personas (not people) read docs/gf/JUDGES.md, the Devpost text, the paper and the validation files, then checked the BUILT site
+Six fresh AI personas (not people) read planner notes (private), the Devpost text, the paper and the validation files, then checked the BUILT site
 (`OWED_DATA=live next build && next start -p 3034`, Dec 16 State file, gf at 3aadfe1 plus gf-d docs). They used curl, so no JavaScript ran.
 Persona F is a professor in nonprofit finance deciding whether to do research with the student. F is NOT an event judge and is left out of the averages.
 Scores are 1–10. Round 2 average was 6.45.

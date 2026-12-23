@@ -137,7 +137,7 @@ The "this is not us" button needs Upstash Redis (`KV_REST_API_URL`, `KV_REST_API
 ## Privacy
 
 Organizations only. Rows that look like a private person are removed by rules and are not published. Rules can miss one. "Care of" parts of names are cut off.
-Raw State data stays outside the repo. No emails or phone numbers anywhere.
+Raw State data stays outside the repo. No personal emails or phone numbers. Public office contacts of state agencies are quoted where a source needs them.
 
 ## AI disclosure
 
