@@ -34,7 +34,7 @@ export const EXT_EN: ExtensionWords = {
   shot1Caption: "On a ProPublica group page: the amount, who holds it, the file date, and the claim kit button.",
   shot2Alt: "A State Controller search results table where one row has an Owed note beside it: the amount waiting, a warning that a finder may charge at most 10 percent, and a link to claim for free.",
   shot2Caption: "In search results: rows Owed matched get a note with the 10% finder-fee warning and the free-claim link. Other rows are left alone.",
-  installHeading: "Put it in Chrome (about a minute)",
+  installHeading: "Put it in Chrome (about 2 minutes)",
   steps: [
     "Download the zip above and open it. You get a folder called owed-extension.",
     "In Chrome, go to chrome://extensions and turn on Developer mode (top right).",
@@ -71,7 +71,7 @@ export const EXT_ES: ExtensionWords = {
   shot1Caption: "En la página de un grupo en ProPublica: el monto, quién lo tiene, la fecha del archivo y el botón del paquete de reclamo.",
   shot2Alt: "Una tabla de resultados de la búsqueda del Contralor del Estado donde una fila tiene una nota de Owed: el monto, una advertencia de que un buscador puede cobrar como máximo 10 por ciento y un enlace para reclamar gratis.",
   shot2Caption: "En los resultados: las filas que Owed encontró reciben una nota con la advertencia del 10 % y el enlace para reclamar gratis. Las demás filas no se tocan.",
-  installHeading: "Instalarla en Chrome (como un minuto)",
+  installHeading: "Instalarla en Chrome (unos 2 minutos)",
   steps: [
     "Descargue el zip de arriba y ábralo. Obtendrá una carpeta llamada owed-extension.",
     "En Chrome, vaya a chrome://extensions y active el Modo de desarrollador (arriba a la derecha).",

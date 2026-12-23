@@ -44,7 +44,7 @@ The cap does not apply to county probated estates. The checker covers cash prope
 Search for a group or a town. A group page lists each amount with its State ID and a plain sentence on why I think it is that group. Every match is Confirmed or Likely, and only Confirmed is added into the big number. A three-step claim page, a "tell this group" notice, a county and town map, a "this is not us" button, and a page where you type two names and watch the computer decide.
 
 ### How I built it
-Two public files: the State Controller's unclaimed-property download (dated {{fileDate}}, {{stateRows}} owner rows) and the IRS list of tax-exempt groups (dated {{irsDate}}, {{irsOrgs}} organizations). Plain code cleans names, scores {{pairs}} pairs and sets a tier. Money is added by code only. A privacy filter drops rows that look like a person before anything is saved, and {{heldBack}} more groups were held back after matching. The pages are made from small data files built ahead of time, so they load on a slow phone. The offer checker is a short list of rules with a test for each one. {{tests}} automated tests passed on Dec 19, and I have added more since.
+Two public files: the State Controller's unclaimed-property download (dated {{fileDate}}, {{stateRows}} owner rows) and the IRS list of tax-exempt groups (dated {{irsDate}}, {{irsOrgs}} organizations). Plain code cleans names, scores {{pairs}} pairs and sets a tier. Money is added by code only. A privacy filter drops rows that look like a person before anything is saved, and {{heldBack}} more groups were held back after matching. The pages are made from small data files built ahead of time, so they stay light on a phone. The offer checker is a short list of rules with a test for each one. {{tests}} automated tests passed on Dec 19, and I have added more since.
 
 ### Challenges
 - One payment is {{topProperty.share}} of all the dollars, so a chart of dollars alone would be one bar. I show counts too.
@@ -53,13 +53,13 @@ Two public files: the State Controller's unclaimed-property download (dated {{fi
 - A public GitHub project from Nov 16, 2026 also matches the State's file to the IRS list (a data file and write-up, no app or checker as far as I could see on Dec 17). Owed is not the first to try this match. What I add is the proof on each match, the privacy rules, the claim steps and the offer checker.
 
 ## Practical Impact & Relevance
-**A treasurer has no quick way to tell a fair offer from a bad one.**
+**It is hard for a busy treasurer to tell a fair offer from a bad one.**
 
 ![The problem and the home page](docs/gf/writeup/01-home.png)
 
 A small nonprofit often has about three months of cash or less. In the Nonprofit Finance Fund's 2025 survey, {{nff.share}} of groups said so. When the State is holding a few hundred or a few thousand dollars for them, it matters. Half of the groups Owed found are owed {{halfBelow}} or less.
 
-Claiming is free on the State Controller's site. But the State's own brochure says a "finder" may charge up to 10 percent, and the FTC warns that an upfront "processing" fee is a scam. A busy treasurer has no quick way to tell a fair offer from a bad one.
+Claiming is free on the State Controller's site. But the State's own brochure says a "finder" may charge up to 10 percent, and the FTC warns that an upfront "processing" fee is a scam. The rules are public, but a busy treasurer may not know where to look.
 
 ![A printable claim packet](docs/gf/writeup/03-claim-packet.png)
 

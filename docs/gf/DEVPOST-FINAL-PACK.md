@@ -4,8 +4,8 @@ Made by `node scripts/gf/final-pack.mjs --check-links` from docs/gf/DEVPOST.md (
 
 ## Before you paste: what only Vedhanth can do
 1. **Your "why" line** is filled in, from your BUILD 4 ALL text. Read it once and check it sounds like you.
-2. **Video.** Upload the final cut to YouTube and paste its link where it says [YOUTUBE LINK FROM VEDHANTH] (field 7 and the Try-it links). Newest cut in the worktree: _video/gf/owed-gf-v4.mp4 (your own voice).
-3. **Production must match the pack (planner, before you paste).** owed-ashen.vercel.app still runs the build from before round 160 (its home page says "we"). The About text and video show the newer site, so the merge + deploy has to land first. Then re-run `node scripts/gf/final-pack.mjs --check-links`.
+2. **Video.** Upload the final cut to YouTube and paste its link where it says [YOUTUBE LINK FROM VEDHANTH] (field 7 and the Try-it links). Newest cut in the worktree: _video/gf/owed-gf-v5.mp4 (your own voice).
+3. **Production must match the pack (planner, before you paste).** owed-ashen.vercel.app still runs an older build than the gf branch (what differs: docs/gf/CLAIMS-AUDIT.md, "Production"). The About text and video show the newer site, so the merge + deploy has to land first. Then re-run `node scripts/gf/final-pack.mjs --check-links`.
 4. **Optional prize: Most Secure Build (ArgosX).** Decided only by the ArgosX leaderboard. It needs a team account (yours, a parent's OK under 18) and a Pro scan started before Dec 26, 11:45 PM PT (scans take 60–90 min). Skip it if you don't want an account.
 
 ## 1. Project name
@@ -21,7 +21,7 @@ $3.98M the State holds for 487 nonprofits: claim free
 ## 3. Thumbnail (project image)
 Upload docs/gf/thumbnail.jpg (1500×1000; same picture as gallery card 1's number, top-left corner kept empty for Devpost's ribbon).
 
-## 4. About the project (6029 characters; paste everything between the two lines)
+## 4. About the project (6039 characters; paste everything between the two lines)
 Pictures and doc links are full GitHub links on the `gf` branch so they show on Devpost. Check the Devpost preview: every picture should appear.
 -----
 **Aiming for: Best Practical Impact.**
@@ -46,10 +46,10 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 |---|---|
 | Confirmed money the State holds | **$3,977,248.02** for **487** groups (State file Dec 16, 2026). $753,010.61 of it already has a claim started |
 | Accuracy | **100 of 100 right, 0 wrong** (two AI reviewers, not a person) |
-| Floor | Confirmed holds only about 17% of the real matches I can find (95% range 3.5% to 23.5%), so $3,977,248.02 is a floor. A larger check on Dec 23 (1,873 pairs, two blind AI reviewers) found 20.2% (95% range 13.0% to 25.4%). |
+| Floor | Confirmed holds only about 17% of the real matches I can find (95% range 3.5% to 23.5%), so $3,977,248.02 is a floor. A larger Dec 23 check (1,873 pairs, two blind AI reviewers) found 20.2% (95% range 13.0% to 25.4%). |
 | Second state, Oklahoma | $387,614.27 for 165 groups; 99 of 100 checked pairs right, 0 wrong. "Reported", not "unclaimed" (its file has no claim status) |
 
-**Before this competition:** I built Owed Dec 5–12, 2026 for BUILD 4 ALL: it matches the State's unclaimed-property file to the IRS nonprofit list, with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** an "Is this offer fair?" checker for finder fees, a letter scanner and reply writer, a claim packet, a money check-up, a Chrome extension, a page on where nonprofit money gets lost, fresh data, a new accuracy check, a research page, Oklahoma, Spanish pages. **AI:** Claude Code wrote the code; no AI in the money math.
+**Before this competition:** I built Owed Dec 5–12, 2026 for BUILD 4 ALL: it matches the State's unclaimed-property file to the IRS nonprofit list, with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** an "Is this offer fair?" checker for finder fees, a letter scanner and reply writer, a claim packet, a money check-up, a Chrome extension, a page on where nonprofit money gets lost, fresh data, a new accuracy check, a research page, Oklahoma, more Spanish pages. **AI:** Claude Code and Codex wrote the code; no AI in the money math.
 
 **Judge's map:** **Creativity:** `/check`, `/research`. **Execution:** `/method`, the live site. **Practical Impact:** `/check/packet`. **Presentation:** the video, Spanish pages.
 
@@ -59,7 +59,7 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 
 ![The checker's verdict on a real group](https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/02-check-verdict.png)
 
-`/check` (also in Spanish) takes the amount and the fee, and asks about money up front, a bank login or a Social Security number. It checks California's 10 percent cap (Code of Civil Procedure §1582) and says "Stop", "Be careful" or "Nothing you told me breaks the rules". On $1,314.20 a finder may charge at most $131.42; the group keeps at least $1,182.78. Plain rules, no AI, nothing stored. Never pay anyone to claim.
+`/check` (also in Spanish) takes the amount and the fee, and asks about money up front, a bank login or a Social Security number. It checks California's 10 percent cap (Code of Civil Procedure §1582) and says "Stop", "Be careful" or "Nothing you told me breaks the rules". On $1,314.20 a finder may charge at most $131.42; the group keeps at least $1,182.78. Plain rules, no AI. Never pay anyone to claim.
 
 ![Where nonprofit money gets lost (/insights)](https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/04-insights.png)
 
@@ -72,31 +72,31 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 ![A match with its proof](https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/05-proof.png)
 
 ## Practical Impact & Relevance
-**Half of the groups are owed less than $1,450.** 52% of nonprofits hold about three months of cash or less (Nonprofit Finance Fund, 2025).
+**Half of the groups are owed $1,450 or less.** 52% of nonprofits surveyed hold about three months of cash or less (Nonprofit Finance Fund, 2025).
 
 ![A printable claim packet](https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/03-claim-packet.png)
 
 ## Presentation & Clarity
-A short video, plain words and Spanish pages.
+Short video, plain words, Spanish pages.
 
 ## What experts told me, and what I changed
 John V. Orth (UNC Law, emeritus) said I may quote him: the state "should handle their unclaimed property the same way it handles unclaimed property belonging to anyone." He did not review Owed, so nothing here is an endorsement. I added a /method law note.
 
 ## The plain limit
-**The big number is a floor, and a match can be wrong.** "Up to $397,724.80 in fees" is a ceiling (every group pays a finder 10%), not money anyone saved. Owed is not the first to try this match (a public GitHub project, Nov 16, 2026). **For learning and checking only. Not financial or legal advice.** Only California (Oklahoma is a separate page). Spanish pages not read by a native speaker.
+**The big number is a floor, and a match can be wrong.** "Up to $397,724.80 in fees" is a ceiling (every group pays a finder 10%), not money anyone saved. Owed is not the first to try this match (a public GitHub project, Nov 16, 2026). **For learning and checking only. Not financial or legal advice.** California only (Oklahoma is separate). Spanish pages not read by a native speaker.
 
 ## Disclosure
 **Pre-existing work:** Owed from BUILD 4 ALL (Dec 5–12, 2026): https://devpost.com/software/owed-j7934s. **New for this event:** everything in "Built for this competition" above, from the git history after Dec 17, 5:30 PM PT (https://github.com/Vedu-2011/owed/blob/gf/docs/gf/DISCLOSURE.md).
-**AI help:** Claude Code (Anthropic) wrote the code from my plans; blind Claude reviewers (not a person) labeled pairs; I recorded the voiceover myself. The site makes no AI call. **I made myself:** the idea, the rules, the safety wording.
+**AI help:** Claude Code (Anthropic) and Codex (OpenAI) wrote the code from my plans; blind Claude reviewers (not a person) labeled pairs; I recorded the voiceover myself. The site makes no AI call. **I made myself:** the idea, the rules, the safety wording.
 **Third party:** public State and IRS files; the tools in "Built with" plus Base UI, MiniSearch, React Three Fiber and drei.
 
 -----
 
-## 5. Built with (20 tags; type each and press Enter)
+## 5. Built with (21 tags; type each and press Enter)
 ```
-Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Base UI, Zod, MiniSearch, GSAP, Lenis, three.js, DuckDB, Parquet, Vitest, Playwright, axe-core, Vercel, Upstash Redis, Chrome Extensions, Claude Code
+Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Base UI, Zod, MiniSearch, GSAP, Lenis, three.js, DuckDB, Parquet, Vitest, Playwright, axe-core, Vercel, Upstash Redis, Chrome Extensions, Claude Code, Codex
 ```
-Proof each one is really used: Next.js (package.json next 16.5) · React (package.json react 19.3) · TypeScript (package.json typescript 5) · Tailwind CSS (package.json tailwindcss 4.3) · shadcn/ui (package.json shadcn; components/ui/) · Base UI (package.json @base-ui/react; components/ui/button.tsx) · Zod (package.json zod 4; lib/schema/) · MiniSearch (package.json minisearch; lib/ui/search.ts) · GSAP (package.json gsap; lib/motion/) · Lenis (package.json lenis; lib/motion/run-home.ts) · three.js (package.json three; components/three/) · DuckDB (pipeline/load/controller.ts) · Parquet (pipeline/orgs/load.mts) · Vitest (package.json vitest 5) · Playwright (package.json @playwright/test) · axe-core (package.json @axe-core/playwright) · Vercel (hosts owed-ashen.vercel.app) · Upstash Redis (package.json @upstash/redis; lib/notus/redis.ts) · Chrome Extensions (extension/ (load unpacked)) · Claude Code (wrote the code from my plans (disclosed)).
+Proof each one is really used: Next.js (package.json next 16.5) · React (package.json react 19.3) · TypeScript (package.json typescript 5) · Tailwind CSS (package.json tailwindcss 4.3) · shadcn/ui (package.json shadcn; components/ui/) · Base UI (package.json @base-ui/react; components/ui/button.tsx) · Zod (package.json zod 4; lib/schema/) · MiniSearch (package.json minisearch; lib/ui/search.ts) · GSAP (package.json gsap; lib/motion/) · Lenis (package.json lenis; lib/motion/run-home.ts) · three.js (package.json three; components/three/) · DuckDB (pipeline/load/controller.ts) · Parquet (pipeline/orgs/load.mts) · Vitest (package.json vitest 5) · Playwright (package.json @playwright/test) · axe-core (package.json @axe-core/playwright) · Vercel (hosts owed-ashen.vercel.app) · Upstash Redis (package.json @upstash/redis; lib/notus/redis.ts) · Chrome Extensions (extension/ (load unpacked)) · Claude Code (wrote the app code from my plans (disclosed)) · Codex (tests/extension/; docs/gf/CODEX-EXT-REVIEW.md (disclosed)).
 
 ## 6. "Try it out" links
 - Live site: https://owed-ashen.vercel.app
@@ -137,13 +137,13 @@ Already inside the About text (last section). If the form has its own boxes, pas
 **Pre-existing work / what is new:**
 ```
 Pre-existing work: Owed from BUILD 4 ALL (Dec 5–12, 2026): https://devpost.com/software/owed-j7934s. New for this event: everything in "Built for this competition" above, from the git history after Dec 17, 5:30 PM PT (https://github.com/Vedu-2011/owed/blob/gf/docs/gf/DISCLOSURE.md).
-AI help: Claude Code (Anthropic) wrote the code from my plans; blind Claude reviewers (not a person) labeled pairs; I recorded the voiceover myself. The site makes no AI call. I made myself: the idea, the rules, the safety wording.
+AI help: Claude Code (Anthropic) and Codex (OpenAI) wrote the code from my plans; blind Claude reviewers (not a person) labeled pairs; I recorded the voiceover myself. The site makes no AI call. I made myself: the idea, the rules, the safety wording.
 Third party: public State and IRS files; the tools in "Built with" plus Base UI, MiniSearch, React Three Fiber and drei.
 ```
 
 **AI disclosure box:**
 ```
-Claude Code (Anthropic) wrote the code from my plans; Claude chat helped me plan; two blind Claude reviewers labeled name pairs in the accuracy checks (not a person). No AI in the matcher, the money math or the offer checker; the site makes no AI call. I recorded the video voiceover myself; there is no AI voice.
+Claude Code (Anthropic) wrote the app code for this event from my plans; Codex (OpenAI) wrote some extension tests and reviewed code, and wrote part of the earlier BUILD 4 ALL code; Claude chat helped me plan; two blind Claude reviewers labeled name pairs in the accuracy checks (not a person). No AI in the matcher, the money math or the offer checker; the site makes no AI call. I recorded the video voiceover myself; there is no AI voice.
 ```
 
 ## 11. Checks (run when this file was made)
@@ -175,7 +175,7 @@ gf10 job 190, Dec 23, 2026. I read the pack top to bottom as a judge would, with
 - Tagline opens with the real number (53 characters, under 60). The first lines name the target prize (Best Practical Impact, a real prize on the live page), one real group, its $1,314.20 and the try-it links.
 - Every live link answers 200 (table above). The repo is public. All 13 gallery files exist.
 - The live page asks for: name + short description, the problem, the solution, a way to judge it, and disclosure of pre-existing work, AI help and third-party resources. The pack has all of them. Video, repo and live app are "encouraged": all three are in.
-- The live page gives no video length limit. My own cap is 2:30; the newest cut (owed-gf-v4.mp4) is 2:17.
+- The live page gives no video length limit. My own cap is 2:30; the newest cut (owed-gf-v5.mp4) is 2:17.
 
 **Fixed in this job**
 - The About text's "Built for this competition" list now names the letter scanner and reply writer, the money check-up and the Chrome extension. They were in gallery card 3 and the video but missing from the text, so the disclosure was incomplete.
@@ -187,6 +187,6 @@ gf10 job 190, Dec 23, 2026. I read the pack top to bottom as a judge would, with
 **Still open (only Vedhanth or the planner can do these)**
 - The "why" line is written now (gfm1 job 040), from the BUILD 4 ALL Inspiration text. Vedhanth can swap in his own words in docs/gf/DEVPOST-TOP.template.md.
 - The video link slot.
-- (Also "Before you paste" #3.) Production (owed-ashen.vercel.app) still runs the build from before round 160. The home page there says "These are confirmed matches we checked" ("we", not "I"). Judges will click the live site, so the planned merge + deploy should land before submitting. This job does not deploy.
+- (Also "Before you paste" #3.) Production (owed-ashen.vercel.app) still runs an older build than the `gf` branch, with some older wording (listed in docs/gf/CLAIMS-AUDIT.md, "Production"; re-read Dec 23 by gf10 job 050). Judges will click the live site, so the planned merge + deploy should land before submitting. This job does not deploy.
 - Pictures and doc links point to the `gf` branch on GitHub. Keep that branch until judging ends (Dec 30), or re-run this script with BRANCH = "main" after the merge.
 - DEVPOST.md still has "TODO(baseline)" (not pasted). analysis/baseline/results.json is on gf now, so the planner can decide whether to add the baseline comparison.

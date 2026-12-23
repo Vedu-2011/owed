@@ -94,8 +94,8 @@ export function whySameNumbers(p: CountsForReconcile, lang: "en" | "es", fmt: (n
   if (pub && pub.confirmedGroups > pub.groupsWithCash) {
     const gap = pub.confirmedGroups - pub.groupsWithCash;
     out.push(en
-      ? `${fmt(pub.confirmedGroups)} groups have a Confirmed record but only ${fmt(pub.groupsWithCash)} are owed cash, because ${fmt(gap)} of the records have no dollar amount in the State file.`
-      : `${fmt(pub.confirmedGroups)} grupos tienen un registro Confirmado pero solo ${fmt(pub.groupsWithCash)} tienen dinero en efectivo, porque ${fmt(gap)} de los registros no tienen monto en dólares en el archivo del Estado.`);
+      ? `${fmt(pub.confirmedGroups)} groups have a Confirmed record but only ${fmt(pub.groupsWithCash)} are owed cash. For the other ${fmt(gap)} ${gap === 1 ? "group" : "groups"}, the State file gives no dollar amount.`
+      : `${fmt(pub.confirmedGroups)} grupos tienen un registro Confirmado pero solo ${fmt(pub.groupsWithCash)} tienen dinero en efectivo. Para ${gap === 1 ? "el otro grupo" : `los otros ${fmt(gap)} grupos`}, el archivo del Estado no da un monto en dólares.`);
   }
   if (pub && p.tiers.likely > pub.likelyProperties) {
     out.push(en
