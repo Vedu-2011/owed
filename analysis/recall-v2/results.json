@@ -1,0 +1,541 @@
+{
+  "study": "recall v2 (gf6 job 180)",
+  "model": "claude-sonnet-5-5",
+  "pairs": 2046,
+  "countedSampled": 1873,
+  "agreement": {
+    "agreed": 1853,
+    "total": 2046,
+    "rate": 0.9057,
+    "wilson": {
+      "low": 0.892233133194332,
+      "high": 0.9175855376727243
+    },
+    "splits": {
+      "cant_tell vs different": 169,
+      "cant_tell vs same": 22,
+      "different vs same": 2
+    }
+  },
+  "confirmedControls": {
+    "pairs": 60,
+    "bothWant": 60,
+    "wilson": {
+      "low": 0.9398260695220669,
+      "high": 0.9999999999999999
+    }
+  },
+  "unrelatedControls": {
+    "pairs": 30,
+    "bothWant": 30,
+    "wilson": {
+      "low": 0.8864829086095221,
+      "high": 1
+    }
+  },
+  "strict": {
+    "likely": {
+      "sampled": 44,
+      "same": 37
+    },
+    "strata": [
+      {
+        "stratum": "cant_tell_other_org|C_50|nogeo",
+        "population": 204698,
+        "sampled": 400,
+        "same": 1,
+        "countedAsMissed": true,
+        "estMissed": 511.7
+      },
+      {
+        "stratum": "no_row_match|C_50|nogeo",
+        "population": 44475,
+        "sampled": 400,
+        "same": 2,
+        "countedAsMissed": true,
+        "estMissed": 222.4
+      },
+      {
+        "stratum": "cant_tell_other_org|C_50|geo",
+        "population": 14122,
+        "sampled": 200,
+        "same": 5,
+        "countedAsMissed": true,
+        "estMissed": 353.1
+      },
+      {
+        "stratum": "cant_tell_other_org|A_all_words|nogeo",
+        "population": 12499,
+        "sampled": 200,
+        "same": 1,
+        "countedAsMissed": true,
+        "estMissed": 62.5
+      },
+      {
+        "stratum": "row_taken_by_other_org|C_50|nogeo",
+        "population": 10133,
+        "sampled": 5,
+        "same": 0,
+        "countedAsMissed": false,
+        "estMissed": null
+      },
+      {
+        "stratum": "cant_tell_other_org|D_spelling_only|nogeo",
+        "population": 5575,
+        "sampled": 100,
+        "same": 0,
+        "countedAsMissed": true,
+        "estMissed": 0
+      },
+      {
+        "stratum": "cant_tell_other_org|B_75|nogeo",
+        "population": 3345,
+        "sampled": 100,
+        "same": 1,
+        "countedAsMissed": true,
+        "estMissed": 33.5
+      },
+      {
+        "stratum": "no_row_match|A_all_words|nogeo",
+        "population": 2944,
+        "sampled": 100,
+        "same": 13,
+        "countedAsMissed": true,
+        "estMissed": 382.7
+      },
+      {
+        "stratum": "cant_tell_same_org|C_50|geo",
+        "population": 1633,
+        "sampled": 40,
+        "same": 6,
+        "countedAsMissed": true,
+        "estMissed": 245
+      },
+      {
+        "stratum": "row_taken_by_other_org|C_50|geo",
+        "population": 1417,
+        "sampled": 8,
+        "same": 0,
+        "countedAsMissed": false,
+        "estMissed": null
+      },
+      {
+        "stratum": "cant_tell_other_org|A_all_words|geo",
+        "population": 1252,
+        "sampled": 40,
+        "same": 22,
+        "countedAsMissed": true,
+        "estMissed": 688.6
+      },
+      {
+        "stratum": "no_row_match|B_75|nogeo",
+        "population": 1166,
+        "sampled": 40,
+        "same": 1,
+        "countedAsMissed": true,
+        "estMissed": 29.2
+      },
+      {
+        "stratum": "no_row_match|D_spelling_only|nogeo",
+        "population": 828,
+        "sampled": 40,
+        "same": 2,
+        "countedAsMissed": true,
+        "estMissed": 41.4
+      },
+      {
+        "stratum": "row_taken_by_other_org|A_all_words|nogeo",
+        "population": 764,
+        "sampled": 6,
+        "same": 0,
+        "countedAsMissed": false,
+        "estMissed": null
+      },
+      {
+        "stratum": "cant_tell_same_org|A_all_words|geo",
+        "population": 594,
+        "sampled": 40,
+        "same": 26,
+        "countedAsMissed": true,
+        "estMissed": 386.1
+      },
+      {
+        "stratum": "cant_tell_other_org|D_spelling_only|geo",
+        "population": 512,
+        "sampled": 40,
+        "same": 2,
+        "countedAsMissed": true,
+        "estMissed": 25.6
+      },
+      {
+        "stratum": "cant_tell_other_org|B_75|geo",
+        "population": 440,
+        "sampled": 40,
+        "same": 6,
+        "countedAsMissed": true,
+        "estMissed": 66
+      },
+      {
+        "stratum": "cant_tell_same_org|B_75|geo",
+        "population": 176,
+        "sampled": 40,
+        "same": 11,
+        "countedAsMissed": true,
+        "estMissed": 48.4
+      },
+      {
+        "stratum": "cant_tell_same_org|D_spelling_only|geo",
+        "population": 144,
+        "sampled": 40,
+        "same": 11,
+        "countedAsMissed": true,
+        "estMissed": 39.6
+      },
+      {
+        "stratum": "row_taken_by_other_org|B_75|nogeo",
+        "population": 115,
+        "sampled": 3,
+        "same": 0,
+        "countedAsMissed": false,
+        "estMissed": null
+      },
+      {
+        "stratum": "row_taken_by_other_org|B_75|geo",
+        "population": 93,
+        "sampled": 5,
+        "same": 0,
+        "countedAsMissed": false,
+        "estMissed": null
+      },
+      {
+        "stratum": "row_taken_by_other_org|A_all_words|geo",
+        "population": 86,
+        "sampled": 8,
+        "same": 0,
+        "countedAsMissed": false,
+        "estMissed": null
+      },
+      {
+        "stratum": "row_taken_by_other_org|D_spelling_only|nogeo",
+        "population": 70,
+        "sampled": 2,
+        "same": 0,
+        "countedAsMissed": false,
+        "estMissed": null
+      },
+      {
+        "stratum": "row_taken_by_other_org|D_spelling_only|geo",
+        "population": 10,
+        "sampled": 2,
+        "same": 0,
+        "countedAsMissed": false,
+        "estMissed": null
+      },
+      {
+        "stratum": "no_row_match|C_50|geo",
+        "population": 7,
+        "sampled": 7,
+        "same": 0,
+        "countedAsMissed": true,
+        "estMissed": 0
+      },
+      {
+        "stratum": "no_row_match|A_all_words|geo",
+        "population": 6,
+        "sampled": 6,
+        "same": 2,
+        "countedAsMissed": true,
+        "estMissed": 2
+      }
+    ],
+    "recall": {
+      "pointMissedPairs": 3137.635,
+      "pointRecallConfirmed": 0.20196826801959133,
+      "missedPairs": {
+        "low": 2319.920464646211,
+        "mid": 3051.7185529180742,
+        "high": 5343.730172827305
+      },
+      "recallConfirmed": {
+        "low": 0.13006809075566567,
+        "mid": 0.20639849256611195,
+        "high": 0.2540446731292696
+      },
+      "recallSurfaced": {
+        "low": 0.1377460552980856,
+        "mid": 0.21837390959500036,
+        "high": 0.26874438338100726
+      },
+      "recallConfirmedSearchCorrected": {
+        "low": 0.12829296792897546,
+        "mid": 0.2035816396898995,
+        "high": 0.2505775622056692
+      }
+    }
+  },
+  "loose": {
+    "likely": {
+      "sampled": 44,
+      "same": 37
+    },
+    "strata": [
+      {
+        "stratum": "cant_tell_other_org|C_50|nogeo",
+        "population": 204698,
+        "sampled": 400,
+        "same": 1,
+        "countedAsMissed": true,
+        "estMissed": 511.7
+      },
+      {
+        "stratum": "no_row_match|C_50|nogeo",
+        "population": 44475,
+        "sampled": 400,
+        "same": 2,
+        "countedAsMissed": true,
+        "estMissed": 222.4
+      },
+      {
+        "stratum": "cant_tell_other_org|C_50|geo",
+        "population": 14122,
+        "sampled": 200,
+        "same": 7,
+        "countedAsMissed": true,
+        "estMissed": 494.3
+      },
+      {
+        "stratum": "cant_tell_other_org|A_all_words|nogeo",
+        "population": 12499,
+        "sampled": 200,
+        "same": 3,
+        "countedAsMissed": true,
+        "estMissed": 187.5
+      },
+      {
+        "stratum": "row_taken_by_other_org|C_50|nogeo",
+        "population": 10133,
+        "sampled": 5,
+        "same": 0,
+        "countedAsMissed": false,
+        "estMissed": null
+      },
+      {
+        "stratum": "cant_tell_other_org|D_spelling_only|nogeo",
+        "population": 5575,
+        "sampled": 100,
+        "same": 1,
+        "countedAsMissed": true,
+        "estMissed": 55.8
+      },
+      {
+        "stratum": "cant_tell_other_org|B_75|nogeo",
+        "population": 3345,
+        "sampled": 100,
+        "same": 2,
+        "countedAsMissed": true,
+        "estMissed": 66.9
+      },
+      {
+        "stratum": "no_row_match|A_all_words|nogeo",
+        "population": 2944,
+        "sampled": 100,
+        "same": 15,
+        "countedAsMissed": true,
+        "estMissed": 441.6
+      },
+      {
+        "stratum": "cant_tell_same_org|C_50|geo",
+        "population": 1633,
+        "sampled": 40,
+        "same": 8,
+        "countedAsMissed": true,
+        "estMissed": 326.6
+      },
+      {
+        "stratum": "row_taken_by_other_org|C_50|geo",
+        "population": 1417,
+        "sampled": 8,
+        "same": 0,
+        "countedAsMissed": false,
+        "estMissed": null
+      },
+      {
+        "stratum": "cant_tell_other_org|A_all_words|geo",
+        "population": 1252,
+        "sampled": 40,
+        "same": 24,
+        "countedAsMissed": true,
+        "estMissed": 751.2
+      },
+      {
+        "stratum": "no_row_match|B_75|nogeo",
+        "population": 1166,
+        "sampled": 40,
+        "same": 1,
+        "countedAsMissed": true,
+        "estMissed": 29.2
+      },
+      {
+        "stratum": "no_row_match|D_spelling_only|nogeo",
+        "population": 828,
+        "sampled": 40,
+        "same": 2,
+        "countedAsMissed": true,
+        "estMissed": 41.4
+      },
+      {
+        "stratum": "row_taken_by_other_org|A_all_words|nogeo",
+        "population": 764,
+        "sampled": 6,
+        "same": 0,
+        "countedAsMissed": false,
+        "estMissed": null
+      },
+      {
+        "stratum": "cant_tell_same_org|A_all_words|geo",
+        "population": 594,
+        "sampled": 40,
+        "same": 27,
+        "countedAsMissed": true,
+        "estMissed": 401
+      },
+      {
+        "stratum": "cant_tell_other_org|D_spelling_only|geo",
+        "population": 512,
+        "sampled": 40,
+        "same": 4,
+        "countedAsMissed": true,
+        "estMissed": 51.2
+      },
+      {
+        "stratum": "cant_tell_other_org|B_75|geo",
+        "population": 440,
+        "sampled": 40,
+        "same": 9,
+        "countedAsMissed": true,
+        "estMissed": 99
+      },
+      {
+        "stratum": "cant_tell_same_org|B_75|geo",
+        "population": 176,
+        "sampled": 40,
+        "same": 14,
+        "countedAsMissed": true,
+        "estMissed": 61.6
+      },
+      {
+        "stratum": "cant_tell_same_org|D_spelling_only|geo",
+        "population": 144,
+        "sampled": 40,
+        "same": 13,
+        "countedAsMissed": true,
+        "estMissed": 46.8
+      },
+      {
+        "stratum": "row_taken_by_other_org|B_75|nogeo",
+        "population": 115,
+        "sampled": 3,
+        "same": 0,
+        "countedAsMissed": false,
+        "estMissed": null
+      },
+      {
+        "stratum": "row_taken_by_other_org|B_75|geo",
+        "population": 93,
+        "sampled": 5,
+        "same": 1,
+        "countedAsMissed": false,
+        "estMissed": null
+      },
+      {
+        "stratum": "row_taken_by_other_org|A_all_words|geo",
+        "population": 86,
+        "sampled": 8,
+        "same": 0,
+        "countedAsMissed": false,
+        "estMissed": null
+      },
+      {
+        "stratum": "row_taken_by_other_org|D_spelling_only|nogeo",
+        "population": 70,
+        "sampled": 2,
+        "same": 0,
+        "countedAsMissed": false,
+        "estMissed": null
+      },
+      {
+        "stratum": "row_taken_by_other_org|D_spelling_only|geo",
+        "population": 10,
+        "sampled": 2,
+        "same": 0,
+        "countedAsMissed": false,
+        "estMissed": null
+      },
+      {
+        "stratum": "no_row_match|C_50|geo",
+        "population": 7,
+        "sampled": 7,
+        "same": 0,
+        "countedAsMissed": true,
+        "estMissed": 0
+      },
+      {
+        "stratum": "no_row_match|A_all_words|geo",
+        "population": 6,
+        "sampled": 6,
+        "same": 2,
+        "countedAsMissed": true,
+        "estMissed": 2
+      }
+    ],
+    "recall": {
+      "pointMissedPairs": 3790.025,
+      "pointRecallConfirmed": 0.1735903250706936,
+      "missedPairs": {
+        "low": 2904.882009108719,
+        "mid": 3706.736252918671,
+        "high": 6002.397194869837
+      },
+      "recallConfirmed": {
+        "low": 0.1176277895683234,
+        "mid": 0.1767712916697082,
+        "high": 0.21448768113855607
+      },
+      "recallSurfaced": {
+        "low": 0.12447972842658478,
+        "mid": 0.18705241324753516,
+        "high": 0.22707085092136914
+      },
+      "recallConfirmedSearchCorrected": {
+        "low": 0.11602244752706838,
+        "mid": 0.17435878024493554,
+        "high": 0.2115604299071366
+      }
+    }
+  },
+  "overlapWithOriginal": {
+    "sharedPairs": 67,
+    "sameCombinedVerdict": 61,
+    "sameMatchDecision": 65
+  },
+  "original": {
+    "recallConfirmed": {
+      "point": 0.168,
+      "low": 0.035,
+      "high": 0.235
+    },
+    "missedPairs": {
+      "point": 3951,
+      "low": 2581,
+      "high": 22360
+    },
+    "countedSampled": 303
+  },
+  "constants": {
+    "CONFIRMED_ROWS": 806,
+    "LIKELY_ROWS": 56,
+    "COVERAGE": 0.9863523573200993,
+    "DRAWS": 20000,
+    "seed": 20261295
+  }
+}
