@@ -21,7 +21,7 @@ $3.98M the State holds for 487 nonprofits: claim free
 ## 3. Thumbnail (project image)
 Upload docs/gf/thumbnail.jpg (1500×1000; same picture as gallery card 1's number, top-left corner kept empty for Devpost's ribbon).
 
-## 4. About the project (5936 characters; paste everything between the two lines)
+## 4. About the project (5897 characters; paste everything between the two lines)
 Pictures and doc links are full GitHub links on the `gf` branch so they show on Devpost. Check the Devpost preview: every picture should appear.
 -----
 **Aiming for: Best Practical Impact.**
@@ -90,7 +90,7 @@ John V. Orth (UNC Law, emeritus) said I may quote him: the state "should handle 
 ## Disclosure
 **Pre-existing work:** Owed from BUILD 4 ALL (Dec 5–12, 2026): https://devpost.com/software/owed-j7934s. **New for this event:** everything in "Built for this competition" above, from the git history after Dec 17, 5:30 PM PT (https://github.com/Vedu-2011/owed/blob/gf/docs/gf/DISCLOSURE.md).
 **AI help:** Claude Code (Anthropic) wrote the code from my plans; blind Claude reviewers (not a person) labeled pairs; I recorded the voiceover myself. The site makes no AI call. **I made myself:** the idea, the rules, the safety wording.
-**Third party:** public State and IRS files; the tools in "Built with" plus Base UI, MiniSearch, GSAP, Lenis, three.js, React Three Fiber and drei (motion and 3D).
+**Third party:** public State and IRS files; the tools in "Built with" plus Base UI, MiniSearch, React Three Fiber and drei.
 
 -----
 
@@ -140,7 +140,7 @@ Already inside the About text (last section). If the form has its own boxes, pas
 ```
 Pre-existing work: Owed from BUILD 4 ALL (Dec 5–12, 2026): https://devpost.com/software/owed-j7934s. New for this event: everything in "Built for this competition" above, from the git history after Dec 17, 5:30 PM PT (https://github.com/Vedu-2011/owed/blob/gf/docs/gf/DISCLOSURE.md).
 AI help: Claude Code (Anthropic) wrote the code from my plans; blind Claude reviewers (not a person) labeled pairs; I recorded the voiceover myself. The site makes no AI call. I made myself: the idea, the rules, the safety wording.
-Third party: public State and IRS files; the tools in "Built with" plus Base UI, MiniSearch, GSAP, Lenis, three.js, React Three Fiber and drei (motion and 3D).
+Third party: public State and IRS files; the tools in "Built with" plus Base UI, MiniSearch, React Three Fiber and drei.
 ```
 
 **AI disclosure box:**

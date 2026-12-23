@@ -112,7 +112,7 @@ function NotConfirmedBody({ data, lang, fullPageHref }: { data: ActionData; lang
   return (
     <div className="space-y-2" data-testid={likely ? "action-likely" : "action-none"}>
       <p className="text-lg font-semibold" lang="en" data-testid="action-name">{data.name}, {data.city}</p>
-      <p className="text-base">{data.noAmountCount > 0 ? a.noAmountBody : likely ? a.likelyBody(data.likelyCount) : a.noneBody}</p>
+      <p className="text-base">{[data.noAmountCount > 0 && a.noAmountBody, likely && a.likelyBody(data.likelyCount)].filter(Boolean).join(" ") || a.noneBody}</p>
       {likely ? <p className="text-base text-quiet">{a.likelyHow}</p> : null}
       <p className="flex flex-wrap gap-x-5">
         {fullPageHref ? <a href={fullPageHref} data-testid="action-full-page" className={`inline-flex min-h-11 items-center ${LINK}`}>{a.fullPage}</a> : null}

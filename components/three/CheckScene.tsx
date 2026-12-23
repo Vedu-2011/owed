@@ -111,7 +111,7 @@ export default function CheckScene({ text, onReady, onLost }: { text: CheckFaceT
         onCreated={({ gl }) => {
           // The browser can take the 3D drawing away (low memory, driver reset): the slot then shows the still check again.
           gl.domElement.addEventListener("webglcontextlost", onLost, { once: true });
-          requestAnimationFrame(() => requestAnimationFrame(onReady));
+          requestAnimationFrame(() => requestAnimationFrame(() => { if (!gl.getContext().isContextLost()) onReady(); }));
         }}
         gl={{ antialias: true, alpha: true, powerPreference: "low-power" }}
         eventSource={typeof document === "undefined" ? undefined : document.documentElement}
