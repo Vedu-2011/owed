@@ -21,10 +21,10 @@ From `public-data/live/` (State file dated {{fileDate}}, IRS file dated {{irsDat
 
 | What | Number |
 |---|---:|
-| Confirmed money waiting | **${{totals.confirmed.cents}}** |
+| Money in Confirmed matches | **${{totals.confirmed.cents}}** |
 | Part of that with a claim already started, says the State's file | {{claim.started}} ({{claim.startedCount}} properties) |
 | Part with no claim yet | {{claim.open}} |
-| Groups owed it | **{{totals.confirmed.orgsWithCash}}** |
+| Groups with a Confirmed match | **{{totals.confirmed.orgsWithCash}}** |
 | State properties behind it | {{totals.confirmed.properties}} |
 | Half of those groups are owed this much or less | {{halfBelow}} |
 | State rows read | {{stateRows}} |
@@ -71,9 +71,8 @@ Labels come from two blind Claude reviewers, **not a person**. Samples are small
 - **Blind check:** 0 wrong matches in {{blind.pairs}} decided Confirmed pairs (range {{blind.low}}–100%): the two random draws above ({{fresh.right}} + {{acc.right}}, no pair counted twice) plus the Confirmed controls mixed into the recall check. The street-rule check is a different group of pairs and is not added in. The `/method` page has a table of which check backs which claim.
 - **First test (Dec 10):** found a real bug (a university matched to a student chapter). {{old.right}} of {{old.shown}}
   Confirmed pairs were right then (range {{old.low}}–{{old.high}}). Fixed without touching other rules.
-- **Recall floor:** Confirmed holds only about **{{recall.pct}}** of the real matches I can find ({{recall.pairs}} counted pairs, range {{recall.lo}} to
-  {{recall.hi}}). A larger check on Dec 23 ({{recall2.pairs}} pairs) found {{recall2.pct}}
-  (range {{recall2.lo}} to {{recall2.hi}}). So the headline is a floor, not an estimate of all money owed.
+- **Recall floor:** Confirmed holds only about **{{recall2.pct}} ({{recall2.lo}} to {{recall2.hi}})** of the real matches I can find ({{recall2.pairs}} pairs,
+  Dec 23). A first, smaller check found {{recall.pct}} ({{recall.pairs}} counted pairs, range {{recall.lo}} to {{recall.hi}}). So the headline is a floor, not an estimate of all money owed.
 - **Robustness:** the total is not stable to its biggest property. Without the single largest one it drops from
   ${{totals.confirmed.cents}} to {{robust.noTopCash}}; without the 10 largest, to {{robust.noTop10Cash}}.
 
@@ -142,7 +141,7 @@ Raw State data stays outside the repo. No emails or phone numbers anywhere.
 
 ## AI disclosure
 
-Claude Code (Anthropic) and Codex (OpenAI) wrote the code from my plans; Claude chat helped me plan; two blind Claude reviewers labeled
+{{aiHelp}} Two blind Claude reviewers labeled
 name pairs in the accuracy checks (not a person). There is no AI in the matcher, the money math or the offer checker,
 and the site makes no AI calls. Third-party code, data and tools: [docs/CREDITS.md](docs/CREDITS.md).
 

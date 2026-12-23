@@ -14,9 +14,9 @@ $3.98M sits with the State. 487 nonprofits may not know it
 
 **Why this is fintech:** Owed checks a financial contract, a finder's fee, against California's 10% cap, flags up-front fees, and helps a group claim free.
 
-**Owed won Best Education & Social Impact at BUILD 4 ALL (Dec 2026).** 
+**Owed won Best Education & Social Impact at BUILD 4 ALL.**
 
-The treasurer of Somis Christian Community Church in Simi Valley can open Owed, search the group's name and see the $1,314.20 the State holds, with proof. Check a finder's offer, print the claim kit and file free with the State. Owed does this for **487 nonprofits: $3,977,248.02**. One group holds $1,551,911 (39%); without it, $2,425,337 for 486 groups.
+The treasurer of Somis Christian Community Church in Simi Valley can open Owed, search its name and see the $1,314.20 the State holds, with proof. Owed does this for **487 nonprofits: $3,977,248.02**. One group holds $1,551,911 (39%); without it, $2,425,337 for 486 groups.
 
 **Why I built it:** In November 2026 I read that California is holding [more than $15 billion](https://patch.com/california/across-ca/ca-has-15-billion-unclaimed-property-could-some-it-be-yours) in unclaimed property, some of it for food banks and churches, and I wondered if one person with a laptop could check it for every nonprofit. **So I built Owed: it finds nonprofits' money, often small amounts, shows proof, and checks whether a finder's offer is fair.**
 
@@ -34,25 +34,24 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 | Confirmed money the State holds | **$3,977,248.02** for **487** groups (State file Dec 16, 2026). $753,010.61 of it has a claim started |
 | Accuracy | **100 of 100 right, 0 wrong** (two AI reviewers, not a person) from names, city and ZIP; 95% range 96.3% to 100%. Three checks after a bug fix: 0 wrong in 287 decided pairs (98.7% to 100%), 3 more unsure |
 | Plain name search | Exact legal names find 375 of Owed's 487 groups (84.0% of the dollars); Owed adds 112. It returns 2,330 more properties: 284 hit a wrong group or shared name; most others are unchecked, not proven wrong |
-| Floor | Confirmed holds only about 20.2% of the real matches I can find (1,873 pairs, AI reviewers, 95% range 13.0% to 25.4%), so the total is a floor. First, smaller check: 17% (303 counted pairs, 3.5% to 23.5%) |
+| Floor | Confirmed holds only about 20% (13% to 25%) of the real matches I can find (1,873 pairs, AI reviewers, 95% range), so the total is a floor. First, smaller check: 17% (303 counted pairs, 3.5% to 23.5%) |
 | Second state, Oklahoma | $387,614.27 for 165 groups; one hospital holds 70% of it; 99 of 100 pairs right, 0 wrong, 1 unsure (95% range 94.6% to 99.8%). "Reported", not "unclaimed" (its file has no claim status) |
 
-**AI:** Claude Code wrote this event's app code, Codex some tests; no AI runs the money math. **Before this competition:** I built Owed Dec 5–12, 2026 for BUILD 4 ALL: State file matched to the IRS nonprofit list, with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** an offer checker, a letter scanner and reply writer, a claim packet, a money check-up, a Chrome extension, a money-loss page, fresh data, new accuracy checks, a research page, Oklahoma, more Spanish pages.
+**AI:** Claude Code wrote this event's app code, Codex some tests; no AI runs the money math. **Before this competition:** I built Owed Dec 5–12, 2026 for BUILD 4 ALL: State-to-IRS matching with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** an offer checker, a letter scanner and reply writer, a claim packet, a money check-up, a Chrome extension, a money-loss page, fresh data, new accuracy checks, a research page, Oklahoma, more Spanish pages.
 
-**Judge's map:** **Creativity:** `/check`, `/research`. **Execution:** `/method`. **Practical Impact:** `/check/packet`. **Presentation:** the video.
+**Judge's map:** **Creativity:** https://owed-ashen.vercel.app/check, https://owed-ashen.vercel.app/research. **Execution:** https://owed-ashen.vercel.app/method. **Practical Impact:** https://owed-ashen.vercel.app/check/packet?org=770039617. **Presentation:** the video.
 
 
 ## Creativity & Innovation
-**A finder wants a cut of a group's money. Fair?**
-
 ![The checker's verdict](docs/gf/writeup/02-check-verdict.png)
 
-`/check` asks for the amount, the fee, and any request for up-front money, a bank login or Social Security number. It checks California's 10% cap (Code of Civil Procedure §1582), then says "Stop", "Be careful" or "Nothing you told me breaks the rules". On $1,314.20 the cap is $131.42. Never pay anyone to claim.
+`/check` asks for the amount, the fee, and any request for up-front money, a bank login or Social Security number. It checks California's 10% cap (Code of Civil Procedure §1582), then says "Stop", "Be careful" or "Nothing you told me breaks the rules". Never pay anyone to claim.
 
 ![Where money gets lost](docs/gf/writeup/04-insights.png)
 
 ## Execution & Functionality
 - **Fresh data:** IRS list Dec 7, 2026; State rows added since the Dec 2 file hold $168,848.71 for 33 groups.
+- **Run again:** on a second computer, with the State's Dec 23 file, it found the same 487 groups and $3,977,248.02 (docs/gf/REPRODUCE-MINI.md).
 
 ![A match with its proof](docs/gf/writeup/05-proof.png)
 
@@ -62,17 +61,17 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 ![A claim packet](docs/gf/writeup/03-claim-packet.png)
 
 ## Presentation & Clarity
-Short video, plain words.
+A script fills most numbers here from my data files.
 
 ## What experts told me, and what I changed
 John V. Orth (UNC Law, emeritus; quoted with permission): the state "should handle their unclaimed property the same way it handles unclaimed property belonging to anyone." He did not review Owed; nothing here is an endorsement. I added a law note.
 
 ## The plain limit
-**A match can be wrong.** "Up to $397,724.80 in fees" is a ceiling (every group pays 10%), not money anyone saved. Owed is not the first to try this match (a GitHub project, Nov 16, 2026). **For learning and checking only. Not financial or legal advice.** The total is California only. No native speaker has read the Spanish pages.
+**A match can be wrong.** The reviewers saw only names, city and ZIP, which my rule also uses. Only the State decides who gets paid. "Up to $397,724.80 in fees" is a ceiling (every group pays 10%), not money anyone saved. Owed is not the first to try this match (a GitHub project, Nov 16, 2026). **For learning and checking only. Not financial or legal advice.** The total is California only. No native speaker has read the Spanish pages.
 
 ## Disclosure
-**Pre-existing work:** Owed from BUILD 4 ALL: https://devpost.com/software/owed-j7934s. **New for this event:** the "Built for this competition" list (git, after Dec 17, 5:30 PM PT; docs/gf/DISCLOSURE.md).
-**AI help:** Claude Code (Anthropic) wrote the app code for this event from my plans. Codex (OpenAI) wrote some of the Chrome extension's tests and reviewed code and claims; earlier, in BUILD 4 ALL, it wrote part of the matcher and data code. Claude chat and Claude Code helped me plan and draft text. Blind Claude reviewers (not a person) labeled pairs. I recorded the voiceover myself. The site makes no AI call. **I made myself:** the idea, the rules, the safety wording.
+**Pre-existing work:** Owed from BUILD 4 ALL: https://devpost.com/software/owed-j7934s. **New for this event:** the list above (git, after Dec 17, 5:30 PM PT; docs/gf/DISCLOSURE.md).
+**AI help:** Claude Code (Anthropic) wrote the app code for this event from my plans. Codex (OpenAI) wrote some of the Chrome extension's tests and reviewed code and claims; earlier, in BUILD 4 ALL, it wrote part of the matcher and data code. Claude chat and Claude Code helped me plan and draft text. Blind Claude reviewers (not a person) labeled pairs. I recorded the voiceover myself. **I made myself:** the idea, the rules, the safety wording.
 **Third party:** public State and IRS files; the "Built with" tools plus Base UI, MiniSearch, React Three Fiber and drei.
 
 -----

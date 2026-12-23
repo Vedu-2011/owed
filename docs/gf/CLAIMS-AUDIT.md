@@ -65,8 +65,10 @@ have one row per finding, not one per cell. Older checks, the plan docs and the 
 | Street check: 119 of 120 same, 0 different | `/insights` `/research` `/method` `/ok` `/es/insights` `/es/research` `/es/method` | `bench/results.json` `streetFold.same`; `bench/results.json` `streetFold.checked` | PASS |
 | First test: 11 of 13 right (57.8% to 95.7%), a real bug found and fixed | `/research` `/method` `/es/research` `/es/method` · DL 84 · RM 73 | `bench/results.json` `previous.confirmedRight`; `bench/results.json` `previous.context.rangeLow`; `docs/DATA-NOTES.md:92` | PASS |
 | 0 wrong in 287 decided pairs (147 + 100 + 40), 95% range 98.7% to 100% | DP 34 · DL 34 · FP 48,127 · GC 27 · RM 72 | `docs/VALIDATION.md:7`; range computed by `range95` in `docs/gf/fill.ts` | PASS |
-| Finds only about 17% of the real matches (3.5% to 23.5%) | `/` `/es` `/research` `/method` `/es/research` `/es/method` · DP 35 · DL 35,56,109 · FP 49,127 · GC 27 · V 7 · RM 75 | `docs/VALIDATION.md:100`; `analysis/recall-v2/results.json` `original.recallConfirmed.high` | PASS. True for the first check; the newer figure is the next row. Card 12 now shows both; the video has only this one |
-| Second recall check: 20.2% (13.0% to 25.4%), 1,873 pairs | `/research` `/es/research` · DP 35 · DL 35 · FP 49,127 · GC 27 · RM 76 | `analysis/recall-v2/results.json` `countedSampled`; `analysis/recall-v2/REPORT.md:20` | FIXED. Was missing from the README; added |
+| First, smaller recall check: 17% (3.5% to 23.5%), 303 counted pairs | the Floor row of DP, DL and FP; GC card 12; RM; PAPER.md section 4; `docs/VALIDATION.md`; V 7 | `docs/VALIDATION.md:100`; `analysis/recall-v2/results.json` `original.recallConfirmed.high` | PASS. True for the first check only, and named once in each write-up. The video says only this one |
+| **Recall headline:** Confirmed holds only about 20% (13% to 25%) of the real matches I can find, 1,873 pairs | `/` `/es` `/research` `/method` `/es/research` `/es/method`; DP, DL, FP, GC card 12, RM, PAPER.md | `analysis/recall-v2/results.json` `strict.recall` (20.2%, 13.0% to 25.4%, rounded by the scripts), `countedSampled`; `analysis/recall-v2/REPORT.md:25` | FIXED Dec 23 (job 620): the larger check now leads everywhere, by the planner's decision. `/research` also shows the unrounded numbers |
+| A second computer, with the State's Dec 23 file, found the same 487 groups and $3,977,248.02 | DP, FP (Execution) | `docs/gf/REPRODUCE-MINI.md:6` | PASS. Not an exact rerun of the Dec 16 file; the write-up names the Dec 23 file |
+| The reviewers saw only names, city and ZIP, which my rule also uses | DP, FP (The plain limit) | `docs/VALIDATION.md` sections 1 and 2 | PASS |
 | 491 pairs drawn for the first recall check, 100 random IRS groups | DL 109 | `docs/VALIDATION.md:52` | PASS |
 | The headline is a floor | `/` `/es` `/research` `/method` `/es/research` `/es/method` · DP 35,72 · DL 35,56 · FP 49,86,127 · GC 27 · V 7 · RM 75,77,133 | `docs/VALIDATION.md:10` | PASS in plain words: matches are missed, so the total is probably low. The study counted matches, not missed dollars; no text gives a dollar guess |
 | Plain name search finds 375 of 487; Owed finds 112 more ($418,599) | `/research` `/es/research` · DP 35 · DL 35 · FP 49,124 · GC 24 | `analysis/baseline/results.json` `part1.foundGroups`; `analysis/baseline/results.json` `part1.missedGroupsDollars` | PASS |
@@ -173,7 +175,7 @@ have one row per finding, not one per cell. Older checks, the plan docs and the 
    and "passed on Dec 23" in `DEVPOST-LONG.template.md`, then run `node docs/gf/fill.ts`, `node scripts/gallery-cards/render.ts`
    and `node scripts/gf/final-pack.mjs --check-links`.
 2. **Card 5** now says "no extra permissions; it runs on four sites only".
-3. **Card 12** keeps about 17% as the big number and adds 20.2% (13.0% to 25.4%) on a larger check.
+3. **Card 12** now leads with about 20% (13% to 25%) from the larger check, and names 17% once as the first, smaller check (job 620).
 
 ## Video (v5, cannot be re-recorded)
 1. "A finder just offered to get it back for 25%": a made-up offer. The church and amount are real. The video labels it an example on screen.

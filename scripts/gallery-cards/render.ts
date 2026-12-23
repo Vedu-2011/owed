@@ -251,13 +251,13 @@ export function cards(): Card[] {
     },
     {
       file: "12-accuracy-recall.png",
-      caption: `Accuracy and recall, honestly. Two AI reviewers (not a person) called ${v["acc.right"]} of ${v["acc.pairs"]} new matches right (95% range ${v["acc.low"]} to 100%). But the Confirmed list holds only about ${v["recall.pct"]} of the real matches I can find (95% range ${v["recall.lo"]} to ${v["recall.hi"]}); ${v["recall2.pct"]} (${v["recall2.lo"]} to ${v["recall2.hi"]}) on a larger check of ${v["recall2.pairs"]} pairs. So the headline is a floor. The ${blind.total} decided pairs with 0 wrong = ${blind.a} + ${blind.b} + ${blind.c} from three checks; the ${blind.unsure} of 150 not counted were "Can't tell", not wrong.`,
+      caption: `Accuracy and recall, honestly. Two AI reviewers (not a person) called ${v["acc.right"]} of ${v["acc.pairs"]} new matches right (95% range ${v["acc.low"]} to 100%). But the Confirmed list holds only about ${v["recall2.pct"]} (${v["recall2.lo"]} to ${v["recall2.hi"]}, 95% range) of the real matches I can find (${v["recall2.pairs"]} pairs). A first, smaller check found ${v["recall.pct"]} (${v["recall.lo"]} to ${v["recall.hi"]}). So the headline is a floor. The ${blind.total} decided pairs with 0 wrong = ${blind.a} + ${blind.b} + ${blind.c} from three checks; the ${blind.unsure} of 150 not counted were "Can't tell", not wrong.`,
       html: page(`${kick(12, "How sure am I?")}
 <h1 style="font-size:60px">The matches look right. The list misses a lot.</h1>
 <div class="row">
 <div class="box green"><div class="n">${esc(v["acc.right"])} of ${esc(v["acc.pairs"])}</div><div class="l">new matches called right by two blind AI reviewers, not a person (95% range ${esc(v["acc.low"])} to 100%)</div></div>
 <div class="box green"><div class="n">${esc(v["blind.pairs"])}</div><div class="l">decided Confirmed pairs in three blind checks, 0 wrong</div></div>
-<div class="box rose"><div class="n">~${esc(v["recall.pct"])}</div><div class="l">of real matches I can find are in the Confirmed list (95% range ${esc(v["recall.lo"])} to ${esc(v["recall.hi"])}). <b>${esc(v["recall2.pct"])} (${esc(v["recall2.lo"])} to ${esc(v["recall2.hi"])})</b> on a larger check</div></div>
+<div class="box rose"><div class="n">~${esc(v["recall2.pct"])}</div><div class="l">of real matches I can find are in the Confirmed list <b>(95% range ${esc(v["recall2.lo"])} to ${esc(v["recall2.hi"])})</b>. First, smaller check: ${esc(v["recall.pct"])} (${esc(v["recall.lo"])} to ${esc(v["recall.hi"])})</div></div>
 </div>
 <p>${esc(blind.total)} = ${esc(blind.a)} + ${esc(blind.b)} + ${esc(blind.c)}. The ${esc(blind.unsure)} of 150 not counted were "Can't tell", not wrong. The big number is a floor: no result does not mean nothing is owed.</p>`, "Small samples, not a statewide rate"),
     },

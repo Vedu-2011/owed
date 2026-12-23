@@ -13,6 +13,7 @@ const json = (p: string) => JSON.parse(read(p));
 const usd = (n: number) => `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 const int = (n: number) => n.toLocaleString("en-US");
 const pct1 = (n: number) => `${(n * 100).toFixed(1)}%`;
+const pct0 = (n: number) => `${Math.round(n * 100)}%`;
 /** 95% Wilson range for "k right of n", computed here so no range is typed by hand. */
 export const range95 = (k: number, n: number) => {
   const w = must(wilson(k, n), `range for ${k} of ${n}`);
@@ -186,9 +187,9 @@ export function buildValues(): Record<string, string> {
     "skew.restCash": usd(Math.round(index.totals.confirmed.dollars - topOrg.totalConfirmed)).replace(/\.\d\d$/, ""),
     "skew.restOrgs": int(index.totals.confirmed.orgsWithCash - 1),
     "recall2.pairs": int(json("analysis/recall-v2/results.json").countedSampled),
-    "recall2.pct": pct1(r2.pointRecallConfirmed),
-    "recall2.lo": pct1(r2.recallConfirmed.low),
-    "recall2.hi": pct1(r2.recallConfirmed.high),
+    "recall2.pct": pct0(r2.pointRecallConfirmed),
+    "recall2.lo": pct0(r2.recallConfirmed.low),
+    "recall2.hi": pct0(r2.recallConfirmed.high),
     "recall.pct": `${rec[1]}%`,
     "recall.lo": `${rec[2]}%`,
     "recall.hi": `${rec[3]}%`,

@@ -22,10 +22,10 @@ From `public-data/live/` (State file dated Dec 16, 2026, IRS file dated Dec 7, 2
 
 | What | Number |
 |---|---:|
-| Confirmed money waiting | **$3,977,248.02** |
+| Money in Confirmed matches | **$3,977,248.02** |
 | Part of that with a claim already started, says the State's file | $753,010.61 (135 properties) |
 | Part with no claim yet | $3,224,237.41 |
-| Groups owed it | **487** |
+| Groups with a Confirmed match | **487** |
 | State properties behind it | 782 |
 | Half of those groups are owed this much or less | $1,450 |
 | State rows read | 3,938,391 |
@@ -72,9 +72,8 @@ Labels come from two blind Claude reviewers, **not a person**. Samples are small
 - **Blind check:** 0 wrong matches in 287 decided Confirmed pairs (range 98.7%–100%): the two random draws above (147 + 100, no pair counted twice) plus the Confirmed controls mixed into the recall check. The street-rule check is a different group of pairs and is not added in. The `/method` page has a table of which check backs which claim.
 - **First test (Dec 10):** found a real bug (a university matched to a student chapter). 11 of 13
   Confirmed pairs were right then (range 57.8%–95.7%). Fixed without touching other rules.
-- **Recall floor:** Confirmed holds only about **17%** of the real matches I can find (303 counted pairs, range 3.5% to
-  23.5%). A larger check on Dec 23 (1,873 pairs) found 20.2%
-  (range 13.0% to 25.4%). So the headline is a floor, not an estimate of all money owed.
+- **Recall floor:** Confirmed holds only about **20% (13% to 25%)** of the real matches I can find (1,873 pairs,
+  Dec 23). A first, smaller check found 17% (303 counted pairs, range 3.5% to 23.5%). So the headline is a floor, not an estimate of all money owed.
 - **Robustness:** the total is not stable to its biggest property. Without the single largest one it drops from
   $3,977,248.02 to $2,448,386.87; without the 10 largest, to $1,933,682.58.
 
@@ -143,7 +142,7 @@ Raw State data stays outside the repo. No emails or phone numbers anywhere.
 
 ## AI disclosure
 
-Claude Code (Anthropic) and Codex (OpenAI) wrote the code from my plans; Claude chat helped me plan; two blind Claude reviewers labeled
+Claude Code (Anthropic) wrote the app code for this event from my plans. Codex (OpenAI) wrote some of the Chrome extension's tests and reviewed code and claims; earlier, in BUILD 4 ALL, it wrote part of the matcher and data code. Claude chat and Claude Code helped me plan and draft text. Two blind Claude reviewers labeled
 name pairs in the accuracy checks (not a person). There is no AI in the matcher, the money math or the offer checker,
 and the site makes no AI calls. Third-party code, data and tools: [docs/CREDITS.md](docs/CREDITS.md).
 
