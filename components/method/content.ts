@@ -221,7 +221,7 @@ export const METHOD_EN: MethodStrings = {
     links: LAW_LINKS,
     why: "Why Owed looks at nonprofits: it was my choice of whose lost money to help find. It is not a claim that the law treats nonprofits differently.",
     // Vedhanth's "why I built this" line, from his BUILD 4 ALL write-up (docs/DEVPOST.md, Inspiration). The $15 billion is the State's number (docs/SOURCES.md).
-    whySlot: "Why I built it: in November 2026 I read that California is holding more than $15 billion in unclaimed property (the State's number), some of it owed to groups like food banks and churches, and I wondered if one person with a laptop could check the State's list for every nonprofit in California. So I built Owed to find nonprofits' money, show the proof and give the treasurer a free claim kit.",
+    whySlot: "Why I built it: in November 2026 I read that California is holding more than $15 billion in unclaimed property (the State's number), some of it owed to groups like food banks and children's hospitals, and I wondered if one person with a laptop could check the State's list for every nonprofit in California. So I built Owed to find nonprofits' money, show the proof and give the treasurer a free claim kit.",
     expertHeading: "What a law professor told me",
     quote: "\u201CThe state should handle their unclaimed property the same way it handles unclaimed property belonging to anyone. What the state does should be limited to what the relevant statute says.\u201D",
     credit: "John V. Orth, William Rand Kenan, Jr. Professor of Law (emeritus), University of North Carolina. Email, Dec 22, 2026; he said I may quote him.",

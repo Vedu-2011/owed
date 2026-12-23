@@ -22,7 +22,7 @@ Owed
 ![A match with its proof](docs/gf/writeup/05-proof.png)
 
 ## Practical Impact & Relevance
-**Half the groups are owed {{halfBelow}} or less.** {{nff.share}} of nonprofits surveyed hold about three months of cash or less (Nonprofit Finance Fund, 2025).
+**Half the groups are owed {{halfBelow}} or less.** {{nff.share}} of nonprofits surveyed had three months of cash or less (Nonprofit Finance Fund, 2025).
 
 ![A claim packet](docs/gf/writeup/03-claim-packet.png)
 

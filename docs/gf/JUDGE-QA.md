@@ -36,9 +36,9 @@ It is what the State's own file lists, but it is top-heavy. One hospital has $1,
 Source: `public-data/live/download/groups.csv` (El Camino Hospital; median) · `public-data/live/insights.json` (totals).
 
 ### 2. You say "small nonprofits". Isn't your list full of big ones?
-Some are big. The list has a large hospital, Kaiser and USC, and the matching rule is the same for every group. Big groups also show up more: 6.1% of groups with $50 million or more in income have Confirmed money, against 0.11% of groups with no income on their latest return. But most amounts are small, with 297 of the 487 groups owed under $2,000.
+Some are big. The list has a large hospital, Kaiser and USC, and the matching rule is the same for every group. Big groups also show up more: 6.1% of groups with $50 million or more in income have Confirmed money, against 0.11% of groups with no income on their latest return. So I say "nonprofits", not "small nonprofits". What is small is most of the amounts: half the groups are owed $1,450 or less, and 297 of the 487 are owed under $2,000.
 
-Source: `public-data/live/download/groups.csv` · `analysis/REPORT.md` and `public-data/live/research/left-behind.json` (6.1%, 0.11%) · `docs/gf/PAPER.md` section 5 (297 of 487).
+Source: `public-data/live/download/groups.csv` · `analysis/REPORT.md` and `public-data/live/research/left-behind.json` (6.1%, 0.11%) · `docs/gf/PAPER.md` section 5 (297 of 487) · `public-data/live/insights.json` (median $1,450).
 
 ### 3. AI wrote the code and AI checked the matches. Why should I trust your accuracy?
 **FIX-BEFORE-FREEZE** (fix 4)
@@ -177,7 +177,7 @@ Source: `docs/SOURCES.md` (FingerLakes1, Nov 23, 2026) · `docs/DATA-NOTES.md` (
 
 ## Two more that may come up
 
-**Why did you build this?** In November 2026 I read that California is holding more than $15 billion in unclaimed property, some of it for food banks and churches. I wondered if one person with a laptop could check it for every nonprofit in the state. So I built Owed. Source: the "Why I built it" line in `docs/gf/DEVPOST-TOP.template.md` · `docs/SOURCES.md` (the State's $15 billion, Patch, Mar 2026).
+**Why did you build this?** In November 2026 I read that California is holding more than $15 billion in unclaimed property, some of it for food banks and children's hospitals. I wondered if one person with a laptop could check it for every nonprofit in the state. So I built Owed. Source: the "Why I built it" line in `docs/gf/DEVPOST-TOP.template.md` · `docs/SOURCES.md` (the State's $15 billion, Patch, Mar 2026).
 
 **Are you the first to do this?** No. Another public project matched California's file to nonprofits on Nov 16, 2026 (https://github.com/zaydmulani09/ca-unclaimed-nonprofits). It has data and a write-up but no app. CBS News also reported on charities in this file in 2026. Source: `docs/SOURCES.md`.
 

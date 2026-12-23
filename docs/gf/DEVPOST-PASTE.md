@@ -9,7 +9,7 @@ Owed
 ## Field: Tagline (60 characters or less)
 $3.98M sits with the State. 487 nonprofits may not know it
 
-## Field: About the project (paste everything between the two lines; 5956 characters)
+## Field: About the project (paste everything between the two lines; 5961 characters)
 -----
 **Aiming for: Best Practical Impact.**
 
@@ -19,7 +19,7 @@ $3.98M sits with the State. 487 nonprofits may not know it
 
 The treasurer of Somis Christian Community Church in Simi Valley can open Owed, search its name and see the $1,314.20 the State holds, with proof. Owed does this for **487 nonprofits: $3,977,248.02**. One group holds $1,551,911 (39%); without it, $2,425,337 for 486 groups.
 
-**Why I built it:** In November 2026 I read that California is holding [more than $15 billion](https://patch.com/california/across-ca/ca-has-15-billion-unclaimed-property-could-some-it-be-yours) in unclaimed property, some of it for food banks and churches, and I wondered if one person with a laptop could check it for every nonprofit. **So I built Owed: it finds nonprofits' money, often small amounts, shows proof, and checks whether a finder's offer is fair.**
+**Why I built it:** In November 2026 I read that California is holding [more than $15 billion](https://patch.com/california/across-ca/ca-has-15-billion-unclaimed-property-could-some-it-be-yours) in unclaimed property, some of it for food banks and children's hospitals, and I wondered if one person with a laptop could check it for every nonprofit. **So I built Owed: it finds nonprofits' money, often small amounts, shows proof, and checks whether a finder's offer is fair.**
 
 ![Owed home page](docs/gf/writeup/01-home.png)
 
@@ -57,7 +57,7 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 ![A match with its proof](docs/gf/writeup/05-proof.png)
 
 ## Practical Impact & Relevance
-**Half the groups are owed $1,450 or less.** 52% of nonprofits surveyed hold about three months of cash or less (Nonprofit Finance Fund, 2025).
+**Half the groups are owed $1,450 or less.** 52% of nonprofits surveyed had three months of cash or less (Nonprofit Finance Fund, 2025).
 
 ![A claim packet](docs/gf/writeup/03-claim-packet.png)
 

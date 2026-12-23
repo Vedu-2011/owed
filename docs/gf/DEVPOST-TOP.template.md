@@ -6,7 +6,7 @@
 
 The treasurer of {{example.name}} in {{example.city}} can open Owed, search its name and see the {{example.cash}} the State holds, with proof. Owed does this for **{{totals.confirmed.orgsWithCash}} nonprofits: ${{totals.confirmed.cents}}**. One group holds {{skew.topCash}} ({{skew.topShare}}); without it, {{skew.restCash}} for {{skew.restOrgs}} groups.
 
-**Why I built it:** In November 2026 I read that California is holding [{{state.total}}]({{state.totalUrl}}) in unclaimed property, some of it for food banks and churches, and I wondered if one person with a laptop could check it for every nonprofit. **So I built Owed: it finds nonprofits' money, often small amounts, shows proof, and checks whether a finder's offer is fair.**
+**Why I built it:** In November 2026 I read that California is holding [{{state.total}}]({{state.totalUrl}}) in unclaimed property, some of it for food banks and children's hospitals, and I wondered if one person with a laptop could check it for every nonprofit. **So I built Owed: it finds nonprofits' money, often small amounts, shows proof, and checks whether a finder's offer is fair.**
 
 ![Owed home page](docs/gf/writeup/01-home.png)
 
