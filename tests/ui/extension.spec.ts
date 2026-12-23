@@ -23,7 +23,7 @@ test("the zip downloads and the shots load", async ({ request }) => {
   const zip = await request.get("/owed-extension.zip");
   expect(zip.status()).toBe(200);
   expect((await zip.body()).subarray(0, 2).toString()).toBe("PK");
-  for (const f of ["/extension/ext-1.png", "/extension/ext-2.png"]) expect((await request.get(f)).status()).toBe(200);
+  for (const f of ["/extension/ext-1.webp", "/extension/ext-2.webp"]) expect((await request.get(f)).status()).toBe(200);
 });
 
 test("the footer and a group page link to the extension page", async ({ page }) => {

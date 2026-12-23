@@ -102,6 +102,11 @@
       }
     ]
   },
+  "publishedProperties": {
+    "published": 782,
+    "withCash": 772,
+    "withoutCash": 10
+  },
   "part2": {
     "hitPairs": 7157,
     "hitProperties": 2949,

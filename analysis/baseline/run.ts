@@ -124,10 +124,13 @@ function wholeFileCheck(): WholeFile {
 function main() {
   for (const p of [paths.controller, paths.irs, paths.matches]) if (!existsSync(p)) throw new Error(`input not found: ${p}`);
   const stats = JSON.parse(readFileSync(join(root, "public-data/live/stats.json"), "utf8")) as { fileDate: string; irsDate: string };
-  const index = JSON.parse(readFileSync(join(root, "public-data/live/index.json"), "utf8")) as { totals: { confirmed: { cents: string; orgsWithCash: number } } };
+  const index = JSON.parse(readFileSync(join(root, "public-data/live/index.json"), "utf8")) as { totals: { confirmed: { cents: string; orgsWithCash: number; properties: number } } };
 
   const { groups, published } = readConfirmed();
   const part1 = comparePart1(groups);
+  // Owed's headline counts every published Confirmed property (782); the table counts only those with a cash amount in a
+  // group with Confirmed dollars (772). The rest carry $0. Both counts are written out so nobody reads them as a mismatch.
+  if (published.size !== index.totals.confirmed.properties) throw new Error(`published properties ${published.size} != index ${index.totals.confirmed.properties}`);
   if (part1.groups !== index.totals.confirmed.orgsWithCash) throw new Error(`groups ${part1.groups} != published ${index.totals.confirmed.orgsWithCash}`);
   if (part1.dollars.toFixed(2) !== index.totals.confirmed.cents) throw new Error(`dollars ${part1.dollars} != published ${index.totals.confirmed.cents}`);
 
@@ -165,7 +168,7 @@ function main() {
     by: "analysis/baseline/run.ts", fileDate: stats.fileDate, irsDate: stats.irsDate,
     inputs: { stateRowsOwedReads: stateRows.length, stateRowsWholeFile: whole.rows, irsOrgs: irs.length, labelledPairs: labels.size },
     rule: "IRS legal name, uppercased, punctuation stripped, spaces collapsed; exact match to the State owner name; city ignored",
-    part1, part2, wholeFile: whole, rescore,
+    part1, publishedProperties: { published: published.size, withCash: part1.properties, withoutCash: published.size - part1.properties }, part2, wholeFile: whole, rescore,
     mostSharedLegalName: { name: mostShared[0], irsOrgs: mostShared[1] },
   };
   writeFileSync(join(root, "analysis/baseline/results.json"), `${JSON.stringify(out, null, 2)}\n`);

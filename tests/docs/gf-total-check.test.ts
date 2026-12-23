@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkPlace, figures, strayTotals } from "../../scripts/gf/total-check.mjs";
+import { checkPlace, checkSpoken, figures, spoken, strayTotals } from "../../scripts/gf/total-check.mjs";
 
 const f = figures({ totals: { confirmed: { dollars: 3977248.02, orgsWithCash: 487 } } });
 
@@ -28,5 +28,23 @@ describe("total-check", () => {
 
   it("fails when the group count is wrong", () => {
     expect(checkPlace("x", "$3,977,248 for 486 groups", f, ["whole"]).pass).toBe(false);
+  });
+});
+
+describe("total-check spoken video lines", () => {
+  const index = { totals: { confirmed: { dollars: 3977248.02, orgsWithCash: 487 } } };
+  it("spells numbers like the recording script", () => {
+    expect(spoken(487)).toBe("four hundred eighty-seven");
+    expect(spoken(1182)).toBe("one thousand one hundred eighty-two");
+  });
+  it("passes a true 'almost four million' line with the spoken group count", () => {
+    expect(checkSpoken("v", "One of four hundred eighty-seven groups. Almost four million dollars.", index).pass).toBe(true);
+  });
+  it("fails 'almost four million' once the total passes four million", () => {
+    const big = { totals: { confirmed: { dollars: 4100000, orgsWithCash: 487 } } };
+    expect(checkSpoken("v", "four hundred eighty-seven groups, almost four million dollars", big).pass).toBe(false);
+  });
+  it("fails when the group count is missing", () => {
+    expect(checkSpoken("v", "almost four million dollars for 487 groups", index).pass).toBe(false);
   });
 });

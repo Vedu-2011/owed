@@ -40,12 +40,12 @@ export function ExtensionPage({ t = EXT_EN, lang = "en" }: { t?: ExtensionWords;
         <h2 id="ext-see" className="text-2xl font-semibold sm:text-3xl">{t.seeHeading}</h2>
         <figure className="flex flex-col gap-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/extension/ext-1.png" alt={t.shot1Alt} width={1100} height={760} className={SHOT} />
+          <img src="/extension/ext-1.webp" alt={t.shot1Alt} width={1100} height={760} className={SHOT} />
           <figcaption className="text-quiet">{t.shot1Caption}</figcaption>
         </figure>
         <figure className="flex flex-col gap-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/extension/ext-2.png" alt={t.shot2Alt} width={1100} height={430} className={SHOT} />
+          <img src="/extension/ext-2.webp" alt={t.shot2Alt} width={1100} height={430} loading="lazy" decoding="async" className={SHOT} />
           <figcaption className="text-quiet">{t.shot2Caption}</figcaption>
         </figure>
       </section>

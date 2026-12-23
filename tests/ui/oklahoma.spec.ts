@@ -82,5 +82,9 @@ test("/method two files come from pipeline.json; /insights date and no empty row
   await expect(page.locator("main")).toContainText(p.tests.passed.toLocaleString("en-US") + " tests pass");
   await page.goto("/insights");
   await expect(page.getByTestId("holder-bars")).not.toContainText("Payroll and vendors");
-  await expect(page.getByTestId("file-dates")).toContainText("Counted by code on December 17, 2026");
+  const ins = JSON.parse(fs.readFileSync(path.join(process.cwd(), "public-data", "live", "insights.json"), "utf8"));
+  const countedOn = new Date(ins.generatedAt).toLocaleDateString("en-US", {
+    timeZone: "America/Los_Angeles", year: "numeric", month: "long", day: "numeric",
+  });
+  await expect(page.getByTestId("file-dates")).toContainText(`Counted by code on ${countedOn}`);
 });
