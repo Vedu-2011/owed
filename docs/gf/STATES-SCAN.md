@@ -8,15 +8,15 @@ Checked Dec 23, 2026. Research only: no app code changed, nothing deployed, $0 s
 |---|---|---|
 | Free download | 3 | CA, OK, WI |
 | Free, but only part of it | 2 | MO (new owners each year, listed by county), MT (safe deposit boxes only) |
-| By request, registration or fee | 21 | AK, AR, CO, FL, GA, IA, ME, MD, MA, MI, NV, NJ, NY, ND, OH, OR, PA, TX, WA, WV, WY |
-| No bulk file found | 21 | AL, AZ, CT, DE, DC, HI, ID, IL, KS, LA, MN, MS, NE, NM, NC, RI, SC, SD, TN, UT, VA |
+| By request, registration or fee | 22 | AK, AR, CO, FL, GA, IA, ME, MD, MA, MI, NV, NJ, NY, ND, OH, OR, PA, RI, TX, WA, WV, WY |
+| No bulk file found | 20 | AL, AZ, CT, DE, DC, HI, ID, IL, KS, LA, MN, MS, NE, NM, NC, SC, SD, TN, UT, VA |
 | Site blocked my check | 4 | IN, KY, NH, VT |
 
-"No bulk file found" means I didn't find one, not that none exists. AL, AZ, IL, KS and UT do say no outright. The "by request" group is mixed: FL, MI, PA, TX and WA are weak leads, where I never saw an actual list offered in detail.
+"No bulk file found" means I didn't find one, not that none exists. AL, AZ, IL, KS and UT do say no outright. The "by request" group is mixed: FL, MI, PA and WA are weak leads, where I never saw an actual list being offered. RI's law requires a written copy of names and addresses on request, maybe of new names only.
 
 ## A line for "what's next" (the planner decides)
 
-> I looked for owner lists in all 50 states and DC. Besides California and Oklahoma, Wisconsin is the only one where I found a free statewide file with names, addresses and amounts. A sample of it runs through Owed, but the file is about a year old and I haven't checked those matches yet, so it isn't on the site.
+> I looked for owner lists in all 50 states and DC; four states' sites blocked my check. Besides California and Oklahoma, Wisconsin is the only one where I found a free statewide file with names, addresses and amounts. I ran part of it through Owed's matching code as a test. Nobody has checked the matches yet, and the file stops at property reported in 2023, so Wisconsin isn't on the site.
 
 Don't say "works in any state", "50 states" as coverage, or give a Wisconsin dollar total.
 
@@ -28,36 +28,40 @@ Don't say "works in any state", "50 states" as coverage, or give a Wisconsin dol
 | Format | Excel, 66 MB | Zipped delimited text | Excel |
 | Owner name + street address | Yes, seen in the file | Name and last known address, says the state | Name and last known address, says the state |
 | Dollar amounts | Yes | No | No |
-| How fresh | Data from Dec 10, 2025 | Quarterly | Made when you ask |
+| How fresh | Extract dated Dec 10, 2025; report years through 2023 | Quarterly | Made when you ask |
 | Sampled? | **Yes** | No | No |
 | Work to add | Small to medium | Medium | Medium |
 
-**Why only one was sampled.** New York's form needs a person's name, company, phone and email. North Dakota needs an email from a person. I didn't send anyone's details, so what those files hold is the state's description, not something I saw.
+**Why only one was sampled.** New York's form needs a person's name, company and email. North Dakota needs an email from a person. I didn't send anyone's details, so what those files hold is the state's description, not something I saw.
 
 ### 1. Wisconsin: probed
 
 File: <https://www.revenue.wi.gov/Documents/HeirFinderCD.xlsx>
 
-I read about 21 MB of the 66 MB file: three of its twelve data sheets, 151,447 of about 736,429 rows. The sample covers report years 1970 to 2004 and 2023, so it is **not a random sample**.
+I read about 21 MB of the 66 MB file: three of its twelve data sheets, 151,447 of about 736,429 owner rows. The whole file covers report years 1970 to 2023 only. The sample covers report years 1970 to 2004 and 2023, so it is **not a random sample**.
+
+A small script first put the columns into California's layout (joined the name parts, blanked odd ZIPs), and a placeholder stood in for the county file. Owed's own code then ran with no changes.
 
 | What I checked | Result |
 |---|---|
 | Street address filled in | 141,354 of 151,447 rows (93%) |
 | Five-digit ZIP | 111,934 of 151,447 rows (74%); 59% on the oldest sheet, 97% on the 2023 sheet |
-| Amounts | Every one reads as a number; some are $0 |
-| Owed's loader, unchanged | Pass: 6,181 organization rows, 0 missing IDs, 0 unreadable amounts |
-| Owed's matcher, unchanged, against 39,403 Wisconsin nonprofits from the IRS | Pass: 12 rows Confirmed (11 groups), 2 Likely, 4,328 Can't tell |
+| Amounts | Every one reads as a number; 799 are $0 |
+| Repeated Property IDs | 151,447 rows are 142,842 properties; repeats look like co-owners, each row showing the same amount |
+| Owed's loader | Pass: 6,181 organization rows, 0 missing IDs, 0 unreadable amounts |
+| Owed's matcher, against 39,403 Wisconsin nonprofits from the IRS | Pass: 12 rows Confirmed (11 groups), 2 Likely, 4,328 Can't tell |
 
-So the name and address fields do feed the matcher. **Nobody has checked those 12 matches.** They show the pipeline runs, not that it is right in Wisconsin, and they can't be scaled up to a state total. About 0.2% of organization rows were Confirmed; Oklahoma's rate is about 0.4% (336 of 94,160 properties).
+So the name and address fields do feed the matcher. **Nobody has checked those 12 matches.** They show the pipeline runs, not that it is right in Wisconsin, and they can't be scaled up to a state total. About 0.2% of organization rows were Confirmed. For a rough idea only, Oklahoma's matcher confirmed about 0.4% (339 of 94,160 organization properties, before the people check).
 
 Work to add it:
 - An input adapter like Oklahoma's (`pipeline/load/oklahoma.ts`, 140 lines), plus reading Excel sheets and joining the split name columns. Organization names sit in `LastName`.
 - Claim state must be "unknown", as in Oklahoma, because the file has no claim column.
-- The real HUD county file. My test used a placeholder, so no counties were filled in.
+- The real HUD county file, since the test filled in no counties.
+- Count each Property ID's amount once. Adding up rows would overcount.
 - A new hand check of matches, a people check on every published row, and a `/wi` page.
 
 Watch out for:
-- The server date says Dec 2026, but the data is from Dec 2025. Some of this money has probably been claimed since. Ask the state for a newer file first.
+- The server date says Dec 2026, but the data is from Dec 2025 and has no 2024 or 2025 report years. Some of this money has probably been claimed since. Ask the state for a newer file first.
 - The file is offered for locators, and the site footer says "All Rights Reserved". I saw no reuse limit on the two pages I read, but ask before publishing.
 
 ### 2. New York: not probed
@@ -72,7 +76,7 @@ Page: <https://unclaimedproperty.nd.gov/app/finder-info>
 
 The state's rule says "An electronic list of owners must be provided upon request." It gives name, last known address, holder, last activity date and property type, with no amounts. It needs the same no-dollars pages as New York, so do New York first. Ask about the charge before ordering.
 
-**Next in line:** Maryland ($4.00 and a letter, columns not stated), Alaska (free list of $100 and up by email, columns not stated), Iowa (rule says anyone may ask, up to $20). Georgia has a full weekly file, but only for registered, background-checked representatives. Oregon sells a list, but its rule (seen in a search excerpt) bars publishing details that aren't on the state's site, which rules it out for Owed.
+**Next in line:** Maryland ($4.00 and a letter, columns not stated), Alaska (free list of $100 and up by email, columns not stated), Iowa (rule says anyone may ask, up to $20), Texas (dataset by email request; columns, price and date not stated). Georgia has a full weekly file, but only for registered, background-checked representatives. Oregon sells a list, but its rule (seen in a search excerpt) bars publishing details that aren't on the state's site, which rules it out for Owed.
 
 ## All 51
 
@@ -119,7 +123,7 @@ The state's rule says "An electronic list of owners must be provided upon reques
 | Oklahoma | **Free download** | CSV (two files); Regular 472,620,888 bytes; Insurance 103,037,905 bytes (HEAD) | annually | no column for it | <https://yourmoney.ok.gov/app/Oklahoma-Unclaimed-Property-Data-Portal> |
 | Oregon | By request or fee | - | - | - | <https://unclaimed.oregon.gov/app/licensed-finders> |
 | Pennsylvania | By request or fee | - | - | - | <https://www.patreasury.gov/pdf/unclaimed-property/UnclaimedProperty-Law.pdf> |
-| Rhode Island | No bulk file found | - | - | - | <https://www.findrimoney.gov/> |
+| Rhode Island | By request or fee | printed publication, written copy by phone request; also on a website (per the law) | advertised twice a year (per the law) | - | <https://webserver.rilegislature.gov/Statutes/TITLE33/33-21.1/33-21.1-18.htm> |
 | South Carolina | No bulk file found | - | - | - | <https://treasurer.sc.gov/what-we-do/for-citizens/unclaimed-property-program/> |
 | South Dakota | No bulk file found | - | - | - | <https://cash.sd.gov/> |
 | Tennessee | No bulk file found | - | - | - | <https://treasury.tn.gov/Unclaimed-Property/About-Unclaimed-Property/Third-Party-Locators> |
@@ -129,7 +133,7 @@ The state's rule says "An electronic list of owners must be provided upon reques
 | Virginia | No bulk file found | - | - | - | <https://www.vamoneysearch.gov/app/faq-claim> |
 | Washington | By request or fee | - | - | - | <https://ucp.dor.wa.gov/app/asset-locator> |
 | West Virginia | By request or fee | - | quarterly | - | <https://wvtreasury.gov/Transparency/FOIA-Request> |
-| Wisconsin | **Free download** | XLSX; 66,193,276 bytes; 736,429 property rows by the sheet size tags | not stated (the only copy seen is from Dec 2025) | no column for it | <https://www.revenue.wi.gov/Pages/UnclaimedProperty/home.aspx> |
+| Wisconsin | **Free download** | XLSX; 66,193,276 bytes; about 736,429 owner rows (fewer properties), report years 1970 to 2023 | not stated (the only copy seen is from Dec 2025) | no column for it | <https://www.revenue.wi.gov/Pages/UnclaimedProperty/home.aspx> |
 | Wyoming | By request or fee | Searchable database accessible through Excel, sent on an encrypted DVD | January and July each year | - | <https://statetreasurer.wyo.gov/asset-finders/> |
 
 ## How I checked, and what I'm less sure of
@@ -138,7 +142,7 @@ The state's rule says "An electronic list of owners must be provided upon reques
 - Many state sites are JavaScript apps. I read their text from the site's own public script, not from a rendered page.
 - **Nevada and Ohio** details come from search excerpts of official pages I couldn't open. So do Oregon's fee and publishing rule, and parts of a few other rows, as their notes say.
 - **California's** download page blocks scripts, so I didn't re-read it today. The five ZIP links answered.
-- **Indiana, Kentucky, New Hampshire and Vermont** blocked my check. Searches limited to their official sites found no bulk file either, but someone should look in a normal browser.
+- **Indiana, Kentucky, New Hampshire and Vermont** blocked my check. Searches limited to their official sites found no bulk file either, but someone should look in a normal browser. Rhode Island's Treasury page (treasury.ri.gov) blocked me too, and a names-and-addresses PDF was posted there in 2015, so check that one as well.
 - The Wisconsin samples and the notes behind this table are on the Mac mini, outside git: `~/Hackathons/_data/owed/states-probe/`. They contain real owners' names, so don't commit them.
 
 ## Details by state
@@ -353,7 +357,7 @@ The state's rule says "An electronic list of owners must be provided upon reques
 - Fields: owner name, last-known address, nature of the property, when and by whom it was reported. No dollar amounts.
 - Terms: No reuse limits stated on these pages. "State and federal law prohibit the disclosure of amounts or the taxpayer identification (social security) number associated with an unclaimed funds item."
 - On the page: "Complete the form below to submit a request to download the list. After we receive your request, we'll email you a link to our secure FTP site and provide instructions to download a zipped delimited .txt file."
-- Notes: Closest to a free download in this batch after OK: short form (name, company, phone, email), no fee or license mentioned, "You can retrieve the file as often as you like." Form not submitted, so size and exact columns are unknown. Leaves out items with no owner name or address, foreign addresses, accounts under $20, and older pre-1985 book records.
+- Notes: Closest to a free download in this batch after OK: short form (name, company and email required; phone optional), no fee or license mentioned, "You can retrieve the file as often as you like." Form not submitted, so size and exact columns are unknown. Leaves out items with no owner name or address, foreign addresses, accounts under $20, and older pre-1985 book records.
 - Pages: <https://www.osc.ny.gov/unclaimed-funds/resources/owner-name-file-request-form> , <https://www.osc.ny.gov/unclaimed-funds/resources/location-service-providers>
 
 **North Carolina** (no bulk file found)
@@ -399,11 +403,12 @@ The state's rule says "An electronic list of owners must be provided upon reques
 - Notes: The evidence is the law text hosted by Treasury (72 P.S. 1301.11(f)), not a service page. No order form, price or file format found, and no download on the finder page text, which covers finder registration only. The copy of the law is undated. Not checked: whether Treasury fills such requests today.
 - Pages: <https://www.patreasury.gov/pdf/unclaimed-property/UnclaimedProperty-Law.pdf> , <https://www.searchandclaimpa.gov/app/finders>
 
-**Rhode Island** (no bulk file found)
+**Rhode Island** (by request or fee)
+- Fields: names and last known addresses (per the law)
 - Terms: Finder agreements may not be made until 24 months after the State receives the property (findrimoney.gov finder text).
-- On the page: "Request for list of individuals who have unclaimed property"
-- Notes: The quote is the description of a 2015 records request on the Treasurer's data portal; the portal has only its PDF response (about 82 KB by HEAD), not a current list. Three other 2015 list-request entries are similar; one has a 39 KB .xls of 2014 escheated checks. None of these files were opened, so their contents are unconfirmed. treasury.ri.gov pages returned 403 to automated access.
-- Pages: <https://www.findrimoney.gov/> , <https://data.treasury.ri.gov/dataset/?organization=unclaimed-p&tags=Unclaimed+Property> , <https://data.treasury.ri.gov/dataset/2015-05-07-apra-response-for-list-of-unclaimed-property>
+- On the page: "List a phone number citizens can call to request a written copy of the unclaimed property publication"
+- Notes: The quote is from R.I. Gen. Laws 33-21.1-18. The list covers people 'listed in the report', so it may be new names only. A 2015 Treasury reply on its data portal said the latest names PDF was on the Treasury's Unclaimed Property page; I found no current copy, because treasury.ri.gov returned 403. The same portal shows a 2015 request for a fuller list being turned down in the format asked for.
+- Pages: <https://webserver.rilegislature.gov/Statutes/TITLE33/33-21.1/33-21.1-18.htm> , <https://www.findrimoney.gov/> , <https://data.treasury.ri.gov/dataset/?organization=unclaimed-p&tags=Unclaimed+Property> , <https://data.treasury.ri.gov/dataset/2015-05-07-apra-response-for-list-of-unclaimed-property>
 
 **South Carolina** (no bulk file found)
 - Terms: State law (Title 27, Chapter 18) makes the administrator's record of names and last known addresses open to inspection: "The record must be available for public inspection at all reasonable business hours."
