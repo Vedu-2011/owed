@@ -9,6 +9,8 @@ import { buildClips } from "../../docs/gf/video.ts";
 const BASE = process.env.BASE_URL ?? "http://localhost:3036", OUT = path.resolve("_video/gf/clips");
 const D = { width: 1440, height: 810 }, P = { width: 390, height: 844 }; // desktop recorded at 1440x810; make-video.mjs scales it to 1080p so text reads bigger
 const OFFER = "amount=1314.20&fee=25&unit=pct";
+// The home page draws a 3D check. Playwright's own Chromium (never Chrome) in new headless mode can use the Mac's GPU, so it stays smooth on a busy CPU. No sound.
+const GPU = { channel: "chromium", args: ["--use-angle=metal", "--ignore-gpu-blocklist", "--mute-audio"] };
 const w = (p, ms) => p.waitForTimeout(ms);
 const CURSOR = `(()=>{const d=document.createElement("div");d.id="fake-cursor";d.style.cssText="position:fixed;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:rgba(255,255,255,.85);border:3px solid #1c2420;z-index:2147483647;pointer-events:none";const a=()=>{if(document.body&&!d.isConnected)document.body.appendChild(d)};document.addEventListener("DOMContentLoaded",a);a();window.addEventListener("mousemove",e=>{a();d.style.left=e.clientX+"px";d.style.top=e.clientY+"px"},true)})();`;
 const scrollBy = (p, dy, ms = 1600) => p.evaluate(([dist, dur]) => new Promise(r => { const s = scrollY, t0 = performance.now(); const f = n => { const t = Math.min(1, (n - t0) / dur); scrollTo(0, s + dist * (t < .5 ? 2*t*t : 1 - Math.pow(-2*t+2, 2)/2)); t < 1 ? requestAnimationFrame(f) : r(); }; requestAnimationFrame(f); }), [dy, ms]);
@@ -21,23 +23,25 @@ const pic = f => `<body style="margin:0;background:#0A4A30;height:100vh;display:
 const END = `<body style="margin:0;background:#0A4A30;color:#fff;font-family:Helvetica,Arial,sans-serif;height:100vh;display:flex;align-items:center;justify-content:center"><div style="text-align:center"><p style="font-size:44px;margin:0 0 28px;color:#FBEFD3;font-weight:600">Owed</p><p style="font-size:112px;font-weight:700;margin:0;letter-spacing:-1px">owed-ashen.vercel.app</p><p style="font-size:40px;margin:36px 0 0">Free. No sign-up. English and Spanish.</p><p style="display:inline-block;margin-top:56px;font-size:34px;font-weight:600;background:#FBEFD3;color:#0A4A30;padding:16px 34px;border-radius:999px">Winner: Best Education &amp; Social Impact, BUILD 4 ALL</p></div></body>`;
 const SLUGS = buildClips().map(c => c.slug);
 const CLIPS = [
+  // Home (Dec 23 look): type "somis" → the action card (money + claim kit ready) → "Got a finder's offer? Check it" → 25% → Stop. Must stay under ~14 s raw.
   ["00-open", D, async p => {
-    await p.goto(`${BASE}/`); await w(p, 900);
-    const box = p.locator('input[name="q"]').first(); await glide(p, 'input[name="q"]', true, 18);
-    await box.pressSequentially("somis", { delay: 70 });
-    await p.locator('[data-testid="search-results"] [data-result]').first().waitFor(); await w(p, 500);
-    await glide(p, '[data-testid="search-results"] [data-result]', true, 14);
-    await p.locator('[data-testid="org-totals"]').waitFor(); await w(p, 1200);
-    await glide(p, '[data-testid="savings-line"] a', true, 18);
-    await p.locator("#fee").waitFor(); await w(p, 300);
-    await scrollTo_(p, "#fee", 500, .35); await glide(p, "#fee", true, 12); await p.locator("#fee").fill(""); await p.locator("#fee").pressSequentially("25", { delay: 80 });
+    await p.goto(`${BASE}/`); await p.locator('form[data-ready="true"]').waitFor(); await w(p, 1300); // the total counts up first
+    await glide(p, 'input[name="q"]', true, 12);
+    await p.locator('input[name="q"]').first().pressSequentially("somis", { delay: 70 });
+    await p.locator('[data-testid="action-card"]').waitFor(); await w(p, 150);
+    await scrollTo_(p, '[data-testid="action-card"]', 700, .13); await w(p, 700);
+    await glide(p, '[data-testid="packet-link"]', false, 14); await w(p, 700);
+    await scrollTo_(p, '[data-testid="action-offer"]', 450, .5); await glide(p, '[data-testid="action-offer"]', true, 10);
+    await p.locator("#fee").waitFor(); await w(p, 200);
+    await scrollTo_(p, "#fee", 450, .35); await glide(p, "#fee", true, 8); await p.locator("#fee").fill(""); await p.locator("#fee").pressSequentially("25", { delay: 80 });
     await p.locator('input[name="unit"][value="pct"]').check();
-    await scrollTo_(p, '[data-testid="check-form"] button[type="submit"]', 500, .6); await glide(p, '[data-testid="check-form"] button[type="submit"]', true, 12);
-    await p.locator('[data-testid="verdict-box"]').waitFor(); await w(p, 300);
-    await scrollTo_(p, '[data-testid="verdict-box"]', 700, .12); await w(p, 1500);
+    await scrollTo_(p, '[data-testid="check-form"] button[type="submit"]', 350, .6); await glide(p, '[data-testid="check-form"] button[type="submit"]', true, 8);
+    await p.locator('[data-testid="verdict-box"]').waitFor(); await w(p, 150);
+    await scrollTo_(p, '[data-testid="verdict-box"]', 500, .14); await w(p, 1700);
   }],
   ["01-verdict", D, async p => { await p.goto(`${BASE}/check?go=1&${OFFER}`); await w(p, 600); await scrollTo_(p, '[data-testid="verdict-box"]', 600, .12); await w(p, 800); await zoom(p, '[data-testid="keep-line"]', 1.45, 1800); await w(p, 6000); }],
-  ["02-home-headline", D, async p => { await p.goto(`${BASE}/`); await w(p, 1500); await zoom(p, '[data-testid="headline"]', 1.5, 1800); await w(p, 4500); await p.evaluate(() => { document.documentElement.style.transform = "scale(1)"; }); await w(p, 1600); await scrollBy(p, 520, 1800); await w(p, 3500); }],
+  // Hero with the total + CONFIRMED stamp, slow scroll to "The middle group is owed $1,450. Half are owed less.", then on to "Money near you".
+  ["02-home-headline", D, async p => { await p.goto(`${BASE}/`); await w(p, 7000); await scrollTo_(p, '[data-testid="half-line"]', 3000, .4); await w(p, 3600); await scrollTo_(p, "#near-you", 1600, .2); await w(p, 2500); }],
   ["03-insights", D, async p => { await p.goto(`${BASE}/insights`); await w(p, 3000); await scrollBy(p, 700, 2000); await w(p, 3500); await scrollBy(p, 700, 2000); await w(p, 3500); }],
   ["04-letter-reply", D, async p => { await p.goto(`${BASE}/check`); await w(p, 1000); await scrollTo_(p, '[data-testid="letter-scanner"]', 1000); await w(p, 500); await glide(p, '[data-testid="letter-sample-overCap"]', true); await w(p, 700); await glide(p, '[data-testid="letter-scan"]', true); await p.locator('[data-testid="letter-result"]').waitFor(); await w(p, 500); await scrollTo_(p, '[data-testid="letter-marked"]', 1000); await w(p, 3000); await glide(p, '[data-testid="letter-use"]', true); await p.locator('[data-testid="reply-text"]').waitFor({ timeout: 20000 }); await w(p, 600); await scrollTo_(p, '[data-testid="reply-writer"]', 1000); await w(p, 3500); }],
   ["05-check-phone", P, async p => { await p.goto(`${BASE}/check?go=1&${OFFER}`); await w(p, 2000); await scrollTo_(p, '[data-testid="verdict-box"]', 1500, .1); await w(p, 3500); }],
@@ -47,7 +51,8 @@ const CLIPS = [
   ["09-close", D, async p => { await p.setContent(pic("docs/gf/gallery-cards/03-before-after.png")); await w(p, 17000); }],
   ["10-end", D, async p => { await p.setContent(END); await w(p, 9000); }],
 ];
-if (CLIPS.map(c => c[0]).join() !== SLUGS.join()) throw new Error(`record.mjs clips ${CLIPS.map(c => c[0])} do not match docs/gf/video.ts ${SLUGS}`);
+// Same order and count as the recording script (its slugs were renamed Dec 22 to 01-…11-; these file names stay so make-video keeps matching).
+if (CLIPS.length !== SLUGS.length) throw new Error(`record.mjs has ${CLIPS.length} clips, docs/gf/video.ts has ${SLUGS.length}`);
 mkdirSync(OUT, { recursive: true });
 const secs = f => Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f]).toString()) || 0;
 const only = (process.env.ONLY ?? "").split(",").filter(Boolean);
@@ -55,7 +60,7 @@ const rows = []; let total = 0;
 for (const [name, size, run] of CLIPS) {
   if (only.length && !only.some(o => name.startsWith(o))) continue;
   const tmp = mkdtempSync(path.join(tmpdir(), "gf-clip-"));
-  const br = await chromium.launch();
+  const br = await chromium.launch(GPU);
   const ctx = await br.newContext({ viewport: size, recordVideo: { dir: tmp, size }, hasTouch: size === P, isMobile: size === P });
   await ctx.addInitScript(CURSOR);
   const page = await ctx.newPage();
