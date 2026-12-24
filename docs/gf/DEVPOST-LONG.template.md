@@ -2,7 +2,7 @@
 Owed
 
 ## Tagline (60 characters or less)
-{{tagline.money}} is with the State, and {{totals.confirmed.orgsWithCash}} nonprofits may not know it
+{{tagline.money}} held for {{totals.confirmed.orgsWithCash}} nonprofits: find yours, claim it free
 
 ## About the project (paste between the lines)
 -----
@@ -66,7 +66,7 @@ Claiming is free on the State Controller's site. But the State's own brochure sa
 ![A printable claim packet](docs/gf/writeup/03-claim-packet.png)
 
 ## Presentation & Clarity
-A short video with a voiceover, plain words, Spanish pages, a "Try it in 60 seconds" box above, and a page of sources with dates. Limits are stated below, next to the numbers they limit.
+**A short video with a voiceover, plain words, Spanish pages, a "Try it in 60 seconds" box above, and a page of sources with dates.** Limits are stated below, next to the numbers they limit.
 
 ## What experts told me, and what I changed
 **One expert has answered, and he said I may quote him. He did not review Owed, so nothing here is an endorsement.** John V. Orth, William Rand Kenan, Jr. Professor of Law (emeritus), University of North Carolina, wrote on Dec 22: "The state should handle their unclaimed property the same way it handles unclaimed property belonging to anyone. What the state does should be limited to what the relevant statute says." He did not review or endorse Owed; he wrote that he is not qualified to evaluate my search. **What I changed:** I added a "What the law says" note on /method with links to the statute and the Uniform Law Commission page, and it says plainly that choosing nonprofits was my choice, not a legal difference. Other experts I emailed have not answered; I will ask before quoting anyone.

@@ -6,40 +6,44 @@ The short version in DEVPOST.md is what gets pasted. This long one keeps every n
 Owed
 
 ## Tagline (60 characters or less)
-$3.98M is with the State, and 487 nonprofits may not know it
+$3.98M held for 487 nonprofits: find yours, claim it free
 
 ## About the project (paste between the lines)
 -----
 **Aiming for: Best Practical Impact.**
 
-**Why this is fintech:** A finder's fee agreement is a financial contract. Owed checks it against California's 10% cap, flags up-front fees, and helps groups claim free.
+**The treasurer of Somis Christian Community Church in Simi Valley can open Owed, type the church's name, see the $1,314.20 the State holds, with proof, and print a packet to claim it free.**
 
-The treasurer of Somis Christian Community Church in Simi Valley can open Owed, search its name and see the $1,314.20 the State holds, with proof. Owed does this for **487 nonprofits: $3,977,248.02**. One group holds $1,551,911 (39%), and the other 486 share $2,425,337.
+**Why this is fintech:** A finder's fee agreement is a financial contract. Owed checks a finder's offer (a cut for getting the money back) against California's 10% cap and flags up-front fees.
+
+Owed does this for **487 nonprofits: $3,977,248.02**. One group holds $1,551,911 (39%), and the other 486 share $2,425,337.
 
 **Owed won Best Education & Social Impact at [BUILD 4 ALL](https://devpost.com/software/owed-j7934s).**
 
-**Why I built it:** I read that California is holding [more than $15 billion](https://patch.com/california/across-ca/ca-has-15-billion-unclaimed-property-could-some-it-be-yours) in unclaimed property, some for food banks and children's hospitals, and wondered if one person with a laptop could check it for every nonprofit. So I built Owed to find the money, show proof, and check finders' offers.
+**Why I built it:** I read that California is holding [more than $15 billion](https://patch.com/california/across-ca/ca-has-15-billion-unclaimed-property-could-some-it-be-yours) in unclaimed property, some for food banks and children's hospitals, and wondered if one person with a laptop could check it for every nonprofit.
 
 ![Owed home](docs/gf/writeup/01-home.png)
 
 ### Try it in 60 seconds
 1. **Check a finder's offer** (made-up: 25% fee, money up front): https://owed-ashen.vercel.app/check?amount=1314.20&org=770039617&fee=25&upfront=1&ex=1
 2. **Print a claim packet:** https://owed-ashen.vercel.app/check/packet?org=770039617
-3. **See where money gets lost:** https://owed-ashen.vercel.app/insights
+3. **Where money gets lost:** https://owed-ashen.vercel.app/insights
 4. **Chrome extension** (2-minute install): https://owed-ashen.vercel.app/extension shows a group's money on ProPublica
 
 ### Results
+**Almost every checked match was right; the total is a floor.**
+
 | What | Result |
 |---|---|
-| Confirmed money the State holds | **$3,977,248.02** for **487** groups (the State file I used, Dec 16, 2026). $753,010.61 has a claim started |
-| Accuracy | **100 of 100 right, 0 wrong** (two AI reviewers, not a person) from names, city and ZIP; 95% range 96.3% to 100%. After a bug fix, three checks found 0 wrong in 287 decided pairs (98.7% to 100%), 3 unsure. A newer 300-pair check (152 rechecked): 298 right, 1 wrong, 1 unsure |
+| Confirmed total | **$3,977,248.02** for **487** groups (the State file I used, Dec 16, 2026). $753,010.61 has a claim started |
+| Accuracy | **100 of 100 right, 0 wrong** (two AI reviewers, not a person); 95% range 96.3% to 100%. After a bug fix, three checks: 0 wrong in 287 decided pairs (98.7% to 100%), 3 unsure. A newer 300-pair check (152 rechecked): 298 right, 1 wrong, 1 unsure |
 | Plain name search | Exact legal names find 375 of Owed's 487 groups (84.0% of the dollars); Owed adds 112. Name search returns 2,330 more properties, but 284 hit a wrong group or shared name (most others unchecked, not proven wrong) |
 | Floor | Confirmed holds only about 17% of the real matches I can find in my first check (303 pairs, 3.5% to 23.5%); a bigger second check (1,873 pairs) found about 20% (13% to 25%). AI reviewers, 95% ranges |
 | Second state, Oklahoma | $387,614.27 for 165 groups; one hospital holds 70% of it; 99 of 100 pairs right, 0 wrong, 1 unsure (95% range 94.6% to 99.8%). "Reported", not "unclaimed" (its file has no claim status) |
 
 **AI:** Claude Code wrote this event's app code, Codex some tests; no AI runs the matching or money math. **Before this competition:** I built Owed Dec 5–12, 2026 for BUILD 4 ALL: State-to-IRS matching with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** offer checker, letter scanner and reply writer, claim packet, money check-up, Chrome extension, money-loss page, fresh data, new accuracy checks, research page, Oklahoma, more Spanish pages.
 
-**Judge's map:** **Creativity:** https://owed-ashen.vercel.app/check, https://owed-ashen.vercel.app/research. **Execution:** https://owed-ashen.vercel.app/method. **Practical Impact:** https://owed-ashen.vercel.app/check/packet?org=770039617. **Presentation:** the video.
+**Judge's map:** **Creativity:** https://owed-ashen.vercel.app/check, https://owed-ashen.vercel.app/research. **Execution:** https://owed-ashen.vercel.app/method. **Practical Impact:** https://owed-ashen.vercel.app/check/packet?org=770039617. **Presentation:** https://youtu.be/pB50a5Devnc
 
 
 **In short:** California is holding **$3,977,248.02** that Owed matched to **487** nonprofits (782 payments, from the Dec 16, 2026 State file). $753,010.61 of it already has a claim started. Money ends up there when an account goes quiet or a check is never cashed. Then someone offers to "recover" it for a cut. Owed finds the money, shows the proof, and checks whether a finder's offer is fair, so a treasurer keeps more of what is theirs.
@@ -100,7 +104,7 @@ Claiming is free on the State Controller's site. But the State's own brochure sa
 ![A printable claim packet](docs/gf/writeup/03-claim-packet.png)
 
 ## Presentation & Clarity
-A short video with a voiceover, plain words, Spanish pages, a "Try it in 60 seconds" box above, and a page of sources with dates. Limits are stated below, next to the numbers they limit.
+**A short video with a voiceover, plain words, Spanish pages, a "Try it in 60 seconds" box above, and a page of sources with dates.** Limits are stated below, next to the numbers they limit.
 
 ## What experts told me, and what I changed
 **One expert has answered, and he said I may quote him. He did not review Owed, so nothing here is an endorsement.** John V. Orth, William Rand Kenan, Jr. Professor of Law (emeritus), University of North Carolina, wrote on Dec 22: "The state should handle their unclaimed property the same way it handles unclaimed property belonging to anyone. What the state does should be limited to what the relevant statute says." He did not review or endorse Owed; he wrote that he is not qualified to evaluate my search. **What I changed:** I added a "What the law says" note on /method with links to the statute and the Uniform Law Commission page, and it says plainly that choosing nonprofits was my choice, not a legal difference. Other experts I emailed have not answered; I will ask before quoting anyone.
