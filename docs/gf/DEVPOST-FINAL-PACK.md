@@ -164,7 +164,7 @@ Claude Code (Anthropic) wrote the app code for this event from my plans. Codex (
 |---|---|
 | 200 in a browser (Cloudflare blocks scripts) | https://devpost.com/software/owed-j7934s |
 | 200 | https://patch.com/california/across-ca/ca-has-15-billion-unclaimed-property-could-some-it-be-yours |
-| 404 | https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/07-core-action.gif |
+| 200 | https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/07-core-action.gif |
 | 200 | https://owed-ashen.vercel.app/check?amount=1314.20&org=770039617&fee=25&upfront=1&ex=1 |
 | 200 | https://owed-ashen.vercel.app/check/packet?org=770039617 |
 | 200 | https://owed-ashen.vercel.app/insights |
@@ -179,7 +179,7 @@ Claude Code (Anthropic) wrote the app code for this event from my plans. Codex (
 | 200 | https://github.com/Vedu-2011/owed/blob/gf/docs/gf/REPRODUCE-MINI.md |
 | 200 | https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/05-proof.png |
 | 200 | https://nff.org/wp-content/uploads/NFF-2025-Survey-Executive-Summary-1.pdf |
-| 404 | https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/06-found-money.png |
+| 200 | https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/06-found-money.png |
 | 200 | https://github.com/zaydmulani09/ca-unclaimed-nonprofits |
 | 200 | https://ag.ny.gov/press-release/2026/attorney-general-james-and-comptroller-dinapoli-encourage-charities-and |
 | 200 | https://github.com/Vedu-2011/owed/blob/gf/docs/gf/DISCLOSURE.md |
