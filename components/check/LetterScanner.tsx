@@ -62,8 +62,10 @@ export function LetterScanner({ lang, base, org }: { lang: Lang; base: string; o
         </div>
       </form>
 
+      {/* Always on the page, so screen readers hear the short result and not the whole letter. */}
+      <p role="status" className="sr-only" data-testid="letter-status">{scan ? w.announce(scan.hits.length, scan.unsure.length) : ""}</p>
       {scan && letter !== null ? (
-        <div className="flex flex-col gap-4" aria-live="polite" data-testid="letter-result">
+        <div className="flex flex-col gap-4" data-testid="letter-result">
           <h3 className="text-xl font-semibold">{w.foundHeading}</h3>
           {letter.length > MAX_LETTER ? <p className="text-quiet">{w.tooLong}</p> : null}
           {scan.hits.length === 0 ? <p data-testid="letter-nothing">{w.nothing}</p> : (

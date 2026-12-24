@@ -59,6 +59,7 @@ for (const [lang, path, privacy] of [["en", "/check", "Nothing you paste is save
       await expect(page.getByTestId("letter-ask")).toHaveCount(0);
       await page.getByTestId("letter-input").fill(tricky);
       await page.getByTestId("letter-scan").click();
+      await expect(page.getByTestId("letter-status")).toContainText("1");
       await expect(page.getByTestId("letter-ask-wait")).toBeVisible();
       await expect(page.getByTestId("letter-use")).toHaveCount(0);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
@@ -66,6 +67,17 @@ for (const [lang, path, privacy] of [["en", "/check", "Nothing you paste is save
       await page.getByTestId("letter-ask-bank").getByRole("radio").first().check();
       await page.getByTestId("letter-use").click();
       await expect(page.getByTestId("verdict")).toHaveAttribute("data-verdict", "stop");
+    });
+
+    test("the skip link shows above the header", async ({ page }) => {
+      await page.goto(path);
+      const skip = page.locator('a[href="#main"]');
+      await skip.focus();
+      const onTop = await skip.evaluate((a) => {
+        const r = a.getBoundingClientRect();
+        return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === a;
+      });
+      expect(onTop).toBe(true);
     });
 
     test("fits a phone and passes axe", async ({ page }) => {
