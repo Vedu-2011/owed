@@ -97,3 +97,33 @@ test("Spanish browser gets the Spanish card and the /es kit link", async () => {
   await expect(page.getByTestId("owed-card")).toContainText("esperando a este grupo");
   await expect(page.getByTestId("owed-card").getByRole("link", { name: /kit de reclamo/ })).toHaveAttribute("href", /\/es\/check\/packet\?org=043091431/);
 });
+
+for (const [ein, title] of [
+  ["562533621", "My own accuracy check found this match wrong."],
+  ["943357670", "My own accuracy check could not confirm this match."],
+]) {
+  test(`A match my accuracy check did not agree with (${ein}) gets the warning and no claim kit`, async () => {
+    const url = `https://projects.propublica.org/nonprofits/organizations/${ein}`;
+    await serve(url, "propublica-matched.html");
+    const page = await ctx.newPage();
+    await page.goto(url);
+    const card = page.getByTestId("owed-card");
+    await expect(card).toContainText(title);
+    await expect(card).not.toContainText("waiting for this group");
+    await expect(card).not.toContainText("Confirmed");
+    await expect(card.getByRole("link", { name: /claim kit/i })).toHaveCount(0);
+    await expect(card.getByRole("link", { name: /Search the State Controller/ })).toHaveAttribute("href", "https://claimit.ca.gov/");
+  });
+}
+
+test("A State Controller row for a doubted match gets the warning badge and no claim kit", async () => {
+  const url = "https://claimit.ca.gov/app/claim-search";
+  await ctx.route("**/*", (route) => (route.request().url() === url
+    ? route.fulfill({ contentType: "text/html", body: "<table><tbody><tr><td>TEST ROW</td><td>562533621</td></tr></tbody></table>" }) : route.abort()));
+  const page = await ctx.newPage();
+  await page.goto(url);
+  const badge = page.getByTestId("owed-badge");
+  await expect(badge).toContainText("My own accuracy check found this match wrong.");
+  await expect(badge).not.toContainText("waiting");
+  await expect(badge.getByRole("link", { name: /claim kit/i })).toHaveCount(0);
+});

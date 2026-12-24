@@ -205,8 +205,8 @@ export function cards(): Card[] {
     },
     {
       file: "05-extension.png",
-      caption: `The Chrome extension. Owed shows up where treasurers already look: on a ProPublica Nonprofit Explorer page for a California group, a card says how much the State is holding, who holds it, the date of the State file I used, and gives a "Make my claim kit" button. It also adds the 10% finder-fee warning to State Controller search results. It's free with no sign-up, makes no network calls, needs no extra permissions and runs on four sites only. It isn't in the Chrome Web Store yet, so you load it unpacked. Picture: the real ProPublica page for one matched group.`,
-      html: pictureCard(5, "Chrome extension", "Owed shows up on the page you are already reading.", "Open a California group on ProPublica and a card tells you if the State is holding money for it, who holds it, and how to claim it free. No sign-up, nothing sent anywhere. No extra permissions; it runs on four sites only.", "ext-card.png", "Owed for Chrome · a real ProPublica page", "fit"),
+      caption: `The Chrome extension. Owed shows up where treasurers already look: on a ProPublica Nonprofit Explorer page for a California group, a card says how much the State is holding, who reported it, the date of the State file I used, and gives a "Make my claim kit" button. It also adds the 10% finder-fee warning to State Controller search results. It's free with no sign-up, makes no network calls, needs no extra permissions and runs on four sites only. It isn't in the Chrome Web Store yet, so you load it unpacked. Picture: the real ProPublica page for one matched group.`,
+      html: pictureCard(5, "Chrome extension", "Owed shows up on the page you are already reading.", "Open a California group on ProPublica and a card tells you if the State is holding money for it, who reported it, and how to claim it free. No sign-up, nothing sent anywhere. No extra permissions; it runs on four sites only.", "ext-card.png", "Owed for Chrome · a real ProPublica page", "fit"),
     },
     {
       file: "06-reply-writer.png",
@@ -230,19 +230,19 @@ export function cards(): Card[] {
     },
     {
       file: "10-where-lost.png",
-      caption: `Where the money gets lost. One single ${v["topType.label"].toLowerCase().replace(/s$/, "")} payment (${v["topProperty.dollars"]}, to one group) is ${v["topType.share"]} of Confirmed dollars. The most common kind is ${common.label}: ${common.payments} payments, ${common.cash}. One holder kind called "other" is ${v["holderOther.share"]}, and the top 10 holders have ${v["hold.top10"]} (range ${v["hold.top10Lo"]} to ${v["hold.top10Hi"]}).`,
+      caption: `Where the money gets lost. One single ${v["topType.label"].toLowerCase().replace(/s$/, "")} payment (${v["topProperty.dollars"]}, to one group) is ${v["topType.share"]} of Confirmed dollars. The most common kind is ${common.label}: ${common.payments} payments, ${common.cash}. Companies reported this money to the State; the State has it now. Companies whose names don't show what kind they are reported ${v["holderOther.share"]}, and the top 10 companies reported ${v["hold.top10"]} (range ${v["hold.top10Lo"]} to ${v["hold.top10Hi"]}).`,
       html: page(`${kick(10, "Where the money gets lost")}
-<h1>One payment and a few companies hold most of it.</h1>
+<h1>Most of the money comes from one payment and a few companies.</h1>
 <div class="row">
 <div class="box green"><div class="n">${esc(v["topType.share"])}</div><div class="l">of dollars is one single ${esc(v["topType.label"].toLowerCase().replace(/s$/, ""))} payment (${esc(v["topProperty.dollars"])}) to one group</div></div>
-<div class="box amber"><div class="n">${esc(v["hold.top10"])}</div><div class="l">of dollars sit with the top 10 of ${esc(v["hold.n"])} holders (range ${esc(v["hold.top10Lo"])} to ${esc(v["hold.top10Hi"])})</div></div>
-<div class="box gray"><div class="n">${esc(v["hold.top1"])}</div><div class="l">with the single biggest holder, a health plan</div></div>
+<div class="box amber"><div class="n">${esc(v["hold.top10"])}</div><div class="l">of dollars were reported to the State by the top 10 of ${esc(v["hold.n"])} companies (range ${esc(v["hold.top10Lo"])} to ${esc(v["hold.top10Hi"])})</div></div>
+<div class="box gray"><div class="n">${esc(v["hold.top1"])}</div><div class="l">reported by the single biggest company, a health plan</div></div>
 </div>
 <p>The common case: ${esc(common.label)}, ${esc(common.payments)} payments, ${esc(common.cash)}. Because one payment is so big, the page shows counts next to dollars.</p>`, dated),
     },
     {
       file: "11-left-behind.png",
-      caption: `Who is left behind. Of ${v["lb.orgs"]} California nonprofits, big ones (income of 50 million dollars or more) are far more likely to have Confirmed money (${v["lb.bigRate"]}) than groups reporting no income (${v["lb.zeroRate"]}). Adjusted odds ratio ${v["lb.bigOdds"]}. Part of the reason is that the file only lists payments of about 500 dollars and up. These numbers show a pattern, but they don't show a cause.`,
+      caption: `Who is left behind. Of ${v["lb.orgs"]} California nonprofits, big ones (income of 50 million dollars or more) are far more likely to have Confirmed money (${v["lb.bigRate"]}) than groups reporting no income (${v["lb.zeroRate"]}). Adjusted odds ratio ${v["lb.bigOdds"]}. I used only the State's $500-and-up file, so smaller payments are not counted. These numbers show a pattern, but they don't show a cause.`,
       html: page(`${kick(11, "Who is left behind")}
 <h1>Big groups are far more likely to have Confirmed money.</h1>
 <div class="row">
@@ -250,7 +250,7 @@ export function cards(): Card[] {
 <div class="box gray"><div class="n">${esc(v["lb.zeroRate"])}</div><div class="l">of groups reporting no income have Confirmed money</div></div>
 <div class="box amber"><div class="n">${esc(v["lb.newRate"])}</div><div class="l">of groups ruled exempt in 2020 or later (before 1950: ${esc(v["lb.oldRate"])})</div></div>
 </div>
-<p>Adjusted odds ratio for big groups: <b>${esc(v["lb.bigOdds"])}</b>. The State only lists payments of about $500 and up. These are links, not causes.</p>`, `${v["lb.orgs"]} groups in the IRS file`),
+<p>Adjusted odds ratio for big groups: <b>${esc(v["lb.bigOdds"])}</b>. I used only the State's $500-and-up file, so smaller payments are not counted. These are links, not causes.</p>`, `${v["lb.orgs"]} groups in the IRS file`),
     },
     {
       file: "12-accuracy-recall.png",

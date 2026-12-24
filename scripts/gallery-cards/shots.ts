@@ -1,8 +1,8 @@
 // Takes the app screenshots that the gallery cards (reply writer, packet, check-up, phone, Oklahoma) put inside their frame.
 // Run with the app running:  BASE_URL=http://localhost:3039 node scripts/gallery-cards/shots.ts
 // Writes docs/gf/gallery-cards/shots/*.png (committed, so render.ts works without a server).
-// ext.png is a hand-taken screenshot of the Chrome extension on ProPublica; ext-card.png is its crop below
-// ProPublica's banner (the banner text runs off the right edge), made with PIL: crop (40, 165, 780, 610).
+// ext-card.png (card 5) is the picture tests/extension/ext.spec.ts takes of the Chrome extension on ProPublica (docs/gallery/ext-1.png),
+// cropped below ProPublica's banner with PIL: crop (32, 315, 772, 760). ext.png is an older hand-taken one, not used on a card.
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";

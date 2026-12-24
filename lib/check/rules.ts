@@ -232,7 +232,10 @@ export function checkOffer(input: OfferInput): CheckResult {
     id: k, severity: FLAG_RULES[k].severity, sources: FLAG_RULES[k].sources, values: {},
   }));
   const overListed = listedFindings(amount.cents, input.listedCents);
-  const findings = [...overListed, ...(fee.error ? [] : feeFindings(amount.cents, fee.value, unit)), ...flagFindings]
+  // Above the State's list, an allowed fee is not priced: "$X that is free to claim yourself" would be about money I did not find.
+  const feeFound = (fee.error ? [] : feeFindings(amount.cents, fee.value, unit)).map((f): Finding =>
+    overListed.length > 0 && (f.id === "fee_under_cap" || f.id === "fee_at_cap") ? { ...f, values: { ...f.values, feeCents: undefined } } : f);
+  const findings = [...overListed, ...feeFound, ...flagFindings]
     .map((f, i) => ({ f, i }))
     .sort((a, b) => SEVERITY_ORDER[a.f.severity] - SEVERITY_ORDER[b.f.severity] || a.i - b.i)
     .map(({ f }) => f);

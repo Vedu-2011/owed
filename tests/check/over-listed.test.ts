@@ -25,6 +25,13 @@ describe("amount against the State's list", () => {
     expect(findingText(f, "en")).toMatch(/^\$999,999\.00 is more than the \$1,314\.20 I found on the State's list/);
     expect(findingText(f, "es")).toMatch(/^\$999,999\.00 es más que los \$1,314\.20 que encontré/);
   });
+  it("never says an amount I did not find is free to claim, in either language", () => {
+    for (const fee of ["5", "10"]) {
+      const f = check("999999", { fee }).findings[1];
+      expect(findingText(f, "en")).not.toContain("$");
+      expect(findingText(f, "es")).not.toContain("$");
+    }
+  });
   it("a fee over the limit still stops, with the amount warning after it", () => {
     const r = check("999999", { fee: "15" });
     expect(r.verdict).toBe("stop");
