@@ -1,5 +1,6 @@
 // Letter scanner for /check: plain rules (regular expressions), no AI, no network, nothing stored.
 // Finds the fee, the money, and the scam wording in a pasted letter or email, in English and Spanish.
+import { readPhrase } from "./letter-denial";
 import { parseMoney, parseNumber, type FeeUnit, type FlagKey } from "./rules";
 
 export type HitKind = "feePct" | "feeUsd" | "amount" | "cantRead" | FlagKey;
@@ -21,6 +22,8 @@ export interface LetterScan {
   fee: string;
   unit: FeeUnit;
   flags: readonly FlagKey[];
+  /** Signs the letter seems to deny, but not plainly. The page must ask about these before it gives a verdict. */
+  unsure: readonly FlagKey[];
 }
 
 /** Longest letter we read. Past this the rest is ignored (keeps the page fast). */
@@ -205,12 +208,16 @@ export function scanLetter(raw: string): LetterScan {
   const text = raw.slice(0, MAX_LETTER);
   const hits: Hit[] = [];
   const flags = new Set<FlagKey>();
+  const unsure = new Set<FlagKey>();
 
   for (const { kind, re } of PHRASES) {
     for (const m of text.matchAll(new RegExp(re.source, re.flags))) {
       if (m.index === undefined || m[0].length === 0) continue;
+      // "We will never ask for your bank password" is not a warning sign. A half denial is a question for the reader.
+      const reading = readPhrase(text, kind, m.index, m.index + m[0].length);
+      if (reading === "denied") continue;
       hits.push({ kind, start: m.index, end: m.index + m[0].length, text: m[0] });
-      flags.add(kind);
+      (reading === "said" ? flags : unsure).add(kind);
     }
   }
 
@@ -275,13 +282,22 @@ export function scanLetter(raw: string): LetterScan {
   for (const h of hits) if (!kept.some((k) => overlaps(k, h))) kept.push(h);
 
   const usedFlags = new Set(kept.map((h) => h.kind));
+  const said = [...flags].filter((f) => usedFlags.has(f));
   return {
     hits: kept,
     amount: amountHit ? asDollars(amountHit.value) : "",
     fee,
     unit,
-    flags: [...flags].filter((f) => usedFlags.has(f)),
+    flags: said,
+    // Not filtered by overlap: a question is never dropped just because another mark covers the same words.
+    unsure: [...unsure].filter((f) => !said.includes(f)),
   };
+}
+
+/** The scan with the reader's answers put in (true = yes, they asked). Null while a question is still open. */
+export function answerScan(scan: LetterScan, answers: Readonly<Partial<Record<FlagKey, boolean>>>): LetterScan | null {
+  if (scan.unsure.some((k) => answers[k] === undefined)) return null;
+  return { ...scan, flags: [...scan.flags, ...scan.unsure.filter((k) => answers[k] === true)], unsure: [] };
 }
 
 /** Link to the checker filled in from a scan. Only the numbers and ticked boxes travel in the link, never the letter. */

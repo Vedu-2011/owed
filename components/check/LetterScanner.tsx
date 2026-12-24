@@ -1,8 +1,9 @@
 "use client";
 // "Paste the letter or email you got": reads it with plain rules, in this browser only. No fetch, no storage, no AI.
 import { useId, useMemo, useState } from "react";
-import { MAX_LETTER, scanHref, scanLetter, segments, type HitKind } from "@/lib/check/letter";
+import { answerScan, MAX_LETTER, scanHref, scanLetter, segments, type HitKind } from "@/lib/check/letter";
 import { letterWordsFor } from "@/lib/check/letter-words";
+import type { FlagKey } from "@/lib/check/rules";
 import type { Lang } from "@/lib/check/words";
 
 const FOCUS = "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus";
@@ -16,12 +17,19 @@ const MARK: Readonly<Record<"money" | "scam", string>> = {
 };
 const markTone = (k: HitKind): string => (k === "feePct" || k === "feeUsd" || k === "amount" ? MARK.money : MARK.scam);
 
+const ASKED = "bg-amber-tint text-amber-ink";
+
 export function LetterScanner({ lang, base, org }: { lang: Lang; base: string; org: string | null }) {
   const w = letterWordsFor(lang);
   const id = useId();
   const [draft, setDraft] = useState("");
   const [letter, setLetter] = useState<string | null>(null);
+  const [answers, setAnswers] = useState<Readonly<Partial<Record<FlagKey, boolean>>>>({});
   const scan = useMemo(() => (letter === null ? null : scanLetter(letter)), [letter]);
+  const ready = scan ? answerScan(scan, answers) : null;
+  /** I am not sure about this sign yet, so it gets a question below, not a warning. */
+  const asked = (kind: HitKind) => scan !== null && scan.unsure.some((k) => k === kind);
+  const read = (text: string | null) => { setLetter(text); setAnswers({}); };
 
   return (
     <section aria-labelledby={`${id}-h`} className={`${CARD} flex flex-col gap-4`} data-testid="letter-scanner">
@@ -34,14 +42,14 @@ export function LetterScanner({ lang, base, org }: { lang: Lang; base: string; o
         <div className="flex flex-wrap gap-2">
           {w.samples.map((s) => (
             <button key={s.id} type="button" data-testid={`letter-sample-${s.id}`} className={BTN_SOFT}
-              onClick={() => { setDraft(s.text); setLetter(s.text); }}>
+              onClick={() => { setDraft(s.text); read(s.text); }}>
               {s.label}
             </button>
           ))}
         </div>
       </div>
 
-      <form className="flex flex-col gap-3" onSubmit={(e) => { e.preventDefault(); setLetter(draft); }}>
+      <form className="flex flex-col gap-3" onSubmit={(e) => { e.preventDefault(); read(draft); }}>
         <label htmlFor={`${id}-t`} className="text-lg font-semibold">{w.label}</label>
         <textarea id={`${id}-t`} value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={w.placeholder}
           autoComplete="off" spellCheck={false} className={FIELD} data-testid="letter-input" />
@@ -50,7 +58,7 @@ export function LetterScanner({ lang, base, org }: { lang: Lang; base: string; o
             className={`min-h-12 rounded-xl bg-money px-6 py-3 text-lg font-semibold text-white hover:bg-money-dark ${FOCUS}`}>
             {w.scan}
           </button>
-          <button type="button" className={BTN_SOFT} onClick={() => { setDraft(""); setLetter(null); }}>{w.clear}</button>
+          <button type="button" className={BTN_SOFT} onClick={() => { setDraft(""); read(null); }}>{w.clear}</button>
         </div>
       </form>
 
@@ -62,11 +70,11 @@ export function LetterScanner({ lang, base, org }: { lang: Lang; base: string; o
             <>
               <p className="whitespace-pre-wrap break-words rounded-xl bg-paper p-4 leading-8" data-testid="letter-marked">
                 {segments(letter, scan.hits).map((s, i) =>
-                  s.hit ? <mark key={i} data-kind={s.hit.kind} className={`rounded px-1 font-semibold ${markTone(s.hit.kind)}`}>{s.text}</mark>
+                  s.hit ? <mark key={i} data-kind={s.hit.kind} className={`rounded px-1 font-semibold ${asked(s.hit.kind) ? ASKED : markTone(s.hit.kind)}`}>{s.text}</mark>
                         : <span key={i}>{s.text}</span>)}
               </p>
               <ul role="list" className="flex flex-col gap-2">
-                {scan.hits.map((h, i) => (
+                {scan.hits.filter((h) => !asked(h.kind)).map((h, i) => (
                   <li key={`${h.start}-${i}`} data-testid="letter-hit" data-kind={h.kind} className={`rounded-xl p-3 ${markTone(h.kind)}`}>
                     <strong>“{h.text}”</strong> — {w.why[h.kind]}
                   </li>
@@ -78,11 +86,29 @@ export function LetterScanner({ lang, base, org }: { lang: Lang; base: string; o
               </p>
             </>
           )}
-          <a href={scanHref(base, scan, org)} data-testid="letter-use"
+          {scan.unsure.length > 0 ? (
+            <div className="flex flex-col gap-4 rounded-xl bg-amber-tint p-4 text-amber-ink" data-testid="letter-ask">
+              <h4 className="text-lg font-semibold">{w.askHeading}</h4>
+              {scan.unsure.map((k) => (
+                <fieldset key={k} className="flex flex-col gap-1" data-testid={`letter-ask-${k}`}>
+                  <legend>{w.ask[k]}</legend>
+                  {([[true, w.askYes], [false, w.askNo]] as const).map(([value, label]) => (
+                    <label key={String(value)} className="flex min-h-11 cursor-pointer items-center gap-2 font-semibold">
+                      <input type="radio" name={`${id}-${k}`} checked={answers[k] === value} className={`size-5 accent-money ${FOCUS}`}
+                        onChange={() => setAnswers({ ...answers, [k]: value })} />
+                      {label}
+                    </label>
+                  ))}
+                </fieldset>
+              ))}
+              {ready ? null : <p data-testid="letter-ask-wait">{w.askWait}</p>}
+            </div>
+          ) : null}
+          {ready ? <a href={scanHref(base, ready, org)} data-testid="letter-use"
             className={`flex min-h-12 items-center justify-center rounded-xl bg-money px-6 py-3 text-center text-lg font-semibold text-white hover:bg-money-dark sm:self-start ${FOCUS}`}>
             {w.useLink}
-          </a>
-          <p className="text-[15px] text-quiet">{w.useHint}</p>
+          </a> : null}
+          {ready ? <p className="text-[15px] text-quiet">{w.useHint}</p> : null}
         </div>
       ) : null}
     </section>

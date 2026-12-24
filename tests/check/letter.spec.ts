@@ -8,6 +8,11 @@ async function noSeriousAxe(page: Page) {
   expect(r.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
 }
 
+const LETTERS = {
+  en: ["We will never ask for your bank password. Our fee is 8% of $2,000.", "We never ask for your bank password. Reply with your details."],
+  es: ["Nunca le pediremos la contraseña de su banco. Nuestra comisión es 8% de $2,000.", "Nunca pedimos la contraseña de su banco. Responda con sus datos."],
+} as const;
+
 for (const [lang, path, privacy] of [["en", "/check", "Nothing you paste is saved or sent anywhere"], ["es", "/es/check", "Nada de lo que pegue se guarda"]] as const) {
   test.describe(`letter scanner (${lang})`, () => {
     test("says nothing is stored, and scanning makes no network call", async ({ page }) => {
@@ -44,6 +49,23 @@ for (const [lang, path, privacy] of [["en", "/check", "Nothing you paste is save
       await page.getByTestId("letter-sample-fair").click();
       await page.getByTestId("letter-use").click();
       await expect(page.getByTestId("verdict")).not.toHaveAttribute("data-verdict", "stop");
+    });
+
+    test("a denied sign that is asked for later: asks first, then stops on yes", async ({ page }) => {
+      await page.goto(path);
+      const [honest, tricky] = LETTERS[lang];
+      await page.getByTestId("letter-input").fill(honest);
+      await page.getByTestId("letter-scan").click();
+      await expect(page.getByTestId("letter-ask")).toHaveCount(0);
+      await page.getByTestId("letter-input").fill(tricky);
+      await page.getByTestId("letter-scan").click();
+      await expect(page.getByTestId("letter-ask-wait")).toBeVisible();
+      await expect(page.getByTestId("letter-use")).toHaveCount(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+      await noSeriousAxe(page);
+      await page.getByTestId("letter-ask-bank").getByRole("radio").first().check();
+      await page.getByTestId("letter-use").click();
+      await expect(page.getByTestId("verdict")).toHaveAttribute("data-verdict", "stop");
     });
 
     test("fits a phone and passes axe", async ({ page }) => {

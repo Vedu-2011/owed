@@ -1,5 +1,6 @@
 // Words for the letter scanner on /check, English and Spanish, plus three made-up sample letters.
 import type { HitKind } from "./letter";
+import type { FlagKey } from "./rules";
 import type { Lang } from "./words";
 
 export interface SampleLetter { id: "fair" | "overCap" | "scam"; label: string; text: string }
@@ -17,6 +18,14 @@ export interface LetterWords {
   foundHeading: string;
   nothing: string;
   why: Readonly<Record<HitKind, string>>;
+  /** The letter half denies a sign: heading, one question per sign, and the two answers. */
+  askHeading: string;
+  askWait: string;
+  ask: Readonly<Record<FlagKey, string>>;
+  askYes: string;
+  askNo: string;
+  /** Read out loud by screen readers after "Read this letter". */
+  announce: (found: number, questions: number) => string;
   useLink: string;
   useHint: string;
   amountFound: (a: string) => string;
@@ -61,6 +70,22 @@ const EN: LetterWords = {
     signFirst: "Wants a signature before telling you what the money is. A finder has to tell you first.",
     saysState: "Sounds like the State. A finder is not the State.",
   },
+  askHeading: "I am not sure about this part, so I am asking you",
+  askWait: "Answer this first. Then I can show the verdict.",
+  ask: {
+    upfront: "Do they want any money from you before you are paid?",
+    bank: "Do they ask for bank or card details anywhere, even in another message or on the phone?",
+    ssn: "Do they ask for a Social Security number or ID anywhere, even in another message or on the phone?",
+    rush: "Do they push you to hurry?",
+    onlyThem: "Do they say only they can get the money?",
+    signFirst: "Do they want your signature before telling you what the money is?",
+    saysState: "Do they say or hint that they are the State, or send you to a link that may not be the State's own site?",
+  },
+  askYes: "Yes, or I'm not sure",
+  askNo: "No",
+  announce: (found, questions) =>
+    `I read the letter. ${found === 1 ? "I marked 1 part." : `I marked ${found} parts.`}` +
+    (questions === 0 ? "" : questions === 1 ? " I have 1 question for you." : ` I have ${questions} questions for you.`),
   useLink: "Fill in the checker and show the verdict",
   useHint: "Only the numbers and boxes go into the link. The letter itself does not.",
   amountFound: (a) => `Money found: $${a}`,
@@ -105,6 +130,22 @@ const ES: LetterWords = {
     signFirst: "Quiere su firma antes de decirle qué dinero es. El gestor tiene que decírselo primero.",
     saysState: "Suena como si fuera el Estado. Un gestor no es el Estado.",
   },
+  askHeading: "No estoy seguro de esta parte, así que le pregunto",
+  askWait: "Conteste esto primero. Luego puedo mostrar el resultado.",
+  ask: {
+    upfront: "¿Le piden dinero antes de que usted reciba el suyo?",
+    bank: "¿Le piden datos del banco o de la tarjeta en algún momento, aunque sea en otro mensaje o por teléfono?",
+    ssn: "¿Le piden un Seguro Social o una identificación en algún momento, aunque sea en otro mensaje o por teléfono?",
+    rush: "¿Lo apuran?",
+    onlyThem: "¿Dicen que solo ellos pueden conseguir el dinero?",
+    signFirst: "¿Quieren su firma antes de decirle qué dinero es?",
+    saysState: "¿Dicen o dan a entender que son el Estado, o lo mandan a un enlace que quizás no es el sitio del Estado?",
+  },
+  askYes: "Sí, o no estoy seguro",
+  askNo: "No",
+  announce: (found, questions) =>
+    `Leí la carta. ${found === 1 ? "Marqué 1 parte." : `Marqué ${found} partes.`}` +
+    (questions === 0 ? "" : questions === 1 ? " Tengo 1 pregunta para usted." : ` Tengo ${questions} preguntas para usted.`),
   useLink: "Llenar el verificador y mostrar el resultado",
   useHint: "Solo los números y las casillas van en el enlace. La carta no.",
   amountFound: (a) => `Dinero encontrado: $${a}`,
