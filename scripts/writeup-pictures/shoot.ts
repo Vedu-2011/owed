@@ -70,7 +70,7 @@ export function pictures(): Picture[] {
       kicker: "The first screen",
       caption: `California is holding ${total} for ${v["totals.confirmed.orgsWithCash"]} nonprofits (State file of ${v.fileDate}). ${v["claim.started"]} of it already has a claim started. A treasurer can search for their group or check a finder's offer right away.`,
       url: "/",
-      cut: { from: "by the State for", to: "Pick a result to see the proof", fromTag: "section", toTag: "p", full: true, pad: 0, padBottom: 48 },
+      cut: { from: "by the State for", to: "State ID", fromTag: "section", toTag: "li", full: true, pad: 0, padBottom: 48 },
       mustShow: [wholeDollars(total), v["totals.confirmed.orgsWithCash"], "Is this offer fair?", "Type your nonprofit's name"],
     },
     {

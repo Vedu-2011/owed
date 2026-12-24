@@ -63,11 +63,8 @@ license outside the named packages below.
 | MPL-2.0 | 26 | axe-core, @axe-core/playwright, lightningcss (+ its per-platform builds). Dev tools only; used unchanged; never shipped in the site's code. The test checks they stay dev-only. |
 | LGPL-3.0-or-later (alone or with Apache-2.0 / MIT) | 14 | `@img/sharp-*`: the prebuilt libvips image library that Next.js's image tool loads. Used unchanged, as a separate library. |
 | CC-BY-4.0 | 1 | caniuse-lite: browser support data by the Can I Use project (Alexis Deveria), used by the build tools. |
-| GSAP Standard "no charge" license | 1 | gsap (GreenSock, now Webflow): the home page motion. Free for every site, commercial too: https://gsap.com/standard-license |
-| MIT (LICENSE file only) | 1 | webgl-constants (via @react-three/drei → detect-gpu): its package.json has no license field; its LICENSE file is MIT. |
 
-Home page motion and 3D (ui2 job 050, Dec 23, 2026): GSAP (ScrollTrigger, SplitText), Lenis (MIT, darkroom.engineering),
-three.js (MIT), @react-three/fiber and @react-three/drei (MIT, Poimandres). Display font: IBM Plex Sans Condensed
-(SIL Open Font License 1.1, IBM, served by next/font). The motion, scenes and 3D check on top of these were written for Owed with Claude Code.
+Display font: IBM Plex Sans Condensed (SIL Open Font License 1.1, IBM, served by next/font). The home page had motion
+and 3D from GSAP, Lenis, three.js, @react-three/fiber and @react-three/drei on Dec 23, 2026. Taken out on Dec 24, 2026.
 
 No GPL, AGPL or unlicensed package. My own code: MIT (LICENSE). Owed's data: CC BY 4.0.

@@ -92,11 +92,11 @@ John V. Orth (UNC Law, emeritus; quoted with permission): the state "should hand
 
 -----
 
-## 5. Built with (24 tags; type each and press Enter)
+## 5. Built with (19 tags; type each and press Enter)
 ```
-Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Zod, MiniSearch, GSAP, Lenis, three.js, React Three Fiber, drei, Lucide, qrcode, DuckDB, Parquet, Vitest, Playwright, axe-core, Vercel, Upstash Redis, Chrome Extensions, Claude Code, Codex
+Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Zod, MiniSearch, Lucide, qrcode, DuckDB, Parquet, Vitest, Playwright, axe-core, Vercel, Upstash Redis, Chrome Extensions, Claude Code, Codex
 ```
-Proof each one is really used: Next.js (package.json next 16.5) · React (package.json react 19.3) · TypeScript (package.json typescript 5) · Tailwind CSS (package.json tailwindcss 4.3) · shadcn/ui (package.json shadcn; app/globals.css imports shadcn/tailwind.css) · Zod (package.json zod 4; lib/schema/) · MiniSearch (package.json minisearch; lib/ui/search.ts) · GSAP (package.json gsap; lib/motion/) · Lenis (package.json lenis; lib/motion/run-home.ts) · three.js (package.json three; components/three/) · React Three Fiber (package.json @react-three/fiber; components/three/CheckScene.tsx) · drei (package.json @react-three/drei; components/three/CheckScene.tsx) · Lucide (package.json lucide-react; components/org/CopyMessage.tsx) · qrcode (package.json qrcode; lib/ui/qr.ts) · DuckDB (pipeline/load/controller.ts) · Parquet (pipeline/orgs/load.mts) · Vitest (package.json vitest 5) · Playwright (package.json @playwright/test) · axe-core (package.json @axe-core/playwright) · Vercel (hosts owed-ashen.vercel.app) · Upstash Redis (package.json @upstash/redis; lib/notus/redis.ts) · Chrome Extensions (extension/ (load unpacked)) · Claude Code (wrote the app code from my plans (disclosed)) · Codex (tests/extension/; docs/gf/CODEX-EXT-REVIEW.md (disclosed)).
+Proof each one is really used: Next.js (package.json next 16.5) · React (package.json react 19.3) · TypeScript (package.json typescript 5) · Tailwind CSS (package.json tailwindcss 4.3) · shadcn/ui (package.json shadcn; app/globals.css imports shadcn/tailwind.css) · Zod (package.json zod 4; lib/schema/) · MiniSearch (package.json minisearch; lib/ui/search.ts) · Lucide (package.json lucide-react; components/org/CopyMessage.tsx) · qrcode (package.json qrcode; lib/ui/qr.ts) · DuckDB (pipeline/load/controller.ts) · Parquet (pipeline/orgs/load.mts) · Vitest (package.json vitest 5) · Playwright (package.json @playwright/test) · axe-core (package.json @axe-core/playwright) · Vercel (hosts owed-ashen.vercel.app) · Upstash Redis (package.json @upstash/redis; lib/notus/redis.ts) · Chrome Extensions (extension/ (load unpacked)) · Claude Code (wrote the app code from my plans (disclosed)) · Codex (tests/extension/; docs/gf/CODEX-EXT-REVIEW.md (disclosed)).
 
 ## 6. "Try it out" links
 - Live site: https://owed-ashen.vercel.app

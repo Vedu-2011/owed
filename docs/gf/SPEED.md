@@ -1,5 +1,7 @@
 # Speed and accessibility of the new home (gf1, Dec 23, 2026)
 
+> **Dec 24, 2026:** this page describes the Dec 23 home. The motion, the 3D check and the count-up it mentions were taken out on Dec 24. Nothing on the home page moves now.
+
 Local production build of `origin/gf` at 0022853 (`OWED_DATA=live`, `next start`), Lighthouse 13.9.1 mobile preset (simulated throttling, 4x CPU slowdown) on Playwright's headless Chromium. 3 runs per page, **median** shown. Full-rule axe (`@axe-core/playwright`) at 390 px on all five pages and at 1440 px on `/`.
 
 | Page | Before (perf / a11y, LCP, CLS, TBT) | After (perf / a11y, LCP, CLS, TBT) |

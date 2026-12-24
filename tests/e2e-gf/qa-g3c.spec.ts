@@ -1,35 +1,8 @@
 // Bugs found in the QA-G3c gate (Dec 23, 2026), so they stay fixed.
 import { expect, test } from "@playwright/test";
 
-test("a pinned scene still starts at the right place after search results make the page longer", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/");
-  const how = page.locator("[data-how]");
-  await expect(how).toHaveClass(/is-pinned/, { timeout: 15_000 });
-  await page.getByRole("searchbox").first().fill("somis");
-  await expect(page.getByTestId("action-card")).toBeVisible();
-  // The scene is measured again shortly after the page grows; then scrolling to just before it must not pin it yet.
-  await page.waitForTimeout(1200);
-  const spacerTop = await how.evaluate((el) => (el.closest(".pin-spacer") ?? el).getBoundingClientRect().top + window.scrollY);
-  const topAt = async (y: number) => {
-    await page.evaluate((to) => window.scrollTo({ top: to, behavior: "instant" }), y);
-    await page.waitForTimeout(400);
-    return how.evaluate((el) => el.getBoundingClientRect().top);
-  };
-  expect(Math.abs((await topAt(spacerTop - 300)) - 300)).toBeLessThan(5);
-  expect(Math.abs(await topAt(spacerTop + 200))).toBeLessThan(5);
-});
-
-test("if the browser drops the 3D drawing, the still check comes back", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/");
-  const slot = page.locator(".fx-check");
-  test.skip(!(await page.evaluate(() => Boolean(document.createElement("canvas").getContext("webgl2")))), "no WebGL here");
-  await expect(slot).toHaveAttribute("data-live", "true", { timeout: 20_000 });
-  await slot.locator("canvas").evaluate((c) => (c as HTMLCanvasElement).getContext("webgl2")?.getExtension("WEBGL_lose_context")?.loseContext());
-  await expect(slot).not.toHaveAttribute("data-live", "true");
-  await expect(slot.locator(".fx-check-still")).toBeVisible();
-});
+// Two older tests here covered the pinned scene and the 3D check. Both features were taken out on Dec 24, 2026;
+// tests/ui/home-check.spec.ts now checks that nothing on the home page moves.
 
 test("the phone menu stays closed after the name link and Back", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });

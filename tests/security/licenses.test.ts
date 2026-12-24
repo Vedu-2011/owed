@@ -19,15 +19,10 @@ const NAMED: Array<[RegExp, RegExp]> = [
   [/^@img\/sharp-/, /^(LGPL-3\.0-or-later|Apache-2\.0 AND LGPL-3\.0-or-later( AND MIT)?)$/],
   [/^(@axe-core\/playwright|axe-core|lightningcss(-[a-z0-9-]+)?)$/, /^MPL-2\.0$/],
   [/^caniuse-lite$/, /^CC-BY-4\.0$/],
-  // gsap: GreenSock's Standard "no charge" license (free for every site, commercial too; credited in docs/CREDITS.md)
-  [/^gsap$/, /^Standard 'no charge' license: https:\/\/gsap\.com\/standard-license\.$/],
 ];
-// Packages whose package.json has no license field but ship a LICENSE file (checked by hand, ui2 050, Dec 23 2026):
-// - webgl-constants (pulled in by @react-three/drei → detect-gpu): LICENSE file is MIT
-const LICENSE_FILE_ONLY: Record<string, string> = { "webgl-constants": "MIT" };
 
 export function licenseAllowed(name: string, license: string | undefined): boolean {
-  if (!license) return LICENSE_FILE_ONLY[name] !== undefined;
+  if (!license) return false;
   if (PERMISSIVE.has(license)) return true;
   return NAMED.some(([who, lic]) => who.test(name) && lic.test(license));
 }

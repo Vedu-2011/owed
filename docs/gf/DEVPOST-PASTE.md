@@ -80,7 +80,7 @@ John V. Orth (UNC Law, emeritus; quoted with permission): the state "should hand
 -----
 
 ## Field: Built with (tags, comma separated)
-Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Zod, MiniSearch, GSAP, Lenis, three.js, React Three Fiber, drei, Lucide, qrcode, DuckDB, Parquet, Vitest, Playwright, axe-core, Vercel, Upstash Redis, Chrome Extensions, Claude Code, Codex
+Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Zod, MiniSearch, Lucide, qrcode, DuckDB, Parquet, Vitest, Playwright, axe-core, Vercel, Upstash Redis, Chrome Extensions, Claude Code, Codex
 
 ## Field: Try-it links
 - Live site: https://owed-ashen.vercel.app

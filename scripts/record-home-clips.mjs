@@ -1,3 +1,4 @@
+// NOT USED since Dec 24, 2026: the home page no longer shows clips. Kept (with public/clips/) in case a video or slide needs them.
 // Records the short looping clips of the REAL app that the home page shows (the 3 "how" panels + the reel tiles).
 // Every frame is a 2x screenshot taken at a scripted scroll position, so the clips are sharp and loop cleanly.
 // Needs a running server (`next start`) and ffmpeg. Run: node scripts/record-home-clips.mjs [baseUrl]
