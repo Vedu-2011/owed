@@ -68,7 +68,8 @@ export function LetterScanner({ lang, base, org }: { lang: Lang; base: string; o
         <div className="flex flex-col gap-4" data-testid="letter-result">
           <h3 className="text-xl font-semibold">{w.foundHeading}</h3>
           {letter.length > MAX_LETTER ? <p className="text-quiet">{w.tooLong}</p> : null}
-          {scan.hits.length === 0 ? <p data-testid="letter-nothing">{w.nothing}</p> : (
+          {scan.unread ? <p className="font-semibold" data-testid="letter-unread">{w.unread}</p> : null}
+          {scan.hits.length === 0 ? (scan.unsure.length === 0 ? <p data-testid="letter-nothing">{w.nothing}</p> : null) : (
             <>
               <p className="whitespace-pre-wrap break-words rounded-xl bg-paper p-4 leading-8" data-testid="letter-marked">
                 {segments(letter, scan.hits).map((s, i) =>
@@ -91,6 +92,7 @@ export function LetterScanner({ lang, base, org }: { lang: Lang; base: string; o
           {scan.unsure.length > 0 ? (
             <div className="flex flex-col gap-4 rounded-xl bg-amber-tint p-4 text-amber-ink" data-testid="letter-ask">
               <h4 className="text-lg font-semibold">{w.askHeading}</h4>
+              <p>{w.askWhy}</p>
               {scan.unsure.map((k) => (
                 <fieldset key={k} className="flex flex-col gap-1" data-testid={`letter-ask-${k}`}>
                   <legend>{w.ask[k]}</legend>
@@ -106,6 +108,7 @@ export function LetterScanner({ lang, base, org }: { lang: Lang; base: string; o
               {ready ? null : <p data-testid="letter-ask-wait">{w.askWait}</p>}
             </div>
           ) : null}
+          {ready?.flags.length === 0 ? <p data-testid="letter-not-safe">{w.notSafe}</p> : null}
           {ready ? <a href={scanHref(base, ready, org)} data-testid="letter-use"
             className={`flex min-h-12 items-center justify-center rounded-xl bg-money px-6 py-3 text-center text-lg font-semibold text-white hover:bg-money-dark sm:self-start ${FOCUS}`}>
             {w.useLink}

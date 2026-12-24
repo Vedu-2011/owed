@@ -132,9 +132,9 @@ describe("text I can't read, and words that only hint", () => {
     expect(s.hits.map((h) => h.text)).toContain("bаnk pass\u00adword");
   });
   it("says so when part of the letter is in another alphabet, or past the longest letter I read", () => {
-    for (const t of ["Hello. 请把您的号码发给我们。", "Hello. ".repeat(MAX_LETTER / 7 + 1)]) {
+    for (const [t, unread] of [["Hello. 请把您的号码发给我们。", true], ["Hello. ".repeat(MAX_LETTER / 7 + 1), false]] as const) {
       const s = scanLetter(t);
-      expect([s.unread, [...s.unsure].sort()]).toEqual([true, ["bank", "ssn", "upfront"]]);
+      expect([s.unread, [...s.unsure].sort()]).toEqual([unread, ["bank", "ssn", "upfront"]]);
     }
   });
   it("a short name in another alphabet, accents and emoji are fine", () =>
@@ -147,6 +147,12 @@ describe("text I can't read, and words that only hint", () => {
   it("a look-alike State link is asked about, the real one is not", () => {
     for (const t of ["Go to sco-ca-gov.example/start", "Go to https://claimit.ca.gov.example.com", "Vaya a www.reclame-estado.example"]) expect(scanLetter(t).unsure).toContain("saysState");
     for (const t of ["Go to claimit.ca.gov.", "Go to https://www.sco.ca.gov/upd_msg.html, it is free."]) expect(scanLetter(t).unsure).toEqual([]);
+  });
+  it.each(["en", "es"] as const)("never says a letter is safe (%s)", (lang) => {
+    const w = letterWordsFor(lang);
+    expect(w.notSafe).toMatch(/does not mean the letter is safe|no quiere decir que la carta sea segura/);
+    const said = [w.nothing, w.unread, w.askHeading, w.askWhy, w.useLink, w.useHint, w.foundHeading, ...Object.values(w.ask), ...Object.values(w.why)].join(" ");
+    expect(said).not.toMatch(/\b(?:safe|segur[oa]s?|legit\w*|trustworthy)\b(?! Social| social)/);
   });
   it.each(["en", "es"] as const)("fair letters with nothing to deny get no question (%s)", (lang) => {
     for (const l of letterWordsFor(lang).samples.filter((x) => x.id !== "scam")) {

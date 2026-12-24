@@ -26,7 +26,7 @@ export interface LetterScan {
   flags: readonly FlagKey[];
   /** Signs the letter denies or only hints at. The page must ask about these before it gives a verdict. */
   unsure: readonly FlagKey[];
-  /** Part of the letter could not be read (another alphabet, or past the longest letter I read), so I ask about the worst signs. */
+  /** Part of the letter is in another alphabet, or its words are taken apart, so I ask about the worst signs. */
   unread: boolean;
 }
 
@@ -216,14 +216,13 @@ function numbers(text: string, re: RegExp, read: (m: RegExpMatchArray, before: s
 /** Reads the letter. Pure: same text in, same answer out. */
 export function scanLetter(raw: string): LetterScan {
   const { text, at, foreign } = fold(raw.slice(0, MAX_LETTER));
-  const unreadPart = foreign || raw.length > MAX_LETTER;
   const words = bare(text);
   const hits: Hit[] = [];
   /** Words the page asks about: denials, then hints. Marked only where no warning and no number is marked. */
   const denied: Hit[] = [];
   const hinted: Hit[] = [];
   const flags = new Set<FlagKey>();
-  const unsure = new Set<FlagKey>(unreadPart ? ASK_UNREAD : []);
+  const unsure = new Set<FlagKey>(foreign || raw.length > MAX_LETTER ? ASK_UNREAD : []);
 
   for (const { kind, re } of PHRASES) {
     for (const m of words.matchAll(new RegExp(re.source, re.flags))) {
@@ -315,7 +314,7 @@ export function scanLetter(raw: string): LetterScan {
     flags: [...flags],
     // A sign is never dropped just because another mark covers the same words.
     unsure: [...unsure].filter((f) => !flags.has(f)),
-    unread: unreadPart,
+    unread: foreign,
   };
 }
 

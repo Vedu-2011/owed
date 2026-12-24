@@ -17,9 +17,14 @@ export interface LetterWords {
   samples: readonly SampleLetter[];
   foundHeading: string;
   nothing: string;
+  /** Shown whenever no warning was found: finding nothing is not a promise. */
+  notSafe: string;
+  /** Part of the letter is in another alphabet, or its words are taken apart. */
+  unread: string;
   why: Readonly<Record<HitKind, string>>;
-  /** The letter half denies a sign: heading, one question per sign, and the two answers. */
+  /** The letter denies a sign or only hints at it: heading, why I ask, one question per sign, and the two answers. */
   askHeading: string;
+  askWhy: string;
   askWait: string;
   ask: Readonly<Record<FlagKey, string>>;
   askYes: string;
@@ -57,6 +62,8 @@ const EN: LetterWords = {
   ],
   foundHeading: "What I found in your letter",
   nothing: "I did not find a fee, a dollar amount or any warning words. You can still fill in the checker below by hand.",
+  notSafe: "This does not mean the letter is safe. I only know the words scammers use most. Read it again yourself before you sign or pay.",
+  unread: "I can't read part of this letter. I only read plain English and Spanish. Ask someone you trust about the rest.",
   why: {
     feePct: "The fee they want, as a percent. California lets a finder charge no more than 10%.",
     feeUsd: "The fee they want, in dollars. The checker works out what percent that is.",
@@ -70,16 +77,17 @@ const EN: LetterWords = {
     signFirst: "Wants a signature before telling you what the money is. A finder has to tell you first.",
     saysState: "Sounds like the State. A finder is not the State.",
   },
-  askHeading: "I am not sure about this part, so I am asking you",
+  askHeading: "I can't tell from the words alone, so I am asking you",
+  askWhy: "A scam and an honest letter can use the same words here. A letter that says \"we never ask for that\" can still ask later.",
   askWait: "Answer this first. Then I can show the verdict.",
   ask: {
-    upfront: "Do they want any money from you before you are paid?",
-    bank: "Do they ask for bank or card details anywhere, even in another message or on the phone?",
-    ssn: "Do they ask for a Social Security number or ID anywhere, even in another message or on the phone?",
+    upfront: "Do they want any money from you before the State pays you, even a small cost or a gift card?",
+    bank: "Do they ask for bank details, card details or a password anywhere, even in another message or on the phone?",
+    ssn: "Do they ask for a Social Security number, birth date or ID anywhere, even in another message or on the phone?",
     rush: "Do they push you to hurry?",
-    onlyThem: "Do they say only they can get the money?",
+    onlyThem: "Do they say only they can get the money, or tell you not to ask anyone else?",
     signFirst: "Do they want your signature before telling you what the money is?",
-    saysState: "Do they say or hint that they are the State, or send you to a link that may not be the State's own site?",
+    saysState: "The State's real website ends in ca.gov. Do they say or hint that they are the State or work for it, or send you to a site that only looks like the State's?",
   },
   askYes: "Yes, or I'm not sure",
   askNo: "No",
@@ -117,6 +125,8 @@ const ES: LetterWords = {
   ],
   foundHeading: "Lo que encontré en su carta",
   nothing: "No encontré una comisión, un monto en dólares ni palabras de alerta. Aun así puede llenar el verificador de abajo a mano.",
+  notSafe: "Esto no quiere decir que la carta sea segura. Solo conozco las palabras que más usan los estafadores. Léala otra vez antes de firmar o pagar.",
+  unread: "No puedo leer una parte de esta carta. Solo leo inglés y español comunes. Pregunte a alguien de confianza sobre lo demás.",
   why: {
     feePct: "La comisión que piden, en porcentaje. En California un gestor no puede cobrar más del 10%.",
     feeUsd: "La comisión que piden, en dólares. El verificador calcula qué porcentaje es.",
@@ -125,23 +135,24 @@ const ES: LetterWords = {
     upfront: "Pide dinero antes de pagarle. California dice que un trato así no es válido, y la FTC lo llama señal de estafa.",
     bank: "Pide datos del banco o de la tarjeta. Nunca los dé.",
     ssn: "Pide un Seguro Social o una identificación. La FTC dice que pedir datos personales es señal de estafa.",
-    rush: "Lo apura. No hay límite de tiempo para reclamar al Estado.",
+    rush: "Le mete prisa. No hay límite de tiempo para reclamar al Estado.",
     onlyThem: "Dice que solo ellos pueden conseguir el dinero. Usted puede reclamarlo gratis.",
     signFirst: "Quiere su firma antes de decirle qué dinero es. El gestor tiene que decírselo primero.",
     saysState: "Suena como si fuera el Estado. Un gestor no es el Estado.",
   },
-  askHeading: "No estoy seguro de esta parte, así que le pregunto",
+  askHeading: "No puedo saberlo solo por las palabras, así que le pregunto",
+  askWhy: "Una estafa y una carta honesta pueden usar las mismas palabras aquí. Una carta que dice «nunca pedimos eso» puede pedirlo después.",
   askWait: "Conteste esto primero. Luego puedo mostrar el resultado.",
   ask: {
-    upfront: "¿Le piden dinero antes de que usted reciba el suyo?",
-    bank: "¿Le piden datos del banco o de la tarjeta en algún momento, aunque sea en otro mensaje o por teléfono?",
-    ssn: "¿Le piden un Seguro Social o una identificación en algún momento, aunque sea en otro mensaje o por teléfono?",
-    rush: "¿Lo apuran?",
-    onlyThem: "¿Dicen que solo ellos pueden conseguir el dinero?",
+    upfront: "¿Le piden dinero antes de que el Estado le pague, aunque sea un costo pequeño o una tarjeta de regalo?",
+    bank: "¿Le piden datos del banco, datos de la tarjeta o una contraseña en algún momento, aunque sea en otro mensaje o por teléfono?",
+    ssn: "¿Le piden un número de Seguro Social, una fecha de nacimiento o una identificación en algún momento, aunque sea en otro mensaje o por teléfono?",
+    rush: "¿Le piden que se apure?",
+    onlyThem: "¿Dicen que solo ellos pueden conseguir el dinero, o le piden que no pregunte a nadie más?",
     signFirst: "¿Quieren su firma antes de decirle qué dinero es?",
-    saysState: "¿Dicen o dan a entender que son el Estado, o lo mandan a un enlace que quizás no es el sitio del Estado?",
+    saysState: "El sitio real del Estado termina en ca.gov. ¿Dicen o dan a entender que son el Estado o que trabajan para él, o le mandan a un sitio que solo se parece al del Estado?",
   },
-  askYes: "Sí, o no estoy seguro",
+  askYes: "Sí, o no sé",
   askNo: "No",
   announce: (found, questions) =>
     `Leí la carta. ${found === 1 ? "Marqué 1 parte." : `Marqué ${found} partes.`}` +
