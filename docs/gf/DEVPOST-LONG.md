@@ -14,11 +14,11 @@ $3.98M is with the State, and 487 nonprofits may not know it
 
 **Why this is fintech:** A finder's fee agreement is a financial contract. Owed checks it against California's 10% cap, flags up-front fees, and helps groups claim free.
 
-**Owed won Best Education & Social Impact at [BUILD 4 ALL](https://devpost.com/software/owed-j7934s).**
-
 The treasurer of Somis Christian Community Church in Simi Valley can open Owed, search its name and see the $1,314.20 the State holds, with proof. Owed does this for **487 nonprofits: $3,977,248.02**. One group holds $1,551,911 (39%), and the other 486 share $2,425,337.
 
-**Why I built it:** I read that California is holding [more than $15 billion](https://patch.com/california/across-ca/ca-has-15-billion-unclaimed-property-could-some-it-be-yours) in unclaimed property, some for food banks and children's hospitals, and I wondered if one person with a laptop could check it for every nonprofit. So I built Owed, which finds nonprofits' money, shows proof, and checks whether a finder's offer is fair.
+**Owed won Best Education & Social Impact at [BUILD 4 ALL](https://devpost.com/software/owed-j7934s).**
+
+**Why I built it:** I read that California is holding [more than $15 billion](https://patch.com/california/across-ca/ca-has-15-billion-unclaimed-property-could-some-it-be-yours) in unclaimed property, some for food banks and children's hospitals, and wondered if one person with a laptop could check it for every nonprofit. So I built Owed to find the money, show proof, and check finders' offers.
 
 ![Owed home](docs/gf/writeup/01-home.png)
 
@@ -32,12 +32,12 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 | What | Result |
 |---|---|
 | Confirmed money the State holds | **$3,977,248.02** for **487** groups (State file Dec 16, 2026). $753,010.61 has a claim started |
-| Accuracy | **100 of 100 right, 0 wrong** (two AI reviewers, not a person) from names, city and ZIP; 95% range 96.3% to 100%. After a bug fix, three checks found 0 wrong in 287 decided pairs (98.7% to 100%), 3 unsure. Newest check, 300 pairs (152 rechecked): 298 right, 1 wrong, 1 unsure |
+| Accuracy | **100 of 100 right, 0 wrong** (two AI reviewers, not a person) from names, city and ZIP; 95% range 96.3% to 100%. After a bug fix, three checks found 0 wrong in 287 decided pairs (98.7% to 100%), 3 unsure. A newer 300-pair check (152 rechecked): 298 right, 1 wrong, 1 unsure |
 | Plain name search | Exact legal names find 375 of Owed's 487 groups (84.0% of the dollars); Owed adds 112. Name search returns 2,330 more properties, but 284 hit a wrong group or shared name (most others unchecked, not proven wrong) |
-| Floor | A floor: Confirmed holds only about 17% of the real matches I can find in my first check (303 pairs, 3.5% to 23.5%); a bigger second check (1,873 pairs) found about 20% (13% to 25%). AI reviewers, 95% ranges |
+| Floor | Confirmed holds only about 17% of the real matches I can find in my first check (303 pairs, 3.5% to 23.5%); a bigger second check (1,873 pairs) found about 20% (13% to 25%). AI reviewers, 95% ranges |
 | Second state, Oklahoma | $387,614.27 for 165 groups; one hospital holds 70% of it; 99 of 100 pairs right, 0 wrong, 1 unsure (95% range 94.6% to 99.8%). "Reported", not "unclaimed" (its file has no claim status) |
 
-**AI:** Claude Code wrote this event's app code, Codex some tests; no AI runs the matching or money math. **Before this competition:** I built Owed Dec 5–12, 2026 for BUILD 4 ALL: State-to-IRS matching with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** an offer checker, a letter scanner and reply writer, a claim packet, a money check-up, a Chrome extension, a money-loss page, fresh data, new accuracy checks, a research page, Oklahoma, more Spanish pages.
+**AI:** Claude Code wrote this event's app code, Codex some tests; no AI runs the matching or money math. **Before this competition:** I built Owed Dec 5–12, 2026 for BUILD 4 ALL: State-to-IRS matching with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** offer checker, letter scanner and reply writer, claim packet, money check-up, Chrome extension, money-loss page, fresh data, new accuracy checks, research page, Oklahoma, more Spanish pages.
 
 **Judge's map:** **Creativity:** https://owed-ashen.vercel.app/check, https://owed-ashen.vercel.app/research. **Execution:** https://owed-ashen.vercel.app/method. **Practical Impact:** https://owed-ashen.vercel.app/check/packet?org=770039617. **Presentation:** the video.
 
