@@ -75,11 +75,12 @@ describe("write-up pictures", () => {
 
   it("every dollar figure and percent in a caption comes from the data values", () => {
     const known = new Set([...Object.values(v), keep].flatMap((s) => s.match(/[\d,]+(\.\d+)?%?/g) ?? []));
+    const wholes = new Set([...known].map((k) => k.replace(/\.\d+$/, "")));
     const fixed = new Set([`${feePct}%`, "10%", "95%", "100%"]); // the sample fee, the legal cap, the confidence level, a ceiling
     for (const p of list) {
       for (const m of p.caption.match(/\$[\d,]+(\.\d\d)?|\d+(\.\d+)?%/g) ?? []) {
         const n = m.replace(/^\$/, "");
-        const ok = known.has(n) || fixed.has(n) || [...known].some((k) => k.startsWith(`${n}.`));
+        const ok = known.has(n) || fixed.has(n) || wholes.has(n); // the app shows big sums in whole dollars
         expect(ok, `${p.file}: ${m}`).toBe(true);
       }
     }

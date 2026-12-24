@@ -22,7 +22,7 @@ Owed
 - **Fresh data:** IRS list posted {{irsPosted}}; State rows new since {{newSince.prev}} hold {{newSince.cash}} for {{newSince.groups}} groups.
 
 ![research](docs/gf/writeup/05-proof.png)
-*Free paper, CSVs and codebook.*
+*Free paper, CSVs, codebook.*
 
 ## Practical Impact & Relevance
 **Half the groups are owed {{halfBelow}} or less.** The State [mails a notice](https://www.sco.ca.gov/files-upd/guide_upd_updlaw.pdf) to the last known address, easy to miss. {{nff.share}} of nonprofits surveyed had three months of cash or less ([Nonprofit Finance Fund, 2025](https://nff.org/wp-content/uploads/NFF-2025-Survey-Executive-Summary-1.pdf)).

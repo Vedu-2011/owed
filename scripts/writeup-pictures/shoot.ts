@@ -110,7 +110,7 @@ export function pictures(): Picture[] {
       caption: `Where the money gets lost: one ${v["topProperty.dollars"]} payment is ${v["topType.share"]} of it, so each bar shows payments and groups too.`,
       url: "/insights",
       cut: { from: "From the money California is holding", to: "Checking Accounts", fromTag: "p,div,span,a", toTag: "span,p,div", toBefore: true, pad: 28, padBottom: -6 },
-      mustShow: [wholeDollars(v["topProperty.dollars"]), "1 payment · 1 group", "Accounts Payable"],
+      mustShow: [wholeDollars(v["topProperty.dollars"]), `${Math.round(parseFloat(v["topType.share"]))}% of the total`, "1 payment · 1 group", "Accounts Payable"],
     },
     {
       file: "05-proof.png",

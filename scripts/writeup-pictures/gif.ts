@@ -23,7 +23,7 @@ const MAX_BYTES = 3 * 1024 * 1024;
 /** Clock time the intro may take before the script gives up. */
 const INTRO_LIMIT_MS = 8000;
 /** Clock time after the intro for the 3D check to load and settle. */
-const HOME_SETTLE_MS = 2500;
+const HOME_SETTLE_MS = 4500;
 
 /** "3,977,248.02" -> "$3,977,248" (how the home count-up shows the total). */
 const wholeDollars = (amount: string) => `$${Math.round(Number(amount.replace(/,/g, ""))).toLocaleString("en-US")}`;
@@ -54,7 +54,11 @@ async function finishIntro(page: Page, total: string) {
   for (let t = 0; t < INTRO_LIMIT_MS; t += STEP_MS) {
     const done = await page.evaluate((want) => document.documentElement.dataset.introDone === "1" && document.querySelector("[data-count]")?.textContent === want, total);
     if (done) {
-      await page.clock.runFor(HOME_SETTLE_MS);
+      // The 3D check's code loads over the real network, so give it real time too, a clock step at a time.
+      for (let s = 0; s < HOME_SETTLE_MS; s += STEP_MS) {
+        await page.clock.runFor(STEP_MS);
+        await page.waitForTimeout(STEP_MS);
+      }
       return;
     }
     await page.clock.runFor(STEP_MS);
@@ -95,6 +99,7 @@ async function record(base: string, dir: string) {
       await page.keyboard.type(ch);
       await rec.hold(200);
     }
+    const before = await page.evaluate(() => scrollY);
     await page.keyboard.press("Enter");
     // The card's data comes from /api/action over the real network; wait for it, then go on with the clock.
     const card = page.locator("[data-testid=action-card]");
@@ -104,6 +109,8 @@ async function record(base: string, dir: string) {
     }
     await card.waitFor({ state: "visible", timeout: 10_000 });
     await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur()); // no focus ring
+    // The page may jump to the card on its own; start from where it was so the move below reads as one smooth scroll.
+    await page.evaluate((y) => window.scrollTo(0, y), before);
     await rec.hold(200);
     const target = await page.evaluate((room) => {
       const label = [...document.querySelectorAll<HTMLElement>("label,p,span")].find((e) => e.textContent?.startsWith("Type your nonprofit's name"));

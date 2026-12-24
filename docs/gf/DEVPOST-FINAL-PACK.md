@@ -21,7 +21,7 @@ $3.98M held for 487 nonprofits: find yours, claim it free
 ## 3. Thumbnail (project image)
 Upload docs/gf/thumbnail.jpg (1500×1000; same picture as gallery card 1's number, top-left corner kept empty for Devpost's ribbon).
 
-## 4. About the project (6817 characters; paste everything between the two lines)
+## 4. About the project (6851 characters; paste everything between the two lines)
 Pictures and doc links are full GitHub links on the `gf` branch so they show on Devpost. Check the Devpost preview: every picture should appear.
 -----
 **Aiming for: Best Practical Impact.**
@@ -57,7 +57,7 @@ Owed found money like this for **487 nonprofits: $3,977,248.02**. One group hold
 
 **AI:** Claude Code wrote this event's app code, Codex some tests; no AI runs the matching or money math. **Before this competition:** I built Owed Dec 5–12, 2026 for BUILD 4 ALL: State-to-IRS matching with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** offer checker, letter scanner and reply writer, claim packet, money check-up, Chrome extension, money-loss page, fresh data, new accuracy checks, research page, Oklahoma, more Spanish pages.
 
-**Judge's map:** **Creativity:** https://owed-ashen.vercel.app/research. **Execution:** https://owed-ashen.vercel.app/method. **Practical Impact:** https://owed-ashen.vercel.app/check/packet?org=770039617. **Presentation:** https://youtu.be/pB50a5Devnc
+**Judge's map:** **Creativity:** https://owed-ashen.vercel.app/check, https://owed-ashen.vercel.app/research. **Execution:** https://owed-ashen.vercel.app/method. **Practical Impact:** https://owed-ashen.vercel.app/check/packet?org=770039617. **Presentation:** https://youtu.be/pB50a5Devnc
 
 
 ## Creativity & Innovation
@@ -74,7 +74,7 @@ Owed found money like this for **487 nonprofits: $3,977,248.02**. One group hold
 - **Fresh data:** IRS list posted Dec 8, 2026; State rows new since Dec 2 hold $168,848.71 for 33 groups.
 
 ![research](https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/05-proof.png)
-*Free paper, CSVs and codebook.*
+*Free paper, CSVs, codebook.*
 
 ## Practical Impact & Relevance
 **Half the groups are owed $1,450 or less.** The State [mails a notice](https://www.sco.ca.gov/files-upd/guide_upd_updlaw.pdf) to the last known address, easy to miss. 52% of nonprofits surveyed had three months of cash or less ([Nonprofit Finance Fund, 2025](https://nff.org/wp-content/uploads/NFF-2025-Survey-Executive-Summary-1.pdf)).
@@ -169,6 +169,7 @@ Claude Code (Anthropic) wrote the app code for this event from my plans. Codex (
 | 200 | https://owed-ashen.vercel.app/check/packet?org=770039617 |
 | 200 | https://owed-ashen.vercel.app/insights |
 | 200 | https://owed-ashen.vercel.app/extension |
+| 200 | https://owed-ashen.vercel.app/check |
 | 200 | https://owed-ashen.vercel.app/research |
 | 200 | https://owed-ashen.vercel.app/method |
 | 200 | https://youtu.be/pB50a5Devnc |
