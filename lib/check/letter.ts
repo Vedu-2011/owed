@@ -3,7 +3,7 @@
 import { readPhrase } from "./letter-denial";
 import { bare, fold } from "./letter-fold";
 import { HINT_RULES } from "./letter-hints";
-import { parseMoney, parseNumber, type FeeUnit, type FlagKey } from "./rules";
+import { checkOffer, FLAG_KEYS, parseMoney, parseNumber, type FeeUnit, type FlagKey } from "./rules";
 
 export type HitKind = "feePct" | "feeUsd" | "amount" | "cantRead" | FlagKey;
 
@@ -28,7 +28,14 @@ export interface LetterScan {
   unsure: readonly FlagKey[];
   /** Part of the letter is in another alphabet, or its words are taken apart, so I ask about the worst signs. */
   unread: boolean;
+  /** Nothing found so far makes this a "stop", so the page also asks the general question: my word list can't know every scam. */
+  other: boolean;
 }
+
+/** One question per sign, plus the general one. */
+export type AskKey = FlagKey | "other";
+/** true = yes or not sure, false = no. */
+export type Answers = Readonly<Partial<Record<AskKey, boolean>>>;
 
 /** Longest letter we read. Past this the rest is ignored (keeps the page fast). */
 export const MAX_LETTER = 20_000;
@@ -305,23 +312,43 @@ export function scanLetter(raw: string): LetterScan {
   }
   kept.sort(first);
 
+  const amount = amountHit ? asDollars(amountHit.value) : "";
+  const said = Object.fromEntries([...flags].map((f) => [f, true]));
+
   return {
     // Back to the letter as it was pasted, look-alike letters and all.
     hits: kept.map(({ kind, start, end }) => ({ kind, start: at[start], end: at[end], text: raw.slice(at[start], at[end]) })),
-    amount: amountHit ? asDollars(amountHit.value) : "",
+    amount,
     fee,
     unit,
     flags: [...flags],
     // A sign is never dropped just because another mark covers the same words.
     unsure: [...unsure].filter((f) => !flags.has(f)),
     unread: foreign,
+    other: checkOffer({ amount, fee, feeUnit: unit, flags: said }).verdict !== "stop",
   };
 }
 
+/** Signs still to ask about one by one, once the reader says yes (or not sure) to the general question. */
+const followUps = (scan: LetterScan): readonly FlagKey[] =>
+  FLAG_KEYS.filter((k) => !scan.flags.includes(k) && !scan.unsure.includes(k));
+
+/** The reader said yes to a sign that makes the verdict "stop" on its own, so nothing more has to be asked. */
+const stopped = (keys: readonly FlagKey[], answers: Answers): boolean => keys.some((k) => answers[k] === true && STOPS.includes(k));
+
+/** The questions to show now, in order: signs the letter hints at, then the general one, then (after a yes to it) the rest. */
+export function questionsFor(scan: LetterScan, answers: Answers): readonly AskKey[] {
+  if (!scan.other || stopped(scan.unsure, answers)) return scan.unsure;
+  return [...scan.unsure, "other", ...(answers.other === true ? followUps(scan) : [])];
+}
+
 /** The scan with the reader's answers put in (true = yes, they asked). Null while a question is still open. */
-export function answerScan(scan: LetterScan, answers: Readonly<Partial<Record<FlagKey, boolean>>>): LetterScan | null {
+export function answerScan(scan: LetterScan, answers: Answers): LetterScan | null {
   if (scan.unsure.some((k) => answers[k] === undefined)) return null;
-  return { ...scan, flags: [...scan.flags, ...scan.unsure.filter((k) => answers[k] === true)], unsure: [] };
+  const asked = questionsFor(scan, answers);
+  const signs = asked.filter((k): k is FlagKey => k !== "other");
+  if (asked.some((k) => answers[k] === undefined) && !stopped(signs, answers)) return null;
+  return { ...scan, flags: [...scan.flags, ...signs.filter((k) => answers[k] === true)], unsure: [], other: false };
 }
 
 /** Link to the checker filled in from a scan. Only the numbers and ticked boxes travel in the link, never the letter. */

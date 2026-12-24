@@ -47,6 +47,8 @@ for (const [lang, path, privacy] of [["en", "/check", "Nothing you paste is save
       await expect(page.locator("[data-testid=finding][data-id=fee_over_cap]")).toBeVisible();
       await page.goto(path);
       await page.getByTestId("letter-sample-fair").click();
+      await expect(page.getByTestId("letter-use")).toHaveCount(0);
+      await page.getByTestId("letter-ask-other").getByRole("radio").last().check();
       await page.getByTestId("letter-use").click();
       await expect(page.getByTestId("verdict")).not.toHaveAttribute("data-verdict", "stop");
     });
@@ -57,15 +59,34 @@ for (const [lang, path, privacy] of [["en", "/check", "Nothing you paste is save
       await page.getByTestId("letter-input").fill(honest);
       await page.getByTestId("letter-scan").click();
       await page.getByTestId("letter-ask-bank").getByRole("radio").last().check();
+      await expect(page.getByTestId("letter-use")).toHaveCount(0);
+      await page.getByTestId("letter-ask-other").getByRole("radio").last().check();
       await expect(page.getByTestId("letter-use")).toHaveAttribute("href", /^(?!.*bank=1)/);
       await page.getByTestId("letter-input").fill(tricky);
       await page.getByTestId("letter-scan").click();
       await expect(page.getByTestId("letter-status")).toContainText("1");
       await expect(page.getByTestId("letter-ask-wait")).toBeVisible();
       await expect(page.getByTestId("letter-use")).toHaveCount(0);
+      await expect(page.getByTestId("letter-ask-other")).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
       await noSeriousAxe(page);
       await page.getByTestId("letter-ask-bank").getByRole("radio").first().check();
+      await page.getByTestId("letter-use").click();
+      await expect(page.getByTestId("verdict")).toHaveAttribute("data-verdict", "stop");
+    });
+
+    test("a letter with none of my words: one question, and a yes opens the rest", async ({ page }) => {
+      await page.goto(path);
+      await page.getByTestId("letter-input").fill("Bring the blue thing to the man by the fountain.");
+      await page.getByTestId("letter-scan").click();
+      await expect(page.getByTestId("letter-nothing")).toBeVisible();
+      await expect(page.getByTestId("letter-use")).toHaveCount(0);
+      await expect(page.getByTestId("letter-ask").locator("fieldset")).toHaveCount(1);
+      await page.getByTestId("letter-ask-other").getByRole("radio").first().check();
+      await expect(page.getByTestId("letter-ask").locator("fieldset")).toHaveCount(8);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+      await noSeriousAxe(page);
+      await page.getByTestId("letter-ask-upfront").getByRole("radio").first().check();
       await page.getByTestId("letter-use").click();
       await expect(page.getByTestId("verdict")).toHaveAttribute("data-verdict", "stop");
     });

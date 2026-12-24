@@ -1,6 +1,5 @@
 // Words for the letter scanner on /check, English and Spanish, plus three made-up sample letters.
-import type { HitKind } from "./letter";
-import type { FlagKey } from "./rules";
+import type { AskKey, HitKind } from "./letter";
 import type { Lang } from "./words";
 
 export interface SampleLetter { id: "fair" | "overCap" | "scam"; label: string; text: string }
@@ -26,7 +25,7 @@ export interface LetterWords {
   askHeading: string;
   askWhy: string;
   askWait: string;
-  ask: Readonly<Record<FlagKey, string>>;
+  ask: Readonly<Record<AskKey, string>>;
   askYes: string;
   askNo: string;
   /** Read out loud by screen readers after "Read this letter". */
@@ -78,7 +77,7 @@ const EN: LetterWords = {
     saysState: "Sounds like the State. A finder is not the State.",
   },
   askHeading: "I can't tell from the words alone, so I am asking you",
-  askWhy: "A scam and an honest letter can use the same words here. A letter that says \"we never ask for that\" can still ask later.",
+  askWhy: "I only know common scam words, and a scam can use other ones. Even a letter that says \"we never ask for that\" can ask later.",
   askWait: "Answer this first. Then I can show the verdict.",
   ask: {
     upfront: "Do they want any money from you before the State pays you, even a small cost or a gift card?",
@@ -88,6 +87,7 @@ const EN: LetterWords = {
     onlyThem: "Do they say only they can get the money, or tell you not to ask anyone else?",
     signFirst: "Do they want your signature before telling you what the money is?",
     saysState: "The State's real website ends in ca.gov. Do they say or hint that they are the State or work for it, or send you to a site that only looks like the State's?",
+    other: "Read it once more. Do they want money before the State pays you, a gift card, a code or password, bank or card details, an ID, or your signature before they say what the money is? Or do they say they are the State, or the only way to get the money?",
   },
   askYes: "Yes, or I'm not sure",
   askNo: "No",
@@ -141,7 +141,7 @@ const ES: LetterWords = {
     saysState: "Suena como si fuera el Estado. Un gestor no es el Estado.",
   },
   askHeading: "No puedo saberlo solo por las palabras, así que le pregunto",
-  askWhy: "Una estafa y una carta honesta pueden usar las mismas palabras aquí. Una carta que dice «nunca pedimos eso» puede pedirlo después.",
+  askWhy: "Solo conozco las palabras de estafa más comunes, y una estafa puede usar otras. Hasta una carta que dice «nunca pedimos eso» puede pedirlo después.",
   askWait: "Conteste esto primero. Luego puedo mostrar el resultado.",
   ask: {
     upfront: "¿Le piden dinero antes de que el Estado le pague, aunque sea un costo pequeño o una tarjeta de regalo?",
@@ -151,6 +151,7 @@ const ES: LetterWords = {
     onlyThem: "¿Dicen que solo ellos pueden conseguir el dinero, o le piden que no pregunte a nadie más?",
     signFirst: "¿Quieren su firma antes de decirle qué dinero es?",
     saysState: "El sitio real del Estado termina en ca.gov. ¿Dicen o dan a entender que son el Estado o que trabajan para él, o le mandan a un sitio que solo se parece al del Estado?",
+    other: "Léala otra vez. ¿Le piden dinero antes de que el Estado le pague, una tarjeta de regalo, un código o una contraseña, datos del banco o de la tarjeta, una identificación, o su firma antes de decirle qué dinero es? ¿O dicen que son el Estado, o que solo con ellos se consigue el dinero?",
   },
   askYes: "Sí, o no sé",
   askNo: "No",

@@ -1,9 +1,8 @@
 "use client";
 // "Paste the letter or email you got": reads it with plain rules, in this browser only. No fetch, no storage, no AI.
 import { useId, useMemo, useState } from "react";
-import { answerScan, MAX_LETTER, scanHref, scanLetter, segments, type HitKind } from "@/lib/check/letter";
+import { answerScan, MAX_LETTER, questionsFor, scanHref, scanLetter, segments, type Answers, type HitKind } from "@/lib/check/letter";
 import { letterWordsFor } from "@/lib/check/letter-words";
-import type { FlagKey } from "@/lib/check/rules";
 import type { Lang } from "@/lib/check/words";
 
 const FOCUS = "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus";
@@ -24,9 +23,10 @@ export function LetterScanner({ lang, base, org }: { lang: Lang; base: string; o
   const id = useId();
   const [draft, setDraft] = useState("");
   const [letter, setLetter] = useState<string | null>(null);
-  const [answers, setAnswers] = useState<Readonly<Partial<Record<FlagKey, boolean>>>>({});
+  const [answers, setAnswers] = useState<Answers>({});
   const scan = useMemo(() => (letter === null ? null : scanLetter(letter)), [letter]);
   const ready = scan ? answerScan(scan, answers) : null;
+  const questions = scan ? questionsFor(scan, answers) : [];
   /** I am not sure about this sign yet, so it gets a question below, not a warning. */
   const asked = (kind: HitKind) => scan !== null && scan.unsure.some((k) => k === kind);
   const read = (text: string | null) => { setLetter(text); setAnswers({}); };
@@ -63,7 +63,7 @@ export function LetterScanner({ lang, base, org }: { lang: Lang; base: string; o
       </form>
 
       {/* Always on the page, so screen readers hear the short result and not the whole letter. */}
-      <p role="status" className="sr-only" data-testid="letter-status">{scan ? w.announce(scan.hits.length, scan.unsure.length) : ""}</p>
+      <p role="status" className="sr-only" data-testid="letter-status">{scan ? w.announce(scan.hits.length, questions.length) : ""}</p>
       {scan && letter !== null ? (
         <div className="flex flex-col gap-4" data-testid="letter-result">
           <h3 className="text-xl font-semibold">{w.foundHeading}</h3>
@@ -89,11 +89,11 @@ export function LetterScanner({ lang, base, org }: { lang: Lang; base: string; o
               </p>
             </>
           )}
-          {scan.unsure.length > 0 ? (
+          {questions.length > 0 ? (
             <div className="flex flex-col gap-4 rounded-xl bg-amber-tint p-4 text-amber-ink" data-testid="letter-ask">
               <h4 className="text-lg font-semibold">{w.askHeading}</h4>
               <p>{w.askWhy}</p>
-              {scan.unsure.map((k) => (
+              {questions.map((k) => (
                 <fieldset key={k} className="flex flex-col gap-1" data-testid={`letter-ask-${k}`}>
                   <legend>{w.ask[k]}</legend>
                   {([[true, w.askYes], [false, w.askNo]] as const).map(([value, label]) => (

@@ -17,7 +17,8 @@ describe("an honest letter is not a stop", () => {
     expect([s.flags, s.fee, s.amount]).toEqual([[], "8", "2000.00"]);
     expect([...s.unsure].sort()).toEqual(["bank", "saysState", "ssn"]);
     expect(answerScan(s, {})).toBeNull();
-    expect(answerScan(s, { bank: false, ssn: false, saysState: false })?.flags).toEqual([]);
+    expect(answerScan(s, { bank: false, ssn: false, saysState: false })).toBeNull(); // the general question is still open
+    expect(answerScan(s, { bank: false, ssn: false, saysState: false, other: false })?.flags).toEqual([]);
     expect(verdict(t)).toBe("ok");
   });
   it.each([
@@ -213,7 +214,8 @@ describe("a half denial is asked about, never called safe", () => {
     expect(s.unsure).toEqual(["bank"]);
     expect(answerScan(s, {})).toBeNull();
     expect(answerScan(s, { bank: true })?.flags).toEqual(["bank"]);
-    expect(answerScan(s, { bank: false })?.flags).toEqual([]);
+    expect(answerScan(s, { bank: false })).toBeNull();
+    expect(answerScan(s, { bank: false, other: false })?.flags).toEqual([]);
   });
   it("a clear ask wins over a denial of the same thing", () => {
     const s = scanLetter("We never ask for your bank password. Send your bank account number to our office.");

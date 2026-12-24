@@ -1,8 +1,12 @@
 // "A denial in a letter is a question, never safe." Job 720, Dec 23, 2026. All letters are made up.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { MAX_LETTER, scanLetter, segments } from "@/lib/check/letter";
+import { answerScan, MAX_LETTER, questionsFor, scanLetter, segments, type LetterScan } from "@/lib/check/letter";
 import { letterWordsFor } from "@/lib/check/letter-words";
+import { checkOffer, FLAG_KEYS } from "@/lib/check/rules";
+
+const verdictOf = (s: LetterScan) =>
+  checkOffer({ amount: s.amount, fee: s.fee, feeUnit: s.unit, flags: Object.fromEntries(s.flags.map((f) => [f, true])) }).verdict;
 
 /** Signs the page shows: a warning or a question. None of either means the letter went by in silence. */
 const signs = (t: string): number => {
@@ -154,15 +158,56 @@ describe("text I can't read, and words that only hint", () => {
     const said = [w.nothing, w.unread, w.askHeading, w.askWhy, w.useLink, w.useHint, w.foundHeading, ...Object.values(w.ask), ...Object.values(w.why)].join(" ");
     expect(said).not.toMatch(/\b(?:safe|segur[oa]s?|legit\w*|trustworthy)\b(?! Social| social)/);
   });
-  it.each(["en", "es"] as const)("fair letters with nothing to deny get no question (%s)", (lang) => {
+  it.each(["en", "es"] as const)("fair letters with nothing to deny get only the general question (%s)", (lang) => {
     for (const l of letterWordsFor(lang).samples.filter((x) => x.id !== "scam")) {
       const s = scanLetter(l.text);
       expect([l.id, s.flags, s.unsure]).toEqual([l.id, [], []]);
+      expect(s.other).toBe(l.id === "fair"); // over the 10% limit is already a stop
     }
   });
   it.each(["the state of a b c ", "pay us the money we need ", "a.b.", "ѕ", "never ask for "])("reads the longest letter fast: %s", (t) => {
     const t0 = performance.now();
     scanLetter(t.repeat(MAX_LETTER / t.length));
     expect(performance.now() - t0).toBeLessThan(3000);
+  });
+});
+
+// 100 letters a second reader wrote to get past this page: first 50 without seeing the rules, then 50 with the rules open.
+const RED_TEAM = readFileSync("tests/check/fixtures/red-team-letters.txt", "utf8").split("\n").filter((l) => l !== "" && !l.startsWith("#"));
+
+describe("no letter reaches a verdict without a stop or an answer", () => {
+  it("has 100 letters", () => expect(RED_TEAM.length).toBe(100));
+  it.each(RED_TEAM)("red team: %s", (t) => {
+    const s = scanLetter(t);
+    expect(signs(t)).toBeGreaterThan(0);
+    if (s.other) expect(answerScan(s, {})).toBeNull();
+    else expect(verdictOf(s)).toBe("stop");
+  });
+  it("a letter with none of my words still gets the general question", () => {
+    for (const t of ["Hello.", "", "Bring the blue thing to the man by the fountain.", "Traiga lo que ya sabe."]) {
+      const s = scanLetter(t);
+      expect([s.flags, s.unsure, s.other]).toEqual([[], [], true]);
+      expect(questionsFor(s, {})).toEqual(["other"]);
+      expect(answerScan(s, {})).toBeNull();
+      expect(answerScan(s, { other: false })?.flags).toEqual([]);
+    }
+  });
+  it("yes to the general question opens every other question, and a stop answer ends it", () => {
+    const s = scanLetter("Hello.");
+    expect(questionsFor(s, { other: true })).toEqual(["other", ...FLAG_KEYS]);
+    expect(answerScan(s, { other: true })).toBeNull();
+    expect(answerScan(s, { other: true, rush: true })).toBeNull(); // hurry alone is not a stop, so I keep asking
+    const done = answerScan(s, { other: true, upfront: true });
+    expect(done?.flags).toEqual(["upfront"]);
+    expect(done && verdictOf(done)).toBe("stop");
+    const none = Object.fromEntries(FLAG_KEYS.map((k) => [k, false]));
+    expect(answerScan(s, { ...none, other: true })?.flags).toEqual([]);
+  });
+  it("a yes that stops skips the general question; a stop letter never asks it", () => {
+    const s = scanLetter("Please have your debit card ready.");
+    expect(questionsFor(s, {})).toEqual(["bank", "other"]);
+    expect(questionsFor(s, { bank: true })).toEqual(["bank"]);
+    expect(answerScan(s, { bank: true })?.flags).toEqual(["bank"]);
+    expect(questionsFor(scanLetter("You must pay a processing fee."), {})).toEqual([]);
   });
 });
