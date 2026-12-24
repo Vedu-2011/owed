@@ -9,11 +9,11 @@ Owed
 ## Field: Tagline (60 characters or less)
 $3.98M held for 487 nonprofits: find yours, claim it free
 
-## Field: About the project (paste everything between the two lines; 6503 characters)
+## Field: About the project (paste everything between the two lines; 6506 characters)
 -----
 **Aiming for: Best Practical Impact.**
 
-**The treasurer of Somis Christian Community Church in Simi Valley can type the church's name into Owed, see the $1,314.20 the State holds, with proof, and print a claim packet.**
+**The treasurer of Somis Christian Community Church in Simi Valley can open Owed, type the church's name, see the $1,314.20 the State holds, with proof, and print a claim packet.**
 
 **Why this is fintech:** A finder's offer to recover this money for a cut is a financial contract, so Owed checks it against California's 10% cap and flags up-front fees.
 
@@ -21,7 +21,7 @@ Owed found money like this for **487 nonprofits: $3,977,248.02**. One group hold
 
 **Owed won Best Education & Social Impact at [BUILD 4 ALL](https://devpost.com/software/owed-j7934s).**
 
-**Why I built it:** California is holding [more than $15 billion](https://patch.com/california/across-ca/ca-has-15-billion-unclaimed-property-could-some-it-be-yours) in unclaimed property, some for food banks and children's hospitals, so I wanted to see if one person with a laptop could check every nonprofit.
+**Why I built it:** California is holding [more than $15 billion](https://patch.com/california/across-ca/ca-has-15-billion-unclaimed-property-could-some-it-be-yours) in unclaimed property, some for food banks and children's hospitals, so I tested whether one person with a laptop could check every nonprofit.
 
 ### Try it in 60 seconds
 ![demo](docs/gf/writeup/07-core-action.gif)
@@ -40,7 +40,7 @@ Owed found money like this for **487 nonprofits: $3,977,248.02**. One group hold
 | Accuracy | **100 of 100 right, 0 wrong** (two AI reviewers, not a person); 95% range 96.3% to 100%. After a bug fix, three checks: 0 wrong in 287 decided pairs (98.7% to 100%), 3 unsure. A newer 300-pair check (152 rechecked): 298 right, 1 wrong, 1 unsure |
 | Plain name search | Exact legal names find 375 of Owed's 487 groups (84.0% of the dollars); Owed adds 112. Name search returns 2,330 more properties, but 284 hit a wrong group or shared name (most others unchecked, not proven wrong) |
 | Floor | Confirmed holds only about 17% of the real matches I can find in my first check (303 pairs, 3.5% to 23.5%); a bigger second check (1,873 pairs) found about 20% (13% to 25%). AI reviewers, 95% ranges |
-| Second state, Oklahoma | $387,614.27 for 165 groups; 99 of 100 pairs right, 0 wrong, 1 unsure (95% range 94.6% to 99.8%). "Reported", not "unclaimed" (its file has no claim status) |
+| Second state, Oklahoma | $387,614.27 for 165 groups; one hospital holds 70% of it; 99 of 100 pairs right, 0 wrong, 1 unsure (95% range 94.6% to 99.8%). "Reported", not "unclaimed" (its file has no claim status) |
 
 **AI:** Claude Code wrote this event's app code, Codex some tests; no AI runs the matching or money math. **Before this competition:** I built Owed Dec 5–12, 2026 for BUILD 4 ALL: State-to-IRS matching with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** offer checker, letter scanner and reply writer, claim packet, money check-up, Chrome extension, money-loss page, fresh data, new accuracy checks, research page, Oklahoma, more Spanish pages.
 
@@ -70,7 +70,7 @@ Owed found money like this for **487 nonprofits: $3,977,248.02**. One group hold
 *Money found, claim kit ready.*
 
 ## Presentation & Clarity
-**A script fills most numbers from the repo's files, and a check flags mismatches.**
+**A script fills most numbers from the repo's own files.**
 
 ## What experts told me, and what I changed
 **John V. Orth (UNC Law, emeritus; quoted with permission): the state "should handle their unclaimed property the same way it handles unclaimed property belonging to anyone."** He did not review Owed; nothing here is an endorsement. I added a law note.
