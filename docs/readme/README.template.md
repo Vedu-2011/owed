@@ -146,6 +146,7 @@ OWED_DATA=live npx playwright test
 On Linux, use `npx playwright install --with-deps chromium` instead (it may ask for your password).
 If the site is not on port 3000, put its address in front: `BASE_URL=http://localhost:3001 OWED_DATA=live npx playwright test`.
 With the sample data running instead, some of these tests fail.
+On a slow or busy computer a test can run out of time; add `--workers=1 --timeout=90000` to the end of the test command.
 
 The "this is not us" button needs Upstash Redis (`KV_REST_API_URL`, `KV_REST_API_TOKEN`); without them it hides.
 
