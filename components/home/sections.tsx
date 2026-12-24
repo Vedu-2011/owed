@@ -32,7 +32,7 @@ export function ScaleStrip({ stats, h, sco, irs }: { stats: SiteStats; h: HomeSt
       <SectionTitle id="scale-title" title={h.scaleTitle} />
       <dl className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
         {items.filter(([, n]) => n !== null).map(([key, n, label]) => (
-          <div key={key} className="flex flex-col-reverse gap-1" data-testid={`scale-${key}`}>
+          <div key={key} className="flex flex-col-reverse justify-end gap-1" data-testid={`scale-${key}`}>
             <dt className="text-base leading-snug text-quiet">{label}</dt>
             <dd className="font-heading text-3xl tabular-nums sm:text-5xl">{(n ?? 0).toLocaleString("en-US")}</dd>
           </div>

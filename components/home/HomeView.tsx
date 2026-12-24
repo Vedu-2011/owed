@@ -3,6 +3,8 @@ import { Suspense } from "react";
 import { AwardLine } from "@/components/award-line";
 import { HeroSafetyLine, SafetyBand, StartHere } from "@/components/home/FrontDoor";
 import { HeroSearch } from "@/components/home/HeroSearch";
+import { SampleResult } from "@/components/home/SampleResult";
+import { TrySampleButton } from "@/components/home/TrySampleButton";
 import { HomeMap, type MapCounty } from "@/components/home/HomeMap";
 import { MoneyNearYou } from "@/components/home/MoneyNearYou";
 import { RandomFind } from "@/components/home/RandomFind";
@@ -12,12 +14,10 @@ import { SmallFirst } from "@/components/home/SmallFirst";
 import { SmallGroups } from "@/components/home/SmallGroups";
 import { TopFinds, type TopLists } from "@/components/home/TopFinds";
 import { MAP_COUNTIES, SHADE_FILLS, readPlaces, shadeStep } from "@/components/place/data";
-import { ClipReel, Closing, HowScene, type ReelTile } from "@/components/home/story";
+import { HowScene } from "@/components/home/story";
 import { STORY, leadParts } from "@/components/home/story-strings";
-import { HomeMotion } from "@/components/motion/HomeMotion";
 import { SampleNote } from "@/components/sample-note";
 import { SpanishNote } from "@/components/spanish-note";
-import { CheckSlot } from "@/components/three/CheckSlot";
 import { readRecallFloor } from "@/lib/ui/recall-floor";
 import { DATA_SOURCE, readAllOrgs, readIndex } from "@/lib/ui/data";
 import { biggestStandsOut, countyTotals, findPool, groupRows, kindTotals, shareFacts, topGroups } from "@/lib/ui/home-data";
@@ -33,6 +33,7 @@ import {
 import { readInsights, typeName } from "@/lib/ui/insights";
 import { readStats } from "@/lib/ui/stats";
 import { FRONT_DOOR } from "@/lib/ui/front-door-strings";
+import { actionFrom } from "@/lib/check/action";
 import { maxFinderFee } from "@/lib/check/rules";
 import { UI_STRINGS, type Lang } from "@/lib/ui/strings";
 
@@ -91,72 +92,65 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
   const parts = leadParts(lead, groupCount);
   const recall = readRecallFloor();
   const checkHref = f.cards[0].href;
-  // The check shows one typical find (a small church's savings account), not the outlier, so judges see an ordinary
-  // amount. Name, town and amount are read from that group's published file by its org id, never typed.
-  const typical = groupRows(results).find((g) => g.ein === TYPICAL_FIND_EIN && g.dollars > 0);
-  const checkText = typical
-    ? { issuer: s.typicalFind, amount: formatDollars(typical.dollars), payee: `${s.payTo} ${typical.name}, ${typical.city}` }
-    : { issuer: s.checkIssuer(fileDate), amount: total, payee: `${s.payTo} ${parts ? parts.bright : groupCount}` };
-  const reel: ReelTile[] = [
-    { clip: "check", label: f.heroCheckButton, href: checkHref },
-    { clip: "insights", label: h.insightsLink, href: h.insightsHref },
-    { clip: "places", label: h.allPlaces, href: h.placesHref },
-    { clip: "research", label: h.researchLink, href: h.researchHref },
-  ];
+  // The picture and the "try it" button show one typical find (a small church's savings account), not the outlier.
+  // Name, town and amount are read from that group's published file by its org id, never typed. The practice data does
+  // not have that group, so there the first small group stands in.
+  const sampleEin = results.some((r) => r.org.ein === TYPICAL_FIND_EIN) ? TYPICAL_FIND_EIN : firstSmall[0]?.ein;
+  const sampleOrg = results.find((r) => r.org.ein === sampleEin);
+  const sample = sampleOrg ? actionFrom(sampleOrg) : null;
+  const showSample = sample?.state === "confirmed" ? sample : null;
+  const samplePicture = showSample ? <SampleResult data={showSample} lang={lang} title={s.typicalFind} heldFor={s.payTo} /> : null;
 
   return (
     <div lang={lang} className="fx-home">
-      <HomeMotion />
-      {/* First screen: the name (capsule), the headline and the search. Everything else is one scroll down. */}
+      {/* First screen: the headline, one sentence, one button that opens a real result, and that result as the picture. */}
       <section id="find" aria-labelledby="hero-title" className="fx-hero">
         <div className="fx-hero-in">
           <SampleNote lang={lang} />
-          <h1 id="hero-title" data-testid="headline" className="fx-claim">
-            {/* The real total is in the HTML. On wide screens it counts up for about a second, then this exact text is put back. */}
-            <span className="fx-num" data-intro="num">
-              <span className="tabular-nums" data-count>{total}</span>
-              <span className="fx-rule" aria-hidden="true" />
-            </span>{" "}
-            <span className="fx-lead" data-intro="lead">
-              {parts ? (<><span className="fx-stamp">{parts.stamp}</span>{parts.middle}<span className="fx-hi">{parts.bright}</span></>) : lead}
-            </span>
-          </h1>
-          <CheckSlot text={checkText} />
-          <div id="hero-search" className="fx-way" data-intro="way">
-            <Suspense fallback={<HeroSearch rows={[]} defaultQuery="" {...searchProps} />}>
-              {searchParams.then((sp) => {
-                // Only a ?q= link gets the rows in the HTML (so it works without JavaScript); others fetch them once.
-                const q = firstString(sp.q);
-                return <HeroSearch rows={q.trim() ? groupRows(results) : []} defaultQuery={q} {...searchProps} />;
-              })}
-            </Suspense>
+          <div className="fx-hero-grid">
+            <h1 id="hero-title" data-testid="headline" className="fx-claim">
+              <span className="fx-num"><span className="tabular-nums">{total}</span><span className="fx-rule" aria-hidden="true" /></span>{" "}
+              <span className="fx-lead">
+                {parts ? (<><span className="fx-gold">{parts.stamp}</span>{parts.middle}<span className="fx-hi">{parts.bright}</span></>) : lead}
+              </span>
+            </h1>
+            <div className="fx-hero-words">
+              <p className="fx-what" data-testid="hero-what">{s.what}</p>
+              {showSample ? <TrySampleButton sample={{ ein: showSample.ein, name: showSample.name }} orgBase={t.orgBase} label={s.tryIt} /> : null}
+            </div>
+            <div id="hero-search" className="fx-way">
+              <Suspense fallback={<HeroSearch rows={[]} defaultQuery="" {...searchProps} sample={samplePicture} />}>
+                {searchParams.then((sp) => {
+                  // Only a ?q= link gets the rows in the HTML (so it works without JavaScript); others fetch them once.
+                  const q = firstString(sp.q);
+                  return <HeroSearch rows={q.trim() ? groupRows(results) : []} defaultQuery={q} {...searchProps} sample={samplePicture} />;
+                })}
+              </Suspense>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* First reveal: what "Confirmed" means, and that the total is a floor. */}
-      <div className="fx-sheet-wrap">
-        <section aria-labelledby="floor-title" data-sheet className="fx-say">
-          <SpanishNote place="home" />
-          <h2 id="floor-title" className="fx-say-h" data-scrub-fill>
+      {/* Right under it: what "Confirmed" means, and that the total is a floor. */}
+      <section aria-labelledby="floor-title" className="fx-say bleed">
+        <SpanishNote place="home" />
+        <div className="fx-say-in">
+          <h2 id="floor-title" className="fx-say-h">
             {s.say[0]} <span className="fx-say-n">{s.say[1]}</span> {s.say[2]}
           </h2>
-          {recall ? <p className="fx-say-p" data-testid="floor-line">{s.recall(String(recall.percent), String(recall.low), String(recall.high))}</p> : null}
-          <div className="fx-say-more">
-            <HeroSafetyLine f={f} checkHref={checkHref} />
-            <AwardLine lang={lang} />
+          <div className="fx-say-side">
+            {recall ? <p className="fx-say-p" data-testid="floor-line">{s.recall(String(recall.percent), String(recall.low), String(recall.high))}</p> : null}
+            <div className="fx-say-more">
+              <HeroSafetyLine f={f} checkHref={checkHref} />
+              <AwardLine lang={lang} />
+            </div>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
 
       <div className="bleed bg-money-dark py-12 text-paper" data-testid="hero-facts">
         <div className="grid gap-8">
           <div className="max-w-2xl space-y-5">
-            <p className="flex flex-wrap gap-3">
-              <a href={checkHref} data-testid="hero-check-button" className="inline-flex min-h-14 items-center rounded-xl bg-paper px-7 text-lg font-semibold text-money-dark hover:bg-green-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-paper">
-                {f.heroCheckButton}
-              </a>
-            </p>
             {kindWords.length > 0 || half !== null ? (
               <p className="max-w-xl text-xl text-paper" data-testid="hero-kinds">
                 {kindWords.length > 0 ? h.heroKinds(kindWords, otherKinds) : null} {half !== null ? <span data-testid="half-line">{h.halfBelow(formatDollars(half))}</span> : null}
@@ -175,6 +169,11 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
               {lines.likely && <p data-testid="likely-line">{lines.likely}</p>}
               {lines.cantTell && <p data-testid="cant-tell-line">{lines.cantTell}</p>}
             </div>
+            <p className="flex flex-wrap gap-3">
+              <a href={checkHref} data-testid="hero-check-button" className="inline-flex min-h-14 items-center rounded-xl bg-paper px-7 text-lg font-semibold text-money-dark hover:bg-green-tint focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-paper">
+                {f.heroCheckButton}
+              </a>
+            </p>
             <nav aria-label={h.helpLabel} className="flex flex-wrap gap-x-6 gap-y-1" data-testid="help-links">
               <a href="#start-here" className={HERO_LINK}>{f.startTitle}</a>
               <a href="#near-you" className={HERO_LINK}>{h.helpNear}</a>
@@ -226,8 +225,6 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
 
       <SmallFirst picks={firstSmall} under={SMALL_FIRST_UNDER} h={h} orgBase={t.orgBase} />
 
-      <ClipReel s={s} tiles={reel} />
-
       <section aria-labelledby="top-title" className="bleed space-y-8 bg-field py-14">
         <SectionTitle id="top-title" title={h.topTitle} sub={h.topSub} />
         <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-start">
@@ -235,7 +232,7 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
             <TopFinds lists={topLists} lang={lang} orgBase={t.orgBase} />
             <ShareLines lines={lines} share={share} h={h} />
           </div>
-          <div className="lg:sticky lg:top-32">
+          <div>
             <RandomFind pool={findPool(results).map((c) => ({ ...c, type: typeName(c.rawType, lang).text }))} orgBase={t.orgBase} lang={lang} />
           </div>
         </div>
@@ -264,7 +261,7 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
         </p>
       </section>
 
-      <Closing><ClaimBand h={h} safety={t.safetyLine} lang={lang} /></Closing>
+      <div className="bleed bg-green-tint py-14"><ClaimBand h={h} safety={t.safetyLine} lang={lang} /></div>
     </div>
   );
 }

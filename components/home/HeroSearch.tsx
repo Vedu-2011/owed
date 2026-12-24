@@ -2,7 +2,7 @@
 // The search box in the hero. Results show as you type (MiniSearch, in the browser).
 // Without JavaScript the same form sends ?q= and the server renders the same list.
 import Link from "next/link";
-import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent, type MouseEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 import type { ActionData } from "@/lib/check/action";
 import { actionStrings } from "@/lib/ui/action-strings";
 import { kindGroupOf, type GroupRow } from "@/lib/ui/home-data";
@@ -14,6 +14,7 @@ import type { Lang } from "@/lib/ui/strings";
 
 const SHOWN = 8;
 import { STATE_SEARCH_URL as STATE_SEARCH } from "@/lib/ui/sourced";
+import { TRY_SAMPLE_EVENT, type TrySample } from "@/lib/ui/try-sample";
 import { useHomeData } from "@/lib/ui/use-home-data";
 import { ActionPicker } from "./ActionPicker";
 
@@ -29,9 +30,11 @@ interface HeroSearchProps {
   label: string;
   placeholder: string;
   button: string;
+  /** Shown under the box until someone searches: a still of one real result. */
+  sample?: ReactNode;
 }
 
-export function HeroSearch({ rows: givenRows, defaultQuery, lang, orgBase, action, label, placeholder, button }: HeroSearchProps) {
+export function HeroSearch({ rows: givenRows, defaultQuery, lang, orgBase, action, label, placeholder, button, sample }: HeroSearchProps) {
   // Rows come from the server only for a ?q= link; otherwise they load from /api/home-data after the page shows.
   const rows = useHomeData(givenRows, hasRows, pickRows);
   const h = HOME_STRINGS[lang];
@@ -41,6 +44,9 @@ export function HeroSearch({ rows: givenRows, defaultQuery, lang, orgBase, actio
   // The group the visitor picked (a tap, or Enter on an exact name). A single result shows its card on its own.
   const [picked, setPicked] = useState<string | null>(null);
   const [announce, setAnnounce] = useState("");
+  // The "try it" button names its group, so its card can open before the list of groups has loaded.
+  const [sampleEin, setSampleEin] = useState<string | null>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const ids = { input: useId(), hint: useId(), list: useId() };
@@ -54,11 +60,26 @@ export function HeroSearch({ rows: givenRows, defaultQuery, lang, orgBase, actio
     if (early && early !== defaultQuery) { setQuery(early.slice(0, 100)); setTyped(true); }
     setReady(true);
   }, [defaultQuery]);
+
+  useEffect(() => {
+    const onTry = (e: Event) => {
+      const { ein, name } = (e as CustomEvent<TrySample>).detail;
+      e.preventDefault(); // tells the button that the search box took it
+      if (inputRef.current) inputRef.current.value = name;
+      setQuery(name); setTyped(false); setAnnounce(""); setSampleEin(ein); setPicked(ein);
+      // On a phone the panel sits under the button: bring it up so the result is what you see.
+      const panel = panelRef.current;
+      if (panel && panel.getBoundingClientRect().top > window.innerHeight * 0.3) panel.scrollIntoView({ block: "start" });
+    };
+    window.addEventListener(TRY_SAMPLE_EVENT, onTry);
+    return () => window.removeEventListener(TRY_SAMPLE_EVENT, onTry);
+  }, []);
   const found = query.trim() ? searchOrgs(rows, query) : [];
   const shown = found.slice(0, SHOWN);
   const close = query.trim() && found.length === 0 ? closeNames(rows, query) : [];
   // The card needs the browser to load its facts, so before the page is running the plain list shows (it links to the group page, which has the card).
-  const activeEin = !ready ? null : picked && found.some((g) => g.ein === picked) ? picked : found.length === 1 ? found[0].ein : null;
+  const trying = picked !== null && picked === sampleEin;
+  const activeEin = !ready ? null : picked && (trying || found.some((g) => g.ein === picked)) ? picked : found.length === 1 ? found[0].ein : null;
   const manyResults = found.length > 1;
 
   const links = () => Array.from(listRef.current?.querySelectorAll<HTMLAnchorElement>("a[data-result]") ?? []);
@@ -99,33 +120,35 @@ export function HeroSearch({ rows: givenRows, defaultQuery, lang, orgBase, actio
   }
 
   return (
-    <div className="space-y-3">
+    <div ref={panelRef} className="fx-panel">
       <form action={action} method="get" role="search" onSubmit={onSubmit} className="space-y-2" data-ready={ready && rows.length > 0 ? "true" : undefined}>
-        <label htmlFor={ids.input} className="block text-lg font-semibold text-paper">{label}</label>
+        <label htmlFor={ids.input} className="block text-lg font-semibold text-ink">{label}</label>
         <div className="flex flex-col gap-3 sm:flex-row">
           <input
             ref={inputRef} id={ids.input} name="q" type="search" defaultValue={defaultQuery} maxLength={100} autoComplete="off" spellCheck={false}
             placeholder={placeholder} aria-describedby={ids.hint} aria-controls={shown.length && !activeEin ? ids.list : undefined}
             onChange={(e) => { setQuery(e.target.value.slice(0, 100)); setTyped(true); setPicked(null); setAnnounce(""); }}
             onKeyDown={onInputKey}
-            className="min-h-14 flex-1 rounded-xl bg-white px-4 text-lg text-ink shadow-[0_2px_10px_rgb(0_0_0/.15)] placeholder:text-quiet focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#F5B060]"
+            className="min-h-14 flex-1 rounded-xl bg-white px-4 text-lg text-ink shadow-[inset_0_0_0_2px_var(--color-money)] placeholder:text-quiet focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus"
           />
           <button
             type="submit"
-            className="min-h-14 rounded-xl bg-paper px-7 text-lg font-semibold text-money hover:bg-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#F5B060]"
+            className="min-h-14 rounded-xl bg-money px-7 text-lg font-semibold text-white hover:bg-money-dark focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus"
           >
             {button}
           </button>
         </div>
-        <p id={ids.hint} className="text-[15px] text-paper/85">{h.findHint}</p>
+        <p id={ids.hint} className="sr-only">{h.findHint}</p>
       </form>
 
       <p aria-live="polite" className="sr-only">{announce || (typed && query.trim() && rows.length > 0 ? (found.length ? h.resultsCount(found.length) : h.noResults(query.trim())) : "")}</p>
 
-      {query.trim() && rows.length === 0 ? <p className="text-[15px] text-paper/85" data-testid="search-loading">{h.findLoading}</p> : null}
+      {query.trim() && rows.length === 0 && !trying ? <p className="text-[15px] text-quiet" data-testid="search-loading">{h.findLoading}</p> : null}
 
-      {query.trim() && rows.length > 0 ? (
-        <div className="rounded-2xl bg-white p-2 text-ink shadow-[0_8px_30px_rgb(0_0_0/.18)]" data-testid="search-results">
+      {!query.trim() ? sample : null}
+
+      {query.trim() && (rows.length > 0 || trying) ? (
+        <div className="rounded-xl bg-white p-2 text-ink" data-testid="search-results">
           {activeEin ? (
             <div data-testid="search-action">
               {picked && manyResults ? (
