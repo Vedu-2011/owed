@@ -78,7 +78,7 @@ Not new, so I will not call it new: the matcher, the privacy rules, search, grou
 ## Third-party resources
 - **Public data:** State Controller unclaimed-property file (Dec 2 and Dec 16, 2026) and the IRS Exempt Organizations Business Master File (Nov 10, 2026, and a newer one if refreshed). Both are public files. Sources with dates: docs/SOURCES.md.
 - **Law and rules:** California Code of Civil Procedure §1582 (10% cap, no fee before the claim is approved), read in the State Controller's law book (https://www.sco.ca.gov/files-upd/guide_upd_updlaw.pdf, Feb 2026).
-- **Tools:** Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Zod, DuckDB, Parquet, Vitest, Playwright, axe-core, Vercel, Upstash Redis. Licenses: Credits on the Method page and docs/CREDITS.md.
+- **Tools:** Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Zod, DuckDB, Parquet, MiniSearch, GSAP, Lenis, three.js, React Three Fiber, drei, Lucide, qrcode, Vitest, Playwright, axe-core, Vercel, Upstash Redis. Licenses: Credits on the Method page and docs/CREDITS.md.
 - **Framing facts:** Nonprofit Finance Fund 2025 survey, NAUPA FY2025 report, Candid 2025 (each with its link in docs/SOURCES.md).
 
 ## What I made myself

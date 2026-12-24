@@ -177,11 +177,12 @@ have one row per finding, not one per cell. Older checks, the plan docs and the 
 2. **Card 5** now says "no extra permissions; it runs on four sites only".
 3. **Card 12** leads with about 17% from the first check, then gives the bigger check: about 20% (13% to 25%) (job 630).
 4. **Every card and the thumbnail** were read again on Dec 23 (gf10 job 240). The State date is now "the State file I used, Dec 16, 2026"
-   (the State page shows no file dates) and the IRS list is "posted Dec 8, 2026". Card 1 and the thumbnail keep all text in the middle 75%.
+   (the State page shows no file dates) and the IRS list is "posted Dec 8, 2026". Card 1 keeps all text in the middle 75%, and so
+   do the thumbnail's number, line, chip and date (its tilted app picture runs off the right edge on purpose).
 5. **Card 3** also lists the Chrome extension. **Card 11** no longer says "small groups barely show"; its headline is the measured rate.
 6. **Card 12** adds the newer 300-pair check (298 right, 1 wrong, 1 unsure; 152 of the pairs had been checked before), apart from the 287.
    **Card 13** adds that one hospital holds 70% of the Oklahoma money.
-7. App pictures inside cards 5, 8 and 13 still print "file of December 16, 2026" or "dated December 7": that is the site's own wording.
+7. App pictures inside cards 5, 7, 8 and 13 still print "file of December 16, 2026" or "dated December 7": that is the site's own wording.
 
 ## Video (v5, cannot be re-recorded)
 1. "A finder just offered to get it back for 25%": a made-up offer. The church and amount are real. The video labels it an example on screen.

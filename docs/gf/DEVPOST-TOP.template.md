@@ -19,7 +19,7 @@ The treasurer of {{example.name}} in {{example.city}} can open Owed, search its 
 ### Results
 | What | Result |
 |---|---|
-| Confirmed money the State holds | **${{totals.confirmed.cents}}** for **{{totals.confirmed.orgsWithCash}}** groups (State file {{fileDate}}). {{claim.started}} has a claim started |
+| Confirmed money the State holds | **${{totals.confirmed.cents}}** for **{{totals.confirmed.orgsWithCash}}** groups (the State file I used, {{fileDate}}). {{claim.started}} has a claim started |
 | Accuracy | **{{acc.right}} of {{acc.pairs}} right, {{acc.wrong}} wrong** (two AI reviewers, not a person) from names, city and ZIP; 95% range {{acc.low}} to 100%. After a bug fix, three checks found 0 wrong in {{blind.pairs}} decided pairs ({{blind.low}} to 100%), {{fresh.unsure}} unsure. A newer {{a300.pairs}}-pair check ({{a300.again}} rechecked): {{a300.right}} right, {{a300.wrong}} wrong, {{a300.unsure}} unsure |
 | Plain name search | Exact legal names find {{base.found}} of Owed's {{base.groups}} groups ({{base.dollarShare}} of the dollars); Owed adds {{base.missed}}. Name search returns {{base.extra}} more properties, but {{base.extraBad}} hit a wrong group or shared name (most others unchecked, not proven wrong) |
 | Floor | Confirmed holds only about {{recall.pct}} of the real matches I can find in my first check ({{recall.pairs}} pairs, {{recall.lo}} to {{recall.hi}}); a bigger second check ({{recall2.pairs}} pairs) found about {{recall2.pct}} ({{recall2.lo}} to {{recall2.hi}}). AI reviewers, 95% ranges |

@@ -186,9 +186,9 @@ export function cards(): Card[] {
 <p style="margin-top:14px">The State files I used: ${esc(then.fileDate)} (BUILD 4 ALL) and ${esc(v.fileDate)} (now).</p>
 <div class="row">
 <div class="box gray" style="flex:0 0 540px"><div class="l"><b>Before (BUILD 4 ALL, Dec 5–12)</b></div>
-<ul><li>${esc(then.cash)} for ${esc(then.groups)} groups (file of ${esc(then.fileDate)})</li><li>Matching, privacy filter, search, claim steps</li><li>${esc(then.tests)} automated tests</li></ul></div>
+<ul><li>${esc(then.cash)} for ${esc(then.groups)} groups</li><li>Matching, privacy filter, search, claim steps</li><li>${esc(then.tests)} automated tests</li></ul></div>
 <div class="box green"><div class="l"><b>Built for this competition</b></div>
-<ul><li>${esc(total)} for ${esc(groups)} groups (file of ${esc(v.fileDate)})</li><li>Offer checker · letter scanner · reply writer · Chrome extension</li><li>Claim packet · money check-up for treasurers</li><li>Where money gets lost · who is left behind · Oklahoma</li><li>${esc(v.tests)} automated tests in total</li></ul></div>
+<ul><li>${esc(total)} for ${esc(groups)} groups</li><li>Offer checker · letter scanner · reply writer · Chrome extension</li><li>Claim packet · money check-up for treasurers</li><li>Where money gets lost · who is left behind · Oklahoma</li><li>${esc(v.tests)} automated tests in total</li></ul></div>
 </div>`, "Full list: DISCLOSURE.md"),
     },
     {
@@ -275,7 +275,7 @@ export function cards(): Card[] {
 // Thumbnail, built to _coord/design/THUMBNAIL-STANDARD.md with the house generator's layout
 // (_coord/design/thumbnails/generator/make.py.txt, "owed" colors in its projects.json): 1500x1000, one huge real number,
 // a two-tone line, a tilted live screenshot bleeding off the right edge, the name chip, a warm glow.
-// Text stays inside x 187-1312 (the middle 75%, the part Devpost never crops).
+// The number, line, chip and date stay inside x 187-1312 (the middle 75%). Only the tilted app picture runs off the right edge.
 // Owed is a BUILD 4 ALL winner, so the top-left 500x430 stays empty (Devpost puts its WINNER ribbon there).
 export const THUMB_W = 1500;
 export const THUMB_H = 1000;
@@ -317,6 +317,9 @@ async function main() {
   const list = cards();
   const thumb = thumbnail();
   const only = process.env.ONLY?.split(",");
+  const ids = [...list.map((c) => c.file.slice(0, 2)), "thumb"];
+  const unknown = only?.filter((id) => !ids.includes(id)) ?? [];
+  if (unknown.length) throw new Error(`ONLY has unknown pictures: ${unknown.join(", ")}. Use: ${ids.join(",")}`);
   const wanted = (id: string) => !only || only.includes(id);
   const browser = await chromium.launch();
   try {

@@ -84,8 +84,7 @@ describe("gallery cards", () => {
   it("names rows vs properties and both file dates (MOCK-JUDGES-5 #7)", () => {
     expect(list[1].html).toContain(`${v.stateRows} rows`);
     expect(list[1].html).toContain(`${stateProps} distinct properties`);
-    expect(list[2].html).toContain(`file of ${then.fileDate}`);
-    expect(list[2].html).toContain(`file of ${v.fileDate}`);
+    expect(list[2].html).toContain(`The State files I used: ${then.fileDate} (BUILD 4 ALL) and ${v.fileDate} (now).`);
   });
   it("says \"the State file I used\" next to the State date and the posted date for the IRS list, never \"small\" or \"churches\"", () => {
     for (const html of [list[0].html, list[1].html, list[9].html]) expect(html.replace(/<\/?span[^>]*>/g, "")).toContain(`The State file I used, ${v.fileDate}`);
@@ -93,6 +92,7 @@ describe("gallery cards", () => {
     expect(list[1].html).toContain(`List posted ${v.irsPosted}`);
     for (const t of [...list.flatMap((c) => [c.html, c.caption]), thumb.html, thumb.text]) {
       expect(t).not.toContain(v.irsDate);
+      expect(t).not.toMatch(/\bfile (of|dated) [A-Z]/);
       expect(t.replace(/<style>[\s\S]*?<\/style>/g, "").replace(/data:[^"]+/g, "")).not.toMatch(/\bsmall groups?\b|\bchurch(es)?\b/i);
     }
   });
