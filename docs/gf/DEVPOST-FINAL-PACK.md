@@ -21,14 +21,14 @@ $3.98M held for 487 nonprofits: find yours, claim it free
 ## 3. Thumbnail (project image)
 Upload docs/gf/thumbnail.jpg (1500×1000; same picture as gallery card 1's number, top-left corner kept empty for Devpost's ribbon).
 
-## 4. About the project (6851 characters; paste everything between the two lines)
+## 4. About the project (6853 characters; paste everything between the two lines)
 Pictures and doc links are full GitHub links on the `gf` branch so they show on Devpost. Check the Devpost preview: every picture should appear.
 -----
 **Aiming for: Best Practical Impact.**
 
-**The treasurer of Somis Christian Community Church in Simi Valley can open Owed, type the church's name, see the $1,314.20 the State holds, with proof, and print a claim packet.**
+**The treasurer of Somis Christian Community Church in Simi Valley can type the church's name into Owed, see the $1,314.20 the State holds, with proof, and print a claim packet.**
 
-**Why this is fintech:** A finder's offer to recover this money for a cut is a financial contract; Owed checks it against California's 10% cap and flags up-front fees.
+**Why this is fintech:** A finder's offer to recover this money for a cut is a financial contract, so Owed checks it against California's 10% cap and flags up-front fees.
 
 Owed found money like this for **487 nonprofits: $3,977,248.02**. One group holds $1,551,911 (39%), and the other 486 share $2,425,337.
 
@@ -45,7 +45,7 @@ Owed found money like this for **487 nonprofits: $3,977,248.02**. One group hold
 4. **Chrome extension:** https://owed-ashen.vercel.app/extension shows a group's money on ProPublica
 
 ### Results
-**Almost every AI-checked match was right; the total is a floor.**
+**Almost every AI-checked match was right, but the total is a floor.**
 
 | What | Result |
 |---|---|
@@ -53,7 +53,7 @@ Owed found money like this for **487 nonprofits: $3,977,248.02**. One group hold
 | Accuracy | **100 of 100 right, 0 wrong** (two AI reviewers, not a person); 95% range 96.3% to 100%. After a bug fix, three checks: 0 wrong in 287 decided pairs (98.7% to 100%), 3 unsure. A newer 300-pair check (152 rechecked): 298 right, 1 wrong, 1 unsure |
 | Plain name search | Exact legal names find 375 of Owed's 487 groups (84.0% of the dollars); Owed adds 112. Name search returns 2,330 more properties, but 284 hit a wrong group or shared name (most others unchecked, not proven wrong) |
 | Floor | Confirmed holds only about 17% of the real matches I can find in my first check (303 pairs, 3.5% to 23.5%); a bigger second check (1,873 pairs) found about 20% (13% to 25%). AI reviewers, 95% ranges |
-| Second state, Oklahoma | $387,614.27 for 165 groups; one hospital holds 70% of it; 99 of 100 pairs right, 0 wrong, 1 unsure (95% range 94.6% to 99.8%). "Reported", not "unclaimed" (its file has no claim status) |
+| Second state, Oklahoma | $387,614.27 for 165 groups; 99 of 100 pairs right, 0 wrong, 1 unsure (95% range 94.6% to 99.8%). "Reported", not "unclaimed" (its file has no claim status) |
 
 **AI:** Claude Code wrote this event's app code, Codex some tests; no AI runs the matching or money math. **Before this competition:** I built Owed Dec 5–12, 2026 for BUILD 4 ALL: State-to-IRS matching with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** offer checker, letter scanner and reply writer, claim packet, money check-up, Chrome extension, money-loss page, fresh data, new accuracy checks, research page, Oklahoma, more Spanish pages.
 
@@ -83,7 +83,7 @@ Owed found money like this for **487 nonprofits: $3,977,248.02**. One group hold
 *Money found, claim kit ready.*
 
 ## Presentation & Clarity
-**A script fills most numbers from the repo's own files.**
+**A script fills most numbers from the repo's files, and a check flags mismatches.**
 
 ## What experts told me, and what I changed
 **John V. Orth (UNC Law, emeritus; quoted with permission): the state "should handle their unclaimed property the same way it handles unclaimed property belonging to anyone."** He did not review Owed; nothing here is an endorsement. I added a law note.
@@ -155,37 +155,36 @@ Claude Code (Anthropic) wrote the app code for this event from my plans. Codex (
 ```
 
 ## 11. Checks (run when this file was made)
-- scripts/gf/total-check.mjs: FAIL — 1 place(s) FAIL
-  FAIL  DEVPOST.md opener: missing $3,977,248.02 / $3,977,248; missing 487
+- scripts/gf/total-check.mjs: PASS — All places PASS
 - scripts/video/script-check.mjs: PASS — ALL PASS
-- Links (fetched now):
+- Links (not fetched; run with --check-links):
 
 | Status | Link |
 |---|---|
-| 200 in a browser (Cloudflare blocks scripts) | https://devpost.com/software/owed-j7934s |
-| 200 | https://patch.com/california/across-ca/ca-has-15-billion-unclaimed-property-could-some-it-be-yours |
-| 200 | https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/07-core-action.gif |
-| 200 | https://owed-ashen.vercel.app/check?amount=1314.20&org=770039617&fee=25&upfront=1&ex=1 |
-| 200 | https://owed-ashen.vercel.app/check/packet?org=770039617 |
-| 200 | https://owed-ashen.vercel.app/insights |
-| 200 | https://owed-ashen.vercel.app/extension |
-| 200 | https://owed-ashen.vercel.app/check |
-| 200 | https://owed-ashen.vercel.app/research |
-| 200 | https://owed-ashen.vercel.app/method |
-| 200 | https://youtu.be/pB50a5Devnc |
-| 200 | https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/02-check-verdict.png |
-| 200 | https://www.sco.ca.gov/files-upd/guide_upd_updlaw.pdf |
-| 200 | https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/04-insights.png |
-| 200 | https://github.com/Vedu-2011/owed/blob/gf/docs/gf/REPRODUCE-MINI.md |
-| 200 | https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/05-proof.png |
-| 200 | https://nff.org/wp-content/uploads/NFF-2025-Survey-Executive-Summary-1.pdf |
-| 200 | https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/06-found-money.png |
-| 200 | https://github.com/zaydmulani09/ca-unclaimed-nonprofits |
-| 200 | https://ag.ny.gov/press-release/2026/attorney-general-james-and-comptroller-dinapoli-encourage-charities-and |
-| 200 | https://github.com/Vedu-2011/owed/blob/gf/docs/gf/DISCLOSURE.md |
-| 200 | https://owed-ashen.vercel.app |
-| 200 | https://github.com/Vedu-2011/owed |
-| 200 in a browser (Cloudflare blocks scripts) | https://global-fintech-2026.devpost.com/ |
+| not run | https://devpost.com/software/owed-j7934s |
+| not run | https://patch.com/california/across-ca/ca-has-15-billion-unclaimed-property-could-some-it-be-yours |
+| not run | https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/07-core-action.gif |
+| not run | https://owed-ashen.vercel.app/check?amount=1314.20&org=770039617&fee=25&upfront=1&ex=1 |
+| not run | https://owed-ashen.vercel.app/check/packet?org=770039617 |
+| not run | https://owed-ashen.vercel.app/insights |
+| not run | https://owed-ashen.vercel.app/extension |
+| not run | https://owed-ashen.vercel.app/check |
+| not run | https://owed-ashen.vercel.app/research |
+| not run | https://owed-ashen.vercel.app/method |
+| not run | https://youtu.be/pB50a5Devnc |
+| not run | https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/02-check-verdict.png |
+| not run | https://www.sco.ca.gov/files-upd/guide_upd_updlaw.pdf |
+| not run | https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/04-insights.png |
+| not run | https://github.com/Vedu-2011/owed/blob/gf/docs/gf/REPRODUCE-MINI.md |
+| not run | https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/05-proof.png |
+| not run | https://nff.org/wp-content/uploads/NFF-2025-Survey-Executive-Summary-1.pdf |
+| not run | https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/06-found-money.png |
+| not run | https://github.com/zaydmulani09/ca-unclaimed-nonprofits |
+| not run | https://ag.ny.gov/press-release/2026/attorney-general-james-and-comptroller-dinapoli-encourage-charities-and |
+| not run | https://github.com/Vedu-2011/owed/blob/gf/docs/gf/DISCLOSURE.md |
+| not run | https://owed-ashen.vercel.app |
+| not run | https://github.com/Vedu-2011/owed |
+| not run | https://global-fintech-2026.devpost.com/ |
 
 ## 12. Read top to bottom as a judge
 gf10 job 190, Dec 23, 2026. I read the pack top to bottom as a judge would, with the live event page (rules, prizes, criteria) open.

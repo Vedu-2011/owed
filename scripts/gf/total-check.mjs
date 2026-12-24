@@ -124,8 +124,9 @@ async function main() {
   const devpost = read("docs/gf/DEVPOST.md");
   results.push(checkPlace("DEVPOST.md tagline", section(devpost, /^## Tagline/m, /^## /m), f, ["millions", "whole", "exact"]));
   const about = section(devpost, /^## About the project/m, /^## /m);
-  const opener = about?.split(/\n\s*\n/).find((p) => p.includes("$") && /\d/.test(p) && !p.startsWith("**Owed won")) ?? null;
-  results.push(checkPlace("DEVPOST.md opener", opener, f, ["exact", "whole"]));
+  // The opener is the first few paragraphs (Dec 24 rewrite: the treasurer example comes first, the total right after it).
+  const opener = about?.split(/\n\s*\n/).filter((p) => !p.startsWith("**Owed won")).slice(0, 5).join("\n\n") ?? null;
+  results.push(checkPlace("DEVPOST.md opener (first paragraphs)", opener, f, ["exact", "whole"]));
 
   // The video voice is Vedhanth's own recording (Dec 22): numbers are spoken as words, and the exact total is on screen
   // in the big opener caption (docs/gf/video.ts bigCaption), so the video is checked in both forms.

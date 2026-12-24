@@ -31,7 +31,7 @@ Owed
 *Money found, claim kit ready.*
 
 ## Presentation & Clarity
-**A script fills most numbers from the repo's own files.**
+**A script fills most numbers from the repo's files, and a check flags mismatches.**
 
 ## What experts told me, and what I changed
 **John V. Orth (UNC Law, emeritus; quoted with permission): the state "should handle their unclaimed property the same way it handles unclaimed property belonging to anyone."** He did not review Owed; nothing here is an endorsement. I added a law note.
