@@ -1,1 +1,1 @@
-{ "testsPassed": 1485, "note": "full npx vitest run on review-fixes (from gf 9deb84f): 1485 passed, 3 skipped, 104 files, Dec 23 2026; update after each full run, with the date in DEVPOST-LONG.template.md" }
+{ "testsPassed": 1918, "note": "full npx vitest run on final-assets (from gf c568d48): 1918 passed, 3 skipped, 106 files, Dec 23 2026; update after each full run, with the date in DEVPOST-LONG.template.md, and public-data/live/pipeline.json tests.passed" }

@@ -136,8 +136,8 @@ have one row per finding, not one per cell. Older checks, the plan docs and the 
 | "more Spanish pages" are new; first Spanish pages are not | DP 38 · DL 38,114 · FP 52 | `docs/gf/DISCLOSURE.md:20` | FIXED. Listed "Spanish pages" as new |
 | Claude Code and Codex wrote the code | `/research` `/method` `/es/research` `/es/method` · DP 38,76 · DL 38,116 · FP 52,90,97,99,140,146 · RM 146 | `docs/gf/DISCLOSURE.md:70`; `docs/CREDITS.md:47` | FIXED. Codex was missing from the Devpost, README, paper and /research |
 | No AI in matching, money math or the checker; the site makes no AI call | `/research` `/method` · DP 38,76 · DL 38,116 · FP 52,90,140,146 · RM 147,148 | `engine/`, `lib/check/rules.ts`: no AI package in `package.json` | PASS |
-| 1,485 automated tests | DL 79 · FP 118 · GC 18 | `docs/gf/run-facts.json` `testsPassed` | FIXED. Card 3 and the long write-up said 1,179 (Dec 19); both now have the Dec 23 count |
-| 888 automated tests (/method) | `/method` `/es/method` | `public-data/live/pipeline.json` `tests.passed` | PASS for the Dec 16 file's run; lower than today's count |
+| 1,918 automated tests | DL 79 · FP 118 · GC 18 | `docs/gf/run-facts.json` `testsPassed` | FIXED. Card 3 and the long write-up said 1,179 (Dec 19); both now have the Dec 23 count |
+| 1,918 automated tests (/method) | `/method` `/es/method` | `public-data/live/pipeline.json` `tests.passed` | FIXED. Same Dec 23 full run as the write-up and card 3 |
 | Two-minute install; four sites; no network calls | `/extension` `/es/extension` · FP 120 · GC 20 | `extension/manifest.json:10`; `extension/manifest.json:13` | FIXED. The page said both "2 minutes" and "about a minute" |
 | Extension: "no extra permissions; it runs on four sites only" | FP 120 · GC 20 | `extension/manifest.json:10` | FIXED. Card 5 said "no permissions". There is no `permissions` field, but Chrome will say it can read four sites |
 | Extension data: 487 groups, $3,977,248, Dec 16 file | `/extension` | extension data file, checked by `tests/extension/` | PASS |
@@ -171,7 +171,7 @@ have one row per finding, not one per cell. Older checks, the plan docs and the 
 - README: second recall check added. Credits: Upstash is used and the repo is public.
 
 ## Cards (fixed and redrawn Dec 23, branch `cards-refresh`)
-1. **Card 3** now says 1,485 tests, from a full run on Dec 23. To refresh: change `docs/gf/run-facts.json`
+1. **Card 3** now says 1,918 tests, from a full run on Dec 23. To refresh: change `docs/gf/run-facts.json`
    and "passed on Dec 23" in `DEVPOST-LONG.template.md`, then run `node docs/gf/fill.ts`, `node scripts/gallery-cards/render.ts`
    and `node scripts/gf/final-pack.mjs --check-links`.
 2. **Card 5** now says "no extra permissions; it runs on four sites only".
