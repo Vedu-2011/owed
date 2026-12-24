@@ -9,7 +9,7 @@ Owed
 ## Field: Tagline (60 characters or less)
 $3.98M is with the State, and 487 nonprofits may not know it
 
-## Field: About the project (paste everything between the two lines; 6460 characters)
+## Field: About the project (paste everything between the two lines; 6451 characters)
 -----
 **Aiming for: Best Practical Impact.**
 
@@ -57,7 +57,7 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 ![Match with proof](docs/gf/writeup/05-proof.png)
 
 ## Practical Impact & Relevance
-The State [mails a notice](https://www.sco.ca.gov/files-upd/guide_upd_updlaw.pdf) to the last address on file, which is easy to miss. Half the groups are owed $1,450 or less. 52% of nonprofits surveyed had three months of cash or less ([Nonprofit Finance Fund, 2025](https://nff.org/wp-content/uploads/NFF-2025-Survey-Executive-Summary-1.pdf)).
+The State [mails a notice](https://www.sco.ca.gov/files-upd/guide_upd_updlaw.pdf) to the last address on file, easy to miss. Half the groups are owed $1,450 or less. 52% of nonprofits surveyed had three months of cash or less ([Nonprofit Finance Fund, 2025](https://nff.org/wp-content/uploads/NFF-2025-Survey-Executive-Summary-1.pdf)).
 
 ![Claim packet](docs/gf/writeup/03-claim-packet.png)
 

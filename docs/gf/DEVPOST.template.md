@@ -22,7 +22,7 @@ Owed
 ![Match with proof](docs/gf/writeup/05-proof.png)
 
 ## Practical Impact & Relevance
-The State [mails a notice](https://www.sco.ca.gov/files-upd/guide_upd_updlaw.pdf) to the last address on file, which is easy to miss. Half the groups are owed {{halfBelow}} or less. {{nff.share}} of nonprofits surveyed had three months of cash or less ([Nonprofit Finance Fund, 2025](https://nff.org/wp-content/uploads/NFF-2025-Survey-Executive-Summary-1.pdf)).
+The State [mails a notice](https://www.sco.ca.gov/files-upd/guide_upd_updlaw.pdf) to the last address on file, easy to miss. Half the groups are owed {{halfBelow}} or less. {{nff.share}} of nonprofits surveyed had three months of cash or less ([Nonprofit Finance Fund, 2025](https://nff.org/wp-content/uploads/NFF-2025-Survey-Executive-Summary-1.pdf)).
 
 ![Claim packet](docs/gf/writeup/03-claim-packet.png)
 
