@@ -44,7 +44,7 @@
     "peakMiB": 839
   },
   "tests": {
-    "passed": 888,
+    "passed": 1485,
     "regressionFile": "tests/engine/decide.test.ts",
     "regressionTest": "a campus name in SORT_NAME of a different student group is not a match"
   }
