@@ -87,6 +87,21 @@ describe("gallery cards", () => {
     expect(list[2].html).toContain(`file of ${then.fileDate}`);
     expect(list[2].html).toContain(`file of ${v.fileDate}`);
   });
+  it("says \"the State file I used\" next to the State date and the posted date for the IRS list, never \"small\" or \"churches\"", () => {
+    for (const html of [list[0].html, list[1].html, list[9].html]) expect(html.replace(/<\/?span[^>]*>/g, "")).toContain(`The State file I used, ${v.fileDate}`);
+    expect(thumb.html).toContain("The State file I used,");
+    expect(list[1].html).toContain(`List posted ${v.irsPosted}`);
+    for (const t of [...list.flatMap((c) => [c.html, c.caption]), thumb.html, thumb.text]) {
+      expect(t).not.toContain(v.irsDate);
+      expect(t.replace(/<style>[\s\S]*?<\/style>/g, "").replace(/data:[^"]+/g, "")).not.toMatch(/\bsmall groups?\b|\bchurch(es)?\b/i);
+    }
+  });
+  it("the accuracy card shows the newer 300-pair check apart from the 287, and the Oklahoma card names its biggest holder's share", () => {
+    const newer = `${v["a300.right"]} right, ${v["a300.wrong"]} wrong, ${v["a300.unsure"]} unsure`;
+    expect(list[11].html).toContain(newer);
+    expect(list[11].caption).toContain(newer);
+    expect(list[12].html).toContain(`One hospital holds ${v["ok.topShare"]}`);
+  });
   it("the offer card shows the verdict the live checker shows for an over-cap fee", () => {
     expect(stop).toMatch(/10% limit/);
     expect(list[3].html).toContain(stop);
