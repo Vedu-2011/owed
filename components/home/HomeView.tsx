@@ -63,16 +63,16 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
   const stats = readStats();
   const fileDate = formatDate(index.fileDate, lang);
   // Groups the page puts forward by name leave out matches my own accuracy check did not agree with. Totals keep them.
-  const sureOnes = results.filter((r) => !DOUBTED_EINS.includes(r.org.ein));
+  const sureOf = <T extends { ein: string }>(rows: readonly T[]) => rows.filter((g) => !DOUBTED_EINS.includes(g.ein));
   const topLists: TopLists = {
-    biggest: topGroups(sureOnes, TOP_GROUPS),
-    records: mostRecords(sureOnes, TOP_GROUPS),
-    newest: hasRecordDates(sureOnes) ? newestRecords(sureOnes, TOP_GROUPS) : undefined,
+    biggest: sureOf(topGroups(results, TOP_GROUPS)),
+    records: sureOf(mostRecords(results, TOP_GROUPS)),
+    newest: hasRecordDates(results) ? sureOf(newestRecords(results, TOP_GROUPS)) : undefined,
   };
-  const firstSmall = smallFirstPicks(sureOnes, SMALL_FIRST);
+  const firstSmall = sureOf(smallFirstPicks(results, SMALL_FIRST));
   const firstSmallEins = new Set(firstSmall.map((g) => g.ein));
   // The later "small ones" cards skip the groups already shown up top.
-  const smallPicks = smallGroupPicks(owedUnder(sureOnes).filter((r) => !firstSmallEins.has(r.org.ein)), SMALL_PICKS);
+  const smallPicks = sureOf(smallGroupPicks(owedUnder(results).filter((r) => !firstSmallEins.has(r.org.ein)), SMALL_PICKS));
   // One median for the whole site: the number /insights prints, read from insights.json (computed here only without it).
   const half = readInsights()?.stats?.medianGroupCash ?? halfBelow(results);
   const started = claimStarted(results);

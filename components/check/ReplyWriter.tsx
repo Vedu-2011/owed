@@ -31,13 +31,13 @@ const UI = {
   },
 } as const;
 
-export function ReplyWriter({ kind, lang }: { kind: ReplyKind; lang: Lang }) {
+export function ReplyWriter({ kind, lang, doubted = false }: { kind: ReplyKind; lang: Lang; doubted?: boolean }) {
   const id = useId();
   const ui = UI[lang];
   const w = replyWordsFor(lang);
   const [askId, setAskId] = useState(true);
   const [copied, setCopied] = useState(false);
-  const text = buildReply(kind, lang, askId);
+  const text = buildReply(kind, lang, askId, doubted);
 
   if (text === null) {
     return (

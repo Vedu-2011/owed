@@ -98,7 +98,7 @@ export function NoticeView({ ein, lang }: { ein: string; lang: Lang }) {
               <rect width={qr.size} height={qr.size} fill="#FFFFFF" />
               <path d={qr.d} fill="#1C2420" />
             </svg>
-            <figcaption className="text-center text-sm text-quiet print:text-xs">{w.qrLabel}<br /><span className="break-all text-ink">{url.replace(/^https:\/\//, "")}</span></figcaption>
+            <figcaption className="text-center text-sm text-quiet print:text-xs">{doubt ? w.qrLabelDoubted : w.qrLabel}<br /><span className="break-all text-ink">{url.replace(/^https:\/\//, "")}</span></figcaption>
           </figure>
         </div>
 

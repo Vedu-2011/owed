@@ -249,7 +249,7 @@ export function checkOffer(input: OfferInput): CheckResult {
     id: k, severity: FLAG_RULES[k].severity, sources: FLAG_RULES[k].sources, values: {},
   }));
   const overListed = listedFindings(amount.cents, input.listedCents);
-  const doubted: Finding[] = input.doubt ? [{ id: `match_${input.doubt}`, severity: "warn", sources: ["sco_free"], values: {} }] : [];
+  const doubted: Finding[] = input.doubt ? [{ id: `match_${input.doubt}`, severity: "warn", sources: [], values: {} }] : [];
   const unproven = overListed.length > 0 || doubted.length > 0;
   const feeFound = fee.error ? [] : feeFindings(amount.cents, fee.value, unit).map((f) => (unproven ? unprovenFee(f, unit) : f));
   const findings = [...doubted, ...overListed, ...feeFound, ...flagFindings]

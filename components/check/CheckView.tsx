@@ -77,7 +77,7 @@ function FindingItem({ f, w, lang }: { f: Finding; w: CheckWords; lang: Lang }) 
   return (
     <li data-testid="finding" data-severity={f.severity} data-id={f.id}>
       <p>{f.severity === "stop" ? null : <strong>{w.severity[f.severity]}: </strong>}{findingText(f, lang)}</p>
-      <ul role="list" className="mt-1 flex flex-col gap-1 text-[15px]">
+      {f.sources.length === 0 ? null : <ul role="list" className="mt-1 flex flex-col gap-1 text-[15px]">
         {f.sources.map((id) => (
           <li key={id}>
             {w.sourceWord}:{" "}
@@ -85,13 +85,15 @@ function FindingItem({ f, w, lang }: { f: Finding; w: CheckWords; lang: Lang }) 
             <span className="italic">“{SOURCES[id].quote}”</span>
           </li>
         ))}
-      </ul>
+      </ul>}
     </li>
   );
 }
 
+const isDoubted = (r: CheckResult) => r.findings.some((f) => f.id === "match_wrong" || f.id === "match_unsure");
+
 function KeepRows({ r, w }: { r: CheckResult; w: CheckWords }) {
-  if (!r.keep) return <p className="text-quiet" data-testid="keep-none">{r.findings.some((f) => f.id === "match_wrong" || f.id === "match_unsure") ? w.keepDoubted : r.findings.some((f) => f.id === "amount_over_listed") ? w.keepOverListed : w.keepNoAmount}</p>;
+  if (!r.keep) return <p className="text-quiet" data-testid="keep-none">{isDoubted(r) ? w.keepDoubted : r.findings.some((f) => f.id === "amount_over_listed") ? w.keepOverListed : w.keepNoAmount}</p>;
   const rows: [string, number, string][] = [
     [w.keepYourself, r.keep.yourselfCents, "keep-yourself"],
     ...(r.keep.withFinderCents === null ? [] : [[w.keepWithFinder, r.keep.withFinderCents, "keep-finder"] as [string, number, string]]),
@@ -157,7 +159,7 @@ function Result({ r, w, lang, org, example }: { r: CheckResult; w: CheckWords; l
         <h3 className="text-xl font-semibold">{w.keepHeading}</h3>
         <KeepRows r={r} w={w} />
       </div>
-      <ReplyWriter kind={replyKind(r)} lang={lang} />
+      <ReplyWriter kind={replyKind(r)} lang={lang} doubted={isDoubted(r)} />
     </section>
   );
 }

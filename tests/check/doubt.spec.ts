@@ -15,6 +15,7 @@ for (const l of LANGS) {
       await page.goto(`${l.p}/org/${ein}`);
       await expect(page.getByTestId("match-warning")).toContainText(title);
       await expect(page.getByTestId("match-warning")).toHaveCount(1);
+      await expect(page).toHaveTitle(l.p ? /pregunte al Estado por esta coincidencia/ : /check this match with the State/);
       for (const id of ["action-card", "packet-link", "savings-kit-link", "tell-group", "sticky-claim"]) await expect(page.getByTestId(id)).toHaveCount(0);
       await expect(page.locator("main")).not.toContainText(KIT);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
@@ -27,11 +28,13 @@ for (const l of LANGS) {
       await expect(page.getByTestId("notice-maybe")).toContainText(title);
       for (const id of ["notice-proof", "notice-ids"]) await expect(page.getByTestId(id)).toHaveCount(0);
       await expect(page.locator("#notice-steps")).toHaveCount(0);
+      await expect(page.locator("main")).not.toContainText(/the proof|la prueba/i);
 
       await page.goto(`${l.p}/check?org=${ein}&fee=5&amount=1000`);
       await expect(page.getByTestId("verdict")).toHaveAttribute("data-verdict", "careful");
       await expect(page.getByTestId("findings").locator(":scope > li").first()).toContainText(title);
       await expect(page.getByTestId("verdict-box")).not.toContainText("$");
+      await expect(page.locator("main")).not.toContainText(/We will claim directly|Reclamaremos directamente/);
       for (const id of ["keep-line", "keep-yourself"]) await expect(page.getByTestId(id)).toHaveCount(0);
       expect(await page.locator(`main a[href*="amount="][href*="org=${ein}"]`).count()).toBeGreaterThan(0);
       await page.goto(`${l.p}/check?org=${ein}`);
