@@ -132,7 +132,7 @@ A short video with a voiceover, plain words, Spanish pages, a "Try it in 60 seco
 -----
 
 ## Built with
-Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Zod, GSAP, Lenis, three.js, DuckDB, Parquet, Vitest, Playwright, axe-core, Vercel, Upstash Redis
+Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Base UI, Zod, MiniSearch, GSAP, Lenis, three.js, React Three Fiber, drei, Lucide, qrcode, DuckDB, Parquet, Vitest, Playwright, axe-core, Vercel, Upstash Redis, Chrome Extensions, Claude Code, Codex
 
 ## Try-it links
 - Live site: https://owed-ashen.vercel.app

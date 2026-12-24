@@ -40,12 +40,12 @@ John V. Orth (UNC Law, emeritus; quoted with permission): the state "should hand
 ## Disclosure
 **Pre-existing work:** Owed from BUILD 4 ALL: https://devpost.com/software/owed-j7934s. **New for this event:** the "Built for this competition" list (git, after Dec 17, 5:30 PM PT; docs/gf/DISCLOSURE.md).
 **AI help:** {{aiHelp}} Blind Claude reviewers (not a person) labeled pairs. I recorded the voiceover. **I made myself:** the idea, the rules, the safety wording.
-**Third party:** public State and IRS files; the "Built with" tools plus Base UI, MiniSearch, React Three Fiber and drei.
+**Third party:** public State and IRS files; the "Built with" tools.
 
 -----
 
 ## Built with
-Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Zod, GSAP, Lenis, three.js, DuckDB, Parquet, Vitest, Playwright, axe-core, Vercel, Upstash Redis
+Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Base UI, Zod, MiniSearch, GSAP, Lenis, three.js, React Three Fiber, drei, Lucide, qrcode, DuckDB, Parquet, Vitest, Playwright, axe-core, Vercel, Upstash Redis, Chrome Extensions, Claude Code, Codex
 
 ## Try-it links
 - Live site: https://owed-ashen.vercel.app

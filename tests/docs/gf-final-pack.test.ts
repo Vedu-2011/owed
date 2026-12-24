@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { absolutize, BLOB, buildPack, BUILT_WITH, gallery, links, RAW, TAGLINE_MAX, VIDEO_SLOT } from "../../scripts/gf/final-pack.mjs";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 describe("final-pack helpers", () => {
   it("turns repo picture and doc paths into GitHub links", () => {
@@ -35,6 +35,11 @@ describe("the pack", async () => {
     expect(BUILT_WITH.length).toBeGreaterThanOrEqual(12);
     const pkg = readFileSync("package.json", "utf8");
     for (const [tag, proof] of BUILT_WITH) if (proof.startsWith("package.json")) expect(pkg, tag).toContain(`"${proof.split(" ")[1].replace(";", "")}"`);
+    // Every file or folder named as proof is really there, and no tag is listed twice.
+    for (const [tag, proof] of BUILT_WITH) for (const p of proof.match(/(?:components|lib|pipeline|extension|tests|docs)\/[\w./-]*/g) ?? []) expect(existsSync(p), `${tag}: ${p}`).toBe(true);
+    expect(new Set(BUILT_WITH.map(([t]) => t)).size).toBe(BUILT_WITH.length);
+    const list = BUILT_WITH.map(([t]) => t).join(", ");
+    for (const f of ["DEVPOST.md", "DEVPOST-PASTE.md", "DEVPOST-LONG.md"]) expect(readFileSync(`docs/gf/${f}`, "utf8"), f).toContain(`${list}\n`);
   });
   it("lists 13 gallery files and the real video link", () => {
     expect(pack.match(/^\| \d+ \| docs\/gf\/gallery-cards\//gm)).toHaveLength(13);

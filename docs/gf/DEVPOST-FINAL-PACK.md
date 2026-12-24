@@ -21,18 +21,18 @@ $3.98M is with the State, and 487 nonprofits may not know it
 ## 3. Thumbnail (project image)
 Upload docs/gf/thumbnail.jpg (1500×1000; same picture as gallery card 1's number, top-left corner kept empty for Devpost's ribbon).
 
-## 4. About the project (6729 characters; paste everything between the two lines)
+## 4. About the project (6742 characters; paste everything between the two lines)
 Pictures and doc links are full GitHub links on the `gf` branch so they show on Devpost. Check the Devpost preview: every picture should appear.
 -----
 **Aiming for: Best Practical Impact.**
 
 **Why this is fintech:** A finder's fee agreement is a financial contract. Owed checks it against California's 10% cap, flags up-front fees, and helps groups claim free.
 
-**Owed won Best Education & Social Impact at [BUILD 4 ALL](https://devpost.com/software/owed-j7934s).**
-
 The treasurer of Somis Christian Community Church in Simi Valley can open Owed, search its name and see the $1,314.20 the State holds, with proof. Owed does this for **487 nonprofits: $3,977,248.02**. One group holds $1,551,911 (39%), and the other 486 share $2,425,337.
 
-**Why I built it:** I read that California is holding [more than $15 billion](https://patch.com/california/across-ca/ca-has-15-billion-unclaimed-property-could-some-it-be-yours) in unclaimed property, some for food banks and children's hospitals, and I wondered if one person with a laptop could check it for every nonprofit. So I built Owed, which finds nonprofits' money, shows proof, and checks whether a finder's offer is fair.
+**Owed won Best Education & Social Impact at [BUILD 4 ALL](https://devpost.com/software/owed-j7934s).**
+
+**Why I built it:** I read that California is holding [more than $15 billion](https://patch.com/california/across-ca/ca-has-15-billion-unclaimed-property-could-some-it-be-yours) in unclaimed property, some for food banks and children's hospitals, and wondered if one person with a laptop could check it for every nonprofit. So I built Owed to find the money, show proof, and check finders' offers.
 
 ![Owed home](https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/01-home.png)
 
@@ -46,12 +46,12 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 | What | Result |
 |---|---|
 | Confirmed money the State holds | **$3,977,248.02** for **487** groups (State file Dec 16, 2026). $753,010.61 has a claim started |
-| Accuracy | **100 of 100 right, 0 wrong** (two AI reviewers, not a person) from names, city and ZIP; 95% range 96.3% to 100%. After a bug fix, three checks found 0 wrong in 287 decided pairs (98.7% to 100%), 3 unsure. Newest check, 300 pairs (152 rechecked): 298 right, 1 wrong, 1 unsure |
+| Accuracy | **100 of 100 right, 0 wrong** (two AI reviewers, not a person) from names, city and ZIP; 95% range 96.3% to 100%. After a bug fix, three checks found 0 wrong in 287 decided pairs (98.7% to 100%), 3 unsure. A newer 300-pair check (152 rechecked): 298 right, 1 wrong, 1 unsure |
 | Plain name search | Exact legal names find 375 of Owed's 487 groups (84.0% of the dollars); Owed adds 112. Name search returns 2,330 more properties, but 284 hit a wrong group or shared name (most others unchecked, not proven wrong) |
-| Floor | A floor: Confirmed holds only about 17% of the real matches I can find in my first check (303 pairs, 3.5% to 23.5%); a bigger second check (1,873 pairs) found about 20% (13% to 25%). AI reviewers, 95% ranges |
+| Floor | Confirmed holds only about 17% of the real matches I can find in my first check (303 pairs, 3.5% to 23.5%); a bigger second check (1,873 pairs) found about 20% (13% to 25%). AI reviewers, 95% ranges |
 | Second state, Oklahoma | $387,614.27 for 165 groups; one hospital holds 70% of it; 99 of 100 pairs right, 0 wrong, 1 unsure (95% range 94.6% to 99.8%). "Reported", not "unclaimed" (its file has no claim status) |
 
-**AI:** Claude Code wrote this event's app code, Codex some tests; no AI runs the matching or money math. **Before this competition:** I built Owed Dec 5–12, 2026 for BUILD 4 ALL: State-to-IRS matching with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** an offer checker, a letter scanner and reply writer, a claim packet, a money check-up, a Chrome extension, a money-loss page, fresh data, new accuracy checks, a research page, Oklahoma, more Spanish pages.
+**AI:** Claude Code wrote this event's app code, Codex some tests; no AI runs the matching or money math. **Before this competition:** I built Owed Dec 5–12, 2026 for BUILD 4 ALL: State-to-IRS matching with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** offer checker, letter scanner and reply writer, claim packet, money check-up, Chrome extension, money-loss page, fresh data, new accuracy checks, research page, Oklahoma, more Spanish pages.
 
 **Judge's map:** **Creativity:** https://owed-ashen.vercel.app/check, https://owed-ashen.vercel.app/research. **Execution:** https://owed-ashen.vercel.app/method. **Practical Impact:** https://owed-ashen.vercel.app/check/packet?org=770039617. **Presentation:** the video.
 
@@ -70,7 +70,7 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 ![Match with proof](https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/05-proof.png)
 
 ## Practical Impact & Relevance
-Half the groups are owed $1,450 or less. 52% of nonprofits surveyed had three months of cash or less ([Nonprofit Finance Fund, 2025](https://nff.org/wp-content/uploads/NFF-2025-Survey-Executive-Summary-1.pdf)).
+The State [mails a notice](https://www.sco.ca.gov/files-upd/guide_upd_updlaw.pdf) to the last address on file, easy to miss. Half the groups are owed $1,450 or less. 52% of nonprofits surveyed had three months of cash or less ([Nonprofit Finance Fund, 2025](https://nff.org/wp-content/uploads/NFF-2025-Survey-Executive-Summary-1.pdf)).
 
 ![Claim packet](https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/03-claim-packet.png)
 
@@ -88,15 +88,15 @@ John V. Orth (UNC Law, emeritus; quoted with permission): the state "should hand
 ## Disclosure
 **Pre-existing work:** Owed from BUILD 4 ALL: https://devpost.com/software/owed-j7934s. **New for this event:** the "Built for this competition" list (git, after Dec 17, 5:30 PM PT; https://github.com/Vedu-2011/owed/blob/gf/docs/gf/DISCLOSURE.md).
 **AI help:** Claude Code (Anthropic) wrote the app code for this event from my plans. Codex (OpenAI) wrote some of the Chrome extension's tests and reviewed code and claims; earlier, in BUILD 4 ALL, it wrote part of the matcher and data code. Claude chat and Claude Code helped me plan and draft text. Blind Claude reviewers (not a person) labeled pairs. I recorded the voiceover. **I made myself:** the idea, the rules, the safety wording.
-**Third party:** public State and IRS files; the "Built with" tools plus Base UI, MiniSearch, React Three Fiber and drei.
+**Third party:** public State and IRS files; the "Built with" tools.
 
 -----
 
-## 5. Built with (21 tags; type each and press Enter)
+## 5. Built with (25 tags; type each and press Enter)
 ```
-Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Base UI, Zod, MiniSearch, GSAP, Lenis, three.js, DuckDB, Parquet, Vitest, Playwright, axe-core, Vercel, Upstash Redis, Chrome Extensions, Claude Code, Codex
+Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Base UI, Zod, MiniSearch, GSAP, Lenis, three.js, React Three Fiber, drei, Lucide, qrcode, DuckDB, Parquet, Vitest, Playwright, axe-core, Vercel, Upstash Redis, Chrome Extensions, Claude Code, Codex
 ```
-Proof each one is really used: Next.js (package.json next 16.5) · React (package.json react 19.3) · TypeScript (package.json typescript 5) · Tailwind CSS (package.json tailwindcss 4.3) · shadcn/ui (package.json shadcn; components/ui/) · Base UI (package.json @base-ui/react; components/ui/button.tsx) · Zod (package.json zod 4; lib/schema/) · MiniSearch (package.json minisearch; lib/ui/search.ts) · GSAP (package.json gsap; lib/motion/) · Lenis (package.json lenis; lib/motion/run-home.ts) · three.js (package.json three; components/three/) · DuckDB (pipeline/load/controller.ts) · Parquet (pipeline/orgs/load.mts) · Vitest (package.json vitest 5) · Playwright (package.json @playwright/test) · axe-core (package.json @axe-core/playwright) · Vercel (hosts owed-ashen.vercel.app) · Upstash Redis (package.json @upstash/redis; lib/notus/redis.ts) · Chrome Extensions (extension/ (load unpacked)) · Claude Code (wrote the app code from my plans (disclosed)) · Codex (tests/extension/; docs/gf/CODEX-EXT-REVIEW.md (disclosed)).
+Proof each one is really used: Next.js (package.json next 16.5) · React (package.json react 19.3) · TypeScript (package.json typescript 5) · Tailwind CSS (package.json tailwindcss 4.3) · shadcn/ui (package.json shadcn; components/ui/) · Base UI (package.json @base-ui/react; components/ui/button.tsx) · Zod (package.json zod 4; lib/schema/) · MiniSearch (package.json minisearch; lib/ui/search.ts) · GSAP (package.json gsap; lib/motion/) · Lenis (package.json lenis; lib/motion/run-home.ts) · three.js (package.json three; components/three/) · React Three Fiber (package.json @react-three/fiber; components/three/CheckScene.tsx) · drei (package.json @react-three/drei; components/three/CheckScene.tsx) · Lucide (package.json lucide-react; components/org/CopyMessage.tsx) · qrcode (package.json qrcode; lib/ui/qr.ts) · DuckDB (pipeline/load/controller.ts) · Parquet (pipeline/orgs/load.mts) · Vitest (package.json vitest 5) · Playwright (package.json @playwright/test) · axe-core (package.json @axe-core/playwright) · Vercel (hosts owed-ashen.vercel.app) · Upstash Redis (package.json @upstash/redis; lib/notus/redis.ts) · Chrome Extensions (extension/ (load unpacked)) · Claude Code (wrote the app code from my plans (disclosed)) · Codex (tests/extension/; docs/gf/CODEX-EXT-REVIEW.md (disclosed)).
 
 ## 6. "Try it out" links
 - Live site: https://owed-ashen.vercel.app
@@ -114,18 +114,18 @@ Do not upload docs/gf/gallery/ (old raw screenshots) or docs/gf/writeup/ (those 
 | # | File | Caption |
 |---|---|---|
 | 1 | docs/gf/gallery-cards/01-hook.png | California is holding $3,977,248.02 for 487 nonprofits (Confirmed matches only). $753,010.61 of it already has a claim started, says the State's file. Half of them are owed $1,450 or less. One group holds $1,551,911 (39%). Without it: $2,425,337 for 486 groups. Owed finds the money, checks finder offers and shows how to claim it for free. |
-| 2 | docs/gf/gallery-cards/02-how-it-works.png | How it works. The State's file (3,938,391 rows, 3,397,770 distinct properties, because one property can list several owners) is matched to the IRS list of 205,183 nonprofits. 61,369,488 name pairs are scored by plain code, and only matches with proof are called Confirmed. Then Owed shows the free way to claim. |
-| 3 | docs/gf/gallery-cards/03-before-after.png | I built Owed Dec 5–12, 2026 for BUILD 4 ALL ($3,674,775.50 for 469 groups in the State file of Dec 2, 2026, 581 tests). For this competition I added the offer checker, the letter scanner and reply writer, the claim packet, the money check-up, the "where money gets lost" page, the "who is left behind" study, Oklahoma, fresh data ($3,977,248.02 for 487 groups in the State file of Dec 16, 2026) and more tests (1,485 in total now). |
+| 2 | docs/gf/gallery-cards/02-how-it-works.png | How it works. The State's file (3,938,391 rows, 3,397,770 distinct properties, because one property can list several owners) is matched to the IRS list of 205,183 California nonprofits. 61,369,488 name pairs are scored by plain code, and only matches with proof are called Confirmed. Then Owed shows the free way to claim. |
+| 3 | docs/gf/gallery-cards/03-before-after.png | I built Owed Dec 5–12, 2026 for BUILD 4 ALL ($3,674,775.50 for 469 groups in the State file I used then, Dec 2, 2026; 581 tests). For this competition I added the offer checker, the letter scanner and reply writer, the Chrome extension, the claim packet, the money check-up, the "where money gets lost" page, the "who is left behind" study, Oklahoma, fresh data ($3,977,248.02 for 487 groups in the State file I used, Dec 16, 2026) and more tests (1,485 in total now). |
 | 4 | docs/gf/gallery-cards/04-offer-checker.png | The offer checker. A finder asks for 25% of $1,314.20. California caps finder fees at 10%, so the most they may take is $131.42. The checker uses plain rules with sources and no AI. |
-| 5 | docs/gf/gallery-cards/05-extension.png | The Chrome extension. Owed shows up where treasurers already look: on a ProPublica Nonprofit Explorer page for a California group, a card says how much the State is holding, who holds it, the file date, and gives a "Make my claim kit" button. It also adds the 10% finder-fee warning to State Controller search results. It's free with no sign-up, makes no network calls, needs no extra permissions and runs on four sites only. It isn't in the Chrome Web Store yet, so you load it unpacked. Picture: the real ProPublica page for one matched group. |
+| 5 | docs/gf/gallery-cards/05-extension.png | The Chrome extension. Owed shows up where treasurers already look: on a ProPublica Nonprofit Explorer page for a California group, a card says how much the State is holding, who holds it, the date of the State file I used, and gives a "Make my claim kit" button. It also adds the 10% finder-fee warning to State Controller search results. It's free with no sign-up, makes no network calls, needs no extra permissions and runs on four sites only. It isn't in the Chrome Web Store yet, so you load it unpacked. Picture: the real ProPublica page for one matched group. |
 | 6 | docs/gf/gallery-cards/06-reply-writer.png | The reply writer (on "Is this offer fair?"). After a bad offer, Owed writes a short, polite "no thank you" that cites the 10% cap and asks for the State property ID. You copy it and send it yourself. The text is fixed, there's no AI, and nothing leaves the browser. |
-| 7 | docs/gf/gallery-cards/07-claim-packet.png | The claim packet (/check/packet). One printable page for a group: each payment with its State ID and who sent it, the total ($1,314.20 for this church), the most a finder could take ($131.42), and the free steps on the State's site. |
+| 7 | docs/gf/gallery-cards/07-claim-packet.png | The claim packet (/check/packet). One printable page for a group: each payment with its State ID and who sent it, the total ($1,314.20 for this group), the most a finder could take ($131.42), and the free steps on the State's site. |
 | 8 | docs/gf/gallery-cards/08-checkup.png | The money check-up (/checkup) for treasurers. Seven yes / no / not sure questions turn into a short to-do list, each tip with a number from the State's file and a source. English and Spanish, no AI, nothing stored. |
 | 9 | docs/gf/gallery-cards/09-phone.png | Every page is built for a 375-pixel phone screen. Here is the offer checker on a phone: the verdict says the fee is over California's 10% limit and shows what you keep if you claim it yourself ($1,314.20). A treasurer can check an offer while the finder is still on the line. |
 | 10 | docs/gf/gallery-cards/10-where-lost.png | Where the money gets lost. One single commission payment ($1,528,861.15, to one group) is 38.4% of Confirmed dollars. The most common kind is Accounts Payable: 149 payments, $540,099. One holder kind called "other" is 25.1%, and the top 10 holders have 62.5% (range 41.4% to 83.0%). |
 | 11 | docs/gf/gallery-cards/11-left-behind.png | Who is left behind. Of 205,183 California nonprofits, big ones (income of 50 million dollars or more) are far more likely to have Confirmed money (6.1%) than groups reporting no income (0.11%). Adjusted odds ratio 22 (range 13 to 37). Part of the reason is that the file only lists payments of about 500 dollars and up. These numbers show a pattern, but they don't show a cause. |
-| 12 | docs/gf/gallery-cards/12-accuracy-recall.png | How accurate it is, and how much it misses. Two AI reviewers (not a person) called 100 of 100 new matches right (95% range 96.3% to 100%). But the Confirmed list holds only about 17% of the real matches I can find in my first check (95% range 3.5% to 23.5%); a bigger second check (1,873 pairs) found about 20% (13% to 25%). So the headline is a floor. The 287 decided pairs with 0 wrong = 147 + 100 + 40 from three checks; the 3 of 150 not counted were "Can't tell", not wrong. |
-| 13 | docs/gf/gallery-cards/13-oklahoma.png | A second state (/ok). The same code ran on Oklahoma's file: $387,614.27 in Confirmed matches for 165 groups. A blind check found 99 right, 0 wrong and 1 unsure out of 100. Oklahoma's file has no claim status, so the page says "reported", and it is never added to the California number. |
+| 12 | docs/gf/gallery-cards/12-accuracy-recall.png | How accurate it is, and how much it misses. Two AI reviewers (not a person) called 100 of 100 new matches right (95% range 96.3% to 100%). But the Confirmed list holds only about 17% of the real matches I can find in my first check (95% range 3.5% to 23.5%); a bigger second check (1,873 pairs) found about 20% (13% to 25%). So the headline is a floor. The 287 decided pairs with 0 wrong = 147 + 100 + 40 from three checks; the 3 of 150 not counted were "Can't tell", not wrong. A newer 300-pair check, also by two AI reviewers (152 of the pairs had been checked before): 298 right, 1 wrong, 1 unsure. |
+| 13 | docs/gf/gallery-cards/13-oklahoma.png | A second state (/ok). The same code ran on Oklahoma's file: $387,614.27 in Confirmed matches for 165 groups. One hospital holds 70% of it. A blind check found 99 right, 0 wrong and 1 unsure out of 100. Oklahoma's file has no claim status, so the page says "reported", and it is never added to the California number. |
 
 ## 9. Prize picks (submission form)
 Best Practical Impact and Best Innovation.
@@ -138,7 +138,7 @@ Already inside the About text (last section). If the form has its own boxes, pas
 ```
 Pre-existing work: Owed from BUILD 4 ALL: https://devpost.com/software/owed-j7934s. New for this event: the "Built for this competition" list (git, after Dec 17, 5:30 PM PT; https://github.com/Vedu-2011/owed/blob/gf/docs/gf/DISCLOSURE.md).
 AI help: Claude Code (Anthropic) wrote the app code for this event from my plans. Codex (OpenAI) wrote some of the Chrome extension's tests and reviewed code and claims; earlier, in BUILD 4 ALL, it wrote part of the matcher and data code. Claude chat and Claude Code helped me plan and draft text. Blind Claude reviewers (not a person) labeled pairs. I recorded the voiceover. I made myself: the idea, the rules, the safety wording.
-Third party: public State and IRS files; the "Built with" tools plus Base UI, MiniSearch, React Three Fiber and drei.
+Third party: public State and IRS files; the "Built with" tools.
 ```
 
 **AI disclosure box:**
