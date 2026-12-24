@@ -16,8 +16,12 @@ describe("README.md", () => {
     expect(readme).toBe(buildReadme());
   });
 
-  it("has no placeholder left", () => {
+  it("has no placeholder left, and runs the browser tests on the real data (site and test command)", () => {
     expect(readme).not.toMatch(/\{\{|\}\}|<LIVE URL>/);
+    // On sample data some browser tests fail, so both commands need OWED_DATA=live.
+    expect(readme).toMatch(/^OWED_DATA=live npm run dev$/m);
+    expect(readme).toMatch(/^OWED_DATA=live npx playwright test$/m);
+    expect(readme).not.toMatch(/^(?!.*OWED_DATA=live).*npx playwright test/m);
   });
 
   it("headline equals the live index to the cent, with the State file date", () => {
@@ -42,12 +46,6 @@ describe("README.md", () => {
     expect(readme).toContain("For learning and checking only. Not financial or legal advice.");
     expect(readme).toMatch(/## AI disclosure/);
     expect(readme).toContain("not a person");
-  });
-
-  it("runs the browser tests on the real data, on the site and in the test command (sample data fails some)", () => {
-    expect(readme).toMatch(/^OWED_DATA=live npm run dev$/m);
-    expect(readme).toMatch(/^OWED_DATA=live npx playwright test$/m);
-    expect(readme).not.toMatch(/^(?!.*OWED_DATA=live).*npx playwright test/m);
   });
 
   it("every local link points to a file that exists", () => {
