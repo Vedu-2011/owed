@@ -27,7 +27,7 @@ describe("README.md", () => {
     expect(readme).toContain(`**${usd}**`);
     expect(readme).toContain(`**${idx.totals.confirmed.orgsWithCash}**`);
     const [y, m, d] = String(ins.fileDate).split("-").map(Number);
-    expect(readme).toContain(`State file dated ${MONTHS[m - 1]} ${d}, ${y}`);
+    expect(readme).toContain(`the State's ${MONTHS[m - 1]} ${d}, ${y} file`);
   });
 
   it("State rows, IRS groups and pairs equal pipeline.json", () => {
