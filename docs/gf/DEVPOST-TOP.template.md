@@ -2,21 +2,21 @@
 
 **The treasurer of {{example.name}} in {{example.city}} can open Owed, type the church's name, see the {{example.cash}} the State holds, with proof, and print a claim packet.**
 
-**Why this is fintech:** Finders offer to get this money back for a cut. That agreement is a financial contract; Owed checks it against California's 10% cap and flags up-front fees.
+**Why this is fintech:** A finder's offer to recover this money for a cut is a financial contract; Owed checks it against California's 10% cap and flags up-front fees.
 
 Owed found money like this for **{{totals.confirmed.orgsWithCash}} nonprofits: ${{totals.confirmed.cents}}**. One group holds {{skew.topCash}} ({{skew.topShare}}), and the other {{skew.restOrgs}} share {{skew.restCash}}.
 
 **Owed won Best Education & Social Impact at [BUILD 4 ALL](https://devpost.com/software/owed-j7934s).**
 
-**Why I built it:** I read that California is holding [{{state.total}}]({{state.totalUrl}}) in unclaimed property, some for food banks and children's hospitals, and wondered if one person with a laptop could check it for every nonprofit.
-
-![Owed home](docs/gf/writeup/01-home.png)
+**Why I built it:** I read that California is holding [{{state.total}}]({{state.totalUrl}}) in unclaimed property, some for food banks and children's hospitals, and wondered if one person with a laptop could check every nonprofit.
 
 ### Try it in 60 seconds
-1. **Check a finder's offer** (made-up: 25% fee, money up front): https://owed-ashen.vercel.app/check?amount={{example.amount}}&org={{example.ein}}&fee=25&upfront=1&ex=1
+![demo](docs/gf/writeup/07-core-action.gif)
+*Type "Somis", get the claim kit.*
+1. **Check a finder's offer** (made-up): https://owed-ashen.vercel.app/check?amount={{example.amount}}&org={{example.ein}}&fee=25&upfront=1&ex=1
 2. **Print a claim packet:** https://owed-ashen.vercel.app/check/packet?org={{example.ein}}
 3. **Where money gets lost:** https://owed-ashen.vercel.app/insights
-4. **Chrome extension** (2-minute install): https://owed-ashen.vercel.app/extension shows a group's money on ProPublica
+4. **Chrome extension:** https://owed-ashen.vercel.app/extension shows a group's money on ProPublica
 
 ### Results
 **Almost every AI-checked match was right; the total is a floor.**
@@ -31,4 +31,4 @@ Owed found money like this for **{{totals.confirmed.orgsWithCash}} nonprofits: $
 
 **AI:** Claude Code wrote this event's app code, Codex some tests; no AI runs the matching or money math. **Before this competition:** I built Owed Dec 5–12, 2026 for BUILD 4 ALL: State-to-IRS matching with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** offer checker, letter scanner and reply writer, claim packet, money check-up, Chrome extension, money-loss page, fresh data, new accuracy checks, research page, Oklahoma, more Spanish pages.
 
-**Judge's map:** **Creativity:** https://owed-ashen.vercel.app/check, https://owed-ashen.vercel.app/research. **Execution:** https://owed-ashen.vercel.app/method. **Practical Impact:** https://owed-ashen.vercel.app/check/packet?org={{example.ein}}. **Presentation:** https://youtu.be/pB50a5Devnc
+**Judge's map:** **Creativity:** https://owed-ashen.vercel.app/research. **Execution:** https://owed-ashen.vercel.app/method. **Practical Impact:** https://owed-ashen.vercel.app/check/packet?org={{example.ein}}. **Presentation:** https://youtu.be/pB50a5Devnc

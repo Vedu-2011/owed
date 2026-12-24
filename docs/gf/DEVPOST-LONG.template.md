@@ -13,15 +13,20 @@ Owed
 ## Creativity & Innovation
 **An offer checker and a research page, built from the State's own files.**
 
-![The checker's verdict on a real group](docs/gf/writeup/02-check-verdict.png)
+![The checker's verdict on a made-up offer](docs/gf/writeup/02-check-verdict.png)
+*A made-up offer on a real group's {{example.cash}}: 25% and paid up front. Owed says "Stop", quotes the law and shows what the group keeps.*
 
 ![Where nonprofit money gets lost](docs/gf/writeup/04-insights.png)
+*Where the money gets lost: each kind of payment, biggest first, with how many payments and groups it covers.*
 
 1. **Is this offer fair?** (`/check`, also in Spanish). A treasurer types the amount and the finder's fee, and ticks anything that happened (money up front, a bank login, a Social Security number, a rush, "only we can claim it"). Owed checks it against California's 10 percent cap and says "Stop", "Be careful" or "Nothing I checked breaks the rules", with the law quoted and what the group keeps. Example: on {{example.cash}} (a real group page) the most a finder may charge is {{example.cap}}, so the group keeps at least {{example.keep}}. Plain rules in code, no AI. The app does not save the answers; they sit in the page's own link. {{savingsSentence}}
 
 2. **Where nonprofit money gets lost** (`/insights`, also in Spanish). The Confirmed dollars grouped by kind of payment, by who was holding it (banks, insurers, health care, payment companies, government offices, other) and by size, plus the biggest holders by name, as the State's file spells them. It ends with a short "how a treasurer can stop this" list. One payment type, {{topType.label}}, is {{topType.share}} of the dollars, because a single {{topProperty.dollars}} payment sits in it, so the page shows payment counts next to dollars. Holders in "Other" are {{holderOther.share}} of the dollars: the name did not tell my keyword rules what kind of company it was, and the page says so.
 
 3. **Who is left behind, a research page with the data.** I compared the {{lb.confirmed}} groups with Confirmed money to all {{lb.orgs}} California groups in the IRS file, by size, age and field (`/research`). Groups with 50 million dollars or more in income are far more likely to have Confirmed money ({{lb.bigRate}}) than groups reporting no income ({{lb.zeroRate}}); adjusted odds ratio {{lb.bigOdds}}, partly because my file only holds payments of about 500 dollars and up. The raw rates ({{lb.bigRate}} and {{lb.zeroRate}}) and the adjusted odds ratio are two different measures, so they give different "times as likely" numbers. Groups ruled exempt before 1950 are more likely ({{lb.oldRate}}; adjusted odds ratio {{lb.oldOdds}}) and groups ruled in 2020 or later rarely are ({{lb.newRate}}; {{lb.newOdds}}). Health care stands out ({{lb.healthRate}}; {{lb.healthOdds}}). These are associations, not causes, and one organization holds most of the health care dollars. The data is in a download pack (the Confirmed and Likely files, a codebook, how to reproduce, and a validation report). The Confirmed list holds only about {{recall.pct}} of the real matches I can find in my first check; a bigger second check found about {{recall2.pct}} ({{recall2.lo}} to {{recall2.hi}}), so the big number is a floor. AI reviewers, not a person, did all the labeling, and no person has checked the statistics.
+
+![The research page's download pack](docs/gf/writeup/05-proof.png)
+*The research page: the paper, the CSV files and a codebook, free to download.*
 
 ### The law in plain words (what the checker uses)
 California Code of Civil Procedure §1582, read in the State Controller's law book (Feb 2026):
@@ -41,8 +46,6 @@ The cap does not apply to county probated estates. The checker covers cash prope
 ### What it does (the old parts, still in the app)
 **Search, proof, free claim steps.**
 
-![A match with its proof](docs/gf/writeup/05-proof.png)
-
 Search for a group or a town. A group page lists each amount with its State ID and a plain sentence on why I think it is that group. Every match is Confirmed or Likely, and only Confirmed is added into the big number. A three-step claim page, a "tell this group" notice, a county and town map, a "this is not us" button, and a page where you type two names and watch the computer decide.
 
 ### How I built it
@@ -57,13 +60,18 @@ Two public files: the State Controller's unclaimed-property download (the {{file
 ## Practical Impact & Relevance
 **It is hard for a busy treasurer to tell a fair offer from a bad one.**
 
-![The problem and the home page](docs/gf/writeup/01-home.png)
+![The home page's first screen](docs/gf/writeup/01-home.png)
+*The first screen: the Confirmed total, the number of nonprofits, and a box to type your group's name.*
+
+![The result after typing Somis](docs/gf/writeup/06-found-money.png)
+*Type "Somis": Owed finds the church's money, has the claim kit ready, and gives the next step.*
 
 Many nonprofits run on thin cash. In the Nonprofit Finance Fund's 2025 survey, {{nff.share}} of the groups that answered had three months of cash or less. When the State is holding a few hundred or a few thousand dollars for them, it matters. Half of the groups Owed found are owed {{halfBelow}} or less.
 
 Claiming is free on the State Controller's site. But the State's own brochure says a "finder" may charge up to 10 percent, and the FTC warns that an upfront "processing" fee is a scam. The rules are public, but a busy treasurer may not know where to look.
 
 ![A printable claim packet](docs/gf/writeup/03-claim-packet.png)
+*The claim packet: a checklist and the State ID, filled in for this group. Claiming is free.*
 
 ## Presentation & Clarity
 **A short video with a voiceover, plain words, Spanish pages, a "Try it in 60 seconds" box above, and a page of sources with dates.** Limits are stated below, next to the numbers they limit.

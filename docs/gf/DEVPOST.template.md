@@ -9,22 +9,26 @@ Owed
 {{top}}
 
 ## Creativity & Innovation
-![Checker verdict](docs/gf/writeup/02-check-verdict.png)
+![verdict](docs/gf/writeup/02-check-verdict.png)
+*25% up front? Owed says "Stop."*
 
 **Owed answers a finder's offer with "Stop", "Be careful" or "Nothing I checked breaks the rules".** `/check` takes the amount, fee and warning signs; the 10% cap is [Code of Civil Procedure §1582](https://www.sco.ca.gov/files-upd/guide_upd_updlaw.pdf). Never pay anyone to claim.
 
-![Where money gets lost](docs/gf/writeup/04-insights.png)
+![insights](docs/gf/writeup/04-insights.png)
+*Lost money by kind, with counts.*
 
 ## Execution & Functionality
 **A second computer, with the State's Dec 23 file, found the same {{totals.confirmed.orgsWithCash}} groups and ${{totals.confirmed.cents}}** (docs/gf/REPRODUCE-MINI.md).
 - **Fresh data:** IRS list posted {{irsPosted}}; State rows new since {{newSince.prev}} hold {{newSince.cash}} for {{newSince.groups}} groups.
 
-![Match with proof](docs/gf/writeup/05-proof.png)
+![research](docs/gf/writeup/05-proof.png)
+*Free paper, CSVs and codebook.*
 
 ## Practical Impact & Relevance
-**Half the groups are owed {{halfBelow}} or less.** The State [mails a notice](https://www.sco.ca.gov/files-upd/guide_upd_updlaw.pdf) to the last address on file, easy to miss. {{nff.share}} of nonprofits surveyed had three months of cash or less ([Nonprofit Finance Fund, 2025](https://nff.org/wp-content/uploads/NFF-2025-Survey-Executive-Summary-1.pdf)).
+**Half the groups are owed {{halfBelow}} or less.** The State [mails a notice](https://www.sco.ca.gov/files-upd/guide_upd_updlaw.pdf) to the last known address, easy to miss. {{nff.share}} of nonprofits surveyed had three months of cash or less ([Nonprofit Finance Fund, 2025](https://nff.org/wp-content/uploads/NFF-2025-Survey-Executive-Summary-1.pdf)).
 
-![Claim packet](docs/gf/writeup/03-claim-packet.png)
+![found](docs/gf/writeup/06-found-money.png)
+*Money found, claim kit ready.*
 
 ## Presentation & Clarity
 **A script fills most numbers from the repo's own files.**
@@ -33,14 +37,14 @@ Owed
 **John V. Orth (UNC Law, emeritus; quoted with permission): the state "should handle their unclaimed property the same way it handles unclaimed property belonging to anyone."** He did not review Owed; nothing here is an endorsement. I added a law note.
 
 ## The plain limit
-**A match can be wrong.** The reviewers saw only names and addresses, which my rule also uses. Only the State decides who gets paid. "Up to {{feeCeiling}} in fees" is a ceiling (every group pays 10%). It isn't money anyone saved. **For learning and checking only. Not financial or legal advice.** California only. No native speaker has read the Spanish.
+**A match can be wrong.** Reviewers saw only names and addresses, which my rule also uses. Only the State decides who gets paid. "Up to {{feeCeiling}} in fees" is a ceiling (every group pays 10%), not money anyone saved. **For learning and checking only. Not financial or legal advice.** California only. No native speaker has read the Spanish.
 
-**Similar work.** Owed is not the first. [ca-unclaimed-nonprofits](https://github.com/zaydmulani09/ca-unclaimed-nonprofits) reports {{peer.total}} with a looser rule: name plus ZIP or city, and smaller payments. Owed needs name, city, and ZIP or street. [New York State](https://ag.ny.gov/press-release/2026/attorney-general-james-and-comptroller-dinapoli-encourage-charities-and) searched its list for charities.
+**Similar work.** Owed is not the first. [ca-unclaimed-nonprofits](https://github.com/zaydmulani09/ca-unclaimed-nonprofits) reports {{peer.total}} with a looser rule: name plus ZIP or city. Owed needs name, city, and ZIP or street. [New York State](https://ag.ny.gov/press-release/2026/attorney-general-james-and-comptroller-dinapoli-encourage-charities-and) searched its list for charities.
 
 ## Disclosure
-**Pre-existing work:** Owed from BUILD 4 ALL: https://devpost.com/software/owed-j7934s. **New for this event:** the "Built for this competition" list (git, after Dec 17, 5:30 PM PT; docs/gf/DISCLOSURE.md).
+**Pre-existing work:** Owed from BUILD 4 ALL: https://devpost.com/software/owed-j7934s. **New for this event:** "Built for this competition" list (git, after Dec 17, 5:30 PM PT; docs/gf/DISCLOSURE.md).
 **AI help:** {{aiHelp}} Blind Claude reviewers (not a person) labeled pairs. I recorded the voiceover. **I made myself:** the idea, the rules, the safety wording.
-**Third party:** public State and IRS files; the "Built with" tools.
+**Third party:** public State and IRS files; "Built with" tools.
 
 -----
 

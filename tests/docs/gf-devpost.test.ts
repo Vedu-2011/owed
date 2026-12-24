@@ -106,12 +106,15 @@ describe("docs/gf/DEVPOST.md", () => {
     expect(text.slice(0, 80)).toContain("Aiming for: Best Practical Impact");
     expect(buildDevpostLong()).toContain("## Presentation & Clarity");
   });
-  it("has a tagline with the real number, and the five picture files exist", () => {
+  it("has a tagline with the real number, and its pictures (the GIF + four cuts here, all seven in the long one) exist", () => {
     const vals = buildValues();
     expect(filled).toContain(`${vals["tagline.money"]} held for ${vals["totals.confirmed.orgsWithCash"]} nonprofits: find yours, claim it free`);
-    for (const n of ["01-home", "02-check-verdict", "03-claim-packet", "04-insights", "05-proof"]) {
-      expect(text).toContain(`docs/gf/writeup/${n}.png`);
-      expect(existsSync(path.join(ROOT, `docs/gf/writeup/${n}.png`))).toBe(true);
+    const long = buildDevpostLong();
+    const short = ["07-core-action.gif", "02-check-verdict.png", "04-insights.png", "05-proof.png", "06-found-money.png"];
+    for (const n of short) expect(text).toContain(`docs/gf/writeup/${n}`);
+    for (const n of [...short, "01-home.png", "03-claim-packet.png"]) {
+      expect(long).toContain(`docs/gf/writeup/${n}`);
+      expect(existsSync(path.join(ROOT, `docs/gf/writeup/${n}`))).toBe(true);
     }
   });
   it("keeps the experts section honest: no names and no endorsement", () => {

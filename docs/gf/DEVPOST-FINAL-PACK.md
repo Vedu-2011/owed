@@ -21,28 +21,28 @@ $3.98M held for 487 nonprofits: find yours, claim it free
 ## 3. Thumbnail (project image)
 Upload docs/gf/thumbnail.jpg (1500×1000; same picture as gallery card 1's number, top-left corner kept empty for Devpost's ribbon).
 
-## 4. About the project (6827 characters; paste everything between the two lines)
+## 4. About the project (6817 characters; paste everything between the two lines)
 Pictures and doc links are full GitHub links on the `gf` branch so they show on Devpost. Check the Devpost preview: every picture should appear.
 -----
 **Aiming for: Best Practical Impact.**
 
 **The treasurer of Somis Christian Community Church in Simi Valley can open Owed, type the church's name, see the $1,314.20 the State holds, with proof, and print a claim packet.**
 
-**Why this is fintech:** Finders offer to get this money back for a cut. That agreement is a financial contract; Owed checks it against California's 10% cap and flags up-front fees.
+**Why this is fintech:** A finder's offer to recover this money for a cut is a financial contract; Owed checks it against California's 10% cap and flags up-front fees.
 
 Owed found money like this for **487 nonprofits: $3,977,248.02**. One group holds $1,551,911 (39%), and the other 486 share $2,425,337.
 
 **Owed won Best Education & Social Impact at [BUILD 4 ALL](https://devpost.com/software/owed-j7934s).**
 
-**Why I built it:** I read that California is holding [more than $15 billion](https://patch.com/california/across-ca/ca-has-15-billion-unclaimed-property-could-some-it-be-yours) in unclaimed property, some for food banks and children's hospitals, and wondered if one person with a laptop could check it for every nonprofit.
-
-![Owed home](https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/01-home.png)
+**Why I built it:** I read that California is holding [more than $15 billion](https://patch.com/california/across-ca/ca-has-15-billion-unclaimed-property-could-some-it-be-yours) in unclaimed property, some for food banks and children's hospitals, and wondered if one person with a laptop could check every nonprofit.
 
 ### Try it in 60 seconds
-1. **Check a finder's offer** (made-up: 25% fee, money up front): https://owed-ashen.vercel.app/check?amount=1314.20&org=770039617&fee=25&upfront=1&ex=1
+![demo](https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/07-core-action.gif)
+*Type "Somis", get the claim kit.*
+1. **Check a finder's offer** (made-up): https://owed-ashen.vercel.app/check?amount=1314.20&org=770039617&fee=25&upfront=1&ex=1
 2. **Print a claim packet:** https://owed-ashen.vercel.app/check/packet?org=770039617
 3. **Where money gets lost:** https://owed-ashen.vercel.app/insights
-4. **Chrome extension** (2-minute install): https://owed-ashen.vercel.app/extension shows a group's money on ProPublica
+4. **Chrome extension:** https://owed-ashen.vercel.app/extension shows a group's money on ProPublica
 
 ### Results
 **Almost every AI-checked match was right; the total is a floor.**
@@ -57,26 +57,30 @@ Owed found money like this for **487 nonprofits: $3,977,248.02**. One group hold
 
 **AI:** Claude Code wrote this event's app code, Codex some tests; no AI runs the matching or money math. **Before this competition:** I built Owed Dec 5–12, 2026 for BUILD 4 ALL: State-to-IRS matching with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** offer checker, letter scanner and reply writer, claim packet, money check-up, Chrome extension, money-loss page, fresh data, new accuracy checks, research page, Oklahoma, more Spanish pages.
 
-**Judge's map:** **Creativity:** https://owed-ashen.vercel.app/check, https://owed-ashen.vercel.app/research. **Execution:** https://owed-ashen.vercel.app/method. **Practical Impact:** https://owed-ashen.vercel.app/check/packet?org=770039617. **Presentation:** https://youtu.be/pB50a5Devnc
+**Judge's map:** **Creativity:** https://owed-ashen.vercel.app/research. **Execution:** https://owed-ashen.vercel.app/method. **Practical Impact:** https://owed-ashen.vercel.app/check/packet?org=770039617. **Presentation:** https://youtu.be/pB50a5Devnc
 
 
 ## Creativity & Innovation
-![Checker verdict](https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/02-check-verdict.png)
+![verdict](https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/02-check-verdict.png)
+*25% up front? Owed says "Stop."*
 
 **Owed answers a finder's offer with "Stop", "Be careful" or "Nothing I checked breaks the rules".** `/check` takes the amount, fee and warning signs; the 10% cap is [Code of Civil Procedure §1582](https://www.sco.ca.gov/files-upd/guide_upd_updlaw.pdf). Never pay anyone to claim.
 
-![Where money gets lost](https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/04-insights.png)
+![insights](https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/04-insights.png)
+*Lost money by kind, with counts.*
 
 ## Execution & Functionality
 **A second computer, with the State's Dec 23 file, found the same 487 groups and $3,977,248.02** (https://github.com/Vedu-2011/owed/blob/gf/docs/gf/REPRODUCE-MINI.md).
 - **Fresh data:** IRS list posted Dec 8, 2026; State rows new since Dec 2 hold $168,848.71 for 33 groups.
 
-![Match with proof](https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/05-proof.png)
+![research](https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/05-proof.png)
+*Free paper, CSVs and codebook.*
 
 ## Practical Impact & Relevance
-**Half the groups are owed $1,450 or less.** The State [mails a notice](https://www.sco.ca.gov/files-upd/guide_upd_updlaw.pdf) to the last address on file, easy to miss. 52% of nonprofits surveyed had three months of cash or less ([Nonprofit Finance Fund, 2025](https://nff.org/wp-content/uploads/NFF-2025-Survey-Executive-Summary-1.pdf)).
+**Half the groups are owed $1,450 or less.** The State [mails a notice](https://www.sco.ca.gov/files-upd/guide_upd_updlaw.pdf) to the last known address, easy to miss. 52% of nonprofits surveyed had three months of cash or less ([Nonprofit Finance Fund, 2025](https://nff.org/wp-content/uploads/NFF-2025-Survey-Executive-Summary-1.pdf)).
 
-![Claim packet](https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/03-claim-packet.png)
+![found](https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/06-found-money.png)
+*Money found, claim kit ready.*
 
 ## Presentation & Clarity
 **A script fills most numbers from the repo's own files.**
@@ -85,14 +89,14 @@ Owed found money like this for **487 nonprofits: $3,977,248.02**. One group hold
 **John V. Orth (UNC Law, emeritus; quoted with permission): the state "should handle their unclaimed property the same way it handles unclaimed property belonging to anyone."** He did not review Owed; nothing here is an endorsement. I added a law note.
 
 ## The plain limit
-**A match can be wrong.** The reviewers saw only names and addresses, which my rule also uses. Only the State decides who gets paid. "Up to $397,724.80 in fees" is a ceiling (every group pays 10%). It isn't money anyone saved. **For learning and checking only. Not financial or legal advice.** California only. No native speaker has read the Spanish.
+**A match can be wrong.** Reviewers saw only names and addresses, which my rule also uses. Only the State decides who gets paid. "Up to $397,724.80 in fees" is a ceiling (every group pays 10%), not money anyone saved. **For learning and checking only. Not financial or legal advice.** California only. No native speaker has read the Spanish.
 
-**Similar work.** Owed is not the first. [ca-unclaimed-nonprofits](https://github.com/zaydmulani09/ca-unclaimed-nonprofits) reports $14.2 million with a looser rule: name plus ZIP or city, and smaller payments. Owed needs name, city, and ZIP or street. [New York State](https://ag.ny.gov/press-release/2026/attorney-general-james-and-comptroller-dinapoli-encourage-charities-and) searched its list for charities.
+**Similar work.** Owed is not the first. [ca-unclaimed-nonprofits](https://github.com/zaydmulani09/ca-unclaimed-nonprofits) reports $14.2 million with a looser rule: name plus ZIP or city. Owed needs name, city, and ZIP or street. [New York State](https://ag.ny.gov/press-release/2026/attorney-general-james-and-comptroller-dinapoli-encourage-charities-and) searched its list for charities.
 
 ## Disclosure
-**Pre-existing work:** Owed from BUILD 4 ALL: https://devpost.com/software/owed-j7934s. **New for this event:** the "Built for this competition" list (git, after Dec 17, 5:30 PM PT; https://github.com/Vedu-2011/owed/blob/gf/docs/gf/DISCLOSURE.md).
+**Pre-existing work:** Owed from BUILD 4 ALL: https://devpost.com/software/owed-j7934s. **New for this event:** "Built for this competition" list (git, after Dec 17, 5:30 PM PT; https://github.com/Vedu-2011/owed/blob/gf/docs/gf/DISCLOSURE.md).
 **AI help:** Claude Code (Anthropic) wrote the app code for this event from my plans. Codex (OpenAI) wrote some of the Chrome extension's tests and reviewed code and claims; earlier, in BUILD 4 ALL, it wrote part of the matcher and data code. Claude chat and Claude Code helped me plan and draft text. Blind Claude reviewers (not a person) labeled pairs. I recorded the voiceover. **I made myself:** the idea, the rules, the safety wording.
-**Third party:** public State and IRS files; the "Built with" tools.
+**Third party:** public State and IRS files; "Built with" tools.
 
 -----
 
@@ -140,9 +144,9 @@ Already inside the About text (last section). If the form has its own boxes, pas
 
 **Pre-existing work / what is new:**
 ```
-Pre-existing work: Owed from BUILD 4 ALL: https://devpost.com/software/owed-j7934s. New for this event: the "Built for this competition" list (git, after Dec 17, 5:30 PM PT; https://github.com/Vedu-2011/owed/blob/gf/docs/gf/DISCLOSURE.md).
+Pre-existing work: Owed from BUILD 4 ALL: https://devpost.com/software/owed-j7934s. New for this event: "Built for this competition" list (git, after Dec 17, 5:30 PM PT; https://github.com/Vedu-2011/owed/blob/gf/docs/gf/DISCLOSURE.md).
 AI help: Claude Code (Anthropic) wrote the app code for this event from my plans. Codex (OpenAI) wrote some of the Chrome extension's tests and reviewed code and claims; earlier, in BUILD 4 ALL, it wrote part of the matcher and data code. Claude chat and Claude Code helped me plan and draft text. Blind Claude reviewers (not a person) labeled pairs. I recorded the voiceover. I made myself: the idea, the rules, the safety wording.
-Third party: public State and IRS files; the "Built with" tools.
+Third party: public State and IRS files; "Built with" tools.
 ```
 
 **AI disclosure box:**
@@ -160,12 +164,11 @@ Claude Code (Anthropic) wrote the app code for this event from my plans. Codex (
 |---|---|
 | 200 in a browser (Cloudflare blocks scripts) | https://devpost.com/software/owed-j7934s |
 | 200 | https://patch.com/california/across-ca/ca-has-15-billion-unclaimed-property-could-some-it-be-yours |
-| 200 | https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/01-home.png |
+| 404 | https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/07-core-action.gif |
 | 200 | https://owed-ashen.vercel.app/check?amount=1314.20&org=770039617&fee=25&upfront=1&ex=1 |
 | 200 | https://owed-ashen.vercel.app/check/packet?org=770039617 |
 | 200 | https://owed-ashen.vercel.app/insights |
 | 200 | https://owed-ashen.vercel.app/extension |
-| 200 | https://owed-ashen.vercel.app/check |
 | 200 | https://owed-ashen.vercel.app/research |
 | 200 | https://owed-ashen.vercel.app/method |
 | 200 | https://youtu.be/pB50a5Devnc |
@@ -175,7 +178,7 @@ Claude Code (Anthropic) wrote the app code for this event from my plans. Codex (
 | 200 | https://github.com/Vedu-2011/owed/blob/gf/docs/gf/REPRODUCE-MINI.md |
 | 200 | https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/05-proof.png |
 | 200 | https://nff.org/wp-content/uploads/NFF-2025-Survey-Executive-Summary-1.pdf |
-| 200 | https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/03-claim-packet.png |
+| 404 | https://raw.githubusercontent.com/Vedu-2011/owed/gf/docs/gf/writeup/06-found-money.png |
 | 200 | https://github.com/zaydmulani09/ca-unclaimed-nonprofits |
 | 200 | https://ag.ny.gov/press-release/2026/attorney-general-james-and-comptroller-dinapoli-encourage-charities-and |
 | 200 | https://github.com/Vedu-2011/owed/blob/gf/docs/gf/DISCLOSURE.md |
