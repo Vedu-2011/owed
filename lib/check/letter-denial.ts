@@ -42,7 +42,8 @@ const ASK =
   "ask(?:ing|ed)?|request(?:ing)?|requir(?:e|ing)|need|want|collect(?:ing)?|charg(?:e|ing)|accept|take|pay|owe|(?:be|been)\\s+(?:asked|charged|required)|(?:have|need)\\s+to(?:\\s+pay)?|pague|" +
   "pedimos|pediremos|pedir[aá]n?|pedir[ií]amos|vamos\\s+a\\s+(?:pedir|cobrar)|solicitamos|solicitaremos|solicitar[aá]n?|cobramos|cobraremos|cobrar[aá]n?|exigimos|exigiremos|necesitamos|requerimos|aceptamos|(?:tiene|tendr[aá])\\s+que\\s+pagar|paga(?:r[aá])?";
 const ADVICE = "e-?mail|mail|text|share|give|send|provide|tell|reveal|disclose|comparta|d[eé]|env[ií]e|mande|revele|entregue|diga";
-const DENY_VERB = rx(`${NB}(?:${NEG})\\s+${ADV}${CLITIC}(?:${ASK}|${ADVICE})${NA}`, "gi");
+const NOBODY = "(?:nobody|no\\s+one|none\\s+of\\s+us|nadie)(?:\\s+(?:at|in|from|here|our|the|company|team|office|will|would|should|can|ever|de|en|nuestr[oa]|empresa|equipo|le|va|a))*";
+const DENY_VERB = rx(`${NB}(?:(?:${NEG})\\s+${ADV}${CLITIC}(?:${ASK}|${ADVICE})|${NOBODY}\\s+(?:${ASK}))${NA}`, "gi");
 const DENY_HEDGED = rx(`${NB}(?:${NEG})\\s+${HEDGE}\\s+${CLITIC}(?:${ASK})${NA}|${NB}${HEDGE}\\s+(?:(?:do|does|will|would)\\s+)?(?:${NEG})\\s+${CLITIC}(?:${ASK})${NA}`, "gi");
 const NO_THING = "fees?|payments?|charges?|costs?|money|deposits?|cuotas?|pagos?|costos?|cargos?|tarifas?|dinero|dep[oó]sitos?";
 const DENY_NONE = rx(`${NB}(?:no|without(?:\\s+any)?|sin(?:\\s+ning[uú]na?)?|zero|(?:pay|owe)s?\\s+(?:us\\s+)?nothing|(?:no\\s+hay|sin)\\s+(?:que\\s+pagar\\s+)?nada)${NA}(?:\\s+(?:${NO_THING})${NA})?`, "gi");
@@ -140,6 +141,28 @@ const SAFE = new Set((
   "comisión tarifa ciento porcentaje cobramos cobra pague paga pago recuperado recuperada recibe reciba recibir quiere decida leer lea pregunte preguntas pregunta"
 ).split(" "));
 
+const NEGS = word("no|not|never|cannot|without|nothing|[a-z]+n['’]t|nunca|jam[aá]s|sin|nada", "gi");
+const CANT_PAY = word("(?:can\\s*not|can['’]t|won['’]t|will\\s+not|no\\s+(?:podemos|puede))\\s+(?:pay|claim|help|file|get|pagar\\w*|ayudar\\w*|reclamar\\w*)");
+const PRICE_TALK = /%|\b(?:fee|pay|pays|payment|paid|earn|charge|percent|percentage|comisi[oó]n|tarifa|pago|paga|pague|cobramos|porcentaje)(?![A-Za-zÀ-ÿ])/i;
+const TIED = word("when|once|before|after|until|if|not|no|first|want|need|like|receive[ds]?|get|cuando|antes|despu[eé]s|si|hasta|primero|necesit\\w+|quer\\w+|recib\\w+");
+const WE_ARE_STATE = word("(?:we\\s+are|we['’]re|i\\s+am|i['’]m|this\\s+is|our|somos|soy|est[ae]\\s+es|nuestr[oa])(?!\\s+(?:not|no)\\b)[^.!?]*(?:official|california(?:['’]s)?|state(?:['’]s)?|government|controller(?:['’]s)?|agency|office|oficial|estado|gobierno|contralor(?:[ií]a)?|agencia|oficina)");
+/** Safe words can still make a demand: "No deposit, no money", "Our 8% is paid when you file", "We are the official office". */
+function demands(part: string): boolean {
+  if (CANT_PAY.test(part)) return true;
+  if (NOT_STATE_ANY.test(part)) return false;
+  if ((part.match(NEGS) ?? []).length > 1) return true;
+  const rest = part.replace(PAID_AFTER, " ");
+  if (WE_ARE_STATE.test(rest) && !NEGS_ONCE.test(rest)) return true;
+  // A denial of its own ("You pay nothing up front") is judged by safeSentence.
+  if (reachesAny(rest)) return false;
+  return PRICE_TALK.test(part) && TIED.test(rest);
+}
+const NEGS_ONCE = rx(NEGS.source);
+const reachesAny = (part: string): boolean => [DENY_VERB, DENY_NONE].some((shape) => {
+  const m = [...part.matchAll(shape)][0];
+  return m !== undefined && onlyPlain(part.slice(m.index + m[0].length));
+});
+
 /** Safe words only. "$2,000", "8%" and ca.gov addresses are fine; any other digit is not. */
 function onlySafe(part: string): boolean {
   const rest = part.toLowerCase().replace(/’/g, "'")
@@ -151,6 +174,7 @@ function onlySafe(part: string): boolean {
 
 /** A sentence is safe when it is all safe words, or a plain denial of its own ("We never ask for your PIN"). */
 function safeSentence(part: string): boolean {
+  if (demands(part)) return false;
   if (onlySafe(part)) return true;
   if (NOT_STATE_ANY.test(part) && !/[$\d]/.test(part)) return true;
   for (const shape of [DENY_VERB, DENY_NONE]) {
@@ -161,15 +185,25 @@ function safeSentence(part: string): boolean {
 }
 const NOT_STATE_ANY = rx("^[\\s,]*(?:we|i|this\\s+company)\\s+(?:are|am|is|do|have|has)(?:\\s+not|n['’]t|\\s+no\\s+ties)[\\s,]+(?:(?:to|the|a|an|any|work|for|with|from|by|of|or|in|way|part|affiliated|connected|related|endorsed|associated|california|state|state['’]s|government|agency|controller|controller['’]s|office)[\\s,.]*)+$");
 
+/** The last letter's unsafe sentences, so a long letter is worked out once. Only in this page's memory. */
+let read: { text: string; unsafe: readonly { from: number; to: number }[] } | null = null;
+
 /** Every sentence but the one from `start` to `end`, and the words that lead into that one. */
 function restIsSafe(text: string, start: number, end: number): boolean {
-  let from = 0;
-  for (const part of text.split(/((?<=[.!?])\s+|;|\n\s*\n)/)) {
-    const to = from + part.length;
-    if ((to <= start || from >= end) && !safeSentence(part)) return false;
-    from = to;
+  if (read?.text !== text) {
+    let from = 0;
+    const known = new Map<string, boolean>();
+    const unsafe: { from: number; to: number }[] = [];
+    for (const part of text.split(/((?<=[.!?])\s+|;|\n\s*\n)/)) {
+      const safe = known.get(part) ?? safeSentence(part);
+      known.set(part, safe);
+      if (!safe) unsafe.push({ from, to: from + part.length });
+      from += part.length;
+    }
+    read = { text, unsafe };
   }
-  return true;
+  // The sentence the phrase sits in is judged on its own, so one overlapping entry is fine.
+  return read.unsafe.every((p) => p.to > start && p.from < end);
 }
 
 /** "If you do not pay the processing fee": a threat, not a denial. */

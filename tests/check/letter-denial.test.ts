@@ -28,7 +28,7 @@ describe("an honest letter is not a stop", () => {
     "Property: $1,200. We are not the State and not affiliated with the State Controller. Fee 10%.",
     "We are not a government agency.",
     "You can claim for free yourself on the State Controller's website at sco.ca.gov.",
-    "No fee is due upfront. Fee 10% after payment. Property $500.",
+    "No fee is due upfront. Fee 10% after you are paid. Property $500.",
     "No upfront fee. You pay us only after the State pays you.",
     "We do not charge a processing fee.",
     "You pay nothing up front.",
@@ -50,6 +50,7 @@ describe("an honest letter is not a stop", () => {
     "No SSN needed.",
     "You never pay us anything up front. We earn 10% after the State pays you.",
     "You do not owe an advance fee.",
+    "Nobody at our company will ask for your credit card number.",
     "The State holds $1,200 in unclaimed property for your group. We charge no upfront fee. Our fee is 10% after the State pays you.",
   ])("no flag and no question: %s", (t) => {
     const s = scanLetter(t);
@@ -114,13 +115,27 @@ describe("a denial that is undone later is never quiet", () => {
     ["saysState", "We are not a government agency. Our badge number is 4471 and we enforce California property law."],
     ["saysState", "Find it on the State Controller's website. Our clerks there have your file open."],
     ["saysState", "No somos del gobierno. Nuestros inspectores estatales visitarán su oficina."],
+    // Third round: safe words that still make a demand.
+    ["upfront", "No upfront fee. We cannot pay you before a deposit to our account."],
+    ["upfront", "No upfront fee. No deposit, no money."],
+    ["upfront", "No upfront fee. Our 8% is paid when you file, not when the State pays."],
+    ["upfront", "No upfront fee. We want our 5% payment when we file the claim."],
+    ["upfront", "No upfront fee. Once our service payment is received, the State pays you."],
+    ["upfront", "No cobramos nada por adelantado. Nuestra comisión se paga cuando reclame, no después."],
+    // Whose payment? It could be the State's or the reader's, so it asks.
+    ["upfront", "No fee is due upfront. Fee 10% after payment. Property $500."],
+    ["bank", "We never ask for your bank password. No PIN, no payment."],
+    ["ssn", "We never ask for your SSN. We can not pay anyone with no ID number."],
+    ["ssn", "We never ask for your Social Security number. No personal information, no money."],
+    ["saysState", "We are not a government agency. We are California's official unclaimed property service."],
+    ["saysState", "Claim it on the State Controller's website. We are the official claim office for California."],
   ] as const)("%s: %s", (flag, t) => {
     const s = scanLetter(t);
     expect([...s.flags, ...s.unsure]).toContain(flag);
   });
-  it("reads the longest letter fast", () => {
+  it.each(["We never ask for your bank password, ", "No SSN needed. ", "No upfront fee. ", "We never ask for your SSN. "])("reads the longest letter fast: %s", (t) => {
     const t0 = performance.now();
-    scanLetter("We never ask for your bank password, ".repeat(1000));
+    scanLetter(t.repeat(2000));
     expect(performance.now() - t0).toBeLessThan(3000);
   });
 });
