@@ -116,14 +116,20 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
             </h1>
             <div className="fx-hero-words">
               <p className="fx-what" data-testid="hero-what">{s.what}</p>
-              {showSample ? <TrySampleButton sample={{ ein: showSample.ein, name: showSample.name }} orgBase={t.orgBase} label={s.tryIt} /> : null}
+              {showSample ? <TrySampleButton sample={{ ein: showSample.ein, name: showSample.name }} orgBase={t.orgBase} label={DATA_SOURCE === "sample" ? s.tryPractice : s.tryIt} /> : null}
             </div>
             <div id="hero-search" className="fx-way">
               <Suspense fallback={<HeroSearch rows={[]} defaultQuery="" {...searchProps} sample={samplePicture} />}>
                 {searchParams.then((sp) => {
                   // Only a ?q= link gets the rows in the HTML (so it works without JavaScript); others fetch them once.
                   const q = firstString(sp.q);
-                  return <HeroSearch rows={q.trim() ? groupRows(results) : []} defaultQuery={q} {...searchProps} sample={samplePicture} />;
+                  return (
+                    <>
+                      {/* Without JavaScript the box above keeps its first state, so a search must not show the sample as its answer. */}
+                      {q.trim() ? <noscript><style>{".fx-sample{display:none}"}</style></noscript> : null}
+                      <HeroSearch rows={q.trim() ? groupRows(results) : []} defaultQuery={q} {...searchProps} sample={samplePicture} />
+                    </>
+                  );
                 })}
               </Suspense>
             </div>

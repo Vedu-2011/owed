@@ -37,8 +37,32 @@ for (const home of ["/", "/es"]) {
   }
 }
 
+test("a second click after a failed load tries again, and a repeat click moves focus back to the result", async ({ page }) => {
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  await page.route("**/api/action**", (r) => r.abort());
+  await page.getByTestId("try-sample").click();
+  await expect(page.getByTestId("action-failed")).toBeVisible();
+  await page.unroute("**/api/action**");
+  for (let i = 0; i < 2; i++) {
+    await page.getByTestId("try-sample").click();
+    await expect(page.getByTestId("action-card")).toBeVisible();
+    await expect(page.getByTestId("action-title")).toBeFocused();
+  }
+});
+
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
+  test("a search never shows the sample group as its answer, and the menu does not cover the headline", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/?q=oakland");
+    await expect(page.getByTestId("hero-sample").first()).toBeHidden();
+    await page.goto("/");
+    await expect(page.getByTestId("hero-sample").first()).toBeVisible();
+    const menu = await page.locator(".cap").boundingBox();
+    const headline = await page.getByTestId("headline").boundingBox();
+    expect(headline!.y).toBeGreaterThanOrEqual(menu!.y + menu!.height);
+  });
   test("the same button opens that group's proof page", async ({ page }) => {
     await page.goto("/");
     await page.getByTestId("try-sample").click();

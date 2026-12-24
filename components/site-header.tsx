@@ -83,7 +83,7 @@ export function SiteHeader() {
         </button>
       </div>
       {/* Without JavaScript the Menu button cannot open, so the links simply show. */}
-      <noscript><style>{".cap-nav{display:block!important}.cap-menu{display:none!important}@media(max-width:1023px){.cap{flex-wrap:wrap;border-radius:26px}.cap-nav{position:static!important;order:3;width:100%;box-shadow:none!important;padding:0 0 8px!important;background:transparent!important}}"}</style></noscript>
+      <noscript><style>{".cap-nav{display:block!important}.cap-menu{display:none!important}@media(max-width:1023px){.site-cap{height:auto;position:static}.cap{flex-wrap:wrap;border-radius:26px}.cap-nav{position:static!important;order:3;width:100%;box-shadow:none!important;padding:0 0 8px!important;background:transparent!important}}"}</style></noscript>
     </header>
   );
 }

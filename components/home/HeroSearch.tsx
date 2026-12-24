@@ -1,6 +1,6 @@
 "use client";
 // The search box in the hero. Results show as you type (MiniSearch, in the browser).
-// Without JavaScript the same form sends ?q= and the server renders the same list.
+// The same form also sends ?q=, and the server page then holds the list (it needs JavaScript to be put in place).
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 import type { ActionData } from "@/lib/check/action";
@@ -46,6 +46,8 @@ export function HeroSearch({ rows: givenRows, defaultQuery, lang, orgBase, actio
   const [announce, setAnnounce] = useState("");
   // The "try it" button names its group, so its card can open before the list of groups has loaded.
   const [sampleEin, setSampleEin] = useState<string | null>(null);
+  // Counts the tries, so a second click loads the card again (after a failed load), moves focus and is read out again.
+  const [tries, setTries] = useState(0);
   const panelRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -66,10 +68,12 @@ export function HeroSearch({ rows: givenRows, defaultQuery, lang, orgBase, actio
       const { ein, name } = (e as CustomEvent<TrySample>).detail;
       e.preventDefault(); // tells the button that the search box took it
       if (inputRef.current) inputRef.current.value = name;
-      setQuery(name); setTyped(false); setAnnounce(""); setSampleEin(ein); setPicked(ein);
-      // On a phone the panel sits under the button: bring it up so the result is what you see.
+      setQuery(name); setTyped(false); setAnnounce(""); setSampleEin(ein); setPicked(ein); setTries((n) => n + 1);
+      // On a phone the panel sits under the button: bring it up so the result is what you see. On a wide screen the
+      // panel is beside the button, so the page stays still unless the result would be off the screen.
       const panel = panelRef.current;
-      if (panel && panel.getBoundingClientRect().top > window.innerHeight * 0.3) panel.scrollIntoView({ block: "start" });
+      const low = window.matchMedia("(min-width: 1024px)").matches ? 0.6 : 0.3;
+      if (panel && panel.getBoundingClientRect().top > window.innerHeight * low) panel.scrollIntoView({ block: "start" });
     };
     window.addEventListener(TRY_SAMPLE_EVENT, onTry);
     return () => window.removeEventListener(TRY_SAMPLE_EVENT, onTry);
@@ -157,7 +161,7 @@ export function HeroSearch({ rows: givenRows, defaultQuery, lang, orgBase, actio
                   ← {a.back}
                 </button>
               ) : null}
-              <ActionPicker ein={activeEin} lang={lang} groupHref={`${orgBase}/${activeEin}`} focusOnShow={picked !== null} onData={onData} />
+              <ActionPicker key={`${activeEin}-${trying ? tries : 0}`} ein={activeEin} lang={lang} groupHref={`${orgBase}/${activeEin}`} focusOnShow={picked !== null} onData={onData} />
             </div>
           ) : found.length > 0 ? (
             <>

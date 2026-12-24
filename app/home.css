@@ -70,8 +70,9 @@
 @media (max-width: 639px) { .fx-try { width: 100%; } }
 
 /* the search panel (components/home/HeroSearch.tsx): the app itself, with one real result under the box */
-.fx-way { min-width: 0; margin-top: 28px; scroll-margin-top: calc(var(--cap-h) + 4px); }
-.fx-panel { display: grid; gap: 14px; padding: 16px; border-radius: 16px; background: var(--o-paper); color: var(--color-ink); scroll-margin-top: calc(var(--cap-h) + 4px); }
+/* the page already keeps 7rem free for the menu (globals.css); this takes back what the capsule does not need */
+.fx-way { min-width: 0; margin-top: 28px; scroll-margin-top: -1.75rem; }
+.fx-panel { display: grid; gap: 14px; padding: 16px; border-radius: 16px; background: var(--o-paper); color: var(--color-ink); scroll-margin-top: -1.75rem; }
 .fx-panel > * { min-width: 0; }
 .fx-hero .fx-panel :focus-visible { outline-color: var(--color-focus); }
 .fx-sample { padding: 18px; border-radius: 12px; background: var(--color-green-tint); }
