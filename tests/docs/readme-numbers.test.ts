@@ -21,6 +21,7 @@ describe("README.md", () => {
     // On sample data some browser tests fail, so both commands need OWED_DATA=live.
     expect(readme).toMatch(/^OWED_DATA=live npm run dev$/m);
     expect(readme).toMatch(/^OWED_DATA=live npx playwright test$/m);
+    expect(readme.indexOf("\nOWED_DATA=live npm run dev\n")).toBeLessThan(readme.indexOf("\nOWED_DATA=live npx playwright test\n"));
     expect(readme).not.toMatch(/^(?!.*OWED_DATA=live).*npx playwright test/m);
   });
 

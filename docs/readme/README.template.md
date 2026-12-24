@@ -102,16 +102,24 @@ Exact input files (sizes and SHA-256), commit, run key and commands:
 reloading the same file with the same code and DuckDB version gives the same run key. The published Dec 16 key was made before this fix, so
 rerunning it should give the same rows, not the same key. Rerun on a second computer: [docs/gf/REPRODUCE-MINI.md](docs/gf/REPRODUCE-MINI.md).
 
-You need Node 22.18 or newer. The site runs without DuckDB, but the full test suite and the data rerun need its command-line tool:
+You need Node 22.18 or newer. The site runs without DuckDB, but the full test suite and the data rerun need its command-line tool.
+On a Mac with [Homebrew](https://brew.sh):
 
 ```bash
-uv tool install duckdb-cli==2.0.1   # or, on a Mac: brew install duckdb
-duckdb --version
+brew install duckdb
 ```
 
-Install, then check the code and the data (the last line scans the published data for anything that looks like a private person):
+Anywhere else, with [uv](https://docs.astral.sh/uv/):
 
 ```bash
+uv tool install duckdb-cli==2.0.1
+```
+
+Get the code, install, then check the code and the data (the last line scans the published data for anything that looks like a private person):
+
+```bash
+git clone https://github.com/Vedu-2011/owed.git
+cd owed
 npm ci
 npm run typecheck && npm test
 npm run audit
@@ -135,6 +143,7 @@ npx playwright install chromium
 OWED_DATA=live npx playwright test
 ```
 
+On Linux, use `npx playwright install --with-deps chromium` instead (it may ask for your password).
 If the site is not on port 3000, put its address in front: `BASE_URL=http://localhost:3001 OWED_DATA=live npx playwright test`.
 With the sample data running instead, some of these tests fail.
 

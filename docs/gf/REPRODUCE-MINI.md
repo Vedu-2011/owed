@@ -88,7 +88,7 @@ I set `OWED_FILE_DATE=2026-12-23` so the output carries the right date.
 5. **`npx --offline tsx` needs tsx already cached.** It is not in `package.json`. With an empty npm cache the command fails.
 6. **The Dec 16 State file cannot be downloaded any more,** so nobody can start from the published input using the official link.
 7. **`npx playwright test` needs a server already running** (port 3000, or set `BASE_URL`) and Playwright's browsers installed.
-   The README says neither.
+   The README says neither. Both the site and the test command also need `OWED_DATA=live`. (All fixed in the README on Dec 23.)
 8. REPRODUCE.md gives the match time as both "about 25 minutes" and "about 28 minutes".
 9. **The published run key cannot be reproduced, even with the right input.** The State loader saves its rows in no fixed order, so the
    file's hash changes every time. Four loads of the same Dec 23 file gave four different hashes. Three of those files were
