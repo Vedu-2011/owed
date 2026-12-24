@@ -27,14 +27,14 @@ Owed
 California Code of Civil Procedure §1582, read in the State Controller's law book (Feb 2026):
 - The fee may be "not in excess of 10 percent of the recovered property."
 - An agreement is invalid if it "requires the owner to pay a fee or compensation prior to approval of the claim".
-- An agreement is also invalid, at any fee, if it is made "between the date a report is filed" and "the date the property is paid or delivered" to the State (§1582(a)(1)(A)). So a finder's deal signed after the report but before the State has the money is not valid.
+- An agreement is also invalid, at any fee, if it is made "between the date a report is filed" and "the date the property is paid or delivered" to the State (§1582(a)(1)(A)). So a finder's deal signed after the report but before the State has the money is not valid. The checker does not test this rule.
 - The finder must tell the owner what the property is, that the Controller holds it, and where to claim it directly.
 The cap does not apply to county probated estates. The checker covers cash property claims by a finder and cannot know your whole situation.
 
 ## Execution & Functionality
 **Fresh data, a blind accuracy check, and tests for every rule.**
 
-- **Fresh data.** I used the State's {{fileDate}} file (the State replaces it every Thursday) and the IRS list posted {{irsPosted}}. I re-ran the whole match on both with the same rules. {{newSince.groups}} groups and {{newSince.cash}} are new State rows since the {{newSince.prev}} file. Compared with the BUILD 4 ALL submission (Dec 2 State file, Nov 10 IRS list), the number of groups with Confirmed money went from 469 to {{totals.confirmed.orgsWithCash}} (${{totals.confirmed.cents}} now). That second change is bigger because it counts every property that joined or left the Confirmed list (92 joined, 39 left), from the newer IRS list as well as the newer State file. I ran the match from scratch twice and the two outputs were identical.
+- **Fresh data.** I used the State's {{fileDate}} file (the State's page says it updates every Thursday) and the IRS list posted {{irsPosted}}. I re-ran the whole match on both with the same rules. {{newSince.groups}} groups and {{newSince.cash}} are new State rows since the {{newSince.prev}} file. Compared with the BUILD 4 ALL submission (Dec 2 State file, Nov 10 IRS list), the number of groups with Confirmed money went from 469 to {{totals.confirmed.orgsWithCash}} (${{totals.confirmed.cents}} now). That second change is bigger because it counts every property that joined or left the Confirmed list (92 joined, 39 left), from the newer IRS list as well as the newer State file. I ran the match from scratch twice and the two outputs were identical.
 - **A new accuracy check** on {{acc.pairs}} newly matched pairs. Two AI reviewers (not a person), each alone and blind, saw only names, city and ZIP. They called {{acc.right}} of {{acc.pairs}} right and {{acc.wrong}} wrong (95% range {{acc.low}}–100%). That is a small sample, and both reviewers said "same" for every pair, so it shows no wrong match was visible from those fields. It is not a statewide rate.
 - **A bigger check on Dec 23**, {{a300.pairs}} Confirmed pairs, this time with street addresses: AI reviewers called {{a300.right}} right, {{a300.wrong}} wrong (a school matched to its booster club) and {{a300.unsure}} unsure (95% range {{a300.low}} to {{a300.high}} of the decided pairs). {{a300.again}} of the pairs were in earlier checks, so I do not add it to the {{blind.pairs}}.
 
@@ -76,7 +76,7 @@ A short video with a voiceover, plain words, Spanish pages, a "Try it in 60 seco
 - Owed is not the State. Claiming is free on the State Controller's site. Never pay anyone to claim.
 - A match can be wrong. No result does not mean nothing is owed.
 - "Up to {{feeCeiling}} in fees" is a ceiling: it assumes every group paid a finder the full 10%. It is not money anyone saved.
-- Accuracy numbers come from two AI reviewers, not a person, on small samples. A person has not checked them. Recall is low: Confirmed holds only about {{recall.pct}} of the real matches I can find in my first check; a bigger second check found about {{recall2.pct}} ({{recall2.lo}} to {{recall2.hi}}). So the total is probably too low. How I did the first check in the table above: a wide search for look-alike pairs that ignores city and ZIP, then I drew 491 pairs with fixed random seeds (including the best 4 candidates of each of 100 randomly drawn IRS groups), two AI reviewers labeled them blind, and I scaled the labels up by group (docs/VALIDATION.md, section 3).
+- Accuracy numbers come from AI reviewers (two per check, plus a tie-breaker in the newest one), not a person, on small samples. A person has not checked them. Recall is low: Confirmed holds only about {{recall.pct}} of the real matches I can find in my first check; a bigger second check found about {{recall2.pct}} ({{recall2.lo}} to {{recall2.hi}}). So the total is probably too low. How I did the first check in the table above: a wide search for look-alike pairs that ignores city and ZIP, then I drew 491 pairs with fixed random seeds (including the best 4 candidates of each of 100 randomly drawn IRS groups), two AI reviewers labeled them blind, and I scaled the labels up by group (docs/VALIDATION.md, section 3).
 - The big number is California only; Oklahoma has its own page and is never added in. The Spanish pages have not been read by a native speaker.
 - Real people are not shown. Rows that look like a person are removed by rules, and rules can miss one.
 
@@ -88,7 +88,7 @@ A short video with a voiceover, plain words, Spanish pages, a "Try it in 60 seco
 **Third party.** Public State and IRS files; Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Zod, DuckDB, Parquet, Vitest, Playwright, axe-core, Vercel, Upstash Redis, GSAP, Lenis, three.js, React Three Fiber and drei (motion and 3D). Licenses: Method page credits.
 
 ## Sources
-- State Controller, Download Unclaimed Property Records: https://sco.ca.gov/upd_download_property_records.html (I used the {{fileDate}} file; the State replaces it every Thursday)
+- State Controller, Download Unclaimed Property Records: https://sco.ca.gov/upd_download_property_records.html (I used the {{fileDate}} file; the State's page says it updates every Thursday)
 - IRS, Exempt Organizations Business Master File: https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf (posted {{irsPosted}})
 - State Controller, Unclaimed Property Law and Regulations (CCP §1582, Feb 2026): https://www.sco.ca.gov/files-upd/guide_upd_updlaw.pdf
 - State Controller brochure ("you may directly claim your property free of charge."): https://www.sco.ca.gov/Files-EO/ucp_brochure.pdf

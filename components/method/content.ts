@@ -125,7 +125,7 @@ export const METHOD_EN: MethodStrings = {
       title: "IRS list of California tax-exempt groups",
       who: "Internal Revenue Service",
       rows: [
-        { label: "IRS posted it", value: I.posted.value },
+        { label: "IRS file date", value: I.posted.value },
         { label: "Downloaded", value: I.downloaded.value },
         { label: "File size", value: `${I.bytes.value} bytes` },
         { label: "Groups (rows)", value: I.rows.value },

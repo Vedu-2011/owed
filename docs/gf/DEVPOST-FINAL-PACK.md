@@ -21,7 +21,7 @@ $3.98M is with the State, and 487 nonprofits may not know it
 ## 3. Thumbnail (project image)
 Upload docs/gf/thumbnail.jpg (1500×1000; same picture as gallery card 1's number, top-left corner kept empty for Devpost's ribbon).
 
-## 4. About the project (6733 characters; paste everything between the two lines)
+## 4. About the project (6729 characters; paste everything between the two lines)
 Pictures and doc links are full GitHub links on the `gf` branch so they show on Devpost. Check the Devpost preview: every picture should appear.
 -----
 **Aiming for: Best Practical Impact.**
@@ -46,9 +46,9 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 | What | Result |
 |---|---|
 | Confirmed money the State holds | **$3,977,248.02** for **487** groups (State file Dec 16, 2026). $753,010.61 has a claim started |
-| Accuracy | **100 of 100 right, 0 wrong** (two AI reviewers, not a person) from names, city and ZIP; 95% range 96.3% to 100%. After a bug fix, three checks found 0 wrong in 287 decided pairs (98.7% to 100%), 3 unsure. Newest check, 300 pairs: 298 right, 1 wrong, 1 unsure |
+| Accuracy | **100 of 100 right, 0 wrong** (two AI reviewers, not a person) from names, city and ZIP; 95% range 96.3% to 100%. After a bug fix, three checks found 0 wrong in 287 decided pairs (98.7% to 100%), 3 unsure. Newest check, 300 pairs (152 rechecked): 298 right, 1 wrong, 1 unsure |
 | Plain name search | Exact legal names find 375 of Owed's 487 groups (84.0% of the dollars); Owed adds 112. Name search returns 2,330 more properties, but 284 hit a wrong group or shared name (most others unchecked, not proven wrong) |
-| Floor | The total's a floor, because Confirmed holds only about 17% of the real matches I can find in my first check (303 pairs, 3.5% to 23.5%); a bigger second check (1,873 pairs) found about 20% (13% to 25%). AI reviewers, 95% ranges |
+| Floor | A floor: Confirmed holds only about 17% of the real matches I can find in my first check (303 pairs, 3.5% to 23.5%); a bigger second check (1,873 pairs) found about 20% (13% to 25%). AI reviewers, 95% ranges |
 | Second state, Oklahoma | $387,614.27 for 165 groups; one hospital holds 70% of it; 99 of 100 pairs right, 0 wrong, 1 unsure (95% range 94.6% to 99.8%). "Reported", not "unclaimed" (its file has no claim status) |
 
 **AI:** Claude Code wrote this event's app code, Codex some tests; no AI runs the matching or money math. **Before this competition:** I built Owed Dec 5–12, 2026 for BUILD 4 ALL: State-to-IRS matching with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** an offer checker, a letter scanner and reply writer, a claim packet, a money check-up, a Chrome extension, a money-loss page, fresh data, new accuracy checks, a research page, Oklahoma, more Spanish pages.

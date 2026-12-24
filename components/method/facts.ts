@@ -34,7 +34,7 @@ export const CONTROLLER_FACTS = {
 } satisfies Record<string, Fact>;
 
 export const IRS_FACTS = {
-  posted: { value: "December 7, 2026", check: "IRS list posted: December 7, 2026", file: NOTES.controller },
+  posted: { value: "December 7, 2026", check: "IRS file date: December 7, 2026", file: NOTES.controller },
   downloaded: { value: "December 17, 2026", check: "IRS list downloaded: December 17, 2026", file: NOTES.controller },
   bytes: { value: "35,547,799", check: "IRS file bytes: 35,547,799", file: NOTES.controller },
   rows: { value: "205,183", check: "IRS rows: 205,183", file: NOTES.controller },

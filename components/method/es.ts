@@ -53,7 +53,7 @@ export const METHOD_ES: MethodStrings = {
       title: "Lista del IRS de grupos de California exentos de impuestos",
       who: "Servicio de Impuestos Internos (IRS)",
       rows: [
-        { label: "El IRS la publicó", value: esDateText(I.posted.value) },
+        { label: "Fecha del archivo del IRS", value: esDateText(I.posted.value) },
         { label: "Descargado", value: esDateText(I.downloaded.value) },
         { label: "Tamaño del archivo", value: `${I.bytes.value} bytes` },
         { label: "Grupos (filas)", value: I.rows.value },

@@ -311,7 +311,7 @@ for dates; `stat` for bytes; `wc -l` minus the header for IRS rows). tests/metho
 - Unique properties: 3,397,770 (`uniqueProperties`)
 - Organization-looking rows: 287,207 (`organizationRows`)
 - Properties with an organization-looking row: 285,891 (`propertiesWithOrganization`)
-- IRS list posted: December 7, 2026 (`last-modified: Mon, 07 Dec 2026 05:12:07 GMT`)
+- IRS file date: December 7, 2026 (the IRS page gives 12/08/2026 as the posting date; `last-modified: Mon, 07 Dec 2026 05:12:07 GMT`)
 - IRS list downloaded: December 17, 2026 (response `date: Fri, 18 Dec 2026 01:48:18 GMT`, which is Dec 17, 5:48 PM Pacific)
 - IRS file bytes: 35,547,799
 - IRS rows: 205,183
