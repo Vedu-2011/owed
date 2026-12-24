@@ -9,7 +9,7 @@ Owed
 ## Field: Tagline (60 characters or less)
 $3.98M held for 487 nonprofits: find yours, claim it free
 
-## Field: About the project (paste everything between the two lines; 6509 characters)
+## Field: About the project (paste everything between the two lines; 6503 characters)
 -----
 **Aiming for: Best Practical Impact.**
 
@@ -21,7 +21,7 @@ Owed found money like this for **487 nonprofits: $3,977,248.02**. One group hold
 
 **Owed won Best Education & Social Impact at [BUILD 4 ALL](https://devpost.com/software/owed-j7934s).**
 
-**Why I built it:** I read that California is holding [more than $15 billion](https://patch.com/california/across-ca/ca-has-15-billion-unclaimed-property-could-some-it-be-yours) in unclaimed property, some for food banks and children's hospitals, and wondered if one person with a laptop could check every nonprofit.
+**Why I built it:** California is holding [more than $15 billion](https://patch.com/california/across-ca/ca-has-15-billion-unclaimed-property-could-some-it-be-yours) in unclaimed property, some for food banks and children's hospitals, so I wanted to see if one person with a laptop could check every nonprofit.
 
 ### Try it in 60 seconds
 ![demo](docs/gf/writeup/07-core-action.gif)

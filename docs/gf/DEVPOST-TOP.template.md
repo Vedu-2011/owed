@@ -8,7 +8,7 @@ Owed found money like this for **{{totals.confirmed.orgsWithCash}} nonprofits: $
 
 **Owed won Best Education & Social Impact at [BUILD 4 ALL](https://devpost.com/software/owed-j7934s).**
 
-**Why I built it:** I read that California is holding [{{state.total}}]({{state.totalUrl}}) in unclaimed property, some for food banks and children's hospitals, and wondered if one person with a laptop could check every nonprofit.
+**Why I built it:** California is holding [{{state.total}}]({{state.totalUrl}}) in unclaimed property, some for food banks and children's hospitals, so I wanted to see if one person with a laptop could check every nonprofit.
 
 ### Try it in 60 seconds
 ![demo](docs/gf/writeup/07-core-action.gif)
