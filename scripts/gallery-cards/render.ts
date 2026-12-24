@@ -230,7 +230,7 @@ export function cards(): Card[] {
     },
     {
       file: "10-where-lost.png",
-      caption: `Where the money gets lost. One single ${v["topType.label"].toLowerCase().replace(/s$/, "")} payment (${v["topProperty.dollars"]}, to one group) is ${v["topType.share"]} of Confirmed dollars. The most common kind is ${common.label}: ${common.payments} payments, ${common.cash}. Companies reported this money to the State; the State has it now. Companies whose names don't show what kind they are reported ${v["holderOther.share"]}, and the top 10 companies reported ${v["hold.top10"]} (range ${v["hold.top10Lo"]} to ${v["hold.top10Hi"]}).`,
+      caption: `Where the money gets lost. One single ${v["topType.label"].toLowerCase().replace(/s$/, "")} payment (${v["topProperty.dollars"]}, to one group) is ${v["topType.share"]} of Confirmed dollars. The most common kind is ${common.label}: ${common.payments} payments, ${common.cash}. Companies reported this money to the State; the State has it now. The top 10 companies reported ${v["hold.top10"]} (range ${v["hold.top10Lo"]} to ${v["hold.top10Hi"]}), and ${v["holderOther.share"]} came from companies whose kind I could not tell from the name.`,
       html: page(`${kick(10, "Where the money gets lost")}
 <h1>Most of the money comes from one payment and a few companies.</h1>
 <div class="row">

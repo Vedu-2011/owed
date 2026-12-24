@@ -37,6 +37,20 @@ describe("amount against the State's list", () => {
     expect(r.verdict).toBe("stop");
     expect(r.findings.map((f) => f.id)).toEqual(["fee_over_cap", "amount_over_listed"]);
   });
+  it("a flat dollar fee is not called 'under the limit' on an amount I did not find, and still stops over 10% of it", () => {
+    expect(ids("5000", { fee: "$200", feeUnit: "usd" })).toEqual(["amount_over_listed", "fee_unknown"]);
+    const over = check("5000", { fee: "$1400", feeUnit: "usd" });
+    expect(over.verdict).toBe("stop");
+    expect(over.findings[0].values.overCents).toBeUndefined();
+    expect(ids("1314.20", { fee: "$100", feeUnit: "usd" })).toEqual(["fee_under_cap"]);
+  });
+  it.each(["wrong", "unsure"] as const)("a %s match: careful, warning first, no money promised", (doubt) => {
+    const r = checkOffer({ amount: "1000", fee: "5", doubt });
+    expect(r.verdict).toBe("careful");
+    expect(r.findings.map((f) => f.id)).toEqual([`match_${doubt}`, "fee_under_cap"]);
+    expect(r.keep).toBeNull();
+    for (const lang of ["en", "es"] as const) for (const f of r.findings) expect(findingText(f, lang)).not.toContain("$");
+  });
   it("no known group, no listed money or no amount: nothing changes", () => {
     for (const listedCents of [null, undefined, 0]) expect(ids("999999", { listedCents })).toEqual(["fee_under_cap"]);
     expect(ids("")).not.toContain("amount_over_listed");

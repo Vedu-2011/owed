@@ -91,7 +91,7 @@ function FindingItem({ f, w, lang }: { f: Finding; w: CheckWords; lang: Lang }) 
 }
 
 function KeepRows({ r, w }: { r: CheckResult; w: CheckWords }) {
-  if (!r.keep) return <p className="text-quiet" data-testid="keep-none">{r.findings.some((f) => f.id === "amount_over_listed") ? w.keepOverListed : w.keepNoAmount}</p>;
+  if (!r.keep) return <p className="text-quiet" data-testid="keep-none">{r.findings.some((f) => f.id === "match_wrong" || f.id === "match_unsure") ? w.keepDoubted : r.findings.some((f) => f.id === "amount_over_listed") ? w.keepOverListed : w.keepNoAmount}</p>;
   const rows: [string, number, string][] = [
     [w.keepYourself, r.keep.yourselfCents, "keep-yourself"],
     ...(r.keep.withFinderCents === null ? [] : [[w.keepWithFinder, r.keep.withFinderCents, "keep-finder"] as [string, number, string]]),
@@ -175,7 +175,9 @@ async function FormAndResult({ searchParams, w, lang }: { searchParams: Promise<
   const form = readCheckForm(await searchParams);
   const org = orgCash(form.org);
   const known = org && org.confirmedCents > 0 ? form.org : null;
-  const result = form.submitted ? checkOffer({ ...form.input, listedCents: known && org ? org.confirmedCents : null }) : null;
+  const result = form.submitted ? checkOffer({ ...form.input, listedCents: known && org ? org.confirmedCents : null, doubt: org?.doubt }) : null;
+  // A doubted group stays in the links, so its warning is still there after a sample or a scanned letter.
+  const linkOrg = known ?? (org?.doubt ? form.org : null);
   const c = centerFor(lang);
   return (
     <>
@@ -192,9 +194,9 @@ async function FormAndResult({ searchParams, w, lang }: { searchParams: Promise<
         </>
       )}
       <div className="flex flex-col gap-8 print:hidden">
-        {form.org ? <OrgCard c={c} lang={lang} orgId={form.org} org={org} showPacket={!result} /> : null}
-        <LetterScanner lang={lang} base={w.checkHref} org={known} />
-        <SamplePicker c={c} base={w.checkHref} amountCents={known && org ? org.confirmedCents : SAMPLE_AMOUNT_CENTS} org={known} />
+        {form.org && !(result && org?.doubt && result.errors.length === 0) ? <OrgCard c={c} lang={lang} orgId={form.org} org={org} showPacket={!result} /> : null}
+        <LetterScanner lang={lang} base={w.checkHref} org={linkOrg} />
+        <SamplePicker c={c} base={w.checkHref} amountCents={known && org ? org.confirmedCents : SAMPLE_AMOUNT_CENTS} org={linkOrg} />
         <Form w={w} form={form} action={w.checkHref} amount={prefillAmount(form, org)} />
       </div>
     </>

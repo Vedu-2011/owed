@@ -1,4 +1,6 @@
 // The proof panel and the "other groups in this town" list for a group page. Server components.
+import { doubtOf } from "@/lib/check/doubt";
+import { DOUBT_TAG } from "@/lib/ui/doubt-words";
 import Link from "next/link";
 import { Check, Minus, X } from "lucide-react";
 import { KindIcon } from "@/components/home/KindIcon";
@@ -79,7 +81,9 @@ export function RelatedGroups({ rows, town, lang, orgBase }: { rows: readonly Gr
                   <span className="flex items-center gap-2 text-base text-quiet"><KindIcon group={kindGroupOf(g.kind)} />{h.kinds[kindGroupOf(g.kind)]}</span>
                 </span>
                 <span className="shrink-0 text-right">
-                  {g.dollars > 0
+                  {doubtOf(g.ein)
+                    ? <span className="text-base text-quiet">{DOUBT_TAG[lang]}</span>
+                    : g.dollars > 0
                     ? <span className="font-heading text-xl tabular-nums text-money">{formatDollars(g.dollars)}</span>
                     : <span className="text-base text-quiet">{h.noConfirmedYet}</span>}
                 </span>

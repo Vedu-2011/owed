@@ -32,11 +32,12 @@ export function NoticeView({ ein, lang }: { ein: string; lang: Lang }) {
   const date = formatDate(result.fileDate, lang);
   const args = messageArgs({ facts, name: org.name, city: org.city, date, url, maxIds: NOTICE_IDS });
   const proof = proofMatch(result, new Set(facts.records.map((r) => r.id)));
-  const rows = proof ? proofRows(org, proof.property, proof.match.why).filter((r) => r.field !== "street") : [];
+  const rows = proof && !doubt ? proofRows(org, proof.property, proof.match.why).filter((r) => r.field !== "street") : [];
   const qr = qrShape(url);
   // The notice lists every open record (Likely ones marked), so its "and N more" counts this list, not the message's.
   const { ids: shownIds, more } = firstIds(facts.records, NOTICE_IDS);
-  const shown = facts.records.filter((r) => shownIds.includes(r.id));
+  // A doubted match gets the warning only: no proof, no property IDs, no claim steps to hand to a treasurer.
+  const shown = doubt ? [] : facts.records.filter((r) => shownIds.includes(r.id));
 
   return (
     <div lang={lang} className="space-y-6 print:space-y-0" data-testid="notice-page">
@@ -112,7 +113,7 @@ export function NoticeView({ ein, lang }: { ein: string; lang: Lang }) {
           </section>
         ) : null}
 
-        <section aria-labelledby="notice-steps" className="space-y-2 print:space-y-1">
+        {doubt ? null : <section aria-labelledby="notice-steps" className="space-y-2 print:space-y-1">
           <h2 id="notice-steps" className="text-xl font-bold print:text-base">{w.stepsTitle}</h2>
           <ol className="grid gap-3 sm:grid-cols-3 print:grid-cols-3">
             {w.steps.map((s, i) => (
@@ -123,7 +124,7 @@ export function NoticeView({ ein, lang }: { ein: string; lang: Lang }) {
             ))}
           </ol>
           <p className="text-base print:text-xs">{w.whoCanClaim}</p>
-        </section>
+        </section>}
 
         <p className="rounded-xl bg-rose-tint px-4 py-3 text-lg font-semibold text-rose-ink print:py-2 print:text-sm" data-testid="notice-safety">{t.safetyLine}</p>
         <p className="text-sm text-quiet print:text-xs">{w.madeWith}</p>

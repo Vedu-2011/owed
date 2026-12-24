@@ -91,7 +91,7 @@ export function OrgView({ ein, lang, state = "ca" }: { ein: string; lang: Lang; 
             </p>
             <h1 id="org-title" className="font-heading text-4xl leading-tight sm:text-5xl xl:text-6xl" lang="en">{org.name}</h1>
             {org.altName && <p className="text-lg text-quiet">{t.alsoListed} <span lang="en">{org.altName}</span></p>}
-            {org.altName && matchedOnlyOnAltName(matches) && (
+            {org.altName && !doubt && matchedOnlyOnAltName(matches) && (
               <p className="max-w-2xl rounded-xl bg-amber-tint px-4 py-3 text-base text-amber-ink" data-testid="alt-name-note">{o.altNameUsed}</p>
             )}
             <p className="text-lg text-quiet" lang="en">{org.city}{org.county ? `, ${org.county}` : ""}</p>
@@ -134,7 +134,7 @@ export function OrgView({ ein, lang, state = "ca" }: { ein: string; lang: Lang; 
         </div>
       </section>
 
-      {proof ? (
+      {proof && !doubt ? (
         <div className="bleed bg-paper py-12"><ProofPanel org={org} property={proof.property} why={proof.match.why} lang={lang} /></div>
       ) : null}
 
@@ -164,14 +164,14 @@ export function OrgView({ ein, lang, state = "ca" }: { ein: string; lang: Lang; 
         </MoreRecords>
       </section>
 
-      <section aria-labelledby="how-title" className="bleed bg-white py-12">
+      <section aria-labelledby={doubt ? "not-us-title" : "how-title"} className="bleed bg-white py-12">
         <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-start">
           <div className="space-y-4">
-            <h2 id="how-title" className="font-heading text-3xl sm:text-4xl">{t.howTitle}</h2>
-            <p className="max-w-xl text-lg">{ok ? "Claiming is free. You do it on Oklahoma's own unclaimed property site. Keep the property IDs shown above handy." : t.howBody}</p>
+            {doubt ? null : <h2 id="how-title" className="font-heading text-3xl sm:text-4xl">{t.howTitle}</h2>}
+            {doubt ? null : <p className="max-w-xl text-lg">{ok ? "Claiming is free. You do it on Oklahoma's own unclaimed property site. Keep the property IDs shown above handy." : t.howBody}</p>}
             {ok ? (
               <a href={OK_CLAIM_URL} className="inline-flex min-h-14 items-center rounded-xl bg-money px-7 text-lg font-semibold text-white hover:bg-money-dark focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus">Claim on Oklahoma&apos;s site (free)</a>
-            ) : (
+            ) : doubt ? null : (
               <Link href={t.claimHref} className="inline-flex min-h-14 items-center rounded-xl bg-money px-7 text-lg font-semibold text-white hover:bg-money-dark focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus">
                 {t.howButton}
               </Link>

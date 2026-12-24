@@ -5,7 +5,7 @@ const LANGS = [
   { p: "", wrong: "My own accuracy check found this match wrong.", unsure: "My own accuracy check could not confirm this match.", badge: "Confirmed match", more: "is more than the $1,314.20 I found" },
   { p: "/es", wrong: "Mi propia revisión encontró que esta coincidencia está equivocada.", unsure: "Mi propia revisión no pudo comprobar esta coincidencia.", badge: "Coincidencia confirmada", more: "es más que los $1,314.20 que encontré" },
 ];
-const KIT = /claim kit|kit de reclamo|Confirmed|[Cc]onfirmada/;
+const KIT = /claim kit|kit de reclamo|Confirmed|[Cc]onfirmada|steps to claim|pasos para reclamar|How to get this money|The proof|La prueba|use this second name|usan este segundo nombre/;
 
 test.use({ viewport: { width: 375, height: 800 } });
 
@@ -25,8 +25,16 @@ for (const l of LANGS) {
 
       await page.goto(`${l.p}/org/${ein}/notice`);
       await expect(page.getByTestId("notice-maybe")).toContainText(title);
+      for (const id of ["notice-proof", "notice-ids"]) await expect(page.getByTestId(id)).toHaveCount(0);
+      await expect(page.locator("#notice-steps")).toHaveCount(0);
 
       await page.goto(`${l.p}/check?org=${ein}&fee=5&amount=1000`);
+      await expect(page.getByTestId("verdict")).toHaveAttribute("data-verdict", "careful");
+      await expect(page.getByTestId("findings").locator(":scope > li").first()).toContainText(title);
+      await expect(page.getByTestId("verdict-box")).not.toContainText("$");
+      for (const id of ["keep-line", "keep-yourself"]) await expect(page.getByTestId(id)).toHaveCount(0);
+      expect(await page.locator(`main a[href*="amount="][href*="org=${ein}"]`).count()).toBeGreaterThan(0);
+      await page.goto(`${l.p}/check?org=${ein}`);
       await expect(page.getByTestId("org-doubted")).toContainText(title);
       await expect(page.getByTestId("packet-link")).toHaveCount(0);
     });
@@ -58,3 +66,13 @@ for (const l of LANGS) {
     await expect(page.getByTestId("org-rule")).toContainText("$1,314.20");
   });
 }
+
+test("place pages list a doubted match apart, with no amount, and keep the total", async ({ page }) => {
+  for (const [slug, ein] of [["chula-vista", "562533621"], ["san-diego-county", "562533621"], ["oakland", "943357670"], ["alameda-county", "943357670"]]) {
+    await page.goto(`/place/${slug}`);
+    await expect(page.locator(`section[aria-labelledby="groups-title"] a[href="/org/${ein}"]`)).toHaveCount(0);
+    const row = page.getByTestId("place-doubted").locator("li", { has: page.locator(`a[href="/org/${ein}"]`) });
+    await expect(row).toContainText("check with the State");
+    await expect(row).not.toContainText("$");
+  }
+});

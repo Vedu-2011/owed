@@ -158,7 +158,7 @@ export function HeroSearch({ rows: givenRows, defaultQuery, lang, orgBase, actio
                       <span className="text-right">
                         {g.dollars > 0 ? (
                           <>
-                            <span className="block font-heading text-xl tabular-nums text-money">{formatDollars(g.dollars)}</span>
+                            <span className={`block font-heading text-xl tabular-nums ${doubted.includes(g.ein) ? "text-quiet" : "text-money"}`}>{formatDollars(g.dollars)}</span>
                             <span className="block text-[15px] text-quiet">{doubted.includes(g.ein) ? DOUBT_TAG[lang] : h.confirmedShort}</span>
                           </>
                         ) : (

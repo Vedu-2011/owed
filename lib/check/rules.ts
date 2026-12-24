@@ -26,6 +26,8 @@ export interface OfferInput {
   flags?: Flags;
   /** Confirmed cash the State lists for this group, in cents, when the check is about a known group. */
   listedCents?: number | null;
+  /** Set when my own accuracy check did not agree with this group's match. */
+  doubt?: "wrong" | "unsure" | null;
 }
 
 export type FindingId =
@@ -36,6 +38,9 @@ export type FindingId =
   | "fee_zero"
   | "fee_unknown"
   | "amount_over_listed"
+  /** The group's match is one my own accuracy check called wrong, or could not confirm. */
+  | "match_wrong"
+  | "match_unsure"
   | FlagKey;
 
 export interface Finding {
@@ -221,6 +226,18 @@ function listedFindings(amountCents: number | null, listedCents: number | null |
   return [{ id: "amount_over_listed", severity: "warn", sources: ["sco_free"], values: { amountCents, listedCents } }];
 }
 
+/**
+ * A fee finding when I can't stand behind the amount (above the State's list, or a match my check did not agree with).
+ * No dollars that sound like the group's money. A flat dollar fee also can't be turned into a percent of money I did not
+ * find, so "under the limit" becomes "ask for the percent in writing". A fee over the limit still stops.
+ */
+function unprovenFee(f: Finding, unit: FeeUnit): Finding {
+  if (unit === "usd" && (f.id === "fee_under_cap" || f.id === "fee_at_cap")) return { id: "fee_unknown", severity: "info", sources: ["ccp1582_cap"], values: {} };
+  if (f.id === "fee_under_cap" || f.id === "fee_at_cap") return { ...f, values: { ...f.values, feeCents: undefined } };
+  if (f.id === "fee_over_cap") return { ...f, values: { ...f.values, overCents: undefined } };
+  return f;
+}
+
 /** Checks one finder's offer. Pure: same input, same answer. */
 export function checkOffer(input: OfferInput): CheckResult {
   const unit = unitFromText(input.fee, input.feeUnit === "usd" ? "usd" : "pct");
@@ -232,16 +249,16 @@ export function checkOffer(input: OfferInput): CheckResult {
     id: k, severity: FLAG_RULES[k].severity, sources: FLAG_RULES[k].sources, values: {},
   }));
   const overListed = listedFindings(amount.cents, input.listedCents);
-  // Above the State's list, an allowed fee is not priced: "$X that is free to claim yourself" would be about money I did not find.
-  const feeFound = (fee.error ? [] : feeFindings(amount.cents, fee.value, unit)).map((f): Finding =>
-    overListed.length > 0 && (f.id === "fee_under_cap" || f.id === "fee_at_cap") ? { ...f, values: { ...f.values, feeCents: undefined } } : f);
-  const findings = [...overListed, ...feeFound, ...flagFindings]
+  const doubted: Finding[] = input.doubt ? [{ id: `match_${input.doubt}`, severity: "warn", sources: ["sco_free"], values: {} }] : [];
+  const unproven = overListed.length > 0 || doubted.length > 0;
+  const feeFound = fee.error ? [] : feeFindings(amount.cents, fee.value, unit).map((f) => (unproven ? unprovenFee(f, unit) : f));
+  const findings = [...doubted, ...overListed, ...feeFound, ...flagFindings]
     .map((f, i) => ({ f, i }))
     .sort((a, b) => SEVERITY_ORDER[a.f.severity] - SEVERITY_ORDER[b.f.severity] || a.i - b.i)
     .map(({ f }) => f);
   const facts = fee.value === null ? null : feeFacts(amount.cents, fee.value, unit);
   // No "you keep $X" on an amount I did not find on the State's list: that would promise money that may not exist.
-  const keep: Keep | null = amount.cents === null || overListed.length > 0 ? null : {
+  const keep: Keep | null = amount.cents === null || unproven ? null : {
     yourselfCents: amount.cents,
     capCents: capCents(amount.cents),
     atCapCents: amount.cents - capCents(amount.cents),
