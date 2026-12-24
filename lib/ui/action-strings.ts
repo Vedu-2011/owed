@@ -36,6 +36,7 @@ export interface ActionStrings {
   offerLead: string;
   offerLink: string;
   fullPage: string;
+  fullPageDoubted: string;
   back: string;
   safety: string;
   likelyTitle: string;
@@ -81,6 +82,7 @@ export const ACTION_EN: ActionStrings = {
   offerLead: "Got a finder's offer?",
   offerLink: "Check it",
   fullPage: "See the proof on this group's page",
+  fullPageDoubted: "See the State's record",
   back: "Back to the results",
   safety: "Owed is not the State. Claiming is free on the State Controller's site. Never pay anyone to claim.",
   likelyTitle: "I couldn't confirm this group's money.",
@@ -126,6 +128,7 @@ export const ACTION_ES: ActionStrings = {
   offerLead: "¿Un gestor le hizo una oferta?",
   offerLink: "Revise la oferta",
   fullPage: "Ver la prueba en la página del grupo",
+  fullPageDoubted: "Ver el registro del Estado",
   back: "Volver a los resultados",
   safety: "Owed no es el Estado. Reclamar es gratis en el sitio del Contralor del Estado. Nunca le pague a nadie para reclamar.",
   likelyTitle: "No pude confirmar el dinero de este grupo.",

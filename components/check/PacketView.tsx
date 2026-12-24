@@ -7,6 +7,9 @@ import { orgCash, cleanOrgId, type OrgCash } from "@/lib/check/org";
 import type { SearchParams } from "@/lib/check/params";
 import { money, wordsFor, type Lang } from "@/lib/check/words";
 import { PACKET_EN, PACKET_ES, type PacketWords } from "@/lib/check/words-center";
+import { actionStrings } from "@/lib/ui/action-strings";
+import { DOUBT_WORDS, type Doubt } from "@/lib/ui/doubt-words";
+import { STATE_SEARCH_URL } from "@/lib/ui/sourced";
 import { formatDate } from "@/lib/ui/money";
 import { CARD, FOCUS, LINK } from "./CheckParts";
 import { BoardNote, ClaimChecklist } from "./KitParts";
@@ -78,11 +81,25 @@ function Missing({ p, lang, title, body }: { p: PacketWords; lang: Lang; title: 
   );
 }
 
+/** No kit for a match my own accuracy check did not agree with. */
+function Doubted({ name, doubt, lang }: { name: string; doubt: Doubt; lang: Lang }) {
+  const d = DOUBT_WORDS[lang][doubt];
+  return (
+    <section className="flex flex-col gap-3 rounded-2xl bg-amber-tint p-5 text-amber-ink sm:p-6" data-testid="packet-doubted">
+      <p className="text-lg font-semibold" lang="en">{name}</p>
+      <h1 className="font-heading text-[30px] leading-tight sm:text-4xl">{d.title}</h1>
+      <p className="text-lg">{d.body}</p>
+      <a href={STATE_SEARCH_URL} className={`${LINK} self-start`}>{actionStrings(lang).stateSearch}</a>
+    </section>
+  );
+}
+
 async function Packet({ searchParams, lang }: { searchParams: Promise<SearchParams>; lang: Lang }) {
   const p = packetWords(lang);
   const id = cleanOrgId((await searchParams).org);
   const o = orgCash(id);
   if (!id || !o) return <Missing p={p} lang={lang} title={p.missingHeading} body={p.missingBody} />;
+  if (o.doubt) return <Doubted name={o.name} doubt={o.doubt} lang={lang} />;
   if (o.confirmedCents <= 0) return <Missing p={p} lang={lang} title={o.name} body={p.noMoneyBody} />;
   const w = wordsFor(lang);
   return (

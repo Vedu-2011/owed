@@ -5,6 +5,7 @@ import { money, type Lang } from "@/lib/check/words";
 import type { CenterWords } from "@/lib/check/words-center";
 import type { OrgCash } from "@/lib/check/org";
 import { packetHref } from "@/lib/check/params";
+import { DOUBT_WORDS } from "@/lib/ui/doubt-words";
 import { formatDate } from "@/lib/ui/money";
 import { ruleTable } from "@/lib/check/rule-table";
 import { wordsFor } from "@/lib/check/words";
@@ -25,6 +26,10 @@ export function PacketLink({ c, lang, org }: { c: CenterWords; lang: Lang; org: 
 
 /** "On this group's $X the most a finder may take is $Y." Or a plain note when the id is unknown or has no cash. */
 export function OrgCard({ c, lang, orgId, org, showPacket = true }: { c: CenterWords; lang: Lang; orgId: string; org: OrgCash | null; showPacket?: boolean }) {
+  if (org?.doubt) {
+    const d = DOUBT_WORDS[lang][org.doubt];
+    return <p className="rounded-xl bg-amber-tint p-4 text-amber-ink" data-testid="org-doubted"><strong><span lang="en">{org.name}</span>: {d.title}</strong> {d.body}</p>;
+  }
   if (!org || org.confirmedCents <= 0) {
     return <p className="rounded-xl bg-amber-tint p-4 text-amber-ink" data-testid="org-missing">{org ? c.orgNoCash : c.orgNone}</p>;
   }
@@ -34,6 +39,7 @@ export function OrgCard({ c, lang, orgId, org, showPacket = true }: { c: CenterW
       <p className="font-heading text-2xl leading-snug sm:text-3xl" data-testid="org-line">
         {c.orgLine(money(org.confirmedCents), money(org.capCents))}
       </p>
+      <p data-testid="org-rule">{c.orgRule(money(org.confirmedCents))}</p>
       <p className="text-quiet">{c.orgFrom(formatDate(org.fileDate, lang))}</p>
       {showPacket ? <PacketLink c={c} lang={lang} org={orgId} /> : null}
     </section>

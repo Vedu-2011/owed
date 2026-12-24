@@ -28,6 +28,8 @@ const EN: Readonly<Record<FindingId, Sentence>> = {
     `They want ${pct(v.feePct, "en")}, which is under California's 10% limit.` +
     (v.feeCents !== undefined ? ` You would still give up ${money(v.feeCents)} that is free to claim yourself.` : " Claiming it yourself is still free."),
   fee_zero: () => "No fee. That's fine, and claiming it yourself is free too.",
+  amount_over_listed: (v) =>
+    `${money(v.amountCents ?? 0)} is more than the ${money(v.listedCents ?? 0)} I found on the State's list for this group. Search the State's site for free and ask the finder for the State's property ID before you sign.`,
   fee_unknown: () => "Ask them for their fee in writing, as a percent of the money. In California it can't be more than 10%.",
   upfront: () =>
     "They want money before the State pays you. California law says a deal that makes you pay before your claim is approved is not valid. The FTC calls an upfront fee a scam.",
@@ -57,6 +59,8 @@ const ES: Readonly<Record<FindingId, Sentence>> = {
     `Piden ${pct(v.feePct, "es")}, menos del límite del 10% de California.` +
     (v.feeCents !== undefined ? ` Aun así perdería ${money(v.feeCents)} que puede reclamar gratis usted mismo.` : " Reclamarlo usted mismo sigue siendo gratis."),
   fee_zero: () => "Sin comisión. Está bien, y reclamarlo usted mismo también es gratis.",
+  amount_over_listed: (v) =>
+    `${money(v.amountCents ?? 0)} es más que los ${money(v.listedCents ?? 0)} que encontré para este grupo en la lista del Estado. Busque gratis en el sitio del Estado y pida al gestor el ID de propiedad del Estado antes de firmar.`,
   fee_unknown: () => "Pida la comisión por escrito, como porcentaje del dinero. En California no puede pasar del 10%.",
   upfront: () =>
     "Quieren dinero antes de que el Estado le pague. La ley de California dice que un acuerdo que le obliga a pagar antes de que se apruebe su reclamo no es válido. La FTC dice que cobrar por adelantado es una estafa.",
@@ -104,6 +108,7 @@ export interface CheckWords {
   keepWithFinder: string;
   keepAtCap: string;
   keepNoAmount: string;
+  keepOverListed: string;
   freeHeading: string;
   freeBody: string;
   freeButton: string;
@@ -187,6 +192,7 @@ export const WORDS_EN: CheckWords = {
   keepWithFinder: "With this finder",
   keepAtCap: "With a finder at the 10% limit",
   keepNoAmount: "Add the amount to see what you keep.",
+  keepOverListed: "I left this out, because the amount is more than I found on the State's list for this group.",
   freeHeading: "Claim it yourself for free",
   freeBody: "The State Controller pays claims for free. My guide shows each step.",
   freeButton: "How to claim it yourself",
@@ -269,6 +275,7 @@ export const WORDS_ES: CheckWords = {
   keepWithFinder: "Con este gestor",
   keepAtCap: "Con un gestor al límite del 10%",
   keepNoAmount: "Agregue la cantidad para ver cuánto le queda.",
+  keepOverListed: "No lo calculo, porque la cantidad es mayor que lo que encontré para este grupo en la lista del Estado.",
   freeHeading: "Reclámelo usted mismo, gratis",
   freeBody: "El Contralor del Estado paga los reclamos gratis. Mi guía le muestra cada paso.",
   freeButton: "Cómo reclamarlo usted mismo",

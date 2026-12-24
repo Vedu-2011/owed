@@ -24,6 +24,8 @@ export interface OfferInput {
   fee?: number | string | null;
   feeUnit?: FeeUnit;
   flags?: Flags;
+  /** Confirmed cash the State lists for this group, in cents, when the check is about a known group. */
+  listedCents?: number | null;
 }
 
 export type FindingId =
@@ -33,6 +35,7 @@ export type FindingId =
   | "fee_under_cap"
   | "fee_zero"
   | "fee_unknown"
+  | "amount_over_listed"
   | FlagKey;
 
 export interface Finding {
@@ -40,7 +43,7 @@ export interface Finding {
   severity: Severity;
   sources: readonly SourceId[];
   /** Numbers the sentence needs (cents or percent). */
-  values: Readonly<{ feePct?: number; feeCents?: number; capCents?: number; overCents?: number; amountCents?: number }>;
+  values: Readonly<{ feePct?: number; feeCents?: number; capCents?: number; overCents?: number; amountCents?: number; listedCents?: number }>;
 }
 
 export type InputError = "amount_bad" | "amount_negative" | "amount_too_big" | "fee_bad" | "fee_negative" | "fee_too_big";
@@ -212,6 +215,12 @@ function verdictOf(findings: readonly Finding[]): Verdict {
   return findings.some((f) => KNOWN_FEE.has(f.id)) ? "ok" : "unknown";
 }
 
+/** The simple rule for a known group: any amount above the group's Confirmed total on the State's list gets a warning. */
+function listedFindings(amountCents: number | null, listedCents: number | null | undefined): Finding[] {
+  if (amountCents === null || !listedCents || amountCents <= listedCents) return [];
+  return [{ id: "amount_over_listed", severity: "warn", sources: ["sco_free"], values: { amountCents, listedCents } }];
+}
+
 /** Checks one finder's offer. Pure: same input, same answer. */
 export function checkOffer(input: OfferInput): CheckResult {
   const unit = unitFromText(input.fee, input.feeUnit === "usd" ? "usd" : "pct");
@@ -222,12 +231,14 @@ export function checkOffer(input: OfferInput): CheckResult {
   const flagFindings: Finding[] = FLAG_KEYS.filter((k) => flags[k] === true).map((k) => ({
     id: k, severity: FLAG_RULES[k].severity, sources: FLAG_RULES[k].sources, values: {},
   }));
-  const findings = [...(fee.error ? [] : feeFindings(amount.cents, fee.value, unit)), ...flagFindings]
+  const overListed = listedFindings(amount.cents, input.listedCents);
+  const findings = [...overListed, ...(fee.error ? [] : feeFindings(amount.cents, fee.value, unit)), ...flagFindings]
     .map((f, i) => ({ f, i }))
     .sort((a, b) => SEVERITY_ORDER[a.f.severity] - SEVERITY_ORDER[b.f.severity] || a.i - b.i)
     .map(({ f }) => f);
   const facts = fee.value === null ? null : feeFacts(amount.cents, fee.value, unit);
-  const keep: Keep | null = amount.cents === null ? null : {
+  // No "you keep $X" on an amount I did not find on the State's list: that would promise money that may not exist.
+  const keep: Keep | null = amount.cents === null || overListed.length > 0 ? null : {
     yourselfCents: amount.cents,
     capCents: capCents(amount.cents),
     atCapCents: amount.cents - capCents(amount.cents),

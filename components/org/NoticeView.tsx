@@ -3,6 +3,8 @@
 // Every number comes from the group's published file. No address or email is shown.
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { asShown, doubtOf } from "@/lib/check/doubt";
+import { DOUBT_WORDS } from "@/lib/ui/doubt-words";
 import { PrintNotice } from "@/components/org/PrintNotice";
 import { formatDate, formatDollars } from "@/lib/ui/money";
 import { ORG_STRINGS } from "@/lib/ui/org-strings";
@@ -17,8 +19,10 @@ import { UI_STRINGS, type Lang } from "@/lib/ui/strings";
 const SHEET = "rounded-2xl bg-white p-4 shadow-[0_1px_2px_rgb(28_36_32/.06),0_8px_28px_rgb(28_36_32/.10)] sm:p-10 print:rounded-none print:p-0 print:shadow-none";
 
 export function NoticeView({ ein, lang }: { ein: string; lang: Lang }) {
-  const result = readOrg(ein);
-  if (!result) notFound();
+  const published = readOrg(ein);
+  if (!published) notFound();
+  const result = asShown(published);
+  const doubt = doubtOf(ein);
   const w = TELL_STRINGS[lang];
   const t = UI_STRINGS[lang];
   const o = ORG_STRINGS[lang];
@@ -57,7 +61,7 @@ export function NoticeView({ ein, lang }: { ein: string; lang: Lang }) {
           <h1 id="notice-title" className="font-heading text-3xl leading-tight sm:text-4xl print:text-[22px]" data-testid="notice-lead">{w.lead(args)}</h1>
           {args.likelyToo ? <p className="text-lg print:text-sm">{w.likelyToo(args.likelyToo)}</p> : null}
           {facts.status === "likely" ? <p className="rounded-lg bg-amber-tint px-3 py-2 text-base text-amber-ink print:py-1 print:text-sm">{w.likelyWarn}</p> : null}
-          {facts.status === "maybe" ? <p className="rounded-lg bg-gray-tint px-3 py-2 text-base text-gray-ink print:py-1 print:text-sm">{w.maybeWarn}</p> : null}
+          {facts.status === "maybe" ? <p className="rounded-lg bg-gray-tint px-3 py-2 text-base text-gray-ink print:py-1 print:text-sm" data-testid="notice-maybe">{doubt ? `${DOUBT_WORDS[lang][doubt].title} ${DOUBT_WORDS[lang][doubt].body}` : w.maybeWarn}</p> : null}
           <p className="text-base text-quiet print:text-sm">{w.fileLine(date)}</p>
         </div>
 

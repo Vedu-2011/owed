@@ -8,6 +8,16 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const LIVE = path.join(ROOT, "public-data/live");
 const index = JSON.parse(fs.readFileSync(path.join(LIVE, "index.json"), "utf8"));
 
+// Matches my own accuracy check did not call "same" (main rule, as in analysis/accuracy-300/tally.ts): the card shows a warning, no kit.
+const labels = JSON.parse(fs.readFileSync(path.join(ROOT, "analysis/accuracy-300/labels.json"), "utf8"));
+const doubts = {};
+for (const p of labels.pairs) {
+  const answer = p.a === p.b ? p.a : p.c;
+  if (answer === "same") continue;
+  if (!p.ein || !answer) throw new Error("A doubtful label has no EIN or no tie-break.");
+  if (answer === "different" || !doubts[p.ein]) doubts[p.ein] = answer === "different" ? "wrong" : "unsure";
+}
+
 const groups = {};
 let total = 0;
 for (const row of index.orgs) {
@@ -32,6 +42,7 @@ for (const row of index.orgs) {
     r: dates[0] ?? null,
     ids: props.map((p) => p.id),
     v: props.map((p) => Math.round(p.amount * 100) / 100),
+    ...(doubts[row.ein] ? { x: doubts[row.ein] } : {}),
   };
   total += cents;
 }

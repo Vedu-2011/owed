@@ -91,7 +91,7 @@ function FindingItem({ f, w, lang }: { f: Finding; w: CheckWords; lang: Lang }) 
 }
 
 function KeepRows({ r, w }: { r: CheckResult; w: CheckWords }) {
-  if (!r.keep) return <p className="text-quiet">{w.keepNoAmount}</p>;
+  if (!r.keep) return <p className="text-quiet" data-testid="keep-none">{r.findings.some((f) => f.id === "amount_over_listed") ? w.keepOverListed : w.keepNoAmount}</p>;
   const rows: [string, number, string][] = [
     [w.keepYourself, r.keep.yourselfCents, "keep-yourself"],
     ...(r.keep.withFinderCents === null ? [] : [[w.keepWithFinder, r.keep.withFinderCents, "keep-finder"] as [string, number, string]]),
@@ -175,7 +175,7 @@ async function FormAndResult({ searchParams, w, lang }: { searchParams: Promise<
   const form = readCheckForm(await searchParams);
   const org = orgCash(form.org);
   const known = org && org.confirmedCents > 0 ? form.org : null;
-  const result = form.submitted ? checkOffer(form.input) : null;
+  const result = form.submitted ? checkOffer({ ...form.input, listedCents: known && org ? org.confirmedCents : null }) : null;
   const c = centerFor(lang);
   return (
     <>

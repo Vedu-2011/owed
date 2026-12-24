@@ -10,6 +10,7 @@ import { placeSlug } from "@/lib/ui/home-data";
 import { MAX_QUERY, nearYou, type NearData, type NearResult, type NearRow } from "@/lib/ui/near-you";
 import { NEAR_STRINGS, type NearStrings } from "@/lib/ui/near-strings";
 import { STATE_SEARCH_URL } from "@/lib/ui/sourced";
+import { DOUBT_TAG } from "@/lib/ui/doubt-words";
 import type { Lang } from "@/lib/ui/strings";
 import { useHomeData } from "@/lib/ui/use-home-data";
 
@@ -28,9 +29,11 @@ interface Props {
   defaultQuery: string;
   /** Slugs that have a /place page. */
   placeSlugs: readonly string[];
+  /** Groups whose match my accuracy check did not agree with: never tagged "confirmed". */
+  doubted?: readonly string[];
 }
 
-export function MoneyNearYou({ data: givenData, lang, orgBase, action, defaultQuery, placeSlugs }: Props) {
+export function MoneyNearYou({ data: givenData, lang, orgBase, action, defaultQuery, placeSlugs, doubted = [] }: Props) {
   const w = NEAR_STRINGS[lang];
   // Rows come from the server only for a ?near= link; otherwise they load from /api/home-data after the page shows.
   const data = useHomeData(givenData, hasNear, pickNear);
@@ -75,13 +78,13 @@ export function MoneyNearYou({ data: givenData, lang, orgBase, action, defaultQu
         <p id={ids.hint} className="text-[15px] text-quiet">{w.hint}</p>
       </form>
       <div aria-live="polite" data-testid="near-result">
-        <NearBody result={result} w={w} orgBase={orgBase} hrefFor={hrefFor} />
+        <NearBody doubtTag={(ein) => (doubted.includes(ein) ? DOUBT_TAG[lang] : null)} result={result} w={w} orgBase={orgBase} hrefFor={hrefFor} />
       </div>
     </section>
   );
 }
 
-function NearBody({ result, w, orgBase, hrefFor }: { result: NearResult; w: NearStrings; orgBase: string; hrefFor: (n: string | null) => string | null }) {
+function NearBody({ result, w, orgBase, hrefFor, doubtTag }: { result: NearResult; w: NearStrings; orgBase: string; doubtTag: (ein: string) => string | null; hrefFor: (n: string | null) => string | null }) {
   if (result.kind === "empty") return null;
   if (result.kind === "short") return <p className="text-lg font-semibold" data-testid="near-short">{w.short}</p>;
   if (result.kind === "none") {
@@ -115,20 +118,21 @@ function NearBody({ result, w, orgBase, hrefFor }: { result: NearResult; w: Near
         <MiniMap county={result.county} />
       </div>
       {result.here.length > 0 ? (
-        <GroupList rows={result.here} max={HERE_SHOWN} w={w} orgBase={orgBase} href={hereHref} place={herePlace} testId="near-here" />
+        <GroupList rows={result.here} max={HERE_SHOWN} w={w} orgBase={orgBase} href={hereHref} place={herePlace} testId="near-here" doubtTag={doubtTag} />
       ) : null}
       {result.nearby.length > 0 && result.county ? (
         <div className="space-y-1">
           <h3 className="text-lg font-semibold">{w.nearbyTitle(result.county)}</h3>
-          <GroupList rows={result.nearby} max={NEARBY_SHOWN} w={w} orgBase={orgBase} href={countyHref} place={result.county} testId="near-nearby" />
+          <GroupList rows={result.nearby} max={NEARBY_SHOWN} w={w} orgBase={orgBase} href={countyHref} place={result.county} testId="near-nearby" doubtTag={doubtTag} />
         </div>
       ) : null}
     </div>
   );
 }
 
-function GroupList({ rows, max, w, orgBase, href, place, testId }: {
+function GroupList({ rows, max, w, orgBase, href, place, testId, doubtTag }: {
   rows: readonly NearRow[]; max: number; w: NearStrings; orgBase: string; href: string | null; place: string | null; testId: string;
+  doubtTag: (ein: string) => string | null;
 }) {
   const more = rows.length - max;
   return (
@@ -144,7 +148,7 @@ function GroupList({ rows, max, w, orgBase, href, place, testId }: {
                 <span className="block truncate text-base font-semibold" lang="en">{r.name}</span>
                 <span className="block truncate text-[15px] text-quiet" lang="en">{r.city}</span>
               </span>
-              <Amount r={r} w={w} />
+              <Amount r={r} w={w} doubtTag={doubtTag(r.ein)} />
             </Link>
           </li>
         ))}
@@ -159,12 +163,12 @@ function GroupList({ rows, max, w, orgBase, href, place, testId }: {
   );
 }
 
-function Amount({ r, w }: { r: NearRow; w: NearStrings }) {
+function Amount({ r, w, doubtTag }: { r: NearRow; w: NearStrings; doubtTag: string | null }) {
   const sure = Math.round(r.confirmed * 100) > 0;
   return (
     <span className="text-right">
       <span className={`block font-heading text-lg tabular-nums ${sure ? "text-money" : "text-amber-ink"}`}>{formatDollars(sure ? r.confirmed : r.likely)}</span>
-      <span className={`block text-[15px] ${sure ? "text-quiet" : "text-amber-ink"}`}>{sure ? w.confirmed : w.likely}</span>
+      <span className={`block text-[15px] ${sure ? "text-quiet" : "text-amber-ink"}`}>{doubtTag ?? (sure ? w.confirmed : w.likely)}</span>
     </span>
   );
 }

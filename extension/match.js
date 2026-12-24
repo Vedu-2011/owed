@@ -133,6 +133,11 @@
       several: "Owed: more than one group has this name. Check the EIN on Owed before you claim.",
       fee: "A finder may charge at most 10% in California, and claiming yourself is free. Never pay up front.",
       free: "Claim for free at the State Controller",
+      doubt: {
+        wrong: { title: "My own accuracy check found this match wrong.", body: "The money looks like it belongs to a different group. Check with the State before you claim it." },
+        unsure: { title: "My own accuracy check could not confirm this match.", body: "The money may belong to a different group. Check with the State before you claim it." },
+      },
+      openDoubt: "See the State's record on Owed",
       brand: "Owed",
       groupTotal: "Total for this group across all its properties:",
       propertyOne: "This one property:",
@@ -156,6 +161,11 @@
       several: "Owed: más de un grupo tiene este nombre. Revise el EIN en Owed antes de reclamar.",
       fee: "En California un gestor que recupera el dinero por usted puede cobrar como máximo el 10%, y reclamar usted mismo es gratis. Nunca pague por adelantado.",
       free: "Reclame gratis en el Contralor del Estado",
+      doubt: {
+        wrong: { title: "Mi propia revisión encontró que esta coincidencia está equivocada.", body: "El dinero parece ser de otro grupo. Pregunte al Estado antes de reclamarlo." },
+        unsure: { title: "Mi propia revisión no pudo comprobar esta coincidencia.", body: "El dinero podría ser de otro grupo. Pregunte al Estado antes de reclamarlo." },
+      },
+      openDoubt: "Ver el registro del Estado en Owed",
       brand: "Owed",
       groupTotal: "Total del grupo en todas sus propiedades:",
       propertyOne: "Solo esta propiedad:",

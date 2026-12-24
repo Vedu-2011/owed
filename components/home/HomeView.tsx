@@ -1,4 +1,5 @@
 // The home page, English and Spanish. Every number is added up by code from the published files.
+import { DOUBTED_EINS, doubtOf } from "@/lib/check/doubt";
 import { Suspense } from "react";
 import { AwardLine } from "@/components/award-line";
 import { HeroSafetyLine, SafetyBand, StartHere } from "@/components/home/FrontDoor";
@@ -80,9 +81,9 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
   const places = readPlaces().places;
   const countyHrefs = new Set(places.filter((p) => p.kind === "county").map((p) => p.slug));
   const placeSlugs = places.map((p) => p.slug);
-  const nearProps = { lang, orgBase: t.orgBase, action: t.home, placeSlugs };
+  const nearProps = { lang, orgBase: t.orgBase, action: t.home, placeSlugs, doubted: DOUBTED_EINS };
   const searchProps = {
-    lang, orgBase: t.orgBase, action: t.home, label: s.wayIn, placeholder: t.searchPlaceholder, button: t.searchButton,
+    lang, orgBase: t.orgBase, action: t.home, label: s.wayIn, placeholder: t.searchPlaceholder, button: t.searchButton, doubted: DOUBTED_EINS,
   };
 
   const total = formatDollars(facts.headline.dollars);
@@ -236,7 +237,7 @@ export function HomeView({ searchParams, lang }: { searchParams: SearchParams; l
             <ShareLines lines={lines} share={share} h={h} />
           </div>
           <div className="lg:sticky lg:top-32">
-            <RandomFind pool={findPool(results).map((c) => ({ ...c, type: typeName(c.rawType, lang).text }))} orgBase={t.orgBase} lang={lang} />
+            <RandomFind pool={findPool(results.filter((r) => !doubtOf(r.org.ein))).map((c) => ({ ...c, type: typeName(c.rawType, lang).text }))} orgBase={t.orgBase} lang={lang} />
           </div>
         </div>
       </section>

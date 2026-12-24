@@ -17,6 +17,8 @@ export interface CenterWords {
   orgHeading: (name: string) => string;
   orgLine: (cash: string, cap: string) => string;
   orgFrom: (date: string) => string;
+  /** The one-sentence rule for the amount. */
+  orgRule: (total: string) => string;
   orgNone: string;
   orgNoCash: string;
   packetLink: string;
@@ -43,6 +45,7 @@ export const CENTER_EN: CenterWords = {
   orgHeading: (name) => `For ${name}`,
   orgLine: (cash, cap) => `On this group's ${cash}, the most a finder may take is ${cap}.`,
   orgFrom: (date) => `Confirmed cash from the State's file of ${date}. Claiming it yourself is free.`,
+  orgRule: (total) => `If someone says this group is owed more than ${total}, I warn you.`,
   orgNone: "I couldn't find that group, so this check uses only what you type.",
   orgNoCash: "I have no Confirmed cash for this group, so this check uses only what you type.",
   packetLink: "Print your claim kit for this group",
@@ -69,6 +72,7 @@ export const CENTER_ES: CenterWords = {
   orgHeading: (name) => `Para ${name}`,
   orgLine: (cash, cap) => `De los ${cash} de este grupo, lo máximo que puede cobrar un gestor es ${cap}.`,
   orgFrom: (date) => `Dinero confirmado del archivo del Estado del ${date}. Reclamarlo usted mismo es gratis.`,
+  orgRule: (total) => `Si alguien dice que a este grupo le deben más de ${total}, le aviso.`,
   orgNone: "No encontré ese grupo, así que esta revisión usa solo lo que usted escriba.",
   orgNoCash: "No tengo dinero confirmado para este grupo, así que esta revisión usa solo lo que usted escriba.",
   packetLink: "Imprimir su kit de reclamo para este grupo",

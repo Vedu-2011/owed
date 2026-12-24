@@ -53,7 +53,16 @@
     var card = el("section", { "class": "card" + (result.kind === "match" ? "" : " none"), "aria-label": "Owed" });
     card.appendChild(el("div", { "class": "brand" }, T.brand));
     var fileDate = M.longDate(DATA.fileDate, LANG);
-    if (result.kind === "match") {
+    if (result.kind === "match" && result.group.x) {
+      // My own accuracy check did not agree with this match: one warning, no claim kit, no "waiting for this group".
+      var d = T.doubt[result.group.x];
+      card.appendChild(el("h2", {}, d.title));
+      card.appendChild(el("p", {}, d.body));
+      var row0 = el("div", { "class": "row" });
+      row0.appendChild(link(M.CLAIM_FREE, T.search, "alt"));
+      row0.appendChild(link(M.groupUrl(LANG, ein), T.openDoubt, "alt"));
+      card.appendChild(row0);
+    } else if (result.kind === "match") {
       var g = result.group;
       card.appendChild(el("h2", {}, T.headline(M.money(g.d, LANG))));
       card.appendChild(el("p", {}, T.facts(g.p, g)));
@@ -107,10 +116,16 @@
   function badge(result, isSco) {
     var s = shadowHost("owed-badge");
     s.host.setAttribute(MARK, "badge");
+    var doubt = result.kind === "match" && result.group.x ? T.doubt[result.group.x] : null;
     var isOne = result.kind === "match" && result.via === "property" && result.amount !== undefined;
     var box = el("div", { "role": "group", "aria-label": "Owed", "class": "card", "style": "margin:6px 0;padding:10px 14px;box-shadow:0 1px 8px rgba(28,36,32,.12)" });
-    box.appendChild(el("div", { "class": "brand" }, result.kind === "match" ? T.badge(M.money(isOne ? result.amount : result.group.d, LANG)) : T.several));
-    if (result.kind === "match") {
+    box.appendChild(el("div", { "class": "brand" }, doubt ? T.brand : result.kind === "match" ? T.badge(M.money(isOne ? result.amount : result.group.d, LANG)) : T.several));
+    if (doubt) {
+      box.appendChild(el("div", { "class": "warn" }, doubt.title + " " + doubt.body));
+      var row1 = el("div", { "class": "row", "style": "margin-top:6px" });
+      row1.appendChild(link(M.groupUrl(LANG, result.ein), T.openDoubt, "alt"));
+      box.appendChild(row1);
+    } else if (result.kind === "match") {
       // The big number is that one property's own amount when the row's property ID matched; every other path shows the group total, and says so.
       var head = isOne ? T.propertyOne + " " + M.money(result.amount, LANG) + ". " + T.groupTotal + " " + M.money(result.group.d, LANG) + ". " : T.groupTotal + " ";
       box.appendChild(el("p", { "class": "quiet" }, head + T.facts(result.group.p, result.group)));

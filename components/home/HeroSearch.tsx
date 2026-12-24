@@ -7,6 +7,7 @@ import type { ActionData } from "@/lib/check/action";
 import { actionStrings } from "@/lib/ui/action-strings";
 import { kindGroupOf, type GroupRow } from "@/lib/ui/home-data";
 import { EARLY_DONE_EVENT } from "@/lib/ui/early-typing";
+import { DOUBT_TAG } from "@/lib/ui/doubt-words";
 import { HOME_STRINGS } from "@/lib/ui/home-strings";
 import { formatDollars } from "@/lib/ui/money";
 import { closeNames, searchOrgs } from "@/lib/ui/search";
@@ -29,9 +30,11 @@ interface HeroSearchProps {
   label: string;
   placeholder: string;
   button: string;
+  /** Groups whose match my accuracy check did not agree with: never tagged "confirmed". */
+  doubted?: readonly string[];
 }
 
-export function HeroSearch({ rows: givenRows, defaultQuery, lang, orgBase, action, label, placeholder, button }: HeroSearchProps) {
+export function HeroSearch({ rows: givenRows, defaultQuery, lang, orgBase, action, label, placeholder, button, doubted = [] }: HeroSearchProps) {
   // Rows come from the server only for a ?q= link; otherwise they load from /api/home-data after the page shows.
   const rows = useHomeData(givenRows, hasRows, pickRows);
   const h = HOME_STRINGS[lang];
@@ -156,7 +159,7 @@ export function HeroSearch({ rows: givenRows, defaultQuery, lang, orgBase, actio
                         {g.dollars > 0 ? (
                           <>
                             <span className="block font-heading text-xl tabular-nums text-money">{formatDollars(g.dollars)}</span>
-                            <span className="block text-[15px] text-quiet">{h.confirmedShort}</span>
+                            <span className="block text-[15px] text-quiet">{doubted.includes(g.ein) ? DOUBT_TAG[lang] : h.confirmedShort}</span>
                           </>
                         ) : (
                           <span className="block text-[15px] text-quiet">{h.noConfirmedYet}</span>

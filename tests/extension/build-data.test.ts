@@ -113,6 +113,8 @@ describe("scripts in a checkout whose path has spaces", () => {
       cpSync(path.resolve(__dirname, "../../extension"), path.join(root, "extension"), { recursive: true });
       mkdirSync(path.join(root, "public-data"), { recursive: true });
       cpSync(path.resolve(__dirname, "../../public-data/live"), path.join(root, "public-data/live"), { recursive: true });
+      mkdirSync(path.join(root, "analysis/accuracy-300"), { recursive: true });
+      cpSync(path.resolve(__dirname, "../../analysis/accuracy-300/labels.json"), path.join(root, "analysis/accuracy-300/labels.json"));
       execFileSync("node", [path.join(root, "scripts/extension/build-data.mjs")], { cwd: root });
       expect(readFileSync(path.join(root, "extension/data.js"), "utf8")).toBe(bundleSource);
       execFileSync("node", [path.join(root, "scripts/extension/pack.mjs")], { cwd: root });

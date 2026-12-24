@@ -3,6 +3,8 @@
 import type { OrgResult } from "@/lib/schema";
 import { readOrg } from "@/lib/ui/data";
 import { readInsights } from "@/lib/ui/insights";
+import type { Doubt } from "@/lib/ui/doubt-words";
+import { asShown, doubtOf } from "./doubt";
 import { capCents } from "./rules";
 export { cleanOrgId } from "./org-id";
 
@@ -27,6 +29,8 @@ export interface OrgCash {
   capCents: number;
   fileDate: string;
   rows: readonly PacketRow[];
+  /** Set when my own accuracy check did not agree with this match: no kit, no Confirmed money. */
+  doubt?: Doubt;
 }
 
 export type TypeLabels = ReadonlyMap<string, { en: string; es: string }>;
@@ -85,7 +89,9 @@ export function orgCash(id: string | null): OrgCash | null {
   if (!id) return null;
   try {
     const r = readOrg(id);
-    return r ? orgCashFrom(r, insightLabels()) : null;
+    if (!r) return null;
+    const doubt = doubtOf(id);
+    return { ...orgCashFrom(asShown(r), insightLabels()), ...(doubt ? { doubt } : {}) };
   } catch (err) {
     console.error(`org file ${id} could not be read`, err);
     return null;

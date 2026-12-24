@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { ImageResponse } from "next/og";
 import { DATA_SOURCE, readAllOrgs, readIndex, readOrg } from "@/lib/ui/data";
+import { asShown } from "@/lib/check/doubt";
 import { groupCard, nameSize, stateCard, type CardTone, type GroupCard, type StateCard } from "@/lib/ui/share-card";
 import type { Lang } from "@/lib/ui/strings";
 
@@ -70,7 +71,7 @@ function StateImage({ card }: { card: StateCard }) {
 export function groupCardImage(ein: string, lang: Lang): ImageResponse {
   const result = readOrg(ein);
   if (!result) return stateCardImage(lang);
-  return new ImageResponse(<GroupImage card={groupCard(result, lang, DATA_SOURCE)} />, CARD_SIZE);
+  return new ImageResponse(<GroupImage card={groupCard(asShown(result), lang, DATA_SOURCE)} />, CARD_SIZE);
 }
 
 export function stateCardImage(lang: Lang): ImageResponse {

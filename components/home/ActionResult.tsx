@@ -5,6 +5,7 @@
 import type { ReactNode } from "react";
 import { checkHref, packetHref } from "@/lib/check/params";
 import type { ActionData } from "@/lib/check/action";
+import { DOUBT_WORDS } from "@/lib/ui/doubt-words";
 import { actionStrings } from "@/lib/ui/action-strings";
 import { formatDollars } from "@/lib/ui/money";
 import { STATE_SEARCH_URL } from "@/lib/ui/sourced";
@@ -123,6 +124,21 @@ function NotConfirmedBody({ data, lang, fullPageHref }: { data: ActionData; lang
   );
 }
 
+/** My own accuracy check did not agree with this match: one warning, no kit, no amount. */
+function DoubtedBody({ data, lang, fullPageHref }: { data: ActionData; lang: Lang; fullPageHref?: string }) {
+  const a = actionStrings(lang);
+  return (
+    <div className="space-y-2" data-testid="action-doubted">
+      <p className="text-lg font-semibold" lang="en" data-testid="action-name">{data.name}, {data.city}</p>
+      <p className="text-lg">{DOUBT_WORDS[lang][data.doubt ?? "unsure"].body}</p>
+      <p className="flex flex-wrap gap-x-5">
+        <a href={STATE_SEARCH_URL} data-testid="action-state-search" className={`inline-flex min-h-11 items-center ${LINK}`}>{a.stateSearch}</a>
+        {fullPageHref ? <a href={fullPageHref} data-testid="action-full-page" className={`inline-flex min-h-11 items-center ${LINK}`}>{a.fullPageDoubted}</a> : null}
+      </p>
+    </div>
+  );
+}
+
 export function ActionResult({ data, lang, tone = "white", fullPageHref, headingId }: ActionResultProps) {
   const a = actionStrings(lang);
   const confirmed = data.state === "confirmed";
@@ -135,9 +151,10 @@ export function ActionResult({ data, lang, tone = "white", fullPageHref, heading
             {a.foundLead}<span className="text-money tabular-nums" data-testid="action-money">{money(data.confirmedCents)}</span>{a.foundMid}
             <span lang="en">{data.name}</span>{a.foundTail(data.count)}
           </>
-        ) : data.noAmountCount > 0 ? a.noAmountTitle(data.noAmountCount) : data.state === "likely" ? a.likelyTitle : a.noneTitle}
+        ) : data.state === "doubted" ? DOUBT_WORDS[lang][data.doubt ?? "unsure"].title : data.noAmountCount > 0 ? a.noAmountTitle(data.noAmountCount) : data.state === "likely" ? a.likelyTitle : a.noneTitle}
       </h2>
-      {confirmed ? <ConfirmedBody data={data} lang={lang} fullPageHref={fullPageHref} /> : <NotConfirmedBody data={data} lang={lang} fullPageHref={fullPageHref} />}
+      {confirmed ? <ConfirmedBody data={data} lang={lang} fullPageHref={fullPageHref} />
+        : data.state === "doubted" ? <DoubtedBody data={data} lang={lang} fullPageHref={fullPageHref} /> : <NotConfirmedBody data={data} lang={lang} fullPageHref={fullPageHref} />}
       <p className="rounded-xl bg-rose-tint px-4 py-3 text-base font-semibold text-rose-ink" data-testid="action-safety">{a.safety}</p>
     </section>
   );

@@ -12,7 +12,10 @@ import { TellGroup } from "@/components/org/TellGroup";
 import { SampleNote } from "@/components/sample-note";
 import { SavingsLine } from "@/components/check/SavingsLine";
 import { ActionResult } from "@/components/home/ActionResult";
+import { asShown } from "@/lib/check/doubt";
 import { actionFrom } from "@/lib/check/action";
+import { DOUBT_WORDS } from "@/lib/ui/doubt-words";
+import { STATE_SEARCH_URL } from "@/lib/ui/sourced";
 import { actionStrings } from "@/lib/ui/action-strings";
 import type { Match, OrgResult, Property, Tier } from "@/lib/schema";
 import { DATA_SOURCE, readAllOrgs, readOrg } from "@/lib/ui/data";
@@ -49,8 +52,10 @@ export function OrgView({ ein, lang, state = "ca" }: { ein: string; lang: Lang; 
   const t = UI_STRINGS[lang];
   const h = HOME_STRINGS[lang];
   const o = ORG_STRINGS[lang];
-  const result = ok ? readOkOrg(ein) : readOrg(ein);
-  if (!result) notFound();
+  const published = ok ? readOkOrg(ein) : readOrg(ein);
+  if (!published) notFound();
+  // A match my own accuracy check did not agree with is shown as "I can't tell", with one warning and no claim kit.
+  const result = ok ? published : asShown(published);
 
   const { org, properties, matches, fileDate } = result;
   const byId = new Map(properties.map((p) => [p.id, p]));
@@ -61,6 +66,7 @@ export function OrgView({ ein, lang, state = "ca" }: { ein: string; lang: Lang; 
   const group = kindGroupOf(org.kind);
   const started = claimStarted([result]).dollars;
   const action = actionFrom(result);
+  const doubt = !ok && action.doubt ? DOUBT_WORDS[lang][action.doubt] : null;
   const a = actionStrings(lang);
   // Records in the order they show (strongest tier first); the first few show, the rest wait behind a button.
   const ordered = TIER_ORDER.flatMap((tier) => matches.filter((m) => m.tier === tier));
@@ -91,8 +97,14 @@ export function OrgView({ ein, lang, state = "ca" }: { ein: string; lang: Lang; 
             <p className="text-lg text-quiet" lang="en">{org.city}{org.county ? `, ${org.county}` : ""}</p>
           </div>
           <div className="space-y-4">
-            <div className="space-y-2 rounded-2xl bg-green-tint p-6" data-testid="org-totals">
-              {sure > 0 ? (
+            <div className={`space-y-2 rounded-2xl p-6 ${doubt ? "bg-amber-tint" : "bg-green-tint"}`} data-testid="org-totals">
+              {doubt ? (
+                <div className="space-y-2 text-amber-ink" data-testid="match-warning">
+                  <p className="font-heading text-2xl leading-snug sm:text-3xl">{doubt.title}</p>
+                  <p className="text-lg">{doubt.body}</p>
+                  <a href={STATE_SEARCH_URL} data-testid="warning-state-search" className="inline-flex min-h-11 items-center rounded text-lg font-semibold underline decoration-2 underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus">{a.stateSearch}</a>
+                </div>
+              ) : sure > 0 ? (
                 <>
                   <p className="text-lg">{DATA_SOURCE === "sample" ? t.held.practice : t.held.live}</p>
                   <p className="font-heading text-5xl leading-none tabular-nums text-money sm:text-6xl">{formatDollars(sure, { cents: true })}</p>
@@ -108,7 +120,7 @@ export function OrgView({ ein, lang, state = "ca" }: { ein: string; lang: Lang; 
               </p>
             </div>
             {ok ? null : <SavingsLine confirmedDollars={sure} lang={lang} orgId={org.ein} className="text-base" />}
-            {!ok && action.state !== "none" ? <ActionResult data={action} lang={lang} tone="green" headingId="org-action-title" /> : null}
+            {!ok && action.state !== "none" && !doubt ? <ActionResult data={action} lang={lang} tone="green" headingId="org-action-title" /> : null}
             {sure > 0 && !ok ? (
               <p className="print:hidden text-base text-quiet" lang={lang}>
                 <a href={lang === "es" ? "/es/extension" : "/extension"} data-testid="savings-ext-link" className="inline-flex min-h-11 items-center rounded font-semibold underline decoration-2 underline-offset-4 hover:text-money-dark focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus">
@@ -175,7 +187,7 @@ export function OrgView({ ein, lang, state = "ca" }: { ein: string; lang: Lang; 
         </div>
       </section>
 
-      {ok ? null : <div className="bleed bg-green-tint py-12"><TellGroup result={result} lang={lang} /></div>}
+      {ok || doubt ? null : <div className="bleed bg-green-tint py-12"><TellGroup result={result} lang={lang} /></div>}
 
       <div className="bleed bg-paper py-12"><RelatedGroups rows={sameTown(result, ok)} town={org.city} lang={lang} orgBase={ok ? "/ok/org" : t.orgBase} /></div>
 
