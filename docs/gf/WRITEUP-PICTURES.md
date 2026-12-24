@@ -1,13 +1,16 @@
 # Pictures for inside the Devpost write-up — Global FinTech
 
-Made by `node scripts/writeup-pictures/shoot.ts` from http://localhost:3001 (a local build of the gf branch, which is what goes live at https://owed-ashen.vercel.app on the next deploy). 1600 px wide layout at deviceScaleFactor 2
-(so the PNG files are 3200 px wide and stay sharp). The caption on each picture is read from the data files
-(docs/gf/fill.ts), and the script stops if the cut picture does not show the numbers the caption names. Rerun after any data change.
+Made by `node scripts/writeup-pictures/shoot.ts` from http://localhost:3041 (a local build of the gf branch, which is what goes live at https://owed-ashen.vercel.app on the next deploy), from the design approved on Dec 23.
+1440x900 viewport at deviceScaleFactor 2, so the PNG files are twice the cut size and stay sharp. Each picture is a plain cut of the page, no browser
+chrome. The script stops if the cut does not show the words and numbers its caption names. The caption sits under the picture in the write-up.
+The GIF of the core action (type the name, see the money, open the claim kit) is made by `node scripts/writeup-pictures/gif.ts`.
 
-| File | Page | Caption on the picture |
+| File | Page | What the judge sees |
 |---|---|---|
-| writeup/01-home.png | / | California is holding $3,977,248.02 for 487 nonprofits (State file of Dec 16, 2026). $753,010.61 of it already has a claim started. A treasurer can search for their group or check a finder's offer right away. |
-| writeup/02-check-verdict.png | /check?amount=1314.20&org=770039617&fee=25&upfront=1&ex=1 | A finder wants 25% of $1,314.20, paid up front. Owed says Stop: California caps finder fees at 10%, and paying before the claim is approved isn't allowed. Claim it yourself and keep $1,314.20. Take the offer and keep $985.65. |
-| writeup/03-claim-packet.png | /check/packet?org=770039617 | One printable page for one group: what the State holds ($1,314.20), who sent it, and the free steps on the State's own site. A finder could take up to $131.42. The group doesn't have to pay anyone. |
-| writeup/04-insights.png | /insights | Commissions are 38.4% of Confirmed dollars, and that is one single payment of $1,528,861.15. So the chart shows how many payments and groups sit behind each bar, not just dollars. |
-| writeup/05-proof.png | /research | Two blind AI reviewers (not a person) called 100 of 100 new matches right (95% range 96.3% to 100%). The hard part: the Confirmed list holds only about 17% of the real matches I can find in my first recall check; a bigger second check found about 20% (13% to 25%). So the headline is a floor. |
+| writeup/01-home.png | Home, first screen: / | The first screen: $3,977,248 held for 487 nonprofits, and a box to type your group's name. |
+| writeup/06-found-money.png | Home, after typing "Somis": / | Type "Somis": Owed finds the church's $1,314.20, has the claim kit ready, and gives the next step. |
+| writeup/02-check-verdict.png | Is this offer fair? (made-up 25% offer): /check?amount=1314.20&org=770039617&fee=25&upfront=1&ex=1 | A made-up offer: 25% of $1,314.20, paid up front. Owed says Stop, quotes the law, and shows what the group keeps. |
+| writeup/03-claim-packet.png | Claim packet: /check/packet?org=770039617 | The claim packet: a checklist and the State ID for $1,314.20, filled in for this group. Claiming is free. |
+| writeup/04-insights.png | Where money gets lost: /insights | Where the money gets lost: one $1,528,861.15 payment is 38.4% of it, so each bar shows payments and groups too. |
+| writeup/05-proof.png | Research page, download the data: /research | The research page: the paper, the CSV files and a codebook, free to download. |
+| writeup/07-core-action.gif | Home → claim kit | Type a group's name, see the money the State holds, open the claim kit. |
