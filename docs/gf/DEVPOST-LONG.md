@@ -12,11 +12,11 @@ $3.98M held for 487 nonprofits: find yours, claim it free
 -----
 **Aiming for: Best Practical Impact.**
 
-**The treasurer of Somis Christian Community Church in Simi Valley can open Owed, type the church's name, see the $1,314.20 the State holds, with proof, and print a packet to claim it free.**
+**The treasurer of Somis Christian Community Church in Simi Valley can open Owed, type the church's name, see the $1,314.20 the State holds, with proof, and print a claim packet.**
 
-**Why this is fintech:** A finder's fee agreement is a financial contract. Owed checks a finder's offer (a cut for getting the money back) against California's 10% cap and flags up-front fees.
+**Why this is fintech:** Finders offer to get this money back for a cut. That agreement is a financial contract; Owed checks it against California's 10% cap and flags up-front fees.
 
-Owed does this for **487 nonprofits: $3,977,248.02**. One group holds $1,551,911 (39%), and the other 486 share $2,425,337.
+Owed found money like this for **487 nonprofits: $3,977,248.02**. One group holds $1,551,911 (39%), and the other 486 share $2,425,337.
 
 **Owed won Best Education & Social Impact at [BUILD 4 ALL](https://devpost.com/software/owed-j7934s).**
 
@@ -31,11 +31,11 @@ Owed does this for **487 nonprofits: $3,977,248.02**. One group holds $1,551,911
 4. **Chrome extension** (2-minute install): https://owed-ashen.vercel.app/extension shows a group's money on ProPublica
 
 ### Results
-**Almost every checked match was right; the total is a floor.**
+**Almost every AI-checked match was right; the total is a floor.**
 
 | What | Result |
 |---|---|
-| Confirmed total | **$3,977,248.02** for **487** groups (the State file I used, Dec 16, 2026). $753,010.61 has a claim started |
+| Confirmed money the State holds | **$3,977,248.02** for **487** groups (the State file I used, Dec 16, 2026). $753,010.61 has a claim started |
 | Accuracy | **100 of 100 right, 0 wrong** (two AI reviewers, not a person); 95% range 96.3% to 100%. After a bug fix, three checks: 0 wrong in 287 decided pairs (98.7% to 100%), 3 unsure. A newer 300-pair check (152 rechecked): 298 right, 1 wrong, 1 unsure |
 | Plain name search | Exact legal names find 375 of Owed's 487 groups (84.0% of the dollars); Owed adds 112. Name search returns 2,330 more properties, but 284 hit a wrong group or shared name (most others unchecked, not proven wrong) |
 | Floor | Confirmed holds only about 17% of the real matches I can find in my first check (303 pairs, 3.5% to 23.5%); a bigger second check (1,873 pairs) found about 20% (13% to 25%). AI reviewers, 95% ranges |
