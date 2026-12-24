@@ -56,7 +56,8 @@ for (const [lang, path, privacy] of [["en", "/check", "Nothing you paste is save
       const [honest, tricky] = LETTERS[lang];
       await page.getByTestId("letter-input").fill(honest);
       await page.getByTestId("letter-scan").click();
-      await expect(page.getByTestId("letter-ask")).toHaveCount(0);
+      await page.getByTestId("letter-ask-bank").getByRole("radio").last().check();
+      await expect(page.getByTestId("letter-use")).toHaveAttribute("href", /^(?!.*bank=1)/);
       await page.getByTestId("letter-input").fill(tricky);
       await page.getByTestId("letter-scan").click();
       await expect(page.getByTestId("letter-status")).toContainText("1");

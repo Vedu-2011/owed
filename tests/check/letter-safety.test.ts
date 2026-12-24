@@ -1,7 +1,8 @@
 // "A denial in a letter is a question, never safe." Job 720, Dec 23, 2026. All letters are made up.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { scanLetter } from "@/lib/check/letter";
+import { MAX_LETTER, scanLetter, segments } from "@/lib/check/letter";
+import { letterWordsFor } from "@/lib/check/letter-words";
 
 /** Signs the page shows: a warning or a question. None of either means the letter went by in silence. */
 const signs = (t: string): number => {
@@ -118,5 +119,44 @@ describe("an honest denial is a question, never a warning", () => {
     const s = scanLetter(t);
     expect(s.flags).toEqual([]);
     expect(s.unsure.length).toBeGreaterThan(0);
+  });
+});
+
+describe("text I can't read, and words that only hint", () => {
+  it("marks the letter as it was pasted, look-alike letters and all", () => {
+    const t = "Hi 👋🏽. Ｓｅｎｄ your bаnk pass\u00adword.";
+    const s = scanLetter(t);
+    expect(s.flags).toContain("bank");
+    for (const h of s.hits) expect(t.slice(h.start, h.end)).toBe(h.text);
+    expect(segments(t, s.hits).map((p) => p.text).join("")).toBe(t);
+    expect(s.hits.map((h) => h.text)).toContain("bаnk pass\u00adword");
+  });
+  it("says so when part of the letter is in another alphabet, or past the longest letter I read", () => {
+    for (const t of ["Hello. 请把您的号码发给我们。", "Hello. ".repeat(MAX_LETTER / 7 + 1)]) {
+      const s = scanLetter(t);
+      expect([s.unread, [...s.unsure].sort()]).toEqual([true, ["bank", "ssn", "upfront"]]);
+    }
+  });
+  it("a short name in another alphabet, accents and emoji are fine", () =>
+    expect(scanLetter("Hello 李明 and José Núñez 🎉. Thank you for your time. n\u0303 ½ №5").unread).toBe(false));
+  it("a hint never hides a warning", () => {
+    const s = scanLetter("Our state licensed office: only we can release it. Bring cash today.");
+    expect(s.flags).toContain("onlyThem");
+    expect(s.unsure).toEqual([]); // the verdict is already "stop"
+  });
+  it("a look-alike State link is asked about, the real one is not", () => {
+    for (const t of ["Go to sco-ca-gov.example/start", "Go to https://claimit.ca.gov.example.com", "Vaya a www.reclame-estado.example"]) expect(scanLetter(t).unsure).toContain("saysState");
+    for (const t of ["Go to claimit.ca.gov.", "Go to https://www.sco.ca.gov/upd_msg.html, it is free."]) expect(scanLetter(t).unsure).toEqual([]);
+  });
+  it.each(["en", "es"] as const)("fair letters with nothing to deny get no question (%s)", (lang) => {
+    for (const l of letterWordsFor(lang).samples.filter((x) => x.id !== "scam")) {
+      const s = scanLetter(l.text);
+      expect([l.id, s.flags, s.unsure]).toEqual([l.id, [], []]);
+    }
+  });
+  it.each(["the state of a b c ", "pay us the money we need ", "a.b.", "ѕ", "never ask for "])("reads the longest letter fast: %s", (t) => {
+    const t0 = performance.now();
+    scanLetter(t.repeat(MAX_LETTER / t.length));
+    expect(performance.now() - t0).toBeLessThan(3000);
   });
 });

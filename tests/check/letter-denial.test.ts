@@ -14,7 +14,10 @@ describe("an honest letter is not a stop", () => {
     "Nunca le pediremos su número de Seguro Social ni la contraseña de su banco. Reclame gratis en el sitio web de la Oficina del Contralor del Estado. Nuestra comisión es 8% de $2,000.",
   ])("%s", (t) => {
     const s = scanLetter(t);
-    expect([s.flags, s.unsure, s.fee, s.amount]).toEqual([[], [], "8", "2000.00"]);
+    expect([s.flags, s.fee, s.amount]).toEqual([[], "8", "2000.00"]);
+    expect([...s.unsure].sort()).toEqual(["bank", "saysState", "ssn"]);
+    expect(answerScan(s, {})).toBeNull();
+    expect(answerScan(s, { bank: false, ssn: false, saysState: false })?.flags).toEqual([]);
     expect(verdict(t)).toBe("ok");
   });
   it.each([
@@ -52,9 +55,10 @@ describe("an honest letter is not a stop", () => {
     "You do not owe an advance fee.",
     "Nobody at our company will ask for your credit card number.",
     "The State holds $1,200 in unclaimed property for your group. We charge no upfront fee. Our fee is 10% after the State pays you.",
-  ])("no flag and no question: %s", (t) => {
+  ])("a question, never a warning: %s", (t) => {
     const s = scanLetter(t);
-    expect([s.flags, s.unsure]).toEqual([[], []]);
+    expect(s.flags).toEqual([]);
+    expect(s.unsure.length).toBeGreaterThan(0);
   });
 });
 

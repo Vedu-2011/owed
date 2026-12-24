@@ -1,6 +1,8 @@
 // Letter scanner for /check: plain rules (regular expressions), no AI, no network, nothing stored.
 // Finds the fee, the money, and the scam wording in a pasted letter or email, in English and Spanish.
 import { readPhrase } from "./letter-denial";
+import { bare, fold } from "./letter-fold";
+import { HINT_RULES } from "./letter-hints";
 import { parseMoney, parseNumber, type FeeUnit, type FlagKey } from "./rules";
 
 export type HitKind = "feePct" | "feeUsd" | "amount" | "cantRead" | FlagKey;
@@ -22,8 +24,10 @@ export interface LetterScan {
   fee: string;
   unit: FeeUnit;
   flags: readonly FlagKey[];
-  /** Signs the letter seems to deny, but not plainly. The page must ask about these before it gives a verdict. */
+  /** Signs the letter denies or only hints at. The page must ask about these before it gives a verdict. */
   unsure: readonly FlagKey[];
+  /** Part of the letter could not be read (another alphabet, or past the longest letter I read), so I ask about the worst signs. */
+  unread: boolean;
 }
 
 /** Longest letter we read. Past this the rest is ignored (keeps the page fast). */
@@ -47,6 +51,12 @@ const SCALE = String.raw`(?:\s?(?:mil\s+millones|mil|thousand|hundred|millions?|
 const PCT_RE = new RegExp(String.raw`${START}(${RUN}(?:\s?[½⅓⅔¼¾])?)\s?${PCT_MARK}`, "gi");
 const USD_RE = new RegExp(
   String.raw`(?:\bUSD\s?\$?|(?:\bUSD?\s?)?\$)\s?(${MONEY_RUN})(${SCALE})?|${START}(${MONEY_RUN})(${SCALE})?\s?(?:(?:de\s)?(?:dollars|d[oó]lares|USD)\b|\$(?!\s?\d))`, "gi");
+
+/** What to ask about when part of the letter can't be read: a demand for money, the bank, a Social Security number. */
+const ASK_UNREAD: readonly FlagKey[] = ["upfront", "bank", "ssn"];
+
+/** Signs that make the verdict "stop" on their own. After one of these, words that only hint at a sign need no question. */
+const STOPS: readonly FlagKey[] = ["upfront", "bank", "onlyThem", "signFirst", "saysState"];
 
 interface PhraseRule { kind: FlagKey; re: RegExp }
 
@@ -205,19 +215,31 @@ function numbers(text: string, re: RegExp, read: (m: RegExpMatchArray, before: s
 
 /** Reads the letter. Pure: same text in, same answer out. */
 export function scanLetter(raw: string): LetterScan {
-  const text = raw.slice(0, MAX_LETTER);
+  const { text, at, foreign } = fold(raw.slice(0, MAX_LETTER));
+  const unreadPart = foreign || raw.length > MAX_LETTER;
+  const words = bare(text);
   const hits: Hit[] = [];
+  /** Words the page asks about: denials, then hints. Marked only where no warning and no number is marked. */
+  const denied: Hit[] = [];
+  const hinted: Hit[] = [];
   const flags = new Set<FlagKey>();
-  const unsure = new Set<FlagKey>();
+  const unsure = new Set<FlagKey>(unreadPart ? ASK_UNREAD : []);
 
   for (const { kind, re } of PHRASES) {
-    for (const m of text.matchAll(new RegExp(re.source, re.flags))) {
+    for (const m of words.matchAll(new RegExp(re.source, re.flags))) {
       if (m.index === undefined || m[0].length === 0) continue;
-      // "We will never ask for your bank password" is not a warning sign. A half denial is a question for the reader.
-      const reading = readPhrase(text, kind, m.index, m.index + m[0].length);
-      if (reading === "denied") continue;
-      hits.push({ kind, start: m.index, end: m.index + m[0].length, text: m[0] });
-      (reading === "said" ? flags : unsure).add(kind);
+      // "We will never ask for your bank password" is not a warning, but a scam can write it too, so it is always a question.
+      const said = readPhrase(text, kind, m.index, m.index + m[0].length) === "said";
+      (said ? hits : denied).push({ kind, start: m.index, end: m.index + m[0].length, text: m[0] });
+      (said ? flags : unsure).add(kind);
+    }
+  }
+  if (!STOPS.some((f) => flags.has(f))) {
+    for (const { kind, re } of HINT_RULES) {
+      for (const m of words.matchAll(re)) {
+        hinted.push({ kind, start: m.index, end: m.index + m[0].length, text: m[0] });
+        unsure.add(kind);
+      }
     }
   }
 
@@ -276,21 +298,24 @@ export function scanLetter(raw: string): LetterScan {
     [...rest].sort((a, b) => b.value - a.value)[0];
   if (amountHit) hits.push({ kind: "amount", start: amountHit.start, end: amountHit.end, text: amountHit.text });
 
-  // Reading order; where two hits overlap keep the one that starts first (the longer one on a tie).
-  hits.sort((a, b) => a.start - b.start || b.end - a.end);
+  // Where two marks overlap keep the one that starts first (the longer one on a tie). Warnings and numbers go before questions.
+  const first = (a: Hit, b: Hit): number => a.start - b.start || b.end - a.end;
   const kept: Hit[] = [];
-  for (const h of hits) if (!kept.some((k) => overlaps(k, h))) kept.push(h);
+  for (const h of [...hits.sort(first), ...[...denied.sort(first), ...hinted.sort(first)].filter((a) => !flags.has(a.kind as FlagKey))]) {
+    if (!kept.some((k) => overlaps(k, h))) kept.push(h);
+  }
+  kept.sort(first);
 
-  const usedFlags = new Set(kept.map((h) => h.kind));
-  const said = [...flags].filter((f) => usedFlags.has(f));
   return {
-    hits: kept,
+    // Back to the letter as it was pasted, look-alike letters and all.
+    hits: kept.map(({ kind, start, end }) => ({ kind, start: at[start], end: at[end], text: raw.slice(at[start], at[end]) })),
     amount: amountHit ? asDollars(amountHit.value) : "",
     fee,
     unit,
-    flags: said,
-    // Not filtered by overlap: a question is never dropped just because another mark covers the same words.
-    unsure: [...unsure].filter((f) => !said.includes(f)),
+    flags: [...flags],
+    // A sign is never dropped just because another mark covers the same words.
+    unsure: [...unsure].filter((f) => !flags.has(f)),
+    unread: unreadPart,
   };
 }
 
