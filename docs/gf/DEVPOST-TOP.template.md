@@ -10,6 +10,8 @@ Owed found money like this for **{{totals.confirmed.orgsWithCash}} nonprofits: $
 
 **Why I built it:** California is holding [{{state.total}}]({{state.totalUrl}}) in unclaimed property, some for food banks and children's hospitals, so I tested whether one person with a laptop could check every nonprofit.
 
+**AI:** Claude Code wrote this event's app code, Codex some tests; no AI runs the matching or money math. **Before this competition:** I built Owed Dec 5–12, 2026 for BUILD 4 ALL: State-to-IRS matching with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** offer checker, letter scanner and reply writer, claim packet, money check-up, Chrome extension, money-loss page, fresh data, new accuracy checks, research page, Oklahoma, more Spanish pages.
+
 ### Try it in 60 seconds
 ![demo](docs/gf/writeup/07-core-action.gif)
 *Type "Somis", get the claim kit.*
@@ -29,6 +31,5 @@ Owed found money like this for **{{totals.confirmed.orgsWithCash}} nonprofits: $
 | Floor | Confirmed holds only about {{recall.pct}} of the real matches I can find in my first check ({{recall.pairs}} pairs, {{recall.lo}} to {{recall.hi}}); a bigger second check ({{recall2.pairs}} pairs) found about {{recall2.pct}} ({{recall2.lo}} to {{recall2.hi}}). AI reviewers, 95% ranges |
 | Second state, Oklahoma | {{ok.cash}} for {{ok.groups}} groups; one hospital holds {{ok.topShare}} of it; {{ok.right}} of {{ok.pairs}} pairs right, {{ok.wrong}} wrong, {{ok.unsure}} unsure (95% range {{ok.low}} to {{ok.high}}). "Reported", not "unclaimed" (its file has no claim status) |
 
-**AI:** Claude Code wrote this event's app code, Codex some tests; no AI runs the matching or money math. **Before this competition:** I built Owed Dec 5–12, 2026 for BUILD 4 ALL: State-to-IRS matching with proof and free claim steps. **Built for this competition (from Dec 17, 2026):** offer checker, letter scanner and reply writer, claim packet, money check-up, Chrome extension, money-loss page, fresh data, new accuracy checks, research page, Oklahoma, more Spanish pages.
 
 **Judge's map:** **Creativity:** https://owed-ashen.vercel.app/check, https://owed-ashen.vercel.app/research. **Execution:** https://owed-ashen.vercel.app/method. **Practical Impact:** https://owed-ashen.vercel.app/check/packet?org={{example.ein}}. **Presentation:** https://youtu.be/pB50a5Devnc
