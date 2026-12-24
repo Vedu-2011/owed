@@ -11,18 +11,18 @@ Owed
 ## Creativity & Innovation
 ![Checker verdict](docs/gf/writeup/02-check-verdict.png)
 
-`/check` takes the amount, fee and warning signs, checks California's 10% cap (Code of Civil Procedure §1582) and says "Stop", "Be careful" or "Nothing you told me breaks the rules". Never pay anyone to claim.
+`/check` takes the amount, fee and warning signs, checks California's 10% cap ([Code of Civil Procedure §1582](https://www.sco.ca.gov/files-upd/guide_upd_updlaw.pdf)) and says "Stop", "Be careful" or "Nothing I checked breaks the rules". Never pay anyone to claim.
 
 ![Where money gets lost](docs/gf/writeup/04-insights.png)
 
 ## Execution & Functionality
-- **Fresh data:** IRS list {{irsDate}}; State rows new since {{newSince.prev}} hold {{newSince.cash}} for {{newSince.groups}} groups.
+- **Fresh data:** IRS list posted {{irsPosted}}; State rows new since {{newSince.prev}} hold {{newSince.cash}} for {{newSince.groups}} groups.
 - **Run again:** second computer, State's Dec 23 file: same {{totals.confirmed.orgsWithCash}} groups and ${{totals.confirmed.cents}} (docs/gf/REPRODUCE-MINI.md).
 
 ![Match with proof](docs/gf/writeup/05-proof.png)
 
 ## Practical Impact & Relevance
-Half the groups are owed {{halfBelow}} or less. {{nff.share}} of nonprofits surveyed had three months of cash or less (Nonprofit Finance Fund, 2025).
+Half the groups are owed {{halfBelow}} or less. {{nff.share}} of nonprofits surveyed had three months of cash or less ([Nonprofit Finance Fund, 2025](https://nff.org/wp-content/uploads/NFF-2025-Survey-Executive-Summary-1.pdf)).
 
 ![Claim packet](docs/gf/writeup/03-claim-packet.png)
 
@@ -33,7 +33,7 @@ A script fills most numbers.
 John V. Orth (UNC Law, emeritus; quoted with permission): the state "should handle their unclaimed property the same way it handles unclaimed property belonging to anyone." He did not review Owed; nothing here is an endorsement. I added a law note.
 
 ## The plain limit
-**A match can be wrong.** The reviewers saw only names, city and ZIP, which my rule also uses. Only the State decides who gets paid. "Up to {{feeCeiling}} in fees" is a ceiling (every group pays 10%). It isn't money anyone saved. **For learning and checking only. Not financial or legal advice.** California only. No native speaker has read the Spanish.
+**A match can be wrong.** The reviewers saw only names and addresses, which my rule also uses. Only the State decides who gets paid. "Up to {{feeCeiling}} in fees" is a ceiling (every group pays 10%). It isn't money anyone saved. **For learning and checking only. Not financial or legal advice.** California only. No native speaker has read the Spanish.
 
 **Similar work.** Owed is not the first. [ca-unclaimed-nonprofits](https://github.com/zaydmulani09/ca-unclaimed-nonprofits) reports {{peer.total}}: it counts matching names plus ZIP or city, and smaller payments. Owed needs name, city, and ZIP or street, so its total is smaller. [New York State](https://ag.ny.gov/press-release/2026/attorney-general-james-and-comptroller-dinapoli-encourage-charities-and) searched its list for charities.
 

@@ -62,7 +62,7 @@ Commits when this list was made (newest first; later ones are in the git history
 - b7a9086 docs: gf DISCLOSURE.md
 - 9d365c5 docs: gf JUDGES wording
 - cc0feb3 chore: turn off Vercel git deploys on gf (storage nearly full)
-- c6bafaf docs: gf JUDGES.md (criteria, judges, what wins)
+- c6bafaf docs: gf JUDGES.md (criteria, judges, what wins). That file was later removed; see planner notes (private)
 
 Not new, so I will not call it new: the matcher, the privacy rules, search, group pages, the claim steps, the map, and the first Spanish pages.
 

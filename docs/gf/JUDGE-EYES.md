@@ -18,7 +18,7 @@ Screenshots are in `_shots/judge-eyes/` (not committed).
 | /extension | 200 | 200 | PASS | — |
 | /research | 200 | 200 | PASS after fix | Production leads with "about 17% (3.5% to 23.5%)"; the write-up says "about 20% (13% to 25%)". Fixed on branch: leads with the larger Dec 23 check (20%, 13% to 25%) and names 17% as the first, smaller check, EN + ES. Live at next deploy. "[Data set and code]" is the APA citation; "null" is text explaining hidden cells. |
 | /method | 200 | 200 | PASS after fix | Same 17% → 20% recall number (cherry-picked from judge-read-app). Live at next deploy. |
-| https://github.com/Vedu-2011/owed | 200 | 200 | PASS | Optional: repo shows "No description, website, or topics". One line: `gh repo edit Vedu-2011/owed --description "Finds money California holds for small nonprofits" --homepage https://owed-ashen.vercel.app` |
+| https://github.com/Vedu-2011/owed | 200 | 200 | PASS | Optional: repo shows "No description, website, or topics". One line: `gh repo edit Vedu-2011/owed --description "Finds money California holds for nonprofits" --homepage https://owed-ashen.vercel.app` |
 | github …/gf/docs/gf/DISCLOSURE.md | 200 | 200 | PASS | — |
 | github …/gf/docs/gf/REPRODUCE-MINI.md | 200 | 200 | PASS | — |
 | raw …/writeup/01-home.png | 200 | 200 | PASS | — |
@@ -27,7 +27,7 @@ Screenshots are in `_shots/judge-eyes/` (not committed).
 | raw …/writeup/04-insights.png | 200 | 200 | PASS | — |
 | raw …/writeup/05-proof.png | 200 | 200 | PASS after fix | Caption said "about 17%". Re-shot on branch from a local gf build: now "about 20% (13% to 25%)". Goes to GitHub when gf is pushed with this branch merged. |
 | https://patch.com/…/ca-has-15-billion-unclaimed-property… | 200 | 200 | PASS | — |
-| https://youtu.be/pB50a5Devnc | 200 | 200 | PASS | Unlisted, 2:17, title "Owed: $3.98M California owes small nonprofits, found in seconds". A "[Symphony Orchestra Version]" hit came from a YouTube recommendation, not our video. |
+| https://youtu.be/pB50a5Devnc | 200 | 200 | PASS | Unlisted, 2:17, title "Owed: $3.98M California is holding for nonprofits, found in seconds". A "[Symphony Orchestra Version]" hit came from a YouTube recommendation, not our video. |
 | https://devpost.com/software/owed-j7934s | 403 | 403 | FAIL (bot wall only) | Devpost's Cloudflare blocks headless browsers. Not ours to fix. Open it once in a normal browser before submit (the pack already notes it is 200 in a browser). |
 | https://global-fintech-2026.devpost.com/ | 403 | 403 | FAIL (bot wall only) | Same Cloudflare check. Same one-line fix: open in a normal browser. |
 

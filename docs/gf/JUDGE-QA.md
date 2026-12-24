@@ -4,7 +4,7 @@
 
 **How to use this**
 - For a Devpost comment or an email: copy the answer, change any word that doesn't sound like you, send. The "Source" line is for you, or for a judge who asks "where is that from?".
-- All California numbers are from the State's file dated Dec 16, 2026 and the IRS file dated Dec 7, 2026. If the data is refreshed, check them again.
+- All California numbers are from the State's Dec 16, 2026 file (the State replaces it every Thursday) and the IRS list posted Dec 8, 2026. If the data is refreshed, check them again.
 - If a question isn't here and you don't know: "I don't know. Here is how I would check." is a good answer.
 - **FIX-BEFORE-FREEZE** means the honest answer shows a weak spot that can still be fixed before Thu Dec 24, 8 PM PT.
 
@@ -43,9 +43,9 @@ Source: `public-data/live/download/groups.csv` · `analysis/REPORT.md` and `publ
 ### 3. AI wrote the code and AI checked the matches. Why should I trust your accuracy?
 **FIX-BEFORE-FREEZE** (fix 4)
 
-That's the weakest part of my checking. Two AI reviewers, who saw only the names, city and ZIP, found 0 wrong in the 287 Confirmed pairs they could decide, and couldn't tell on 3 more. But they are the same kind of AI, so they can make the same mistake together, and no person has checked the labels. You can check for yourself: each group page puts the State's record for its top match next to the IRS record.
+That's the weakest part of my checking. Two AI reviewers, who saw only the names, city and ZIP, found 0 wrong in the 287 Confirmed pairs they could decide, and couldn't tell on 3 more. A newer check of 300 pairs found 298 right, 1 wrong and 1 they couldn't tell. But they are the same kind of AI, so they can make the same mistake together, and no person has checked the labels. You can check for yourself: each group page puts the State's record for its top match next to the IRS record.
 
-Source: `docs/VALIDATION.md` sections 1 and 2 (147 + 100 + 40 = 287; 3 can't tell). *If fix 4 gets done, add the result here, whatever it is.*
+Source: `docs/VALIDATION.md` sections 1 and 2 (147 + 100 + 40 = 287; 3 can't tell) · `analysis/accuracy-300/REPORT.md` (300 pairs, 152 of them in earlier checks, so never add it to the 287). *If fix 4 gets done, add the result here, whatever it is.*
 
 ### 4. You find only about 17% of the real matches. Isn't that bad?
 It is low, and I picked that trade on purpose. Confirmed held about 17% of the real matches I could find in my first check; a bigger second check found about 20% (13% to 25%). Telling a church it has money that belongs to someone else is worse than saying "can't tell". So the total is a floor, and "no result" on Owed never means nothing is owed.
@@ -177,13 +177,13 @@ Source: `docs/SOURCES.md` (FingerLakes1, Nov 23, 2026) · `docs/DATA-NOTES.md` (
 
 ## Two more that may come up
 
-**Why did you build this?** In November 2026 I read that California is holding more than $15 billion in unclaimed property, some of it for food banks and children's hospitals. I wondered if one person with a laptop could check it for every nonprofit in the state. So I built Owed. Source: the "Why I built it" line in `docs/gf/DEVPOST-TOP.template.md` · `docs/SOURCES.md` (the State's $15 billion, Patch, Mar 2026).
+**Why did you build this?** I read that California is holding more than $15 billion in unclaimed property, some of it for food banks and children's hospitals. I wondered if one person with a laptop could check it for every nonprofit in the state. So I built Owed. Source: the "Why I built it" line in `docs/gf/DEVPOST-TOP.template.md` · `docs/SOURCES.md` (the State's $15 billion, Patch, Mar 2026).
 
 **Are you the first to do this?** No. Another public project matched California's file to nonprofits on Nov 16, 2026 (https://github.com/zaydmulani09/ca-unclaimed-nonprofits). It has data and a write-up but no app. It reports $14.2M for 5,055 groups because it counts the same name plus the same ZIP or city, on payments of $100 and up. Owed needs the name, the city, and the ZIP or street to agree, and reads only the State's "$500 and up" file, so its total is smaller and probably too low. New York State ran its own search in November 2026: more than 4,000 groups, about $10.8 million (https://ag.ny.gov/press-release/2026/attorney-general-james-and-comptroller-dinapoli-encourage-charities-and). CBS News also reported on charities in this file in 2026. Source: `docs/SOURCES.md`.
 
 ## Never say
 - "Nonprofits lost $3.98 million" or "never claimed it". The State still holds it, and $753,010.61 (135 properties) already has a claim started (`public-data/live/download/confirmed.csv`, status "pending").
-- "100% accurate". Say "0 wrong in 287 decided pairs, checked by AI reviewers".
+- "100% accurate". Say "0 wrong in 287 decided pairs, then 1 wrong in a newer check of 300, all checked by AI reviewers".
 - "Saved" or "recovered" any amount.
 - That Owed is the first to do this.
 - That Professor Orth, or any expert, reviewed or supports Owed.

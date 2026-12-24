@@ -14,11 +14,11 @@ $3.98M is with the State, and 487 nonprofits may not know it
 
 **Why this is fintech:** A finder's fee agreement is a financial contract. Owed checks it against California's 10% cap, flags up-front fees, and helps groups claim free.
 
-**Owed won Best Education & Social Impact at BUILD 4 ALL.**
+**Owed won Best Education & Social Impact at [BUILD 4 ALL](https://devpost.com/software/owed-j7934s).**
 
 The treasurer of Somis Christian Community Church in Simi Valley can open Owed, search its name and see the $1,314.20 the State holds, with proof. Owed does this for **487 nonprofits: $3,977,248.02**. One group holds $1,551,911 (39%), and the other 486 share $2,425,337.
 
-**Why I built it:** In November 2026 I read that California is holding [more than $15 billion](https://patch.com/california/across-ca/ca-has-15-billion-unclaimed-property-could-some-it-be-yours) in unclaimed property, some of it for food banks and children's hospitals, and I wondered if one person with a laptop could check it for every nonprofit. So I built Owed, which finds nonprofits' money, often small amounts, shows proof, and checks whether a finder's offer is fair.
+**Why I built it:** I read that California is holding [more than $15 billion](https://patch.com/california/across-ca/ca-has-15-billion-unclaimed-property-could-some-it-be-yours) in unclaimed property, some for food banks and children's hospitals, and I wondered if one person with a laptop could check it for every nonprofit. So I built Owed, which finds nonprofits' money, shows proof, and checks whether a finder's offer is fair.
 
 ![Owed home](docs/gf/writeup/01-home.png)
 
@@ -32,7 +32,7 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 | What | Result |
 |---|---|
 | Confirmed money the State holds | **$3,977,248.02** for **487** groups (State file Dec 16, 2026). $753,010.61 has a claim started |
-| Accuracy | **100 of 100 right, 0 wrong** (two AI reviewers, not a person) from names, city and ZIP; 95% range 96.3% to 100%. After a bug fix, three checks found 0 wrong in 287 decided pairs (98.7% to 100%), 3 more unsure |
+| Accuracy | **100 of 100 right, 0 wrong** (two AI reviewers, not a person) from names, city and ZIP; 95% range 96.3% to 100%. After a bug fix, three checks found 0 wrong in 287 decided pairs (98.7% to 100%), 3 unsure. Newest check, 300 pairs: 298 right, 1 wrong, 1 unsure |
 | Plain name search | Exact legal names find 375 of Owed's 487 groups (84.0% of the dollars); Owed adds 112. Name search returns 2,330 more properties, but 284 hit a wrong group or shared name (most others unchecked, not proven wrong) |
 | Floor | The total's a floor, because Confirmed holds only about 17% of the real matches I can find in my first check (303 pairs, 3.5% to 23.5%); a bigger second check (1,873 pairs) found about 20% (13% to 25%). AI reviewers, 95% ranges |
 | Second state, Oklahoma | $387,614.27 for 165 groups; one hospital holds 70% of it; 99 of 100 pairs right, 0 wrong, 1 unsure (95% range 94.6% to 99.8%). "Reported", not "unclaimed" (its file has no claim status) |
@@ -42,7 +42,7 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 **Judge's map:** **Creativity:** https://owed-ashen.vercel.app/check, https://owed-ashen.vercel.app/research. **Execution:** https://owed-ashen.vercel.app/method. **Practical Impact:** https://owed-ashen.vercel.app/check/packet?org=770039617. **Presentation:** the video.
 
 
-**In short:** California is holding **$3,977,248.02** that Owed matched to **487** nonprofits (782 payments, State file dated Dec 16, 2026). $753,010.61 of it already has a claim started. Money ends up there when an account goes quiet or a check is never cashed. Then someone offers to "recover" it for a cut. Owed finds the money, shows the proof, and checks whether a finder's offer is fair, so a treasurer keeps more of what is theirs.
+**In short:** California is holding **$3,977,248.02** that Owed matched to **487** nonprofits (782 payments, from the Dec 16, 2026 State file). $753,010.61 of it already has a claim started. Money ends up there when an account goes quiet or a check is never cashed. Then someone offers to "recover" it for a cut. Owed finds the money, shows the proof, and checks whether a finder's offer is fair, so a treasurer keeps more of what is theirs.
 
 ## Creativity & Innovation
 **An offer checker and a research page, built from the State's own files.**
@@ -51,7 +51,7 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 
 ![Where nonprofit money gets lost](docs/gf/writeup/04-insights.png)
 
-1. **Is this offer fair?** (`/check`, also in Spanish). A treasurer types the amount and the finder's fee, and ticks anything that happened (money up front, a bank login, a Social Security number, a rush, "only we can claim it"). Owed checks it against California's 10 percent cap and says "Stop", "Be careful" or "Nothing you told me breaks the rules", with the law quoted and what the group keeps. Example: on $1,314.20 (a real group page) the most a finder may charge is $131.42, so the group keeps at least $1,182.78. Plain rules in code, no AI. The app does not save the answers; they sit in the page's own link. Each group page also shows the most a finder could take from that group.
+1. **Is this offer fair?** (`/check`, also in Spanish). A treasurer types the amount and the finder's fee, and ticks anything that happened (money up front, a bank login, a Social Security number, a rush, "only we can claim it"). Owed checks it against California's 10 percent cap and says "Stop", "Be careful" or "Nothing I checked breaks the rules", with the law quoted and what the group keeps. Example: on $1,314.20 (a real group page) the most a finder may charge is $131.42, so the group keeps at least $1,182.78. Plain rules in code, no AI. The app does not save the answers; they sit in the page's own link. Each group page also shows the most a finder could take from that group.
 
 2. **Where nonprofit money gets lost** (`/insights`, also in Spanish). The Confirmed dollars grouped by kind of payment, by who was holding it (banks, insurers, health care, payment companies, government offices, other) and by size, plus the biggest holders by name, as the State's file spells them. It ends with a short "how a treasurer can stop this" list. One payment type, Commissions, is 38.4% of the dollars, because a single $1,528,861.15 payment sits in it, so the page shows payment counts next to dollars. Holders in "Other" are 25.1% of the dollars: the name did not tell my keyword rules what kind of company it was, and the page says so.
 
@@ -61,14 +61,16 @@ The treasurer of Somis Christian Community Church in Simi Valley can open Owed, 
 California Code of Civil Procedure §1582, read in the State Controller's law book (Feb 2026):
 - The fee may be "not in excess of 10 percent of the recovered property."
 - An agreement is invalid if it "requires the owner to pay a fee or compensation prior to approval of the claim".
+- An agreement is also invalid, at any fee, if it is made "between the date a report is filed" and "the date the property is paid or delivered" to the State (§1582(a)(1)(A)). So a finder's deal signed after the report but before the State has the money is not valid.
 - The finder must tell the owner what the property is, that the Controller holds it, and where to claim it directly.
 The cap does not apply to county probated estates. The checker covers cash property claims by a finder and cannot know your whole situation.
 
 ## Execution & Functionality
 **Fresh data, a blind accuracy check, and tests for every rule.**
 
-- **Fresh data.** The State published a newer file on Dec 16, 2026 and the IRS list is dated Dec 7, 2026. I re-ran the whole match on both with the same rules. 33 groups and $168,848.71 are new State rows since the Dec 2 file. Compared with the BUILD 4 ALL submission (Dec 2 State file, Nov 10 IRS list), the number of groups with Confirmed money went from 469 to 487 ($3,977,248.02 now). That second change is bigger because it counts every property that joined or left the Confirmed list (92 joined, 39 left), from the newer IRS list as well as the newer State file. I ran the match from scratch twice and the two outputs were identical.
+- **Fresh data.** I used the State's Dec 16, 2026 file (the State replaces it every Thursday) and the IRS list posted Dec 8, 2026. I re-ran the whole match on both with the same rules. 33 groups and $168,848.71 are new State rows since the Dec 2 file. Compared with the BUILD 4 ALL submission (Dec 2 State file, Nov 10 IRS list), the number of groups with Confirmed money went from 469 to 487 ($3,977,248.02 now). That second change is bigger because it counts every property that joined or left the Confirmed list (92 joined, 39 left), from the newer IRS list as well as the newer State file. I ran the match from scratch twice and the two outputs were identical.
 - **A new accuracy check** on 100 newly matched pairs. Two AI reviewers (not a person), each alone and blind, saw only names, city and ZIP. They called 100 of 100 right and 0 wrong (95% range 96.3%–100%). That is a small sample, and both reviewers said "same" for every pair, so it shows no wrong match was visible from those fields. It is not a statewide rate.
+- **A bigger check on Dec 23**, 300 Confirmed pairs, this time with street addresses: AI reviewers called 298 right, 1 wrong (a school matched to its booster club) and 1 unsure (95% range 98.1% to 99.9% of the decided pairs). 152 of the pairs were in earlier checks, so I do not add it to the 287.
 
 ### What it does (the old parts, still in the app)
 **Search, proof, free claim steps.**
@@ -78,7 +80,7 @@ The cap does not apply to county probated estates. The checker covers cash prope
 Search for a group or a town. A group page lists each amount with its State ID and a plain sentence on why I think it is that group. Every match is Confirmed or Likely, and only Confirmed is added into the big number. A three-step claim page, a "tell this group" notice, a county and town map, a "this is not us" button, and a page where you type two names and watch the computer decide.
 
 ### How I built it
-Two public files: the State Controller's unclaimed-property download (dated Dec 16, 2026, 3,938,391 owner rows) and the IRS list of tax-exempt groups (dated Dec 7, 2026, 205,183 organizations). Plain code cleans names, scores 61,369,488 pairs and sets a tier. Money is added by code only. A privacy filter drops rows that look like a person before anything is saved, and 21 more groups were held back after matching. The pages are made from small data files built ahead of time, so they stay light on a phone. The offer checker is a short list of rules with a test for each one. 1,327 automated tests passed on Dec 23.
+Two public files: the State Controller's unclaimed-property download (the Dec 16, 2026 file, 3,938,391 owner rows) and the IRS list of tax-exempt groups (posted Dec 8, 2026, 205,183 organizations). Plain code cleans names, scores 61,369,488 pairs and sets a tier. Money is added by code only. A privacy filter drops rows that look like a person before anything is saved, and 21 more groups were held back after matching. The pages are made from small data files built ahead of time, so they stay light on a phone. The offer checker is a short list of rules with a test for each one. 1,327 automated tests passed on Dec 23.
 
 ### Challenges
 - One payment is 38.4% of all the dollars, so a chart of dollars alone would be one bar. I show counts too.
@@ -120,8 +122,8 @@ A short video with a voiceover, plain words, Spanish pages, a "Try it in 60 seco
 **Third party.** Public State and IRS files; Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Zod, DuckDB, Parquet, Vitest, Playwright, axe-core, Vercel, Upstash Redis, GSAP, Lenis, three.js, React Three Fiber and drei (motion and 3D). Licenses: Method page credits.
 
 ## Sources
-- State Controller, Download Unclaimed Property Records: https://sco.ca.gov/upd_download_property_records.html (file dated Dec 16, 2026)
-- IRS, Exempt Organizations Business Master File: https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf (dated Dec 7, 2026)
+- State Controller, Download Unclaimed Property Records: https://sco.ca.gov/upd_download_property_records.html (I used the Dec 16, 2026 file; the State replaces it every Thursday)
+- IRS, Exempt Organizations Business Master File: https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf (posted Dec 8, 2026)
 - State Controller, Unclaimed Property Law and Regulations (CCP §1582, Feb 2026): https://www.sco.ca.gov/files-upd/guide_upd_updlaw.pdf
 - State Controller brochure ("you may directly claim your property free of charge."): https://www.sco.ca.gov/Files-EO/ucp_brochure.pdf
 - FTC, "How to handle unexpected calls about unclaimed funds" (Mar 30, 2026): https://consumer.ftc.gov/consumer-alerts/2026/03/how-handle-unexpected-calls-about-unclaimed-funds

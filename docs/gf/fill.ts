@@ -34,6 +34,9 @@ const must = <T>(v: T | null | undefined, what: string): T => {
   return v;
 };
 
+/** The date the IRS page says it posted each list (its "posting date"), keyed by the date inside our data. Source: docs/SOURCES.md. */
+const IRS_POSTED: Record<string, string> = { "2026-12-07": "Dec 8, 2026" };
+
 /** Who wrote what with AI: the first "AI help" bullet of DISCLOSURE.md, copied word for word into both write-ups and the AI box.
  * The short "**AI:**" line in DEVPOST-TOP.template.md is typed by hand: keep it in step. */
 export const aiHelp = (): string =>
@@ -91,6 +94,7 @@ export function buildValues(): Record<string, string> {
   const noTop = sens("Without the largest 1 property");
   const noTop10 = sens("Without the largest 10 properties");
   const r2 = json("analysis/recall-v2/results.json").strict.recall;
+  const a300 = json("analysis/accuracy-300/results.json").main.all;
   const topOrg = index.orgs.reduce((a: any, b: any) => (b.totalConfirmed > a.totalConfirmed ? b : a));
   const holders = json("public-data/live/research/holders.json");
   const hc = holders.concentration.cash;
@@ -150,6 +154,14 @@ export function buildValues(): Record<string, string> {
     "base.extraBad": int(extraBad),
     fileDate: day(ins.fileDate),
     irsDate: day(ins.irsDate),
+    irsPosted: must(IRS_POSTED[ins.irsDate], `the IRS posting date for the ${ins.irsDate} list (read it on the IRS page, then add it to IRS_POSTED)`),
+    "a300.pairs": int(a300.pairs),
+    "a300.right": int(a300.same),
+    "a300.wrong": int(a300.different),
+    "a300.unsure": int(a300.cantTell),
+    "a300.low": pct1(a300.excluded.low),
+    "a300.high": pct1(a300.excluded.high),
+    "a300.again": int(json("analysis/accuracy-300/results.json").main.rechecked.pairs),
     halfBelow: usd(median).replace(".00", ""),
     "nff.share": nff,
     "state.total": stateTotal[2],

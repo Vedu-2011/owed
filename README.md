@@ -2,7 +2,7 @@
 # Owed
 
 California's State Controller is holding unclaimed money that belongs to nonprofits: forgotten refunds, uncashed checks,
-commissions, insurance payouts. The State mails a notice to the last address on file, and that is easy to miss. Owed reads the State's whole
+commissions, insurance payouts. The State [mails a notice](https://www.sco.ca.gov/files-upd/guide_upd_updlaw.pdf) (§1531(b)) to the last address on file, and that is easy to miss. Owed reads the State's whole
 unclaimed-property file, matches it to every California nonprofit on the IRS list with rules a person can read, and shows
 each group what the State is holding, with the proof, in plain English and Spanish. Claiming is free on the State's site.
 
@@ -17,7 +17,7 @@ each group what the State is holding, with the proof, in plain English and Spani
 
 ## Headline numbers
 
-From `public-data/live/` (State file dated Dec 16, 2026, IRS file dated Dec 7, 2026). Only the surest tier
+From `public-data/live/` (the State's Dec 16, 2026 file, IRS list posted Dec 8, 2026). Only the surest tier
 ("Confirmed") is added up, each State property counted once. "Likely" matches are never added in.
 
 | What | Number |
