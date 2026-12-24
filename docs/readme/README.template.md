@@ -109,14 +109,34 @@ uv tool install duckdb-cli==2.0.1   # or, on a Mac: brew install duckdb
 duckdb --version
 ```
 
+Install, then check the code and the data (the last line scans the published data for anything that looks like a private person):
+
 ```bash
 npm ci
-npm run dev                  # http://localhost:3000 with made-up sample data, no downloads
-OWED_DATA=live npm run dev   # the real published data (already in the repo)
 npm run typecheck && npm test
-npx playwright install chromium && npx playwright test   # needs the site already running on port 3000, or set BASE_URL
-npm run audit                # scans published data for anything that looks like a private person
+npm run audit
 ```
+
+See the site at http://localhost:3000. The first command shows made-up sample data. To see the real published data
+(already in the repo, nothing to download), stop it with Ctrl+C and run the second one:
+
+```bash
+npm run dev
+```
+
+```bash
+OWED_DATA=live npm run dev
+```
+
+Browser tests check the real data, so leave that second command running and open another terminal in the same folder:
+
+```bash
+npx playwright install chromium
+OWED_DATA=live npx playwright test
+```
+
+If the site is not on port 3000, put its address in front: `BASE_URL=http://localhost:3001 OWED_DATA=live npx playwright test`.
+With the sample data running instead, some of these tests fail.
 
 The "this is not us" button needs Upstash Redis (`KV_REST_API_URL`, `KV_REST_API_TOKEN`); without them it hides.
 

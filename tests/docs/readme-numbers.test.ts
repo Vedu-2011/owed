@@ -44,6 +44,12 @@ describe("README.md", () => {
     expect(readme).toContain("not a person");
   });
 
+  it("runs the browser tests on the real data, on the site and in the test command (sample data fails some)", () => {
+    expect(readme).toMatch(/^OWED_DATA=live npm run dev$/m);
+    expect(readme).toMatch(/^OWED_DATA=live npx playwright test$/m);
+    expect(readme).not.toMatch(/^(?!.*OWED_DATA=live).*npx playwright test/m);
+  });
+
   it("every local link points to a file that exists", () => {
     const links = [...readme.matchAll(/\]\(([^)#]+)\)/g)].map((m) => m[1]).filter((l) => !/^https?:/.test(l));
     expect(links.length).toBeGreaterThan(5);
