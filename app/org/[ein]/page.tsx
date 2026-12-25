@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { doubtOf } from "@/lib/check/doubt";
 import { OrgView } from "@/components/org/OrgView";
 import { readIndex, readOrg } from "@/lib/ui/data";
+import { missingPage } from "@/lib/ui/missing";
 
 export async function generateStaticParams() {
   return readIndex().orgs.map((o) => ({ ein: o.ein }));
@@ -16,6 +16,6 @@ export async function generateMetadata({ params }: PageProps<"/org/[ein]">): Pro
 
 export default async function OrgPage({ params }: PageProps<"/org/[ein]">) {
   const { ein } = await params;
-  if (!readOrg(ein)) notFound();
+  if (!readOrg(ein)) return missingPage();
   return <OrgView ein={ein} lang="en" />;
 }

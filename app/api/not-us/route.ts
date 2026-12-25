@@ -5,6 +5,7 @@ import { readSmallJson } from "@/lib/security/small-json";
 import { dailyFingerprint, recordNotUs } from "@/lib/notus/store";
 import { visitorOf } from "@/lib/notus/visitor";
 import { readOrg } from "@/lib/ui/data";
+import { readOkOrg } from "@/lib/ui/ok-data";
 
 const MAX_BODY_BYTES = 1_000;
 const MESSAGES = {
@@ -26,7 +27,7 @@ export async function POST(request: Request) {
   try {
     const body = await readSmallJson(request, MAX_BODY_BYTES) as { ein?: unknown } | null;
     const ein = typeof body?.ein === "string" ? body.ein : "";
-    if (!readOrg(ein)) return fail("bad", 400);
+    if (!readOrg(ein) && !readOkOrg(ein)) return fail("bad", 400);
     const day = new Date().toISOString().slice(0, 10);
     const result = await recordNotUs(store, ein, dailyFingerprint(visitorOf(request.headers), day, secret), day);
     if (result.status === "limit" || result.status === "full") return fail(result.status, 429);

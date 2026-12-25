@@ -1,7 +1,7 @@
 import { Redis } from "@upstash/redis";
 import type { KeyValueStore } from "./store";
 
-/** A page or a button press never waits longer than this for the database. */
+/** No single question to the database waits longer than this (it is asked at most twice). */
 const TIMEOUT_MS = 2_000;
 
 /** Upstash Redis from the Vercel Marketplace (env prefix KV_). Null when it isn't connected (local dev, tests). */

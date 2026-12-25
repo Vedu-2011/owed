@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { NoticeView } from "@/components/org/NoticeView";
 import { readIndex, readOrg } from "@/lib/ui/data";
+import { missingPage } from "@/lib/ui/missing";
 
 export async function generateStaticParams() {
   return readIndex().orgs.map((o) => ({ ein: o.ein }));
@@ -15,6 +15,6 @@ export async function generateMetadata({ params }: PageProps<"/org/[ein]/notice"
 
 export default async function NoticePage({ params }: PageProps<"/org/[ein]/notice">) {
   const { ein } = await params;
-  if (!readOrg(ein)) notFound();
+  if (!readOrg(ein)) return missingPage();
   return <NoticeView ein={ein} lang="en" />;
 }

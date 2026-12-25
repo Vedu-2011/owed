@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { PlaceTable } from "@/components/place/MapAndTable";
 import { biggestFirst, readPlaces, slugify } from "@/components/place/data";
 import { SampleNote } from "@/components/sample-note";
@@ -8,6 +7,7 @@ import { doubtOf } from "@/lib/check/doubt";
 import { DOUBT_TAG } from "@/lib/ui/doubt-words";
 import { readAllOrgs } from "@/lib/ui/data";
 import { formatDate, formatDollars, tierTotal } from "@/lib/ui/money";
+import { missingPage } from "@/lib/ui/missing";
 
 export async function generateStaticParams() {
   return readPlaces().places.map((p) => ({ slug: p.slug }));
@@ -23,7 +23,7 @@ export default async function PlacePage({ params }: PageProps<"/place/[slug]">) 
   const { slug } = await params;
   const { fileDate, places } = readPlaces();
   const place = places.find((p) => p.slug === slug);
-  if (!place) notFound();
+  if (!place) return missingPage();
 
   const towns = place.kind === "county" ? places.filter((p) => p.kind === "town" && p.county === place.name) : [];
   const countyPlace = place.kind === "town" ? places.find((p) => p.kind === "county" && p.name === place.county) : undefined;

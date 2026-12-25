@@ -26,7 +26,7 @@ the browser bundle, and the response headers. What a visitor can do is small: re
 | `target="_blank"` links | None in the code, so no `window.opener` problem. |
 | Security headers | Were missing. Now sent on every response (below). |
 | Package advisories | `npm audit --omit=dev`: 0 vulnerabilities (Dec 18, 2026). |
-| `robots.txt` | Was missing. Now disallows `/label` and `/api/`. (`/label` also sends `noindex` and is a 404 in production.) |
+| `robots.txt` | Was missing. Now lets every page be read and names `sitemap.xml`; it lists no private path. (`/api/*` answers send `noindex`; `/label` is a 404 in production.) |
 | People's data in public files | See next section. |
 
 ## People check on every public file
@@ -52,7 +52,7 @@ the browser bundle, and the response headers. What a visitor can do is small: re
 
 ## Left as is, on purpose (low risk)
 - `'unsafe-inline'` in `script-src`. Needed for Next's own inline scripts. Risk is low because no visitor text is ever written into a page as HTML.
-- `/api/not-us` is a simple counter, with no login. The daily limit and the one-way hash are the only guard. If the hash secret (`OWED_NOTUS_SECRET`) is missing it falls back to the Redis token, then to a fixed word: the hash only hides addresses, and the count cannot be turned into a list of people either way. Set `OWED_NOTUS_SECRET` in Vercel to make it stronger.
+- `/api/not-us` is a simple counter, with no login. The daily limit and the one-way hash are the only guard. If the hash secret (`OWED_NOTUS_SECRET`) is missing it falls back to the Redis token; with neither, the button is off. The count cannot be turned into a list of people either way. Set `OWED_NOTUS_SECRET` in Vercel to make it stronger.
 - Requests with no client address all share one "unknown" bucket (5 tries a day). On Vercel the address header is always set.
 - `Cache-Control: public` on the CSV and download routes is right: the files are public.
 

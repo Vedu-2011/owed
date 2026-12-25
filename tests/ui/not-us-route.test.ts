@@ -6,6 +6,7 @@ vi.mock("@/lib/notus/redis", () => ({ getStore: () => state.store }));
 
 import { POST } from "@/app/api/not-us/route";
 import { readIndex } from "@/lib/ui/data";
+import { readAllOkOrgs } from "@/lib/ui/ok-data";
 
 function fakeRedis(): KeyValueStore {
   const data = new Map<string, string | number>();
@@ -32,6 +33,9 @@ describe("POST /api/not-us (Redis mocked)", () => {
   it("returns 400 for an unknown or missing group", async () => {
     expect((await post({ ein: "nope-000" })).status).toBe(400);
     expect((await post({})).status).toBe(400);
+  });
+  it("works on the Oklahoma pages too, which show the same button", async () => {
+    expect(await (await post({ ein: readAllOkOrgs()[0].org.ein })).json()).toEqual({ ok: true, count: 1 });
   });
   it("counts once per visitor per group per day", async () => {
     expect(await (await post({ ein })).json()).toEqual({ ok: true, count: 1 });

@@ -65,12 +65,12 @@ export const PRIVACY_ES: PrivacyWords = {
     { id: "type", heading: "Lo que escribe o pega", lines: [
       "La carta que pega en el verificador de ofertas la lee su propio navegador. La carta no se me envía. Si después pulsa el botón que llena el verificador, los números y las casillas pasan a la dirección web de la página, pero la carta no.",
       "Sus respuestas en el chequeo de dinero, y los nombres que escribe en la página «Cómo decide», se quedan en esa página. Desaparecen cuando la cierra.",
-      "Las palabras que busca, una ciudad o un código postal, los números del verificador de ofertas y los filtros de la página de datos pueden pasar a formar parte de la dirección web. El servidor recibe esa dirección, y queda en el historial de su navegador. No la guardo en ningún otro lugar. Por favor, no escriba cosas privadas en un buscador.",
+      "Las palabras que busca, una ciudad o un código postal, los números del verificador de ofertas y los filtros de la página de datos pueden pasar a formar parte de la dirección web. El servidor recibe esa dirección, y queda en el historial de su navegador. No la guardo en ningún otro lugar. Por favor, no escriba cosas privadas en un cuadro de búsqueda.",
       "Cuando elige un grupo, su navegador le pide al servidor los datos públicos de ese grupo.",
     ] },
     { id: "button", heading: "El botón «Este no es mi grupo»", lines: [
       "Cuando lo pulsa, sumo 1 a un número de ese grupo. Ese número no tiene fecha de fin, y la página del grupo puede mostrarlo. No dice quién lo pulsó.",
-      "Para contar a cada visitante una sola vez, el servidor convierte su dirección de internet (IP) en un código revuelto que cambia cada día. El código, y para qué grupos pulsó el botón, se borran a las 24 horas. La dirección misma no se guarda con él.",
+      "Para contar a cada visitante una sola vez, el servidor convierte su dirección de internet (IP) en un código cifrado que cambia cada día. El código, y para qué grupos pulsó el botón, se borran a las 24 horas. La dirección misma no se guarda con él.",
     ] },
     { id: "companies", heading: "Empresas que ayudan a que el sitio funcione", lines: [
       "Vercel hace funcionar el sitio web. Como cualquier servicio de este tipo, recibe su dirección IP, el tipo de navegador y la dirección de cada página que abre. Vercel decide cuánto tiempo guarda sus propios registros.",
@@ -89,7 +89,7 @@ export const PRIVACY_ES: PrivacyWords = {
       "Los nombres de los grupos y los montos vienen de archivos públicos del Estado y del IRS. Dejo fuera las filas que parecen el nombre de una persona, pero una revisión así puede dejar pasar alguna. Si ve el nombre de una persona, o una coincidencia equivocada, avíseme y la reviso.",
     ] },
     { id: "remove", heading: "Cómo pedir que se borre algo", lines: [
-      "Los códigos revueltos se borran solos en 24 horas. Los conteos no guardan a ninguna persona, así que no puedo saber cuál fue el suyo.",
+      "Los códigos cifrados se borran solos en 24 horas. Los conteos no dicen quién pulsó, así que no puedo saber cuál fue el suyo.",
       "Si tiene menos de 13 años, pida permiso a su padre, a su madre o a otro adulto antes de escribirme en GitHub.",
     ] },
   ],

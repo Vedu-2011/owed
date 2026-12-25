@@ -1,6 +1,7 @@
 // Share card for one group page: name, amount, town and match level, from the group's published file.
 import { CARD_SIZE, groupCardImage } from "@/components/share/ShareCard";
-import { readIndex } from "@/lib/ui/data";
+import { readIndex, readOrg } from "@/lib/ui/data";
+import { missingFile } from "@/lib/ui/missing";
 import { CARD_WORDS } from "@/lib/ui/share-card";
 
 export const alt = CARD_WORDS.es.alt.group;
@@ -13,5 +14,6 @@ export function generateStaticParams() {
 
 export default async function Image({ params }: { params: Promise<{ ein: string }> }) {
   const { ein } = await params;
+  if (!readOrg(ein)) return missingFile();
   return groupCardImage(ein, "es");
 }
