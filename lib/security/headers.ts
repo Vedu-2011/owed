@@ -28,7 +28,7 @@ export function securityHeaders(dev = false): HeaderRule[] {
     { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
     // Older browsers ignore frame-ancestors in the CSP; this covers them.
     { key: "X-Frame-Options", value: "DENY" },
-    { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" },
+    { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
     { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
     ...(dev ? [] : [{ key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" }]),
   ];

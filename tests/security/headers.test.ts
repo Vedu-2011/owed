@@ -14,6 +14,8 @@ describe("security headers", () => {
     expect(h["X-Frame-Options"]).toBe("DENY");
     expect(h["Strict-Transport-Security"]).toMatch(/max-age=\d{7,}/);
     expect(h["Permissions-Policy"]).toContain("camera=()");
+    // Browsers no longer know this word and print a warning on every page.
+    expect(h["Permissions-Policy"]).not.toContain("interest-cohort");
     expect(h["Content-Security-Policy"]).toContain("frame-ancestors 'none'");
   });
   it("the policy loads nothing from other sites and allows no plugins", () => {

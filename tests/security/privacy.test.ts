@@ -1,5 +1,6 @@
 // The privacy page makes promises about the code. These tests read the code, so a change that breaks a promise fails here.
 import { readdirSync, readFileSync } from "node:fs";
+import { UI_EN, UI_ES } from "@/lib/ui/strings";
 import path from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -62,5 +63,10 @@ describe("/privacy", () => {
     expect(footer).toContain('href: "/es/privacy"');
     expect(switchHref("/privacy")).toBe("/es/privacy");
     expect(switchHref("/es/privacy")).toBe("/privacy");
+  });
+  it("the words around the button say the same as the privacy page: a count, and a code for one day", () => {
+    expect(UI_EN.notUsBody).toContain("scrambled code for one day");
+    expect(UI_ES.notUsBody).toContain("código revuelto por un día");
+    for (const t of [UI_EN, UI_ES]) expect(t.notUsBody + t.notUsThanks).not.toMatch(/only keep a count|solo guardo un conteo/i);
   });
 });
