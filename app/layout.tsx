@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans_Condensed, Public_Sans, Source_Serif_4 } from "next/font/google";
 import { readOkIndex } from "@/lib/ui/ok-data";
 import { SpanishNote } from "@/components/spanish-note";
 import { SiteFooter } from "@/components/site-footer";
@@ -9,13 +8,9 @@ import { SkipLink } from "@/components/skip-link";
 import { INTRO_WAIT_SCRIPT } from "@/lib/motion/intro-wait";
 import { EARLY_TYPING_SCRIPT } from "@/lib/ui/early-typing";
 import { DATA_SOURCE, readIndex } from "@/lib/ui/data";
+import { display, sans, serif } from "./fonts";
 import "./globals.css";
 import "./home.css";
-
-const sans = Public_Sans({ variable: "--font-public-sans", subsets: ["latin"] });
-const serif = Source_Serif_4({ variable: "--font-source-serif", subsets: ["latin"], weight: ["600"] });
-// The one display face: the huge home headline and the name in the header capsule.
-const display = IBM_Plex_Sans_Condensed({ variable: "--font-plex-condensed", subsets: ["latin"], weight: ["700"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://owed-ashen.vercel.app"),

@@ -24,7 +24,7 @@ The idea, the matching rules, what to show and what to hold back, and the safety
 | Vitest 5 | Unit tests | MIT |
 | Playwright (@playwright/test) | Browser tests and screenshots | Apache-2.0 |
 | axe-core (@axe-core/playwright) | Accessibility checks | MPL-2.0 |
-| Geist font (via next/font) | The site's font | SIL OFL 1.1 |
+| Public Sans and Source Serif 4 fonts (Latin files in app/fonts) | The site's fonts | SIL OFL 1.1 |
 | qrcode (+ @types/qrcode), added Dec 11, 2026 | Makes the QR code on the printable group notice | MIT |
 
 ## Services and tools
@@ -68,6 +68,6 @@ license outside the named packages below.
 
 Home page motion and 3D (ui2 job 050, Dec 23, 2026): GSAP (ScrollTrigger, SplitText), Lenis (MIT, darkroom.engineering),
 three.js (MIT), @react-three/fiber and @react-three/drei (MIT, Poimandres). Display font: IBM Plex Sans Condensed
-(SIL Open Font License 1.1, IBM, served by next/font). The motion, scenes and 3D check on top of these were written for Owed with Claude Code.
+(SIL Open Font License 1.1, IBM, Latin file in app/fonts with its license). The motion, scenes and 3D check on top of these were written for Owed with Claude Code.
 
 No GPL, AGPL or unlicensed package. My own code: MIT (LICENSE). Owed's data: CC BY 4.0.
