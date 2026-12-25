@@ -16,11 +16,11 @@ const OK_FILE = "https://yourmoney.ok.gov/";
 
 const MORE_EN = [
   { label: "Map", href: "/places" }, { label: "Money check-up", href: "/checkup" }, { label: "How it decides", href: "/how" },
-  { label: "Method", href: "/method" }, { label: "Oklahoma", href: "/ok" },
+  { label: "Method", href: "/method" }, { label: "Oklahoma", href: "/ok" }, { label: "Privacy", href: "/privacy" },
 ];
 const MORE_ES = [
   { label: "Mapa", href: "/places" }, { label: "Chequeo de dinero", href: "/es/checkup" }, { label: "Cómo decide", href: "/how" },
-  { label: "Método", href: "/es/method" },
+  { label: "Método", href: "/es/method" }, { label: "Privacidad", href: "/es/privacy" },
 ];
 
 const A = "inline-flex min-h-11 items-center rounded underline underline-offset-4 hover:text-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#F5B060]";

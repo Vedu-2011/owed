@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 export interface NavItem { label: string; href: string }
 
 // Pages that have a Spanish version. Everything else stays English when you switch.
-const HAS_SPANISH = [/^\/$/, /^\/org\/[^/]+$/, /^\/claim$/, /^\/method$/, /^\/insights$/, /^\/check$/, /^\/research$/, /^\/checkup$/, /^\/explore$/, /^\/extension$/, /^\/org\/[^/]+\/notice$/];
+const HAS_SPANISH = [/^\/$/, /^\/org\/[^/]+$/, /^\/claim$/, /^\/method$/, /^\/insights$/, /^\/check$/, /^\/research$/, /^\/checkup$/, /^\/explore$/, /^\/extension$/, /^\/privacy$/, /^\/org\/[^/]+\/notice$/];
 
 // Four links plus "More" (it jumps to the page footer, which lists the rest).
 export const NAV_EN: NavItem[] = [
