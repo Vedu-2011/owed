@@ -49,7 +49,10 @@ describe("POST /api/not-us (Redis mocked)", () => {
   });
   it("refuses to run with no secret, instead of hashing addresses with a guessable word", async () => {
     vi.stubEnv("OWED_NOTUS_SECRET", ""); vi.stubEnv("KV_REST_API_TOKEN", "");
+    const touched = vi.fn(async () => null);
+    state.store = { get: touched, set: touched, incr: touched } as unknown as KeyValueStore;
     expect((await post({ ein })).status).toBe(503);
+    expect(touched).not.toHaveBeenCalled();
   });
   it("counts one IPv6 home as one visitor", async () => {
     const orgs = readIndex().orgs;
@@ -71,7 +74,8 @@ describe("POST /api/not-us (Redis mocked)", () => {
   });
   it("logs only the kind of error when the database fails, never its text", async () => {
     const log = vi.spyOn(console, "error").mockImplementation(() => {});
-    state.store = { ...fakeRedis(), get: async () => { throw new Error("ERR for owed:notus:seen:secret-code"); } };
+    const broken = async () => { throw new Error("ERR for owed:notus:seen:secret-code"); };
+    state.store = { get: broken, set: broken, incr: broken };
     expect((await post({ ein })).status).toBe(503);
     expect(JSON.stringify(log.mock.calls)).not.toContain("owed:notus");
   });
