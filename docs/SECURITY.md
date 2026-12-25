@@ -20,7 +20,7 @@ the browser bundle, and the response headers. What a visitor can do is small: re
 | Path traversal on org ids (`/org/<ein>`, `/ok/org/<ein>`, `/api/not-us`) | None. Ids must match `^[A-Za-z0-9-]{1,20}$` before any file is opened (`readOrg`, `readOkOrg`). |
 | CSV / formula injection in `/explore/csv` | None. `csvCell` prefixes `'` on text starting `= + - @ TAB CR`; tested in tests/explore/model.test.ts. |
 | CSV / formula injection in the three downloadable CSVs (782 + 529 + 53 rows) | 0 cells start with a formula character (scanned in tests/security/public-data.test.ts). |
-| XSS through query words | None found. No `innerHTML`, `eval` or `new Function` anywhere in app/, components/ or lib/. The only `dangerouslySetInnerHTML` is the fixed 1-line language script in the layout (a constant, no visitor input). React escapes every query word it prints. `/check` reads each field with a 30-character cap and a fixed list of keys. |
+| XSS through query words | None found. No `innerHTML`, `eval` or `new Function` anywhere in app/, components/ or lib/. `dangerouslySetInnerHTML` is used only for three fixed scripts in the layout (constants, no visitor input). React escapes every query word it prints. `/check` reads each field with a 30-character cap and a fixed list of keys. |
 | Open redirects | None. The only redirects are `/search` → `/` and `/es/search` → `/es` (fixed). `router.push` uses ids and links from our own data. No `?next=` or `?url=`. |
 | Secrets in the browser bundle | None. `process.env` is read only in server files (data folder, Redis, label tool). The only `NEXT_PUBLIC_` value is the site address. No key-looking text in any tracked file (searched for Anthropic, AWS, GitHub, Vercel and private-key shapes). `.env*` is not tracked. |
 | `target="_blank"` links | None in the code, so no `window.opener` problem. |
@@ -53,7 +53,7 @@ the browser bundle, and the response headers. What a visitor can do is small: re
 ## Left as is, on purpose (low risk)
 - `'unsafe-inline'` in `script-src`. Needed for Next's own inline scripts. Risk is low because no visitor text is ever written into a page as HTML.
 - `/api/not-us` is a simple counter, with no login. The daily limit and the one-way hash are the only guard. If the hash secret (`OWED_NOTUS_SECRET`) is missing it falls back to the Redis token; with neither, the button is off. The count cannot be turned into a list of people either way. Set `OWED_NOTUS_SECRET` in Vercel to make it stronger.
-- Requests with no client address all share one "unknown" bucket (5 tries a day). On Vercel the address header is always set.
+- Requests with no client address all share one "unknown" bucket (5 tries a day). On Vercel the address header is always set. Only the two headers Vercel writes itself are read; any other address header is ignored.
 - `Cache-Control: public` on the CSV and download routes is right: the files are public.
 
 ## Production check, Sat Dec 19, 2026 (gf7, after the 11:05 AM merge)

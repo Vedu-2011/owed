@@ -17,7 +17,7 @@ function fakeRedis(): KeyValueStore {
   };
 }
 const post = (body: unknown, ip = "203.0.113.7") =>
-  POST(new Request("http://x/api/not-us", { method: "POST", headers: { "x-forwarded-for": ip }, body: JSON.stringify(body) }));
+  POST(new Request("http://x/api/not-us", { method: "POST", headers: { "x-vercel-forwarded-for": ip }, body: JSON.stringify(body) }));
 
 describe("POST /api/not-us (Redis mocked)", () => {
   const ein = readIndex().orgs[0].ein;
@@ -63,6 +63,18 @@ describe("POST /api/not-us (Redis mocked)", () => {
     for (let i = 0; i < 5; i++) expect((await post({ ein: orgs[i].ein }, `2001:db8:1:2::${i + 1}`)).status).toBe(200);
     expect((await post({ ein: orgs[5].ein }, "2001:db8:1:2:ffff::9")).status).toBe(429);
     expect((await post({ ein: orgs[5].ein }, "2001:db8:1:3::1")).status).toBe(200);
+  });
+  it("believes only the two address headers the host writes, not one a visitor can add", async () => {
+    const orgs = readIndex().orgs;
+    const send = (i: number, headers: Record<string, string>) =>
+      POST(new Request("http://x/api/not-us", { method: "POST", headers, body: JSON.stringify({ ein: orgs[i].ein }) }));
+    const added = (i: number) => ({ "x-forwarded-for": `198.51.100.${i}`, forwarded: `for=198.51.100.${i}`, "x-client-ip": `198.51.100.${i}` });
+    // The host says it is one visitor: a new made-up address each time does not help.
+    for (let i = 0; i < 5; i++) expect((await send(i, { ...added(i), "x-real-ip": "203.0.113.50" })).status).toBe(200);
+    expect((await send(5, { ...added(5), "x-real-ip": "203.0.113.50" })).status).toBe(429);
+    // No word from the host: everybody shares one visitor.
+    for (let i = 0; i < 5; i++) expect((await send(i, added(i))).status).toBe(200);
+    expect((await send(5, added(5))).status).toBe(429);
   });
   it("does not read a body past 1,000 bytes, even when no length is sent", async () => {
     let pulled = 0;

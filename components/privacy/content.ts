@@ -39,7 +39,7 @@ export const PRIVACY_EN: PrivacyWords = {
       "Links to the State, the IRS and other sites open their pages, and their own privacy rules apply there.",
     ] },
     { id: "extension", heading: "The Chrome extension", lines: [
-      "It runs only on the four sites named on its page. There it reads the group's ID or name, the city and property IDs, and compares them with a list inside the extension.",
+      "It runs only on the four sites named on its page. There it reads the text of each result row, or the details at the top of a group's page, and compares the IDs, names and city it finds with a list inside the extension. It also checks your browser's language, to pick English or Spanish.",
       "It sends nothing, saves nothing and has no tracking. If you press its link to Owed, the group's ID is in the address you open.",
     ] },
     { id: "records", heading: "The groups on this site", lines: [
@@ -82,7 +82,7 @@ export const PRIVACY_ES: PrivacyWords = {
       "Los enlaces al Estado, al IRS y a otros sitios abren las páginas de ellos, y allí valen sus propias reglas de privacidad.",
     ] },
     { id: "extension", heading: "La extensión de Chrome", lines: [
-      "Solo funciona en los cuatro sitios que nombra su página. Allí lee el número o el nombre del grupo, la ciudad y los números de propiedad, y los compara con una lista que está dentro de la extensión.",
+      "Solo funciona en los cuatro sitios que nombra su página. Allí lee el texto de cada fila de resultados, o los datos de la parte de arriba de la página de un grupo, y compara los números, los nombres y la ciudad que encuentra con una lista que está dentro de la extensión. También mira el idioma de su navegador, para elegir inglés o español.",
       "No envía nada, no guarda nada y no rastrea. Si pulsa su enlace a Owed, el número del grupo va en la dirección que abre.",
     ] },
     { id: "records", heading: "Los grupos de este sitio", lines: [

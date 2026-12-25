@@ -28,7 +28,7 @@ describe("the promises on /privacy match the code", () => {
     ]);
   });
   it("only the button route reads a visitor's address, and only the button's files use the database", () => {
-    expect(using(site, /x-forwarded-for|x-real-ip/)).toEqual(["lib/notus/visitor.ts"]);
+    expect(using(site, /x-(vercel-)?forwarded-for|x-real-ip/)).toEqual(["lib/notus/visitor.ts"]);
     expect(using(site, /visitorOf/)).toEqual(["app/api/not-us/route.ts", "lib/notus/visitor.ts"]);
     expect(using(site, /getStore\(/)).toEqual(["app/api/not-us/route.ts", "components/org/NotUsCount.tsx", "lib/notus/redis.ts"]);
   });
@@ -43,6 +43,13 @@ describe("the promises on /privacy match the code", () => {
     expect(manifest.permissions ?? []).toEqual([]);
     const hosts = manifest.content_scripts.flatMap((c: { matches: string[] }) => c.matches).map((m: string) => new URL(m.replace("*", "")).host);
     expect(new Set(hosts).size).toBe(4);
+    // It looks at whole result rows and the browser's language, so the page has to say both.
+    const content = code.find((s) => s.file.endsWith("content.js"))?.text;
+    expect(content).toContain("row.textContent");
+    expect(content).toContain("navigator.language");
+    const said = (t: typeof PRIVACY_EN) => t.sections.find((s) => s.id === "extension")?.lines.join(" ");
+    expect(said(PRIVACY_EN)).toMatch(/text of each result row.*browser's language/);
+    expect(said(PRIVACY_ES)).toMatch(/texto de cada fila de resultados.*idioma de su navegador/);
   });
 });
 

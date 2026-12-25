@@ -1,5 +1,5 @@
-// Which visitor a request came from, for the daily limit only. Vercel's edge writes these headers itself, so a visitor
-// cannot choose them there. (On your own computer anyone can set them; the all-visitors limit still holds.)
+// Which visitor a request came from, for the daily limit only. Vercel writes these two headers itself on every request
+// (vercel.com/docs/headers/request-headers). Any other address header is ignored. With neither, everybody counts as one visitor.
 import { isIPv6 } from "node:net";
 
 const MAX_ADDRESS_CHARS = 80;
@@ -23,6 +23,6 @@ export function visitorNetwork(address: string): string {
 
 export function visitorOf(headers: Headers): string {
   const first = (name: string) => headers.get(name)?.split(",")[0]?.trim();
-  const address = first("x-vercel-forwarded-for") || first("x-real-ip") || first("x-forwarded-for");
+  const address = first("x-vercel-forwarded-for") || first("x-real-ip");
   return address ? visitorNetwork(address.slice(0, MAX_ADDRESS_CHARS)) : "unknown";
 }
