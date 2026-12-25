@@ -12,7 +12,7 @@ export function GET(req: NextRequest) {
   try {
     result = ein ? readOrg(ein) : null;
   } catch (e) {
-    console.error("action: could not read org file", e);
+    console.error("action: could not read org file:", e instanceof Error ? e.name : "unknown");
   }
   if (!result) return NextResponse.json({ error: "not found" }, { status: 404 });
   return NextResponse.json(actionFrom(result), { headers: { "Cache-Control": CACHE } });

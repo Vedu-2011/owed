@@ -93,7 +93,7 @@ export function orgCash(id: string | null): OrgCash | null {
     const doubt = doubtOf(id);
     return { ...orgCashFrom(asShown(r), insightLabels()), ...(doubt ? { doubt } : {}) };
   } catch (err) {
-    console.error(`org file ${id} could not be read`, err);
+    console.error("org file could not be read:", err instanceof Error ? err.name : "unknown");
     return null;
   }
 }
