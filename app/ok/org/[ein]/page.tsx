@@ -10,7 +10,10 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/ok/org/[ein]">): Promise<Metadata> {
   const { ein } = await params;
   const r = readOkOrg(ein);
-  return { title: r ? `${r.org.name}: money Oklahoma is holding` : "Not found" };
+  return {
+    title: r ? `${r.org.name}: money Oklahoma is holding` : "Not found",
+    description: "What the State of Oklahoma's unclaimed property list shows for this charity, and where to claim for free.",
+  };
 }
 
 export default async function OkOrgPage({ params }: PageProps<"/ok/org/[ein]">) {

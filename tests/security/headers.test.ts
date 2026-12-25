@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import nextConfig from "@/next.config";
 import robots from "@/app/robots";
+import { SITE_URL } from "@/lib/ui/site-url";
 import { contentSecurityPolicy, securityHeaders } from "@/lib/security/headers";
 
 const byKey = (dev: boolean) => Object.fromEntries(securityHeaders(dev).map((h) => [h.key, h.value]));
@@ -34,17 +35,21 @@ describe("security headers", () => {
   });
   it("next.config applies the headers to every path", async () => {
     const rules = await nextConfig.headers!();
-    expect(rules).toHaveLength(1);
     expect(rules[0].source).toBe("/:path*");
     expect(rules[0].headers.map((h) => h.key)).toContain("Content-Security-Policy");
   });
 });
 
 describe("robots.txt", () => {
-  it("lets people read pages but keeps /label and /api out of search engines", () => {
+  it("lets people read pages, names the sitemap and gives away no private path", () => {
     const r = robots();
     const rule = Array.isArray(r.rules) ? r.rules[0] : r.rules;
     expect(rule.allow).toBe("/");
-    expect(rule.disallow).toEqual(expect.arrayContaining(["/label", "/api/"]));
+    expect(r.sitemap).toBe(`${SITE_URL}/sitemap.xml`);
+    expect(JSON.stringify(r)).not.toMatch(/label|api/);
+  });
+  it("the JSON helpers ask search engines not to list them", async () => {
+    const api = (await nextConfig.headers!()).find((r) => r.source === "/api/:path*");
+    expect(api?.headers).toContainEqual({ key: "X-Robots-Tag", value: "noindex" });
   });
 });

@@ -19,6 +19,8 @@ const display = IBM_Plex_Sans_Condensed({ variable: "--font-plex-condensed", sub
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://owed-ashen.vercel.app"),
+  // "./" means "this page's own path", so every page gets its full address without the search words after "?".
+  alternates: { canonical: "./" },
   title: { default: "Owed — money the State is holding for California nonprofits", template: "%s · Owed" },
   description: "Find money the State of California is holding for your nonprofit, from health and faith groups to PTAs, and claim it for free.",
 };

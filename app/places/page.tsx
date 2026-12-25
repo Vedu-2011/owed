@@ -4,7 +4,7 @@ import { readLeftOutNoCounty, readPlaces } from "@/components/place/data";
 import { SampleNote } from "@/components/sample-note";
 import { formatDate, formatDollars } from "@/lib/ui/money";
 
-export const metadata: Metadata = { title: "Money by town and county" };
+export const metadata: Metadata = { title: "Money by town and county", description: "Money the State of California is holding for nonprofits, listed by town and county." };
 
 export default function PlacesPage() {
   const { fileDate, places } = readPlaces();

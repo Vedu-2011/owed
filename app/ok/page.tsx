@@ -5,7 +5,7 @@ import { okCounties, okGroupRows, OK_BLIND_CHECK, OK_CLAIM_URL, readOkIndex } fr
 import { formatDate, formatDollars } from "@/lib/ui/money";
 import { searchOrgs } from "@/lib/ui/search";
 
-export const metadata: Metadata = { title: "Oklahoma: money the State is holding for charities" };
+export const metadata: Metadata = { title: "Oklahoma: money the State is holding for charities", description: "Search for money the State of Oklahoma is holding for charities, and claim it for free on the State's own site." };
 
 const TOP = 15;
 const SEARCH_SHOWN = 25;

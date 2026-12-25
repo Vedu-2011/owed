@@ -24,7 +24,11 @@ const nextConfig: NextConfig = {
   },
   // Security headers on every response (policy and reasons: lib/security/headers.ts, docs/SECURITY.md).
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders(process.env.NODE_ENV !== "production") }];
+    return [
+      { source: "/:path*", headers: securityHeaders(process.env.NODE_ENV !== "production") },
+      // Small JSON helpers for the site's own pages: not something to show in search results.
+      { source: "/api/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+    ];
   },
   // Search lives on the home page (/?q=). Old or guessed /search links keep their query and land there.
   async redirects() {
